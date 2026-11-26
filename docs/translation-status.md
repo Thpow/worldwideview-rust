@@ -60,6 +60,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Marketplace bridge and camera stream CORS behavior now follows upstream contracts: origin-reflecting marketplace preflights with private-network support plus exact stream preflight/cache headers.
 
+- Upstream fixed-window rate limiting is now translated for sensitive API surfaces with shared per-policy state, rightmost-proxy client-IP extraction, trusted-header override support, exact 429 JSON semantics, and Retry-After headers across marketplace, camera proxy, feedback, API-key, MCP, globe-command, relay, and OSM-search routes.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

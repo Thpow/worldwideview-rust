@@ -10,6 +10,10 @@ use crate::marketplace_routes::marketplace_router;
 use crate::mcp_routes::mcp_router;
 use crate::proxy::{earthquake_feed, iss_position, iss_positions, iss_tle};
 use crate::public_data_routes::public_data_router;
+use crate::rate_limit::{
+    enforce_rate_limit, globe_commands_limiter, globe_commands_stream_limiter,
+    mcp_invocations_limiter, mcp_limiter, mcp_results_limiter,
+};
 use crate::service_routes::service_router;
 use crate::setup_routes::setup_router;
 use crate::state::AppState;
@@ -73,20 +77,53 @@ pub fn router(state: AppState) -> Router {
                 .route("/api/iss", get(iss_position))
                 .route("/api/iss/positions", get(iss_positions))
                 .route("/api/iss/tle", get(iss_tle))
-                .route("/api/globe/state", get(globe_state).post(write_globe_state))
+                .route(
+                    "/api/globe/state",
+                    get(globe_state).post(write_globe_state).route_layer(
+                        axum::middleware::from_fn_with_state(mcp_limiter(), enforce_rate_limit),
+                    ),
+                )
                 .route(
                     "/api/globe/commands",
-                    get(drain_commands).post(submit_command),
+                    get(drain_commands).post(submit_command).route_layer(
+                        axum::middleware::from_fn_with_state(
+                            globe_commands_limiter(),
+                            enforce_rate_limit,
+                        ),
+                    ),
                 )
                 .route(
                     "/api/mcp/catalog",
-                    get(read_mcp_catalog).post(publish_mcp_catalog),
+                    get(read_mcp_catalog).post(publish_mcp_catalog).route_layer(
+                        axum::middleware::from_fn_with_state(
+                            globe_commands_limiter(),
+                            enforce_rate_limit,
+                        ),
+                    ),
                 )
-                .route("/api/mcp/invocations", get(drain_mcp_invocations))
-                .route("/api/mcp/results", post(write_mcp_result))
+                .route(
+                    "/api/mcp/invocations",
+                    get(drain_mcp_invocations).route_layer(axum::middleware::from_fn_with_state(
+                        mcp_invocations_limiter(),
+                        enforce_rate_limit,
+                    )),
+                )
+                .route(
+                    "/api/mcp/results",
+                    post(write_mcp_result).route_layer(axum::middleware::from_fn_with_state(
+                        mcp_results_limiter(),
+                        enforce_rate_limit,
+                    )),
+                )
                 .route("/api/stream", get(stream_events))
                 .route("/api/public-config.js", get(public_config_js))
-                .route("/api/globe/commands/stream", get(stream_globe_commands))
+                .route(
+                    "/api/globe/commands/stream",
+                    get(stream_globe_commands).route_layer(axum::middleware::from_fn_with_state(
+                        globe_commands_stream_limiter(),
+                        enforce_rate_limit,
+                    )),
+                )
                 .fallback_service(
                     SetResponseHeaderLayer::overriding(
                         header::CACHE_CONTROL,

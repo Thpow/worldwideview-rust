@@ -11,6 +11,7 @@ pub mod marketplace_routes;
 pub mod mcp_routes;
 pub mod proxy;
 pub mod public_data_routes;
+pub mod rate_limit;
 pub mod routes;
 pub mod safe_fetch;
 pub mod service_routes;

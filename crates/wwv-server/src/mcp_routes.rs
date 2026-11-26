@@ -1,3 +1,4 @@
+use crate::rate_limit::{enforce_rate_limit, mcp_limiter};
 use crate::state::AppState;
 use axum::extract::State;
 use axum::http::{header, HeaderMap, StatusCode};
@@ -1477,5 +1478,11 @@ async fn mcp_post(
 }
 
 pub fn mcp_router() -> Router<AppState> {
-    Router::new().route("/api/mcp", post(mcp_post))
+    Router::new().route(
+        "/api/mcp",
+        post(mcp_post).route_layer(axum::middleware::from_fn_with_state(
+            mcp_limiter(),
+            enforce_rate_limit,
+        )),
+    )
 }

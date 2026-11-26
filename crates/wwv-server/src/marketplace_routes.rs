@@ -1,4 +1,7 @@
 use crate::auth_routes::authenticate_session;
+use crate::rate_limit::{
+    enforce_rate_limit, grant_token_limiter, install_limiter, marketplace_api_limiter,
+};
 use crate::state::AppState;
 use aes_gcm::aead::Aead;
 use aes_gcm::{Aes256Gcm, KeyInit, Nonce};
@@ -1285,21 +1288,75 @@ async fn marketplace_cors(request: Request, next: Next) -> Response {
 
 pub fn marketplace_router() -> Router<AppState> {
     let bridge = Router::new()
-        .route("/api/marketplace/install", post(install))
-        .route("/api/marketplace/uninstall", post(uninstall))
+        .route(
+            "/api/marketplace/install",
+            post(install).route_layer(middleware::from_fn_with_state(
+                marketplace_api_limiter(),
+                enforce_rate_limit,
+            )),
+        )
+        .route(
+            "/api/marketplace/uninstall",
+            post(uninstall).route_layer(middleware::from_fn_with_state(
+                marketplace_api_limiter(),
+                enforce_rate_limit,
+            )),
+        )
         .route("/api/marketplace/load", get(load))
-        .route("/api/marketplace/enable", post(enable))
-        .route("/api/marketplace/disable", post(disable))
-        .route("/api/marketplace/disabled-builtins", get(disabled_builtins))
+        .route(
+            "/api/marketplace/enable",
+            post(enable).route_layer(middleware::from_fn_with_state(
+                marketplace_api_limiter(),
+                enforce_rate_limit,
+            )),
+        )
+        .route(
+            "/api/marketplace/disable",
+            post(disable).route_layer(middleware::from_fn_with_state(
+                marketplace_api_limiter(),
+                enforce_rate_limit,
+            )),
+        )
+        .route(
+            "/api/marketplace/disabled-builtins",
+            get(disabled_builtins).route_layer(middleware::from_fn_with_state(
+                marketplace_api_limiter(),
+                enforce_rate_limit,
+            )),
+        )
         .layer(middleware::from_fn(marketplace_cors));
     Router::new()
         .merge(bridge)
         .route("/api/marketplace/connect", get(marketplace_connect))
         .route("/api/marketplace/callback", get(marketplace_callback))
-        .route("/api/marketplace/grant-token", get(grant_token))
-        .route("/api/marketplace/install-redirect", get(install_redirect))
-        .route("/api/marketplace/status", get(status))
-        .route("/api/marketplace/check-updates", get(check_updates))
+        .route(
+            "/api/marketplace/grant-token",
+            get(grant_token).route_layer(middleware::from_fn_with_state(
+                grant_token_limiter(),
+                enforce_rate_limit,
+            )),
+        )
+        .route(
+            "/api/marketplace/install-redirect",
+            get(install_redirect).route_layer(middleware::from_fn_with_state(
+                install_limiter(),
+                enforce_rate_limit,
+            )),
+        )
+        .route(
+            "/api/marketplace/status",
+            get(status).route_layer(middleware::from_fn_with_state(
+                marketplace_api_limiter(),
+                enforce_rate_limit,
+            )),
+        )
+        .route(
+            "/api/marketplace/check-updates",
+            get(check_updates).route_layer(middleware::from_fn_with_state(
+                marketplace_api_limiter(),
+                enforce_rate_limit,
+            )),
+        )
         .route("/api/marketplace/sideload", post(sideload))
 }
 

@@ -1,3 +1,4 @@
+use crate::rate_limit::{enforce_rate_limit, osm_search_limiter};
 use crate::state::AppState;
 use axum::body::Body;
 use axum::extract::{Path, Query, State};
@@ -249,7 +250,13 @@ pub fn public_data_router() -> Router<AppState> {
         .route("/api/places/search", get(places_search))
         .route("/api/places/details", get(places_details))
         .route("/api/build", get(build_info))
-        .route("/api/plugins/osm-search", axum::routing::post(osm_search))
+        .route(
+            "/api/plugins/osm-search",
+            axum::routing::post(osm_search).route_layer(axum::middleware::from_fn_with_state(
+                osm_search_limiter(),
+                enforce_rate_limit,
+            )),
+        )
 }
 
 async fn build_info(State(state): State<AppState>) -> Json<Value> {

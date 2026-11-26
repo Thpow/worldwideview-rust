@@ -1,3 +1,4 @@
+use crate::rate_limit::{enforce_rate_limit, feedback_limiter};
 use crate::state::AppState;
 use axum::extract::State;
 use axum::http::{header, HeaderMap, StatusCode};
@@ -68,5 +69,11 @@ async fn submit_feedback(
 }
 
 pub fn feedback_router() -> Router<AppState> {
-    Router::new().route("/api/feedback", post(submit_feedback))
+    Router::new().route(
+        "/api/feedback",
+        post(submit_feedback).route_layer(axum::middleware::from_fn_with_state(
+            feedback_limiter(),
+            enforce_rate_limit,
+        )),
+    )
 }

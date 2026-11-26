@@ -1,4 +1,5 @@
 use crate::auth_routes::authenticate_session;
+use crate::rate_limit::{api_key_management_limiter, enforce_rate_limit};
 use crate::state::AppState;
 use axum::extract::{Path, Query, State};
 use axum::http::{HeaderMap, StatusCode};
@@ -233,8 +234,22 @@ async fn delete_user_favorite(
 
 pub fn user_router() -> Router<AppState> {
     Router::new()
-        .route("/api/api-keys", get(list_keys).post(create_key))
-        .route("/api/api-keys/{id}", delete(remove_key))
+        .route(
+            "/api/api-keys",
+            get(list_keys)
+                .post(create_key)
+                .route_layer(axum::middleware::from_fn_with_state(
+                    api_key_management_limiter(),
+                    enforce_rate_limit,
+                )),
+        )
+        .route(
+            "/api/api-keys/{id}",
+            delete(remove_key).route_layer(axum::middleware::from_fn_with_state(
+                api_key_management_limiter(),
+                enforce_rate_limit,
+            )),
+        )
         .route(
             "/api/user/favorites",
             get(get_favorites)

@@ -1,4 +1,5 @@
 use crate::marketplace_routes::marketplace_plugin_ticket;
+use crate::rate_limit::{enforce_rate_limit, key_verify_limiter};
 use crate::state::AppState;
 use axum::extract::State;
 use axum::http::{header, HeaderMap, StatusCode};
@@ -379,6 +380,12 @@ pub fn auth_router() -> Router<AppState> {
             get(setup_status).options(|| async { StatusCode::NO_CONTENT }),
         )
         .route("/api/auth/revoke", post(revoke_sessions))
-        .route("/api/keys/verify", post(verify_key))
+        .route(
+            "/api/keys/verify",
+            post(verify_key).route_layer(axum::middleware::from_fn_with_state(
+                key_verify_limiter(),
+                enforce_rate_limit,
+            )),
+        )
         .route("/api/auth/ticket", get(plugin_ticket))
 }

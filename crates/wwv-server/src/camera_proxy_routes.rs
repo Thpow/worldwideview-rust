@@ -1,4 +1,5 @@
 use crate::auth_routes::authenticate_session;
+use crate::rate_limit::{camera_proxy_limiter, enforce_rate_limit};
 use crate::safe_fetch::{safe_bytes, safe_response};
 use crate::state::AppState;
 use axum::body::Body;
@@ -374,12 +375,29 @@ async fn camera_stream_preflight() -> Response {
 
 pub fn camera_proxy_router() -> Router<AppState> {
     Router::new()
-        .route("/api/camera/proxy", get(camera_proxy))
+        .route(
+            "/api/camera/proxy",
+            get(camera_proxy).route_layer(axum::middleware::from_fn_with_state(
+                camera_proxy_limiter(),
+                enforce_rate_limit,
+            )),
+        )
         .route("/api/camera/test", get(camera_test))
         .route("/api/camera/extract", get(camera_extract))
-        .route("/api/camera/proxy/iframe", get(camera_iframe_proxy))
+        .route(
+            "/api/camera/proxy/iframe",
+            get(camera_iframe_proxy).route_layer(axum::middleware::from_fn_with_state(
+                camera_proxy_limiter(),
+                enforce_rate_limit,
+            )),
+        )
         .route(
             "/api/camera/proxy/stream",
-            get(camera_stream_proxy).options(camera_stream_preflight),
+            get(camera_stream_proxy)
+                .route_layer(axum::middleware::from_fn_with_state(
+                    camera_proxy_limiter(),
+                    enforce_rate_limit,
+                ))
+                .options(camera_stream_preflight),
         )
 }

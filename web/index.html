@@ -16,6 +16,7 @@
           <h1>Global intelligence globe</h1>
         </div>
         <div class="status">
+          <button id="authButton" class="auth-button" type="button">Sign in</button>
           <span id="connectionDot" class="dot offline"></span>
           <span id="connectionText">connecting</span>
         </div>
@@ -30,6 +31,14 @@
           <span>Entities</span>
           <strong id="entityCount">0</strong>
         </div>
+      </aside>
+      <aside id="authPanel" class="hud auth-panel hidden" aria-label="Account sign in">
+        <div class="panel-header"><p class="eyebrow">Account access</p><button id="authClose" type="button">Close</button></div>
+        <label>Display name<input id="authName" type="text" autocomplete="name" /></label>
+        <label>Email<input id="authEmail" type="email" autocomplete="email" /></label>
+        <label>Password<input id="authPassword" type="password" autocomplete="current-password" /></label>
+        <div class="auth-actions"><button id="signInButton" type="button">Sign in</button><button id="signUpButton" type="button">Create account</button></div>
+        <p id="authMessage" class="auth-message"></p>
       </aside>
       <aside id="timelinePanel" class="timeline" aria-label="Timeline controls">
         <div class="timeline__content">
@@ -64,6 +73,6 @@
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
     <script src="/cesium-bridge.js"></script>
-    <script type="module" src="/app.js?v=0.31.0"></script>
+    <script type="module" src="/app.js?v=0.34.0"></script>
   </body>
 </html>

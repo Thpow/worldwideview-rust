@@ -133,3 +133,12 @@ button:hover { background: rgba(255,255,255,0.14); }
 .timeline__time-labels { justify-content: space-between; color: var(--muted); font-size: 10px; font-family: ui-monospace, monospace; }
 .timeline__time--current { color: var(--accent); font-weight: 700; }
 @media (max-width: 900px) { .timeline { width: calc(100vw - 36px); bottom: 8px; } }
+
+.auth-button { border: 1px solid rgba(34,211,238,.24); border-radius: 999px; background: rgba(34,211,238,.07); color: var(--accent); padding: 5px 10px; font-size: 11px; cursor: pointer; }
+.auth-panel { position: absolute; top: 86px; right: 18px; width: 300px; padding: 16px; z-index: 30; display: grid; gap: 12px; transition: opacity 160ms ease, transform 160ms ease; }
+.auth-panel.hidden { opacity: 0; pointer-events: none; transform: translateY(-8px); }
+.auth-panel label { display: grid; gap: 5px; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.auth-panel input { width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 7px; background: rgba(2,8,20,.86); color: var(--text); padding: 9px 10px; font: inherit; }
+.auth-actions { display: flex; gap: 8px; }
+.auth-actions button { flex: 1; border: 1px solid rgba(34,211,238,.3); border-radius: 7px; background: rgba(34,211,238,.1); color: var(--accent); padding: 8px; cursor: pointer; }
+.auth-message { min-height: 16px; margin: 0; color: var(--muted); font-size: 11px; }

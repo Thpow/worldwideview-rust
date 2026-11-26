@@ -522,6 +522,137 @@ async fn fetch_json(url: &str) -> Result<Value, String> {
     serde_wasm_bindgen::from_value(value).map_err(|err| err.to_string())
 }
 
+async fn post_json(url: &str, body: Value) -> Result<Value, String> {
+    let headers = web_sys::Headers::new().map_err(|_| "headers unavailable")?;
+    headers
+        .set("Content-Type", "application/json")
+        .map_err(|_| "header rejected")?;
+    let init = web_sys::RequestInit::new();
+    init.set_method("POST");
+    init.set_headers(&headers);
+    init.set_body(&JsValue::from_str(&body.to_string()));
+    let window = web_sys::window().ok_or("missing window")?;
+    let response_value =
+        wasm_bindgen_futures::JsFuture::from(window.fetch_with_str_and_init(url, &init))
+            .await
+            .map_err(|_| "fetch failed".to_string())?;
+    let response: web_sys::Response = response_value.dyn_into().map_err(|_| "invalid response")?;
+    let json_promise = response.json().map_err(|_| "json unavailable")?;
+    let value = wasm_bindgen_futures::JsFuture::from(json_promise)
+        .await
+        .map_err(|_| "json parse failed")?;
+    let value: Value = serde_wasm_bindgen::from_value(value).map_err(|err| err.to_string())?;
+    if !response.ok() {
+        let message = value
+            .get("message")
+            .or_else(|| value.get("error"))
+            .and_then(Value::as_str)
+            .unwrap_or("request failed");
+        return Err(message.into());
+    }
+    Ok(value)
+}
+
+fn set_hidden(id: &str, hidden: bool) {
+    if let Some(element) = document().get_element_by_id(id) {
+        if hidden {
+            let _ = element.class_list().add_1("hidden");
+        } else {
+            let _ = element.class_list().remove_1("hidden");
+        }
+    }
+}
+
+fn input_value(id: &str) -> String {
+    document()
+        .get_element_by_id(id)
+        .and_then(|element| element.dyn_into::<web_sys::HtmlInputElement>().ok())
+        .map(|input| input.value())
+        .unwrap_or_default()
+}
+
+fn update_auth_ui(session: Option<&Value>) {
+    let label = session
+        .and_then(|session| session.get("user"))
+        .and_then(|user| user.get("email"))
+        .and_then(Value::as_str)
+        .unwrap_or("Sign in");
+    set_text("authButton", label);
+    set_hidden("authPanel", session.is_some());
+}
+
+async fn refresh_session_ui() {
+    if let Ok(value) = fetch_json("/api/ba/get-session").await {
+        update_auth_ui(if value.is_null() { None } else { Some(&value) });
+    }
+}
+
+fn submit_auth(state: Rc<RefCell<FrontendState>>, session_id: String, sign_up: bool) {
+    spawn_local(async move {
+        let email = input_value("authEmail");
+        let password = input_value("authPassword");
+        let name = input_value("authName");
+        if email.is_empty() || password.is_empty() {
+            set_text("authMessage", "Email and password are required");
+            return;
+        }
+        let mut body = serde_json::json!({"email":email,"password":password});
+        if sign_up && !name.is_empty() {
+            body["name"] = Value::String(name);
+        }
+        let url = if sign_up {
+            "/api/ba/sign-up/email"
+        } else {
+            "/api/ba/sign-in/email"
+        };
+        match post_json(url, body).await {
+            Ok(value) => {
+                set_text("authMessage", "");
+                update_auth_ui(Some(
+                    &serde_json::json!({"user":value.get("user").cloned().unwrap_or(Value::Null)}),
+                ));
+                push_globe_state(state, session_id).await;
+            }
+            Err(error) => set_text("authMessage", &error),
+        }
+    });
+}
+
+fn wire_auth(state: &Rc<RefCell<FrontendState>>, session_id: &str) {
+    if let Some(button) = document().get_element_by_id("authButton") {
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            let panel = document().get_element_by_id("authPanel");
+            let hidden = panel.is_some_and(|element| element.class_name().contains("hidden"));
+            set_hidden("authPanel", !hidden);
+        });
+        if let Some(element) = button.dyn_ref::<web_sys::HtmlElement>() {
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        }
+        onclick.forget();
+    }
+    if let Some(button) = document().get_element_by_id("authClose") {
+        let onclick = Closure::<dyn FnMut()>::new(move || set_hidden("authPanel", true));
+        if let Some(element) = button.dyn_ref::<web_sys::HtmlElement>() {
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        }
+        onclick.forget();
+    }
+    for (id, sign_up) in [("signInButton", false), ("signUpButton", true)] {
+        if let Some(button) = document().get_element_by_id(id) {
+            let click_state = state.clone();
+            let click_session = session_id.to_owned();
+            let onclick = Closure::<dyn FnMut()>::new(move || {
+                submit_auth(click_state.clone(), click_session.clone(), sign_up)
+            });
+            if let Some(element) = button.dyn_ref::<web_sys::HtmlElement>() {
+                element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+            }
+            onclick.forget();
+        }
+    }
+    spawn_local(async move { refresh_session_ui().await });
+}
+
 async fn refresh_layers(state: Rc<RefCell<FrontendState>>) {
     match fetch_json("/api/layers").await {
         Ok(Value::Array(rows)) => {
@@ -997,7 +1128,8 @@ pub fn start() {
     let push_session = session_id.clone();
     spawn_local(async move { push_globe_state(push_state, push_session).await });
     schedule_globe_state_sync(state.clone(), session_id.clone());
-    schedule_command_poll(state.clone(), session_id);
+    schedule_command_poll(state.clone(), session_id.clone());
+    wire_auth(&state, &session_id);
     wire_timeline(&state);
     render_timeline(&state.borrow());
     schedule_timeline_tick(state.clone());

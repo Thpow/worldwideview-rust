@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/installations-photovoltaiques-publiques-sur-rennes-metropole/exports/json?limit=5000"
+  },
+  "description": "Recensement des installations de production d'\u00e9lectricit\u00e9 photovolta\u00efque g\u00e9r\u00e9es par des organismes publics. La production d'\u00e9lectricit\u00e9 est destin\u00e9e \u00e0 la revente ou \u00e0 l'autoconsommation.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "an_mes": "an_mes",
+      "gestionnaire": "gestionnaire",
+      "gml_id": "gml_id",
+      "id": "id",
+      "nom": "nom",
+      "production_annuelle": "production_annuelle",
+      "puissance_installee": "puissance_installee",
+      "valorisation": "valorisation"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.installationsphotovoltaiquespublique.cbe07a30",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Installations photovolta\u00efques publiques sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "installations-photovoltaiques-publiques-sur-rennes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/installations-photovoltaiques-publiques-sur-rennes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

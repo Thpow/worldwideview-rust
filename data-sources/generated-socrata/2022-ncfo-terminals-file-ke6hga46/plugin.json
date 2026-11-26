@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.bts.gov/resource/ke6h-ga46.json?$limit=5000"
+  },
+  "description": "A data base of responses to the 2022 National Census of Ferries.  This file gives information about ferry terminals.",
+  "format": "declarative",
+  "id": "socrata.ke6hga46.79618fba",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "socrata-open-data"
+  ],
+  "name": "2022 NCFO Terminals File",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "waterway",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.bts.gov/d/ke6h-ga46",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ke6h-ga46",
+    "sourceDomain": "data.bts.gov",
+    "updateStrategy": "poll"
+  }
+}

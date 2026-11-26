@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://arcgis.dnr.alaska.gov/arcgis/rest/services/OpenData/LandActivity_LandPermitOrLease/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Land Permit or Lease - Point' from 'Land Permit Or Lease'. This data set was developed to provide the general public with easy access to land records information as it appears on the State status plats.",
+  "format": "declarative",
+  "id": "arcgis.f00277cf0166.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Land Permit Or Lease \u2014 Land Permit or Lease - Point",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f00277cf01664f8eb2cb7eece25b8256",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f00277cf01664f8eb2cb7eece25b8256",
+    "layerName": "Land Permit or Lease - Point",
+    "license": "see upstream item/service terms",
+    "modified": 1736983442000,
+    "numViews": 23120,
+    "owner": "irm_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://arcgis.dnr.alaska.gov/arcgis/rest/services/OpenData/LandActivity_LandPermitOrLease/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

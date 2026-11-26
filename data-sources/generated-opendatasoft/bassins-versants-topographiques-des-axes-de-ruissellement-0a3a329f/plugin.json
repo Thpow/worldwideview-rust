@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/bassin_versant_topographique/exports/json?limit=5000"
+  },
+  "description": "Cette couche vient en compl\u00e9ment \u00e0 la couche des axes de ruissellement sur Rennes M\u00e9tropole (UUID = e0fa5c09-ee44-46ff-a068-b6dada575c9f) par analyse topographique. Dans le cadre de l'\u00e9tude de ruissellement actuellement men\u00e9e par Rennes M\u00e9tropole (2023-2025), une premi\u00e8re analyse du fonctionnement hydraulique a \u00e9t\u00e9 r\u00e9alis\u00e9e \u00e0 l\u2019\u00e9chelle globale de son territoire. Sur la base des formes du terrain naturel, l'analyse a permis d'identifier les sous bassins versants topographiques correspondants aux axes de ruissellements. Ils permettent de facilement identifier la r\u00e9partition des surfaces d\u2019apport.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "id_sb_vers": "id_sb_vers",
+      "surface_km2": "surface_km2"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bassinversanttopographique.0a3a329f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Bassins versants topographiques des axes de ruissellement sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bassin_versant_topographique",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/bassin_versant_topographique/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

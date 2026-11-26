@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/LJLnwUl0uTPWJE9B/arcgis/rest/services/Airport_Imaginary_Surfaces_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AirportImaginarySurfaces' from 'Airport Imaginary Surfaces view'. Airport Imaginary Surfaces, Displaced Threshold Approach Safety Zone, and Runway Protection Zone for Sportsman Airpark (2S6).",
+  "format": "declarative",
+  "id": "arcgis.d2c398a35a34.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Airport Imaginary Surfaces view \u2014 Airport Imaginary Surfaces",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d2c398a35a344e35ab27683167017012",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d2c398a35a344e35ab27683167017012",
+    "layerName": "AirportImaginarySurfaces",
+    "license": "see upstream item/service terms",
+    "modified": 1741973441000,
+    "numViews": 8786,
+    "owner": "mckeela_Newberg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/LJLnwUl0uTPWJE9B/arcgis/rest/services/Airport_Imaginary_Surfaces_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

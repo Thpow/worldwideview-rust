@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/secteurs_instruction_service_droit_des_sols/exports/json?limit=5000"
+  },
+  "description": "Secteurs d'instruction des autorisations d'urbanisme du Service Droit des Sols (SDS) de Rennes M\u00e9tropole. L'\u00e9chelle de plus petite gestion est la ZAC et le quartier uniquement sur le territoire de la Ville de Rennes (\u00e0 l'\u00e9chelle des communes ailleurs). Certaines communes de Rennes M\u00e9tropole ne sont pas instruites par le service Droits de sols de Rennes M\u00e9tropole mais directement par les services de la commune (Saint-Gr\u00e9goire, Cesson-S\u00e9vign\u00e9 et Bruz).",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "id": "id",
+      "secteur": "secteur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.secteursinstructionservicedroitdesso.d4c2e2af",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Secteurs d'instruction du service Droits de sols (SDS) de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "secteurs_instruction_service_droit_des_sols",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/secteurs_instruction_service_droit_des_sols/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/mu46-p9is.json?$limit=5000"
+  },
+  "description": "Record of Forestry service requests for NYC Parks & Recreation. \r \r Two-way integration with 311 is maintained in ForMS 2.0.  Forestry related Service Requests (SRs) created by a 311 operator or submitted by the caller through either the 311 website, 311 phone app, or the Parks website stream into the system.  Conversely, updates are sent from ForMS 2.0 to 311 when SRs are actioned.\r \r Service Requests can be created directly in ForMS 2.0, however, it is important to note that they will NOT receive a 311 SEIBEL number or be visible in 311.  Internally generated SRs should be used to track correspondence, commissioner, or other requests that do not originate from 311.\r \r User guide: https://docs.google.com/document/d/1PVPWFi-WExkG3rvnagQDoBbqfsGzxCKNmR6n678nUeU/edit?usp=sharing\r \r Data dict",
+  "format": "declarative",
+  "id": "socrata.mu46p9is.773a3b26",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Forestry Service Requests",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "forestry",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/mu46-p9is",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "mu46-p9is",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

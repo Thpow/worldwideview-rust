@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/2018-02-12_budget-participatif-3_depot-des-projets-2/exports/json?limit=5000"
+  },
+  "description": " Le Budget Participatif revient pour la saison 3! Dans le cadre de la charte de la d\u00e9mocratie locale, les Rennais ont d\u00e9pos\u00e9 les projets pour la ville et les quartiers, port\u00e9s par les habitants. Ce fichier recense chaque projet soumis lors de la saison 3 (2017-2018) ainsi que le nombre de votes effectu\u00e9s via la plateforme num\u00e9rique et via le vote \"papier\" pour chacun d'eux. Attention: Les projets \"soumis au vote\" ne comptent pas les projets \"retenus\" suite au vote. Pour avoir une vision globale sur les projets soumis au vote, il faut donc s\u00e9lectionner les deux cat\u00e9gories. Pour plus d'informations sur le Budget Participatif, vous pouvez suivre le lien suivant: http://fabriquecitoyenne.rennes.fr/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "lieu_ou_adresse",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "auteur": "auteur",
+      "creation": "creation",
+      "dernier_statut": "dernier_statut",
+      "lien": "lien",
+      "reference": "reference",
+      "resume": "resume",
+      "titre": "titre",
+      "type_de_profil": "type_de_profil"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.20180212budgetparticipatif3depotdesp.61f01705",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Budget participatif - Ville de Rennes - Saison 3",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "2018-02-12_budget-participatif-3_depot-des-projets-2",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/2018-02-12_budget-participatif-3_depot-des-projets-2/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

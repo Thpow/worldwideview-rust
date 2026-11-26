@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://donnees.montreal.ca/dataset/0200c4ee-1644-4cbc-9dcf-ef2b6f5ac1e1/resource/7bb553f2-6c9c-442e-b426-09fdab4c61d9/download/traverses-pietonnes-signal-sonore.csv"
+  },
+  "description": "This file contains the location of all traffic lights managed by the City of Montreal, at least one crossing of which is equipped with an acoustic light for the visually impaired.**This third party metadata element was translated using an automated translation tool (Amazon Translate).**",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.07926a738a",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Traffic lights \u2014 Sound signals for the visually impaired \u2014 Sound lights for the visually",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "0200c4ee-1644-4cbc-9dcf-ef2b6f5ac1e1",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://donnees.montreal.ca/dataset/0200c4ee-1644-4cbc-9dcf-ef2b6f5ac1e1/resource/7bb553f2-6c9c-442e-b426-09fdab4c61d9/download/traverses-pietonnes-signal-sonore.csv",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-09-02T18:03:39.111045",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "0c28ebd5-0eb3-4f0b-8ba5-90afb651c3b1",
+    "resourceName": "Sound lights for the visually impaired",
+    "resourceUrl": "https://donnees.montreal.ca/dataset/0200c4ee-1644-4cbc-9dcf-ef2b6f5ac1e1/resource/7bb553f2-6c9c-442e-b426-09fdab4c61d9/download/traverses-pietonnes-signal-sonore.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

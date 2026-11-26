@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/8e7n-6xm5.json?$limit=5000"
+  },
+  "description": "The provenance of Edmonton's place names.  Details regarding contemporary naming decisions are provided by https://www.edmonton.ca/city_government/city_organization/naming-committee.  Historical naming information collected by Matthew Dance (http://www.namingedmonton.com/), primarily from Berger, Carol, editor. \"Naming Edmonton: From Ada to Zoie\". The University of Alberta Press, 2004 (ISBN 0-88864-423-X).",
+  "format": "declarative",
+  "id": "socrata.8e7n6xm5.42e8be11",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Naming Edmonton",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "cemetery",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/8e7n-6xm5",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "8e7n-6xm5",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/Burn_Severity_Fire_Perimeters_(2015_2023)_Public_View/FeatureServer/1151/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'VegetationBurnSeverity_FirePerimeters' from 'Burn Severity Fire Perimeters (2015-2024) Public View'. This public view data is a subsect of the firep23_1 feature service for fires or fires that were a part of complexes over 1,000 acres from 2015 to 2023. Fires or fires that were a part of complexes over 1,000 acres from 2024 and 2025 in the firep24_1 dataset were appended on November 26, 2025. It was created to generate burn severity data on Google",
+  "format": "declarative",
+  "id": "arcgis.0bcaaed750f8.l1151",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Vegetation Burn Severity Fire Perimeters",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0bcaaed750f84bb88e27ce78f4854ddb",
+    "arcgisLayerId": 1151,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0bcaaed750f84bb88e27ce78f4854ddb",
+    "layerName": "VegetationBurnSeverity_FirePerimeters",
+    "license": "see upstream item/service terms",
+    "modified": 1764186569000,
+    "numViews": 19094,
+    "owner": "egis.CALFIRE",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/Burn_Severity_Fire_Perimeters_(2015_2023)_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

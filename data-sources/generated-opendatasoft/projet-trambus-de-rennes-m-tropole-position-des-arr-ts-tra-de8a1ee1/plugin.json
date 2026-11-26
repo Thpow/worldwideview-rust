@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/trambus-arrets/exports/json?limit=5000"
+  },
+  "description": "Position des arr\u00eats des lignes de trambus en projet et qui seront soumis \u00e0 une concertation publique. Cette couche de points localise les arr\u00eats d\u00e9j\u00e0 existants ou en projet accompagnant les lignes en projet du trambus de Rennes M\u00e9tropole. L'attribut 'version' permet d'identifier la version des donn\u00e9es consultable. Des r\u00e9visions sont en effet possibles \u00e0 tout moment.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "al_id": "al_id",
+      "desserte": "desserte",
+      "gml_id": "gml_id",
+      "id": "id",
+      "li_code": "li_code",
+      "nom": "nom",
+      "trace_type": "trace_type",
+      "version": "version"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.trambusarrets.de8a1ee1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Projet trambus de Rennes M\u00e9tropole \u2014 position des arr\u00eats",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "trambus-arrets",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/trambus-arrets/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

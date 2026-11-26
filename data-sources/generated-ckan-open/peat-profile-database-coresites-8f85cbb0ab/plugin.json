@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ftp.maps.canada.ca/pub//nrcan_rncan/Forests_Foret/peatlands/CORESITES.csv"
+  },
+  "description": "Peatlands cover approximately 12% of the Canadian landscape and play an important role in the carbon cycle through their centennial to millennial-scale storage of carbon under waterlogged and anoxic conditions. In recognizing the potential of these ecosystems as natural climate solutions and therefore the need to include them in national greenhouse gas inventories, the Canadian Model for Peatlands module (CaMP v. 2.0) was developed by the Canadian Forest Service. Model parameterization included compiling peat profiles across Canada to calibrate peat decomposition rates from different peatland types, to define typical bulk density profiles, and to describe the hydrological (i.e., water table) response of peatlands to climatic changes. A total of 1,217 sites were included in the dataset from",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.8f85cbb0ab",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Peat Profile Database \u2014 Coresites",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "e287b0dd-8b07-435b-8a76-0c7ec84ac228",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ftp.maps.canada.ca/pub//nrcan_rncan/Forests_Foret/peatlands/CORESITES.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2026-01-20T18:00:21.890130",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "84a5c1cb-c1ea-4725-9203-1082fdecd8b4",
+    "resourceName": "CORESITES",
+    "resourceUrl": "https://ftp.maps.canada.ca/pub//nrcan_rncan/Forests_Foret/peatlands/CORESITES.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

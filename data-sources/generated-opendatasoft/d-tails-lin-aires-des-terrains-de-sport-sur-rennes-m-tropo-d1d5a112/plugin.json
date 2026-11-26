@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/detail_terrain_sport/exports/json?limit=5000"
+  },
+  "description": "Cette couche permet de repr\u00e9senter les lignes trac\u00e9es sur les terrains de sport. Ces lignes permettent la repr\u00e9sentation des terrains sur les plans \u00e0 grande \u00e9chelle (\u00e0 partir du 1:5000\u00e8me). Cette couche de donn\u00e9e est renseign\u00e9e par plusieurs attributs dont les suivants : - sport_h_insee : Code insee de la commune - date_maj : La date de derni\u00e8re mise \u00e0 jour de la donn\u00e9e Cette couche est \u00e0 utiliser avec la couche des terrains de sport sur Rennes M\u00e9tropole.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.detailterrainsport.d1d5a112",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9tails lin\u00e9aires des terrains de sport sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "detail_terrain_sport",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/detail_terrain_sport/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

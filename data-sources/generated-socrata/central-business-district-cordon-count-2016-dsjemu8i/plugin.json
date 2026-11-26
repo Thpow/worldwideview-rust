@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.calgary.ca/resource/dsje-mu8i.json?$limit=5000"
+  },
+  "description": "Every year in May, The City conducts the Central Business District (CBD) cordon count. The cordon count is performed at 31 locations around the CBD over a three week time period, collecting data on how people travel into and out of downtown Calgary. The CBD cordon circles the downtown with the Bow River to the north and the railway tracks to the south and from 11 Street in the west to the Elbow River in the east. These data represent the total number of persons entering (inbound) and exiting (outbound) at each location, by modes, during a 16 hour time period. This raw dataset is NOT normalized to average weekday. It is a snapshot of the inbound and outbound activity on a single day at these locations and reflects conditions specific to that day such as construction, lane closures, weather,",
+  "format": "declarative",
+  "id": "socrata.dsjemu8i.213d04da",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Central Business District Cordon Count 2016",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "bike lane",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.calgary.ca/d/dsje-mu8i",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "dsje-mu8i",
+    "sourceDomain": "data.calgary.ca",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/sjP4Ugu5s0dZWLjd/arcgis/rest/services/Agribusiness_Infrastructure_Mapping_Tool/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Equipment service providers' from 'Agribusiness Infrastructure Mapping Tool'.",
+  "format": "declarative",
+  "id": "arcgis.003deff6b43e.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Agribusiness Infrastructure Mapping Tool \u2014 Equipment service providers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "003deff6b43e492291600f179e5b84f2",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=003deff6b43e492291600f179e5b84f2",
+    "layerName": "Equipment service providers",
+    "license": "see upstream item/service terms",
+    "modified": 1728625949000,
+    "numViews": 22109,
+    "owner": "chenje.mtonga_hqfao",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/sjP4Ugu5s0dZWLjd/arcgis/rest/services/Agribusiness_Infrastructure_Mapping_Tool/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

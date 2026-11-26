@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/met_lieux_inclusion_numerique/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es repr\u00e9sente les lieux d'inclusion num\u00e9rique de Bordeaux M\u00e9tropole. Les donn\u00e9es collect\u00e9es permettent de faciliter l\u2019orientation de publics, \u00e9loign\u00e9s du num\u00e9rique, par des professionnels de l'action sociale vers des structures d\u2019inclusion num\u00e9rique sur le territoire de Bordeaux M\u00e9tropole. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "description": "description",
+      "id": "id",
+      "nature_juridique": "nature_juridique",
+      "nom": "nom",
+      "siret": "siret",
+      "statut": "statut",
+      "structure_porteuse": "structure_porteuse",
+      "type_lieu": "type_lieu"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.metlieuxinclusionnumerique.b62cae4b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Lieux d'inclusion num\u00e9rique",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "met_lieux_inclusion_numerique",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/met_lieux_inclusion_numerique/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

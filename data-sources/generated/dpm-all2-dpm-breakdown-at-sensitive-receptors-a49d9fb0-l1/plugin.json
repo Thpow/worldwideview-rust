@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/6lCKYNJLvwTXqrmp/arcgis/rest/services/DPM_all2/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DPM breakdown at sensitive receptors' from 'DPM_all2'. These maps show cancer risks associated with diesel PM pollution from different sources in Quincy, WA",
+  "format": "declarative",
+  "id": "arcgis.a49d9fb0c29f.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "DPM all2 \u2014 DPM breakdown at sensitive receptors",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a49d9fb0c29f40edb6230c88b6661e2d",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a49d9fb0c29f40edb6230c88b6661e2d",
+    "layerName": "DPM breakdown at sensitive receptors",
+    "license": "see upstream item/service terms",
+    "modified": 1635263296000,
+    "numViews": 8660,
+    "owner": "gpal461@ECY.WA.GOV_waecy",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/6lCKYNJLvwTXqrmp/arcgis/rest/services/DPM_all2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

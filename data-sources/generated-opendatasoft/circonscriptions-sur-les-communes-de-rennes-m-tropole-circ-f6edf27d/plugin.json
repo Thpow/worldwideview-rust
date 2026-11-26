@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/circonscription_rm/exports/json?limit=5000"
+  },
+  "description": "Les circonscriptions l\u00e9gislatives sont le cadre territorial d'\u00e9lection de chaque d\u00e9put\u00e9 \u00e0 l'Assembl\u00e9e nationale, d\u00e9put\u00e9s \u00e9lus au suffrage universel direct pour un mandat de 5 ans renouvelable (sauf si la l\u00e9gislature est interrompue par une dissolution, article 24 de la Constitution). Ce d\u00e9coupage des circonscriptions l\u00e9gislatives de France a \u00e9t\u00e9 \u00e9tabli par les deux ordonnances du 29 juillet 2009, ratifi\u00e9es par les deux Chambres les 19 et 21 janvier 2010, valid\u00e9es par le Conseil constitutionnel le 18 f\u00e9vrier 2010, et publi\u00e9es au J.O. le 23 f\u00e9vrier. La nouvelle carte \u00e9lectorale est entr\u00e9e en application depuis les \u00e9lections l\u00e9gislatives de 2012. Sur le territoire de Rennes M\u00e9tropole, pour des probl\u00e9matiques internes de mise en ad\u00e9quation des jeux de donn\u00e9es de r\u00e9f\u00e9rence (souvent plus pr\u00e9cis)",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_circonscription": "code_circonscription",
+      "code_insee": "code_insee",
+      "gml_id": "gml_id",
+      "id_circonscription": "id_circonscription",
+      "nom_circonscription": "nom_circonscription",
+      "nom_commune": "nom_commune"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.circonscriptionrm.f6edf27d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Circonscriptions sur les communes de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "circonscription_rm",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/circonscription_rm/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

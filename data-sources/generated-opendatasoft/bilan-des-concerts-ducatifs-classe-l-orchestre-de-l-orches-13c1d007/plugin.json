@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/bilan-des-concerts-educatifs-classe-lorchestre-onif-2012/exports/json?limit=5000"
+  },
+  "description": " Le bilan recense les concerts \u00e9ducatifs \"Classe l'Orchestre\" organis\u00e9s avec l'ADIAM de l'Orchestre national d'\u00cele-de-France effectu\u00e9es durant l'ann\u00e9e 2012. Soucieux de faire d\u00e9couvrir l\u2019univers de la musique classique et symphonique \u00e0 son public de demain, l\u2019Orchestre national d\u2019\u00cele-de-France d\u00e9veloppe et propose chaque saison une action culturelle inventive, riche et\u2026 joueuse ! Chaque action culturelle est \u00e9labor\u00e9e en relation avec la saison symphonique de l\u2019Orchestre et s\u2019adapte \u00e0 tous ses diff\u00e9rents publics franciliens. Ces actions ont pour objectifs de : Faire d\u00e9couvrir l\u2019univers du concert symphonique Sensibiliser les jeunes \u2013 et autres publics - au r\u00e9pertoire de l\u2019orchestre L\u2019Orchestre national d\u2019\u00cele-de-France et l\u2019ADIAM 94 se sont associ\u00e9s dans le cadre de l\u2019op\u00e9ration \u00ab Classe ! L\u2019",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_production",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "date_de_representation": "date_de_representation",
+      "departement": "departement",
+      "jauge_de_la_salle": "jauge_de_la_salle",
+      "lieu": "lieu",
+      "nom_production": "nom_production",
+      "nombre_de_spectateurs": "nombre_de_spectateurs",
+      "subvention": "subvention"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bilandesconcertseducatifsclasselorch.13c1d007",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Bilan des concerts \u00e9ducatifs \"classe l'Orchestre\" de l'Orchestre national d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bilan-des-concerts-educatifs-classe-lorchestre-onif-2012",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/bilan-des-concerts-educatifs-classe-lorchestre-onif-2012/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

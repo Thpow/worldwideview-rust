@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/accueil-information-orientation/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es liste les principaux lieux d'accueil, d'information et d'orientation pr\u00e9sents en \u00cele-de-France. Les donn\u00e9es sont en tr\u00e8s grande partie issues de Service-public.fr - Annuaire de l'administration - Base de donn\u00e9es locales qui r\u00e9f\u00e9rence plus de 63 000 guichets publics locaux (mairies, organismes sociaux, services de l'\u00e9tat, etc.). Liste des structures de Service-public.fr CIO - Centres d\u2019information et d\u2019orientation SUIO - Services universitaires d'information et d'orientation Missions locales R\u00e9seau Information jeunesse Cap emploi P\u00f4les emploi APEC - Association pour l\u2019emploi des cadres Chambres d\u2019agriculture CCI - Chambres de commerce et d\u2019industrie Chambres de m\u00e9tiers et de l\u2019artisanat Cit\u00e9s des m\u00e9tiers (donn\u00e9es R\u00e9gion \u00cele-de-France) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codeinsee": "codeinsee",
+      "id": "id",
+      "nom": "nom",
+      "pivotlocal": "pivotlocal",
+      "public": "public",
+      "telephone": "telephone",
+      "type_de_structure": "type_de_structure",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.accueilinformationorientation.408a0dfc",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Structures d'accueil d'information et d'orientation (AIO) en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "accueil-information-orientation",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/accueil-information-orientation/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gsi.geodata.gov.ie/server/rest/services/Geohazards/IE_GSI_Landslide_Susceptibility_Classification_50K_IE26_ITM/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'IE_GSI_Landslide_Susceptibility_Classification_50K_IE26_ITM' from 'IE GSI Landslide Susceptibility Classification\u00a050k Ireland (ROI) ITM'. Knowing where landslides occur is vital in many areas of our lives. Landslides can damage roads, railways, canal embankments, and cause dams to fail. They can destroy or severely damage buildings of all types \u2013 housing, commercial or industrial property. Rivers can become blocked or diverted by sediment or rock displaced by landslides. Landslide Su",
+  "format": "declarative",
+  "id": "arcgis.7bc72734e56e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "IE GSI Landslide Susceptibility Classification 50k Ireland (ROI) ITM \u2014 IE GSI Landslide",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7bc72734e56e410f891ed0c143771726",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7bc72734e56e410f891ed0c143771726",
+    "layerName": "IE_GSI_Landslide_Susceptibility_Classification_50K_IE26_ITM",
+    "license": "see upstream item/service terms",
+    "modified": 1757451237000,
+    "numViews": 7155,
+    "owner": "geodata.gov.ie",
+    "packageVersion": 1,
+    "serviceUrl": "https://gsi.geodata.gov.ie/server/rest/services/Geohazards/IE_GSI_Landslide_Susceptibility_Classification_50K_IE26_ITM/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

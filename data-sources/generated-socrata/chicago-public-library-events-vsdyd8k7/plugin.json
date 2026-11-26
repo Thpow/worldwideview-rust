@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofchicago.org/resource/vsdy-d8k7.json?$limit=5000"
+  },
+  "description": "Events hosted by the Chicago Public Library. Only events that have not yet occurred are shown.",
+  "format": "declarative",
+  "id": "socrata.vsdyd8k7.ed247c98",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Chicago Public Library Events",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "library",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofchicago.org/d/vsdy-d8k7",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "vsdy-d8k7",
+    "sourceDomain": "data.cityofchicago.org",
+    "updateStrategy": "poll"
+  }
+}

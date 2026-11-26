@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/ausnet_unitedenergy_mvp4_streetlights/exports/geojson"
+  },
+  "description": "This dataset shows the locations of Street Lighting provided by AusNet Services and United Energy across the City of Casey. The dataset also provides links for the Reporting of faulty street lights and locations of electricity outages.",
+  "format": "declarative",
+  "id": "ckan-open.australia.65a4cc6047",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "AusNet Services and United Energy Street Lights \u2014 AusNet Services and United Energy Street",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "ausnet-services-and-united-energy-street-lights",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/ausnet_unitedenergy_mvp4_streetlights",
+    "license": "Other (Open)",
+    "modified": "2026-09-10T00:36:48.160933",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "c5e4618f-3f38-5ba6-a470-2ceaef258d2e",
+    "resourceName": "AusNet Services and United Energy Street Lights GEOJSON",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/ausnet_unitedenergy_mvp4_streetlights/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

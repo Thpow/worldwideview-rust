@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/National_Tornado_InjFat/FeatureServer/104/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'National_Tor_InjFat' from 'National Tornado Archive Shapefile Release'. A summary of severe weather statistics for tornadoes across the United States.",
+  "format": "declarative",
+  "id": "arcgis.8006a3ddefe9.l104",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "National Tornado Archive Shapefile Release \u2014 National Tor InjFat",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8006a3ddefe94f31afb4bc7a3266becc",
+    "arcgisLayerId": 104,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8006a3ddefe94f31afb4bc7a3266becc",
+    "layerName": "National_Tor_InjFat",
+    "license": "see upstream item/service terms",
+    "modified": 1780925427000,
+    "numViews": 14785,
+    "owner": "christopher.stumpf_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/National_Tornado_InjFat/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

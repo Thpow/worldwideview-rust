@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=c34d1770-6b06-4200-9f69-b02c107e02ae&limit=5000"
+  },
+  "description": "Length and weight measurements for individual fish collected as part of the Commonwealth Environmental Water Holder (CEWH) Flow-MER program in the Murray-Darling Basin. Abundance and diversity of riverine fish populations are monitored annually at fixed sites within six Selected Areas using a standardised sampling regime involving boat or backpack electrofishing and fine mesh fyke nets (referred to as Category 1 sampling). These methods target large-bodied and small-bodied fish species respectively. A sample of measured individuals (length and weight) were collected for otolith sectioning and age determination to construct age vs size relationships. The CEWH\u2019s Flow-MER program examines the contribution of Commonwealth environmental water to the environmental objectives of the Basin Plan 20",
+  "format": "declarative",
+  "id": "ckan-open.australia.31895929f0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Flow-MER Fish Length Weight",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "flow-mer-fish-length-weight",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/67cda784-6c90-4b5e-a0d2-4bd20ccb9aae/resource/c34d1770-6b06-4200-9f69-b02c107e02ae/download/flow-mer_fish_length_weight_2014_2023.csv",
+    "license": "Creative Commons Attribution Share Alike 4.0 International",
+    "modified": "2024-10-03T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "c34d1770-6b06-4200-9f69-b02c107e02ae",
+    "resourceName": "Flow-MER Fish Length Weight 2014-2023",
+    "resourceUrl": "https://data.gov.au/data/dataset/67cda784-6c90-4b5e-a0d2-4bd20ccb9aae/resource/c34d1770-6b06-4200-9f69-b02c107e02ae/download/flow-mer_fish_length_weight_2014_2023.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

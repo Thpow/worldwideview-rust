@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.montgomerycountymd.gov/resource/fp9s-vfdj.json?$limit=5000"
+  },
+  "description": "This data set contains data about violations for passing a school bus with red lights flashing captured by automated enforcement (bus-arm cameras)  Update Frequency: Quarterly",
+  "format": "declarative",
+  "id": "socrata.fp9svfdj.ff55e475",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Automated School Bus Camera Violations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "intersection",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.montgomerycountymd.gov/d/fp9s-vfdj",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "fp9s-vfdj",
+    "sourceDomain": "data.montgomerycountymd.gov",
+    "updateStrategy": "poll"
+  }
+}

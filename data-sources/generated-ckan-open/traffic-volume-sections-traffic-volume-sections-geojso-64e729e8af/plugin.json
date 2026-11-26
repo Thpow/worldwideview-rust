@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.novascotia.ca/api/geospatial/vg5n-eehf?method=export&format=GeoJSON"
+  },
+  "description": "The dataset is a line geometry layer of road sections used for 2024 measuring traffic volume.",
+  "format": "declarative",
+  "id": "ckan-open.canada.64e729e8af",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Traffic Volume Sections \u2014 Traffic Volume Sections (Geojson)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "2a1c3886-fa5a-90be-30b1-1f2e62ac664d",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.novascotia.ca/api/geospatial/vg5n-eehf?method=export&format=GeoJSON",
+    "license": "Open Government Licence \u2013 Nova Scotia",
+    "modified": "2026-11-11T17:02:06.887718",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "47a01c08-014b-42d8-a7aa-de4b79812b01",
+    "resourceName": "Traffic Volume Sections (Geojson)",
+    "resourceUrl": "https://data.novascotia.ca/api/geospatial/vg5n-eehf?method=export&format=GeoJSON",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

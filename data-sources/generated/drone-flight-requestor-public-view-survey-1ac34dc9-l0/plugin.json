@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/NqY8dnPSEdMJhuRw/arcgis/rest/services/Drone_Flight_Requestor_Public_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'Drone Flight Requestor Public View'. Request a drone flight for aerial imagery, stills, or video for your project. Contact GIS@dublin.oh.us with any questions. This view is for sharing with the public or contractors such as on Open Data",
+  "format": "declarative",
+  "id": "arcgis.1ac34dc9d66a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Drone Flight Requestor Public View \u2014 survey",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1ac34dc9d66a46988ba05a6525f4c5e6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1ac34dc9d66a46988ba05a6525f4c5e6",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1743685031000,
+    "numViews": 5803,
+    "owner": "DublinOhio",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/NqY8dnPSEdMJhuRw/arcgis/rest/services/Drone_Flight_Requestor_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

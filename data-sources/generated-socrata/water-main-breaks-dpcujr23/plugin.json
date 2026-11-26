@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.calgary.ca/resource/dpcu-jr23.json?$limit=5000"
+  },
+  "description": "Main breaks happen year-round. There are many contributing factors including: Pipe Age, Pipe Material and Soil Conditions, and Temperature. See <a href=\"http://www.calgary.ca/UEP/Water/Pages/construction-projects/Water-main-repairs-and-maintenance/water-outages.aspx\">Water outages and main breaks</a> for more information.",
+  "format": "declarative",
+  "id": "socrata.dpcujr23.2168ca50",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Water Main Breaks",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "water main",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.calgary.ca/d/dpcu-jr23",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "dpcu-jr23",
+    "sourceDomain": "data.calgary.ca",
+    "updateStrategy": "poll"
+  }
+}

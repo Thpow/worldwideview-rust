@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/stationnement-sur-voie-publique-secteurs-residentiels/exports/json?limit=5000"
+  },
+  "description": " Le stationnement r\u00e9sidentiel facilite le stationnement des r\u00e9sidents Parisiens pr\u00e8s de leur domicile et les incite \u00e0 utiliser d\u2019autres moyens de transport \u00e0 Paris. Pour en savoir plus sur le stationnement r\u00e9sidentiel : paris.fr Cartographie des Zones de stationnement r\u00e9sidentiel Donn\u00e9es juin 2023. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "nom": "nom",
+      "st_area_shape": "st_area_shape",
+      "st_perimeter_shape": "st_perimeter_shape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationnementsurvoiepubliquesecteurs.39f947d4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stationnement sur voie publique - Zones de stationnement r\u00e9sidentiel",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stationnement-sur-voie-publique-secteurs-residentiels",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/stationnement-sur-voie-publique-secteurs-residentiels/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

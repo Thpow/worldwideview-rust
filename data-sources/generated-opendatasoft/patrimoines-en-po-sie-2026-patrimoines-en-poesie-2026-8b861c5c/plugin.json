@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/patrimoines-en-poesie-2026/exports/json?limit=5000"
+  },
+  "description": " Pour la 11e ann\u00e9e d'affil\u00e9e, les enfants de 8 \u00e0 12 ans sont invit\u00e9s, du 19 septembre au 11 d\u00e9cembre 2026, \u00e0 raconter ou \u00e0 d\u00e9crire en po\u00e9sie leur monument ou \u0153uvre d'art pr\u00e9f\u00e9r\u00e9 francilien. Un \u00e9v\u00e9nement r\u00e9gional organis\u00e9 en partenariat avec la Direction r\u00e9gionale des affaires culturelles (Drac) d'\u00cele-de-France. De nombreux lots exceptionnels r\u00e9compensent les gagnants : entr\u00e9es au mus\u00e9e, ch\u00e8ques-culture, abonnements aux magazines partenaires du concours. Le jeu-concours propose 2 modes de participation : dans le cadre familial ou dans le cadre d'un atelier d'\u00e9criture dont le pr\u00e9sent jeu de donn\u00e9es donne les informations. En savoir plus sur la 11e \u00e9dition de Patrimoines en po\u00e9sie ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geolocalisation.lat",
+    "longitude": "geolocalisation.lon",
+    "properties": {
+      "categorie": "categorie",
+      "conditions": "conditions",
+      "dates": "dates",
+      "horaires": "horaires",
+      "inscription": "inscription",
+      "institution": "institution",
+      "nom": "nom",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.patrimoinesenpoesie2026.8b861c5c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Patrimoines en po\u00e9sie 2026",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "patrimoines-en-poesie-2026",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocalisation",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/patrimoines-en-poesie-2026/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

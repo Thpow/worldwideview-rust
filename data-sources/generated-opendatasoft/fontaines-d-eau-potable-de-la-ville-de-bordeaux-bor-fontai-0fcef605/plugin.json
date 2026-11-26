@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/bor_fontaines_eau_potable/exports/json?limit=5000"
+  },
+  "description": " Emplacement des fontaines \u00e0 boire de la ville de Bordeaux avec mod\u00e8le, \u00e9tat de fonctionnement et affichettes pr\u00e9sentes sur les fontaines. Comprend \u00e9galement les fontaines des cimeti\u00e8res dont certaines sont non-potables (pr\u00e9cis\u00e9 dans le mod\u00e8le de la fontaine). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_fontaine",
+    "latitude": "geom.lat",
+    "longitude": "geom.lon",
+    "properties": {
+      "adresse": "adresse",
+      "date_dernier_controle": "date_dernier_controle",
+      "id": "id",
+      "modele_fontaine": "modele_fontaine",
+      "nom_fontaine": "nom_fontaine",
+      "nombre_robinets": "nombre_robinets",
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.borfontaineseaupotable.0fcef605",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Fontaines d'eau potable de la ville de Bordeaux",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bor_fontaines_eau_potable",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/bor_fontaines_eau_potable/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

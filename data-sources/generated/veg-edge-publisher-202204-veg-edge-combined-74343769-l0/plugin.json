@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/LM9GyVFsughzHdbO/arcgis/rest/services/Veg_Edge_publisher_202204/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Veg_Edge_combined' from 'Veg_Edge_publisher_202204'. Vegetation edge from various sources (satellite, aerial, drone, ground survey etc). This version is hosted from Nevis, and is the preferred data set.",
+  "format": "declarative",
+  "id": "arcgis.743437690832.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "Veg Edge publisher 202204 \u2014 Veg Edge combined",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7434376908324070b2b236daab7a9c90",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7434376908324070b2b236daab7a9c90",
+    "layerName": "Veg_Edge_combined",
+    "license": "see upstream item/service terms",
+    "modified": 1669116692000,
+    "numViews": 9489,
+    "owner": "alistair.rennie_snh",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/LM9GyVFsughzHdbO/arcgis/rest/services/Veg_Edge_publisher_202204/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

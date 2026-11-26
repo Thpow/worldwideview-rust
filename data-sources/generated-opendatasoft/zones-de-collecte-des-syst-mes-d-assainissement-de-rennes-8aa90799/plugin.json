@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/zonages_assainissement/exports/json?limit=5000"
+  },
+  "description": "Cette couche repr\u00e9sente la zone de collecte du r\u00e9seau de canalisations et ouvrages associ\u00e9s qui recueille et achemine les eaux us\u00e9es depuis la partie publique des branchements particuliers, ceux-ci compris, jusqu'au point de rejet dans la station de traitement des eaux us\u00e9es.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "id": "id",
+      "systeme_eu": "systeme_eu"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zonagesassainissement.8aa90799",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Zones de collecte des syst\u00e8mes d'assainissement de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zonages_assainissement",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/zonages_assainissement/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

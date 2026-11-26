@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/liste-des-structures-de-la-justice-france/exports/json?limit=5000"
+  },
+  "description": " Liste de l'ensemble des juridictions fran\u00e7aises g\u00e9ocod\u00e9es avec les horaires et coordonn\u00e9es. Les donn\u00e9es (France m\u00e9tropolitaine et DOM-TOM) recensent : Les juridictions type la Cour de Cassation et Conseil d\u2019Etat cours d\u2019appel et chambres d\u00e9tach\u00e9es de la Cour d\u2019appel, les tribunaux (judiciaire, commerce, administratifs, etc.) et cours d\u2019appel administratives. L'administration p\u00e9nitentiaire (\u00e9tablissements p\u00e9nitentiaires, les services d\u2019insertion et de probation et des directions inter-r\u00e9gionales des services p\u00e9nitentiaires) Les \u00e9tablissements p\u00e9nitentiaires (centres de d\u00e9tention, centres p\u00e9nitentiaires, maisons centrales, maisons d\u2019arr\u00eat et \u00e9tablissements pour mineurs) Les services d\u2019insertion et de probation Les directions interr\u00e9gionales des services p\u00e9nitentiaires Protection Judiciaires",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geolocalisation.lat",
+    "longitude": "geolocalisation.lon",
+    "properties": {
+      "address": "address",
+      "city": "city",
+      "etablishment_type": "etablishment_type",
+      "fax_number": "fax_number",
+      "name": "name",
+      "phone_number": "phone_number",
+      "postal_code": "postal_code",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedesstructuresdelajusticefrance.bd00bff2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Liste des structures de la Justice en France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-structures-de-la-justice-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocalisation",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/liste-des-structures-de-la-justice-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

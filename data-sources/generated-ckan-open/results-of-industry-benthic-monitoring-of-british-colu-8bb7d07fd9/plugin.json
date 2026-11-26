@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/7e76fdc8-c36a-491a-9afb-4f9280c929e8/attachments/benth-indust-2011-ongoing-rpt-pac-dfo-mpo-aquaculture-eng.csv"
+  },
+  "description": "Fisheries and Oceans Canada requires operators of active marine finfish aquaculture sites in British Columbia to monitor for benthic (seabed) impacts. The benthic monitoring program is designed to limit the location, area and intensity of impact created by fish farms to the seabed and to support sustainable aquaculture by maintaining healthy ecosystems. All operational sites must be monitored at peak production, when the greatest environmental impact is most likely to occur. If the thresholds outlined in Aquaculture Activities Regulations are exceeded, the site must be fallowed (left empty) until further monitoring shows the seabed has sufficiently recovered. Fisheries and Oceans Canada assesses industry reports and video data for compliance and uses the data to better understand benthic i",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.8bb7d07fd9",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Results of industry benthic monitoring of British Columbia marine finfish aquaculture sites, (canada)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "7e76fdc8-c36a-491a-9afb-4f9280c929e8",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/7e76fdc8-c36a-491a-9afb-4f9280c929e8/attachments/benth-indust-2011-ongoing-rpt-pac-dfo-mpo-aquaculture-eng.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2026-11-17T19:10:34",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "dce1c83c-af4f-39eb-89a1-cc8b1edbc505",
+    "resourceName": "Data - Results of industry benthic monitoring - English",
+    "resourceUrl": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/7e76fdc8-c36a-491a-9afb-4f9280c929e8/attachments/benth-indust-2011-ongoing-rpt-pac-dfo-mpo-aquaculture-eng.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

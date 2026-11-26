@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/trambus-lignes-planification/exports/json?limit=5000"
+  },
+  "description": "Couche d\u00e9riv\u00e9e de la couche des axes des lignes de trambus en projet et qui seront soumis \u00e0 une concertation publique. Cette couche sert \u00e0 donner une indication sur la planification des travaux sur l'espace public sur les voiries qui seront concern\u00e9es par le projet de trambus. L'attribut 'version' permet d'identifier la version des donn\u00e9es consultable. Des r\u00e9visions sont en effet possibles \u00e0 tout moment.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "li_nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "id": "id",
+      "iti_code": "iti_code",
+      "li_code": "li_code",
+      "li_nom": "li_nom",
+      "phase_livre": "phase_livre",
+      "phase_travaux": "phase_travaux",
+      "version": "version"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.trambuslignesplanification.036eaf70",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Projet trambus de Rennes M\u00e9tropole \u2014 planification des travaux des lignes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "trambus-lignes-planification",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/trambus-lignes-planification/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/p4qwkH3IF5hxHqd7/arcgis/rest/services/OilGasInfrastructure/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'COGCC CO Well Spot' from 'OilGasInfrastructure'. Oil and Gas Infrastructure",
+  "format": "declarative",
+  "id": "arcgis.9e4ceab19240.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Oil Gas Infrastructure \u2014 COGCC CO Well Spot",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9e4ceab192404f098511321b38753cc0",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9e4ceab192404f098511321b38753cc0",
+    "layerName": "COGCC CO Well Spot",
+    "license": "see upstream item/service terms",
+    "modified": 1687894805000,
+    "numViews": 18513,
+    "owner": "jshirley_TrueGrid",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/p4qwkH3IF5hxHqd7/arcgis/rest/services/OilGasInfrastructure/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

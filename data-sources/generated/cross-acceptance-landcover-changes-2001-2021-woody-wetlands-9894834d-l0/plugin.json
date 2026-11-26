@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/PsDtSYIjNsyfjwcX/arcgis/rest/services/Cross_Acceptance_Landcover_Changes_2001_2021_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Woody Wetlands' from 'Cross Acceptance Landcover Changes 2001-2021 '. Gains and losses by each landcover type from 2001 to 2021. Will be used for cross acceptance",
+  "format": "declarative",
+  "id": "arcgis.9894834dcfdb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Woody Wetlands",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9894834dcfdb4729880b9e30d634e92b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9894834dcfdb4729880b9e30d634e92b",
+    "layerName": "Woody Wetlands",
+    "license": "see upstream item/service terms",
+    "modified": 1786037467000,
+    "numViews": 15677,
+    "owner": "MonmouthNJGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/PsDtSYIjNsyfjwcX/arcgis/rest/services/Cross_Acceptance_Landcover_Changes_2001_2021_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

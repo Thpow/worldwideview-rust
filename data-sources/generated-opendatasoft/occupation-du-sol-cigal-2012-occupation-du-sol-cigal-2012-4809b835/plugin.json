@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/occupation-du-sol-cigal-2012/exports/json?limit=5000"
+  },
+  "description": " Extrait sur le territoire de l'Eurom\u00e9tropole de Strasbourg de la base de donn\u00e9es g\u00e9ographiques de l'occupation du sol CIGAL 20112012 v2. Acc\u00e8s complet \u00e0 l'OCS CIGAL 2011-2012 depuis le site geograndest.fr ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "c2011_2012",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "c2011_2012": "c2011_2012",
+      "c2012_niv1": "c2012_niv1",
+      "c2012_niv2": "c2012_niv2",
+      "id": "id",
+      "lib2012_n1": "lib2012_n1",
+      "lib2012_n2": "lib2012_n2",
+      "lib_2012": "lib_2012",
+      "surface_m2": "surface_m2"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.occupationdusolcigal2012.4809b835",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Occupation du sol - CIGAL 2012",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "occupation-du-sol-cigal-2012",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/occupation-du-sol-cigal-2012/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

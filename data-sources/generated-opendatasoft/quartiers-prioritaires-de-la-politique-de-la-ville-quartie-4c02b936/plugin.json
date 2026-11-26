@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/quartiers-prioritaires/exports/json?limit=5000"
+  },
+  "description": "P\u00e9rim\u00e8tres des quartiers prioritaires de la politique de la ville fix\u00e9 par d\u00e9cret n\u00b0 2023-1314 du 28 d\u00e9cembre 2023. Ces p\u00e9rim\u00e8tres viennent se substituer aux zones urbaines sensibles (Zus) et aux quartiers en contrat urbain de coh\u00e9sion sociale (Cucs) \u00e0 compter du 1er janvier 2015. Une actualisation est apparue au 1er janvier 2024 Description des attributs : - code_qp: code d\u2019identification du quartier prioritaire - nom_qp : nom du quartier prioritaire - commune_qp : commune(s) concern\u00e9e(s) par le quartier prioritaire - aire : surface du quartier - archive: true / false - annee_fin_valide: date de fin de validit\u00e9 des contours",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_qp",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "aire": "aire",
+      "annee_fin_valide": "annee_fin_valide",
+      "archive": "archive",
+      "code_qp": "code_qp",
+      "commune_qp": "commune_qp",
+      "gml_id": "gml_id",
+      "nom_qp": "nom_qp",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.quartiersprioritaires.4c02b936",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Quartiers prioritaires de la politique de la ville",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "quartiers-prioritaires",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/quartiers-prioritaires/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

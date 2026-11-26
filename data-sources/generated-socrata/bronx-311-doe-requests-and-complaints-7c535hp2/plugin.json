@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://bronx.lehman.cuny.edu/resource/7c53-5hp2.json?$limit=5000"
+  },
+  "description": "DOE complaints and service requests via 311 database.",
+  "format": "declarative",
+  "id": "socrata.7c535hp2.2f653df5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Bronx 311 DOE Requests And Complaints",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "school locations",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://bronx.lehman.cuny.edu/d/7c53-5hp2",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "7c53-5hp2",
+    "sourceDomain": "bronx.lehman.cuny.edu",
+    "updateStrategy": "poll"
+  }
+}

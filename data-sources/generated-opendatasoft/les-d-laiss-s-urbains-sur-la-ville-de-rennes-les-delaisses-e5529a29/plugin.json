@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/les-delaisses-urbains-sur-la-ville-de-rennes/exports/json?limit=5000"
+  },
+  "description": "Les d\u00e9laiss\u00e9s urbains sont des milieux riches en biodiversit\u00e9 qu'il est important de pr\u00e9server. Une \u00e9tude men\u00e9e par la DJB et le Conseil Local de la Biodiversit\u00e9 en 2022, a permis un premier travail sur le recensement et l'\u00e9valuation des d\u00e9laiss\u00e9s urbains pr\u00e9sents \u00e0 l'\u00e9chelle de la ville de Rennes. Cette couche localise ces habitats et renseigne leur int\u00e9r\u00eat \u00e9cologique potentiel, d\u00e9finit au regard de la diversit\u00e9 et la richesse des milieux pr\u00e9sents. Certains d\u00e9laiss\u00e9s n'ayant pas fait l'objet de prospections de terrain n'ont pas \u00e9t\u00e9 \u00e9valu\u00e9s \u00e0 ce jour (non not\u00e9s). Les champs renseign\u00e9s sont les suivants (pour tous les attributs, NULL ou NA = ind\u00e9termin\u00e9) : - fid : identifiant unique \u00e0 chaque entit\u00e9 cartographie / chaque d\u00e9laiss\u00e9 urbain - id_typo : identifiant relatif \u00e0 la typologie du d\u00e9lai",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "fonc_ant": "fonc_ant",
+      "gml_id": "gml_id",
+      "id_delaisse_urbain": "id_delaisse_urbain",
+      "id_typo": "id_typo",
+      "mutabilite": "mutabilite",
+      "plui": "plui",
+      "propriet": "propriet",
+      "typo": "typo"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lesdelaissesurbainssurlavillederenne.e5529a29",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Les d\u00e9laiss\u00e9s urbains sur la Ville de Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "les-delaisses-urbains-sur-la-ville-de-rennes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/les-delaisses-urbains-sur-la-ville-de-rennes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

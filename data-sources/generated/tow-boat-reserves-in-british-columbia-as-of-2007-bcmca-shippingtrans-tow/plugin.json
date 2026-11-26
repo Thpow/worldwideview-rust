@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/yHbO69mL1QTGCPQG/arcgis/rest/services/shippingtrans_TowBoatReserves/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'shippingtrans_TowBoatReserves' from 'Tow Boat Reserves in British Columbia as of 2007 (BCMCA)'. Tow boat reserve locations along the coast of British Columbia.",
+  "format": "declarative",
+  "id": "arcgis.bffe02215539.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Tow Boat Reserves in British Columbia as of 2007 (BCMCA) \u2014 shippingtrans Tow Boat Reserves",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bffe02215539414f95c80681364f8a5e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bffe02215539414f95c80681364f8a5e",
+    "layerName": "shippingtrans_TowBoatReserves",
+    "license": "see upstream item/service terms",
+    "modified": 1611270981000,
+    "numViews": 11224,
+    "owner": "psf_salishsea",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/yHbO69mL1QTGCPQG/arcgis/rest/services/shippingtrans_TowBoatReserves/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

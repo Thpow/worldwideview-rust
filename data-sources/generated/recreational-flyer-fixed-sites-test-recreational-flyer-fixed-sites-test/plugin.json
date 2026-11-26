@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/Test_AMA_Site_Data/FeatureServer/54/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Recreational_Flyer_Fixed_Sites_Test' from 'Recreational Flyer Fixed Sites Test '. AMA Site Test data",
+  "format": "declarative",
+  "id": "arcgis.6e445e9be1bb.l54",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Recreational Flyer Fixed Sites Test",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6e445e9be1bb43f5b1f49a082263a71b",
+    "arcgisLayerId": 54,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6e445e9be1bb43f5b1f49a082263a71b",
+    "layerName": "Recreational_Flyer_Fixed_Sites_Test",
+    "license": "see upstream item/service terms",
+    "modified": 1776773521000,
+    "numViews": 9411,
+    "owner": "AeronauticalInformationServices_FAA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/Test_AMA_Site_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

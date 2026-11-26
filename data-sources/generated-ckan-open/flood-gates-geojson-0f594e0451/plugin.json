@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.launceston.tas.gov.au/api/download/v1/items/b3a52a081f324a4ea9231b9a3fa8a032/geojson?layers=0"
+  },
+  "description": "Map notes:North Esk &amp; Tamar Flood Water Surface ProfilesFor use in Planning GeneralThese maps indicate North Esk derived flood levels from the Black Bridge to Corra Linn. The maximum flood levels below Hobblers Bridge and in the Tamar are determined by South Esk discharges into the Tamar which provide higher elevations than the North Esk discharges for the same Average Recurrence Interval (ARI).This map is primarily intended for use in planning to that end it includes:A 100 year ARI profile with current sea level conditionsA 100 year ARI profile with 800mm rise in sea levelA 200 year ARI profileDischargesHydro Consulting was commissioned to review the South Esk hydrology while the North Esk hydrology was derived by the University of New South Wales Water Research laboratory. The Table ",
+  "format": "declarative",
+  "id": "ckan-open.australia.0f594e0451",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Flood Gates \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "flood-gates",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.launceston.tas.gov.au/api/download/v1/items/b3a52a081f324a4ea9231b9a3fa8a032/geojson?layers=0",
+    "license": "Other",
+    "modified": "2026-06-25T08:33:35.726981",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "51556bf9-6a58-4394-8fff-3b21a33967a4",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://opendata.launceston.tas.gov.au/api/download/v1/items/b3a52a081f324a4ea9231b9a3fa8a032/geojson?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

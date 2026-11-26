@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/perimetres_plateformes_voiries/exports/json?limit=5000"
+  },
+  "description": "Le 1er janvier 2015, par application de la loi MAPTAM du 27 janvier 2014, Rennes M\u00e9tropole s'est vue transf\u00e9rer la comp\u00e9tence voirie exerc\u00e9e pr\u00e9c\u00e9demment par les communes. Le 1er janvier 2017, sur le fondement de la loi NOTRe du 7 ao\u00fbt 2015, la M\u00e9tropole s'est vue transf\u00e9rer la comp\u00e9tence voirie exerc\u00e9e pr\u00e9c\u00e9demment par le d\u00e9partement sur les routes d\u00e9partementales des 43 communes de la M\u00e9tropole. Cette comp\u00e9tence porte sur le domaine public de voirie et ses d\u00e9pendances. Pour assurer sa comp\u00e9tence, notamment en mati\u00e8re d'exploitation, la M\u00e9tropole s'est structur\u00e9e autour de 4 Plateformes appel\u00e9es Plateforme Rennes, Plateforme Sud, Plateforme Nord-Ouest et Plateforme Est. Cette couche d\u00e9limite les p\u00e9rim\u00e8tres d'intervention de chacune des plateformes. La couche renseigne, pour chaque p\u00e9rim\u00e8t",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "dve_plateforme": "dve_plateforme",
+      "gml_id": "gml_id",
+      "id": "id",
+      "tel_dve": "tel_dve"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.perimetresplateformesvoiries.631c92f7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tres des plateformes voirie de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "perimetres_plateformes_voiries",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/perimetres_plateformes_voiries/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

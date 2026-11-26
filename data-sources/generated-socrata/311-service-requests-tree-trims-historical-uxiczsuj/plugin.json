@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofchicago.org/resource/uxic-zsuj.json?$limit=5000"
+  },
+  "description": "As described in https://data.cityofchicago.org/stories/s/311-Dataset-Changes-12-11-2018/d7nq-5g7t, the function of this dataset was replaced by https://data.cityofchicago.org/d/v6vf-nfxy. This dataset is historical-only.\r \r All open and completed tree trim requests made to 311 since January 1, 2011. The Department of Streets and Sanitation maintains all trees growing in the public way and performs regular maintenance trimming in response to 311 requests. Crisis trimming is performed on an emergency basis in response to hazardous conditions such as broken or hanging branches. Requests that have been labeled as Duplicates are in the same geographic area and have been entered into 311\u2019s Customer Service Requests (CSR) system at around the same time as a previous request. Duplicate requests ar",
+  "format": "declarative",
+  "id": "socrata.uxiczsuj.78d3ca46",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "311 Service Requests - Tree Trims - Historical",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "311 service request",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofchicago.org/d/uxic-zsuj",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "uxic-zsuj",
+    "sourceDomain": "data.cityofchicago.org",
+    "updateStrategy": "poll"
+  }
+}

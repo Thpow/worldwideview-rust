@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/leh-monuments-et-lieux-remarquables/exports/json?limit=5000"
+  },
+  "description": " La ville du Haillan d\u00e9tient plusieurs \u00ab \u0153uvres patrimoniales \u00bb r\u00e9f\u00e9renc\u00e9es par la D RAC , principalement des b\u00e2timents et quelques tableaux, auxquels s\u2019ajoutent des points d\u2019int\u00e9r\u00eat typique de la ville qu'on retrouve dans ce fichier. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geopoint.lat",
+    "longitude": "geopoint.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "designation": "designation",
+      "type": "type",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lehmonumentsetlieuxremarquables.048a120b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Monuments et lieux remarquables du Haillan",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "leh-monuments-et-lieux-remarquables",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geopoint",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/leh-monuments-et-lieux-remarquables/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

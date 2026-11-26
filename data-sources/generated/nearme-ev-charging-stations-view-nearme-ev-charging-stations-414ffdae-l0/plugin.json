@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/o2uOINLfbzW2zEYE/arcgis/rest/services/_NearMe_EV_Charging_Stations_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer ' NearMe_EV_Charging_Stations' from ' NearMe_EV_Charging_Stations_view'. Map layer used by the Near Me tool.",
+  "format": "declarative",
+  "id": "arcgis.414ffdaee50e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "NearMe EV Charging Stations view \u2014 NearMe EV Charging Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "414ffdaee50e4f7c98954a39a61384fe",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=414ffdaee50e4f7c98954a39a61384fe",
+    "layerName": " NearMe_EV_Charging_Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1713418081000,
+    "numViews": 8494,
+    "owner": "PAEPublisher1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/o2uOINLfbzW2zEYE/arcgis/rest/services/_NearMe_EV_Charging_Stations_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

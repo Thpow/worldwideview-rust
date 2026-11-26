@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/nuage_de_points_3d_2025/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es correspond au nuage de points 3D r\u00e9alis\u00e9 au mois de mars 2025. Les m\u00e9tadonn\u00e9es sont consultables via ce lien . Les donn\u00e9es peuvent \u00eatre t\u00e9l\u00e9charg\u00e9es dans le format COPC.LAZ (Cloud Optimized Point Cloud).Les fichiers COPC.LAZ disponibles sur notre serveur peuvent aussi \u00eatre consomm\u00e9s directement, sans t\u00e9l\u00e9chargement, sous forme de flux depuis les applications compatibles. Il est possible de visualiser le nuage de points 3D dans votre navigateur internet via ce lien Le LIDAR 2025 a \u00e9t\u00e9 subventionn\u00e9 par l\u2019union europ\u00e9enne dans le cadre du fonds europ\u00e9en FEDER. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomdalle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "nomdalle": "nomdalle",
+      "url_copc": "url_copc"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.nuagedepoints3d2025.397e257a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Nuage de points 3D - Mill\u00e9sime 2025",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "nuage_de_points_3d_2025",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/nuage_de_points_3d_2025/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

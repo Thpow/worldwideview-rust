@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.transport.nsw.gov.au/data/dataset/001bd1ce-3092-4eea-861b-7f10fd9d1031/resource/db719081-ef5b-42c6-b615-720c65894900/download/school_zone_sites_20210118.csv"
+  },
+  "description": "School zones help protect children on their way to and from schools at the times and places where they are often in high numbers. The 40km/h school zones are in force on all days which are not a weekend, a public holiday or a publicly notified school holiday for government schools. The lower speed limit reduces the risk and potential severity of a crash. These are school zone timetables, and school zones operate according to the official school terms, even if the associated school does not. Note: This dataset is historical and is no longer being updated. The current school holiday calendar can be found here: https://www.nsw.gov.au/about-nsw/school-holidays",
+  "fieldMapping": {
+    "id": "site_id",
+    "latitude": "lat",
+    "longitude": "lon"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.974c479654",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "School Zone Timetables \u2014 School Zone Sites - NO Longer Updated",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "nsw-2-school-zone-timetables",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.transport.nsw.gov.au/data/dataset/001bd1ce-3092-4eea-861b-7f10fd9d1031/resource/db719081-ef5b-42c6-b615-720c65894900/download/school_zone_sites_20210118.csv",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2021-01-20T10:10:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "66437b63-9e9e-40f1-8820-0546bec66a02",
+    "resourceName": "School Zone Sites - NO LONGER UPDATED",
+    "resourceUrl": "https://opendata.transport.nsw.gov.au/data/dataset/001bd1ce-3092-4eea-861b-7f10fd9d1031/resource/db719081-ef5b-42c6-b615-720c65894900/download/school_zone_sites_20210118.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

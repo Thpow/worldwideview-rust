@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/1UvBaQ5y1ubjUPmd/arcgis/rest/services/Volcanic_Hazards/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=100"
+  },
+  "description": "ArcGIS FeatureServer layer 'Volcanic Hazards' from 'Volcanic_Hazards'. Polygons showing inundation zones for Case I, II, and III lahars on Mount Rainier, delineated by scientists at the Cascase Volcano Observatory.",
+  "format": "declarative",
+  "id": "arcgis.8fcf53b561d0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Volcanic Hazards",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.6599999999999999,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8fcf53b561d0419296ee32eea5246bb3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8fcf53b561d0419296ee32eea5246bb3",
+    "layerName": "Volcanic Hazards",
+    "license": "see upstream item/service terms",
+    "modified": 1706744835000,
+    "numViews": 13418,
+    "owner": "PCWA_OpenData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/1UvBaQ5y1ubjUPmd/arcgis/rest/services/Volcanic_Hazards/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

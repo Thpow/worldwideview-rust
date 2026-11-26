@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/zcv98lgAl8xQ04cW/arcgis/rest/services/Resource_Map_of_Saskatchewan_2024_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'provincial_boundary' from 'Resource Map of Saskatchewan 2024_WFL1'. Resource Map of Saskatchewan",
+  "format": "declarative",
+  "id": "arcgis.533dabe9ce53.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Resource Map of Saskatchewan 2024 \u2014 provincial boundary",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "533dabe9ce534c51bdbc381b7364fe97",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=533dabe9ce534c51bdbc381b7364fe97",
+    "layerName": "provincial_boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1728399076000,
+    "numViews": 17476,
+    "owner": "meganlove_ec",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/zcv98lgAl8xQ04cW/arcgis/rest/services/Resource_Map_of_Saskatchewan_2024_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

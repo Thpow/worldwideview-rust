@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "http://geoserver-123.aodn.org.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=imos%3Abgc_phytoplankton_abundance_genus_data&outputFormat=json&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "This dataset comprises the phytoplankton abundance and biovolume measurements from samples collected at the Integrated Marine Observing Systems (IMOS) National Reference Stations (NRS), Southern Ocean Time Series (SOTS) and Bonney Coast Mooring and other repeatedly sampled stations. For information on sampling and analysis methods for the NRS stations and Bonney Coast Mooring please refer to Eriksen et al. 2019. It is advised that anyone using this data should read this methodology or contact the project contact person to understand the nuances of each sampling and analysis chain. The SOTS phytoplankton data are collected and analysed as per Eriksen 2018. Data collected from the South Australian Research and Development Institute (SARDI) mooring array are collected with a Niskin bottle and",
+  "format": "declarative",
+  "id": "ckan-open.australia.764e6cf396",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "IMOS - Phytoplankton Abundance and Biovolume (reference stations) \u2014 bgc phytoplankton abundance (australia)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "imos-phytoplankton-abundance-and-biovolume-reference-stations",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://geoserver-123.aodn.org.au/geoserver/ows",
+    "license": "notspecified",
+    "modified": "2026-03-30T04:43:48.605073",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "ec8384ad-b72f-453c-98f0-fcd458d6dcf7",
+    "resourceName": "imos:bgc_phytoplankton_abundance_raw_data",
+    "resourceUrl": "http://geoserver-123.aodn.org.au/geoserver/ows",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "imos:bgc_phytoplankton_abundance_genus_data",
+    "wfsVersion": "2.0.0"
+  }
+}

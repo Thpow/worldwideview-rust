@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/w8auYAijfGK1Mydj/arcgis/rest/services/Dam_Safety_Inspections_Reference/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Nuclear Plants' from 'Dam_Safety_Inspections_Reference'. TVA Power Generation and Office Facilities",
+  "format": "declarative",
+  "id": "arcgis.ea2d1071e1bf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Dam Safety Inspections Reference \u2014 Nuclear Plants",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ea2d1071e1bf4de2a613f0328ee2c08c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ea2d1071e1bf4de2a613f0328ee2c08c",
+    "layerName": "Nuclear Plants",
+    "license": "see upstream item/service terms",
+    "modified": 1611679461000,
+    "numViews": 4842,
+    "owner": "TVA-GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/w8auYAijfGK1Mydj/arcgis/rest/services/Dam_Safety_Inspections_Reference/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

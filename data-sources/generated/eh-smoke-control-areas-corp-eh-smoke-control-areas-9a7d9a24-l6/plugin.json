@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/wdfNi1bRjans3E0y/arcgis/rest/services/EH_Smoke_Control_Areas/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CORP.EH_Smoke_Control_Areas' from 'EH_Smoke_Control_Areas'. EH_Smoke_Control_Areas",
+  "format": "declarative",
+  "id": "arcgis.9a7d9a2406cf.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "CORP.EH Smoke Control Areas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9a7d9a2406cf479e91f7c9277f659974",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9a7d9a2406cf479e91f7c9277f659974",
+    "layerName": "CORP.EH_Smoke_Control_Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1771435552000,
+    "numViews": 13052,
+    "owner": "mark.hall_SBC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/wdfNi1bRjans3E0y/arcgis/rest/services/EH_Smoke_Control_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.mo.gov/resource/a8ys-t8hd.json?$limit=5000"
+  },
+  "description": "Missouri River Water Trail Access Points",
+  "format": "declarative",
+  "id": "socrata.a8yst8hd.305c412b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Missouri River Water Trail Access Points",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "trail",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.mo.gov/d/a8ys-t8hd",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "a8ys-t8hd",
+    "sourceDomain": "data.mo.gov",
+    "updateStrategy": "poll"
+  }
+}

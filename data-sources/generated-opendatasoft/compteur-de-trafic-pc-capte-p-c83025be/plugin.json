@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/pc_capte_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Bordeaux M\u00e9tropole a install\u00e9 un r\u00e9seau de capteurs pour \u00e9valuer l'\u00e9tat de la circulation sur son territoire. Ce jeu de donn\u00e9es repr\u00e9sente par un ponctuel la g\u00e9olocalisation de ces capteurs sur la chauss\u00e9e. Il fournit une information sur l'identifiant et le type de compteurs. Il y a deux types de compteurs : des compteurs tout v\u00e9hicules reli\u00e9s au poste central du service Circulation de Bordeaux M\u00e9tropole via le syst\u00e8me \u00ab Gertrude \u00bb et des stations SIREDO qui permettent de distinguer les voitures l\u00e9g\u00e8res des poids lourds et de relever les vitesses. Pour les capteurs de type \u00ab BOUCLE \u00bb, un relev\u00e9 des donn\u00e9es \u00ab temps r\u00e9el \u00bb est disponible au pas de temps de 5 minutes. Pour les capteurs de type \u00ab SIREDO \u00bb, le syst\u00e8me d\u2019exploitation ne permet pas aujourd\u2019hui une remont\u00e9e en",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ident",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "code_commune": "code_commune",
+      "comptage_5m": "comptage_5m",
+      "gid": "gid",
+      "ident": "ident",
+      "mdate": "mdate",
+      "type": "type",
+      "zone": "zone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pccaptep.c83025be",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Compteur de trafic",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "pc_capte_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/pc_capte_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

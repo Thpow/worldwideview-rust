@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/budget-participatif-ville-de-rennes-saison-2-projets/exports/json?limit=5000"
+  },
+  "description": " Le Budget Participatif revient pour la saison 2! Dans le cadre de la charte de la d\u00e9mocratie locale, les Rennais ont d\u00e9pos\u00e9 les projets pour la ville et les quartiers, port\u00e9s par les habitants. Ce fichier recense chaque projet soumis lors de la saison 2 (2016-2017) ainsi que le nombre de votes effectu\u00e9s via la plateforme num\u00e9rique pour chacun d'eux. Pour plus d'informations sur le Budget Participatif, vous pouvez suivre le lien suivant: http://fabriquecitoyenne.rennes.fr/ Mise \u00e0 jour du 13/02/2017: Le fichier a \u00e9t\u00e9 mis \u00e0 jour suite \u00e0 la cloture de la phase de vote. Le fichier a \u00e9t\u00e9 l\u00e9g\u00e8rement restructur\u00e9 pour ne pas inclure certains champs vides/doublons. Attention : Vous pouvez visualiser les projets dans l'onglet \"carte\" mais les projets avec comme Localisation \"Projet \u00e0 l'\u00e9chelle de la",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "identifiant",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "categorie": "categorie",
+      "identifiant": "identifiant",
+      "nombre_de_votes": "nombre_de_votes",
+      "titre": "titre",
+      "total_des_votes": "total_des_votes",
+      "type_de_contenu": "type_de_contenu",
+      "type_de_profil": "type_de_profil",
+      "votes_papiers": "votes_papiers"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.budgetparticipatifvillederennessaiso.84e5a5f2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Budget Participatif - Ville de Rennes - Saison 2",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "budget-participatif-ville-de-rennes-saison-2-projets",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/budget-participatif-ville-de-rennes-saison-2-projets/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://health.data.ny.gov/resource/rkyy-fsv9.json?$limit=5000"
+  },
+  "description": "This dataset shows the school drinking water lead sampling and results information reported by each NYS public school and Boards of Cooperative Educational Services (BOCES) for Compliance Year 2016.  Public Health Law (Section 110) and New York State (NYS) Department of Health regulation (10 NYCRR 67-4) mandate that NYS public school districts and (BOCES) test drinking water for lead contamination and report the results to parents, the NYS Department of Health, NY State Education Department, and local health departments. The regulation required school districts and BOCES complete their sampling by the Fall of 2016, and test again in 2020 and at least every five years thereafter or at an earlier time as determined by the Commissioner of Health.   More information is available at the NYS Dep",
+  "format": "declarative",
+  "id": "socrata.rkyyfsv9.34745f27",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Lead Testing in School Drinking Water Sampling and Results Compliance Year 2016",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "water monitoring",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://health.data.ny.gov/d/rkyy-fsv9",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "rkyy-fsv9",
+    "sourceDomain": "health.data.ny.gov",
+    "updateStrategy": "poll"
+  }
+}

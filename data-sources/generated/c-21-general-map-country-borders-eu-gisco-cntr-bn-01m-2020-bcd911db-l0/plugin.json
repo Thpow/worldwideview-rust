@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/umLEeRUUOyVaKZSK/arcgis/rest/services/C21_General_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Country_borders_EU_GISCO.CNTR_BN_01M_2020' from 'C.21 - General Map'. C21 - Livestock units",
+  "format": "declarative",
+  "id": "arcgis.bcd911db0dd7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polyline"
+  ],
+  "name": "C.21 - General Map \u2014 Country borders EU GISCO.CNTR BN 01M 2020",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bcd911db0dd7434e9293c68577f33206",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bcd911db0dd7434e9293c68577f33206",
+    "layerName": "Country_borders_EU_GISCO.CNTR_BN_01M_2020",
+    "license": "see upstream item/service terms",
+    "modified": 1731678256000,
+    "numViews": 14450,
+    "owner": "renatamarenga1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/umLEeRUUOyVaKZSK/arcgis/rest/services/C21_General_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

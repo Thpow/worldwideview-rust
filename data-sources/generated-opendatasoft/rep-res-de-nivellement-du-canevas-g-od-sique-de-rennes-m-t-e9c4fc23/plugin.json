@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/reperes-de-nivellement-du-canevas-geodesique-de-rennes-metropole/exports/json?limit=5000"
+  },
+  "description": "Cette couche de points constitue un des \u00e9l\u00e9ments du canevas g\u00e9od\u00e9sique de Rennes M\u00e9tropole. Pour information, un canevas est un ensemble de points g\u00e9od\u00e9siques connus en position et servant d'ossature \u00e0 la r\u00e9alisation d'un lev\u00e9 topographique. Les rep\u00e8res de nivellement sont des points mat\u00e9rialis\u00e9s par un rep\u00e8re scell\u00e9 le plus souvent dans un mur (b\u00e2timent, poteau, pile de pont...) dont seule l\u2019altitude est d\u00e9termin\u00e9e avec pr\u00e9cision (le positionnement planim\u00e9trique X, Y des rep\u00e8res de cette couche est m\u00e9trique). Pr\u00e9cisions : En planim\u00e9trie, la classe de pr\u00e9cision totale applicable aux sommets de canevas est de 2 cm sur le territoire de la Ville de Rennes et de 2.5 cm sur le reste du territoire de Rennes M\u00e9tropole. En altim\u00e9trie, la classe de pr\u00e9cision relative aux r\u00e9seaux IGN et Rennes M\u00e9tro",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "altitude": "altitude",
+      "coord_x_cc48": "coord_x_cc48",
+      "coord_y_cc48": "coord_y_cc48",
+      "gml_id": "gml_id",
+      "indice": "indice",
+      "modele": "modele",
+      "objectid": "objectid",
+      "radical": "radical"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.reperesdenivellementducanevasgeodesi.e9c4fc23",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Rep\u00e8res de nivellement du canevas g\u00e9od\u00e9sique de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "reperes-de-nivellement-du-canevas-geodesique-de-rennes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/reperes-de-nivellement-du-canevas-geodesique-de-rennes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

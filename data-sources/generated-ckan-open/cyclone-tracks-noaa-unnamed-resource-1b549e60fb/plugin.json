@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.cmar.csiro.au/geoserver/becrc/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=becrc%3Abecrc_wp2_cyclone_tracks_all_list_v04r00_lines_2003_04___2007_08&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "This resource is Cylcone tracks for the periods 2003-2007, 2008-2012, 2013-2017 and 2018-2023 The International Best Track Archive for Climate Stewardship (IBTrACS) provides location and intensity for global tropical cyclones. The data span from the 1840s to present, generally providing data at 3-hour intervals. While the best track data is focused on position and intensity (maximum sustained wind speed or minimum central pressure), other parameters are provided by some agencies (e.g., radius of maximum winds, environmental pressure, radius of hurricane force winds, etc.) and are likewise provided in IBTrACS. Files are available subset by Basin or time period, where basins include: East Pacific, North Atlantic, North Indian, South Atlantic, South Indian, South Pacific, and the West Pacific",
+  "format": "declarative",
+  "id": "ckan-open.australia.1b549e60fb",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Cyclone Tracks (NOAA) \u2014 Unnamed resource",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "cyclone-tracks-noaa2",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.cmar.csiro.au/geoserver/becrc/wfs",
+    "license": "notspecified",
+    "modified": "2026-09-16T00:49:16.399575",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "4e82682c-2f75-4c89-a6f5-145d85d86a10",
+    "resourceName": "Unnamed resource",
+    "resourceUrl": "https://www.cmar.csiro.au/geoserver/becrc/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "becrc:becrc_wp2_cyclone_tracks_all_list_v04r00_lines_2003_04___2007_08",
+    "wfsVersion": "2.0.0"
+  }
+}

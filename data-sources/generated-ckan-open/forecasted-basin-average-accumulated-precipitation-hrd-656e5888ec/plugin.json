@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoportal.gov.mb.ca/api/download/v1/items/e70f5a9343024df8af680030d54d8fa4/geojson?layers=0"
+  },
+  "description": "This polygon layer shows sub-basin averages of HRDPS (High Resolution Deterministic Prediction System) precipitation. Ideal for capturing short-range (0\u201348h) high-resolution precipitation forecasts aggregated at the watershed scale. The HRDPS is a 2.5 km resolution model used for short-range, convection-permitting forecasts in Canada. This layer takes HRDPS precipitation totals and aggregates them by each sub-basin polygon, revealing how localized rain or snow could impact individual watersheds. Useful for near-term flood or flash-flood risk, as well as local water management during intense weather.",
+  "format": "declarative",
+  "id": "ckan-open.canada.656e5888ec",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Forecasted Basin-Average Accumulated Precipitation (HRDPS - 24 & 48 hrs) \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "c21cf3a8-9649-0e01-f470-47cdb0a4746d",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoportal.gov.mb.ca/api/download/v1/items/e70f5a9343024df8af680030d54d8fa4/geojson?layers=0",
+    "license": "OpenMB Information and Data Use License",
+    "modified": "2026-04-01T20:02:32.494242",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "74280dab-c675-4141-a024-fc0abe76adfb",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://geoportal.gov.mb.ca/api/download/v1/items/e70f5a9343024df8af680030d54d8fa4/geojson?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

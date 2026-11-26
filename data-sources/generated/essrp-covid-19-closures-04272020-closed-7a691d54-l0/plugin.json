@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/f7OwBgqAiLjK3YHc/arcgis/rest/services/ESSRP_Covid_19_Closures_04272020/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Closed' from 'ESSRP_Covid_19_Closures_04272020'. Developed recreation site closures related to the Covid-19 outbreak. ",
+  "format": "declarative",
+  "id": "arcgis.7a691d540c5f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Closed",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7a691d540c5f4c44bd51296c708b5854",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7a691d540c5f4c44bd51296c708b5854",
+    "layerName": "Closed",
+    "license": "see upstream item/service terms",
+    "modified": 1732902784000,
+    "numViews": 23374,
+    "owner": "MLTPA_Archive",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/f7OwBgqAiLjK3YHc/arcgis/rest/services/ESSRP_Covid_19_Closures_04272020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

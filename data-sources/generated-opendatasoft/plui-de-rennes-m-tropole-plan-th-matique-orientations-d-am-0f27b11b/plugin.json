@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/plui-de-rennes-metropole-plan-thematique-orientations-damenagement-et-de-program/exports/json?limit=5000"
+  },
+  "description": "Ces secteurs recensent les emprises des Orientations d'Am\u00e9nagement et de Programmation communales (OAP) identifi\u00e9es au titre du Plan Local d'Urbanisme intercommunal (PLUi) de Rennes M\u00e9tropole. Les r\u00e8gles sont indiqu\u00e9es dans le r\u00e8glement graphique (cf. plans th\u00e9matiques des p\u00e9rim\u00e8tres des orientations d'am\u00e9nagement), pr\u00e9cis\u00e9es dans le r\u00e8glement litt\u00e9ral et dans le dossier des OAP (un cahier par commune) du PLUi.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "etiquette": "etiquette",
+      "etiquette_angle": "etiquette_angle",
+      "gml_id": "gml_id",
+      "semio": "semio",
+      "semio_categorie": "semio_categorie",
+      "semio_type": "semio_type",
+      "uid": "uid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pluiderennesmetropoleplanthematiqueo.0f27b11b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "PLUi de Rennes M\u00e9tropole \u2014 orientations d'am\u00e9nagement et de programmation (OAP)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plui-de-rennes-metropole-plan-thematique-orientations-damenagement-et-de-program",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/plui-de-rennes-metropole-plan-thematique-orientations-damenagement-et-de-program/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/sDAPyc2rGRn7vf9B/arcgis/rest/services/PRCPTN_3D_100Y/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PRCPTN_3D_100Y' from 'Rainfall Return Period Areas (3-Day 100-Year) '. Isohyetal map for the 3-day rainfall: 100-Year return period from SFWMD Technical Memorandum, Frequency Analysis of One and Three Day Rainfall Maxima for central and southern Florida, Paul Trimble, October 1990 (DRE-291).",
+  "format": "declarative",
+  "id": "arcgis.34d394c3f33e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Rainfall Return Period Areas (3-Day 100-Year) \u2014 Prcptn 3D 100Y",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "34d394c3f33e4b0d8424bab1948756ee",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=34d394c3f33e4b0d8424bab1948756ee",
+    "layerName": "PRCPTN_3D_100Y",
+    "license": "see upstream item/service terms",
+    "modified": 1781643744000,
+    "numViews": 16694,
+    "owner": "SFWMDOpenData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/sDAPyc2rGRn7vf9B/arcgis/rest/services/PRCPTN_3D_100Y/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

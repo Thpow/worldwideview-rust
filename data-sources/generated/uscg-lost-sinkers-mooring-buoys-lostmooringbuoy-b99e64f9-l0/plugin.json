@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/NCw7W7TLyX1lQly1/arcgis/rest/services/USCG_Lost_Sinkers_Mooring_Buoys_Tracking_VIEW_LAYER/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LostMooringBuoy' from 'USCG Lost Sinkers/Mooring Buoys'. USCG Lost Sinkers",
+  "format": "declarative",
+  "id": "arcgis.b99e64f9ee39.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "USCG Lost Sinkers/Mooring Buoys \u2014 Lost Mooring Buoy",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b99e64f9ee394b06a4c4e888b62b6824",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b99e64f9ee394b06a4c4e888b62b6824",
+    "layerName": "LostMooringBuoy",
+    "license": "see upstream item/service terms",
+    "modified": 1675278270000,
+    "numViews": 5010,
+    "owner": "JASwallowNAO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/NCw7W7TLyX1lQly1/arcgis/rest/services/USCG_Lost_Sinkers_Mooring_Buoys_Tracking_VIEW_LAYER/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

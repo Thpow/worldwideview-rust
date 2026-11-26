@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/qTQ6qYkHpxlu0G82/arcgis/rest/services/GVA_Shootings_Characteristics_WFL1/FeatureServer/267/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Shooting Injuries 2014-2024' from 'GVA Shootings Characteristics '. Time enabled shootings layers in the DC, MD, and VA region from 2014-2024. Contains: Shooting Injuries Shooting Deaths All Shootings Shootings Characteristics: DC Shootings Maryland Shootings Virginia Shootings",
+  "format": "declarative",
+  "id": "arcgis.e4abba246284.l267",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "GVA Shootings Characteristics",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e4abba246284446e910f788bae7f1ad2",
+    "arcgisLayerId": 267,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e4abba246284446e910f788bae7f1ad2",
+    "layerName": "Shooting Injuries 2014-2024",
+    "license": "see upstream item/service terms",
+    "modified": 1756427811000,
+    "numViews": 7025,
+    "owner": "jobrienQ",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/qTQ6qYkHpxlu0G82/arcgis/rest/services/GVA_Shootings_Characteristics_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

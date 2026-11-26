@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/5T5nSi527N4F7luB/arcgis/rest/services/Kenya_Sewage_line/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Kenya_sewage_line' from 'Kenya_Sewage_line'. Kenya_sewage_line",
+  "format": "declarative",
+  "id": "arcgis.a7d3de696bec.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Kenya Sewage line",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a7d3de696bec406fb03c9dcdbf25c965",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a7d3de696bec406fb03c9dcdbf25c965",
+    "layerName": "Kenya_sewage_line",
+    "license": "see upstream item/service terms",
+    "modified": 1611686693000,
+    "numViews": 5633,
+    "owner": "ravi_arch1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/5T5nSi527N4F7luB/arcgis/rest/services/Kenya_Sewage_line/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

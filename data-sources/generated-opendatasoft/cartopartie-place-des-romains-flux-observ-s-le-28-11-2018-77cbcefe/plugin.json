@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/place-des-romains-observations-de-flux/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es est le r\u00e9sultat d'une cartopartie organis\u00e9e le 29 novembre 2018 avec une classe de 3e du coll\u00e8ge Twinger \u00e0 Koenigshoffen concernant l'observation des flux de personnes aux heures d'ouvertures des \u00e9coles \u00e9l\u00e9mentaires et maternelles. La cartopartie organis\u00e9e s'inscrit dans deux programmes compl\u00e9mentaires : - le r\u00e9am\u00e9nagement de la place des Romains - le programme p\u00e9dagogique de 3e sur les flux Sept points d'observation ont \u00e9t\u00e9 mis en place pour compter les flux entrants et sortants de deux carrefours de la place des Romains. Douze coll\u00e9giens ont particip\u00e9 \u00e0 cette cartopartie. La collecte terrain a \u00e9t\u00e9 r\u00e9alis\u00e9e avec des documents papier puis une phase de num\u00e9risation s'est d\u00e9roul\u00e9e en classe avec le logiciel de cartographie QGIS. Les premi\u00e8res exploitations des donn\u00e9es ont ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "deplacemt": "deplacemt",
+      "hhmm_fin": "hhmm_fin",
+      "hhmm_ini": "hhmm_ini",
+      "id": "id",
+      "mode": "mode",
+      "nb_adulte": "nb_adulte",
+      "nb_enfant": "nb_enfant",
+      "tr_horaire": "tr_horaire"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.placedesromainsobservationsdeflux.77cbcefe",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cartopartie - Place des Romains - Flux observ\u00e9s le 28/11/2018 entre 8h00 et 8h55",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "place-des-romains-observations-de-flux",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/place-des-romains-observations-de-flux/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

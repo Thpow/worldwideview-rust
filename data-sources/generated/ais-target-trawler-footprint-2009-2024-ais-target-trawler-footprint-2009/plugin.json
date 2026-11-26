@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/eSXoLiqNRkXxg5Am/arcgis/rest/services/AIS_Target_Trawler_Footprint_2009__2024/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AIS Target Trawler Footprint 2009_2024' from 'AIS Target Trawler Footprint 2009 _2024'. With the raw AIS point data integrated into GIS and clipped to the AOI, I then created line data showing the paths of each vessel over time. These lines were drawn using the date and time of each point and were separated based on vessel. The line data also carried forward the information from each point including navigational status code and speed ",
+  "format": "declarative",
+  "id": "arcgis.f95b2c70c55b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "AIS Target Trawler Footprint 2009 2024",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f95b2c70c55b4a588e85148d7e7737e2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f95b2c70c55b4a588e85148d7e7737e2",
+    "layerName": "AIS Target Trawler Footprint 2009_2024",
+    "license": "see upstream item/service terms",
+    "modified": 1742342010000,
+    "numViews": 11229,
+    "owner": "pacific_wild",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/eSXoLiqNRkXxg5Am/arcgis/rest/services/AIS_Target_Trawler_Footprint_2009__2024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/qnjIrwR8z5Izc0ij/arcgis/rest/services/MTFirePerimeters1886_2025/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MTFirePerimeters1886_2025' from 'Montana Wildfires 1886-2025'. This dataset provides detailed wildfire perimeter polygons for Montana from 1886 to 2025.",
+  "format": "declarative",
+  "id": "arcgis.6aa1a42d6348.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Montana Wildfires 1886-2025 \u2014 MT Fire Perimeters1886 2025",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6aa1a42d634848e780e11ded394737eb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6aa1a42d634848e780e11ded394737eb",
+    "layerName": "MTFirePerimeters1886_2025",
+    "license": "see upstream item/service terms",
+    "modified": 1791570228000,
+    "numViews": 18062,
+    "owner": "CL1030@mt.gov_montana",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/qnjIrwR8z5Izc0ij/arcgis/rest/services/MTFirePerimeters1886_2025/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

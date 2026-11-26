@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/etat-du-trafic-en-temps-reel/exports/json?limit=5000"
+  },
+  "description": " Etat du trafic en temps r\u00e9el. Donn\u00e9es fournies \u00e0 Rennes M\u00e9tropole par la soci\u00e9t\u00e9 Autoroutes Trafic. Ces donn\u00e9es ont un \"d\u00e9lai\" de 3 minutes, il est donc normal qu'\u00e0 15h30, la donn\u00e9e la plus r\u00e9cente indique 15h27. Ce jeu de donn\u00e9es a \u00e9t\u00e9 li\u00e9 \u00e0 une couche sp\u00e9cifique du RVA pour faciliter la r\u00e9utilisation: https://data.rennesmetropole.fr/explore/dataset/troncons-de-voies-support-pour-les-donnees-de-trafic-routier-temps-reel/information/ Si vous le souhaitez, vous pouvez directement acc\u00e9der \u00e0 l'API DKAN et faire la jointure vous m\u00eame. http://dkan.autoroutes-trafic.fr/?q=dataset/donn%C... Si vous vous retrouvez dans le cas d'un usage sp\u00e9cifique et avez besoin d'un quota d'API suppl\u00e9mentaire, contactez nous via le formulaire ou le forum. Description des champs. datetime : l\u2019horodate de l\u2019inform",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "denomination",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "averagevehiclespeed": "averagevehiclespeed",
+      "datetime": "datetime",
+      "gml_id": "gml_id",
+      "predefinedlocationreference": "predefinedlocationreference",
+      "trafficstatus": "trafficstatus",
+      "traveltime": "traveltime",
+      "traveltimereliability": "traveltimereliability",
+      "vehicleprobemeasurement": "vehicleprobemeasurement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.etatdutraficentempsreel.b8a0de6a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Etat du trafic en temps r\u00e9el (data.rennesmetropole.fr)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "etat-du-trafic-en-temps-reel",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/etat-du-trafic-en-temps-reel/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

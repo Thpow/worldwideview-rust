@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/GKny40YX8LUCGYz6/arcgis/rest/services/Cobertura_ecosistemas_Colombia/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Playas' from 'Cobertura ecosistemas Colombia'.",
+  "format": "declarative",
+  "id": "arcgis.c81925e89315.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Cobertura ecosistemas Colombia \u2014 Playas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c81925e89315428282d530248b59ec45",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c81925e89315428282d530248b59ec45",
+    "layerName": "Playas",
+    "license": "see upstream item/service terms",
+    "modified": 1507232934000,
+    "numViews": 16586,
+    "owner": "siam_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/GKny40YX8LUCGYz6/arcgis/rest/services/Cobertura_ecosistemas_Colombia/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

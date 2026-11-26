@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/arcgis/rest/services/CT_Buildings/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CT_Buildings_2023_Merged' from '2023 Connecticut Buildings'. This data set has all the 2d building footprints within the State of Connecticut, greater than 100 square feet in size. This data set is derived from the 2023 Lidar capture and was created by automated methods only, and not visually rendered. Consequently, some limited systematic errors occur where trees overhang buildings or when buildings are adj",
+  "format": "declarative",
+  "id": "arcgis.1fc1468133cc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "2023 Connecticut Buildings \u2014 CT Buildings 2023 Merged",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1fc1468133cc4080a9cd8d64c49c8b2d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1fc1468133cc4080a9cd8d64c49c8b2d",
+    "layerName": "CT_Buildings_2023_Merged",
+    "license": "see upstream item/service terms",
+    "modified": 1769533217000,
+    "numViews": 10713,
+    "owner": "ctgisoffice",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/arcgis/rest/services/CT_Buildings/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.novascotia.ca/api/views/3bbm-drnh/rows.csv?accessType=DOWNLOAD"
+  },
+  "description": "Nova Scotia provincial ambient air quality monitoring stations, including locations and other attributes.",
+  "fieldMapping": {
+    "id": "id",
+    "label": "STATION_NAME",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.d3b4e770ac",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Nova Scotia Provincial Ambient Air Quality Monitoring Stations \u2014 Nova Scotia Provincial Ambient (canada)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "5d535c5b-d191-31cd-60cd-5cd466570b25",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.novascotia.ca/api/views/3bbm-drnh/rows.csv?accessType=DOWNLOAD",
+    "license": "Open Government Licence \u2013 Nova Scotia",
+    "modified": "2026-11-11T17:33:33.696595",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "c7db8ab1-a2bc-4106-a345-2a2c1992fb79",
+    "resourceName": "Nova Scotia Provincial Ambient Air Quality Monitoring Stations (CSV)",
+    "resourceUrl": "https://data.novascotia.ca/api/views/3bbm-drnh/rows.csv?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

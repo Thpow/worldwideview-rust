@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/stationnement-velo/exports/json?limit=5000"
+  },
+  "description": " \u00ab Connaissance exhaustive du patrimoine des stationnements pour v\u00e9los, avec ses caract\u00e9ristiques techniques. L\u2019objectif est de pouvoir prescrire le d\u00e9veloppement de l\u2019offre et d\u2019entretenir ce patrimoine, \u00e0 partir d\u2019une information fiable sur l\u2019existant. Ces donn\u00e9es g\u00e9o-localisent les stationnements \u00e0 v\u00e9los g\u00e9r\u00e9s par le Service des Voies publiques de l\u2019Eurom\u00e9tropole, \u00e0 savoir les arceaux \u00e0 v\u00e9los et les ranges-v\u00e9los, avec une fiabilit\u00e9 de 90%. Les attributs d\u00e9crivent le mod\u00e8le d'arceau (carr\u00e9, cintr\u00e9, range v\u00e9lo, attache v\u00e9lo-cargo, autre), le nombre d\u2019arceaux ainsi que la pr\u00e9sence ou non d'un abri. L'attribut \"nombre\" s'entend au sens strict (patrimonial). Ci-dessous la cl\u00e9 de conversion nombre d'arceaux / nombre de places suivant le type de patrimoine : \u2022 pour les arceaux cintr\u00e9s et carr\u00e9",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "id_arceau",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "abri_velo": "abri_velo",
+      "id_arceau": "id_arceau",
+      "id_sous_troncon": "id_sous_troncon",
+      "nb_arceau": "nb_arceau",
+      "type_arceau": "type_arceau"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationnementvelo.c18bc84f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Stationnement v\u00e9lo",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stationnement-velo",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/stationnement-velo/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/Uu1wlLJm6JsjupGL/arcgis/rest/services/CWW_Water_Meters/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WaterMeters' from 'CWW_Water_Meters'. Water Meters",
+  "format": "declarative",
+  "id": "arcgis.32a60f186edd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "CWW Water Meters",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "32a60f186edd4cb8adc970849ca5066a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=32a60f186edd4cb8adc970849ca5066a",
+    "layerName": "WaterMeters",
+    "license": "see upstream item/service terms",
+    "modified": 1789742091000,
+    "numViews": 10654,
+    "owner": "CabotWaterworks",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/Uu1wlLJm6JsjupGL/arcgis/rest/services/CWW_Water_Meters/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

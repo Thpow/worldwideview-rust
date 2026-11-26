@@ -1,0 +1,44 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "georss",
+    "headers": {
+      "User-Agent": "WorldWideView-Rust/0.1"
+    },
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://volcano.si.edu/news/WeeklyVolcanoRSS.xml"
+  },
+  "description": "Weekly volcanic unrest and eruption reports with coordinates from the Smithsonian Global Volcanism Program and USGS.",
+  "format": "declarative",
+  "id": "earth.smithsonian-volcanic-activity",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster"
+  ],
+  "name": "Smithsonian Weekly Volcanic Activity",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://volcano.si.edu/reports_weekly.cfm",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

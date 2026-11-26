@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/feUM6sTOP0Mfde8s/arcgis/rest/services/TieredEvacuationZones_public_cc5c27257dc340958f4493abbc54bfc5/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TieredEvacuationZones' from 'TieredEvacuationZones_public_cc5c27257dc340958f4493abbc54bfc5'.",
+  "format": "declarative",
+  "id": "arcgis.324f1125be93.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Tiered Evacuation Zones (tsjohnson CCBOC)",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "324f1125be9348aa810ec47262e51b52",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=324f1125be9348aa810ec47262e51b52",
+    "layerName": "TieredEvacuationZones",
+    "license": "see upstream item/service terms",
+    "modified": 1733500706000,
+    "numViews": 9190,
+    "owner": "tsjohnson_CCBOC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/feUM6sTOP0Mfde8s/arcgis/rest/services/TieredEvacuationZones_public_cc5c27257dc340958f4493abbc54bfc5/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

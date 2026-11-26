@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/mithra_antennes/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es contient les antennes relais de t\u00e9l\u00e9phonie mobile des 4 op\u00e9rateurs existants (Orange, SFR, Bouygues T\u00e9l\u00e9com et Free Mobile) pr\u00e9sentes sur le territoire des communes signataires de la charte relative \u00e0 l\u2019implantation des antennes relais de t\u00e9l\u00e9phonie mobile sur le territoire de l\u2019Eurom\u00e9tropole. Le dernier dossier d\u2019information mairie (DIM) transmis par l\u2019op\u00e9rateur \u00e0 la commune concern\u00e9e est consultable pour chaque antenne. A noter: Ce jeu de donn\u00e9es est en cours de constitution et ses informations doivent \u00eatre ponctuellement compl\u00e9t\u00e9es pour \u00eatre exhaustives. \u00c0 partir du 7 mars prochain, les donn\u00e9es des communes signataires de la charte viendront progressivement l\u2019alimenter. \u00c0 terme une carte des zones d\u2019exposition aux ondes \u00e9lectromagn\u00e9tiques viendra compl\u00e9ter cette th\u00e9ma",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "operator_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "antenna_name": "antenna_name",
+      "fichier_pdf": "fichier_pdf",
+      "operator_name": "operator_name",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.mithraantennes.73f18267",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Antennes relais et dossiers d'information mairie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "mithra_antennes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/mithra_antennes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

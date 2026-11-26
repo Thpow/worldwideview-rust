@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gnb.socrata.com/api/views/g5mi-vbhg/rows.csv?accessType=DOWNLOAD"
+  },
+  "description": "Locations of sampling stations for stationary moorings deployed as part of the New Brunswick Coastal Monitoring Program. The moorings record high-resolution temperature, dissolved oxygen, salinity, and pH data at various depths, typically for several months. For more information on CMAR and the Coastal Monitoring Program go to: https://cmar.ca/coastal-monitoring-program/Usage Considerations This dataset is complementary to the New Brunswick Coastal Monitoring Program region datasets available on the Open Data Portal. It indicates the approximate location of stations with data available for download from the portal. Station coordinates are approximate because exact deployment coordinates change each time an installation is serviced. For exact deployment locations, see the corresponding regi",
+  "fieldMapping": {
+    "id": "id",
+    "label": "Station",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.e5bcd9026c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "New Brunswick Water Quality Data \u2014 Station Locations (CSV)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "6b18b648-8d52-3cfc-22a7-8f72936a953c",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gnb.socrata.com/api/views/g5mi-vbhg/rows.csv?accessType=DOWNLOAD",
+    "license": "Open Government Licence - New Brunswick",
+    "modified": "2026-10-07T14:01:19.034476",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "be55216c-3264-4069-a4a7-9c7be6bf300e",
+    "resourceName": "New Brunswick Water Quality Data: Station Locations (CSV)",
+    "resourceUrl": "https://gnb.socrata.com/api/views/g5mi-vbhg/rows.csv?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

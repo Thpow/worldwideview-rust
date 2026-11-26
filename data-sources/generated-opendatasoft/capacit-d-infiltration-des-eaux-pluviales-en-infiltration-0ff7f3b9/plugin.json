@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/en_infiltration_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es permet d'\u00e9tablir une cartographie multicrit\u00e8re des zones o\u00f9 l\u2019infiltration, le stockage, et la valorisation des eaux pluviales peuvent \u00eatre physiquement mises en place \u00e0 une \u00e9chelle op\u00e9rationnelle sur le territoire de Bordeaux M\u00e9tropole. Ce jeu de donn\u00e9es fournit un socle robuste de param\u00e8tres majeurs pour la caract\u00e9risation physique du territoire: la perm\u00e9abilit\u00e9 moyenne, l'IDPR, l'\u00e9paisseur de la zone non satur\u00e9e, le coefficient d'emmagasinement des nappes libres, l'\u00e9paisseur de l'aquif\u00e8re et la pente moyenne sur un maillage de carreaux de 100m x 100m sur le territoire m\u00e9tropolitain. Enfin, ce jeu de donn\u00e9es surfacique r\u00e9sulte d'une extrapolation de donn\u00e9es ponctuelles. Il donne \u00e0 voir les grandes tendances des facteurs d'infiltration \u00e0 l'\u00e9chelle de",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gid": "gid",
+      "libelle": "libelle",
+      "litho_dominante": "litho_dominante",
+      "nbre_mesure": "nbre_mesure",
+      "permea_max": "permea_max",
+      "permea_min": "permea_min",
+      "permea_moy": "permea_moy",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.eninfiltrations.0ff7f3b9",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Capacit\u00e9 d'infiltration des eaux pluviales",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "en_infiltration_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/en_infiltration_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

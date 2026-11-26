@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.geelongdataexchange.com.au/api/v2/catalog/datasets/trees-removed/exports/geojson"
+  },
+  "description": "This dataset provides a list of trees which were removed by Council. Data in this dashboard can be visualised on the Urban Forestry dashboard, which also highlights the number of trees planted by the Council.",
+  "format": "declarative",
+  "id": "ckan-open.australia.c0bc8db7e6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Trees removed \u2014 Trees removed Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "trees-removed",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.geelongdataexchange.com.au/api/v2/catalog/datasets/trees-removed",
+    "license": "Other (Open)",
+    "modified": "2025-01-27T19:40:05.419197",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "60498c7b-31eb-514f-b4c7-1f32c127b349",
+    "resourceName": "Trees removed GEOJSON",
+    "resourceUrl": "https://www.geelongdataexchange.com.au/api/v2/catalog/datasets/trees-removed/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

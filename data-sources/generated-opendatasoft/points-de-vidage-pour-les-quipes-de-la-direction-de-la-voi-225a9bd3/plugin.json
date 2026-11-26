@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/point_vidage_dvpf/exports/json?limit=5000"
+  },
+  "description": "Cette couche de points permet de localiser les bennes de vidage utilis\u00e9es par les \u00e9quipes de la Direction de la Voirie Propret\u00e9 et F\u00eates charg\u00e9es de la propret\u00e9 des voies publiques. Ces bennes sont souvent accessibles par un quai de d\u00e9chargement. Elles ne sont pas accessibles au grand public.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "gml_id": "gml_id",
+      "id_point_vidage": "id_point_vidage",
+      "site": "site",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pointvidagedvpf.225a9bd3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Points de vidage pour les \u00e9quipes de la Direction de la Voirie en charge de la propret\u00e9 des",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "point_vidage_dvpf",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/point_vidage_dvpf/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/FS7YxIXpWoaR2sAe/arcgis/rest/services/Dummy_Addresses/FeatureServer/21/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Dummy Addresses' from 'Dummy Addresses'. A point feature layer depicting the spatial location of dummy addresses in and around the City of Oxford, Ohio, USA. Dummy addresses can include those assigned for cell poles, utility poles, traffic signals, EV charging stations, general site locations, or other features not related to a specific building, unit, or property.",
+  "format": "declarative",
+  "id": "arcgis.912468786044.l21",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Dummy Addresses",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9124687860444d018d6d0b0559c18a7a",
+    "arcgisLayerId": 21,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9124687860444d018d6d0b0559c18a7a",
+    "layerName": "Dummy Addresses",
+    "license": "see upstream item/service terms",
+    "modified": 1781815545000,
+    "numViews": 16408,
+    "owner": "zmoore@cityofoxford.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/FS7YxIXpWoaR2sAe/arcgis/rest/services/Dummy_Addresses/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/gyy0H6zBnh9CbWoj/arcgis/rest/services/Aspen_Acres_Susceptibility_v2_WFL1/FeatureServer/83/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ElecSubstation' from 'Aspen Acres Susceptibility_v2_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.8d1858862442.l83",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Aspen Acres Susceptibility \u2014 Elec Substation",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8d1858862442497db394174180515ca0",
+    "arcgisLayerId": 83,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8d1858862442497db394174180515ca0",
+    "layerName": "ElecSubstation",
+    "license": "see upstream item/service terms",
+    "modified": 1786126125000,
+    "numViews": 8807,
+    "owner": "bskaflen@olsson.com_olsson",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/gyy0H6zBnh9CbWoj/arcgis/rest/services/Aspen_Acres_Susceptibility_v2_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

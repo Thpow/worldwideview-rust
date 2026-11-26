@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.novascotia.ca/api/geospatial/i9ee-9hct?method=export&format=GeoJSON"
+  },
+  "description": "Station locations for moorings deployed as part of the Centre for Marine Applied Research's (CMAR) Coastal Monitoring Program. The moorings record high-resolution temperature, dissolved oxygen, and intermittent salinity data at various depths, typically for several months. The dataset for each county is available at https://data.novascotia.ca/browse?Detailed-Metadata_Department=Fisheries+and+Aquaculture&tags=coastal+monitoring+program For more information on CMAR and the Coastal Monitoring Program go to: https://cmar.ca/coastal-monitoring-program/",
+  "format": "declarative",
+  "id": "ckan-open.canada.c2606caef5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Surface Water Quality Monitoring Network Station Locations (",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "b8251db8-e219-4f93-1326-00af3ef9e4e9",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.novascotia.ca/api/geospatial/i9ee-9hct?method=export&format=GeoJSON",
+    "license": "Open Government Licence \u2013 Nova Scotia",
+    "modified": "2026-11-18T17:31:57.850402",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "9c4ec524-4fe2-4060-b138-af617c92f77a",
+    "resourceName": "Surface Water Quality Monitoring Network Station Locations (Geojson)",
+    "resourceUrl": "https://data.novascotia.ca/api/geospatial/i9ee-9hct?method=export&format=GeoJSON",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

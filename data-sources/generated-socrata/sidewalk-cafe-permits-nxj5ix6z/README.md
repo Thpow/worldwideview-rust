@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.cityofchicago.org/d/nxj5-ix6z
 - Portal domain: `data.cityofchicago.org`
 - Resource ID: `nxj5-ix6z`
-- Discovery term: `business license`
+- Discovery term: `sidewalk`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

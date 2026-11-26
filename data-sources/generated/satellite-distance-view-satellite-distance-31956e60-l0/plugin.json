@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/hRUr1F8lE8Jq2uJo/arcgis/rest/services/Satellite_Distance_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Satellite Distance' from 'Satellite_Distance_view'. Satellite Distance",
+  "format": "declarative",
+  "id": "arcgis.31956e600ddf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polyline"
+  ],
+  "name": "Satellite Distance view \u2014 Satellite Distance",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "31956e600ddf43199b4e897e36feccb3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=31956e600ddf43199b4e897e36feccb3",
+    "layerName": "Satellite Distance",
+    "license": "see upstream item/service terms",
+    "modified": 1643132596000,
+    "numViews": 19180,
+    "owner": "johnfry10",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/hRUr1F8lE8Jq2uJo/arcgis/rest/services/Satellite_Distance_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/7XOSGW3VgfWJK7Ia/arcgis/rest/services/Charlotte_Harbor_CRA_Boundaries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Charlotte_Harbor_CRA_Boundaries' from 'Charlotte Harbor CRA Boundaries'. The boundary and regulations for the Charlotte Harbor Community Redevelopment Area were established by the Charlotte County Board of County Commissioners as set forth in Resolution NO. 92-251 and 92-252.",
+  "format": "declarative",
+  "id": "arcgis.af36de85919c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Charlotte Harbor CRA Boundaries",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "af36de85919c4025b4e9382f03074770",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=af36de85919c4025b4e9382f03074770",
+    "layerName": "Charlotte_Harbor_CRA_Boundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1748615539000,
+    "numViews": 24614,
+    "owner": "jordan.ray@charlottecountyfl.gov_CCBOCC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/7XOSGW3VgfWJK7Ia/arcgis/rest/services/Charlotte_Harbor_CRA_Boundaries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

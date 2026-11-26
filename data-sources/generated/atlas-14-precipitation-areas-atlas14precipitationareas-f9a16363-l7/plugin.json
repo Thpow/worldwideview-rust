@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Atlas14PrecipitationAreas/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Atlas14PrecipitationAreas' from 'Atlas 14 Precipitation Areas'. The National Oceanic and Atmospheric Administration (NOAA) hosts a collection of precipitation frequency and intensity studies know as Atlas 14 (A14). The most...",
+  "format": "declarative",
+  "id": "arcgis.f9a163635fa9.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Atlas 14 Precipitation Areas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f9a163635fa9421d899e6382a1b1184e",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f9a163635fa9421d899e6382a1b1184e",
+    "layerName": "Atlas14PrecipitationAreas",
+    "license": "see upstream item/service terms",
+    "modified": 1786128234000,
+    "numViews": 24661,
+    "owner": "CoSAGIS_Opendata",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Atlas14PrecipitationAreas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/z5rKj2pMbYQAvHJ4/arcgis/rest/services/FoodInsecurtyByCounty/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FoodInsecurtyByCounty' from 'FoodInsecurtyByCounty'. Food insecurity estimates from MFB_FANO_Projections_March 2021_FoodInsecurity.xlsx joined to counties. ",
+  "format": "declarative",
+  "id": "arcgis.eaa2edc231dd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Food Insecurty By County",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eaa2edc231dd4bacb9441dcc6bee33aa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eaa2edc231dd4bacb9441dcc6bee33aa",
+    "layerName": "FoodInsecurtyByCounty",
+    "license": "see upstream item/service terms",
+    "modified": 1621717930000,
+    "numViews": 5602,
+    "owner": "Hawk2.0",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/z5rKj2pMbYQAvHJ4/arcgis/rest/services/FoodInsecurtyByCounty/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

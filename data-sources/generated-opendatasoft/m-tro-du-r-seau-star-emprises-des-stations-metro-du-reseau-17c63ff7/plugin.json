@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/metro-du-reseau-star-emprises-des-stations/exports/json?limit=5000"
+  },
+  "description": "Localisation des emprises des stations du m\u00e9tro du r\u00e9seau de transport en commun de l'agglom\u00e9ration rennaise. Ces polygones permettent de conna\u00eetre de fa\u00e7on approximative les emprises des stations du m\u00e9tro dans le milieu urbain. Les limites trac\u00e9es sont celles de la projection des ouvrages g\u00e9nie civil enterr\u00e9s pour les stations souterraines et celles des ouvrages de g\u00e9nie civil a\u00e9riens pour les stations a\u00e9riennes. Ces limites peuvent donc ne pas correspondre au b\u00e2timent visible de la surface. Les donn\u00e9es de la ligne b ont \u00e9t\u00e9 fournies par la SEMTCAR au 12/07/2012. Cette date correspond \u00e0 la d\u00e9lib\u00e9ration C12.253 du Conseil d'agglom\u00e9ration pour clore la phase d'enqu\u00eate publique. Il s'agissait de donn\u00e9es de projet. Ces donn\u00e9es ne peuvent en aucun cas \u00eatre utilis\u00e9es dans le cadre de projets de",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "ligne": "ligne",
+      "nom": "nom",
+      "objectid": "objectid",
+      "ordre": "ordre"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.metrodureseaustaremprisesdesstations.17c63ff7",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "M\u00e9tro du r\u00e9seau STAR \u2014 emprises des stations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "metro-du-reseau-star-emprises-des-stations",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/metro-du-reseau-star-emprises-des-stations/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

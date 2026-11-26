@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/aire_jeu/exports/json?limit=5000"
+  },
+  "description": "Cette couche de donn\u00e9es repr\u00e9sente l'emprise des aires de jeux. Chaque commune de la m\u00e9tropole g\u00e8re sa donn\u00e9e sur son territoire. Le service DTIG de Rennes M\u00e9tropole en assure la gestion technique. Les informations attributaires principales concernant une aire de jeux sont : - Nombre de jeux pr\u00e9sents - Surface - Pr\u00e9sence d'une borne d'eau ou d'\u00e9clairage et si l'aire de jeux est un espace public ou non Ces donn\u00e9es sont mises \u00e0 jour par les services techniques de chaque commune via des outils mis \u00e0 leur disposition par Rennes M\u00e9tropole.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "date_maj": "date_maj",
+      "gml_id": "gml_id",
+      "id": "id",
+      "id_gestion": "id_gestion",
+      "nb_jeux": "nb_jeux",
+      "nom": "nom",
+      "surface": "surface"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.airejeu.209124b2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Aires de jeux sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aire_jeu",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/aire_jeu/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

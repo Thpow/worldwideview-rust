@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.cityofchicago.org/d/cs4s-nsna
 - Portal domain: `data.cityofchicago.org`
 - Resource ID: `cs4s-nsna`
-- Discovery term: `workforce`
+- Discovery term: `community center`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.orcities.org/resource/pehh-c2ge.json?$limit=5000"
+  },
+  "description": "This dataset focuses on housing statistics from the American Community Survey 2014.",
+  "format": "declarative",
+  "id": "socrata.pehhc2ge.18e61f20",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Housing Demographics",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "housing",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.orcities.org/d/pehh-c2ge",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "pehh-c2ge",
+    "sourceDomain": "data.orcities.org",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/cnfs/exports/json?limit=5000"
+  },
+  "description": " Cette cartographie recense les diff\u00e9rentes structures (mairies de quartier, centres socio-culturel, m\u00e9diath\u00e8ques, tiers-lieu\u2026) o\u00f9 des acteurs de la m\u00e9diation num\u00e9rique effectuent des permanences d\u2019assistance num\u00e9rique sur le territoire de la Ville et de l\u2019Eurom\u00e9tropole de Strasbourg. En compl\u00e9ment, la carte d\u2019indice de fragilit\u00e9 num\u00e9rique permet de prioriser les actions de m\u00e9diation au plus proche des besoins des usagers. Lien vers la carte d\u00e9taill\u00e9e sur la fragilit\u00e9 num\u00e9rique ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_de_la_permanence",
+    "latitude": "coord_ban.lat",
+    "longitude": "coord_ban.lon",
+    "properties": {
+      "canal_de_prise_de_rendez_vous": "canal_de_prise_de_rendez_vous",
+      "e_mail_generique": "e_mail_generique",
+      "infos_complementaires": "infos_complementaires",
+      "lundi": "lundi",
+      "mardi": "mardi",
+      "mercredi": "mercredi",
+      "structure": "structure",
+      "sur_rendez_vous_au": "sur_rendez_vous_au"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cnfs.a501145b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Permanences d'assistance num\u00e9rique",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cnfs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coord_ban",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/cnfs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

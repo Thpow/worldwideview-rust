@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/to_eqpub_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente par un ponctuel, l'emplacement des \u00e9quipements publics sur le territoire de Bordeaux M\u00e9tropole. Les \u00e9quipements publics sont r\u00e9partis en 15 th\u00e8mes : : Enseignement divers et formation, Sant\u00e9 et action sociale, Sport-loisir - Socio-\u00e9ducatif, Culture-Patrimoine, Administration, Services, S\u00e9curit\u00e9, Espace vert ou espace public urbain, D\u00e9placements, Production et transformation d'\u00e9nergie-assainissement-environnement, Cultuel, M\u00e9tropole, S\u00e9nior, Commune, Petite enfance. Ce jeu de donn\u00e9es peut \u00eatre mis en relation avec les B\u00e2timents publics via Relation b\u00e2timent et \u00e9quipement ou avec l' Emprise des \u00e9quipements publics via Relation limites et \u00e9quipement Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cat_dig": "cat_dig",
+      "geom_err": "geom_err",
+      "ident": "ident",
+      "mdate": "mdate",
+      "nom": "nom",
+      "sstheme": "sstheme",
+      "statut": "statut",
+      "theme": "theme"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.toeqpubp.01863723",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Equipement public",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "to_eqpub_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/to_eqpub_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/0uK40YtWoUkQMlYW/arcgis/rest/services/DTU_Space_Magnetometer_Stations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DTU_Space_Magnetometer_Stations' from 'Magnetic Ground Stations from DTU Space'. DTU Space is monitoring the Earths magnetic field with a network of ground stations in Greenland, Faroe Islands and Denmark. An array with 18 stations at coastal locations and one on the Ice Cap is operated in Greenland. Previously 5 stations were maintained on the Greenland Ice Cap in cooperation with Virginia Tech, USA. All stations provide full ",
+  "format": "declarative",
+  "id": "arcgis.1d0152c119a9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Magnetic Ground Stations from DTU Space \u2014 DTU Space Magnetometer Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1d0152c119a94e608f8c5f40a1c06623",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1d0152c119a94e608f8c5f40a1c06623",
+    "layerName": "DTU_Space_Magnetometer_Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1730821341000,
+    "numViews": 7683,
+    "owner": "KarlBrixZinglersen",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/0uK40YtWoUkQMlYW/arcgis/rest/services/DTU_Space_Magnetometer_Stations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.winnipeg.ca/resource/rnjd-2kp8.json?$limit=5000"
+  },
+  "description": "Information about Traffic Signal pole and pole arms. Signal Location Number is based on general point location data from the Traffic Signals Inventory \u2013 Locations.  Point data in dataset maps to the specific pole location that supports these components. This data may change periodically.",
+  "format": "declarative",
+  "id": "socrata.rnjd2kp8.adc5e7dd",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Traffic Signal Inventory - Pole and Arms Detail",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic signal",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.winnipeg.ca/d/rnjd-2kp8",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "rnjd-2kp8",
+    "sourceDomain": "data.winnipeg.ca",
+    "updateStrategy": "poll"
+  }
+}

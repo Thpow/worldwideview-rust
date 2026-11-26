@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/5T5nSi527N4F7luB/arcgis/rest/services/Kenya_POI/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'gis.osm_pois_free_1' from 'Kenya_POI'. Kenya_POI",
+  "format": "declarative",
+  "id": "arcgis.3d6691caaa3a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Kenya POI \u2014 gis.osm pois free 1",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3d6691caaa3a4409a5c67731a2c85597",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3d6691caaa3a4409a5c67731a2c85597",
+    "layerName": "gis.osm_pois_free_1",
+    "license": "see upstream item/service terms",
+    "modified": 1611686601000,
+    "numViews": 6071,
+    "owner": "ravi_arch1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/5T5nSi527N4F7luB/arcgis/rest/services/Kenya_POI/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

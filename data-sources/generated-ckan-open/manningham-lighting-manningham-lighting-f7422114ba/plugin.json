@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=63ee385f-b010-4d90-b07f-270ab6928dde&limit=5000"
+  },
+  "description": "Spatial data showing the location of Council lighting within Manningham City Council. Although all due care has been taken to ensure that this data is correct, no warranty is expressed or implied by Manningham City Council in its use.",
+  "format": "declarative",
+  "id": "ckan-open.australia.f7422114ba",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Manningham Lighting",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "manningham-lighting",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/11051838-7d3a-4a81-b31a-59fe6b7a6fee/resource/63ee385f-b010-4d90-b07f-270ab6928dde/download/manninghamlighting.csv",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2017-12-12T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "63ee385f-b010-4d90-b07f-270ab6928dde",
+    "resourceName": "Manningham Lighting",
+    "resourceUrl": "https://data.gov.au/data/dataset/11051838-7d3a-4a81-b31a-59fe6b7a6fee/resource/63ee385f-b010-4d90-b07f-270ab6928dde/download/manninghamlighting.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

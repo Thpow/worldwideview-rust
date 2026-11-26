@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/CaliforniaWildfireRiskinOilFields_WFL1/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Oil and Gas Wells in Wildfires' from 'CaliforniaWildfireRiskinOilFields_WFL1'. The map shows where California's wildfires have burned oil fields and the oil and gas wells that have had fires burn over them. Layers California Fire Perimeters For CAL FIRE, timber fires 10 acres or greater, brush fires 30 acres and greater, and grass fires 300 acres or greater are included. For the USFS, there is a 10 acre minimum for fires sinc",
+  "format": "declarative",
+  "id": "arcgis.e222465fadde.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "California Wildfire Riskin Oil Fields \u2014 Oil and Gas Wells in Wildfires",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e222465fadde417383d7d770f0576971",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e222465fadde417383d7d770f0576971",
+    "layerName": "Oil and Gas Wells in Wildfires",
+    "license": "see upstream item/service terms",
+    "modified": 1543366595000,
+    "numViews": 12830,
+    "owner": "Ferrar@FracTracker.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/CaliforniaWildfireRiskinOilFields_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

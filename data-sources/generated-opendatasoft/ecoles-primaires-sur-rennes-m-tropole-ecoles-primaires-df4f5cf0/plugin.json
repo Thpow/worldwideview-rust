@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/ecoles_primaires/exports/json?limit=5000"
+  },
+  "description": "Cette couche de donn\u00e9es localise les \u00e9coles primaires sur le territoire de Rennes M\u00e9tropole. Les langues enseign\u00e9es pour chaque \u00e9cole (anglais, breton, chinois) figurent dans cette couche uniquement pour les \u00e9coles situ\u00e9s sur le territoire de la Ville de Rennes. Les informations concernant le nombre d'\u00e9l\u00e8ves, la circonscription scolaire, la zone d'\u00e9ducation prioritaire sont des donn\u00e9es issues de la plate-forme gouvernementale data.education.gouv.fr, r\u00e9cup\u00e9r\u00e9es au mois d'octobre de chaque ann\u00e9e.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_usage",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "descriptif": "descriptif",
+      "domaine": "domaine",
+      "etat": "etat",
+      "gml_id": "gml_id",
+      "id_organisme": "id_organisme",
+      "niveau": "niveau",
+      "nom_usage": "nom_usage",
+      "type_etab": "type_etab"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ecolesprimaires.df4f5cf0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Ecoles primaires sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ecoles_primaires",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/ecoles_primaires/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

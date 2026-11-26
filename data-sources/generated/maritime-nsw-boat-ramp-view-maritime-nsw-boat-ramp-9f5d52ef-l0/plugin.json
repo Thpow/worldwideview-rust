@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/LHYr6B7cFUs40aCx/arcgis/rest/services/Maritime_NSW_Boat_Ramp_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Maritime NSW Boat Ramp' from 'Maritime NSW Boat Ramp view'. Service for Maritime NSW boat ramp open data",
+  "format": "declarative",
+  "id": "arcgis.9f5d52ef5827.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Maritime NSW Boat Ramp view \u2014 Maritime NSW Boat Ramp",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9f5d52ef58274bb0829de3cd65983567",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9f5d52ef58274bb0829de3cd65983567",
+    "layerName": "Maritime NSW Boat Ramp",
+    "license": "see upstream item/service terms",
+    "modified": 1729835390000,
+    "numViews": 18451,
+    "owner": "OpenData_Maritime",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/LHYr6B7cFUs40aCx/arcgis/rest/services/Maritime_NSW_Boat_Ramp_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

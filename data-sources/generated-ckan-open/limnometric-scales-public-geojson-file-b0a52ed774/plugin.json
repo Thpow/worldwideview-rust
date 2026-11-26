@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoegl.msp.gouv.qc.ca/apis/wss/all.fcgi?service=wfs&version=1.1.0&request=getfeature&typename=msp_echelle_limnimetrique&outputformat=geojson&srsName=epsg:4326"
+  },
+  "description": "A limnimetric scale is a ruler, usually made of enamelled steel, that resists corrosion. They are generally attached by means of anchoring to existing infrastructures (bridge, quay, concrete wall) in order to ensure their durability. During periods of flooding, they allow municipalities to monitor and follow the rise in river levels. Purpose: Locate the speed scales that have been installed on waterways in the various administrative regions of Quebec as part of the vigilance project.**This third party metadata element was translated using an automated translation tool (Amazon Translate).**",
+  "format": "declarative",
+  "id": "ckan-open.canada.b0a52ed774",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Limnometric scales (public) \u2014 GeoJSON file",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "cbc3a496-cc0f-4930-bc91-b351373110f6",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoegl.msp.gouv.qc.ca/apis/wss/all.fcgi?service=wfs&version=1.1.0&request=getfeature&typename=msp_echelle_limnimetrique&outputformat=geojson&srsName=epsg:4326",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-11-25T19:05:03.348078",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "bb0fc24d-c22d-4e04-91b7-5b0d63484efd",
+    "resourceName": "GeoJSON file",
+    "resourceUrl": "https://geoegl.msp.gouv.qc.ca/apis/wss/all.fcgi?service=wfs&version=1.1.0&request=getfeature&typename=msp_echelle_limnimetrique&outputformat=geojson&srsName=epsg:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

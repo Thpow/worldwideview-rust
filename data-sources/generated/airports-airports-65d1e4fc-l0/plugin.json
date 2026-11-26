@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Airports/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Airports' from 'Airports'. The primary purpose of the airports layer is to identify the boundary of the airport facility as well as the runways and taxiways that exist on the airport facility. This is also used to identify impervious surfaces.",
+  "format": "declarative",
+  "id": "arcgis.65d1e4fcb7ad.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Airports (FX.AuthData)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "65d1e4fcb7ad491f964cc6d18043102f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=65d1e4fcb7ad491f964cc6d18043102f",
+    "layerName": "Airports",
+    "license": "see upstream item/service terms",
+    "modified": 1782895650000,
+    "numViews": 15631,
+    "owner": "FX.AuthData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ioennV6PpG5Xodq0/arcgis/rest/services/Airports/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/8vAM7KeYw8jt7MVr/arcgis/rest/services/Land_Cover_DandO_water/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'River Centrelines' from 'Land Cover DandO water'. LAnd cover map for D&O water",
+  "format": "declarative",
+  "id": "arcgis.b77c7ef1a827.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Land Cover DandO water \u2014 River Centrelines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b77c7ef1a82740d4a596777a6eb43beb",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b77c7ef1a82740d4a596777a6eb43beb",
+    "layerName": "River Centrelines",
+    "license": "see upstream item/service terms",
+    "modified": 1595431934000,
+    "numViews": 21716,
+    "owner": "David_Morgan_FSC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/8vAM7KeYw8jt7MVr/arcgis/rest/services/Land_Cover_DandO_water/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://api.meteo.gc.ca/collections/climate-monthly/items"
+  },
+  "description": "A cross-country summary of the averages and extremes for the month, including precipitation totals, max-min temperatures, and degree days. This data is available from stations that produce daily data.",
+  "format": "declarative",
+  "id": "ckan-open.canada.fd541effe9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Monthly Climate Observation Summaries \u2014 OGC API - Features",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "b24efb37-11b6-5d03-ab19-5759f83db546",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://api.meteo.gc.ca/collections/climate-monthly/items",
+    "license": "Open Government Licence - Canada",
+    "modified": "2024-04-04T19:53:27.030128",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "9dfc71c4-92f3-4c4a-bb79-b292d0119b4b",
+    "resourceName": "OGC API - Features",
+    "resourceUrl": "https://api.meteo.gc.ca/collections/climate-monthly/items",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

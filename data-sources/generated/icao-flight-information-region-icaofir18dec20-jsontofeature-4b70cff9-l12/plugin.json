@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/62o2qANhRqripAuB/arcgis/rest/services/ICAO_Flight_Information_Region/FeatureServer/12/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ICAOFIR18DEC20_JSONToFeature' from 'ICAO Flight Information Region'. This FIR is from Dec 18, 2020 and highlights the FIRs of the world. ",
+  "format": "declarative",
+  "id": "arcgis.4b70cff99cf1.l12",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "ICAO Flight Information Region \u2014 ICAOFIR18 DEC20 JSON To Feature",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4b70cff99cf14565b6671a314c8ea6e8",
+    "arcgisLayerId": 12,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4b70cff99cf14565b6671a314c8ea6e8",
+    "layerName": "ICAOFIR18DEC20_JSONToFeature",
+    "license": "see upstream item/service terms",
+    "modified": 1677705899000,
+    "numViews": 20208,
+    "owner": "mseybert_aviation",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/62o2qANhRqripAuB/arcgis/rest/services/ICAO_Flight_Information_Region/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

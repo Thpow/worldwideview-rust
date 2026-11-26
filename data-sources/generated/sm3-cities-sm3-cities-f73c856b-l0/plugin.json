@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/CbP1OSrPsO5TBdCd/arcgis/rest/services/SM3_Cities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SM3_Cities' from 'SM3_Cities'. The main cities reported in the interviews conducted by the Observatory with Nigerians along the route to Libya, Mali, Niger and Tunisia. Cities are classified and designated as Departure, Transit or Interview. The size represents the frequency.",
+  "format": "declarative",
+  "id": "arcgis.f73c856b746c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "SM3 Cities",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f73c856b746c4ffda80bdccee49ed142",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f73c856b746c4ffda80bdccee49ed142",
+    "layerName": "SM3_Cities",
+    "license": "see upstream item/service terms",
+    "modified": 1680168940000,
+    "numViews": 5614,
+    "owner": "L0renz0771",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/CbP1OSrPsO5TBdCd/arcgis/rest/services/SM3_Cities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/eg_concession_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es comprend, \u00e0 l'\u00e9chelle de Bordeaux M\u00e9tropole, les p\u00e9rim\u00e8tres des concessions de r\u00e9seaux de chaleur urbain ou les p\u00e9rim\u00e8tres d'influence des r\u00e9seaux de chaleur, c'est-\u00e0-dire les p\u00e9rim\u00e8tres au sein desquels une demande de raccordement peut \u00eatre \u00e9tudi\u00e9e. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "deliberation": "deliberation",
+      "geom_err": "geom_err",
+      "gestionnaire": "gestionnaire",
+      "gid": "gid",
+      "libelle": "libelle",
+      "mode_gestion": "mode_gestion",
+      "nature": "nature",
+      "zone": "zone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.egconcessions.03341b30",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tre de concession du r\u00e9seau de chaleur urbain",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "eg_concession_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/eg_concession_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

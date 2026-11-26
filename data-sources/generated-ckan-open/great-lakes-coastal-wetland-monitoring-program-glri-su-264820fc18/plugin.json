@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data-donnees.az.ec.gc.ca/api/file?path=%2Fwater%2Fmonitor%2Fgreat-lakes-coastal-wetland-monitoring-program%2FGLRI_SurveySites.csv"
+  },
+  "description": "The Great Lakes Coastal Wetland Monitoring Program (GLCWMP) involves the monitoring of Great Lakes coastal wetland biota and habitat to provide information on coastal wetland condition for use in conservation and management decision-making using fish, birds, anurans, vegetation, aquatic macroinvertebrates and water quality. The main outputs from this program are a thorough assessment of the condition of over 1000 Great Lakes coastal wetlands (that are larger than four hectares in size and have a surface water connection to the lake) and the implementation of a standardized long-term monitoring program for coastal wetlands across the Great Lakes basin. This program is funded under the Great Lakes Restoration Initiative by the U.S. Environmental Protection Agency, Great Lakes National Progra",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.264820fc18",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Great Lakes Coastal Wetland Monitoring Program \u2014 GLRI Survey Sites.csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "62fce7d4-bdb2-473b-a4fb-54a15533a148",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data-donnees.az.ec.gc.ca/api/file?path=%2Fwater%2Fmonitor%2Fgreat-lakes-coastal-wetland-monitoring-program%2FGLRI_SurveySites.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2026-06-19T21:52:23.692817",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "81dabcde-2ac3-4eac-80fd-8538a473859f",
+    "resourceName": "GLRI_SurveySites.csv",
+    "resourceUrl": "https://data-donnees.az.ec.gc.ca/api/file?path=%2Fwater%2Fmonitor%2Fgreat-lakes-coastal-wetland-monitoring-program%2FGLRI_SurveySites.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

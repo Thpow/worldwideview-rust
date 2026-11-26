@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/reseau-routier-magistral-existant-de-la-region-ile-de-france-inscrit-sur-la-cdg0/exports/json?limit=5000"
+  },
+  "description": " Une s\u00e9lection d'axes structurants routiers de niveau national et international a \u00e9t\u00e9 retenue. On y trouve donc les autoroutes et des nationales. Des diff\u00e9rences peuvent appara\u00eetre entre ces donn\u00e9es et la carte officielle du SDRIF approuv\u00e9 par d\u00e9cret le 27 d\u00e9cembre 2013. Cette donn\u00e9e r\u00e9alis\u00e9e sous la ma\u00eetrise d'ouvrage du CRIF ne saurait en aucun cas se substituer \u00e0 la carte papier au 1/150000 du SDRIF approuv\u00e9 que ce soit pour sont interpr\u00e9tation ou son usage ult\u00e9rieur dans l'\u00e9laboration des documents d'urbanisme locaux. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "nom": "nom",
+      "objectid": "objectid",
+      "objectid_1": "objectid_1",
+      "shape_le_1": "shape_le_1",
+      "shape_leng": "shape_leng",
+      "st_lengthshape": "st_lengthshape",
+      "statut": "statut"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.reseauroutiermagistralexistantdelare.f74736f0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9seau routier magistral existant de la R\u00e9gion \u00cele-de-France inscrit sur la CDGT du Sdrif",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "reseau-routier-magistral-existant-de-la-region-ile-de-france-inscrit-sur-la-cdg0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/reseau-routier-magistral-existant-de-la-region-ile-de-france-inscrit-sur-la-cdg0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

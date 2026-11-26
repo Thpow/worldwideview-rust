@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/As5CFN3ThbQpy8Ph/arcgis/rest/services/NuclearPowerPlants/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NuclearPowerPlants' from 'NuclearPowerPlants'.",
+  "format": "declarative",
+  "id": "arcgis.ff6f7adeb1ca.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Nuclear Power Plants",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ff6f7adeb1ca42cabb94636d5ff58636",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ff6f7adeb1ca42cabb94636d5ff58636",
+    "layerName": "NuclearPowerPlants",
+    "license": "see upstream item/service terms",
+    "modified": 1414694743000,
+    "numViews": 6036,
+    "owner": "EsriCanadaEducation",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/As5CFN3ThbQpy8Ph/arcgis/rest/services/NuclearPowerPlants/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

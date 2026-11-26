@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.nola.gov/resource/en36-xvxg.json?$limit=5000"
+  },
+  "description": "All permit applications for properties to be used as short-term rentals.",
+  "format": "declarative",
+  "id": "socrata.en36xvxg.cf482b8b",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Short-Term Rental Permit Applications",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "short term rental",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.nola.gov/d/en36-xvxg",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "en36-xvxg",
+    "sourceDomain": "data.nola.gov",
+    "updateStrategy": "poll"
+  }
+}

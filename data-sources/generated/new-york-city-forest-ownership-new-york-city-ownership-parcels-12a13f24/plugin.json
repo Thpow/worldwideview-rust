@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/New_York_City_Ownership_Parcels/FeatureServer/25/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'New York City Ownership Parcels' from 'New York City Forest Ownership'. This layer displays the different ownership forests that overlay with the Urban Forest Patches. The layer displays the ownership forest types for New York City.",
+  "format": "declarative",
+  "id": "arcgis.12a13f247179.l25",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "New York City Forest Ownership \u2014 New York City Ownership Parcels",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "12a13f24717944febc102c64bcb64862",
+    "arcgisLayerId": 25,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=12a13f24717944febc102c64bcb64862",
+    "layerName": "New York City Ownership Parcels",
+    "license": "see upstream item/service terms",
+    "modified": 1769020537000,
+    "numViews": 6324,
+    "owner": "USFSNorthResearchStation",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/New_York_City_Ownership_Parcels/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/Hazard_Volcano_Static_Polygon_Hawaii_Lava_Flow_Hazard_Zones_USGS/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Volcano_Lava_Flow_Hazard_Zones' from 'Hazard - Volcano - Static - Polygon - HI / Hawaii Island Lava Flow Hazard Zones (USGS)'. Lava-Flow Hazard Zones, Island of Hawaii",
+  "format": "declarative",
+  "id": "arcgis.174e9b8cfed6.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Hazard - Volcano - Static - Polygon - HI / Hawaii Island Lava Flow Hazard Zones (USGS)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "174e9b8cfed64514a4327706e5ade098",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=174e9b8cfed64514a4327706e5ade098",
+    "layerName": "Volcano_Lava_Flow_Hazard_Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1669679653000,
+    "numViews": 8762,
+    "owner": "FEMA_Region9_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/Hazard_Volcano_Static_Polygon_Hawaii_Lava_Flow_Hazard_Zones_USGS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

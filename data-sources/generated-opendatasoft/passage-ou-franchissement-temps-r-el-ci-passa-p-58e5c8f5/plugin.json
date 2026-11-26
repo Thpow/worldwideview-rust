@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/ci_passa_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Passage ou franchissement, \u00e9quip\u00e9 d'un capteur donnant l'information en temps r\u00e9el sur l'ouverture ou la fermeture de l'objet (exemple : pont Jacques Chaban-Delmas) Ce jeu de donn\u00e9e est rafraichi toutes les : 2 Minute(s) 30 Seconde(s) . Attention, pour des raisons de performance, ce jeu de donn\u00e9es (onglets Tableau, Carte, Analyse et Export) peut \u00eatre mis \u00e0 jour moins fr\u00e9quemment que ne l'est la source et un \u00e9cart peut exister. Aussi nous vous invitons \u00e0 utiliser nos Webservices (voir onglet Webservices BM) pour r\u00e9cup\u00e9rer la donn\u00e9e la plus fra\u00eeche. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "etat": "etat",
+      "ferme": "ferme",
+      "geom_err": "geom_err",
+      "gid": "gid",
+      "ident": "ident",
+      "mdate": "mdate",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cipassap.58e5c8f5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Passage ou franchissement temps r\u00e9el",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ci_passa_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/ci_passa_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

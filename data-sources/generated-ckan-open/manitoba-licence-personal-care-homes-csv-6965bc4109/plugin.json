@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoportal.gov.mb.ca/api/download/v1/items/c808676f98cf4fc4ad56e9c8c6bbc9d0/csv?layers=0"
+  },
+  "description": "Feature point layer of the 124 Licence personal care homes (PCHs) in Manitoba. This is a feature point layer of the 124 licensed personal care homes (PCHs) in Manitoba. All licensed PCHs in Manitoba are required to comply with minimum standards of care as set out in the Personal Care Home Standards Regulation under the Health Services Insurance Act. The Licensing and Compliance Branch of Manitoba Health Seniors and Active Living monitors compliance through regular review processes. PCH operators are required to take the necessary steps to address concerns identified in the course of reviews within specified time lines and must provide status updates until concerns have been addressed. PCH licences are reviewed and renewed annually and review findings are used to inform decision-making. The",
+  "fieldMapping": {
+    "id": "ObjectId",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.6965bc4109",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Manitoba Licence Personal Care Homes \u2014 CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "b7943ef8-1cd2-0705-49f4-bd2105fc4d47",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoportal.gov.mb.ca/api/download/v1/items/c808676f98cf4fc4ad56e9c8c6bbc9d0/csv?layers=0",
+    "license": "OpenMB Information and Data Use License",
+    "modified": "2026-09-02T11:01:05.268875",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "8e3808d2-7671-475d-95b4-69646a47597d",
+    "resourceName": "CSV",
+    "resourceUrl": "https://geoportal.gov.mb.ca/api/download/v1/items/c808676f98cf4fc4ad56e9c8c6bbc9d0/csv?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

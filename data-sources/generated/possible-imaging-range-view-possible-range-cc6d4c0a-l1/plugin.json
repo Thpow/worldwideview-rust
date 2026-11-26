@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/hRUr1F8lE8Jq2uJo/arcgis/rest/services/Possible_Imaging_Range_view/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Possible Range' from 'Possible_Imaging_Range_view'. Possible imaging range of satellite sensors",
+  "format": "declarative",
+  "id": "arcgis.cc6d4c0a06bd.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Possible Imaging Range view \u2014 Possible Range",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cc6d4c0a06bd4cf3aee9a4b022acaa69",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cc6d4c0a06bd4cf3aee9a4b022acaa69",
+    "layerName": "Possible Range",
+    "license": "see upstream item/service terms",
+    "modified": 1643132346000,
+    "numViews": 19850,
+    "owner": "johnfry10",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/hRUr1F8lE8Jq2uJo/arcgis/rest/services/Possible_Imaging_Range_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,19 @@
+# Flight19 20160816
+
+WorldWideView Rust data-source package for `arcgis.231c185b4772.l0`.
+
+ArcGIS FeatureServer layer 'Flight19_20160816' from 'Flight19_20160816'.
+
+- ArcGIS item: https://www.arcgis.com/home/item.html?id=231c185b477244d481b732d546468ec1
+- Service: https://services1.arcgis.com/fXHQyq63u0UsTeSM/arcgis/rest/services/Flight19_20160816/FeatureServer
+- Layer: `Flight19_20160816` (`esriGeometryPoint`)
+- Owner: `Andy.Venuto_GOHSEP`
+- Runtime contract: `plugin.json`
+- Format adapter: `arcgis-json`
+- License/terms: see the upstream ArcGIS item and service metadata
+
+This generated directory is repo-ready. It can be split or copied into its own
+private git repository and cloned under `data-sources/`; WorldWideView Rust
+loads any directory containing `plugin.json` through `WWV_DATA_SOURCE_DIRS`.
+Re-run `tools/harvest_arcgis_sources.py` in the monorepo to refresh generated
+metadata and query settings when upstream services change.

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/7wiq-4rgy.json?$limit=5000"
+  },
+  "description": "Dataset summarizes active On-Street Construction and Maintenance (OSCAM) permits issued for the temporary use of road space for construction and special event activities. The dataset is current for the date the data is extracted. It does not provide historical or future OSCAM permit dates.  Data is broken into 4 categories:  - Permits that are successfully translated and/or cross referenced to actual road segments - Permits that could not be cross referenced to actual road segements, but a good approximation could be drawn - Permits that are successfully translated to only a point on the roadway network - Permits that could not be translated or cross reference to any aspect of the road network  The criteria used to extract data:  - start date must be before the current date (and later than",
+  "format": "declarative",
+  "id": "socrata.7wiq4rgy.90921ea0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "On-street Construction and Maintenance",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "street",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/7wiq-4rgy",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "7wiq-4rgy",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

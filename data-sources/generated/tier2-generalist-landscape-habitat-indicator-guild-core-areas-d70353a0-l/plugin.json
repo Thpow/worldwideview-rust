@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/YfqBAUM5nWR3yhGP/arcgis/rest/services/Tier2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Generalist_Landscape_Habitat_Indicator_Guild_Core_Areas' from 'Tier2'. Tier 2 Resources: Sandhills Wildlife Habitat Landscapes ",
+  "format": "declarative",
+  "id": "arcgis.d70353a04d86.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Tier2 \u2014 Generalist Landscape Habitat Indicator Guild Core Areas",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d70353a04d864ba1a8ae917fd0a952bc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d70353a04d864ba1a8ae917fd0a952bc",
+    "layerName": "Generalist_Landscape_Habitat_Indicator_Guild_Core_Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1761243749000,
+    "numViews": 23309,
+    "owner": "anna.stefanowicz@ncwildlife.gov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/YfqBAUM5nWR3yhGP/arcgis/rest/services/Tier2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

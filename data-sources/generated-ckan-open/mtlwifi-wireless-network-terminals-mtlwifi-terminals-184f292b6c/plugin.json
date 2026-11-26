@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://donnees.montreal.ca/dataset/08f12925-c6b2-405f-bd01-744674d97bff/resource/fd8e71e8-207b-47d9-bb92-2e28ea929c67/download/bornes-mtl-wifi.csv"
+  },
+  "description": "This data set proposes the location of outdoor Wi-Fi coverage areas in Montreal and inside public buildings in the City of Montreal. The [dynamic mapping] (https://montreal.ca/programmes/mtlwifi) is also available for a quick geographic search of sites.**This third party metadata element was translated using an automated translation tool (Amazon Translate).**",
+  "fieldMapping": {
+    "id": "ID",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.184f292b6c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "MTLWiFi wireless network terminals \u2014 MTLWiFi terminals",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "08f12925-c6b2-405f-bd01-744674d97bff",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://donnees.montreal.ca/dataset/08f12925-c6b2-405f-bd01-744674d97bff/resource/fd8e71e8-207b-47d9-bb92-2e28ea929c67/download/bornes-mtl-wifi.csv",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-11-25T18:32:49.695238",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "085ebf75-d02c-4d41-8f15-9d7d5562e66c",
+    "resourceName": "MTLWiFi terminals",
+    "resourceUrl": "https://donnees.montreal.ca/dataset/08f12925-c6b2-405f-bd01-744674d97bff/resource/fd8e71e8-207b-47d9-bb92-2e28ea929c67/download/bornes-mtl-wifi.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ug7Y0GY6kYE0tf0p/arcgis/rest/services/CGHistoric/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Historic' from 'CGHistoric'. Parcels containing historic building in Coral Gables",
+  "format": "declarative",
+  "id": "arcgis.12284b08da33.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "CGHistoric",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "12284b08da334bd9aafdc7bed98aced7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=12284b08da334bd9aafdc7bed98aced7",
+    "layerName": "Historic",
+    "license": "see upstream item/service terms",
+    "modified": 1595971470000,
+    "numViews": 19577,
+    "owner": "CGIT_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ug7Y0GY6kYE0tf0p/arcgis/rest/services/CGHistoric/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

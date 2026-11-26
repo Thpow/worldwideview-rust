@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/noel-2019-chalet/exports/json?limit=5000"
+  },
+  "description": " L'objectif du jeu de donn\u00e9es est de recenser l'ensemble des chalets du march\u00e9 de No\u00ebl 2019 sur le domaine public de la ville de Strasbourg. Les informations disponibles sont l'identifiant du chalet (trigramme) et les produits vendus dans ce chalet. Cette donn\u00e9e a \u00e9t\u00e9 initialement constitu\u00e9e \u00e0 des fins de gestion du domaine public pendant la p\u00e9riode du march\u00e9 de No\u00ebl et l'attribution de chalets aux commer\u00e7ants et artisans. Id\u00e9es de r\u00e9utilisation : trouver un vin chaud \u00e0 proximit\u00e9. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "trigramme",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "infobulle_produits": "infobulle_produits",
+      "produits": "produits",
+      "trigramme": "trigramme"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.noel2019chalet.b1f502fd",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "No\u00ebl 2019 - Chalet",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "noel-2019-chalet",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/noel-2019-chalet/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

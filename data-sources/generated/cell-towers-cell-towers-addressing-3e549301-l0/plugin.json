@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/fYt1jp3hqamxgSvI/arcgis/rest/services/Cell_Towers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cell Towers (Addressing)' from 'Cell Towers'. This dataset was compiled and is maintained for use by the Lowndes County E-911 center",
+  "format": "declarative",
+  "id": "arcgis.3e54930131bb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Cell Towers \u2014 Cell Towers (Addressing)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3e54930131bb49af96e36505ed2c995e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3e54930131bb49af96e36505ed2c995e",
+    "layerName": "Cell Towers (Addressing)",
+    "license": "see upstream item/service terms",
+    "modified": 1676490874000,
+    "numViews": 21764,
+    "owner": "sgrcgis_valor1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/fYt1jp3hqamxgSvI/arcgis/rest/services/Cell_Towers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

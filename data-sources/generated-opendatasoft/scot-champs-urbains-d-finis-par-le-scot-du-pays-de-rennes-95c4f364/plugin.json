@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/scot-champs-urbains-definis-par-le-scot-du-pays-de-rennes/exports/json?limit=5000"
+  },
+  "description": "Cette couche de polygones permet de repr\u00e9senter les champs urbains sur la carte du DOO du SCoT. Les \u00ab champs urbains \u00bb sont des espaces agronaturels et/ou forestiers, qui ont vocation \u00e0 le rester durablement. ils constituent des ensembles de qualit\u00e9 \u00e0 forts enjeux agricoles, paysagers et environnementaux ; mais, proches des espaces urbains de communes en croissance, ces sites sont soumis \u00e0 une pression urbaine plus importante qu\u2019ailleurs. Les champs urbains ont deux vocations essentielles : \u2013 ils prot\u00e8gent les sites agricoles et naturels les plus convoit\u00e9s pour les p\u00e9renniser et les conforter dans leur espace et dans leurs fonctions, principalement celle de production de biens et services agricoles ; \u2013 ils favorisent le d\u00e9veloppement des usages de loisirs verts intercommunaux de proximit\u00e9,",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "ha2015": "ha2015",
+      "hectares": "hectares",
+      "hectares2": "hectares2",
+      "libelle": "libelle",
+      "objectid": "objectid",
+      "st_area_shape": "st_area_shape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.scotchampsurbainsdefinisparlescotdup.95c4f364",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "SCoT - Champs urbains d\u00e9finis par le SCoT du Pays de Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "scot-champs-urbains-definis-par-le-scot-du-pays-de-rennes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/scot-champs-urbains-definis-par-le-scot-du-pays-de-rennes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

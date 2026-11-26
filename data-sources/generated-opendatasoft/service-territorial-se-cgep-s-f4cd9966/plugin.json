@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/se_cgep_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente les p\u00e9rim\u00e8tres d'interventions des 10 Services Territoriaux (ST) de Bordeaux m\u00e9tropole. Ils sont rattach\u00e9s \u00e0 l'un des 4 p\u00f4les territoriaux (cr\u00e9\u00e9s le 1er janvier 2016 pour renforcer la territorialisation de Bordeaux M\u00e9tropole dans le cadre de son projet de M\u00e9tropolisation (Loi MAPTAM)) et repartis sur son territoire d'intervention (cf. SE_PT_S- Pole territoriaux) afin d'assurer un service public de proximit\u00e9. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "geom_err": "geom_err",
+      "gid": "gid",
+      "ident": "ident",
+      "libelle": "libelle",
+      "mdate": "mdate"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.secgeps.f4cd9966",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Service Territorial",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "se_cgep_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/se_cgep_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

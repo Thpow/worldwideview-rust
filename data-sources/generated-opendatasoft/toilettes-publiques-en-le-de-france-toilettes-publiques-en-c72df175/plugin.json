@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/toilettes-publiques-en-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es consolid\u00e9 \u00e0 partir des donn\u00e9es disponibles en open data Ville de Paris R\u00e9seau RATP Openstreetmap donn\u00e9es consolid\u00e9es par la R\u00e9gion \u00cele-de-France \u00e0 partir des donn\u00e9es remont\u00e9es par les communes Ce jeu de donn\u00e9es recense de mani\u00e8re non exhaustive les toilettes publiques disponibles sur plusieurs jeux de donn\u00e9es en open data. Il a pour vocation \u00e0 diffuser cette donn\u00e9e pour faciliter sa fiabilisation et sa compl\u00e9tion par les partenaires territoriaux de la R\u00e9gion. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_la_commune",
+    "latitude": "coord_geo.lat",
+    "longitude": "coord_geo.lon",
+    "properties": {
+      "accessibilite_pmr": "accessibilite_pmr",
+      "accessible_au_public": "accessible_au_public",
+      "file": "file",
+      "horaires_d_ouverture": "horaires_d_ouverture",
+      "indications_de_localisation": "indications_de_localisation",
+      "relais_bebe": "relais_bebe",
+      "tarif": "tarif",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.toilettespubliqueseniledefrance.c72df175",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Toilettes publiques en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "toilettes-publiques-en-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coord_geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/toilettes-publiques-en-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

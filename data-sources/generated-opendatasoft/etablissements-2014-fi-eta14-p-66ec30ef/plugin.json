@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/fi_eta14_p/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es repr\u00e9sente sous forme de ponctuels l'emplacement des \u00e9tablissements (\u00e9tablissement commercial, industriel ou entreprise) pr\u00e9sents sur le territoire de Bordeaux M\u00e9tropole fin 2014. Un \u00e9tablissement est une unit\u00e9 de production g\u00e9ographiquement individualis\u00e9e mais juridiquement d\u00e9pendante de l'entreprise. Ces \u00e9tablissements sont localis\u00e9s au num\u00e9ro de voirie correspondant \u00e0 l'adresse de leur(s) \u00e9tablissement(s) pour 83% d'entre elles et au milieu de la voie correspondante, si le rapprochement au num\u00e9ro de voirie n'a pas pu \u00eatre r\u00e9alis\u00e9. Ce jeu de donn\u00e9es apporte des informations sur l'identification de l'entreprise (SIRET, Code NAF, raison sociale, adresse) et sur ses effectifs. Ce jeu de donn\u00e9es est disponible sur l'opendata de Bordeaux M\u00e9tropole, \u00e0 l'exclusion de certaine",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ident",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "codactiv": "codactiv",
+      "geom_o": "geom_o",
+      "gid": "gid",
+      "ident": "ident",
+      "insee": "insee",
+      "localis": "localis",
+      "raisocia": "raisocia"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fieta14p.66ec30ef",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Etablissements 2014",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fi_eta14_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/fi_eta14_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

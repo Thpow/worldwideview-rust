@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.winnipeg.ca/d/bt47-pkkm
 - Portal domain: `data.winnipeg.ca`
 - Resource ID: `bt47-pkkm`
-- Discovery term: `public wifi`
+- Discovery term: `library`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/kswen6BYexuc1SUk/arcgis/rest/services/NI_First_Order_Cells_Delineation/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Coastal Cell Limits' from 'NI First Order Coastal Cell Delineation'. First order coastal cell boundaries for the entire Northern Ireland coastline.",
+  "format": "declarative",
+  "id": "arcgis.17cfb03ac16d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polyline"
+  ],
+  "name": "NI First Order Coastal Cell Delineation \u2014 Coastal Cell Limits",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "17cfb03ac16d47a68278f07ae3b93375",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=17cfb03ac16d47a68278f07ae3b93375",
+    "layerName": "Coastal Cell Limits",
+    "license": "see upstream item/service terms",
+    "modified": 1715853154000,
+    "numViews": 20651,
+    "owner": "DAERA_OpenContent",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/kswen6BYexuc1SUk/arcgis/rest/services/NI_First_Order_Cells_Delineation/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

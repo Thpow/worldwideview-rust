@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/RCT9RCgW4FY2e7Dk/arcgis/rest/services/Fire_Perimeters_SW/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire_Perimeters_SW' from 'Fire_Perimeters_SW'.",
+  "format": "declarative",
+  "id": "arcgis.c11c2235a7b6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Fire Perimeters SW",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c11c2235a7b645908f4a748bcfe10204",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c11c2235a7b645908f4a748bcfe10204",
+    "layerName": "Fire_Perimeters_SW",
+    "license": "see upstream item/service terms",
+    "modified": 1627675347000,
+    "numViews": 22035,
+    "owner": "amere003_ucr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/RCT9RCgW4FY2e7Dk/arcgis/rest/services/Fire_Perimeters_SW/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

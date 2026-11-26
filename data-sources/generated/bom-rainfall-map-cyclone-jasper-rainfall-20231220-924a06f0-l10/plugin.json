@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/HrMiNYsSqqPpLTDE/arcgis/rest/services/BOM_rainfall_map_Cyclone_Jasper/FeatureServer/10/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Rainfall 20231220' from 'BOM rainfall map Cyclone Jasper'. Dates from 12/12/2023 to 20/12/2023",
+  "format": "declarative",
+  "id": "arcgis.924a06f07a9a.l10",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "BOM rainfall map Cyclone Jasper",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "924a06f07a9a45dabaa57d5da21c164b",
+    "arcgisLayerId": 10,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=924a06f07a9a45dabaa57d5da21c164b",
+    "layerName": "Rainfall 20231220",
+    "license": "see upstream item/service terms",
+    "modified": 1763079807000,
+    "numViews": 8795,
+    "owner": "wqi_qgsp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/HrMiNYsSqqPpLTDE/arcgis/rest/services/BOM_rainfall_map_Cyclone_Jasper/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

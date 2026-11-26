@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/XxHmL09eFqJWI0gE/arcgis/rest/services/Runway_Protection_Zone/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Runway Protection Zones' from 'Runway Protection Zone'. According to city ordinance, there are no existing flight obstructions such as towers, chimneys or other tall structures, or natural obstructions outside the proposed airport which would fall within the approach zone to any of the proposed runways or landing strips of the airport.",
+  "format": "declarative",
+  "id": "arcgis.64d338bb4700.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Runway Protection Zone \u2014 Runway Protection Zones",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "64d338bb470042e9ba5aff475ed28014",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=64d338bb470042e9ba5aff475ed28014",
+    "layerName": "Runway Protection Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1776874215000,
+    "numViews": 19273,
+    "owner": "BismarckGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/XxHmL09eFqJWI0gE/arcgis/rest/services/Runway_Protection_Zone/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

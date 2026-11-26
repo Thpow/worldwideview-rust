@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.brla.gov/resource/bktv-u9ua.json?$limit=5000"
+  },
+  "description": "Request for inspection and/or treatment of rodent and/or mosquito issues.",
+  "format": "declarative",
+  "id": "socrata.bktvu9ua.d4e10147",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Mosquito and Rodent Service Requests",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "mosquito",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.brla.gov/d/bktv-u9ua",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "bktv-u9ua",
+    "sourceDomain": "data.brla.gov",
+    "updateStrategy": "poll"
+  }
+}

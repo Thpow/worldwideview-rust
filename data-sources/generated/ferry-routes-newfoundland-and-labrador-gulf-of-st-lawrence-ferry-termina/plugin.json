@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/khIMcsNnPXZQg2Ef/arcgis/rest/services/Ferry_Routes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ferry Terminals' from 'Ferry Routes, Newfoundland and Labrador (Gulf of St Lawrence)'. Ferry routes and ferry terminals along the coast of Newfoundland and Labrador and the Gulf of St Lawrence. ",
+  "format": "declarative",
+  "id": "arcgis.660ea0381304.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Ferry Routes, Newfoundland and Labrador (Gulf of St Lawrence) \u2014 Ferry Terminals",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "660ea03813044a4fa738728a446a3648",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=660ea03813044a4fa738728a446a3648",
+    "layerName": "Ferry Terminals",
+    "license": "see upstream item/service terms",
+    "modified": 1652302312000,
+    "numViews": 8321,
+    "owner": "CPAWS_NL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/khIMcsNnPXZQg2Ef/arcgis/rest/services/Ferry_Routes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

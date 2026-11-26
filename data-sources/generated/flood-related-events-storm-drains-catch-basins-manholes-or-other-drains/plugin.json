@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Flood_Related_Events/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Storm Drains, Catch Basins, Manholes, or other Drains Structures' from 'Flood Related Events'. File Geodatabase containing feature classes for different types of flooding and storm drains.",
+  "format": "declarative",
+  "id": "arcgis.18b68f52acd1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Flood Related Events \u2014 Storm Drains, Catch Basins, Manholes, or other Drains Structures",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "18b68f52acd14c9ab22b08e51929c8d0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=18b68f52acd14c9ab22b08e51929c8d0",
+    "layerName": "Storm Drains, Catch Basins, Manholes, or other Drains Structures",
+    "license": "see upstream item/service terms",
+    "modified": 1632946290000,
+    "numViews": 11464,
+    "owner": "bjordanjcnj",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Flood_Related_Events/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

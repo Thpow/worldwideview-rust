@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.dallasopendata.com/resource/4gmt-jyx2.json?$limit=5000"
+  },
+  "description": "Dallas Police Public Data - Officer Involved Shootings City Of Dallas",
+  "format": "declarative",
+  "id": "socrata.4gmtjyx2.a5b658f5",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Dallas Police Officer-Involved Shootings",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "shootings",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://www.dallasopendata.com/d/4gmt-jyx2",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "4gmt-jyx2",
+    "sourceDomain": "www.dallasopendata.com",
+    "updateStrategy": "poll"
+  }
+}

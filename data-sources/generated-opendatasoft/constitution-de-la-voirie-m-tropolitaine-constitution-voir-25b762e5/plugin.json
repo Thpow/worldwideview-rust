@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/constitution_voirie_metropolitaine/exports/json?limit=5000"
+  },
+  "description": "Cette couche d\u00e9crit les diff\u00e9rentes couches de structures des voiries am\u00e9nag\u00e9es ou r\u00e9nov\u00e9es sur le territoire m\u00e9tropolitain par les diff\u00e9rents ma\u00eetres d'ouvrages (MOA) : m\u00e9tropolitains (Direction de la Voirie, Direction de l'Espace Public et des Infrastructures, Direction des Jardins et de la Biodiversit\u00e9, Direction de l'Am\u00e9nagement Urbain et de l'Habitat), communes et autres am\u00e9nageurs (Soci\u00e9t\u00e9s d'Economie Mixte et priv\u00e9s). Elle a \u00e9t\u00e9 cr\u00e9\u00e9e par la Direction de la Voirie, \u00e0 partir des Dossiers des Ouvrages Ex\u00e9cut\u00e9s (DOE) port\u00e9s \u00e0 sa connaissance par les diff\u00e9rents MOA depuis 2015. Elle est aliment\u00e9e par les services de la Direction de la Voirie au fil des am\u00e9nagements r\u00e9alis\u00e9s. 4 types de chauss\u00e9es sont d\u00e9crites : - Chauss\u00e9e automobilie ; - Trottoir ; - Am\u00e9nagement cyclable ; - Stationneme",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "stationnement_moa",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "chaussee_annee": "chaussee_annee",
+      "chaussee_revet": "chaussee_revet",
+      "chaussee_struct": "chaussee_struct",
+      "commune": "commune",
+      "gml_id": "gml_id",
+      "id": "id",
+      "longueur_geo": "longueur_geo",
+      "rue": "rue"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.constitutionvoiriemetropolitaine.25b762e5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Constitution de la voirie m\u00e9tropolitaine",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "constitution_voirie_metropolitaine",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/constitution_voirie_metropolitaine/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

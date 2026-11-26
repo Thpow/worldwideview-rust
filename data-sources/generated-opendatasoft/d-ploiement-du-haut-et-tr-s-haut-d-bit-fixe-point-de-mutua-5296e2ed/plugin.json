@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/deploiement-du-haut-et-tres-haut-debit-fixe-point-mutualisation-met/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es d\u00e9taille l'avanc\u00e9e du d\u00e9ploiement du haut et tr\u00e8s haut d\u00e9bit, sur le territoire de Bordeaux M\u00e9tropole, par point de mutualisation. Ces donn\u00e9es sont issues de la collecte trimestrielle 'Observatoire de gros HD/THD' au titre de la d\u00e9cision n\u00b02012-1503 et sont mises \u00e0 jour de mani\u00e8re trimestrielle. Les donn\u00e9es concernant le d\u00e9ploiement de la fibre sont donn\u00e9es \u00e0 l'\u00e9chelle de la zone arri\u00e8re du point de mutualisation (ZAPM). Ces zones correspondent aux zones g\u00e9ographiques couvertes par un m\u00eame point de mutualisation. Certaines colonnes non document\u00e9es dans les jeux de donn\u00e9es originels ne sont pas reprises. Ces donn\u00e9es ont donc \u00e9t\u00e9 mises de c\u00f4t\u00e9, mais il est possible de les r\u00e9-incorporer \u00e0 l\u2019avenir, par exemple lors d\u2019une mise \u00e0 jour de la documentation associ\u00e9e. Enrichissem",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "connect_housing_cat_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "building_op_code": "building_op_code",
+      "connect_housing_cat": "connect_housing_cat",
+      "connect_housing_number": "connect_housing_number",
+      "connect_housing_pt": "connect_housing_pt",
+      "density_zoning_type": "density_zoning_type",
+      "housing_number": "housing_number",
+      "period": "period",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.deploiementduhautettreshautdebitfixe.5296e2ed",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9ploiement du haut et tr\u00e8s haut d\u00e9bit fixe - Point de mutualisation - Bordeaux M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "deploiement-du-haut-et-tres-haut-debit-fixe-point-mutualisation-met",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/deploiement-du-haut-et-tres-haut-debit-fixe-point-mutualisation-met/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

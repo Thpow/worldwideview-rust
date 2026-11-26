@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://internal-sandiegocounty.data.socrata.com/resource/mz27-nves.json?$limit=5000"
+  },
+  "description": "The Housing Resources Directory was prepared by the County of San Diego\u2019s Housing and Community Development Services to provide residents and the community agencies that serve them with information on housing resources available to low- and moderate- income households.\r \r To update your agency's information, please contact the data set owner.",
+  "format": "declarative",
+  "id": "socrata.mz27nves.9f41f55c",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "County of San Diego Housing Resources Directory",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "housing",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://internal-sandiegocounty.data.socrata.com/d/mz27-nves",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "mz27-nves",
+    "sourceDomain": "internal-sandiegocounty.data.socrata.com",
+    "updateStrategy": "poll"
+  }
+}

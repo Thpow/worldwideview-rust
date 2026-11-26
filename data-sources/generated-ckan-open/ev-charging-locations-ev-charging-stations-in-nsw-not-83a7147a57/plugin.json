@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.transport.nsw.gov.au/data/dataset/be1c4de4-4517-4bd0-8a09-2965ddfc7179/resource/66a7ef4c-aece-4732-bc22-e95fc8613522/download/electric-vehicle-charging-stations-nsw-20211207.csv"
+  },
+  "description": " As Electric Vehicles (EVs) become more prevalent, it's essential that EV charging infrastructure quality and accessibility evolves. Our aim is to enhance the driving experience for EV users throughout New South Wales. To support this initiative, we have released an extensive dataset that includes destination (AC) and fast (DC) EV charging stations currently available in NSW, as well as those scheduled for future development. This dataset provides in-depth details, including the number of chargers, plug types, and power specifications. It can be used by a variety of EV stakeholders to aid planning, policy, design and customer outcomes. Transport for NSW are committed to keeping this information current and will update the dataset every quarter to reflect the latest EV charging developments",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.83a7147a57",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "EV Charging Locations \u2014 EV Charging Stations in NSW - Not updated",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "nsw-2-ev-charging-locations",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.transport.nsw.gov.au/data/dataset/be1c4de4-4517-4bd0-8a09-2965ddfc7179/resource/66a7ef4c-aece-4732-bc22-e95fc8613522/download/electric-vehicle-charging-stations-nsw-20211207.csv",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2021-02-15T10:57:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "b1d01bd2-076d-47f5-889a-234d8953be21",
+    "resourceName": "EV Charging Stations in NSW - Not updated ",
+    "resourceUrl": "https://opendata.transport.nsw.gov.au/data/dataset/be1c4de4-4517-4bd0-8a09-2965ddfc7179/resource/66a7ef4c-aece-4732-bc22-e95fc8613522/download/electric-vehicle-charging-stations-nsw-20211207.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/referentiel-stations-base-nationale-hydro-gironde/exports/json?limit=5000"
+  },
+  "description": " Ce jeu pr\u00e9sente les stations du r\u00e9f\u00e9rentiel hydrom\u00e9trique situ\u00e9es sur le d\u00e9partement de la Gironde. Ce sont des appareils install\u00e9s sur un site hydrom\u00e9trique afin d'observer et de mesurer une grandeur sp\u00e9cifique li\u00e9e \u00e0 l'hydrologie (hauteur ou d\u00e9bit). Concernant l'observation de la hauteur d'eau, il s'agit g\u00e9n\u00e9ralement d'une \u00e9chelle limnim\u00e9trique. Une station hydrom\u00e9trique peut porter une hauteur et/ou un d\u00e9bit (directement mesur\u00e9s ou calcul\u00e9s \u00e0 partir d'une courbe de tarage). Chaque station poss\u00e8de un ou plusieurs capteurs (=appareil mesurant une grandeur, hauteur ou d\u00e9bit). La station est identifi\u00e9e par un code rattach\u00e9 au site hydrom\u00e9trique. Ce code est sans signifiance particuli\u00e8re et doit toujours \u00eatre accompagn\u00e9 par le code du site hydrom\u00e9trique. Ces donn\u00e9es sont issues de la plate-",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle_site",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "altitude_ref_alti_station": "altitude_ref_alti_station",
+      "code_site": "code_site",
+      "code_station": "code_station",
+      "commentaire_station": "commentaire_station",
+      "influence_locale_station": "influence_locale_station",
+      "libelle_site": "libelle_site",
+      "libelle_station": "libelle_station",
+      "type_station": "type_station"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.referentielstationsbasenationalehydr.086ef7ae",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9f\u00e9rentiel des stations de la base nationale HYDRO en Gironde",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "referentiel-stations-base-nationale-hydro-gironde",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/referentiel-stations-base-nationale-hydro-gironde/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

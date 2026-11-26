@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/VkOe3q7u7LGe1XcE/arcgis/rest/services/Travel_Demand_Model_TAZ_2022___2050_Demographics_WFL1/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Total Population Differences 2022-2050' from 'Travel Demand Model TAZ 2022 _ 2050 Demographics_WFL1'. These are all the proposed TAZ demographics for 2022 to 2050",
+  "format": "declarative",
+  "id": "arcgis.52f33641f48a.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Travel Demand Model TAZ 2022 2050 Demographics \u2014 Total Population Differences 2022-2050",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "52f33641f48a45b6bd8a55450593981b",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=52f33641f48a45b6bd8a55450593981b",
+    "layerName": "Total Population Differences 2022-2050",
+    "license": "see upstream item/service terms",
+    "modified": 1767831347000,
+    "numViews": 9259,
+    "owner": "garreth_cspdc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/VkOe3q7u7LGe1XcE/arcgis/rest/services/Travel_Demand_Model_TAZ_2022___2050_Demographics_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

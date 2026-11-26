@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/cc7nIINtrZ67dyVJ/arcgis/rest/services/Cyclone_Amphan_India/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'IN00030_OA_EASTairports' from 'Cyclone Amphan India (eastern portion) - WWHGD Dataset'. Cyclone Amphan data sources gathered by the World Wide Human Geography Data Working Group (WWHGD). ",
+  "format": "declarative",
+  "id": "arcgis.aa21241d1c83.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Cyclone Amphan India (eastern portion) - WWHGD Dataset \u2014 IN00030 OA EAS Tairports",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aa21241d1c834cd6a8470bbbae00355b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aa21241d1c834cd6a8470bbbae00355b",
+    "layerName": "IN00030_OA_EASTairports",
+    "license": "see upstream item/service terms",
+    "modified": 1590241555000,
+    "numViews": 16363,
+    "owner": "WWHGD_nga",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/cc7nIINtrZ67dyVJ/arcgis/rest/services/Cyclone_Amphan_India/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

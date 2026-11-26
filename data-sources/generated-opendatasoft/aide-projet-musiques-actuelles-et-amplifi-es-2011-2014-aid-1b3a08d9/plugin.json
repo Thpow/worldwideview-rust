@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/aide-a-projet-musiques-actuelles-et-amplifiees-2011-2014/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es concerne le dispositif mis en \u0153uvre en 2011 par la R\u00e9gion pour soutenir l\u2019\u00e9mergence, la cr\u00e9ation et la prise de risque artistique dans le domaine des musiques actuelles et amplifi\u00e9es. A travers cette aide, la R\u00e9gion souhaite soutenir la diversit\u00e9 des esth\u00e9tiques de l\u2019offre musicale r\u00e9gionale, soutenir l\u2019\u00e9mergence, la cr\u00e9ation et la prise de risque artistique, mais aussi l\u2019\u00e9largissement de la diffusion des artistes et la circulation des publics \u00e0 l\u2019\u00e9chelle r\u00e9gionale. Cette aide peut dans certains cas aider \u00e0 la mobilit\u00e9 des artistes pour pr\u00e9senter des productions franciliennes dans d\u2019autres r\u00e9gions de France. Informations compl\u00e9mentaires sur le dispositif : B\u00e9n\u00e9ficiaires - Sc\u00e8nes g\u00e9n\u00e9ralistes investies dans un projet de diffusion des musiques actuelles. - Lieux sp\u00e9cialeme",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_administrative_du_tiers_beneficiaire",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "beneficiaire": "beneficiaire",
+      "commission": "commission",
+      "dossier": "dossier",
+      "exercice_de_la_premiere_decision": "exercice_de_la_premiere_decision",
+      "famille_de_procedure_du_dossier": "famille_de_procedure_du_dossier",
+      "montant_vote": "montant_vote",
+      "objet_du_dossier": "objet_du_dossier",
+      "type_de_tiers": "type_de_tiers"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.aideaprojetmusiquesactuellesetamplif.1b3a08d9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Aide \u00e0 projet \u00ab Musiques actuelles et amplifi\u00e9es \u00bb 2011-2014",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aide-a-projet-musiques-actuelles-et-amplifiees-2011-2014",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/aide-a-projet-musiques-actuelles-et-amplifiees-2011-2014/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

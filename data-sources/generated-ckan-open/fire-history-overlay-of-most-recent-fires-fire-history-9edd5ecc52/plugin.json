@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Afire_history_lastburnt&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This layer has been derived from FIRE_HISTORY data and represents the spatial extent of the last fires recorded, primarily on public land. The layer stores details of the last time an area was known to be burnt by wildfire or prescribed burning and represents a consecutive overlay of all FIRE_HISTORY layers, from older fire seasons to the most recent fire seasons. This data set is current to 2023/24 fire season. There is no severity data for Gippsland in this version for season 18/19 and 19/20.",
+  "format": "declarative",
+  "id": "ckan-open.australia.9edd5ecc52",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Fire history overlay of most recent fires \u2014 FIRE History Lastburnt WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "fire-history-overlay-of-most-recent-fires",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2026-07-22T07:22:37.902037",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "2efa5dab-9345-4ffb-8673-4cded94b32b5",
+    "resourceName": "FIRE_HISTORY_LASTBURNT WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "open-data-platform:fire_history_lastburnt",
+    "wfsVersion": "2.0.0"
+  }
+}

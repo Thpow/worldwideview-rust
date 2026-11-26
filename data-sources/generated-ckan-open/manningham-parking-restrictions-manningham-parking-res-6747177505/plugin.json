@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=53b6903c-1161-44fb-b65b-0f41c74f54e8&limit=5000"
+  },
+  "description": "Spatial, tabular and image data showing parking restrictions within Manningham City Council. Although all due care has been taken to ensure that this data is correct, no warranty is expressed or implied by Manningham City Council in its use.",
+  "format": "declarative",
+  "id": "ckan-open.australia.6747177505",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Manningham Parking Restrictions \u2014 Manningham Parking Restrictions - format",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "manningham-parking-restrictions",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/9f2cfbf5-f64f-4954-b14d-b62c09208902/resource/53b6903c-1161-44fb-b65b-0f41c74f54e8/download/manninghamparkingrestrictions.csv",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2017-12-12T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "53b6903c-1161-44fb-b65b-0f41c74f54e8",
+    "resourceName": "Manningham Parking Restrictions - old format",
+    "resourceUrl": "https://data.gov.au/data/dataset/9f2cfbf5-f64f-4954-b14d-b62c09208902/resource/53b6903c-1161-44fb-b65b-0f41c74f54e8/download/manninghamparkingrestrictions.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

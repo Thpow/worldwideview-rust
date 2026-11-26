@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/carte_des_etablissements_labellises_qualite_tourisme/exports/json?limit=5000"
+  },
+  "description": " Qualit\u00e9 Tourisme\u2122 est l'unique marque d\u2019\u00c9tat attribu\u00e9e aux professionnels du tourisme pour la qualit\u00e9 de leur accueil et de leurs prestations. Pour obtenir cette marque, le prestataire doit s'engager dans une d\u00e9marche qualit\u00e9 exigeante et bas\u00e9e sur l'am\u00e9lioration continue, ayant pour but la satisfaction des client\u00e8les touristiques. Les engagements des professionnels Qualit\u00e9 Tourisme\u2122 : Un accueil chaleureux Un personnel attentif La ma\u00eetrise des langues \u00e9trang\u00e8res Des prestations personnalis\u00e9es Des informations claires et pr\u00e9cises Une propret\u00e9 et un confort assur\u00e9s La d\u00e9couverte d'une destination La prise en compte de votre avis Pour en savoir plus : Site Qualit\u00e9 Tourisme\u2122 Annuaire en ligne des \u00e9tablissements marqu\u00e9s Qualit\u00e9 Tourisme\u2122 Site des marques nationales du tourisme Donn\u00e9es du 26 j",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "departement": "departement",
+      "etablissement": "etablissement",
+      "fax": "fax",
+      "reseau": "reseau",
+      "siteweb": "siteweb",
+      "telephone": "telephone",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cartedesetablissementslabellisesqual.b8cf2b58",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Carte des \u00e9tablissements labellis\u00e9s \"Qualit\u00e9 Tourisme\"",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "carte_des_etablissements_labellises_qualite_tourisme",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/carte_des_etablissements_labellises_qualite_tourisme/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

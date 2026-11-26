@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/SNAP_Participation_Rate_by_Zip_Code/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SNAP Participation Rate by Zip Code' from 'SNAP Participation Rate by Zip Code'. SNAP Participation Rate by zip code. Data from DTA. SNAP Households, Clients and Transactions for Boston ZIP codes for the month of August 2021.",
+  "format": "declarative",
+  "id": "arcgis.dd2e5a941d71.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "SNAP Participation Rate by Zip Code",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dd2e5a941d714850991a63e5e83a822c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dd2e5a941d714850991a63e5e83a822c",
+    "layerName": "SNAP Participation Rate by Zip Code",
+    "license": "see upstream item/service terms",
+    "modified": 1643906540000,
+    "numViews": 12010,
+    "owner": "153797_boston",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/SNAP_Participation_Rate_by_Zip_Code/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

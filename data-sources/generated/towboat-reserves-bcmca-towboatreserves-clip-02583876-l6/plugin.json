@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/rLkpFp1GxgPDr9HL/arcgis/rest/services/Towboat_reserves/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BCMCA_TowBoatReserves_Clip' from 'Towboat reserves'. \"Harbours of refuge of adequate size, location and shelter for commercial marine traffic - e.g. Tugs towing booms and barges. Havres de refuge d\u2019une taille et d\u2019un emplacement ad\u00e9quats servant d\u2019abri pour le trafic maritime commercial - p. ex. remorqueurs, estacades et barges.\"",
+  "format": "declarative",
+  "id": "arcgis.0258387621ba.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Towboat reserves \u2014 BCMCA Tow Boat Reserves Clip",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0258387621ba44b0a665c13fc538c08b",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0258387621ba44b0a665c13fc538c08b",
+    "layerName": "BCMCA_TowBoatReserves_Clip",
+    "license": "see upstream item/service terms",
+    "modified": 1725471973000,
+    "numViews": 15094,
+    "owner": "dsfgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/rLkpFp1GxgPDr9HL/arcgis/rest/services/Towboat_reserves/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

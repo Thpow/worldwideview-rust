@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/signal_ponctuelle/exports/json?limit=5000"
+  },
+  "description": " Ce lot de donn\u00e9es est issu d'un relev\u00e9 \u00e0 grand rendement. Il a \u00e9t\u00e9 effectu\u00e9 sur toutes les voies ouvertes \u00e0 la circulation automobile de l'Eurom\u00e9tropole de Strasbourg. Trois classes ont \u00e9t\u00e9 produites concernant la signalisation horizontale : - ponctuelle : fl\u00e8che directionnelle, logo v\u00e9lo, pastille 30, ... - longitudinale : axiale, ligne d'effet de feux, stop, stationnement, ... - surfacique : passage pour pi\u00e9tons, damier, \u00eelots marqu\u00e9s, ... Point d'attention : cette donn\u00e9e est issue d'un relev\u00e9 sur plusieurs ann\u00e9es. Des d\u00e9calages peuvent ainsi appara\u00eetre. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "angle_nord",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "angle_nord": "angle_nord",
+      "couleur": "couleur",
+      "date_maj": "date_maj",
+      "id_sous_troncon": "id_sous_troncon",
+      "nature_materiau": "nature_materiau",
+      "registre": "registre"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.signalponctuelle.f6a2ae75",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Signalisation ponctuelle",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "signal_ponctuelle",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/signal_ponctuelle/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

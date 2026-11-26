@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/postes-informatiques-en-libre-service-pour-les-agents-de-la-ville-et-de-la-metro/exports/json?limit=5000"
+  },
+  "description": "Cette couche d'entit\u00e9s ponctuelle localise les postes informatiques mis \u00e0 disposition dans des locaux de la Ville de Rennes ou de Rennes M\u00e9tropole \u00e0 destination des agents territoriaux des ces deux collectivit\u00e9s ne disposant pas de mat\u00e9riel informatique attitr\u00e9, dans le but de consulter et de s'informer sur les diff\u00e9rents outils informatiques internes de Rennes M\u00e9tropole.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "etat": "etat",
+      "gml_id": "gml_id",
+      "id": "id",
+      "id_organisme": "id_organisme",
+      "id_pc_dsn": "id_pc_dsn",
+      "nom": "nom",
+      "type_pc": "type_pc",
+      "usage": "usage"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.postesinformatiquesenlibreservicepou.d026993e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Postes informatiques en libre-service pour les agents de la Ville et de la M\u00e9tropole de Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "postes-informatiques-en-libre-service-pour-les-agents-de-la-ville-et-de-la-metro",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/postes-informatiques-en-libre-service-pour-les-agents-de-la-ville-et-de-la-metro/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

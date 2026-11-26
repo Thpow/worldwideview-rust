@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/rD2ylXRs80UroD90/arcgis/rest/services/EVSE_Possible_NEVI_Creditable_Chargers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'alt_fuel_stations' from 'EVSE Possible NEVI Creditable Chargers'. EV Charging Stations in the US",
+  "format": "declarative",
+  "id": "arcgis.0efe7855847e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "EVSE Possible NEVI Creditable Chargers \u2014 alt fuel stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0efe7855847e49889b739f25450c0e8c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0efe7855847e49889b739f25450c0e8c",
+    "layerName": "alt_fuel_stations",
+    "license": "see upstream item/service terms",
+    "modified": 1726244441000,
+    "numViews": 7768,
+    "owner": "robevans@HNTB.com_HNTBCorp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/rD2ylXRs80UroD90/arcgis/rest/services/EVSE_Possible_NEVI_Creditable_Chargers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

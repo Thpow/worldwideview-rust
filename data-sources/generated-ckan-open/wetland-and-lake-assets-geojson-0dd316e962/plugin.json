@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data-melbournewater.opendata.arcgis.com/api/download/v1/items/a8a9b5a6282b47ed877659304883a3ad/geojson?layers=1"
+  },
+  "description": "Location and extent of Melbourne Water natural and constructed (man-made) wetlands and lakes. Captured using the Top Water Level (TWL) of each, includes wetland or lake name, asset section (for As Constructed drawings) and key attributes. Data set required to indicate the location and types of assets used for stormwater treatment (treatment and removal of pollutants from the stormwater system) and flow management (helping maintain the flow of water and reduce the impacts of floods), for ongoing condition monitoring, maintenance and hydrologic or vegetation analysis and to assist with the planning and design, construction of future stormwater management (WSUD) options. NOTE: Whilst every effort has been taken in collecting, validating and providing the attached data, Melbourne Water Corpora",
+  "format": "declarative",
+  "id": "ckan-open.australia.0dd316e962",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Wetland and Lake Assets \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "wetland-and-lake-assets1",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data-melbournewater.opendata.arcgis.com/api/download/v1/items/a8a9b5a6282b47ed877659304883a3ad/geojson?layers=1",
+    "license": "Other",
+    "modified": "2026-06-25T10:32:55.634748",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "42e62e58-3eb5-457b-a5a1-e452afa0a4d2",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://data-melbournewater.opendata.arcgis.com/api/download/v1/items/a8a9b5a6282b47ed877659304883a3ad/geojson?layers=1",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

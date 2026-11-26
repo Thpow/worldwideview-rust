@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/ci_evenmt_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Cette couche liste les \u00e9v\u00e9nements qui impactent la circulation au sein de la M\u00e9tropole de Bordeaux. Les diff\u00e9rents types sont les travaux, les circulations altern\u00e9es, les routes barr\u00e9es ou les sens uniques temporaires. Chaque enregistrement dispose d\u2019une p\u00e9riode de validit\u00e9 et d\u2019une URL qui pointe vers une description d\u00e9taill\u00e9e de l\u2019\u00e9v\u00e9nement. Ce jeu de donn\u00e9e est rafraichi toutes les : 15 Minute(s) . Attention, pour des raisons de performance, ce jeu de donn\u00e9es (onglets Tableau, Carte, Analyse et Export) peut \u00eatre mis \u00e0 jour moins fr\u00e9quemment que ne l'est la source et un \u00e9cart peut exister. Aussi nous vous invitons \u00e0 utiliser nos Webservices (voir onglet Webservices BM) pour r\u00e9cup\u00e9rer la donn\u00e9e la plus fra\u00eeche. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "description": "description",
+      "geom_err": "geom_err",
+      "geom_o": "geom_o",
+      "gid": "gid",
+      "libelle": "libelle",
+      "type": "type",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cievenmtp.bdbfe228",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9v\u00e9nement impactant la circulation",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ci_evenmt_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/ci_evenmt_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

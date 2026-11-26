@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/XB7D1prTKwrc3Cwe/arcgis/rest/services/Weather_Station_LSIB/FeatureServer/41/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Weather Station' from 'Weather Station LSIB'.",
+  "format": "declarative",
+  "id": "arcgis.5a2418ad9d27.l41",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Weather Station LSIB \u2014 Weather Station",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5a2418ad9d2749688f38209c0c613fd5",
+    "arcgisLayerId": 41,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5a2418ad9d2749688f38209c0c613fd5",
+    "layerName": "Weather Station",
+    "license": "see upstream item/service terms",
+    "modified": 1764295050000,
+    "numViews": 13359,
+    "owner": "WestrekTermLicense1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/XB7D1prTKwrc3Cwe/arcgis/rest/services/Weather_Station_LSIB/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

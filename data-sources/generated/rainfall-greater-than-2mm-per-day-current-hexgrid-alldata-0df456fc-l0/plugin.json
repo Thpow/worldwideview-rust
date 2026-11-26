@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/NPIbx47lsIiu2pqz/arcgis/rest/services/2mm_baseline/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hexgrid_alldata' from 'Rainfall greater than 2mm per day (Current)'. Number of days per year exceeding 2mm rainfall - baseline Phase 1.5 data",
+  "format": "declarative",
+  "id": "arcgis.0df456fc8285.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Rainfall greater than 2mm per day (Current) \u2014 Hexgrid alldata",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0df456fc82854aa6b6d6318fe15c6f7a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0df456fc82854aa6b6d6318fe15c6f7a",
+    "layerName": "Hexgrid_alldata",
+    "license": "see upstream item/service terms",
+    "modified": 1714399951000,
+    "numViews": 21554,
+    "owner": "NationalTrust.Public",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/NPIbx47lsIiu2pqz/arcgis/rest/services/2mm_baseline/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

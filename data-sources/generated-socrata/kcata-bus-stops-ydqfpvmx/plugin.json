@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.kcmo.org/resource/ydqf-pvmx.json?$limit=5000"
+  },
+  "description": "List of KCATA Bus Stops as of November 2024. Data includes the stop ID, location, and routes services\u2014as well as other stop information like whether a bench is installed at the location.  *** This data may be inaccurate or incomplete ***",
+  "format": "declarative",
+  "id": "socrata.ydqfpvmx.ddd87802",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "KCATA Bus Stops",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "sidewalk",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.kcmo.org/d/ydqf-pvmx",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ydqf-pvmx",
+    "sourceDomain": "data.kcmo.org",
+    "updateStrategy": "poll"
+  }
+}

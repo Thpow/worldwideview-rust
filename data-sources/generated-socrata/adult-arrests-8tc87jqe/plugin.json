@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://fortlauderdale.data.socrata.com/resource/8tc8-7jqe.json?$limit=5000"
+  },
+  "description": "Adult arrests in Fort Lauderdale 2015-2020",
+  "format": "declarative",
+  "id": "socrata.8tc87jqe.61035f1a",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Adult Arrests",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "arrests",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://fortlauderdale.data.socrata.com/d/8tc8-7jqe",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "8tc8-7jqe",
+    "sourceDomain": "fortlauderdale.data.socrata.com",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://internal-data.ct.gov/resource/vw4a-3bnz.json?$limit=5000"
+  },
+  "description": "Socrata open dataset vw4a-3bnz.",
+  "format": "declarative",
+  "id": "socrata.vw4a3bnz.8a5ff6db",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Cannabis Establishments",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "cannabis",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://internal-data.ct.gov/d/vw4a-3bnz",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "vw4a-3bnz",
+    "sourceDomain": "internal-data.ct.gov",
+    "updateStrategy": "poll"
+  }
+}

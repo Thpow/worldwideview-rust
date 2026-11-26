@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/ci_zfe_voie_l/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente sous forme lin\u00e9aire les voies sp\u00e9ciales de la ZFE concern\u00e9es par une r\u00e8gle exceptionnelle sur Bordeaux M\u00e9tropole. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "url_site",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_debut": "date_debut",
+      "date_fin": "date_fin",
+      "geom_err": "geom_err",
+      "gid": "gid",
+      "ident": "ident",
+      "ident_bm": "ident_bm",
+      "vp_critair": "vp_critair",
+      "vp_horaires": "vp_horaires"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cizfevoiel.63c3f6ac",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Voie sp\u00e9ciale de la ZFE concern\u00e9e par une r\u00e8gle exceptionnelle",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ci_zfe_voie_l",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/ci_zfe_voie_l/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

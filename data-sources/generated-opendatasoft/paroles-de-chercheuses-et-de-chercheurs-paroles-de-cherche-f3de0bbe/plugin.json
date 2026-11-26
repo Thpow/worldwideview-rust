@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/paroles-de-chercheuses-et-chercheurs/exports/json?limit=5000"
+  },
+  "description": " Lanc\u00e9 en 2020, le programme r\u00e9gional \u00ab Paroles de chercheuses et chercheurs \u00bb, ce sont des conf\u00e9rences de chercheurs dans les lyc\u00e9es dont l'objectif est de susciter des vocations scientifiques chez les lyc\u00e9ens, et en particulier les lyc\u00e9ennes. Quelque 320 interventions se sont d\u00e9j\u00e0 d\u00e9roul\u00e9es entre 2020 et 2026. Dans un premier temps, la chercheuse ou le chercheur raconte la naissance de sa vocation, explique en quoi consiste son m\u00e9tier, quelle est son activit\u00e9 au quotidien, la m\u00e9thodologie qu\u2019elle ou il met en \u0153uvre, sa vision des enjeux de la recherche vis-\u00e0-vis de la soci\u00e9t\u00e9. Dans un second temps, la chercheuse ou le chercheur propose une s\u00e9quence plus p\u00e9dagogique, autour des \u00ab m\u00e9tiers de demain \u00bb. Le jeu de donn\u00e9es pr\u00e9sent\u00e9 recense l'ensemble des interventions r\u00e9alis\u00e9es depuis septembr",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "prenom",
+    "latitude": "position.lat",
+    "longitude": "position.lon",
+    "properties": {
+      "annee": "annee",
+      "civilite": "civilite",
+      "code_academie": "code_academie",
+      "laboratoire_de_l_intervenant": "laboratoire_de_l_intervenant",
+      "libelle_academie": "libelle_academie",
+      "ndeg": "ndeg",
+      "nom": "nom",
+      "prenom": "prenom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.parolesdechercheusesetchercheurs.f3de0bbe",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Paroles de chercheuses et de chercheurs",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "paroles-de-chercheuses-et-chercheurs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/paroles-de-chercheuses-et-chercheurs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

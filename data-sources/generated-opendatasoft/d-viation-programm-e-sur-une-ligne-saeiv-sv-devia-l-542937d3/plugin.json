@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/sv_devia_l/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es graphique issu du Syst\u00e8mes d'Aide \u00e0 l'Exploitation et d'Information des Voyageurs (SAEIV) repr\u00e9sente les d\u00e9viations programm\u00e9es par le syst\u00e8me de gestion du r\u00e9seau de Bordeaux M\u00e9tropole TBM, applicables \u00e0 des lignes. Une d\u00e9viation peut-\u00eatre cr\u00e9\u00e9e ou modifi\u00e9e pendant le service. Ce jeu de donn\u00e9es peut \u00eatre mis en relation avec Ligne commerciale SAEIV Arr\u00eat physique sur le r\u00e9seau et Tron\u00e7on de d\u00e9viation Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG Ce jeu de donn\u00e9e est rafraichi toutes les : 5 Minute(s) . Attention, pour des raisons de performance, ce jeu de donn\u00e9es (onglets Tableau, Carte, Analyse et Export) peut \u00eatre mis \u00e0 jour moins fr\u00e9quemment que ne l'est la source et un \u00e9cart peut exister. Aussi",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "actif": "actif",
+      "debut": "debut",
+      "decalage": "decalage",
+      "fin": "fin",
+      "gid": "gid",
+      "ident": "ident",
+      "libelle": "libelle",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.svdevial.542937d3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9viation programm\u00e9e sur une ligne SAEIV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sv_devia_l",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/sv_devia_l/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

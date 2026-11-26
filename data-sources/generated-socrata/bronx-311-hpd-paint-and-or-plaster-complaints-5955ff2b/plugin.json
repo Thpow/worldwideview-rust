@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://bronx.lehman.cuny.edu/resource/5955-ff2b.json?$limit=5000"
+  },
+  "description": "Bronx 311 service requests for paint and/or plaster",
+  "format": "declarative",
+  "id": "socrata.5955ff2b.04806409",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Bronx 311 HPD - Paint and/or Plaster Complaints",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "311 service request",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://bronx.lehman.cuny.edu/d/5955-ff2b",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "5955-ff2b",
+    "sourceDomain": "bronx.lehman.cuny.edu",
+    "updateStrategy": "poll"
+  }
+}

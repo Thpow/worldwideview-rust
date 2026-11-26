@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/1UvBaQ5y1ubjUPmd/arcgis/rest/services/Sheriff_Restriction_Areas/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=300"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sheriff Restriction Areas' from 'Sheriff_Restriction_Areas'. Sheriff restriction areas in Pierce County as determined by resolution or ordinance.",
+  "format": "declarative",
+  "id": "arcgis.00b0201ac9b9.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Sheriff Restriction Areas",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.6599999999999999,
+    "maxEntities": 300
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "00b0201ac9b9492394ad1701ecf9fdaa",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=00b0201ac9b9492394ad1701ecf9fdaa",
+    "layerName": "Sheriff Restriction Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1748480978000,
+    "numViews": 14225,
+    "owner": "PCWA_OpenData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/1UvBaQ5y1ubjUPmd/arcgis/rest/services/Sheriff_Restriction_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

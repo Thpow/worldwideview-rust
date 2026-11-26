@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/RHVPKKiFTONKtxq3/ArcGIS/rest/services/NOAA_storm_reports_v1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NOAA TORNADO Storm Reports (24 hours)' from 'Hazards - All Hazards - Live - Point - Storm Reports (Esri/NOAA)'. This layer contains continuously updated U.S. tornado reports, wind storm reports and hail storm reports.",
+  "format": "declarative",
+  "id": "arcgis.d147ebdaf4fd.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Hazards - All Hazards - Live - Point - Storm Reports (Esri/NOAA) \u2014 NOAA Tornado Storm Reports",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d147ebdaf4fd4d11a4d5e8663b1d990f",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d147ebdaf4fd4d11a4d5e8663b1d990f",
+    "layerName": "NOAA TORNADO Storm Reports (24 hours)",
+    "license": "see upstream item/service terms",
+    "modified": 1755192697000,
+    "numViews": 17604,
+    "owner": "FEMA_Region_6_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/RHVPKKiFTONKtxq3/ArcGIS/rest/services/NOAA_storm_reports_v1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ZYK688A64hFRZ5yX/arcgis/rest/services/Tennessee_Airports_at_Risk__Runway_Infrastructure_and_Natural_Hazards_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BETA___Hazard__Centroids3' from 'Tennessee Airports at Risk_ Runway Infrastructure and Natural Hazards_FL'. This feature layer displays natural hazards at selected primary airports in Tennessee using the National Transportation Atlas Database Hazard Exposure: Primary Airport Parcels dataset. Runway locations are included to provide aviation infrastructure context.",
+  "format": "declarative",
+  "id": "arcgis.c0070691708f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Tennessee Airports at Risk Runway Infrastructure and Natural Hazards FL \u2014 BETA Hazard Centroids3",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c0070691708f40f3a1487829260affda",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c0070691708f40f3a1487829260affda",
+    "layerName": "BETA___Hazard__Centroids3",
+    "license": "see upstream item/service terms",
+    "modified": 1792832032000,
+    "numViews": 5359,
+    "owner": "Fnamuli",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ZYK688A64hFRZ5yX/arcgis/rest/services/Tennessee_Airports_at_Risk__Runway_Infrastructure_and_Natural_Hazards_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

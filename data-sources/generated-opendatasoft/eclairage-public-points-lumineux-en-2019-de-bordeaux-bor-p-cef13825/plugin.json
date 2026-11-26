@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/bor_ptlum/exports/json?limit=5000"
+  },
+  "description": "Liste des points lumineux de l'\u00e9clairage public de la ville g\u00e9olocalis\u00e9s en 2019. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "partitionkey",
+    "latitude": "geometrie.lat",
+    "longitude": "geometrie.lon",
+    "properties": {
+      "categorie": "categorie",
+      "code_pl": "code_pl",
+      "domaine": "domaine",
+      "entityid": "entityid",
+      "partitionkey": "partitionkey",
+      "rowkey": "rowkey",
+      "timestamp": "timestamp",
+      "x_long": "x_long"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.borptlum.cef13825",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Eclairage public \u2014 Points lumineux en 2019 de Bordeaux",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bor_ptlum",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geometrie",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/bor_ptlum/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

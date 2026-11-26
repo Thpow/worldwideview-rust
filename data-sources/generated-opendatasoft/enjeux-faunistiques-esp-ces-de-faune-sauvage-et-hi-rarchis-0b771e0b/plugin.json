@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/ec_enjeux_faunistiques_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente sous forme de carroyage les zones \u00e0 enjeux faunistiques (esp\u00e8ces de faune sauvage) et expose une hi\u00e9rarchisation des enjeux de conservation, via un indice de notation, sur le territoire de Bordeaux M\u00e9tropole. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "insee",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "enjeu_amphibien": "enjeu_amphibien",
+      "enjeu_global_faune": "enjeu_global_faune",
+      "enjeu_mammifere": "enjeu_mammifere",
+      "enjeu_odonate": "enjeu_odonate",
+      "enjeu_oiseau": "enjeu_oiseau",
+      "enjeu_orthoptere": "enjeu_orthoptere",
+      "gid": "gid",
+      "insee": "insee"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ecenjeuxfaunistiquess.0b771e0b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Enjeux faunistiques. Esp\u00e8ces de faune sauvage et hi\u00e9rarchisation des enjeux de conservation",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ec_enjeux_faunistiques_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/ec_enjeux_faunistiques_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

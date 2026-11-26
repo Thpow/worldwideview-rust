@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/irfn_complet/exports/json?limit=5000"
+  },
+  "description": " L'indice de risque de fragilit\u00e9 num\u00e9rique Objectif : La construction d\u2019un indicateur de risque de fragilit\u00e9 num\u00e9rique a pour objectif de : R\u00e9v\u00e9ler la probabilit\u00e9 que sur un territoire, une partie significative de la population cibl\u00e9e se trouve en situation de fragilit\u00e9 num\u00e9rique Identifier des zones de fragilit\u00e9 num\u00e9rique, construire une typologie de territoire du point de vue de la fragilit\u00e9 num\u00e9rique Disposer d\u2019un outil de r\u00e9flexion, d\u2019aide \u00e0 la d\u00e9cision M\u00e9thodologie : L\u2019indice de risque de fragilit\u00e9 num\u00e9rique repose sur une m\u00e9thode d\u00e9velopp\u00e9e par le SGAR Occitanie (\u00ab Le diagnostic r\u00e9gional des zones de fragilit\u00e9 num\u00e9rique \u2013 Projet Incub-O \u00bb, SGAR Occitanie, auteure Sarodja NAMINZO sous la direction de Philippe MATHONNET) avec le concours de l\u2019Ansa, en partenariat avec la Mednum et adap",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "source",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee_ref": "annee_ref",
+      "commentaires": "commentaires",
+      "decoupage": "decoupage",
+      "id_territoire": "id_territoire",
+      "lib_com": "lib_com",
+      "lib_territoire": "lib_territoire",
+      "source": "source",
+      "zone": "zone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.irfncomplet.3a079366",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Les indicateurs de risque de fragilit\u00e9 num\u00e9rique",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "irfn_complet",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/irfn_complet/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

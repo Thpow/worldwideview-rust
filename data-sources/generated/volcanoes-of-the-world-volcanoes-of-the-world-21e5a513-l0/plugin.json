@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/YiULsZbgRKmBtdZN/arcgis/rest/services/Volcanoes_of_the_world/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Volcanoes of the world' from 'Volcanoes_of_the_world'. Volcano Eruption periods and location",
+  "format": "declarative",
+  "id": "arcgis.21e5a513c2df.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Volcanoes of the world",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "21e5a513c2df42bab332100de1bd0d66",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=21e5a513c2df42bab332100de1bd0d66",
+    "layerName": "Volcanoes of the world",
+    "license": "see upstream item/service terms",
+    "modified": 1480878916000,
+    "numViews": 21531,
+    "owner": "JPlaksa_UVM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/YiULsZbgRKmBtdZN/arcgis/rest/services/Volcanoes_of_the_world/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

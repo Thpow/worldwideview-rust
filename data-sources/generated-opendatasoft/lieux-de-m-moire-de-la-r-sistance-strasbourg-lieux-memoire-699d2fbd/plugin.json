@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/lieux_memoire_resistance/exports/json?limit=5000"
+  },
+  "description": " Ce circuit des lieux de m\u00e9moire de la r\u00e9sistance \u00e0 Strasbourg dans les ann\u00e9es 1930 \u00e0 1945 r\u00e9sulte d'un projet collectif citoyen du Club Jacques Peirotes (Site du Club Jacques Peirotes) lanc\u00e9 \u00e0 la fin de l'\u00e9t\u00e9 2024, qui a aussi abouti \u00e0 la parution en mai 2025 du livre \"R\u00e9sistantes et r\u00e9sistants strasbourgeois\" (http://edbh.fr/) . Les r\u00e9sistants strasbourgeois ont agi un peu partout en France, en Afrique du Nord, \u00e0 Londres, mais aussi \u00e0 Strasbourg m\u00eame. Dans cette ville, seize lieux renvoient \u00e0 des endroits o\u00f9 se sont cristallis\u00e9es, organis\u00e9es ou r\u00e9alis\u00e9es leurs multiples actions. La jeunesse a jou\u00e9 un r\u00f4le important dans la r\u00e9sistance strasbourgeoise et par l\u00e0 les lieux o\u00f9 ils ont \u00e9t\u00e9 form\u00e9s comme les lyc\u00e9es Fustel de Coulanges et Kl\u00e9ber Saint-Jean, le Coll\u00e8ge \u00e9piscopal Saint-Etienne et l",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commentaire": "commentaire",
+      "lieux": "lieux",
+      "nom": "nom",
+      "photo": "photo",
+      "source": "source"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lieuxmemoireresistance.699d2fbd",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Lieux de m\u00e9moire de la r\u00e9sistance \u00e0 Strasbourg",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lieux_memoire_resistance",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/lieux_memoire_resistance/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

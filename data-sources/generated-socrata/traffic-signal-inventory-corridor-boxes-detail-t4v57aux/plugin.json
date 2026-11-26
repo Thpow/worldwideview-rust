@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.winnipeg.ca/resource/t4v5-7aux.json?$limit=5000"
+  },
+  "description": "Information on flashing pedestrian corridors. Provides info on size and number of flashing pedestrian corridor boxes.  Signal Location Number is based on general point location data from the Traffic Signals Inventory \u2013 Locations.  Point data in dataset maps to the specific pole location that supports this component. This data may change periodically. Parent Component to Traffic Signal Inventory \u2013 Corridor Box Indications Detail Component ID",
+  "format": "declarative",
+  "id": "socrata.t4v57aux.e8963abe",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Traffic Signal Inventory - Corridor Boxes Detail",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic signal",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.winnipeg.ca/d/t4v5-7aux",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "t4v5-7aux",
+    "sourceDomain": "data.winnipeg.ca",
+    "updateStrategy": "poll"
+  }
+}

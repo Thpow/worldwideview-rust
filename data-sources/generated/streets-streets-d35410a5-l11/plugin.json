@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/VJvqwZ3JnU52C9ua/arcgis/rest/services/Streets/FeatureServer/11/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Streets' from 'Streets'. Segmented road centerline file created for the purpose of geocoding within 911 dispatch mapping applications and used for the purposes of directing first responders to emergency calls. Data initially created by City of Tulsa. INCOG contracted to keep the file up to date starting in July of 2010.",
+  "format": "declarative",
+  "id": "arcgis.d35410a5e00e.l11",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polyline"
+  ],
+  "name": "Streets (MMount2123)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d35410a5e00e42b0a1621b624eea23f2",
+    "arcgisLayerId": 11,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d35410a5e00e42b0a1621b624eea23f2",
+    "layerName": "Streets",
+    "license": "see upstream item/service terms",
+    "modified": 1770915492000,
+    "numViews": 9766,
+    "owner": "MMount2123",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/VJvqwZ3JnU52C9ua/arcgis/rest/services/Streets/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

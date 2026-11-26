@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/lieu_don_solidaire/exports/json?limit=5000"
+  },
+  "description": "Cette couche de donn\u00e9es localise les lieux de dons tels que les bo\u00eetes \u00e0 lire, les r\u00e9frig\u00e9rateurs partag\u00e9s, les points de d\u00e9p\u00f4t \"Le Relais\", les cabanes \u00e0 dons, ... sur le territoire de Rennes M\u00e9tropole.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "date_maj": "date_maj",
+      "description": "description",
+      "gml_id": "gml_id",
+      "id_lieu_don": "id_lieu_don",
+      "nom": "nom",
+      "source": "source",
+      "type_espace": "type_espace"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lieudonsolidaire.c10bf514",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Lieux de don solidaire sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lieu_don_solidaire",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/lieu_don_solidaire/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

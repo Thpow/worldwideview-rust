@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/pup/exports/json?limit=5000"
+  },
+  "description": "Cette couche de polygones recense les p\u00e9rim\u00e8tres des Projets Urbains Partenariaux (PUP) sur Rennes M\u00e9tropole. Un Projet Urbain Partenarial (PUP) est une m\u00e9thode de financement contractualis\u00e9e. Cr\u00e9\u00e9 par l\u2019article 43 de la loi n\u00b0 2009-323 du 25 mars 2009, un PUP est une nouvelle forme de participation au financement des \u00e9quipements publics. Sur le territoire de Rennes M\u00e9tropole, diff\u00e9rents PUP sont recens\u00e9s (cf. informations attributaires de la base de donn\u00e9es SIG) : - des p\u00e9rim\u00e8tres de projets urbains partenariaux (PUP) au titre de l''article L.332-11- 3 I du Code de l\u2019Urbanisme, instaur\u00e9s par une convention sign\u00e9e des diff\u00e9rents partenaires ; - des p\u00e9rim\u00e8tres de participation \u00e9largie (PUP dits \"forc\u00e9s\" ou \"\u00e9largis\") institu\u00e9s au titre de l'article L.332-11- 3 II du Code de l\u2019Urbanisme, ins",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_com",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "etape": "etape",
+      "gml_id": "gml_id",
+      "id_pup": "id_pup",
+      "nom_com": "nom_com",
+      "nom_pup": "nom_pup",
+      "observation": "observation",
+      "type_pup": "type_pup"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pup.90eb61a6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Projets Urbains Partenariaux (PUP) sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "pup",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/pup/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

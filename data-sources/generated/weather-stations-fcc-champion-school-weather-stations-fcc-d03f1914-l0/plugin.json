@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/CI1e5PKQXvJgmJK8/arcgis/rest/services/Champion_School_Weather_Stations_FCC/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Champion_School_Weather_Stations_FCC' from 'Weather Stations FCC'. Weather Monitoring Stations in Fingal County Council",
+  "format": "declarative",
+  "id": "arcgis.d03f19144a7d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Champion School Weather Stations FCC",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d03f19144a7d4be7bb185dfd6ef4b4c5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d03f19144a7d4be7bb185dfd6ef4b4c5",
+    "layerName": "Champion_School_Weather_Stations_FCC",
+    "license": "see upstream item/service terms",
+    "modified": 1779095596000,
+    "numViews": 21083,
+    "owner": "FingalAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/CI1e5PKQXvJgmJK8/arcgis/rest/services/Champion_School_Weather_Stations_FCC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/m2G1HX6mtf0Iwoos/arcgis/rest/services/Grassland_Obligate_Nesting_Zones/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Grassland Obligate Nesting Areas' from 'Grassland Obligate Nesting Zones'. Collector map to communicate grassland obligate nesting zones to the Livestock Team. Early in the season, probable and possible zones will be indicated. As the nesting season proceeds, zones will be narrowed down to those required to protect nests.",
+  "format": "declarative",
+  "id": "arcgis.42d249c0277d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Grassland Obligate Nesting Zones \u2014 Grassland Obligate Nesting Areas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "42d249c0277d4c65a845e4e612e476d9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=42d249c0277d4c65a845e4e612e476d9",
+    "layerName": "Grassland Obligate Nesting Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1625674343000,
+    "numViews": 6444,
+    "owner": "elijahg@stonebarnscenter.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/m2G1HX6mtf0Iwoos/arcgis/rest/services/Grassland_Obligate_Nesting_Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

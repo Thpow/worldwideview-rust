@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.cityofchicago.org/d/hu6v-hsqb
 - Portal domain: `data.cityofchicago.org`
 - Resource ID: `hu6v-hsqb`
-- Discovery term: `farmers market`
+- Discovery term: `intersection`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.cityofnewyork.us/resource/ps5m-zmfg.json?$limit=5000"
+  },
+  "description": "Transit Signal Priority (TSP) is a traffic signal system that allows buses to move through roadway intersections faster by giving them an earlier green light. This dataset shows intersections across New York City where TSP treatments have been deployed and is in operation. It includes information on TSP installation date, associated bus routes, and location details.   This dataset is related to Transit Signal Priority - Corridors and Bus Queue Jump Traffic Signal Locations datasets as they describe where transit priority treatments are implemented and how they relate to specific corridors and intersections.   For additional information on Transit Signal Priority (TSP), please visit: https://www.nyc.gov/html/brt/html/projects/projects.shtml  Note: The count of enabled intersections is subje",
+  "format": "declarative",
+  "id": "socrata.ps5mzmfg.6bb02e25",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Transit Signal Priority (TSP) Locations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic signal",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/ps5m-zmfg",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ps5m-zmfg",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.bloomington.in.gov/resource/dcr5-fg4c.json?$limit=5000"
+  },
+  "description": "Data from the Traffic Count Database System managed by the Department of Engineering.",
+  "format": "declarative",
+  "id": "socrata.dcr5fg4c.325b237d",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Traffic Counts (data.bloomington.in.gov)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic count",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.bloomington.in.gov/d/dcr5-fg4c",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "dcr5-fg4c",
+    "sourceDomain": "data.bloomington.in.gov",
+    "updateStrategy": "poll"
+  }
+}

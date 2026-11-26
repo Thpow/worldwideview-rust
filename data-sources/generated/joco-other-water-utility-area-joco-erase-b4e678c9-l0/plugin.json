@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/lZxP8dg1oqwTpduR/arcgis/rest/services/Joco_Other_Water_Utility/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'JOCO_Erase' from 'Joco Other Water Utility Area'. The part of Johnson County in which WaterOne does not provide water.",
+  "format": "declarative",
+  "id": "arcgis.b4e678c935de.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Joco Other Water Utility Area \u2014 JOCO Erase",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b4e678c935de45c1a6d6cc36bac5aca4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b4e678c935de45c1a6d6cc36bac5aca4",
+    "layerName": "JOCO_Erase",
+    "license": "see upstream item/service terms",
+    "modified": 1635886433000,
+    "numViews": 17149,
+    "owner": "GSDAGO_Publisher",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/lZxP8dg1oqwTpduR/arcgis/rest/services/Joco_Other_Water_Utility/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://datacube.services.geo.ca/stac/api/collections/resgeo-mc"
+  },
+  "description": "This dataset contains spatial indices of environmental and social sensitivities for natural resources development for all of Canada. Both model result rasters (index maps) and input factors (weighted indices) are included along with point file locations of mineral, forestry, renewable energy, and future major projects.",
+  "format": "declarative",
+  "id": "ckan-open.canada.a2be1a0975",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Environmental and Social Sensitivity (ESG) Index Map for Natural Resources Development in (canada)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "9326c193-879b-49fa-80a7-d2c5da37b44b",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://datacube.services.geo.ca/stac/api/collections/resgeo-mc",
+    "license": "Open Government Licence - Canada",
+    "modified": "2026-05-06T12:00:52.117633",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "8cf2c780-bd78-496f-a898-f93bbd019e09",
+    "resourceName": "14. Monte Carlo Simulation (MC) - SpatioTemporal Asset Catalog (STAC) Application Programming Interface (API)",
+    "resourceUrl": "https://datacube.services.geo.ca/stac/api/collections/resgeo-mc",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

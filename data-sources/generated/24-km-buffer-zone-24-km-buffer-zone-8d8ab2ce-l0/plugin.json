@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/poQdgvLD6DHnbpsT/arcgis/rest/services/24_Km__Buffer_Zone/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '24_Km__Buffer_Zone' from '24_Km__Buffer_Zone'. Feature layer generated from Buffer",
+  "format": "declarative",
+  "id": "arcgis.8d8ab2ceef60.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "24 Km Buffer Zone",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8d8ab2ceef6048bba409fb216add5f98",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8d8ab2ceef6048bba409fb216add5f98",
+    "layerName": "24_Km__Buffer_Zone",
+    "license": "see upstream item/service terms",
+    "modified": 1579077433000,
+    "numViews": 8001,
+    "owner": "ldrapete",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/poQdgvLD6DHnbpsT/arcgis/rest/services/24_Km__Buffer_Zone/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

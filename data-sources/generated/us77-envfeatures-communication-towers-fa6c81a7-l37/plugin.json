@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/sFujhckYoxsqnpfe/arcgis/rest/services/US77_EnvFeatures/FeatureServer/37/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Communication Towers' from 'US77_EnvFeatures'. Environmental features for public meeting map for TxDOT US77 Odem Area Planning Study",
+  "format": "declarative",
+  "id": "arcgis.fa6c81a793d8.l37",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "US77 EnvFeatures \u2014 Communication Towers",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fa6c81a793d84113804e41f05382190e",
+    "arcgisLayerId": 37,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fa6c81a793d84113804e41f05382190e",
+    "layerName": "Communication Towers",
+    "license": "see upstream item/service terms",
+    "modified": 1665783650000,
+    "numViews": 21162,
+    "owner": "MoonLight_User",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/sFujhckYoxsqnpfe/arcgis/rest/services/US77_EnvFeatures/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

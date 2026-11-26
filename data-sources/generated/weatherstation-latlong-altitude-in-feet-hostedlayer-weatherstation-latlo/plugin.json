@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/4Y5FNypV9g2Wgf92/arcgis/rest/services/WeatherStation_LatLong_Altitude_in_Feet_HostedLayer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WeatherStation_LatLong_Altitude_in_Feet_HostedLayer' from 'WeatherStation_LatLong Altitude in Feet_HostedLayer'. NOAA weather stations in Larimer County that we have historic data for",
+  "format": "declarative",
+  "id": "arcgis.8d5dced724ca.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Weather Station LatLong Altitude in Feet HostedLayer",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8d5dced724ca4a72895daac406290d59",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8d5dced724ca4a72895daac406290d59",
+    "layerName": "WeatherStation_LatLong_Altitude_in_Feet_HostedLayer",
+    "license": "see upstream item/service terms",
+    "modified": 1654281018000,
+    "numViews": 6075,
+    "owner": "wickennk@co.larimer.co.us_larimer",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/4Y5FNypV9g2Wgf92/arcgis/rest/services/WeatherStation_LatLong_Altitude_in_Feet_HostedLayer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

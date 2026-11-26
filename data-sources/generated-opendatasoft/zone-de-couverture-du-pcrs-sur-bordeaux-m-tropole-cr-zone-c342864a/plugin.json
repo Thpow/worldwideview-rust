@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/cr_zone_couverture_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente sous forme de surfaciques les zones couvertes du Plan de Corps de Rue Simplifi\u00e9 (PCRS) vecteur sur le territoire de Bordeaux M\u00e9tropole. Les zones sont d\u00e9coup\u00e9es par lot de livraison avec indication de la date de r\u00e9ception et de l'\u00e9tat du plan tel que d\u00e9j\u00e0 constitu\u00e9, n\u00e9cessitant une mise \u00e0 jour ou en cours d'acquisition. Le plan PCRS est consultable sous forme de fichiers associ\u00e9s \u00e0 chaque lot. Un lot regroupe plusieurs voies connexes sur quelques kilom\u00e8tres lin\u00e9aires. Les zones d\u00e9j\u00e0 constitu\u00e9es sont d\u00e9limit\u00e9es par l'emprise globale r\u00e9elle du plan PCRS alors que les autres zones ont des dimensions fictives dans l'attente de la cr\u00e9ation du plan. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "date_reception": "date_reception",
+      "etat": "etat",
+      "geom_err": "geom_err",
+      "gid": "gid",
+      "lien": "lien",
+      "lot": "lot",
+      "mdate": "mdate"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.crzonecouvertures.c342864a",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Zone de couverture du PCRS sur Bordeaux M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cr_zone_couverture_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/cr_zone_couverture_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

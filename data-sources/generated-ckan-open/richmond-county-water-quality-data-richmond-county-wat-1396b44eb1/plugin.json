@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.novascotia.ca/api/views/v6sa-tiit/rows.csv?accessType=DOWNLOAD&bom=true&format=true"
+  },
+  "description": "Oceanographic data from stationary moorings deployed as part of the Centre for Marine Applied Research's (CMAR) Coastal Monitoring Program.",
+  "fieldMapping": {
+    "id": "id",
+    "label": "station",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.1396b44eb1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Richmond County Water Quality Data \u2014 Richmond County Water Quality Data (CSV Excel)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "e8e5f519-39c8-f072-0046-3a5996c29c64",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.novascotia.ca/api/views/v6sa-tiit/rows.csv?accessType=DOWNLOAD&bom=true&format=true",
+    "license": "Open Government Licence \u2013 Nova Scotia",
+    "modified": "2026-11-11T17:01:07.767133",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "7162d3bb-921e-4701-86cb-07457be06429",
+    "resourceName": "Richmond County Water Quality Data (CSV Excel)",
+    "resourceUrl": "https://data.novascotia.ca/api/views/v6sa-tiit/rows.csv?accessType=DOWNLOAD&bom=true&format=true",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

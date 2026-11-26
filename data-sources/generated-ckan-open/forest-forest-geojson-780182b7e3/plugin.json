@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gnb.socrata.com/api/geospatial/6akw-nues?method=export&format=GeoJSON"
+  },
+  "description": "Forest cover polygons interpreted from aerial imagery on a 10 year cycle for the province of New Brunswick. The attributes contain information that describes the stand characteristics for that polygon area.",
+  "format": "declarative",
+  "id": "ckan-open.canada.780182b7e3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Forest \u2014 Forest (Geojson)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "9c38e7b9-c3b5-a394-e60a-b145b9ee31eb",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gnb.socrata.com/api/geospatial/6akw-nues?method=export&format=GeoJSON",
+    "license": "Open Government Licence - New Brunswick",
+    "modified": "2026-11-25T15:01:47.592465",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "5f585a9a-5f69-44de-a772-e20b80b011d4",
+    "resourceName": "Forest (Geojson)",
+    "resourceUrl": "https://gnb.socrata.com/api/geospatial/6akw-nues?method=export&format=GeoJSON",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

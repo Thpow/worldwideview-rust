@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/parking-permit-zones/exports/geojson"
+  },
+  "description": "This dataset describes the eligibility zones for residential parking permits in the City of Ballarat. The information was collected as the zones were defined. The intended use of the information is to inform the public of the eligibility zones for residential parking permits in the City of Ballarat. This dataset is static and is only updated if there is a change.",
+  "format": "declarative",
+  "id": "ckan-open.australia.4427708a54",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Parking Permit Zones \u2014 Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "parking-permit-zones",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/parking-permit-zones",
+    "license": "Other (Open)",
+    "modified": "2024-02-12T00:09:06.305218",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "57bc3e69-dd40-468c-8a9b-eeb784745f29",
+    "resourceName": "GEOJSON",
+    "resourceUrl": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/parking-permit-zones/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

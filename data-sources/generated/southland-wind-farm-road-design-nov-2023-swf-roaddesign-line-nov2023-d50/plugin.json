@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/9kxVZCCA82WAfV4x/arcgis/rest/services/SWF_Road_Design_Oct_2023/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SWF_RoadDesign_Line_Nov2023' from 'Southland Wind Farm - Road Design Nov 2023'.",
+  "format": "declarative",
+  "id": "arcgis.d5088f023e49.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Southland Wind Farm - Road Design Nov 2023 \u2014 SWF RoadDesign Line Nov2023",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d5088f023e4945bbb2fedf0dbb4e894a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d5088f023e4945bbb2fedf0dbb4e894a",
+    "layerName": "SWF_RoadDesign_Line_Nov2023",
+    "license": "see upstream item/service terms",
+    "modified": 1705632880000,
+    "numViews": 6178,
+    "owner": "tom@collaborations",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/9kxVZCCA82WAfV4x/arcgis/rest/services/SWF_Road_Design_Oct_2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

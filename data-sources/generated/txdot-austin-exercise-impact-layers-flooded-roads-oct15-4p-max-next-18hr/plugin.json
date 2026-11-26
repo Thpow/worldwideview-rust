@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/7DRakJXKPEhwv0fM/arcgis/rest/services/TxDOT_Austin_Exercise_Impact_Layers/FeatureServer/19/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flooded Roads Oct15 4p Max Next 18hrs' from 'TxDOT Austin Exercise Impact Layers'. Layers used for Austin District exercise in January, 2023. These layers are for demonstration purposes only.",
+  "format": "declarative",
+  "id": "arcgis.e894bd25b156.l19",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "TxDOT Austin Exercise Impact Layers \u2014 Flooded Roads Oct15 4p Max Next 18hrs",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e894bd25b15649dd8d119db0c378ebd8",
+    "arcgisLayerId": 19,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e894bd25b15649dd8d119db0c378ebd8",
+    "layerName": "Flooded Roads Oct15 4p Max Next 18hrs",
+    "license": "see upstream item/service terms",
+    "modified": 1671741848000,
+    "numViews": 15563,
+    "owner": "twhiteaker",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/7DRakJXKPEhwv0fM/arcgis/rest/services/TxDOT_Austin_Exercise_Impact_Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/road-corridors/exports/geojson"
+  },
+  "description": "This shapefile shows all of the public road and laneway segments within the City of Melbourne. This outlines the street name and the names of the between streets For further information on who is the responsible authority for the road can be found in the attached document.",
+  "format": "declarative",
+  "id": "ckan-open.australia.16c4599a08",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Road corridors \u2014 Road corridors Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "road-corridors",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/road-corridors",
+    "license": "Other (Open)",
+    "modified": "2024-02-07T21:53:07.412698",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "15f4e500-4372-4298-85fe-b58fac19ab9e",
+    "resourceName": "Road corridors GEOJSON",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/road-corridors/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/JIWIlu2r6MMHV3IP/arcgis/rest/services/FamMap/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bee hive' from 'FamMap'. Features on the map are presented including the bee hives, swale, water spickets, cell tower, compost, HUB ponds, roads, trees, gates, buildings, woodlot, pasture, solar arrays, the pond, and planting fields.",
+  "format": "declarative",
+  "id": "arcgis.c51281238f58.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "FamMap \u2014 Bee hive",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c51281238f584faeaf4f0e0a93617b37",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c51281238f584faeaf4f0e0a93617b37",
+    "layerName": "Bee hive",
+    "license": "see upstream item/service terms",
+    "modified": 1701092416000,
+    "numViews": 10527,
+    "owner": "gis_working_group_DickinsonGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/JIWIlu2r6MMHV3IP/arcgis/rest/services/FamMap/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

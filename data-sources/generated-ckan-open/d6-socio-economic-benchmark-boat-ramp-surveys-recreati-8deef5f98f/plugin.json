@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoserver.imas.utas.edu.au/geoserver/NESP/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=NESP%3ANESP_D6_recboating_modelled&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This record relates to recreational use patterns from surveys with recreational boaters at 12 locations around Australia across 2019-2020. The collected recreational use patterns are intended to be indicative of use levels for various marine areas. Use patterns were recorded during face-to-face surveys at boat ramps using gridded maps upon which boaters indicated areas they had visited in the last 12 months along with approximate percentages, indicating the relative time spent at each location. Data is supplied as modelled frequency of recreational boating trips (per grid cell per year), based on aggregated boat ramp survey data.",
+  "format": "declarative",
+  "id": "ckan-open.australia.8deef5f98f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "D6 Socio-economic benchmark boat-ramp surveys - recreational use patterns \u2014 Shape-zip",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "d6-socio-economic-benchmark-boat-ramp-surveys-recreational-use-patterns6",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoserver.imas.utas.edu.au/geoserver/NESP/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=NESP%3ANESP_D6_recboating_modelled&outputFormat=SHAPE-ZIP",
+    "license": "notspecified",
+    "modified": "2026-09-15T23:59:54.979996",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "d73a3053-acca-4e9b-aa09-fa62ebd4ef98",
+    "resourceName": "SHAPE-ZIP",
+    "resourceUrl": "https://geoserver.imas.utas.edu.au/geoserver/NESP/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=NESP%3ANESP_D6_recboating_modelled&outputFormat=SHAPE-ZIP",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "NESP:NESP_D6_recboating_modelled",
+    "wfsVersion": "2.0.0"
+  }
+}

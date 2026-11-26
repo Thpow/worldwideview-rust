@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/police-municipale-effectifs-par-commune/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es recense pour les ann\u00e9es 2018 \u00e0 2024 et pour les communes ou intercommunalit\u00e9s des d\u00e9partements franciliens ayant un service de police municipale : le nombre de policiers municipaux, le nombre d'agents de surveillance de la voie publique, le nombre de gardes-champ\u00eatres, le nombre de ma\u00eetres chiens et de chiens de patrouille de police municipale. Les polices municipales sont r\u00e9gies par le livre V du code de la s\u00e9curit\u00e9 int\u00e9rieure, le code g\u00e9n\u00e9ral des collectivit\u00e9s territoriales et le code de proc\u00e9dure p\u00e9nale, qui ont d\u00e9fini leur organisation et leur fonctionnement. Plac\u00e9s sous l\u2019autorit\u00e9 des maires, les agents de police municipale disposent de comp\u00e9tences de police administrative et de certaines comp\u00e9tences de police judiciaire d\u00e9finies par la loi, qu\u2019ils exercent sous le ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_departement",
+    "latitude": "centroid.lat",
+    "longitude": "centroid.lon",
+    "properties": {
+      "annee": "annee",
+      "commune_ou_epci_ayant_un_service_de_police_municipale": "commune_ou_epci_ayant_un_service_de_police_municipale",
+      "mise_en_commun_d_agents_de_police_municipale_entre_communes": "mise_en_commun_d_agents_de_police_municipale_entre_communes",
+      "nom_departement": "nom_departement",
+      "nombre_d_agents_de_police_municipale": "nombre_d_agents_de_police_municipale",
+      "nombre_d_asvp_asp_a_paris": "nombre_d_asvp_asp_a_paris",
+      "nombre_d_habitants": "nombre_d_habitants",
+      "num_departement": "num_departement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.policemunicipaleeffectifsparcommune.3c35b196",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "opendatasoft"
+  ],
+  "name": "Police municipale \u2014 effectifs par commune",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "police-municipale-effectifs-par-commune",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "centroid",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/police-municipale-effectifs-par-commune/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/VAI453sU9tG9rSmh/arcgis/rest/services/UsHist_WorldWarII_features/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'D_Day_Locations' from 'UsHist_WorldWarII_features'. Layers for World War II maps including D-Day, Pearl Harbor and the Japanese Empire.",
+  "format": "declarative",
+  "id": "arcgis.2f7262ee8c74.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "UsHist WorldWarII features \u2014 D Day Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2f7262ee8c74488d88ca1c7e9a206548",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2f7262ee8c74488d88ca1c7e9a206548",
+    "layerName": "D_Day_Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1442518236000,
+    "numViews": 20901,
+    "owner": "Maps.com_carto",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/VAI453sU9tG9rSmh/arcgis/rest/services/UsHist_WorldWarII_features/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

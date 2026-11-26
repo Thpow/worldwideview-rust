@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/modes_doux_domaine_gestionnaire/exports/json?limit=5000"
+  },
+  "description": "Cette couche indique pour les modes doux du territoire de Rennes M\u00e9tropole la domanialit\u00e9 du foncier et qui en assure la gestion.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "domaine": "domaine",
+      "gestionnaire": "gestionnaire",
+      "gml_id": "gml_id",
+      "id": "id",
+      "mode": "mode",
+      "nom_commune": "nom_commune",
+      "nom_voie": "nom_voie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.modesdouxdomainegestionnaire.38d47cca",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Domanialit\u00e9 et gestionnaire des modes doux de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "modes_doux_domaine_gestionnaire",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/modes_doux_domaine_gestionnaire/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

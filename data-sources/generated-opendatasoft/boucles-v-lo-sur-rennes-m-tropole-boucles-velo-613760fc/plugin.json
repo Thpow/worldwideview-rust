@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/boucles_velo/exports/json?limit=5000"
+  },
+  "description": "La Haute Bretagne Ille-et-Vilaine offre de nombreuses possibilit\u00e9s de balades et randonn\u00e9es. L'Agence de d\u00e9veloppement touristique d'Ille-et-Vilaine en collaboration avec le Pays de Rennes a fait num\u00e9ris\u00e9 le parcours de nombreuses randonn\u00e9es \u00e0 r\u00e9aliser \u00e0 pied, \u00e0 v\u00e9lo, \u00e0 cheval et sur l\u2019eau. Plusieurs boucles v\u00e9lo empi\u00e8tent sur le territoire des communes de Rennes M\u00e9tropole. Celles-ci sont repr\u00e9sent\u00e9es sous la forme de lignes dans cette couche.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "circuit": "circuit",
+      "commune_rm": "commune_rm",
+      "gml_id": "gml_id",
+      "longueur_geo": "longueur_geo",
+      "nom": "nom",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bouclesvelo.613760fc",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Boucles v\u00e9lo sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "boucles_velo",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/boucles_velo/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

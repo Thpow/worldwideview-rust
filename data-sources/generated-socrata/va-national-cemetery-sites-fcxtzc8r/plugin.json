@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.datahub.va.gov/resource/fcxt-zc8r.json?$limit=5000"
+  },
+  "description": "<p>Data assets for <a href=\"https://www.data.va.gov/story/national-cemetery-administration\">https://www.data.va.gov/story/national-cemetery-administration</a>.</p>",
+  "format": "declarative",
+  "id": "socrata.fcxtzc8r.90073a71",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "VA National Cemetery Sites",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "cemetery",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://www.datahub.va.gov/d/fcxt-zc8r",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "fcxt-zc8r",
+    "sourceDomain": "www.datahub.va.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/t6lYS2Pmd8iVx1fy/arcgis/rest/services/glc_pse_roads_UNOSAT_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'UNOSAT_Gaza_RoadCDA_OCHA_Road_Assessment_20250708' from 'glc_pse_roads_UNOSAT view'. UNOSAT Gaza Strip Road Network Comprehensive Damage Assessment This map illustrates a satellite-imagery based comprehensive damage assessment to detect damage and affected roads across the Gaza Strip, Occupied Palestinian Territory, based on an image collected on the 08 July 2025. According to satellite imagery analysis, UNOSAT identified approxima",
+  "format": "declarative",
+  "id": "arcgis.5bda8a7608ea.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polyline"
+  ],
+  "name": "glc pse roads Unosat view",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5bda8a7608ea4204bcb60b8bf8e63ea1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5bda8a7608ea4204bcb60b8bf8e63ea1",
+    "layerName": "UNOSAT_Gaza_RoadCDA_OCHA_Road_Assessment_20250708",
+    "license": "see upstream item/service terms",
+    "modified": 1757929074000,
+    "numViews": 17454,
+    "owner": "bernat.escarrepons_UNWFP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/t6lYS2Pmd8iVx1fy/arcgis/rest/services/glc_pse_roads_UNOSAT_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

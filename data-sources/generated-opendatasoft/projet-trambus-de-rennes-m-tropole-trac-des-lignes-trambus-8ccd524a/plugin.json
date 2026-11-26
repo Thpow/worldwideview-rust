@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/trambus-lignes/exports/json?limit=5000"
+  },
+  "description": "Axe des lignes de trambus en projet et qui seront soumis \u00e0 une concertation publique. Cette couche de lignes est cal\u00e9e au maximum sur le r\u00e9seau viaire de r\u00e9f\u00e9rence donc le R\u00e9f\u00e9rentiel Voies et Adresses de Rennes M\u00e9tropole. Sur certaines portions des trac\u00e9s ce calage n'est volontairement pas respect\u00e9 car les bus emprunteront des infrastructures en site propre qui n'existent pas encore mais sont dors-et-d\u00e9j\u00e0 identifi\u00e9es. Un trac\u00e9 peut comporter une variante. L'attribut 'version' permet d'identifier la version des donn\u00e9es consultable. Des r\u00e9visions sont en effet possibles \u00e0 tout moment.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "li_nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "id": "id",
+      "iti_code": "iti_code",
+      "iti_sens": "iti_sens",
+      "li_code": "li_code",
+      "li_nom": "li_nom",
+      "trace_type": "trace_type",
+      "version": "version"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.trambuslignes.8ccd524a",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Projet trambus de Rennes M\u00e9tropole \u2014 trac\u00e9 des lignes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "trambus-lignes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/trambus-lignes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

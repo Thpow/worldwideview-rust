@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gnb.socrata.com/api/geospatial/m36p-k2rb?method=export&format=GeoJSON"
+  },
+  "description": "Lines indicate the approximate flight path flown during aerial survey of NB forests for pests, diseases, and abiotic disturbances. Flights are conducted during clear visibility conditions, typically towards the end of June or early July. Observations are timed to optimize visibility of spruce budworm feeding characterized by reddening of current year needles on spruce and fir as they dry out. Although budworm feeding is often the focus, all types of disturbance are recorded. Polygons indicate the disturbances observed during the aerial survey. Wherever possible, the cause of the damage is reported from the air and ground surveys are used to confirmed agent if the stand is accessible.",
+  "format": "declarative",
+  "id": "ckan-open.canada.e21b4c5f36",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Aerial Survey Results \u2014 Aerial Survey Results (Geojson)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "e9d24040-6983-3697-a371-2fd8563f53d3",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gnb.socrata.com/api/geospatial/m36p-k2rb?method=export&format=GeoJSON",
+    "license": "Open Government Licence - New Brunswick",
+    "modified": "2026-11-25T15:31:55.235241",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "63ff5c91-3e3c-458e-b884-81d2a8ade1a9",
+    "resourceName": "Aerial Survey Results (Geojson)",
+    "resourceUrl": "https://gnb.socrata.com/api/geospatial/m36p-k2rb?method=export&format=GeoJSON",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

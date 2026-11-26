@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/ssjvmF1sZLRQUcYv/arcgis/rest/services/CONFLICT_AREA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CONFLICT_AREA' from 'CONFLICT_AREA'.",
+  "format": "declarative",
+  "id": "arcgis.9d29f529ef1f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Conflict AREA",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9d29f529ef1f43f0b045e1150ebcac2a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9d29f529ef1f43f0b045e1150ebcac2a",
+    "layerName": "CONFLICT_AREA",
+    "license": "see upstream item/service terms",
+    "modified": 1794407605000,
+    "numViews": 12371,
+    "owner": "nathan.johnson@wspgeo_TWI",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/ssjvmF1sZLRQUcYv/arcgis/rest/services/CONFLICT_AREA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

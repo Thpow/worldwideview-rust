@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/5JS8d7uQ2N3eIJUG/arcgis/rest/services/Delta_State/FeatureServer/17/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Peace_Conflict_Monitors_Trained' from 'Delta State'. Delta State",
+  "format": "declarative",
+  "id": "arcgis.e25a6f9396df.l17",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Delta State \u2014 Peace Conflict Monitors Trained",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e25a6f9396df4a1892bc26c72801075e",
+    "arcgisLayerId": 17,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e25a6f9396df4a1892bc26c72801075e",
+    "layerName": "Peace_Conflict_Monitors_Trained",
+    "license": "see upstream item/service terms",
+    "modified": 1738677068000,
+    "numViews": 10836,
+    "owner": "pme_pindgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/5JS8d7uQ2N3eIJUG/arcgis/rest/services/Delta_State/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

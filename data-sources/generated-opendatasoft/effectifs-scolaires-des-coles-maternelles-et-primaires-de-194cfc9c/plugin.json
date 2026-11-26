@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/mer-jeu-donnees-ecoles_maternelles-adresse/exports/json?limit=5000"
+  },
+  "description": " Effectifs des \u00e9tablissements scolaires maternels et primaires de la ville de M\u00e9rignac (2023) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "effectif": "effectif",
+      "id": "id",
+      "libelle": "libelle",
+      "nb_classes": "nb_classes",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.merjeudonneesecolesmaternellesadress.194cfc9c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Effectifs scolaires des \u00e9coles maternelles et primaires de M\u00e9rignac",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "mer-jeu-donnees-ecoles_maternelles-adresse",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/mer-jeu-donnees-ecoles_maternelles-adresse/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

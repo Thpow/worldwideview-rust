@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/JZ4laRjhJnz0bqtH/arcgis/rest/services/sc_counties_per_index_12_1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'sc_counties_per_index_12_1' from 'sc_counties_per_index_12_1'. SC County Food Insecurity Risk Rate Index, Health Outcomes, and Demographic data",
+  "format": "declarative",
+  "id": "arcgis.154819efa839.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "sc counties per index 12 1",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "154819efa8394e05b5db0c3c199e524e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=154819efa8394e05b5db0c3c199e524e",
+    "layerName": "sc_counties_per_index_12_1",
+    "license": "see upstream item/service terms",
+    "modified": 1733516796000,
+    "numViews": 15901,
+    "owner": "parker_Openfields",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/JZ4laRjhJnz0bqtH/arcgis/rest/services/sc_counties_per_index_12_1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

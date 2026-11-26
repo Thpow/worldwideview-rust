@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/CD5mKowwN6nIaqd8/arcgis/rest/services/benthic_habitat_shp/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'benthic_habitat_shp' from 'benthic'. The National Ocean Service is conducting a map production effort to digitally map biotic resources and coordinate a long-term monitoring program that can detect and predict change in U.S. coral reefs, and their associated habitats and biological communities.",
+  "format": "declarative",
+  "id": "arcgis.1a3c1d58c422.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "benthic \u2014 benthic habitat shp",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1a3c1d58c422449fbb2393d65730a1ba",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1a3c1d58c422449fbb2393d65730a1ba",
+    "layerName": "benthic_habitat_shp",
+    "license": "see upstream item/service terms",
+    "modified": 1780686662000,
+    "numViews": 15052,
+    "owner": "curriel@oregonstate.edu_OSUGISci",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/CD5mKowwN6nIaqd8/arcgis/rest/services/benthic_habitat_shp/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

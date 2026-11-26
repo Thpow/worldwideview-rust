@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://internal.open.piercecountywa.gov/resource/riau-hvzk.json?$limit=5000"
+  },
+  "description": "Housing Units (B25001)\r County and State values are from the ACS 1 Year Survey.\r A housing unit may be a house, an apartment, a mobile home, a group of rooms or a single room that is occupied (or, if vacant, intended for occupancy) as separate living quarters.",
+  "format": "declarative",
+  "id": "socrata.riauhvzk.889386c3",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Percent Increase in Housing Stock",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "housing",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://internal.open.piercecountywa.gov/d/riau-hvzk",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "riau-hvzk",
+    "sourceDomain": "internal.open.piercecountywa.gov",
+    "updateStrategy": "poll"
+  }
+}

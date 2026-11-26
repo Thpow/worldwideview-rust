@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/ppri-zonage-rn/exports/json?limit=5000"
+  },
+  "description": " Zonage r\u00e9glementaire relatif au risque de submersion par remont\u00e9e de nappe \u00e9labor\u00e9 dans le cadre du P lan de P r\u00e9vention des R isques d\u2019 i nondation (PPRi) de l'Eurom\u00e9tropole de Strasbourg approuv\u00e9 le 20 avril 2018. Il a pour but de d\u00e9finir dans les zones directement expos\u00e9es et, le cas \u00e9ch\u00e9ant dans les zones non directement expos\u00e9es, une r\u00e9glementation homog\u00e8ne par zone comprenant des interdictions et des prescriptions. La modification n\u00b01 du PPRi de l'EMS sur les communes de Blaesheim, de Fegersheim, de Geispolsheim et de Lipsheim a \u00e9t\u00e9 prescrite par arr\u00eat\u00e9 pr\u00e9fectoral du 16 septembre 2024 et a \u00e9t\u00e9 approuv\u00e9e par arr\u00eat\u00e9 pr\u00e9fectoral du 5 septembre 2025 Les zones sont d\u00e9limit\u00e9es en fonction des objectifs du PPRi et des mesures applicables compte tenu du risque encouru ou induit. Plus d'inf",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_zone": "code_zone",
+      "id_zone": "id_zone",
+      "nom": "nom",
+      "soumis_alea": "soumis_alea",
+      "source_annee": "source_annee",
+      "source_geom": "source_geom",
+      "texte": "texte",
+      "type_reg": "type_reg"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pprizonagern.8e86f08c",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "opendatasoft"
+  ],
+  "name": "PPRi Eurom\u00e9tropole de Strasbourg \u2013 Inondation par remont\u00e9e de nappe (zonage)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ppri-zonage-rn",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/ppri-zonage-rn/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/adresse-zonage/exports/json?limit=5000"
+  },
+  "description": "Cette couche d'adresses est le r\u00e9sultat d'une intersection spatiale entre la couche des adresses du r\u00e9f\u00e9rentiel Voies et Adresses de Rennes M\u00e9tropole (RVA) et divers zonages administratifs. L'adresse est pr\u00e9sent\u00e9e sous 2 formes : - adresse complete : 1 bis B rue du Botrel, Acign\u00e9 - adresse \u00e9clat\u00e9e en plusieurs champs : numero : 1 extension : bis batiment : B denomination_voie : Rue du Botrel commune_nom : Acign\u00e9 Voici les zonages attribu\u00e9s \u00e0 une adresse : - sous-quartiers (Rennes uniquement) =&gt; sousquartier_code / sousquartier_nom - quartiers (Rennes uniquement) =&gt; quartier_code / quartier_nom - quartiers prioritaires de la politique de la ville =&gt; quartierprioritaire_code / quartierprioritaire_nom - quartiers prioritaires \u00e9largis de la politique de la ville =&gt; quartierpriorita",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "denomination_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse_complete": "adresse_complete",
+      "commune_code_insee": "commune_code_insee",
+      "commune_nom": "commune_nom",
+      "denomination_voie": "denomination_voie",
+      "gml_id": "gml_id",
+      "id_adr": "id_adr",
+      "id_voie": "id_voie",
+      "numero": "numero"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.adressezonage.e9c8b0a5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Adresses de Rennes M\u00e9tropole renseign\u00e9es par divers zonages",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "adresse-zonage",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/adresse-zonage/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

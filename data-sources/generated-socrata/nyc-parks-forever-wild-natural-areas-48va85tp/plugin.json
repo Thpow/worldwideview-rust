@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/48va-85tp.json?$limit=5000"
+  },
+  "description": "The Forever Wild Natural Areas dataset delineates the location of ecologically important natural resources within NYC Parks property. Approximately 12,500 acres of NYC Parks' 30,000 acres of land is comprised of natural areas \u2013 forests, salt marshes, open water, grasslands, streams, and freshwater wetlands. The vast majority of these natural areas are accessible to residents and visitors. These areas provide valuable habitat for wildlife and a variety of environmental services to all New Yorkers including carbon sequestration, air quality improvement, cooling, and stormwater capture. NYC Parks established the Forever Wild program in 2001. More information can be found on the Parks website at <a href=\"https://www.nycgovparks.org/facilities/natural-areas\">https://www.nycgovparks.org/faciliti",
+  "format": "declarative",
+  "id": "socrata.48va85tp.3a021819",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "NYC Parks Forever Wild Natural Areas",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "trail",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/48va-85tp",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "48va-85tp",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

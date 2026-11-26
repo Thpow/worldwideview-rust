@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/vente_a_la_ferme/exports/json?limit=5000"
+  },
+  "description": " Recensement des points de vente directe chez le producteur. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_l_exploitation",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "categorie_rubrique": "categorie_rubrique",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "email": "email",
+      "jours_et_horaires_d_ouverture": "jours_et_horaires_d_ouverture",
+      "nom_de_l_exploitation": "nom_de_l_exploitation",
+      "telephone": "telephone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ventealaferme.06bac8d9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Vente \u00e0 la ferme",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "vente_a_la_ferme",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/vente_a_la_ferme/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

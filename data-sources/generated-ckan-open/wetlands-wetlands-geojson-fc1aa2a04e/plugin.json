@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gnb.socrata.com/api/geospatial/k2yj-tprx?method=export&format=GeoJSON"
+  },
+  "description": "To support the WAWA program at the Department of Environment and Local Government and alert primary users to the location of wetlands and possible regulatory requirements for land development. The wetlands map is intended for planning purposes only. The wetland boundaries are only approximate.",
+  "format": "declarative",
+  "id": "ckan-open.canada.fc1aa2a04e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Wetlands \u2014 Wetlands (Geojson)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "006771a7-cbe0-f0fc-5aa3-4af1e8d11306",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gnb.socrata.com/api/geospatial/k2yj-tprx?method=export&format=GeoJSON",
+    "license": "Open Government Licence - New Brunswick",
+    "modified": "2026-11-25T15:01:30.878045",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "08f0c6ec-c009-42ba-a038-5b6703b985c9",
+    "resourceName": "Wetlands (Geojson)",
+    "resourceUrl": "https://gnb.socrata.com/api/geospatial/k2yj-tprx?method=export&format=GeoJSON",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

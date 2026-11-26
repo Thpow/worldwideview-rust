@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.data.act.gov.au/api/v3/views/5a78-wgyq/query.geojson?accessType=DOWNLOAD"
+  },
+  "description": "This point dataset shows the locations of Streetlight Control Boxes in the Australian Capital Territory. These assets are either owned or managed by City Services, City and Environment Directorate (CED). Assets managed and / or owned privately, by other ACT Government Directorates or by the Federal Government may not be included.The dataset includes streetlight controller boxes from ActewAGL\u2019s database as of June 30th 2017 in addition to new controller boxes that have been handed over to the ACT Government since then. The streetlight controller boxes are control points that allow a given circuit to be shut off for maintenance purposes but also act as the connection point for multiple circuits. These boxes can be housed inside an electrical substation or as a separate control box sometimes ",
+  "format": "declarative",
+  "id": "ckan-open.australia.e3220ac955",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "ACTGOV Streetlight Control Box Assets (australia)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "5a78-wgyq",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.data.act.gov.au/api/v3/views/5a78-wgyq/query.geojson?accessType=DOWNLOAD",
+    "license": "notspecified",
+    "modified": "2026-09-30T16:19:37.035424",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "17a1b40b-2980-4b33-92b6-93fdc05e280e",
+    "resourceName": "ACTGOV Streetlight Control Box Assets",
+    "resourceUrl": "https://www.data.act.gov.au/api/v3/views/5a78-wgyq/query.geojson?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

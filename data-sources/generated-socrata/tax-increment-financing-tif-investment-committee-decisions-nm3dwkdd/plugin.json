@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofchicago.org/resource/nm3d-wkdd.json?$limit=5000"
+  },
+  "description": "<b>The review process feeding this dataset was retired in 2024. The <a href=\"https://data.cityofchicago.org/d/39jp-wa43\" target=\"_blank\">Tax Increment Financing (TIF) Request Review</a> dataset contains similar data from the successor process.</b>  This data includes all projects reviewed by the TIF Investment Committee (TIC), from May 2019 through December 2024. TIC reviewed requests for the use Tax Increment Financing (TIF) funds \u2013 a special funding tool used by the City of Chicago to promote public and private investment across the city \u2013 for a variety of projects including public infrastructure projects from the City departments and Sister Agencies, as well as private-sector housing and economic development projects.  TIC meetings were suspended in January 2025 and no further updates t",
+  "format": "declarative",
+  "id": "socrata.nm3dwkdd.40223aeb",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Tax Increment Financing (TIF) Investment Committee Decisions - Historical",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "development project",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofchicago.org/d/nm3d-wkdd",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "nm3d-wkdd",
+    "sourceDomain": "data.cityofchicago.org",
+    "updateStrategy": "poll"
+  }
+}

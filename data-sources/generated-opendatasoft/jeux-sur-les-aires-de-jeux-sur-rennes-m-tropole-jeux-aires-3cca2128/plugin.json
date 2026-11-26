@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/jeux_aires_de_jeux/exports/json?limit=5000"
+  },
+  "description": "Cette couche de donn\u00e9es repr\u00e9sente les jeux install\u00e9s sur les aires de jeux g\u00e9r\u00e9es par les services techniques des communes de Rennes M\u00e9tropole. Chaque commune de la m\u00e9tropole g\u00e8re sa donn\u00e9e sur son territoire. Le service DTIG de Rennes M\u00e9tropole en assure la gestion technique. Les informations attributaires principales concernant un jeu sont : - Son type : toboggan, araign\u00e9e,... - Sa tranche d'\u00e2ge - Son rev\u00eatement - Son fabricant - Son mod\u00e8le ainsi que diverses dates : date de cr\u00e9ation du jeu, de contr\u00f4le du jeu, de contr\u00f4le du rev\u00eatement, de prochain entretien,... Ces donn\u00e9es sont mises \u00e0 jour par les services techniques de chaque commune via des outils mis \u00e0 leur disposition par Rennes M\u00e9tropole.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "equip_type": "equip_type",
+      "gml_id": "gml_id",
+      "id": "id",
+      "id_ajeu": "id_ajeu",
+      "id_gestion": "id_gestion",
+      "revetement": "revetement",
+      "tranche_age": "tranche_age"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.jeuxairesdejeux.3cca2128",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Jeux sur les aires de jeux sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "jeux_aires_de_jeux",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/jeux_aires_de_jeux/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

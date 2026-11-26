@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Apublic_dam_retarding_basin_points_unrestricted&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Renewables facility centre points for Victoria. The locations are centre points of renewable facilities that form the following renewable energy classes 1. Solar 2. Wind 3. Waste to energy 4. Battery Useful links: Ministerial permits register https://www.planning.vic.gov.au/planning-approvals/ministerial-permits-register Submit an EES referral https://www.planning.vic.gov.au/environmental-assessments/submit-an-ees-referral Browse EES projects and referrals https://www.planning.vic.gov.au/environmental-assessments/browse-projects",
+  "format": "declarative",
+  "id": "ckan-open.australia.929d9b25d5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Renewables facility centre points for Victoria \u2014 Renewables POINT WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "renewables-facility-centre-points-for-victoria",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2026-07-28T07:54:03.864319",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "d016b47b-53e8-4776-a90c-38ab7ece637d",
+    "resourceName": "RENEWABLES_POINT WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "open-data-platform:public_dam_retarding_basin_points_unrestricted",
+    "wfsVersion": "2.0.0"
+  }
+}

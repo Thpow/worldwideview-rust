@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.alberta.ca/dataset/3fe2eb9a-1398-4198-be6a-cd0a940385e7/resource/21c14221-1c0c-4ab7-bccf-3a2eb76fd410/download/open-data-aww-2017.csv"
+  },
+  "description": "The Alberta Wildlife Watch program collects data related to animal-vehicle collisions in Alberta. This data are records of animal carcasses resulting from animal-vehicle collisions reported within the province of Alberta.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": " Latitude",
+    "longitude": " Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.abbf160955",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Alberta Wildlife Watch animal carcass records \u2014 2017 animal carcass records",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "3fe2eb9a-1398-4198-be6a-cd0a940385e7",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://open.alberta.ca/dataset/3fe2eb9a-1398-4198-be6a-cd0a940385e7/resource/21c14221-1c0c-4ab7-bccf-3a2eb76fd410/download/open-data-aww-2017.csv",
+    "license": "Open Government Licence - Alberta",
+    "modified": "2026-04-17T14:39:48.992774",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "83cffd9a-075d-4ce0-ae20-cdf35cc1a22d",
+    "resourceName": "2017 animal carcass records",
+    "resourceUrl": "https://open.alberta.ca/dataset/3fe2eb9a-1398-4198-be6a-cd0a940385e7/resource/21c14221-1c0c-4ab7-bccf-3a2eb76fd410/download/open-data-aww-2017.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoportal.gov.mb.ca/api/download/v1/items/e8d3f8dc1b1842068ca789b6326f0f22/csv?layers=0"
+  },
+  "description": "This dataset contains points showing the locations of the Manitoba Infrastructure's (MI) approved, new, and continuing capital projects for the year 2021/2022. Examples of MI's capital projects are asphalt surface treatment, grading, bituminous rehabilitation, concrete reconstruction, culvert jacking, intersection improvement, structures improvement, traffic signal improvements, and traffic safety improvements. This dataset contains points showing the locations of the capital projects such as asphalt surface treatment, grading, bituminous rehabilitation, concrete reconstruction, culvert jacking, intersection improvement, structures improvement, traffic signal improvements, and traffic safety improvements. This dataset was created by digitizing high-resolution imagery of Manitoba road netwo",
+  "fieldMapping": {
+    "id": "ObjectId",
+    "latitude": "y",
+    "longitude": "x"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.eed81083d6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Manitoba Capital Plans Project Status \u2014 CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "fce488e7-4233-22e4-f264-997d04547551",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoportal.gov.mb.ca/api/download/v1/items/e8d3f8dc1b1842068ca789b6326f0f22/csv?layers=0",
+    "license": "OpenMB Information and Data Use License",
+    "modified": "2026-04-22T11:31:01.416043",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "d960a7c9-94e0-47f6-8c90-a0eb2db564d0",
+    "resourceName": "CSV",
+    "resourceUrl": "https://geoportal.gov.mb.ca/api/download/v1/items/e8d3f8dc1b1842068ca789b6326f0f22/csv?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/Displacement_Risk_Areas_Dissolve/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DisplacementRiskAreas_Dissolve' from 'Displacement Risk Areas Dissolve'. based on the methodology for gentrification typologies from the UT Uprooted study; ACS 2019 5-yr data; clipped to austin city limits; displaying all tracts that are in any stage of gentrification",
+  "format": "declarative",
+  "id": "arcgis.8dc1a56b5706.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Displacement Risk Areas Dissolve",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8dc1a56b57064e26a85452ef92fc52cb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8dc1a56b57064e26a85452ef92fc52cb",
+    "layerName": "DisplacementRiskAreas_Dissolve",
+    "license": "see upstream item/service terms",
+    "modified": 1722878230000,
+    "numViews": 4906,
+    "owner": "Rachel.Tepper@austintexas.gov_austin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/Displacement_Risk_Areas_Dissolve/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

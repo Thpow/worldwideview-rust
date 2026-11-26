@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/ile-de-france-nature-animations/exports/json?limit=5000"
+  },
+  "description": " Animations 100% nature propos\u00e9es toute l'ann\u00e9e par \u00cele-de-France nature. L'agenda est accessible \u00e0 l'adresse https://www.iledefrance-nature.fr/animations-nature/ Il permet de voir les fiches compl\u00e8tes des animations et suivre l'\u00e9tat des inscriptions. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "location_name",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "description": "description",
+      "keywords": "keywords",
+      "longdescription": "longdescription",
+      "slug": "slug",
+      "thematiques_label": "thematiques_label",
+      "title": "title",
+      "type_de_manifestations_labels": "type_de_manifestations_labels",
+      "uid": "uid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.iledefrancenatureanimations.e045dcfd",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Agenda des animations \u00cele-de-France Nature",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ile-de-france-nature-animations",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/ile-de-france-nature-animations/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

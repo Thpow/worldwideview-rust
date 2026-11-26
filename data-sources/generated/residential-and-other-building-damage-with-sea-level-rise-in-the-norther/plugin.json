@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/building_inventory_damage_vl/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'inv_dmg100' from 'residential and other building damage with sea level rise in the northern Gulf of Mexico (data)'. This item highlights economic impacts with sea level rise in the Northern Gulf of America (Florida, Alabama, Mississippi). This includes building damages, displaced people, impacted roads and bridges, and damaged essential facilities due to flooding associated with storm surge and future sea level rise. These data are associated with the ESLR funde",
+  "format": "declarative",
+  "id": "arcgis.fb43c9c704cd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "residential and other building damage with sea level rise in the northern Gulf of Mexico (data)",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fb43c9c704cd45f2a3143afa311ae986",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fb43c9c704cd45f2a3143afa311ae986",
+    "layerName": "inv_dmg100",
+    "license": "see upstream item/service terms",
+    "modified": 1758282453000,
+    "numViews": 16220,
+    "owner": "Christine.Addison_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/building_inventory_damage_vl/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

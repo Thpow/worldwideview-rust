@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/star_itineraires_actifs/exports/json?limit=5000"
+  },
+  "description": "Un itin\u00e9raire de ligne correspond au parcours r\u00e9el qu'effectue un bus sur une ligne. Pour une ligne, on aura donc au minimum 2 itin\u00e9raires d\u00e9crits dans le sens de circulation A (Nord vers Sud ou d'Est en Ouest) et le sens de circulation B (Sud vers Nord ou d'Ouest en Est). De plus, il peut exister des variantes aux itin\u00e9raires principaux. Le code d'itin\u00e9raire est donc construit de la mani\u00e8re suivante : - code de ligne - indication du sens : A ou B - code TIMEO de l'arr\u00eat physique de d\u00e9part - \u00e9ventuellement : code(s) des arr\u00eats physiques interm\u00e9diaires - code TIMEO de l'arr\u00eat physique terminus Exemple : \"0072-A-1315-4708\", \"0072-A-1534-3901-2272-2749\". Cette couche de multilignes est construite par agr\u00e9gation des tron\u00e7ons de base par regroupement sur le code itin\u00e9raire. Ces tron\u00e7ons des iti",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "iti_nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "id": "id",
+      "iti_code": "iti_code",
+      "iti_dest": "iti_dest",
+      "iti_nom": "iti_nom",
+      "iti_org": "iti_org",
+      "iti_principal": "iti_principal",
+      "iti_sens": "iti_sens"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.staritinerairesactifs.12f3e3c1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Itin\u00e9raires des lignes du r\u00e9seau STAR de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "star_itineraires_actifs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/star_itineraires_actifs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

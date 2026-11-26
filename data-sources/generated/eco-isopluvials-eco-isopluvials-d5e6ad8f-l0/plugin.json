@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/uEH09Hfm70zI2ZxR/arcgis/rest/services/Eco_Isopluvials/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Eco_Isopluvials' from 'Eco_Isopluvials'. Average annual rainfall in San Diego County, displayed using contour lines. One inch per line.",
+  "format": "declarative",
+  "id": "arcgis.d5e6ad8fb03e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Eco Isopluvials",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d5e6ad8fb03e49f3b366d5d721761d24",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d5e6ad8fb03e49f3b366d5d721761d24",
+    "layerName": "Eco_Isopluvials",
+    "license": "see upstream item/service terms",
+    "modified": 1612906706000,
+    "numViews": 15423,
+    "owner": "Rizbee",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/uEH09Hfm70zI2ZxR/arcgis/rest/services/Eco_Isopluvials/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/WrpZlkFstpAiOd7z/arcgis/rest/services/COA_Smoke_Test/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'COA Smoke Test' from 'COA Smoke Test'. Smoke test completed",
+  "format": "declarative",
+  "id": "arcgis.6c1a6206d23b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "COA Smoke Test",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6c1a6206d23b4afa98e2b2b8de6d6f58",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6c1a6206d23b4afa98e2b2b8de6d6f58",
+    "layerName": "COA Smoke Test",
+    "license": "see upstream item/service terms",
+    "modified": 1652182243000,
+    "numViews": 12577,
+    "owner": "rswarmer@ftmsa.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/WrpZlkFstpAiOd7z/arcgis/rest/services/COA_Smoke_Test/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

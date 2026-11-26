@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ZGrptGlLV2IILABw/arcgis/rest/services/Refugee_Reception_Map_in_Poland_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Health Sites' from 'Refugee Reception Map in Poland_WFL1'. Showing refugee reception points available along Poland-Ukraine border as of Feb. 24, 16:10 local time.",
+  "format": "declarative",
+  "id": "arcgis.ddfec5b1ddb3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Refugee Reception Map in Poland \u2014 Health Sites",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ddfec5b1ddb340e6bc2c92a912ca0682",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ddfec5b1ddb340e6bc2c92a912ca0682",
+    "layerName": "Health Sites",
+    "license": "see upstream item/service terms",
+    "modified": 1707256468000,
+    "numViews": 10347,
+    "owner": "Direct_Relief",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ZGrptGlLV2IILABw/arcgis/rest/services/Refugee_Reception_Map_in_Poland_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

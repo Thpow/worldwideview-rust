@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/7EbO0sDrpxYJfbeG/arcgis/rest/services/Calauit_drone_composite_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'siete pecados' from 'Calauit_drone_composite_WFL1'. map displaying three drone flyover mosaics in Calauit",
+  "format": "declarative",
+  "id": "arcgis.033229ef49a8.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Calauit drone composite \u2014 siete pecados",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "033229ef49a8430eba284f2f6d0bc769",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=033229ef49a8430eba284f2f6d0bc769",
+    "layerName": "siete pecados",
+    "license": "see upstream item/service terms",
+    "modified": 1634912091000,
+    "numViews": 18546,
+    "owner": "emilyahall_CRC_URI",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/7EbO0sDrpxYJfbeG/arcgis/rest/services/Calauit_drone_composite_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

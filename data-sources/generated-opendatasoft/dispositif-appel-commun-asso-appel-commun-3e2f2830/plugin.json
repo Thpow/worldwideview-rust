@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/asso_appel_commun/exports/json?limit=5000"
+  },
+  "description": "L'Appel \u00e0 Commun est un dispositif de fonds annuel destin\u00e9 aux associations des 43 communes de la m\u00e9tropole qui portent des projets de solidarit\u00e9s dans les th\u00e9matiques suivantes : - Acc\u00e9der \u00e0 une alimentation saine et durable - D\u00e9velopper la diversit\u00e9 culturelle - Faciliter l'acc\u00e8s aux droits - Favoriser l'\u00e9galit\u00e9 de genre - Int\u00e9grer les personnes exil\u00e9es - Lutte contre les discriminations - Pr\u00e9venir l'isolement Ce dispositif existe depuis 2021. Cette couche recense les associations ayant re\u00e7u des fonds de l'Appel \u00e0 Commun.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_insee": "code_insee",
+      "domaine": "domaine",
+      "edition": "edition",
+      "gml_id": "gml_id",
+      "id": "id",
+      "intitule_projet": "intitule_projet",
+      "porte_par": "porte_par"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.assoappelcommun.3e2f2830",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Dispositif Appel \u00e0 commun",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "asso_appel_commun",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/asso_appel_commun/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

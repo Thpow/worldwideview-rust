@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.donneesquebec.ca/recherche/dataset/e7e90f77-6a1b-4b9e-bc3f-650f8fd30ab8/resource/a31d6442-8c62-4f9d-ae84-37c3f60027da/download/vdq-bornefontaine.csv"
+  },
+  "description": "Map of Quebec City fire hydrants**This third party metadata element was translated using an automated translation tool (Amazon Translate).**",
+  "fieldMapping": {
+    "id": "ID",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.d2c7cf98f2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Fire hydrants (ad5256)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "e7e90f77-6a1b-4b9e-bc3f-650f8fd30ab8",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.donneesquebec.ca/recherche/dataset/e7e90f77-6a1b-4b9e-bc3f-650f8fd30ab8/resource/a31d6442-8c62-4f9d-ae84-37c3f60027da/download/vdq-bornefontaine.csv",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-05-27T19:04:08.520053",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "7db6e0a5-1deb-4b6d-90dc-602e073b5b47",
+    "resourceName": "Fire hydrants",
+    "resourceUrl": "https://www.donneesquebec.ca/recherche/dataset/e7e90f77-6a1b-4b9e-bc3f-650f8fd30ab8/resource/a31d6442-8c62-4f9d-ae84-37c3f60027da/download/vdq-bornefontaine.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

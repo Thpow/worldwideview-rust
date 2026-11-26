@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/hWByVnSkh6ElzHkf/arcgis/rest/services/Stopbanks_Rapid_Rebuild_view/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HawkesBay_Stopbanks_RapidRebuild' from 'Stopbanks_Rapid_Rebuild_view'. This layer is a view used in the public Stopbank Repair Dashboard to allow the public to view stopbank repairs in real-time on the HBRC website.",
+  "format": "declarative",
+  "id": "arcgis.172e85c559ac.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Stopbanks Rapid Rebuild view \u2014 HawkesBay Stopbanks Rapid Rebuild",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "172e85c559ac4f0f9a240780240016bb",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=172e85c559ac4f0f9a240780240016bb",
+    "layerName": "HawkesBay_Stopbanks_RapidRebuild",
+    "license": "see upstream item/service terms",
+    "modified": 1703100050000,
+    "numViews": 8557,
+    "owner": "HBRC_GISAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/hWByVnSkh6ElzHkf/arcgis/rest/services/Stopbanks_Rapid_Rebuild_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

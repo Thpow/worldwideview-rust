@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "http://data.aodn.org.au/TERN/ACEF/Water_Quality/nsw_mer_wq6_all.csv"
+  },
+  "description": "NSW Water Quality specific conductivity",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "timestamp": "date"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.0206fb6023",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "NSW Water Quality specific conductivity \u2014 NSW Water Quality data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "nsw-water-quality-specific-conductivity",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://data.aodn.org.au/TERN/ACEF/Water_Quality/nsw_mer_wq6_all.csv",
+    "license": "notspecified",
+    "modified": "2025-06-23T08:02:45.573428",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "edd0c0ca-37e2-4625-abee-8033d7cbafe5",
+    "resourceName": "NSW Water Quality data",
+    "resourceUrl": "http://data.aodn.org.au/TERN/ACEF/Water_Quality/nsw_mer_wq6_all.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

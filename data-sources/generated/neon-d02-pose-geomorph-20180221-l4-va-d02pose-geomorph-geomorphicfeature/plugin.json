@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/CMacGMvXwrlrpmOR/arcgis/rest/services/NEON_D02_POSE_GEOMORPH_20180221_L4_VA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'D02POSE_geomorph_geomorphicFeaturePoints_20180221' from 'NEON_D02_POSE_GEOMORPH_20180221_L4_VA'. Geomorphology layers are created from processed field data to show the size, shape, and location of the reach features. Posey Creek, Stream Morphology, February 2018",
+  "format": "declarative",
+  "id": "arcgis.509942ba3351.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "NEON D02 POSE Geomorph 20180221 L4 VA \u2014 D02POSE geomorph geomorphic Feature Points 20180221",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "509942ba3351408b92596dd5a7457fc8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=509942ba3351408b92596dd5a7457fc8",
+    "layerName": "D02POSE_geomorph_geomorphicFeaturePoints_20180221",
+    "license": "see upstream item/service terms",
+    "modified": 1578507981000,
+    "numViews": 8927,
+    "owner": "waits@battelleecology.org_neon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/CMacGMvXwrlrpmOR/arcgis/rest/services/NEON_D02_POSE_GEOMORPH_20180221_L4_VA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/N1ybEAKiuuUIL8Mz/arcgis/rest/services/SDOH/FeatureServer/36/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '5B. VIOLENCE (VIOLENT CRIMES)' from 'SDOH'.",
+  "format": "declarative",
+  "id": "arcgis.ae941b3d040f.l36",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "SDOH \u2014 5B. Violence (Violent Crimes)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ae941b3d040f4a7e81ce84e13dbe5434",
+    "arcgisLayerId": 36,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ae941b3d040f4a7e81ce84e13dbe5434",
+    "layerName": "5B. VIOLENCE (VIOLENT CRIMES)",
+    "license": "see upstream item/service terms",
+    "modified": 1767384171000,
+    "numViews": 7250,
+    "owner": "wmchuich_muskcogis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/N1ybEAKiuuUIL8Mz/arcgis/rest/services/SDOH/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

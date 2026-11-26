@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.princegeorgescountymd.gov/resource/dqvr-xqvv.json?$limit=5000"
+  },
+  "description": "A full listing of residential and commercial permits issued from January 2012 through June 30, 2013. These permits were issued prior to the introduction of Prince George's County Department of Permitting, Inspections, and Enforcement (DPIE).",
+  "format": "declarative",
+  "id": "socrata.dqvrxqvv.350f23b5",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Residential and Commercial Permits (Jan 2012 through June 2013)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "permit inspection",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.princegeorgescountymd.gov/d/dqvr-xqvv",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "dqvr-xqvv",
+    "sourceDomain": "data.princegeorgescountymd.gov",
+    "updateStrategy": "poll"
+  }
+}

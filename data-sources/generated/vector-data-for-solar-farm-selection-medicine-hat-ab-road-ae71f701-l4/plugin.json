@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/xYjDUN35YwdCEcMm/arcgis/rest/services/Restricted_Areas_for_Solar_Farm_Locations_in_Medicine_Hat__AB_WFL1/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Road' from 'Vector data for solar farm selection - Medicine Hat, AB'. This Web Map displays the base features used for mapping constraint areas in which solar farms cannot be located in Medicine Hat, AB.",
+  "format": "declarative",
+  "id": "arcgis.ae71f70186ad.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Vector data for solar farm selection - Medicine Hat, AB \u2014 Road",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ae71f70186ad4a37849ef26f50a2a3e8",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ae71f70186ad4a37849ef26f50a2a3e8",
+    "layerName": "Road",
+    "license": "see upstream item/service terms",
+    "modified": 1687636784000,
+    "numViews": 8804,
+    "owner": "BGIS_DT_W23_OscarAndrade",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/xYjDUN35YwdCEcMm/arcgis/rest/services/Restricted_Areas_for_Solar_Farm_Locations_in_Medicine_Hat__AB_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

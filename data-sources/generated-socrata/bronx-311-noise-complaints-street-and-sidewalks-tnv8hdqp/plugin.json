@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://bronx.lehman.cuny.edu/resource/tnv8-hdqp.json?$limit=5000"
+  },
+  "description": "2016-present, noise complaints from sidewalk and street activity",
+  "format": "declarative",
+  "id": "socrata.tnv8hdqp.88e8d2b2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Bronx 311 Noise Complaints- Street And Sidewalks",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "sidewalk",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://bronx.lehman.cuny.edu/d/tnv8-hdqp",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "tnv8-hdqp",
+    "sourceDomain": "bronx.lehman.cuny.edu",
+    "updateStrategy": "poll"
+  }
+}

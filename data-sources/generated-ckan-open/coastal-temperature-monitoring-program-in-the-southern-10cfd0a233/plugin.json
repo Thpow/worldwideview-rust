@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/7b4dfe38-93fc-11ea-a1ef-f48c505b2a29/attachments/open.data.temperature.2024.csv"
+  },
+  "description": "PURPOSE: The objective of the program is to gather environmental coastal data to better understand fluctuations in water temperature and its effect on coastal marine species. DESCRIPTION: Bottom and surface water temperatures are monitored in coastal waters of the southern Gulf of St. Lawrence using electronic recording devices attached to navigational buoys or moorings and set to record every two hours. PARAMETERS COLLECTED: Temperature (environmental); point (spatial). NOTES ON QUALITY CONTROL: Data are checked for irregularities. SAMPLING METHODS: Temperature recording devices are installed by fishermen, DFO staff and, since 2000, by the Canadian Coast Guard staff. USE LIMITATION: To ensure scientific integrity and appropriate use of the data, we would encourage you to contact the data ",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.10cfd0a233",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Coastal Temperature Monitoring Program in the Southern Gulf of St. Lawrence",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "7b4dfe38-93fc-11ea-a1ef-f48c505b2a29",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/7b4dfe38-93fc-11ea-a1ef-f48c505b2a29/attachments/open.data.temperature.2024.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2026-05-12T19:30:53.795445",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "a2b00bf8-1175-42c4-9e73-0b8e50aada67",
+    "resourceName": "Coastal Temperatures sGSL 1995-2024",
+    "resourceUrl": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/7b4dfe38-93fc-11ea-a1ef-f48c505b2a29/attachments/open.data.temperature.2024.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

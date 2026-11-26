@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/former-lakes-and-wetlands-in-melbourne/exports/geojson"
+  },
+  "description": "This shapefile delineates historic water bodies including wetlands, the old Yarra River and Moonee Ponds Creek alignments and lakes (presumably seasonal and generally estuarine). The polygons are digitised from the 1855 map \"Melbourne and its Suburbs\" compiled by James Kearney, draughtsman ; engraved by David Tulloch and James D. Brown. http://handle.slv.vic.gov.au/10381/89107",
+  "format": "declarative",
+  "id": "ckan-open.australia.55c49a5961",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Former lakes and wetlands in Melbourne \u2014 Former lakes and wetlands in Melbourne Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "former-lakes-and-wetlands-in-melbourne",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/former-lakes-and-wetlands-in-melbourne",
+    "license": "Other (Open)",
+    "modified": "2024-02-07T21:54:23.589497",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "eec60033-2db5-4d29-b423-6e0b2651c5a9",
+    "resourceName": "Former lakes and wetlands in Melbourne GEOJSON",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/former-lakes-and-wetlands-in-melbourne/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

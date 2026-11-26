@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/7BbuBL834vOB5cCY/arcgis/rest/services/IE_GSI_Landslide_Suscep_Clip/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'IE_GSI_Landslide_Suscep_Clip' from 'IE_GSI_Landslide_Suscep_Clip'. Knowing where landslides occur is vital in many areas of our lives. Landslides can damage roads, railways, canal embankments, and cause dams to fail. They can destroy or severely damage buildings of all types \u2013 housing, commercial or industrial property. Rivers can become blocked or diverted by sediment or rock displaced by landslides. Landslide Su",
+  "format": "declarative",
+  "id": "arcgis.580115658f73.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "IE GSI Landslide Suscep Clip",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "580115658f734b8da663da4e318177bf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=580115658f734b8da663da4e318177bf",
+    "layerName": "IE_GSI_Landslide_Suscep_Clip",
+    "license": "see upstream item/service terms",
+    "modified": 1751448564000,
+    "numViews": 4767,
+    "owner": "kendall_sdl_ucd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/7BbuBL834vOB5cCY/arcgis/rest/services/IE_GSI_Landslide_Suscep_Clip/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofchicago.org/resource/mex4-ppfc.json?$limit=5000"
+  },
+  "description": "Information on TIF-funded Redevelopment Agreements (RDA) and Intergovernmental Agreements (IGA) approved by City Council since the inception of the TIF program. This dataset does not include public Infrastructure projects.  More information on these projects, including documentation, is provided on the Department of Planning and Development\u2019s (DPD) TIF Portal at https://webapps1.chicago.gov/ChicagoTif.   For more information on the Tax Increment Financing program, please see http://cityofchicago.org/tif.",
+  "format": "declarative",
+  "id": "socrata.mex4ppfc.8f7e13d7",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Tax Increment Financing (TIF) Funded RDA and IGA Projects",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "development project",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofchicago.org/d/mex4-ppfc",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "mex4-ppfc",
+    "sourceDomain": "data.cityofchicago.org",
+    "updateStrategy": "poll"
+  }
+}

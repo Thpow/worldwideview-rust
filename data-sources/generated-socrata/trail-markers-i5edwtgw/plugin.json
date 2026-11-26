@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.dallasopendata.com/resource/i5ed-wtgw.json?$limit=5000"
+  },
+  "description": "Trail Markers for 9-1-1",
+  "format": "declarative",
+  "id": "socrata.i5edwtgw.a9e35f2f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Trail Markers",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "trail",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://www.dallasopendata.com/d/i5ed-wtgw",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "i5ed-wtgw",
+    "sourceDomain": "www.dallasopendata.com",
+    "updateStrategy": "poll"
+  }
+}

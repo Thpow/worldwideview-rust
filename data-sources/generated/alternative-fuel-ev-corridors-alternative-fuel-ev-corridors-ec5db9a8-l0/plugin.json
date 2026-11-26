@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/xUx8EjNc6egUPYWh/arcgis/rest/services/AltFuelCorridors_Round1_2_3_4_proj/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Alternative Fuel EV Corridors' from 'Alternative Fuel EV Corridors'. Alternative Fuel Corridors Electric",
+  "format": "declarative",
+  "id": "arcgis.ec5db9a8de14.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Alternative Fuel EV Corridors",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ec5db9a8de1441c98ddcbb74978d9a68",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ec5db9a8de1441c98ddcbb74978d9a68",
+    "layerName": "Alternative Fuel EV Corridors",
+    "license": "see upstream item/service terms",
+    "modified": 1675371227000,
+    "numViews": 12364,
+    "owner": "makari_SEMCOG",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/xUx8EjNc6egUPYWh/arcgis/rest/services/AltFuelCorridors_Round1_2_3_4_proj/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

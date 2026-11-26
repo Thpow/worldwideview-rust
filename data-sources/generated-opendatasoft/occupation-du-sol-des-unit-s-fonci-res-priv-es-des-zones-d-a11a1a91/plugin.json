@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/occupation_sol_uf_zae/exports/json?limit=5000"
+  },
+  "description": "Cette couche de polygones identifie la surface occup\u00e9e de chaque unit\u00e9 fonci\u00e8re des ZAe termin\u00e9e ou en cours d'\u00e9tude (UUID = d98939fd-d47a-4d39-947b-529575dc8b74), selon une s\u00e9lection de plusieurs th\u00e8mes constituant l'OCSGE 2020 (UUID = 0739a158-07b4-4a25-8ac0-cb467fa5548d). Chaque surface r\u00e9sultant des croisements est indiqu\u00e9e en m\u00b2 et en pourcentage d'occupation du sol de chaque typologie.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "couverture": "couverture",
+      "etape": "etape",
+      "gml_id": "gml_id",
+      "id_occup_sol_uf_zae": "id_occup_sol_uf_zae",
+      "idza": "idza",
+      "surf_m2": "surf_m2",
+      "vocation": "vocation"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.occupationsolufzae.a11a1a91",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Occupation du sol des unit\u00e9s fonci\u00e8res priv\u00e9es des Zones d'Activit\u00e9s \u00e9conomiques (ZAe)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "occupation_sol_uf_zae",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/occupation_sol_uf_zae/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

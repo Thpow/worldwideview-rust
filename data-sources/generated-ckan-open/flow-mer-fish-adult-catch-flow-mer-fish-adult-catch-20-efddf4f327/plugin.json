@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=5dba5410-4065-45af-aefb-d224839dfdb6&limit=5000"
+  },
+  "description": "Electrofishing and fyke net fish catches collected as part of the Commonwealth Environmental Water Holder (CEWH) Flow-MER program in the Murray-Darling Basin. Abundance and diversity of riverine fish populations are monitored annually at fixed sites within six Selected Areas using a standardised sampling regime involving boat or backpack electrofishing and fine mesh fyke nets (referred to as Category 1 sampling). These methods target large-bodied and small-bodied fish species respectively. All fish were returned to the water after capture and measurement. These data are the catch data. The CEWH\u2019s Flow-MER program examines the contribution of Commonwealth environmental water to the environmental objectives of the Basin Plan 2012 (Basin Plan) and is assisting the CEWH to demonstrate environm",
+  "format": "declarative",
+  "id": "ckan-open.australia.efddf4f327",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Flow-MER Fish Adult Catch",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "flow-mer-fish-adult-catch",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/641c0396-9703-4dba-8547-65b08a52283e/resource/5dba5410-4065-45af-aefb-d224839dfdb6/download/flow-mer_fish_adult_catch_2014_2023.csv",
+    "license": "Creative Commons Attribution Share Alike 4.0 International",
+    "modified": "2024-10-03T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "5dba5410-4065-45af-aefb-d224839dfdb6",
+    "resourceName": "Flow-MER Fish Adult Catch 2014-2023",
+    "resourceUrl": "https://data.gov.au/data/dataset/641c0396-9703-4dba-8547-65b08a52283e/resource/5dba5410-4065-45af-aefb-d224839dfdb6/download/flow-mer_fish_adult_catch_2014_2023.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

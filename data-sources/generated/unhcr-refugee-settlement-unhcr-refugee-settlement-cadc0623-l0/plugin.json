@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/BCPMjYHZaCUJ3BLM/arcgis/rest/services/UNHCR_Refugee_Settlement/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'UNHCR_Refugee_Settlement' from 'UNHCR_Refugee_Settlement'.",
+  "format": "declarative",
+  "id": "arcgis.cadc062364ea.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "UNHCR Refugee Settlement",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cadc062364ea465d96c4014448455f62",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cadc062364ea465d96c4014448455f62",
+    "layerName": "UNHCR_Refugee_Settlement",
+    "license": "see upstream item/service terms",
+    "modified": 1623584797000,
+    "numViews": 5756,
+    "owner": "CorneliaScholz",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/BCPMjYHZaCUJ3BLM/arcgis/rest/services/UNHCR_Refugee_Settlement/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://health.data.ny.gov/resource/pph7-68vn.json?$limit=5000"
+  },
+  "description": "Nurse Aide Training Programs provide comprehensive, quality education that equips students with the knowledge, skills, and compassionate attitude necessary to become competent and safe Certified Nursing Assistants capable of delivering high-standard patient care to a diverse population in a variety of healthcare settings.  Nurse Aide Training Programs offered in New York State may be approved by either the New York State Department of Health or the New York State Education Department. The Department of Health approves those programs provided by nursing homes free of charge to the student or trainee. All programs provided by entities under the jurisdiction of the State Education Department such as secondary or vocational schools, community colleges, proprietary schools, post-secondary schoo",
+  "format": "declarative",
+  "id": "socrata.pph768vn.059a3853",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "New York State Nurse Aide Training Programs",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "school locations",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://health.data.ny.gov/d/pph7-68vn",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "pph7-68vn",
+    "sourceDomain": "health.data.ny.gov",
+    "updateStrategy": "poll"
+  }
+}

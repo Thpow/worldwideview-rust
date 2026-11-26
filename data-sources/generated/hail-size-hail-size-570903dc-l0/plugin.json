@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/LT1iWT50Endhh6TU/arcgis/rest/services/Hail_Size/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hail Size' from 'Hail Size'. A composite image of hail and more specifically potential hail size produced by thunderstorms.",
+  "format": "declarative",
+  "id": "arcgis.570903dce3ac.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Hail Size",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "570903dce3ac48c3b1b8719bb8515539",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=570903dce3ac48c3b1b8719bb8515539",
+    "layerName": "Hail Size",
+    "license": "see upstream item/service terms",
+    "modified": 1778264821000,
+    "numViews": 6666,
+    "owner": "baron.marketing",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/LT1iWT50Endhh6TU/arcgis/rest/services/Hail_Size/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

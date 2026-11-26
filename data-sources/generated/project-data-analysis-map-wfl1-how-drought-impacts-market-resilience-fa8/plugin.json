@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/3Uashgo1dIULEkdu/arcgis/rest/services/Project_Data_Analysis_Map_WFL1/FeatureServer/12/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'How Drought Impacts Market Resilience' from 'Project Data Analysis Map_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.fa88f86b8ad0.l12",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Project Data Analysis Map \u2014 How Drought Impacts Market Resilience",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fa88f86b8ad040ea936b8dae8b55c3d5",
+    "arcgisLayerId": 12,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fa88f86b8ad040ea936b8dae8b55c3d5",
+    "layerName": "How Drought Impacts Market Resilience",
+    "license": "see upstream item/service terms",
+    "modified": 1748623386000,
+    "numViews": 11035,
+    "owner": "amaris.rancy@gwu.edu_gwu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/3Uashgo1dIULEkdu/arcgis/rest/services/Project_Data_Analysis_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/structures_insertion_professionelle/exports/json?limit=5000"
+  },
+  "description": "Les habitants de l\u2019Eurom\u00e9tropole de Strasbourg peuvent b\u00e9n\u00e9ficier d\u2019une offre locale en mati\u00e8re d\u2019emploi et d\u2019insertion riche et diversifi\u00e9e. Et les diff\u00e9rents partenaires du territoire (Etat, Ville et Eurom\u00e9tropole de Strasbourg, R\u00e9gion, D\u00e9partement, P\u00f4le Emploi, Missions locales, Cap Emploi, etc.) ont uni leurs forces afin de proposer aux professionnels de l\u2019insertion professionnelle un outil permettant d\u2019orienter le public plus facilement. La pr\u00e9sente cartographie a pour objectif de donner plus de lisibilit\u00e9 \u00e0 l\u2019offre de services et de permettre, in fine , une meilleure orientation des personnes \u00e9loign\u00e9es de l\u2019emploi afin de leur proposer un parcours d\u2019insertion \u00ab sans couture \u00bb coh\u00e9rent et efficient. Cartographie des solutions d'insertion professionnelle ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_la_structure",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "_participation_financiere_demandee_aux_beneficiaires": "_participation_financiere_demandee_aux_beneficiaires",
+      "actions_proposees_par_votre_structure_merci_de_citer_quelques_exemples_de_votre_offre_de_service": "actions_proposees_par_votre_structure_merci_de_citer_quelques_exemples_de_votre_offre_de_service",
+      "missions_de_la_structure": "missions_de_la_structure",
+      "modalites_d_inscription_et_ou_d_orientation_des_publics": "modalites_d_inscription_et_ou_d_orientation_des_publics",
+      "nom_de_la_structure": "nom_de_la_structure",
+      "partenaire_s_de_l_action_preciser_leur_role_prescripteur_orienteur_suite_de_parcours_autre_cooperations_mises_en_place_autour_de_l_action_consortium_ou_autre": "partenaire_s_de_l_action_preciser_leur_role_prescripteur_orienteur_suite_de_parcours_autre_cooperations_mises_en_place_autour_de_l_action_consortium_ou_autre",
+      "point_fort_de_l_action_de_votre_structure_en_une_phrase": "point_fort_de_l_action_de_votre_structure_en_une_phrase",
+      "secteur_s_geographique_s_couvert_s_par_votre_structure": "secteur_s_geographique_s_couvert_s_par_votre_structure"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.structuresinsertionprofessionelle.246f2e50",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Structures d'insertion professionnelle",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "structures_insertion_professionelle",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/structures_insertion_professionelle/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

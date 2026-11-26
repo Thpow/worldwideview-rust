@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.honolulu.gov/resource/cat5-2v98.json?$limit=5000"
+  },
+  "description": "This dataset is out of date. Current traffic camera locations are maintained by the Hawaii Department of Transportation at https://www.goakamai.org/cameras/",
+  "format": "declarative",
+  "id": "socrata.cat52v98.a0cad44f",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Traffic Camera Locations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "camera",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.honolulu.gov/d/cat5-2v98",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "cat5-2v98",
+    "sourceDomain": "data.honolulu.gov",
+    "updateStrategy": "poll"
+  }
+}

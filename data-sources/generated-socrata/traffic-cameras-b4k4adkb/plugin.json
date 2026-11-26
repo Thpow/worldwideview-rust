@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://datahub.austintexas.gov/resource/b4k4-adkb.json?$limit=5000"
+  },
+  "description": "This dataset contains information about traffic cameras in Austin, TX. These cameras are used to monitor real-time <b>live</b> traffic conditions only. Video is <b>not</b> recorded or retained of daily traffic.   Traffic cameras are owned and operated by Austin Transportation & Public Works.   You may also be interested in our <a href=\"https://data.mobility.austin.gov\" target=\"_blank\">traffic signal operations dashboards</a>.  This product is for informational purposes and may not have been prepared for or be suitable for legal, engineering, or surveying purposes. It does not represent an on-the-ground survey and represents only the approximate relative location of traffic signals.  <a aria-label=\"View the City of Austin Open Data Terms of Use in a new window\" href=\"https://data.austintexa",
+  "format": "declarative",
+  "id": "socrata.b4k4adkb.48eebd10",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Traffic Cameras (datahub.austintexas.gov)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic signal",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.austintexas.gov/d/b4k4-adkb",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "b4k4-adkb",
+    "sourceDomain": "datahub.austintexas.gov",
+    "updateStrategy": "poll"
+  }
+}

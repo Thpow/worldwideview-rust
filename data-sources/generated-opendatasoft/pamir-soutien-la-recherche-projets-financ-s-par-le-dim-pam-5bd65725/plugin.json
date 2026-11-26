@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/pamir-projets-finances/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es liste les projets financ\u00e9s par le Domaine de recherche et d'innovation majeur (DIM) Patrimoines mat\u00e9riels - Innovation, exp\u00e9rimentation et r\u00e9silience (PAMIR), sur la p\u00e9riode allant du 1er janvier 2022 au 31 d\u00e9cembre 2025. Le DIM PAMIR constitue \u00e0 l\u2019\u00e9chelle de la R\u00e9gion \u00cele-de-France un r\u00e9seau de recherche qui \u00e9tudie les mat\u00e9riaux anciens (arch\u00e9ologie, pal\u00e9ontologie, histoire de l\u2019art, pal\u00e9o-environnements). Son originalit\u00e9 repose sur la collaboration \u00e9troite entre sciences humaines, sciences physico-chimiques, sciences de l\u2019environnement et sciences des donn\u00e9es, tout en int\u00e9grant les acteurs \u00e9conomiques et sociaux du monde du patrimoine et de sa valorisation. La carte affiche les projets financ\u00e9s par entit\u00e9 porteuse. Ce jeu de donn\u00e9es est reli\u00e9 au jeu de donn\u00e9es \"PAMIR -",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "entite_site_porteur",
+    "latitude": "entite_porteur_coordonnees_geographiques.lat",
+    "longitude": "entite_porteur_coordonnees_geographiques.lon",
+    "properties": {
+      "projet_acronyme": "projet_acronyme",
+      "projet_annee_depot": "projet_annee_depot",
+      "projet_date_decision": "projet_date_decision",
+      "projet_id": "projet_id",
+      "projet_resume_en": "projet_resume_en",
+      "projet_resume_fr": "projet_resume_fr",
+      "projet_titre_en": "projet_titre_en",
+      "projet_titre_fr": "projet_titre_fr"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pamirprojetsfinances.5bd65725",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "PAMIR - Soutien \u00e0 la recherche \u2013 Projets financ\u00e9s par le DIM PAMIR",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "pamir-projets-finances",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "entite_porteur_coordonnees_geographiques",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/pamir-projets-finances/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

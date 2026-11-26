@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.transport.vic.gov.au/dataset/858f87e7-c089-4b00-9d06-ff9c4c682367/resource/7085bd59-9bed-4284-b226-703e3cfe3404/download/dtp_managed_roads.geojson"
+  },
+  "description": "This data informs which major roads in Victoria are classified as freeways, arterial roads and non-arterial state roads. \u2018DTP Managed Roads\u2019 are roads which are managed by DTP on behalf of Head, Transport for Victoria who is the Coordinating Road Authority under the Road Management Act 2004. It also includes Freeways operating as toll roads (such as CityLink and EastLink Tollways) and are managed by other Coordinating Road Authorities.",
+  "format": "declarative",
+  "id": "ckan-open.australia.07b343d8cb",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "DTP Managed Roads",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "dtp-managed-roads",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.transport.vic.gov.au/dataset/858f87e7-c089-4b00-9d06-ff9c4c682367/resource/7085bd59-9bed-4284-b226-703e3cfe3404/download/dtp_managed_roads.geojson",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2026-03-10T00:27:26.671403",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "7085bd59-9bed-4284-b226-703e3cfe3404",
+    "resourceName": "DTP Managed Roads",
+    "resourceUrl": "https://opendata.transport.vic.gov.au/dataset/858f87e7-c089-4b00-9d06-ff9c4c682367/resource/7085bd59-9bed-4284-b226-703e3cfe3404/download/dtp_managed_roads.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

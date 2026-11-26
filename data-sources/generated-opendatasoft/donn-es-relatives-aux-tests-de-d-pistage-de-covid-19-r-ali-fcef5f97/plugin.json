@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/test-covid19-labo-ville-france/exports/json?limit=5000"
+  },
+  "description": " Sant\u00e9 publique France a pour mission d'am\u00e9liorer et de prot\u00e9ger la sant\u00e9 des populations. Durant la crise sanitaire li\u00e9e \u00e0 l'\u00e9pid\u00e9mie du COVID-19, Sant\u00e9 publique France se charge de surveiller et comprendre la dynamique de l'\u00e9pid\u00e9mie, d'anticiper les diff\u00e9rents sc\u00e9narii et de mettre en place des actions pour pr\u00e9venir et limiter la transmission de ce virus sur le territoire national. Les donn\u00e9es sont \u00e0 l'\u00e9chelle d\u00e9partement sur la France m\u00e9tropolitaine et outre-mer. Ce jeu de donn\u00e9es pr\u00e9sente le nombre de tests de d\u00e9pistage du COVID-19 r\u00e9alis\u00e9s par les laboratoires de villes, par d\u00e9partement et par sexe (Nombre de tests r\u00e9alis\u00e9s et nombre de tests positifs) Enrichissement les nombres de tests n\u00e9gatifs par sexe et tranche d'\u00e2ge les codes iso-3166 et les localisations g\u00e9ographiques ont \u00e9t\u00e9 r",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_dep_min",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date": "date",
+      "dep_code": "dep_code",
+      "nb_pos": "nb_pos",
+      "nb_pos_f": "nb_pos_f",
+      "nb_pos_m": "nb_pos_m",
+      "nb_test": "nb_test",
+      "nb_test_f": "nb_test_f",
+      "nb_test_m": "nb_test_m"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.testcovid19labovillefrance.fcef5f97",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Donn\u00e9es relatives aux tests de d\u00e9pistage de COVID-19 r\u00e9alis\u00e9s en laboratoire de ville en France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "test-covid19-labo-ville-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/test-covid19-labo-ville-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.thedatazone.ca/resource/bt58-qu28.json?$limit=5000"
+  },
+  "description": "Provides the address, GPS coordinates, and history of assessments and taxable assessments for all accounts in Nova Scotia for the last five tax years.  LIMITATION OF LIABILITY The data provided by Property Valuation Services Corporation (PVSC) for publication on this site is provided \u201cas is\u201d, and PVSC excludes all representations, warranties, obligations, and liabilities, whether express or implied, to the maximum extent permitted by law.  PVSC is not liable for any errors or omissions in the data and will not under any circumstances be liable for any direct, indirect, special, incidental, consequential, or other loss, injury or damage caused by its use or otherwise arising in connection with making the data available for public access, even if specifically advised of the possibility of su",
+  "format": "declarative",
+  "id": "socrata.bt58qu28.5653c8bf",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "Assessed Value and Taxable Assessed Value History",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "damage assessment",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://www.thedatazone.ca/d/bt58-qu28",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "bt58-qu28",
+    "sourceDomain": "www.thedatazone.ca",
+    "updateStrategy": "poll"
+  }
+}

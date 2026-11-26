@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/fv_carre_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Le r\u00e9seau des voies sur Bordeaux M\u00e9tropole est repr\u00e9sent\u00e9 sous la forme d'un filaire de voies, correspondant \u00e0 l'axe de la chauss\u00e9e. Chaque voie est d\u00e9coup\u00e9e en tron\u00e7ons, reli\u00e9s par des noeuds.&nbsp; Ce jeu de donn\u00e9es repr\u00e9sente par un ponctuel ces noeuds de segmentation. Ils correspondent pour leur grande majorit\u00e9 \u00e0 des carrefours physiques (intersections de voies) mais aussi \u00e0 des noeuds indiquant une intersection de la voie avec une limite communale ou un changement de domanialit\u00e9 ou de sens de circulation de la voie ou pour d\u00e9limiter un passage inf\u00e9rieur ou sup\u00e9rieur d\u00e9fini dans l'attribut NATURE du jeu de donn\u00e9es. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "geom_o",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "commune": "commune",
+      "geom_err": "geom_err",
+      "geom_o": "geom_o",
+      "gid": "gid",
+      "ident": "ident",
+      "mdate": "mdate",
+      "nature": "nature"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fvcarrep.ce457201",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Noeud repr\u00e9sentant les carrefours",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fv_carre_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/fv_carre_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

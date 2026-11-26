@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/n4qyP7iVOnJlCVth/arcgis/rest/services/Wellington_Region_Tsunami_Evacuation_Zones/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wellington_Region_Tsunami_Evacuation_Zones' from 'Wellington Region - Tsunami Evacuation Zones'. Tsunami Evacuation Zones for the Greater Wellington Region",
+  "format": "declarative",
+  "id": "arcgis.fcf3ff1783a5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Wellington Region - Tsunami Evacuation Zones",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fcf3ff1783a5432eaced7a9ac8f31a20",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fcf3ff1783a5432eaced7a9ac8f31a20",
+    "layerName": "Wellington_Region_Tsunami_Evacuation_Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1596761192000,
+    "numViews": 19589,
+    "owner": "NZGISinSchoolsAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/n4qyP7iVOnJlCVth/arcgis/rest/services/Wellington_Region_Tsunami_Evacuation_Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=daab3617-077f-450a-a1c0-57c26d8ba47c&limit=5000"
+  },
+  "description": "This dataset contains the Department of Transport and Main Roads road location details (both spatial and through distance) as well as associated traffic data on the state-controlled road network. It allows users to locate themselves with respect to road section number and through distance using the spatial coordinates on the state-controlled road network, Busways, Franchise Roads, Cycle Ways, some non-state-controlled roads and TMR delivered heavy and light rail projects.) Through distance \u2013 the distance in kilometres measured from the gazetted start point of the road section. Note: \"Road location and traffic data\" resource has been updated as of 28 September 2026.",
+  "format": "declarative",
+  "id": "ckan-open.australia.a80bb9e4e5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Road location and traffic data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "road-location-and-traffic-data",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.data.qld.gov.au/dataset/1c1d8224-0a5e-4a0c-ad6f-025096d206ba/resource/daab3617-077f-450a-a1c0-57c26d8ba47c/download/road-location-and-traffic-data_20260928.csv",
+    "license": "CC-BY-4.0",
+    "modified": "2026-09-30T02:11:44.172248",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "daab3617-077f-450a-a1c0-57c26d8ba47c",
+    "resourceName": "Road location and traffic data",
+    "resourceUrl": "https://www.data.qld.gov.au/dataset/1c1d8224-0a5e-4a0c-ad6f-025096d206ba/resource/daab3617-077f-450a-a1c0-57c26d8ba47c/download/road-location-and-traffic-data_20260928.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

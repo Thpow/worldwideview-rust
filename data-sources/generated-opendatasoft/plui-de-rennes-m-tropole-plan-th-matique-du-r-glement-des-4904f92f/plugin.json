@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/plui-de-rennes-metropole-plan-thematique-du-reglement-des-hauteurs/exports/json?limit=5000"
+  },
+  "description": "Ces secteurs recensent les r\u00e8gles de hauteurs maximales identifi\u00e9es au titre du Plan Local d'Urbanisme intercommunal (PLUi) de Rennes M\u00e9tropole. Les r\u00e8gles sont indiqu\u00e9es dans le r\u00e8glement graphique (cf. plans th\u00e9matiques des hauteurs) et pr\u00e9cis\u00e9es dans le r\u00e8glement litt\u00e9ral du PLUi. Ces r\u00e8gles de constructions s'appliquent sur chaque terrain en nombre de niveaux ou en m\u00e8tres. Aussi, dans les secteurs concern\u00e9s par un plan de d\u00e9tail (d), un plan masse (m), un plan d'\u00e9pannelage (e) ou une orientation d'am\u00e9nagement et de programmation de quartier (OAPq), des r\u00e8gles sp\u00e9cifiques aux hauteurs peuvent \u00eatre indiqu\u00e9es dans ces documents qu'il convient de consulter. Les couleurs indiqu\u00e9es sur les plans n'ont pas de valeur r\u00e8glementaires, c'est la valeur de l'\u00e9tiquette qui d\u00e9termine la hauteur maxim",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "etiquette": "etiquette",
+      "etiquette_angle": "etiquette_angle",
+      "gml_id": "gml_id",
+      "semio": "semio",
+      "semio_categorie": "semio_categorie",
+      "semio_type": "semio_type",
+      "uid": "uid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pluiderennesmetropoleplanthematiqued.4904f92f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "PLUi de Rennes M\u00e9tropole \u2014 plan th\u00e9matique du r\u00e8glement des hauteurs",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plui-de-rennes-metropole-plan-thematique-du-reglement-des-hauteurs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/plui-de-rennes-metropole-plan-thematique-du-reglement-des-hauteurs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

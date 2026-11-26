@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/XxjEOrgRRZ0iEKL7/arcgis/rest/services/EHD_by_Unit/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wildlife Health Reports by Hunting Unit' from 'EHD by Unit'. Epizootic Hemorrhagic Disease quantities by deer gun hunting units",
+  "format": "declarative",
+  "id": "arcgis.d5bdf6ca50f9.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "EHD by Unit \u2014 Wildlife Health Reports by Hunting Unit",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d5bdf6ca50f94ae98420741c73bcbe05",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d5bdf6ca50f94ae98420741c73bcbe05",
+    "layerName": "Wildlife Health Reports by Hunting Unit",
+    "license": "see upstream item/service terms",
+    "modified": 1791467644000,
+    "numViews": 13012,
+    "owner": "danucech@nd.gov_ndgf",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/XxjEOrgRRZ0iEKL7/arcgis/rest/services/EHD_by_Unit/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

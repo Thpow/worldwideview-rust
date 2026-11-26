@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/Electric_Power_Transmission_Lines_shp/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Electric_Power_Transmission_Lines_shp' from 'Electric_Power_Transmission_Lines_shp'. This feature layer, utilizing data from Homeland Infrastructure Foundation-Level Data, depicts electric power transmission lines in the United States.",
+  "format": "declarative",
+  "id": "arcgis.4e1a521789ed.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Electric Power Transmission Lines shp",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4e1a521789ed44e39a1ba1976dbdc0b8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4e1a521789ed44e39a1ba1976dbdc0b8",
+    "layerName": "Electric_Power_Transmission_Lines_shp",
+    "license": "see upstream item/service terms",
+    "modified": 1655233713000,
+    "numViews": 15077,
+    "owner": "Jacksosg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/Electric_Power_Transmission_Lines_shp/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/3p2QNNck5NwIvvOp/arcgis/rest/services/EWUServiceArea/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Potable Water Purveyor Service Area' from 'EWUServiceArea'. Edison Water Utility Service Area",
+  "format": "declarative",
+  "id": "arcgis.ae0e0eac8f57.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "EWU Service Area \u2014 Potable Water Purveyor Service Area",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ae0e0eac8f574978bb6daa8c18165169",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ae0e0eac8f574978bb6daa8c18165169",
+    "layerName": "Potable Water Purveyor Service Area",
+    "license": "see upstream item/service terms",
+    "modified": 1599253352000,
+    "numViews": 21302,
+    "owner": "edisontwp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/3p2QNNck5NwIvvOp/arcgis/rest/services/EWUServiceArea/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

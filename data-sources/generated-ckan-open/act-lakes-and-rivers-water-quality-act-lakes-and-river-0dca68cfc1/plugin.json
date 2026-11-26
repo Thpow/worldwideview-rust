@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.data.act.gov.au/api/v3/views/kcii-s5em/export.csv?accessType=DOWNLOAD"
+  },
+  "description": "The ACT Lakes and Rivers water quality monitoring program (2015 \u2013 2025 inclusive) is a water quality monitoring program operated by the ACT Government. Monitoring is contracted out to a National Association of Testing Authorities (NATA)-accredited laboratory. Water quality sampling is undertaken 6 \u2013 8 times per year at 20 locations in the ACT, and one additional location in Burrinjuck Reservoir. Sampling locations include major rivers, creeks, urban lakes and ponds. The latitude and longitude of sampling locations is provided, along with a descriptive name of the sampling location. Samples are collected manually, with a water sample taken to the laboratory for analysis. Some parameters (pH, dissolved oxygen, conductivity and temperature) are measured in-situ with a digital probe. Samples a",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "timestamp": "Date"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.0dca68cfc1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "ACT Lakes and Rivers Water Quality",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "kcii-s5em",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.data.act.gov.au/api/v3/views/kcii-s5em/export.csv?accessType=DOWNLOAD",
+    "license": "Other",
+    "modified": "2026-09-30T16:37:25.863635",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "974dc4e7-8c9d-4fe2-805b-fa4fd21cdc52",
+    "resourceName": "ACT Lakes and Rivers Water Quality",
+    "resourceUrl": "https://www.data.act.gov.au/api/v3/views/kcii-s5em/export.csv?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

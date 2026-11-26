@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/3JjYDyG3oajxU6HO/arcgis/rest/services/ATES_Avalanche_Classification/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ATES Avalanche Classification' from 'ATES Avalanche Classification'. ATES is the avalanche terrain exposures scale. It is independent of stability. The terrain class remains the same no matter what the snow stability is. ATES was developed in Canada by Parks Canada and the Canadian Avalanche Association. It is designed to give users information on the level of exposure to avalanche hazard when they go into uncontrol",
+  "format": "declarative",
+  "id": "arcgis.a4421349e561.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "ATES Avalanche Classification",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a4421349e56148a183aa7a501d2ca8c7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a4421349e56148a183aa7a501d2ca8c7",
+    "layerName": "ATES Avalanche Classification",
+    "license": "see upstream item/service terms",
+    "modified": 1701652411000,
+    "numViews": 11963,
+    "owner": "DOC_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/3JjYDyG3oajxU6HO/arcgis/rest/services/ATES_Avalanche_Classification/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

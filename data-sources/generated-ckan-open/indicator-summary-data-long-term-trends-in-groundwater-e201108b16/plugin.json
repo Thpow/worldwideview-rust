@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalogue.data.gov.bc.ca/dataset/a74f1b97-17f7-499b-84e7-6455e169e425/resource/a8933793-eadb-4a9c-992c-da4f6ac8ca51/download/gw_well_table.csv"
+  },
+  "description": "The three tabular datasets are the results of an analysis supporting the indicator '[Long-term Trends in Groundwater Levels in B.C.](http://www.env.gov.bc.ca/soe/indicators/water/groundwater-levels.html)' updated by [Environmental Reporting BC](http://www2.gov.bc.ca/gov/content?id=FF80E0B985F245CEA62808414D78C41B) in 2024. The analysis used groundwater level monitoring data from the [Provincial Groundwater Observation Well Network](https://catalogue.data.gov.bc.ca/dataset/57c55f10-cf8e-40bb-aae0-2eff311f1685) as well as [attribute data for all groundwater wells](https://catalogue.data.gov.bc.ca/dataset/e4731a85-ffca-4112-8caf-cb0a96905778). The datasets include: 1). Annual results of trend analysis by well: includes attributes (e.g. well name, number, lat/long, depth, aquifer type, region ",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Lat",
+    "longitude": "Long"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.e201108b16",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Indicator Summary Data \u2014 Groundwater Observation Well Water-Level Trends",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "a74f1b97-17f7-499b-84e7-6455e169e425",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/a74f1b97-17f7-499b-84e7-6455e169e425/resource/a8933793-eadb-4a9c-992c-da4f6ac8ca51/download/gw_well_table.csv",
+    "license": "Open Government Licence - British Columbia",
+    "modified": "2026-04-17T15:34:16.905589",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "7535d642-d87d-4f21-b3ff-26b13a108a67",
+    "resourceName": "Groundwater Observation Well Water-Level Trends - Annual Results by Well",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/a74f1b97-17f7-499b-84e7-6455e169e425/resource/a8933793-eadb-4a9c-992c-da4f6ac8ca51/download/gw_well_table.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

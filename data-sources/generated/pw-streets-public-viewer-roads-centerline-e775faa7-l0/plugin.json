@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/FjNT4j1knnY5Wsw5/arcgis/rest/services/Streets_VIEW/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Roads Centerline' from 'PW Streets Public Viewer'. This a roads layer for Gig Harbor.",
+  "format": "declarative",
+  "id": "arcgis.e775faa7c2e6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "PW Streets Public Viewer \u2014 Roads Centerline",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e775faa7c2e64a6f8556c639a48714b0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e775faa7c2e64a6f8556c639a48714b0",
+    "layerName": "Roads Centerline",
+    "license": "see upstream item/service terms",
+    "modified": 1742583819000,
+    "numViews": 15877,
+    "owner": "simmonsm_GigHarbor",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/FjNT4j1knnY5Wsw5/arcgis/rest/services/Streets_VIEW/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

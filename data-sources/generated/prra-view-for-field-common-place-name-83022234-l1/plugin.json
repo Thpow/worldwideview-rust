@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/7Zrsy7Q7u9RXG91B/arcgis/rest/services/PRRA_Map_for_Field/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Common Place Name' from 'PRRA View for Field'. PRRA View for field work and data collection.",
+  "format": "declarative",
+  "id": "arcgis.83022234820d.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "PRRA View for Field \u2014 Common Place Name",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "83022234820d4998af2931418a567154",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=83022234820d4998af2931418a567154",
+    "layerName": "Common Place Name",
+    "license": "see upstream item/service terms",
+    "modified": 1610485594000,
+    "numViews": 21527,
+    "owner": "Amin.Alhassan@loudoun.gov_LoudounPS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/7Zrsy7Q7u9RXG91B/arcgis/rest/services/PRRA_Map_for_Field/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

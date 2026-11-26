@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/bor_erp/exports/json?limit=5000"
+  },
+  "description": "Liste compl\u00e8te des \u00e9tablissements ouverts de la ville de Bordeaux recevant du public. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_etablissement",
+    "latitude": "geometrie.lat",
+    "longitude": "geometrie.lon",
+    "properties": {
+      "adresse_1": "adresse_1",
+      "adresse_2": "adresse_2",
+      "avec_hebergement": "avec_hebergement",
+      "categorie": "categorie",
+      "code_postal": "code_postal",
+      "nom_etablissement": "nom_etablissement",
+      "propriete_ville": "propriete_ville",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.borerp.0f029045",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "ERP (\u00e9tablissements recevant du public) de Bordeaux",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bor_erp",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geometrie",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/bor_erp/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

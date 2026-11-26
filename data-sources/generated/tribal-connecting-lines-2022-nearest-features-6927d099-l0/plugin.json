@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Nearest_PPNC2022_Tribal_Plant_List_to_tribal___American_Indian_Reservations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Nearest Features' from 'Tribal Connecting Lines 2022'. Feature layer displaying the less than 50 mile connecting lines between power plants and American Indian Reservations. The information is displayed in the Power Plants and Neighboring Communities mapping application.",
+  "format": "declarative",
+  "id": "arcgis.6927d09927b5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Tribal Connecting Lines 2022 \u2014 Nearest Features",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6927d09927b547869789e4d730bc2e21",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6927d09927b547869789e4d730bc2e21",
+    "layerName": "Nearest Features",
+    "license": "see upstream item/service terms",
+    "modified": 1739288400000,
+    "numViews": 17791,
+    "owner": "tjohns03_EPA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Nearest_PPNC2022_Tribal_Plant_List_to_tribal___American_Indian_Reservations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/KxCw9xCXIh8Z5fiy/arcgis/rest/services/IMD_Rainfall_India_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'District' from 'IMD Rainfall India view'. Climate Precipitation",
+  "format": "declarative",
+  "id": "arcgis.367dc3a0f654.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "IMD Rainfall India view \u2014 District",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "367dc3a0f6544358bfc39aacc0e87968",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=367dc3a0f6544358bfc39aacc0e87968",
+    "layerName": "District",
+    "license": "see upstream item/service terms",
+    "modified": 1694293326000,
+    "numViews": 17519,
+    "owner": "rahimweb",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/KxCw9xCXIh8Z5fiy/arcgis/rest/services/IMD_Rainfall_India_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

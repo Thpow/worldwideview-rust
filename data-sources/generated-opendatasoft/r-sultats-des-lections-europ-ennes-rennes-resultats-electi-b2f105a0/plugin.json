@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/resultats_elections_cumul_europeennes_rennes/exports/json?limit=5000"
+  },
+  "description": " R\u00e9sultats des \u00e9lections Europ\u00e9ennes \u00e0 Rennes depuis 2014 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_election",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_commune": "code_commune",
+      "code_election": "code_election",
+      "date_election": "date_election",
+      "libelle_commune": "libelle_commune",
+      "niveau_detail": "niveau_detail",
+      "nom_election": "nom_election",
+      "numero_lieu": "numero_lieu",
+      "numero_tour": "numero_tour"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.resultatselectionscumuleuropeennesre.b2f105a0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9sultats des \u00e9lections Europ\u00e9ennes \u00e0 Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "resultats_elections_cumul_europeennes_rennes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/resultats_elections_cumul_europeennes_rennes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

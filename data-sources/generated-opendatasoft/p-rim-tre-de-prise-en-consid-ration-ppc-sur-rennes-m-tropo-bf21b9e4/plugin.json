@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/perimetre_prise_en_consideration/exports/json?limit=5000"
+  },
+  "description": "Cette couche de polygones recense les p\u00e9rim\u00e8tres de prise en consid\u00e9ration (PCC) sur Rennes M\u00e9tropole. Le principe d'un p\u00e9rim\u00e8tre de Prise en Consid\u00e9ration (PPC) et d'un P\u00e9rim\u00e8tre de Sursis \u00e0 Statuer (PSS) est le suivant : On prendre en consid\u00e9ration, au sens de l'article L.424-1 du Code de l'Urbanisme, un projet d'am\u00e9nagement ou de renouvellement urbain par exemple, sur un secteur du territoire et on pr\u00e9cise qu'un sursis \u00e0 statuer pourra \u00eatre appos\u00e9 sur ce secteur \u00e0 toute demande d'autorisation de construire susceptible de compromettre cette op\u00e9ration (sur une dur\u00e9e de 10 ans si cette op\u00e9ration n'est pas engag\u00e9e d'ici l\u00e0). La notion de PPC et de PSS est li\u00e9e. C'est notamment pour cela que dans les renseignements d'urbanisme automatis\u00e9s \u00e9labor\u00e9 par Rennes M\u00e9tropole (dans les CUa), nous aff",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_ppc",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "benefic": "benefic",
+      "code_insee": "code_insee",
+      "datedecis": "datedecis",
+      "decis": "decis",
+      "gml_id": "gml_id",
+      "id_ppc": "id_ppc",
+      "nom_ppc": "nom_ppc",
+      "objet_ppc": "objet_ppc"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.perimetrepriseenconsideration.bf21b9e4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tre de prise en consid\u00e9ration (PPC) sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "perimetre_prise_en_consideration",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/perimetre_prise_en_consideration/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

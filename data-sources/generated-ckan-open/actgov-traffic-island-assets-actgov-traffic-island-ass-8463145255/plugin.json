@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.data.act.gov.au/api/v3/views/j7sr-pcks/query.geojson?accessType=DOWNLOAD"
+  },
+  "description": "This polygon dataset shows the locations of Traffic Islands in the Australian Capital Territory. These assets are either owned or managed by City Services, City and Environment Directorate (CED). Assets managed and / or owned privately, by other ACT Government Directorates or by the Federal Government may not be included.Attributes include location description, suburb, ownership, maintained by, asset sub type (Median Strip, Refuge Island, Roundabout, Splitter Island, Verge Island) and surface type (e.g. grass, pavers).These assets are captured and maintained in the asset database through the works as executed (WAE) handover process or field audits.For additional information, please see the relevant municipal infrastructure standard (https://www.cityservices.act.gov.au/plan-and-build/standa",
+  "format": "declarative",
+  "id": "ckan-open.australia.8463145255",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "ACTGOV Traffic Island Assets (australia)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "j7sr-pcks",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.data.act.gov.au/api/v3/views/j7sr-pcks/query.geojson?accessType=DOWNLOAD",
+    "license": "notspecified",
+    "modified": "2026-09-30T16:36:12.578239",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "7e4fffed-b225-41b1-914b-17136e6a2c07",
+    "resourceName": "ACTGOV Traffic Island Assets",
+    "resourceUrl": "https://www.data.act.gov.au/api/v3/views/j7sr-pcks/query.geojson?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

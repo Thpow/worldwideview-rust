@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/statistique_mutation_immobiliere_dvf_rm/exports/json?limit=5000"
+  },
+  "description": "Cette couche de polygones permet de visualiser les donn\u00e9es DVF (demandes de valeurs fonci\u00e8res) correspondant aux mutations \u00e0 titre on\u00e9reux r\u00e9alis\u00e9es ces derni\u00e8res ann\u00e9es. La diffusion de la base DVF participe de la transparence des march\u00e9s fonciers et immobiliers. Les mutations immobili\u00e8res pr\u00e9sentes dans cette couche de donn\u00e9es sont issues des \u00ab Demandes de valeurs fonci\u00e8res \u00bb enrichies des Fichiers Fonciers produits par le CEREMA (donn\u00e9es DV3F) et permettent ainsi de faciliter leur exploitation et leur analyse. Plus d'info sur les DVF enrichies \u00e0 l'adresse https://datafoncier.cerema.fr/donnees/donnee-dv3f. Ces donn\u00e9es remontent jusqu'en janvier 2010 et elles concernent l'ensemble de Rennes M\u00e9tropole. Les donn\u00e9es DVF sont restitu\u00e9es au sous-quartier pour Rennes et \u00e0 la commune pour le res",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee": "annee",
+      "commune": "commune",
+      "gml_id": "gml_id",
+      "idstats": "idstats",
+      "nb_apparts": "nb_apparts",
+      "nb_locauxmutes": "nb_locauxmutes",
+      "nb_maisons": "nb_maisons",
+      "nb_mutations": "nb_mutations"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.statistiquemutationimmobilieredvfrm.5a7acb64",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Statistiques des mutations immobili\u00e8res \u00e0 la commune et au sous-quartier (DVF)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "statistique_mutation_immobiliere_dvf_rm",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/statistique_mutation_immobiliere_dvf_rm/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/QweyPk0HoFrLzJR6/arcgis/rest/services/TunnelPerimeter2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '20220429_c0500_Tunnel_Aircraft3_Perimeter' from 'TunnelPerimeter'.",
+  "format": "declarative",
+  "id": "arcgis.c4e72b05836d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Tunnel Perimeter",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c4e72b05836d4e2c880a9130b01f9173",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c4e72b05836d4e2c880a9130b01f9173",
+    "layerName": "20220429_c0500_Tunnel_Aircraft3_Perimeter",
+    "license": "see upstream item/service terms",
+    "modified": 1655103830000,
+    "numViews": 21333,
+    "owner": "manone",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/QweyPk0HoFrLzJR6/arcgis/rest/services/TunnelPerimeter2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

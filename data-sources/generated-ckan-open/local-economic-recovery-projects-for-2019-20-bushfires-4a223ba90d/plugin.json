@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=e5cfbcff-1eca-406a-91b6-7ada48708d3a&limit=5000"
+  },
+  "description": "This extract includes projects funded through the Local Economic Recovery Fund, as seen on the bushfire-affected LGAs interactive map. ",
+  "format": "declarative",
+  "id": "ckan-open.australia.4a223ba90d",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Local Economic Recovery Projects for 2019-20 Bushfires",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "local-economic-recovery-projects-for-2019-20-bushfires",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/0009c7ce-b4ac-44f0-b3a1-56c9dc744c48/resource/e5cfbcff-1eca-406a-91b6-7ada48708d3a/download/local-economic-recovery-projects.csv",
+    "license": "Creative Commons Attribution 2.5 Australia",
+    "modified": "2021-11-11T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "e5cfbcff-1eca-406a-91b6-7ada48708d3a",
+    "resourceName": "Local Economic Recovery Projects for 2019-20 Bushfires",
+    "resourceUrl": "https://data.gov.au/data/dataset/0009c7ce-b4ac-44f0-b3a1-56c9dc744c48/resource/e5cfbcff-1eca-406a-91b6-7ada48708d3a/download/local-economic-recovery-projects.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

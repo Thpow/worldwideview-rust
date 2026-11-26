@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/pc_capte_p_histo_jour/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es pr\u00e9sente l'historique (par jour) de comptage des diff\u00e9rents sites de comptage (compteur de trafic de type boucle). Il est construit \u00e0 partir du webservice d'agr\u00e9gation propos\u00e9 par Bordeaux M\u00e9tropole. Une jointure a \u00e9t\u00e9 effectu\u00e9e avec le jeu de donn\u00e9es Compteur de trafic afin de r\u00e9cup\u00e9rer l'ensemble des informations descriptives du site de comptage avec notamment la localisation et la date d\u2019installation (cdate). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ident",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "comptage_5m": "comptage_5m",
+      "gid": "gid",
+      "ident": "ident",
+      "time": "time",
+      "type": "type",
+      "zone": "zone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pccaptephistojour.210dd08e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Compteur de trafic - historique journalier",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "pc_capte_p_histo_jour",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/pc_capte_p_histo_jour/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/secteur_architecte_conseil/exports/json?limit=5000"
+  },
+  "description": "Cette donn\u00e9e identifie les diff\u00e9rents secteurs d'intervention des architectes et paysagistes conseils sur les communes de Rennes M\u00e9tropole. Les architectes urbanistes et paysagistes conseil ont pour mission de garantir la coh\u00e9rence des am\u00e9nagements urbains d\u00e9ploy\u00e9s sur le territoire de Rennes M\u00e9tropole. Avant la mise en \u0153uvre de projets d'am\u00e9nagements, ils analysent le b\u00e2ti, la morphologie urbaine, les \u00e9l\u00e9ments patrimoniaux, architecturaux, paysagers... pour r\u00e9pondre aux besoins des communes en respectant la coh\u00e9rence des am\u00e9nagements \u00e0 l\u2019\u00e9chelle d'un \u00eelot, du quartier et de la commune dans le contexte m\u00e9tropolitain. Missionn\u00e9s par la Mission Nouvelle Fabrique de la Ville, ils travaillent, pour chaque commune, en concertation \u00e9troite avec les services de la M\u00e9tropole, notamment les r\u00e9f\u00e9ren",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "architecte_conseil": "architecte_conseil",
+      "code_insee": "code_insee",
+      "gml_id": "gml_id",
+      "id_ads_archi_conseil": "id_ads_archi_conseil",
+      "nom_commune": "nom_commune",
+      "paysagiste_conseil": "paysagiste_conseil",
+      "perimetre": "perimetre"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.secteurarchitecteconseil.933b5760",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Secteurs d'intervention des architectes et paysagistes conseil sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "secteur_architecte_conseil",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/secteur_architecte_conseil/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

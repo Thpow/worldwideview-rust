@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/wPrvwb4qM5Yocx5m/arcgis/rest/services/Water_Utility_Service_Area/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Service Area' from 'Water Utility Service Area'. Racine Water Utility service area and sewer agreement areas (by signatory party)",
+  "format": "declarative",
+  "id": "arcgis.b26d74fbb9d6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Water Utility Service Area",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b26d74fbb9d6480e94cdd5224985a1dc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b26d74fbb9d6480e94cdd5224985a1dc",
+    "layerName": "Service Area",
+    "license": "see upstream item/service terms",
+    "modified": 1732027891000,
+    "numViews": 16537,
+    "owner": "RacineWU_Consultant",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/wPrvwb4qM5Yocx5m/arcgis/rest/services/Water_Utility_Service_Area/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

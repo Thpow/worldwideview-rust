@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/yHbO69mL1QTGCPQG/arcgis/rest/services/Vessel_Sewage_Pumpouts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Vessel_Sewage_Pumpouts' from 'Vessel Sewage Pumpouts'. Boaters should use available pump-out services as shown in this dataset \u2013 otherwise, ensure they are in open waters.",
+  "format": "declarative",
+  "id": "arcgis.3a865e3c128c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Vessel Sewage Pumpouts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3a865e3c128c4a40b2fd5c110d51e513",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3a865e3c128c4a40b2fd5c110d51e513",
+    "layerName": "Vessel_Sewage_Pumpouts",
+    "license": "see upstream item/service terms",
+    "modified": 1642554553000,
+    "numViews": 8418,
+    "owner": "psf_salishsea",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/yHbO69mL1QTGCPQG/arcgis/rest/services/Vessel_Sewage_Pumpouts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

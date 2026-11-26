@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datacatalog.cookcountyil.gov/resource/bydy-i3d5.json?$limit=5000"
+  },
+  "description": "The Street Midlines in this feature class represent the interpreted midline between the compiled edges of pavement. Unimproved rights-of-way are also included in this database.",
+  "format": "declarative",
+  "id": "socrata.bydyi3d5.4a722eb1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Street Midlines",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "street",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datacatalog.cookcountyil.gov/d/bydy-i3d5",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "bydy-i3d5",
+    "sourceDomain": "datacatalog.cookcountyil.gov",
+    "updateStrategy": "poll"
+  }
+}

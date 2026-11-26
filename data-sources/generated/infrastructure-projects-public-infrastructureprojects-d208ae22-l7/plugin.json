@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/fX5IGselyy1TirdY/arcgis/rest/services/InfrastructureProjects_Public/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'InfrastructureProjects' from 'Infrastructure Projects Public'. A feature layer of Infrastructure projects identified by project leads responsible for maintenance and improvement of public infrastructure.",
+  "format": "declarative",
+  "id": "arcgis.d208ae226b12.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Infrastructure Projects Public \u2014 Infrastructure Projects",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d208ae226b1244b9b08adeb14a26d2c9",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d208ae226b1244b9b08adeb14a26d2c9",
+    "layerName": "InfrastructureProjects",
+    "license": "see upstream item/service terms",
+    "modified": 1776797476000,
+    "numViews": 15708,
+    "owner": "MatSuBorough",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/fX5IGselyy1TirdY/arcgis/rest/services/InfrastructureProjects_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

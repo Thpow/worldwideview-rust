@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/parkings/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9es descriptives sur les parkings (description, adresse, position g\u00e9ographique...) depuis le flux des fiches lieux . Ce jeu de donn\u00e9es peut \u00eatre utilis\u00e9 conjointement avec https://data.strasbourg.eu/explore/dataset/occupation-parkings-temps-reel/ qui renseigne sur l'occupation en temps r\u00e9el des parkings. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "position.lat",
+    "longitude": "position.lon",
+    "properties": {
+      "address": "address",
+      "description": "description",
+      "friendlyurl": "friendlyurl",
+      "idsurfs": "idsurfs",
+      "name": "name",
+      "normalizedalias": "normalizedalias",
+      "phone": "phone",
+      "types": "types"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.parkings.0e56baf4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Lieux - Parkings sur le territoire de l'Eurom\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "parkings",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/parkings/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

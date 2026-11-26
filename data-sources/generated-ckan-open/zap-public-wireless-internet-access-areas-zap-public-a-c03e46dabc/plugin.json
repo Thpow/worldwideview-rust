@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.donneesquebec.ca/recherche/dataset/c9e4874f-395b-49d5-8292-54d6c4d5fd9d/resource/0bf20cbf-6de2-4f1e-81eb-97e9fd399bc8/download/vdq-zonesaccessansfil.csv"
+  },
+  "description": "Mapping of public wireless Internet access points (ZAPs) in Quebec City.**This third party metadata element was translated using an automated translation tool (Amazon Translate).**",
+  "fieldMapping": {
+    "id": "ID",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.c03e46dabc",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "ZAP - Public wireless internet access areas \u2014 ZAP - Public Access Zones - Wireless Internet (canada)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "c9e4874f-395b-49d5-8292-54d6c4d5fd9d",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.donneesquebec.ca/recherche/dataset/c9e4874f-395b-49d5-8292-54d6c4d5fd9d/resource/0bf20cbf-6de2-4f1e-81eb-97e9fd399bc8/download/vdq-zonesaccessansfil.csv",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-05-27T18:36:04.190642",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "a5c3f0e9-932e-4463-9baa-d0d86da4493a",
+    "resourceName": "ZAP - Public Access Zones - Wireless Internet",
+    "resourceUrl": "https://www.donneesquebec.ca/recherche/dataset/c9e4874f-395b-49d5-8292-54d6c4d5fd9d/resource/0bf20cbf-6de2-4f1e-81eb-97e9fd399bc8/download/vdq-zonesaccessansfil.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

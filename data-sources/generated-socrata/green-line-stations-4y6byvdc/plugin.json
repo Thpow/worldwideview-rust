@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.calgary.ca/resource/4y6b-yvdc.json?$limit=5000"
+  },
+  "description": "Stations as depicted on the <a href=\"https://www.calgary.ca/green-line/green-line-map.html\">Green Line Map.</a>  Station locations approved by Council in 2017 June, but subject to change based on design reviews.",
+  "format": "declarative",
+  "id": "socrata.4y6byvdc.e175e916",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "socrata-open-data"
+  ],
+  "name": "Green Line Stations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "ground station",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.calgary.ca/d/4y6b-yvdc",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "4y6b-yvdc",
+    "sourceDomain": "data.calgary.ca",
+    "updateStrategy": "poll"
+  }
+}

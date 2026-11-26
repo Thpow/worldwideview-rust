@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/bdinventaire_hydro_surf_aev_wgs84/exports/json?limit=5000"
+  },
+  "description": " \u00c9l\u00e9ments hydrographiques surfaciques inventori\u00e9s par les agents du Service de l'Am\u00e9nagement et de la Gestion de l'AEV par relev\u00e9 GPS. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "natur_ehs",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date": "date",
+      "date_supp": "date_supp",
+      "ident": "ident",
+      "natur_ehs": "natur_ehs",
+      "num_prif": "num_prif",
+      "pres_eau": "pres_eau",
+      "st_area_sh": "st_area_sh",
+      "st_length": "st_length"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bdinventairehydrosurfaevwgs84.ed636899",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Hydrographie surfacique \u00cele-de-France 2018",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bdinventaire_hydro_surf_aev_wgs84",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/bdinventaire_hydro_surf_aev_wgs84/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/pga_point/exports/json?limit=5000"
+  },
+  "description": "Localisation de fa\u00e7on simplifi\u00e9e (par un point) de la pr\u00e9sence d'un plan g\u00e9n\u00e9ral d'alignement (PGA) sur Rennes M\u00e9tropole. Localisation issue d'une interpr\u00e9tation des p\u00e9rim\u00e8tres des PGA. Ils sont cartographi\u00e9s de fa\u00e7on automatique sous la forme de points de localisation pour un report d'information dans le Plan Local d'Urbanisme intercommunal (PLUi) de Rennes M\u00e9tropole d\u00e8s 2019. L'alignement est la d\u00e9termination par l'autorit\u00e9 administrative de la limite du domaine public routier au droit des propri\u00e9t\u00e9s riveraines. Il est fix\u00e9 par un plan d'alignement, soit par un arr\u00eat\u00e9 d'alignement. La servitude issue des plans d'alignements a comme fonction premi\u00e8re de permettre l'\u00e9volution du r\u00e9seau routier en \u00e9largissant les voies de circulation pour les adapter aux usages ou de d\u00e9gager la rue de const",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "datedecis": "datedecis",
+      "decis": "decis",
+      "denomination_voie": "denomination_voie",
+      "gml_id": "gml_id",
+      "id_algs_pga_perim": "id_algs_pga_perim",
+      "id_voie": "id_voie",
+      "nom_commune": "nom_commune"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pgapoint.ab41959e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Localisation simplifi\u00e9e des p\u00e9rim\u00e8tres des Plans G\u00e9n\u00e9raux d'Alignement (PGA) sur Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "pga_point",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/pga_point/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

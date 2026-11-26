@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/natura2000_zps/exports/json?limit=5000"
+  },
+  "description": " Le r\u00e9seau Natura 2000 s\u2019inscrit au c\u0153ur de la politique de conservation de la nature de l\u2019Union europ\u00e9enne et est un \u00e9l\u00e9ment cl\u00e9 de l\u2019objectif visant \u00e0 enrayer l\u2019\u00e9rosion de la biodiversit\u00e9. Ce r\u00e9seau mis en place en application de la Directive \"Oiseaux\" datant de 1979 et de la Directive \"Habitats\" datant de 1992 vise \u00e0 assurer la survie \u00e0 long terme des esp\u00e8ces et des habitats particuli\u00e8rement menac\u00e9s, \u00e0 forts enjeux de conservation en Europe. Il est constitu\u00e9 d\u2019un ensemble de sites naturels, terrestres et marins, identifi\u00e9s pour la raret\u00e9 ou la fragilit\u00e9 des esp\u00e8ces de la flore et de la faune sauvage et des milieux naturels qu\u2019ils abritent. La structuration du r\u00e9seau Natura 2000 comprend : Des Zones de Protection Sp\u00e9ciales (ZPS) , visant la conservation des esp\u00e8ces d'oiseaux sauvages fig",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "sitenom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "id": "id",
+      "lien_pdf": "lien_pdf",
+      "lien_site": "lien_site",
+      "sitecode": "sitecode",
+      "sitenom": "sitenom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.natura2000zps.e48af45c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Natura 2000 - Zones de protection sp\u00e9ciales (ZPS)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "natura2000_zps",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/natura2000_zps/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

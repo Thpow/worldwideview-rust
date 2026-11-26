@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/ha_opah_ru_contour/exports/json?limit=5000"
+  },
+  "description": " En janvier 2023, l\u2019Eurom\u00e9tropole de Strasbourg, en lien avec l\u2019Agence nationale de l\u2019habitat (Anah) a mis en place une \u00ab Op\u00e9ration programm\u00e9e d\u2019am\u00e9lioration de l\u2019habitat de renouvellement urbain\u00bb sur un large p\u00e9rim\u00e8tre dans le quartier de Koenigshoffen pour une dur\u00e9e de 5 ans. L\u2019op\u00e9ration vise la r\u00e9novation des logements priv\u00e9s de ce secteur et l\u2019am\u00e9lioration du cadre de vie du quartier. Au sein de ce p\u00e9rim\u00e8tre, la collectivit\u00e9 conseille et d\u00e9livre des subventions au propri\u00e9taires occupants, aux propri\u00e9taires bailleurs et aux syndicats de copropri\u00e9t\u00e9, pour leurs projets : - De r\u00e9novation \u00e9nerg\u00e9tique - D\u2019adaptation \u00e0 la perte d\u2019autonomie, li\u00e9e \u00e0 l\u2019\u00e2ge ou au handicap - D\u2019am\u00e9lioration des logements d\u00e9grad\u00e9s, ind\u00e9cents, voire insalubres Le p\u00e9rim\u00e8tre et les objectifs de l\u2019OPAH RU sont inscrits",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_maj": "date_maj",
+      "identifiant": "identifiant",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.haopahrucontour.091e6d86",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Op\u00e9ration Programm\u00e9e d' Am\u00e9lioration de l' Habitat de Renouvellement Urbain (OPAH RU)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ha_opah_ru_contour",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/ha_opah_ru_contour/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

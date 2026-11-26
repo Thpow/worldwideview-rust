@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/pbmLC0kii9WWwA29/arcgis/rest/services/Total_Sheep_from_2004_to_2022/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LivestockSheeps_FeatureClass' from 'Total Sheep from 2004 to 2022'. Ontario Livestock Statistical Data - Number of Sheep 2022 (February 2023)",
+  "format": "declarative",
+  "id": "arcgis.faab95be3373.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Livestock Sheeps Feature Class",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "faab95be33734cc7b10b09fb87bcb111",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=faab95be33734cc7b10b09fb87bcb111",
+    "layerName": "LivestockSheeps_FeatureClass",
+    "license": "see upstream item/service terms",
+    "modified": 1676302729000,
+    "numViews": 13068,
+    "owner": "OMAFRAGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/pbmLC0kii9WWwA29/arcgis/rest/services/Total_Sheep_from_2004_to_2022/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

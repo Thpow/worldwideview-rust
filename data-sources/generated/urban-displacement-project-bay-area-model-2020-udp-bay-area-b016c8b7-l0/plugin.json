@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/mt4kvYhNXSa5AqLG/arcgis/rest/services/UDP_Bay_Area/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'UDP Bay Area' from 'Urban Displacement Project Bay Area Model 2020'. Urban Displacement Project Bay Area Model 2020",
+  "format": "declarative",
+  "id": "arcgis.b016c8b7a230.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Urban Displacement Project Bay Area Model 2020 \u2014 UDP Bay Area",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b016c8b7a23044d7b551bd04fba0d2a5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b016c8b7a23044d7b551bd04fba0d2a5",
+    "layerName": "UDP Bay Area",
+    "license": "see upstream item/service terms",
+    "modified": 1613606150000,
+    "numViews": 9225,
+    "owner": "crcdata@ou.ad3.ucdavis.edu_ucdavis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/mt4kvYhNXSa5AqLG/arcgis/rest/services/UDP_Bay_Area/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

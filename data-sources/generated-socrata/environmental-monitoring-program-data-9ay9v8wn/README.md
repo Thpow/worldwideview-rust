@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.novascotia.ca/d/9ay9-v8wn
 - Portal domain: `data.novascotia.ca`
 - Resource ID: `9ay9-v8wn`
-- Discovery term: `research station`
+- Discovery term: `environmental monitoring`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

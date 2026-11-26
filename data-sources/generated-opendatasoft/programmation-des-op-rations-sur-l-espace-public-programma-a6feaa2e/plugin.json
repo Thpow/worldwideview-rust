@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/programmation/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es contient l\u2019ensemble des emprises de la programmation des travaux sur l\u2019espace public, d\u00e9lib\u00e9r\u00e9e chaque ann\u00e9e par l\u2019Eurom\u00e9tropole de Strasbourg \u2022 La localisation des op\u00e9rations sur le territoire \u2022 La nature des travaux par rapport \u00e0 l'ann\u00e9e de programmation \u2022 L\u2019emprise des op\u00e9rations \u2022 Un identifiant unique de l\u2019emprise, l'identifiant unique avec le suffixe m\u00e9tier, le nom de l\u2019op\u00e9ration, le num\u00e9ro d'ordre \u2022 L\u2019ann\u00e9e de programmation des travaux \u2022 Les m\u00e9tiers concern\u00e9s : voirie, eau, assainissement, sch\u00e9ma directeur d\u2019assainissement, \u00e9clairage, espaces verts, ouvrages d\u2019art ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee": "annee",
+      "commune": "commune",
+      "id_emprise_metier": "id_emprise_metier",
+      "id_operation": "id_operation",
+      "id_operation_metier": "id_operation_metier",
+      "metier": "metier",
+      "nom": "nom",
+      "quartier": "quartier"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.programmation.a6feaa2e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Programmation des op\u00e9rations sur l'espace public",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "programmation",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/programmation/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

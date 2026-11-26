@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/g7OtfotLzNoMMSUp/arcgis/rest/services/Fairways/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fairways' from 'Fairways'. This dataset represents shipping fairways within the Gulf of Mexico used to support coastal and ocean planning and other activities pursuant to various maritime and environmental laws and acts.",
+  "format": "declarative",
+  "id": "arcgis.67c76f6aba9c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Fairways",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "67c76f6aba9c48f2a9071298ab323613",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=67c76f6aba9c48f2a9071298ab323613",
+    "layerName": "Fairways",
+    "license": "see upstream item/service terms",
+    "modified": 1739397098000,
+    "numViews": 20292,
+    "owner": "mcbridej@mms.gov_BOBSON",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/g7OtfotLzNoMMSUp/arcgis/rest/services/Fairways/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

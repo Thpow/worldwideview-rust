@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/DUFKITOCftNRHlqL/arcgis/rest/services/Typhoon_Odetta/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Typhoon_Odetta' from 'Typhoon Odetta'.",
+  "format": "declarative",
+  "id": "arcgis.33bdea78c100.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Typhoon Odetta",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "33bdea78c100430d9da83b3684700798",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=33bdea78c100430d9da83b3684700798",
+    "layerName": "Typhoon_Odetta",
+    "license": "see upstream item/service terms",
+    "modified": 1646751037000,
+    "numViews": 4261,
+    "owner": "clearglobal",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/DUFKITOCftNRHlqL/arcgis/rest/services/Typhoon_Odetta/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

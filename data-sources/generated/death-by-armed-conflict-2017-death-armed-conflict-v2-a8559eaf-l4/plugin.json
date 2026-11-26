@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/T8YQJgvRBuOztSrZ/arcgis/rest/services/Death_by_Armed_Conflict_2017/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Death_armed_conflict_v2' from 'Death by Armed Conflict 2017'. Global death by armed conflict data from the World Bank for 2017",
+  "format": "declarative",
+  "id": "arcgis.a8559eaf238c.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Death by Armed Conflict 2017 \u2014 Death armed conflict",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a8559eaf238c4508b9612adb4ee3843b",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a8559eaf238c4508b9612adb4ee3843b",
+    "layerName": "Death_armed_conflict_v2",
+    "license": "see upstream item/service terms",
+    "modified": 1635181042000,
+    "numViews": 18009,
+    "owner": "EISimmons",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/T8YQJgvRBuOztSrZ/arcgis/rest/services/Death_by_Armed_Conflict_2017/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

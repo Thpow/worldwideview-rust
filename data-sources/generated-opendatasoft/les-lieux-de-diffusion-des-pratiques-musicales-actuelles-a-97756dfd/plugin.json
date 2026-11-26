@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/les_lieux_de_diffusion_des_pratiques_musicales_actuelles_amplifiees/exports/json?limit=5000"
+  },
+  "description": " Le RIF - R\u00e9seaux en \u00cele-de-France - r\u00e9unit 8 r\u00e9seaux d'acteurs repr\u00e9sentant des lieux ou associations de musiques actuelles amplifi\u00e9es en \u00cele-de-France. Le jeu de donn\u00e9es recense les lieux de diffusion occasionnelle ou r\u00e9guli\u00e8re adh\u00e9rents \u00e0 l'un de ces huit r\u00e9seaux : nom de la structure ; r\u00e9seau ; adresse ; contact ; esth\u00e9tique dominante ; capacit\u00e9 de la salle, nombre de dates / an ; sc\u00e8ne amateurs semi-professionnels ou professionnels ; Festivals organis\u00e9s, date et style ; location ou mise \u00e0 disposition de la sc\u00e8ne ; programmation... ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresses",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresses": "adresses",
+      "code_postal": "code_postal",
+      "dept": "dept",
+      "mail": "mail",
+      "reseau": "reseau",
+      "structure": "structure",
+      "tel": "tel",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.leslieuxdediffusiondespratiquesmusic.97756dfd",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Les lieux de diffusion des pratiques musicales actuelles amplifi\u00e9es",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "les_lieux_de_diffusion_des_pratiques_musicales_actuelles_amplifiees",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/les_lieux_de_diffusion_des_pratiques_musicales_actuelles_amplifiees/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

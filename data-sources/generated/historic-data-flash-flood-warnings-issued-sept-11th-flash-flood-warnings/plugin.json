@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/0ZRg6WRC7mxSLyKX/arcgis/rest/services/COTTX18_HistoricData_NCR_WWA_Early/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flash Flood Warnings' from 'Historic Data - Flash Flood Warnings Issued Sept 11th'. This layer is an extract of HISTORIC Flash Flood Warnings for September 2013, clipped by the NCR Region. Showing polygons issued on September 11th 2013.",
+  "format": "declarative",
+  "id": "arcgis.ac5284290a07.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Historic Data - Flash Flood Warnings Issued Sept 11th \u2014 Flash Flood Warnings",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ac5284290a0741f1aa37914d72f9b848",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ac5284290a0741f1aa37914d72f9b848",
+    "layerName": "Flash Flood Warnings",
+    "license": "see upstream item/service terms",
+    "modified": 1559184593000,
+    "numViews": 7619,
+    "owner": "pdoherty_napsg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/0ZRg6WRC7mxSLyKX/arcgis/rest/services/COTTX18_HistoricData_NCR_WWA_Early/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

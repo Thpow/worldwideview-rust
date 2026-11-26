@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/T8YQJgvRBuOztSrZ/arcgis/rest/services/Refugees_from_Syria/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1999"
+  },
+  "description": "ArcGIS FeatureServer layer 'Refugees_from_Syria' from 'Refugees from Syria'.",
+  "format": "declarative",
+  "id": "arcgis.beaa2669fbd3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Refugees from Syria",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1999
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "beaa2669fbd3451384faa7d38edd242b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=beaa2669fbd3451384faa7d38edd242b",
+    "layerName": "Refugees_from_Syria",
+    "license": "see upstream item/service terms",
+    "modified": 1713885220000,
+    "numViews": 5943,
+    "owner": "emily.marino_macmillan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/T8YQJgvRBuOztSrZ/arcgis/rest/services/Refugees_from_Syria/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

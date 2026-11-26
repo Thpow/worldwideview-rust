@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://highways.hidot.hawaii.gov/resource/qtij-gda6.json?$limit=5000"
+  },
+  "description": "This is crashes data from SHACA updated annually with corrections from FARS data included with additional fields that identified some crash factors that SHACA has to offer based on Hawaii Police department reports. It contains  vehicle types involved, crash contributing factors, and corrections to crash locations.  (0, 0) coordinates will be defaulted to corresponded countries.   Default location by countries:  HON: (21.480852, -157.923130) HAW: (19.486706, -155.618117) MAU: (20.743359, -156.202115) KAU: (22.072295, -159.510240)",
+  "format": "declarative",
+  "id": "socrata.qtijgda6.4c607a32",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "HDOT Crash Layer",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic crash",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://highways.hidot.hawaii.gov/d/qtij-gda6",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "qtij-gda6",
+    "sourceDomain": "highways.hidot.hawaii.gov",
+    "updateStrategy": "poll"
+  }
+}

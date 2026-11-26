@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/mon-ete-ma-region/exports/json?limit=5000"
+  },
+  "description": " Partenaire de la vie culturelle et sportive tout au long de l\u2019ann\u00e9e, la R\u00e9gion \u00cele-de-France propose de nombreux \u00e9v\u00e9nements et se surpasse quand vient l\u2019\u00e9t\u00e9. En juillet et en ao\u00fbt, elle soutient ou organise des centaines d'animations culturelles, pour tous et partout sur son territoire pendant les vacances. Th\u00e9\u00e2tre, concerts de musique pop, rock ou classique, festivals, activit\u00e9s sportives, escapades \u00e0 la d\u00e9couverte du patrimoine francilien\u2026 D\u00e9couvrez des id\u00e9es de sorties \u00e0 faire \u00e0 Paris et en \u00cele-de-France. Ce jeu de donn\u00e9es recense tous les \u00e9v\u00e9nements organis\u00e9s depuis la premi\u00e8re \u00e9dition en 2020. Le champ \"past\" permet de n'afficher que les \u00e9v\u00e9nements \u00e0 venir (past = false). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "location_name",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "description": "description",
+      "longdescription": "longdescription",
+      "nature_de_votre_evenements_label": "nature_de_votre_evenements_label",
+      "slug": "slug",
+      "specificites_label": "specificites_label",
+      "thematique_de_votre_evenement_label": "thematique_de_votre_evenement_label",
+      "title": "title",
+      "uid": "uid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.monetemaregion.c04ceba5",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Mon \u00e9t\u00e9, ma r\u00e9gion",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "mon-ete-ma-region",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/mon-ete-ma-region/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

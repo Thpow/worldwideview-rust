@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datacatalog.cookcountyil.gov/resource/pabr-t5kh.json?$limit=5000"
+  },
+  "description": "A universe of current Cook County parcels with attached geographic, governmental, and spatial data.  This dataset contains the current universe of parcels in Cook County. For analyses of prior tax years from 1999 onward, please see our <a href=\"https://datacatalog.cookcountyil.gov/Property-Taxation/Assessor-Parcel-Universe-Historical-/nj4t-kc8j\">Parcel Universe (Historical)</a> dataset.   When working with Parcel Index Numbers (PINs) make sure to zero-pad them to 14 digits. Some datasets may lose leading zeros for PINs when downloaded.  Additional notes:<ul><li>Non-taxing district data is attached via spatial join (st_contains) to each parcel's centroid.</li> <li>Tax district data (school district, park district, municipality, etc.) are attached by a parcel's assigned tax code.</li> <li>Ce",
+  "format": "declarative",
+  "id": "socrata.pabrt5kh.16819f93",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "Assessor - Parcel Universe (Current)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "flood zone",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datacatalog.cookcountyil.gov/d/pabr-t5kh",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "pabr-t5kh",
+    "sourceDomain": "datacatalog.cookcountyil.gov",
+    "updateStrategy": "poll"
+  }
+}

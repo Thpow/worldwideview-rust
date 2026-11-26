@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/dotation-initiale-a-laide-regionale-a-lequipement-pour-les-formations-pre-bac-en/exports/json?limit=5000"
+  },
+  "description": " L\u2019objectif est d\u2019aider les familles \u00e0 acheter les \u00e9quipements personnels n\u00e9cessaires aux formations professionnelles. Les b\u00e9n\u00e9ficiaires sont les \u00e9l\u00e8ves de 1\u00e8re ann\u00e9e des fili\u00e8res \u00ab production \u00bb et de certaines sp\u00e9cialit\u00e9s des fili\u00e8res de service. La R\u00e9gion verse une dotation aux \u00e9tablissements avant le d\u00e9but de l\u2019ann\u00e9e scolaire et fixe les modalit\u00e9s d\u2019attribution. L\u2019aide est attribu\u00e9e sur la base d\u2019un forfait annuel par \u00e9l\u00e8ve. En fonction du co\u00fbt des \u00e9quipements, les \u00e9tablissements ont la possibilit\u00e9 de moduler l\u2019attribution des cr\u00e9dits. Les ajustements sont effectu\u00e9s en cours d\u2019ann\u00e9e pour tenir compte de l\u2019\u00e9volution des effectifs. Description des champs : Dotation brute : valeur calcul\u00e9e suivant le bar\u00e8me annuel sans prise en compte du reliquat. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_departement": "code_departement",
+      "commune": "commune",
+      "cp": "cp",
+      "dotation_brutes": "dotation_brutes",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dotationinitialealaideregionalealequ.b79edf04",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Dotation initiale \u00e0 l\u2019aide r\u00e9gionale \u00e0 l\u2019\u00e9quipement pour les formations pr\u00e9-bac en 2013-2014",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dotation-initiale-a-laide-regionale-a-lequipement-pour-les-formations-pre-bac-en",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/dotation-initiale-a-laide-regionale-a-lequipement-pour-les-formations-pre-bac-en/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/prif_aev_wgs84/exports/json?limit=5000"
+  },
+  "description": " Cette donn\u00e9e repr\u00e9sente les limites des p\u00e9rim\u00e8tres r\u00e9gionaux d'intervention fonci\u00e8re (PRIF) d\u00e9finis dans le cadre de l'action l'Agence des espaces verts de la R\u00e9gion \u00cele-de-France (AEV). Un PRIF est l\u2019expression d\u2019une d\u00e9cision politique concert\u00e9e permettant \u00e0 la R\u00e9gion d\u2019\u00cele-de-France, agissant par l\u2019Agence des espaces verts (AEV), de mettre en \u0153uvre une d\u00e9marche et des actions de pr\u00e9servation et de mise en valeur des espaces ouverts et des paysages. Un PRIF peut \u00eatre propos\u00e9 \u00e0 l\u2019initiative soit de l\u2019AEV, soit d\u2019une Commune. Un projet de PRIF est issu d\u2019un diagnostic de territoire, men\u00e9 par l\u2019AEV et concert\u00e9 avec les collectivit\u00e9s de situation. Il est un engagement partenarial explicite entre une Commune, l\u2019Agence des espaces verts, le Conseil r\u00e9gional d\u2019\u00cele-de-France et, le cas \u00e9ch\u00e9ant, ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_n_cour",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "an_crea": "an_crea",
+      "nom_n_cour": "nom_n_cour",
+      "nom_n_long": "nom_n_long",
+      "nom_n_terr": "nom_n_terr",
+      "num_aev": "num_aev",
+      "num_cart": "num_cart",
+      "num_n_terr": "num_n_terr",
+      "sum_sup_nh": "sum_sup_nh"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.prifaevwgs84.10152bec",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tres r\u00e9gionaux d'intervention fonci\u00e8re R\u00e9gion \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "prif_aev_wgs84",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/prif_aev_wgs84/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/100-sites-sportifs-emblematiques/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es pr\u00e9sente 100 sites embl\u00e9matiques du patrimoine sportif en \u00cele-de-France. Il a \u00e9t\u00e9 command\u00e9 par la R\u00e9gion \u00e0 la Manufacture du patrimoine qui y a travaill\u00e9 de l'automne 2023 \u00e0 mai 2024. Les donn\u00e9es concernent les 8 d\u00e9partements franciliens avec un accent sur deux d\u00e9partements singuliers dans l'histoire du sport : Paris et la Seine-Saint-Denis et sur les sites olympiques de comp\u00e9tition ou d'entra\u00eenement (1900, 1924, 2024). Les \u00e9quipements sportifs sont r\u00e9partis en familles (colonne typologie) : piscines, gymnases, stades, architectures de vitesse ou de course, patinoires, architectures de sports naturels. Depuis 40 ans, d'autres sites ont \u00e9t\u00e9 \u00e9tudi\u00e9s et sont disponibles sur inventaire.iledefrance.fr D'autres photos sont disponibles sur phototheque-patrimoine.iledefrance.fr ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "denomination",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_insee": "code_insee",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "departement": "departement",
+      "ndegpoi": "ndegpoi",
+      "references_cadastrales": "references_cadastrales",
+      "type_de_reconnaissance_patrimoniale": "type_de_reconnaissance_patrimoniale"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.100sitessportifsemblematiques.62b2ed9d",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Patrimoine - 100 sites sportifs embl\u00e9matiques",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "100-sites-sportifs-emblematiques",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/100-sites-sportifs-emblematiques/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

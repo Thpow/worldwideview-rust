@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/MKJI1IzdI5RxIY6T/arcgis/rest/services/FoxLakeIL_WaterUtility/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WaterSystemValve' from 'FoxLakeIL_WaterUtility'. Fox Lake IL Water Utility.",
+  "format": "declarative",
+  "id": "arcgis.aa5e4f1dcdbd.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "FoxLakeIL Water Utility \u2014 Water System Valve",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aa5e4f1dcdbd45aa99920d6a4bda1cf5",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aa5e4f1dcdbd45aa99920d6a4bda1cf5",
+    "layerName": "WaterSystemValve",
+    "license": "see upstream item/service terms",
+    "modified": 1744748816000,
+    "numViews": 21740,
+    "owner": "foxlakegispublisher",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/MKJI1IzdI5RxIY6T/arcgis/rest/services/FoxLakeIL_WaterUtility/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

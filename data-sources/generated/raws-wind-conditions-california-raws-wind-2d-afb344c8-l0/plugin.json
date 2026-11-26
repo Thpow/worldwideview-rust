@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/bz1uwWPKUInZBK94/arcgis/rest/services/RAWS_Wind_2D_Public_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RAWS Wind 2D' from 'RAWS Wind Conditions California'. Point-based RAWS station data showing wind conditions and related weather observations across California, refreshed frequently for fire weather monitoring.",
+  "format": "declarative",
+  "id": "arcgis.afb344c84f5c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "RAWS Wind Conditions California \u2014 RAWS Wind 2D",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "afb344c84f5c441991126b6caa68cc04",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=afb344c84f5c441991126b6caa68cc04",
+    "layerName": "RAWS Wind 2D",
+    "license": "see upstream item/service terms",
+    "modified": 1783965213000,
+    "numViews": 6836,
+    "owner": "ITS.CALFIRE",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/bz1uwWPKUInZBK94/arcgis/rest/services/RAWS_Wind_2D_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

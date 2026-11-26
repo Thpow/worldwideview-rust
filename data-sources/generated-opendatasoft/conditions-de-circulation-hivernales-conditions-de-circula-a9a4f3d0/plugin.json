@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/conditions-de-circulation-hivernales/exports/json?limit=5000"
+  },
+  "description": " Retrouvez ici les donn\u00e9es des routes du d\u00e9partement incluses dans le plan \"viabilit\u00e9 hivernale\". 0 \u2014\u2014\u25ba Pas de patrouille : Condition de conduite : normale sous r\u00e9serve. Pas de probl\u00e8me m\u00e9t\u00e9orologique signal\u00e9 sur cette partie du r\u00e9seau d\u00e9partemental prioritaire. En l\u2019absence de patrouille de surveillance, restez prudents. 1 \u2014\u2014\u25ba Condition de conduite normale : pas de difficult\u00e9 hivernale. Restez prudents. 2 \u2014\u2014\u25ba Conduite d\u00e9licate : soyez vigilants, r\u00e9duisez votre vitesse. Perte d\u2019adh\u00e9rence possible localement. 3 \u2014\u2014\u25ba Conduite difficile : \u00e9quipements hivernaux n\u00e9cessaires. Sinon, diff\u00e9rez votre d\u00e9placement. 4 \u2014\u2014\u25ba Conduite impossible : ne prenez pas la route. Ces donn\u00e9es sont indicatives. Aucune responsabilit\u00e9 ne pourra \u00eatre recherch\u00e9e aupr\u00e8s du D\u00e9partement ou Rennes M\u00e9tropole pour toute cons\u00e9q",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_itin",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_itin": "code_itin",
+      "etat_circulation": "etat_circulation",
+      "globalid": "globalid",
+      "gml_id": "gml_id",
+      "libelle_court": "libelle_court",
+      "longueur": "longueur",
+      "nom_itin": "nom_itin",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.conditionsdecirculationhivernales.a9a4f3d0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Conditions de circulation hivernales",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "conditions-de-circulation-hivernales",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/conditions-de-circulation-hivernales/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/stationnement_payant_rennes/exports/json?limit=5000"
+  },
+  "description": "Cette couche localise par lin\u00e9aire de voirie les zones de stationnement payant sur le territoire de Rennes. Parmi les attributs disponibles : - nb_places_pair : nombre de places disponibles c\u00f4t\u00e9 pair de la rue - nb_places_impair : nombre de places disponibles c\u00f4t\u00e9 impair de la rue - zone_tarif : zone tarifaire (Rouge / Orange / Verte) - date_maj_nb_place : date de derni\u00e8re mise \u00e0 jour des 2 champs nb_places_pair et nb_places_impair.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commentaire": "commentaire",
+      "date_maj_nb_places": "date_maj_nb_places",
+      "etat": "etat",
+      "gml_id": "gml_id",
+      "id": "id",
+      "nb_places_impair": "nb_places_impair",
+      "nb_places_pair": "nb_places_pair",
+      "zone_tarif": "zone_tarif"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationnementpayantrennes.ff31c5f4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stationnement payant sur Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stationnement_payant_rennes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/stationnement_payant_rennes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

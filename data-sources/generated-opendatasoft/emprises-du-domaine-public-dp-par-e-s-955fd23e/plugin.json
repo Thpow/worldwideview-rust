@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/dp_par_e_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente le domaine public non cadastr\u00e9 relatif \u00e0 l'emprise des voies publiques telles que les rues, les places publiques, les routes nationales et d\u00e9partementales, les voies m\u00e9tropolitaines et les chemins ruraux sur le territoire de Bordeaux M\u00e9tropole. Il d\u00e9coupe cet espace public sous forme d'objets surfaciques et indique leur domanialit\u00e9 et leur gestionnaire. Ce jeu de donn\u00e9es peut-\u00eatre mis en relation avec la D\u00e9nomination des voies de Bordeaux M\u00e9tropole . Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "domanial",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "code_commune": "code_commune",
+      "commune": "commune",
+      "domanial": "domanial",
+      "geom_err": "geom_err",
+      "gid": "gid",
+      "mdate": "mdate",
+      "rs_fv_voie_a": "rs_fv_voie_a"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dppares.955fd23e",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Emprises du Domaine Public",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dp_par_e_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/dp_par_e_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

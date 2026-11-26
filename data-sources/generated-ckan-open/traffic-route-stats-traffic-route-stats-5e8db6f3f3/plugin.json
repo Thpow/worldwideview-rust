@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.data.act.gov.au/api/v3/views/mgzi-6f8j/query.geojson?accessType=DOWNLOAD"
+  },
+  "description": "This dataset contains historic Route Definitions and Statistics with Geometry of traffic flow. The detailed documentation is included at https://www.data.act.gov.au/dataset/realtime-traffic/cjkg-rvmu. Disclaimer : Even though the real-time API updates the info every 30 seconds, we only sample at every 5 minutes for historical archiving",
+  "format": "declarative",
+  "id": "ckan-open.australia.5e8db6f3f3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Traffic Route Stats",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "mgzi-6f8j",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.data.act.gov.au/api/v3/views/mgzi-6f8j/query.geojson?accessType=DOWNLOAD",
+    "license": "Other",
+    "modified": "2026-09-30T16:38:55.135025",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "2f1ef139-b99a-4b55-92a2-e2fae147aec1",
+    "resourceName": "Traffic Route Stats",
+    "resourceUrl": "https://www.data.act.gov.au/api/v3/views/mgzi-6f8j/query.geojson?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

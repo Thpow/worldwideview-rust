@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/fv_adresse_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Cette couche repr\u00e9sente par un ponctuel l'adresse postale sur les voies de la M\u00e9tropole. Cette couche est issue des couches 'num\u00e9ro de voirie' et 'd\u00e9nomination des voies' du SIG de Bordeaux M\u00e9tropole. Le point est localis\u00e9 au plus proche de l'acc\u00e8s du b\u00e2timent ou de la parcelle. Le mod\u00e8le de donn\u00e9es est compatible au mod\u00e8le BAN (Base Adresse Nationale) et en reprend les attributs : Nom de la voie, Num\u00e9ro \u00e9ventuel de l'adresse dans la voie, indice de r\u00e9p\u00e9tition associ\u00e9 au num\u00e9ro, Code Postal, Code INSEE, Code FANTOIR de la DGFiP ainsi que le Nom officiel de la commune. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cinsee": "cinsee",
+      "cpostal": "cpostal",
+      "geom_err": "geom_err",
+      "geom_o": "geom_o",
+      "gid": "gid",
+      "nom_voie": "nom_voie",
+      "numero": "numero",
+      "rep": "rep"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fvadressep.2fcd490b",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Adresse sur la M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fv_adresse_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/fv_adresse_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

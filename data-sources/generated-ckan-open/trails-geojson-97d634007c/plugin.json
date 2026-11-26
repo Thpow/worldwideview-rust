@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoportal.gov.mb.ca/api/download/v1/items/4a8de1f21469404fb12a932077cb86f7/geojson?layers=0"
+  },
+  "description": "This dataset shows official trails and points of interest within Wildlife Management Areas in Manitoba. This dataset shows official trails and points of interest within Wildlife Management Areas (WMAs) in Manitoba. Trails The purpose of this layer is to show recognized trails in Manitoba's wildlife management areas (WMAs). These include designated trails for vehicles, and hiking, biking, and cross-country ski trails. Fields included (alias (field name): field description) OBJECTID (OBJECTID): sequential unique whole numbers that are automatically generated WMA (WMA_Name): wildlife management area name Trail Name (Trail_Name): trail name or number Type (Type): trail type (e.g., walking or biking) Restrictions (Restrictions): use restrictions for the trail Points of Interest The purpose of t",
+  "format": "declarative",
+  "id": "ckan-open.canada.97d634007c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Trails \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "20860245-9be4-3e40-d34f-dbb2e12dcea8",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoportal.gov.mb.ca/api/download/v1/items/4a8de1f21469404fb12a932077cb86f7/geojson?layers=0",
+    "license": "OpenMB Information and Data Use License",
+    "modified": "2025-02-05T19:12:50.671585",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "a56a2e3f-8d38-4da5-b9b8-309b27ba7220",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://geoportal.gov.mb.ca/api/download/v1/items/4a8de1f21469404fb12a932077cb86f7/geojson?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

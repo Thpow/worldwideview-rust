@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/EgeowfyanQ4YSOYg/arcgis/rest/services/Controlled_Airspace/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Controlled_Airspace' from 'Controlled Airspace (New)'.",
+  "format": "declarative",
+  "id": "arcgis.0652b0bbe576.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Controlled Airspace (New) \u2014 Controlled Airspace",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0652b0bbe5764913bc0ba343df8c0bef",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0652b0bbe5764913bc0ba343df8c0bef",
+    "layerName": "Controlled_Airspace",
+    "license": "see upstream item/service terms",
+    "modified": 1794872797000,
+    "numViews": 8515,
+    "owner": "mc_UrbanSky",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/EgeowfyanQ4YSOYg/arcgis/rest/services/Controlled_Airspace/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

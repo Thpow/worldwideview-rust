@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/tXtcxBGGxcQ2Zesk/arcgis/rest/services/UK_ROI_RWE_WINDFARM_Community_Benefit_Fund_Areas_view/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'UK_ROI_WindFarmAreas' from 'UK_ROI_RWE_WINDFARM_Community_Benefit_Fund_Areas_view'. Wind farm areas for RWE Renewables projects with Community Benefit Funds. Data owner Katy Woodington, RWE Renewables Community Benefit Fund Manager",
+  "format": "declarative",
+  "id": "arcgis.3e23b517f488.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "UK ROI RWE Windfarm Community Benefit Fund Areas view \u2014 UK ROI Wind Farm Areas",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3e23b517f48846f89914436e2db408c6",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3e23b517f48846f89914436e2db408c6",
+    "layerName": "UK_ROI_WindFarmAreas",
+    "license": "see upstream item/service terms",
+    "modified": 1682411132000,
+    "numViews": 4186,
+    "owner": "gis_portal_support",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/tXtcxBGGxcQ2Zesk/arcgis/rest/services/UK_ROI_RWE_WINDFARM_Community_Benefit_Fund_Areas_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

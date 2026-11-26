@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gisdata.in.gov/server/rest/services/Hosted/Electric_Power_Transmission_Lines_2022/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Electric Power Transmission Lines' from 'Electric Power Transmission Lines 2022'. This dataset is for the Homeland Infrastructure Foundation Level Database (HIFLD) https://gii.dhs.gov/HIFLD as well as the Energy modelling and simulation community. This dataset was updated by the HIFLD in December 2022, and was published by the IGIO in April 2023.",
+  "format": "declarative",
+  "id": "arcgis.9fe5e12fef5f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Electric Power Transmission Lines 2022 \u2014 Electric Power Transmission Lines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9fe5e12fef5f4ee9ab3861237a9012e6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9fe5e12fef5f4ee9ab3861237a9012e6",
+    "layerName": "Electric Power Transmission Lines",
+    "license": "see upstream item/service terms",
+    "modified": 1780335783000,
+    "numViews": 21554,
+    "owner": "IndianaMap",
+    "packageVersion": 1,
+    "serviceUrl": "https://gisdata.in.gov/server/rest/services/Hosted/Electric_Power_Transmission_Lines_2022/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

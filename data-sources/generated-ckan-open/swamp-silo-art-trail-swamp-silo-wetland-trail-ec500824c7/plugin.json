@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=48f5acd3-c05a-4757-b160-5a5a21cd507b&limit=5000"
+  },
+  "description": "List of wetlands associated with the Yarriambiack Shire Councils 'Silo Art Trail' resource. https://data.gov.au/dataset/silo-art-trail-points Although all due care has been taken to ensure that this data is correct, no warranty is expressed or implied by Wimmera CMA in its use.",
+  "format": "declarative",
+  "id": "ckan-open.australia.ec500824c7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Swamp Silo Art Trail \u2014 Swamp Silo Wetland Trail (australia)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "swamp-silo-art-trail",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/9c39abc3-9f3c-48ad-bb69-59d81f354330/resource/48f5acd3-c05a-4757-b160-5a5a21cd507b/download/wetlandstrail-1.csv",
+    "license": "Creative Commons Attribution 2.5 Australia",
+    "modified": "2018-06-04T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "48f5acd3-c05a-4757-b160-5a5a21cd507b",
+    "resourceName": "Swamp Silo Wetland Trail",
+    "resourceUrl": "https://data.gov.au/data/dataset/9c39abc3-9f3c-48ad-bb69-59d81f354330/resource/48f5acd3-c05a-4757-b160-5a5a21cd507b/download/wetlandstrail-1.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

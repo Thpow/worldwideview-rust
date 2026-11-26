@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/kzQpK1XXiDvbjvjj/arcgis/rest/services/AANC_Properties_PublicWebData/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Annual Aircraft Noise Contours' from 'AANC_Properties_PublicWebData'. AANC and Properties eligible for Mitigation - public web data",
+  "format": "declarative",
+  "id": "arcgis.7322399a6313.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "AANC Properties Public Web Data \u2014 Annual Aircraft Noise Contours",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7322399a63134757a02f960f17a1d513",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7322399a63134757a02f960f17a1d513",
+    "layerName": "Annual Aircraft Noise Contours",
+    "license": "see upstream item/service terms",
+    "modified": 1697054644000,
+    "numViews": 20155,
+    "owner": "AucklandAirportGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/kzQpK1XXiDvbjvjj/arcgis/rest/services/AANC_Properties_PublicWebData/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

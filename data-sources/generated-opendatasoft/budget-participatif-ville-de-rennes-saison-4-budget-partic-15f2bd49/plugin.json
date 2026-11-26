@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/budget-participatif-4/exports/json?limit=5000"
+  },
+  "description": " Le Budget Participatif revient pour la saison 4! Dans le cadre de la charte de la d\u00e9mocratie locale, les Rennais ont d\u00e9pos\u00e9 les projets pour la ville et les quartiers, port\u00e9s par les habitants. Ce fichier recense chaque projet soumis lors de la saison 4 (2018-2019) ainsi que le nombre de votes effectu\u00e9s via la plateforme num\u00e9rique et via le vote \"papier\" pour chacun d'eux. Pour plus d'informations sur le Budget Participatif, vous pouvez suivre le lien suivant: http://fabriquecitoyenne.rennes.fr/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "proposal_author_username",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "proposal_author_username": "proposal_author_username",
+      "proposal_author_usertype_name": "proposal_author_usertype_name",
+      "proposal_createdat": "proposal_createdat",
+      "proposal_link": "proposal_link",
+      "proposal_publishedat": "proposal_publishedat",
+      "proposal_reference": "proposal_reference",
+      "proposal_title": "proposal_title",
+      "proposal_updatedat": "proposal_updatedat"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.budgetparticipatif4.15f2bd49",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Budget participatif - Ville de Rennes - Saison 4",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "budget-participatif-4",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/budget-participatif-4/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

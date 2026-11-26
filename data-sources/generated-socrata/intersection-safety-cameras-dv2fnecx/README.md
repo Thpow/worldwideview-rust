@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.calgary.ca/d/dv2f-necx
 - Portal domain: `data.calgary.ca`
 - Resource ID: `dv2f-necx`
-- Discovery term: `traffic collision`
+- Discovery term: `intersection`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

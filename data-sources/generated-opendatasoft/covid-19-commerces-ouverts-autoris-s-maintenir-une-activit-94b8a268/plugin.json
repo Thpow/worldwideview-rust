@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/commerces_autorises_a_maintenir_une_activite/exports/json?limit=5000"
+  },
+  "description": " Contexte Dans le cadre des restrictions d\u2019ouverture de commerces et magasins, nous souhaitons: Donner de la visibilit\u00e9 aux entreprises qui sont dans la capacit\u00e9 de maintenir leur activit\u00e9 en l\u2019ayant adapt\u00e9 au contexte (horaires sp\u00e9cifiques, mise en place d\u2019un service de livraison/drive) Permettre aux clients de ces entreprises de les identifier/contacter afin de r\u00e9aliser leurs achats Le dispositif a \u00e9t\u00e9 mis en place sur la base d\u2019une application d\u00e9velopp\u00e9e par la CCI de Marseille. Le dispositif a \u00e9galement \u00e9t\u00e9 mis \u00e0 disposition de la Chambre d\u2019Agriculture Alsace (CA) qui contribue \u00e0 enrichir la base de donn\u00e9es M\u00e9thode de collecte Les donn\u00e9es collect\u00e9es peuvent \u00eatre saisies par les conseillers de la CCI/CA apr\u00e8s identification d\u2019une entreprise. Toute entreprise peut demander \u00e0 figurer sur ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nometablissement",
+    "latitude": "geopoint.lat",
+    "longitude": "geopoint.lon",
+    "properties": {
+      "ad_lon": "ad_lon",
+      "code_epci": "code_epci",
+      "code_insee": "code_insee",
+      "commune": "commune",
+      "epci": "epci",
+      "mode_de_retrait": "mode_de_retrait",
+      "nometablissement": "nometablissement",
+      "secteuractivite": "secteuractivite"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.commercesautorisesamainteniruneactiv.94b8a268",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Covid-19 \u2014 Commerces ouverts, autoris\u00e9s \u00e0 maintenir une activit\u00e9 en Alsace (CCI/CA)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "commerces_autorises_a_maintenir_une_activite",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geopoint",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/commerces_autorises_a_maintenir_une_activite/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

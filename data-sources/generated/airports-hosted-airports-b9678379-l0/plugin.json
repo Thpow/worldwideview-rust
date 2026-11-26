@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/7LNyA2emK1umjjot/arcgis/rest/services/Airports_Hosted/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Airports' from 'Airports Hosted'. Name, location, use, and elevation of the various public and private airports in Lake County.",
+  "format": "declarative",
+  "id": "arcgis.b9678379fa7e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Airports Hosted \u2014 Airports",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b9678379fa7e4d1488ac1ea1dee130be",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b9678379fa7e4d1488ac1ea1dee130be",
+    "layerName": "Airports",
+    "license": "see upstream item/service terms",
+    "modified": 1628702706000,
+    "numViews": 11168,
+    "owner": "LCGISAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/7LNyA2emK1umjjot/arcgis/rest/services/Airports_Hosted/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

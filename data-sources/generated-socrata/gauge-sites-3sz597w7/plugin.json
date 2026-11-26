@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://internal.open.piercecountywa.gov/resource/3sz5-97w7.json?$limit=5000"
+  },
+  "description": "GPS'd points where Pierce County Surface Water Management performs flow gauging on local streams, which is used for storm water permits, watershed planning, emergency management and other general public uses. Please read metadata for additional information (https://matterhorn.co.pierce.wa.us/GISmetadata/pdbswm_gauge_sites.html).  Any data download constitutes acceptance of the Terms of Use (https://matterhorn.co.pierce.wa.us/Disclaimer/PierceCountyGISDataTermsofUse.pdf).",
+  "format": "declarative",
+  "id": "socrata.3sz597w7.80c47fd0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Gauge Sites",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "water quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://internal.open.piercecountywa.gov/d/3sz5-97w7",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "3sz5-97w7",
+    "sourceDomain": "internal.open.piercecountywa.gov",
+    "updateStrategy": "poll"
+  }
+}

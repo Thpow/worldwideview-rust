@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/eNX73FDxjlKFtCtH/arcgis/rest/services/BGR_Interactive_2021_MP_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Proposed_Solar_Farm' from 'BGR_Interactive_2021_MP_WFL1'. Working web map for BGR Master Plan 2021 test story map",
+  "format": "declarative",
+  "id": "arcgis.408dc822bc01.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "BGR Interactive 2021 MP \u2014 Proposed Solar Farm",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "408dc822bc014327b8f00b1ebc105733",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=408dc822bc014327b8f00b1ebc105733",
+    "layerName": "Proposed_Solar_Farm",
+    "license": "see upstream item/service terms",
+    "modified": 1681136322000,
+    "numViews": 20232,
+    "owner": "Robyn.Frelich@jacobs.com_Jacobs",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/eNX73FDxjlKFtCtH/arcgis/rest/services/BGR_Interactive_2021_MP_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

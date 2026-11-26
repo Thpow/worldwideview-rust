@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/xfYJHREDl2f8UUyZ/arcgis/rest/services/blm_natl_grazing_allot_lhs2020_shp(5)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'blm_natl_grazing_allot_lhs2020_shp(5)' from 'BLM Land Health Status 2020'. The is the LHS status file. Use lhs_2020 for mapping the reconciled land health standards evaluation status map \"BLM Land Health Status (2020)\". The same layer is used for \"LHS Failures due to Livestock (2020)\", just displaying NOT MET - LIVESTOCK in black. The same file was used to give the user more attribute combinations for queries.",
+  "format": "declarative",
+  "id": "arcgis.19e42761e35d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "BLM Land Health Status 2020 \u2014 blm natl grazing allot lhs2020 shp(5)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "19e42761e35d4dfaab3702fd46056f3d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=19e42761e35d4dfaab3702fd46056f3d",
+    "layerName": "blm_natl_grazing_allot_lhs2020_shp(5)",
+    "license": "see upstream item/service terms",
+    "modified": 1646866480000,
+    "numViews": 4543,
+    "owner": "cainmelissaf_westernwater",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/xfYJHREDl2f8UUyZ/arcgis/rest/services/blm_natl_grazing_allot_lhs2020_shp(5)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

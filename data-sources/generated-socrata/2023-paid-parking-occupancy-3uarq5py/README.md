@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://cos-data.seattle.gov/d/3uar-q5py
 - Portal domain: `cos-data.seattle.gov`
 - Resource ID: `3uar-q5py`
-- Discovery term: `research station`
+- Discovery term: `park`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

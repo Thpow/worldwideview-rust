@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/qLMMcoZ8wN8OUw6k/arcgis/rest/services/Observatoire_biodiversity/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ecological_hotspots_point' from 'Observatoire_biodiversity'. Observatoire Protected Areas Upper Niger",
+  "format": "declarative",
+  "id": "arcgis.94d5a90d9a95.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Observatoire biodiversity \u2014 ecological hotspots point",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "94d5a90d9a95418791e49952d782a1fe",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=94d5a90d9a95418791e49952d782a1fe",
+    "layerName": "ecological_hotspots_point",
+    "license": "see upstream item/service terms",
+    "modified": 1527686444000,
+    "numViews": 21945,
+    "owner": "BAMGIRE_2017",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/qLMMcoZ8wN8OUw6k/arcgis/rest/services/Observatoire_biodiversity/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.lecircuitelectrique.com/stations/export_sites_fr.csv"
+  },
+  "description": "Charging station data set For more information consult the map https://lecircuitelectrique.com/fr/trouver-une-borne/ **This third party metadata element was translated using an automated translation tool (Amazon Translate).**",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.ec74b11d8e",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "List of charging stations \u2014 complete-list-of-terminals",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "79a54ecc-e7c4-4be0-b602-fc7a091a40b4",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.lecircuitelectrique.com/stations/export_sites_fr.csv",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-05-27T18:33:55.615291",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "1437c2ec-4a7d-4a63-ac7f-3bc7185ee760",
+    "resourceName": "complete-list-of-terminals",
+    "resourceUrl": "https://data.lecircuitelectrique.com/stations/export_sites_fr.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

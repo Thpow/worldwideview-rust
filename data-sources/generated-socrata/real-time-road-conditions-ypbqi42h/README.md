@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://datahub.austintexas.gov/d/ypbq-i42h
 - Portal domain: `datahub.austintexas.gov`
 - Resource ID: `ypbq-i42h`
-- Discovery term: `road condition`
+- Discovery term: `air monitoring`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

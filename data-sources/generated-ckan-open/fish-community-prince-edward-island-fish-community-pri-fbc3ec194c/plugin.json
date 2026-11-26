@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.canada.ca/data/api/action/datastore_search?resource_id=518a381a-a1fc-4305-aad2-2408721f283b&limit=5000"
+  },
+  "description": "Freshwater ponds are monitored annually for fish species diversity and American eel abundance (catch per unit effort, or CUE), and American eel total length. Hoop traps and gee-type minnow traps are used to sample fish communities in four ponds within PEI National Park. Each pond is sampled over a three day period with a fishing effort of 3 trap nights in 9 different trap sectors of a pond. Species abundance is recorded for each net. Additionally, American eels are measured for total length and PIT tagged for monitoring recaptures. Fish community monitoring provides a measure of pond biodiversity and provides a link to functional freshwater monitoring measures (e.g., water temperature, productivity). Mean eel length will provide information on the health of the population by assessing recr",
+  "format": "declarative",
+  "id": "ckan-open.canada.fbc3ec194c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Fish Community - Prince Edward Island \u2014 Fish Community - Prince Edward Island - Biodiversity",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "192ccf66-987a-4f95-9c69-910383d9875b",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://open.canada.ca/data/dataset/192ccf66-987a-4f95-9c69-910383d9875b/resource/518a381a-a1fc-4305-aad2-2408721f283b/download/peinp_freshwater_fish_community_2006-2025.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2026-03-09T14:55:34.366992",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "518a381a-a1fc-4305-aad2-2408721f283b",
+    "resourceName": "Fish Community - Prince Edward Island - Biodiversity Data - 1",
+    "resourceUrl": "https://open.canada.ca/data/dataset/192ccf66-987a-4f95-9c69-910383d9875b/resource/518a381a-a1fc-4305-aad2-2408721f283b/download/peinp_freshwater_fish_community_2006-2025.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

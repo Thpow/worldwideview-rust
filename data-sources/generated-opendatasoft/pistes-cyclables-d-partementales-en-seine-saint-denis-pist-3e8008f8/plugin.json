@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/pistes_cyclables_departementales_cd93_l93/exports/json?limit=5000"
+  },
+  "description": " Les itin\u00e9raires cyclables pr\u00e9sents sur le patrimoine des voiries d\u00e9partementales et leurs caract\u00e9ristiques. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "direction": "direction",
+      "domaine": "domaine",
+      "double_sens": "double_sens",
+      "fin": "fin",
+      "nom_voie": "nom_voie",
+      "num_rd": "num_rd",
+      "stat_amngt": "stat_amngt"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pistescyclablesdepartementalescd93l9.3e8008f8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Pistes cyclables d\u00e9partementales en Seine-Saint-Denis",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "pistes_cyclables_departementales_cd93_l93",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/pistes_cyclables_departementales_cd93_l93/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

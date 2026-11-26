@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/ademe_dpe/exports/json?limit=5000"
+  },
+  "description": "Le Diagnostic de Performance Energ\u00e9tique (DPE) renseigne sur la performance \u00e9nerg\u00e9tique et environnementale d\u2019un logement ou d\u2019un b\u00e2timent, en \u00e9valuant sa consommation d\u2019\u00e9nergie et son impact en mati\u00e8re d\u2019\u00e9missions de gaz \u00e0 effet de serre. Le contenu et les modalit\u00e9s d\u2019\u00e9tablissement du DPE sont r\u00e9glement\u00e9s. Le DPE contient des informations sur les caract\u00e9ristiques du b\u00e2timent ou du logement (surface, orientation, murs, fen\u00eatres, mat\u00e9riaux, etc.) ainsi que sur ses \u00e9quipements (de chauffage, de production d\u2019eau chaude sanitaire, de ventilation, etc.). Ces donn\u00e9es proviennent de l'Ademe. Voici les attributs disponibles : - numero_dpe - date_etablissement_dpe - date_fin_validite_dpe - etiquette_dpe - etiquette_ges - annee_construction - type_batiment - code_insee - adresse - coordonn\u00e9es (x, y)",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee_construction": "annee_construction",
+      "date_etablissement_dpe": "date_etablissement_dpe",
+      "date_fin_validite_dpe": "date_fin_validite_dpe",
+      "etiquette_dpe": "etiquette_dpe",
+      "etiquette_ges": "etiquette_ges",
+      "gml_id": "gml_id",
+      "numero_dpe": "numero_dpe",
+      "type_batiment": "type_batiment"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ademedpe.ceda9835",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Diagnostic de performance \u00e9nerg\u00e9tique (DPE) sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ademe_dpe",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/ademe_dpe/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

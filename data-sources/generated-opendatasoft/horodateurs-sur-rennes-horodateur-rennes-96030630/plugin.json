@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/horodateur-rennes/exports/json?limit=5000"
+  },
+  "description": "Cette couche localise les horodateurs sur le territoire de la Ville de Rennes. Parmi les attributs disponibles : - etat : \u00e9tat de l'horodateur - version : version de l'horodateur - zone_tarif : zone tarifaire de l'horodateur (verte / orange / rouge) - zone_resid : zone r\u00e9sidentielle de l'horodateur En juin 2024, l'identifiant de l'horodateur est pass\u00e9 de 6 \u00e0 8 chiffres.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "gml_id": "gml_id",
+      "id": "id",
+      "num_complet": "num_complet",
+      "num_version": "num_version",
+      "numero": "numero",
+      "zone_resid": "zone_resid",
+      "zone_tarif": "zone_tarif"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.horodateurrennes.96030630",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Horodateurs sur Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "horodateur-rennes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/horodateur-rennes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

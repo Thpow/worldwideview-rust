@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/analyses_eau/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es repr\u00e9sente les analyses d'eau \u00e0 partir de janvier 2023. Consulter la page d\u00e9di\u00e9e sur Strasbourg.eu ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ref_ech",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune_psv": "commune_psv",
+      "date_prel": "date_prel",
+      "distribution_ou_production": "distribution_ou_production",
+      "localx": "localx",
+      "mxlamb": "mxlamb",
+      "mylamb": "mylamb",
+      "ref_ech": "ref_ech",
+      "type_visit": "type_visit"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.analyseseau.d19e5a9f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Les analyses d'eau",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "analyses_eau",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/analyses_eau/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.bts.gov/resource/vudg-jaa5.json?$limit=5000"
+  },
+  "description": "Reported 2017 calendar year ferry terminals as surveyed by the 2018 NCFO.   Some terminals are reported by more than one ferry operator.",
+  "format": "declarative",
+  "id": "socrata.vudgjaa5.eccbc2fa",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "socrata-open-data"
+  ],
+  "name": "National Census of Ferry Operators (NCFO) 2018 \u2014 Operator Terminal data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "ferry",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.bts.gov/d/vudg-jaa5",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "vudg-jaa5",
+    "sourceDomain": "data.bts.gov",
+    "updateStrategy": "poll"
+  }
+}

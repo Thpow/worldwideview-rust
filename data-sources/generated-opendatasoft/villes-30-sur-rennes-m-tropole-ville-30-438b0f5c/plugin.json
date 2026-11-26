@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/ville_30/exports/json?limit=5000"
+  },
+  "description": "Cette couche indique les communes de Rennes M\u00e9tropole appliquant une limitation de la vitesse \u00e0 30 km/h pour au moins une zone agglom\u00e9r\u00e9e de son territoire. En agglom\u00e9ration, la vitesse des v\u00e9hicules motoris\u00e9s est un des facteurs principaux intervenant dans les sc\u00e9narios d\u2019accident graves et mortels impliquant un pi\u00e9ton. De mani\u00e8re r\u00e9guli\u00e8re, les usagers devant emprunter le trottoir pour leur circulation (pi\u00e9tons, personnes en situation de handicap) se retrouvent contraints \u00e0 circuler sur la chauss\u00e9e en raison de l\u2019absence de trottoir ou la pr\u00e9sence d\u2019un trottoir ne r\u00e9pondant pas aux exigences r\u00e9glementaires. Cette situation contribue \u00e0 l\u2019augmentation du risque pour ces usagers \u2013 notamment avec la baisse de l\u2019\u00e9clairage public le soir et la nuit. Or, il a \u00e9t\u00e9 montr\u00e9 que l\u2019abaissement de 50 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee_ville_30": "annee_ville_30",
+      "code_insee": "code_insee",
+      "gml_id": "gml_id",
+      "nom_commune": "nom_commune",
+      "ville_30": "ville_30"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ville30.438b0f5c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Villes 30 sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ville_30",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/ville_30/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

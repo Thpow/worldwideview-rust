@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/zfe_emprise/exports/json?limit=5000"
+  },
+  "description": " La Zone \u00e0 Faibles Emissions mobilit\u00e9 de l\u2019Eurom\u00e9tropole de Strasbourg est entr\u00e9e en vigueur le 1er janvier 2022 pour les v\u00e9hicules les plus polluants non class\u00e9s et class\u00e9s Crit\u2019Air 5. Leur interdiction d\u00e9finitive de circuler et de stationner sera effective au 1er janvier 2023. L\u2019ann\u00e9e 2022 est consacr\u00e9e \u00e0 faire de la communication, \u00e0 accompagner les m\u00e9nages et \u00e0 organiser le changement. Des contr\u00f4les p\u00e9dagogiques sont effectu\u00e9s durant cette phase de pr\u00e9paration. Le p\u00e9rim\u00e8tre de la ZFE-m porte sur l\u2019ensemble de l\u2019Eurom\u00e9tropole \u00e0 l\u2019exception des axes suivants pour permettre un contournement de la zone par le nord et le sud pour des trajets de transit : Sur l\u2019A4 au nord de l\u2019\u00e9changeur A4/A35 \u00e0 Vendenheim Sur l\u2019A35 au nord de l\u2019\u00e9changeur A4/A35 \u00e0 Vendenheim Sur la M35 jusqu\u2019\u00e0 l\u2019\u00e9changeur n\u00b01",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "url_site_information",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_debut": "date_debut",
+      "date_fin": "date_fin",
+      "id": "id",
+      "pl_critair": "pl_critair",
+      "vp_critair": "vp_critair",
+      "vp_horaires": "vp_horaires",
+      "vul_critair": "vul_critair",
+      "vul_horaires": "vul_horaires"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zfeemprise.b05a105d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Zone \u00e0 Faibles Emissions-mobilit\u00e9",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zfe_emprise",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/zfe_emprise/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

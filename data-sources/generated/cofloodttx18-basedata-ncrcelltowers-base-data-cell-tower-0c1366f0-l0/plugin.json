@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/0ZRg6WRC7mxSLyKX/arcgis/rest/services/COFloodTTX18_BaseData_NCRCellTowers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Base Data Cell Tower' from 'COFloodTTX18_BaseData_NCRCellTowers'. This is an extract of the HIFLD Cell Tower layer, clipped by the NCR Region. Date of data April 9th 2018. We did this to mitigate an issue with the HIFLD layer. ",
+  "format": "declarative",
+  "id": "arcgis.0c1366f04ac5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "CO Flood TTX18 BaseData NCR Cell Towers \u2014 Base Data Cell Tower",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0c1366f04ac542c3b11c12556bc267c5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0c1366f04ac542c3b11c12556bc267c5",
+    "layerName": "Base Data Cell Tower",
+    "license": "see upstream item/service terms",
+    "modified": 1559184567000,
+    "numViews": 4600,
+    "owner": "pdoherty_napsg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/0ZRg6WRC7mxSLyKX/arcgis/rest/services/COFloodTTX18_BaseData_NCRCellTowers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

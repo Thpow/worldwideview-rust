@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/sites_organismes_sites/exports/json?limit=5000"
+  },
+  "description": "Cette couche de donn\u00e9es localise les sites contenus dans la base de donn\u00e9es Sites &amp; Organismes g\u00e9r\u00e9e par les services de Rennes M\u00e9tropole. A terme, d'autres acteurs pourront contribuer \u00e0 la mise \u00e0 jour de cette base de donn\u00e9es (collectivit\u00e9s territoriales, gestionnaires d'\u00e9quipement, association...). Cette couche est le r\u00e9sultat de la fusion de 3 couches de donn\u00e9es qui \u00e9taient g\u00e9r\u00e9es par 3 services diff\u00e9rents. Pour rationaliser leur gestion et mutualiser les efforts de mise \u00e0 jour, il a \u00e9t\u00e9 d\u00e9cid\u00e9 de les regrouper en une base de donn\u00e9es unique (la base de donn\u00e9es Sites &amp; Organismes) et de mettre en place un outil de gestion appropri\u00e9. La base de donn\u00e9es Sites &amp; Organismes a pour vocation de regrouper les \u00e9quipements publics, semi-publics et priv\u00e9s recevant du public ainsi que d",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_site",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "etat_site": "etat_site",
+      "id_niveau_site": "id_niveau_site",
+      "id_org_principal": "id_org_principal",
+      "id_site": "id_site",
+      "id_site_pere": "id_site_pere",
+      "nom_site": "nom_site",
+      "nom_site_pere": "nom_site_pere"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.sitesorganismessites.c04ec057",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Sites de la base de donn\u00e9es Sites & Organismes sur le territoire de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sites_organismes_sites",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/sites_organismes_sites/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

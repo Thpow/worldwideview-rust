@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/donnees-geographiques-du-reseau-star-sites-propres/exports/json?limit=5000"
+  },
+  "description": "Un site propre d\u00e9signe l'am\u00e9nagement d'une voie ou d'un espace r\u00e9serv\u00e9 \u00e0 un transport en commun, Le site propre, s'il exclue les autres modes de d\u00e9placement motoris\u00e9s, peut \u00eatre ouvert aux taxis et aux v\u00e9los. SITE PROPRE INT\u00c9GRAL La voie est compl\u00e8tement inaccessible par un autre mode de d\u00e9placement que le transport collectif. SITE PROPRE PROT\u00c9G\u00c9 La voie est r\u00e9serv\u00e9e \u00e0 la circulation des transports collectifs. La pr\u00e9sence des taxis et v\u00e9los est g\u00e9n\u00e9ralement admise, de m\u00eame que les v\u00e9hicules de secours. Un am\u00e9nagement physique de la voirie (bordure\u2026) interdit toute p\u00e9n\u00e9tration des autres types de v\u00e9hicules. SITE PROPRE NON PROT\u00c9G\u00c9 / BANALIS\u00c9 La voie est r\u00e9serv\u00e9e \u00e0 la circulation des transports collectifs. La pr\u00e9sence des taxis et v\u00e9los est g\u00e9n\u00e9ralement admise, de m\u00eame que les v\u00e9hicules de s",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "cg_voie_nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "sp_com": "sp_com",
+      "sp_id": "sp_id",
+      "sp_sens": "sp_sens",
+      "sp_situation": "sp_situation",
+      "sp_type_code": "sp_type_code",
+      "sp_type_lib": "sp_type_lib",
+      "sp_voie_type": "sp_voie_type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.donneesgeographiquesdureseaustarsite.8965ec9a",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Donn\u00e9es g\u00e9ographiques du r\u00e9seau STAR \u2014 sites propres",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "donnees-geographiques-du-reseau-star-sites-propres",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/donnees-geographiques-du-reseau-star-sites-propres/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

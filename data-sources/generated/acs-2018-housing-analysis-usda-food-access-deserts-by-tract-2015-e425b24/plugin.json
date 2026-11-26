@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/OAphVRUvJVpBRovs/arcgis/rest/services/ACS_2018_Housing_Analysis/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USDA_Food_Access_Deserts_by_Tract_2015' from 'ACS_2018_Housing_Analysis'. ACS 2018 data for Housing Analysis",
+  "format": "declarative",
+  "id": "arcgis.e425b2412e48.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "ACS 2018 Housing Analysis \u2014 USDA Food Access Deserts by Tract 2015",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e425b2412e484c4eaf4bc1255b29e318",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e425b2412e484c4eaf4bc1255b29e318",
+    "layerName": "USDA_Food_Access_Deserts_by_Tract_2015",
+    "license": "see upstream item/service terms",
+    "modified": 1683734629000,
+    "numViews": 24719,
+    "owner": "jvuturobrady@cityofchesapeake.net",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/OAphVRUvJVpBRovs/arcgis/rest/services/ACS_2018_Housing_Analysis/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

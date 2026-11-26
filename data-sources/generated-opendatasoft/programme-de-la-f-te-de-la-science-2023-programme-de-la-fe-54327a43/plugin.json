@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/programme-de-la-fete-de-la-science-2023/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es pr\u00e9sente l'ensemble des \u00e9v\u00e9nements organis\u00e9s en \u00cele-de-France pour la F\u00eate de la science 2023 qui a lieu du 6 au 16 octobre pour la m\u00e9tropole et du 10 au 27 novembre pour l'international et l'outre-mer : animations, expositions, d\u00e9bats et d'initiatives scientifiques gratuites, inventives et ludiques. Il alimente le site national de la F\u00eate de la science . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_lieu",
+    "latitude": "geolocalisation.lat",
+    "longitude": "geolocalisation.lon",
+    "properties": {
+      "dates": "dates",
+      "description_fr": "description_fr",
+      "description_longue_fr": "description_longue_fr",
+      "description_longue_html_fr": "description_longue_html_fr",
+      "detail_des_conditions_fr": "detail_des_conditions_fr",
+      "identifiant": "identifiant",
+      "selection": "selection",
+      "titre_fr": "titre_fr"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.programmedelafetedelascience2023.54327a43",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Programme de la f\u00eate de la Science 2023",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "programme-de-la-fete-de-la-science-2023",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocalisation",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/programme-de-la-fete-de-la-science-2023/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

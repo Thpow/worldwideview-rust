@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/comites_secteur_communes_rennes_metropole/exports/json?limit=5000"
+  },
+  "description": "Instances de proximit\u00e9, interm\u00e9diaires entre le niveau m\u00e9tropolitain et le niveau communal permettant d\u2019organiser des \u00e9changes et des coop\u00e9rations entre communes. Le Conseil du 18 d\u00e9cembre 2014 a valid\u00e9 le p\u00e9rim\u00e8tre de 8 comit\u00e9s de secteur, la Ville de Rennes repr\u00e9sentant un secteur. Les maires de chaque secteur ont d\u00e9sign\u00e9 un maire animateur pour une dur\u00e9e de un ou deux ans. La couche indique pour chaque commune son secteur de rattachement.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "gml_id": "gml_id",
+      "nom_commune": "nom_commune",
+      "nom_secteur": "nom_secteur",
+      "num_secteur": "num_secteur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.comitessecteurcommunesrennesmetropol.4000449e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Comit\u00e9s de secteur et communes de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "comites_secteur_communes_rennes_metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/comites_secteur_communes_rennes_metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

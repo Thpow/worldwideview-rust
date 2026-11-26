@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.ny.gov/resource/43kr-jb2c.json?$limit=5000"
+  },
+  "description": "Listing of SONYMA target areas by US Census Bureau Census Tract or Block Numbering Area (BNA).\r The State of New York Mortgage Agency (SONYMA) targets specific areas designated as \u2018areas of chronic economic distress\u2019 for its homeownership lending programs. Each state designates \u2018areas of chronic economic distress\u2019 with the approval of the US Secretary of Housing and Urban Development (HUD). SONYMA identifies its target areas using US Census Bureau census tracts and block numbering areas. Both census tracts and block numbering areas subdivide individual counties. SONYMA also relates each of its single-family mortgages to a specific census tract or block numbering area.\r New York State identifies \u2018areas of chronic economic distress\u2019 using census tract numbers. 26 US Code \u00a7 143 (current throu",
+  "format": "declarative",
+  "id": "socrata.43krjb2c.5e61cbac",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "State of New York Mortgage Agency (Sonyma) Target Areas by Census Tract",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "census tract",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.ny.gov/d/43kr-jb2c",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "43kr-jb2c",
+    "sourceDomain": "data.ny.gov",
+    "updateStrategy": "poll"
+  }
+}

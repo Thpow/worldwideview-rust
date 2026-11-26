@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=5107a524-0fe5-4512-a09f-609e29cb53e7&limit=5000"
+  },
+  "description": "This data asset has information about schools located within the Yarra municipality. School details include name, school type (whether it covers primary, secondary or both levels), school sector, street address, suburb and phone. While all due care has been taken to ensure the data asset is accurate and current, Yarra City Council does not warrant that this data is definitive nor free of error and does not accept responsibility for any loss, damage, claim, expense, cost or liability whatsoever arising from reliance upon information provided herein. Feedback on the data asset - including compliments, complaints and requests for more detail - is welcome.",
+  "format": "declarative",
+  "id": "ckan-open.australia.29950dc6f5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Schools in City of Yarra \u2014 Yarra schools.csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "yarra-schools",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/2d04a602-8079-4932-94ea-85bb219d871c/resource/5107a524-0fe5-4512-a09f-609e29cb53e7/download/yarra-schools.csv",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2019-07-29T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "5107a524-0fe5-4512-a09f-609e29cb53e7",
+    "resourceName": "Yarra schools.csv",
+    "resourceUrl": "https://data.gov.au/data/dataset/2d04a602-8079-4932-94ea-85bb219d871c/resource/5107a524-0fe5-4512-a09f-609e29cb53e7/download/yarra-schools.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

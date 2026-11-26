@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/incubateurs-accelerateurs-start-up/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9e propose la localisation des incubuteurs et accl\u00e9rateurs de start-up en \u00cele-de-France avec leurs scp\u00e9cialit\u00e9s (th\u00e8mes et fili\u00e8res), s'ils sont ou non h\u00e9berg\u00e9s dans un ESR (\u00e9tablissements sup\u00e9rieur / recherche), s'ils sont labellis\u00e9s \"Innov'up\" (nouvel aide r\u00e9gionale pour les entreprises \u00e0 partir de l'\u00e9t\u00e9 2023). Pour distinguer les 2 types de structures incubateurs et acc\u00e9l\u00e9rateurs, consulter la carte interactive disponible en fran\u00e7ais et en anglais . Ne pas h\u00e9siter \u00e0 interagir sur cette carte pour signaler une erreur. Si les donn\u00e9es peuvent ne pas \u00eatre totalement exhaustives, elles ont vocation \u00e0 \u00eatre mises \u00e0 jour r\u00e9guli\u00e8rement (au moins une fois par trimestre) Les principaux champs du jeu de donn\u00e9es sont d\u00e9crits ci-dessous dans le mod\u00e8le de donn\u00e9es. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordxy.lat",
+    "longitude": "coordxy.lon",
+    "properties": {
+      "filiere_filtre_3": "filiere_filtre_3",
+      "filiere_picto": "filiere_picto",
+      "gb_themes_tags_filtre_2": "gb_themes_tags_filtre_2",
+      "gb_type_filtre_1": "gb_type_filtre_1",
+      "id": "id",
+      "nom": "nom",
+      "themes_tags_filtre_2": "themes_tags_filtre_2",
+      "type_filtre_1": "type_filtre_1"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.incubateursaccelerateursstartup.c4556fde",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Incubateurs et acc\u00e9l\u00e9rateurs de start-up en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "incubateurs-accelerateurs-start-up",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordxy",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/incubateurs-accelerateurs-start-up/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

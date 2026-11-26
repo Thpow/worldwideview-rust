@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/p_presc_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Les prescriptions d'un document d'urbanisme sont d\u00e9finies dans l'article R123-11 du code de l'urbanisme. Une prescription se pr\u00e9sente sous la forme d'une information surfacique, lin\u00e9aire ou ponctuelle qui appara\u00eet sur les documents graphiques du PLU ou du POS. Une prescription qui se superpose \u00e0 une zone du document d'urbanisme exerce en g\u00e9n\u00e9ral une contrainte suppl\u00e9mentaire au r\u00e8glement de la zone. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG T\u00e9l\u00e9chargement du PLU au format CNIG 2017 T\u00e9l\u00e9chargement au format Geopackage (GPKG) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomfic",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "datvalid": "datvalid",
+      "gid": "gid",
+      "ident": "ident",
+      "libelle": "libelle",
+      "nomfic": "nomfic",
+      "type": "type",
+      "urlfic": "urlfic"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pprescs.24383e1a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Prescription surfacique (PLUi)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "p_presc_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/p_presc_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

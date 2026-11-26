@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=742f4b92-0a27-4347-9f19-9d7243988217&limit=5000"
+  },
+  "description": "Greater Shepparton City Council Minor Culverts. Greater Shepparton City Council does not warrant that this data is definitive nor free of error and does not accept liability for any loss caused or arising from reliance upon information provided herein.",
+  "format": "declarative",
+  "id": "ckan-open.australia.da54d394fd",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Minor Culverts - Greater Shepparton \u2014 Minor Culverts - Greater Shepparton (CSV)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "minor-culverts-greater-shepparton",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/e0bcc27f-39dc-4e3d-87ce-abc0cc71b4e9/resource/742f4b92-0a27-4347-9f19-9d7243988217/download/minor_culverts.csv",
+    "license": "Creative Commons Attribution 2.5 Australia",
+    "modified": "2023-07-17T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "742f4b92-0a27-4347-9f19-9d7243988217",
+    "resourceName": "Minor Culverts - Greater Shepparton (CSV)",
+    "resourceUrl": "https://data.gov.au/data/dataset/e0bcc27f-39dc-4e3d-87ce-abc0cc71b4e9/resource/742f4b92-0a27-4347-9f19-9d7243988217/download/minor_culverts.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

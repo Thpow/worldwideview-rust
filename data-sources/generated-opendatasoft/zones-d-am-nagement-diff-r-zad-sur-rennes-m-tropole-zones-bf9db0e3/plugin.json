@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/zones_amenagement_differe/exports/json?limit=5000"
+  },
+  "description": "Cette couche de polygones recense les p\u00e9rim\u00e8tres des Zones d'Am\u00e9nagement Diff\u00e9r\u00e9 (ZAD) sur Rennes M\u00e9tropole. Les ZAD sont des outils de l\u2019action fonci\u00e8re au service des politiques publiques. Une Zone d\u2019Am\u00e9nagement Diff\u00e9r\u00e9 (ZAD) est \"un secteur cr\u00e9\u00e9 par l\u2019\u00c9tat sur proposition des collectivit\u00e9s locales \u00e0 l\u2019int\u00e9rieur duquel s\u2019applique un droit de pr\u00e9emption permettant \u00e0 une collectivit\u00e9 d\u2019acqu\u00e9rir prioritairement les biens immobiliers en cours d\u2019ali\u00e9nation. D\u00e8s sa cr\u00e9ation en 1962, l\u2019outil ZAD a \u00e9t\u00e9 con\u00e7u dans l\u2019optique de pr\u00e9parer des op\u00e9rations d\u2019am\u00e9nagement sur le long terme, afin d\u2019\u00e9viter que l\u2019annonce d\u2019un projet ne d\u00e9clenche une hausse des valeurs fonci\u00e8res. Le droit de pr\u00e9emption en ZAD doit \u00eatre exerc\u00e9, comme les autres droits de pr\u00e9emption, \u00ab en vue de la r\u00e9alisation, dans l\u2019int\u00e9r\u00eat ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_zad",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "benefic": "benefic",
+      "code_insee": "code_insee",
+      "datedecis": "datedecis",
+      "datefin": "datefin",
+      "decis": "decis",
+      "gml_id": "gml_id",
+      "id_zad": "id_zad",
+      "nom_zad": "nom_zad"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zonesamenagementdiffere.bf9db0e3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Zones d'am\u00e9nagement diff\u00e9r\u00e9 (ZAD) sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zones_amenagement_differe",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/zones_amenagement_differe/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/mobilites-professionnelles-en-2014-deplacements-domicile-lieu-de-travail/exports/json?limit=5000"
+  },
+  "description": " La base sur les flux de mobilit\u00e9 des \u00ab d\u00e9placements domicile-travail \u00bb fournit, pour les communes de la m\u00e9tropole de Bordeaux en 2014, les effectifs correspondant aux croisements du lieu de r\u00e9sidence avec le lieu de travail. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "codgeo",
+    "latitude": "coordonnees_residence.lat",
+    "longitude": "coordonnees_residence.lon",
+    "properties": {
+      "codgeo": "codgeo",
+      "dclt": "dclt",
+      "l_dclt": "l_dclt",
+      "libgeo": "libgeo",
+      "nbflux_c14_actocc15p": "nbflux_c14_actocc15p"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.mobilitesprofessionnellesen2014depla.e4ead6c2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Mobilit\u00e9s professionnelles en 2014 \u2014 d\u00e9placements domicile - lieu de travail - Bordeaux",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "mobilites-professionnelles-en-2014-deplacements-domicile-lieu-de-travail",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_residence",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/mobilites-professionnelles-en-2014-deplacements-domicile-lieu-de-travail/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

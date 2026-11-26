@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/IzCLn1q8U511eQsa/arcgis/rest/services/Smoke_Testing/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SmokeTesting' from 'Smoke Testing'. Smoke testing layer from Fairfield consultant to be used with WPCA layers in town viewer.",
+  "format": "declarative",
+  "id": "arcgis.d6b50c81a0ea.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Smoke Testing",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d6b50c81a0ea4d17a892449d8fdc0a86",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d6b50c81a0ea4d17a892449d8fdc0a86",
+    "layerName": "SmokeTesting",
+    "license": "see upstream item/service terms",
+    "modified": 1761847032000,
+    "numViews": 5397,
+    "owner": "HooverGBRC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/IzCLn1q8U511eQsa/arcgis/rest/services/Smoke_Testing/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

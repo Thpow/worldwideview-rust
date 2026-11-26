@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/yvkj-876u.json?$limit=5000"
+  },
+  "description": "This dataset represents the GPS coordinates and other relevant information of where backpack application/treatment took place for mosquitoes for 2020.  A brief description of how it works:  GPS coordinates are obtained from a cell phone, which is connected to an Arduino. A stretch sensor connected to the Arduino is used to detect where pesticide is sprayed.  Things to consider when working with this dataset:  The setup has been tested for accuracy but it is possible for equipment to report incorrect data. Values may be changed due to correction or re-calibration.  Values may also be incorrect due to malfunctioning equipment that went undetected for a period of time.",
+  "format": "declarative",
+  "id": "socrata.yvkj876u.3816a81e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Mosquito Application by Backpack (2020)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "mosquito",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/yvkj-876u",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "yvkj-876u",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/arrondissements-departementaux-d-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es pr\u00e9sente les limites des arrondissements d\u00e9partementaux de la r\u00e9gion \u00cele-de-France. L'arrondissement est une circonscription administrative de l'\u00c9tat dont le chef-lieu est la sous-pr\u00e9fecture. Le sous-pr\u00e9fet est charg\u00e9 de son administration ; il relaie le pr\u00e9fet en assurant le contr\u00f4le administratif des communes de son arrondissement. Le libell\u00e9 de l'arrondissement est le plus souvent celui du chef-lieu. L'arrondissement est une subdivision du d\u00e9partement. Depuis le red\u00e9coupage cantonal li\u00e9 aux \u00e9lections d\u00e9partementales de mars 2015, l'arrondissement n'est plus un regroupement de cantons mais de communes. Remarque : il ne faut pas confondre l'arrondissement, subdivision du d\u00e9partement, avec l'arrondissement municipal, subdivision de Paris, de Lyon et de Marseille. Source ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_officiel",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cleabs": "cleabs",
+      "code_insee": "code_insee",
+      "code_insee_de_la_region": "code_insee_de_la_region",
+      "code_insee_du_departement": "code_insee_du_departement",
+      "nom_officiel": "nom_officiel",
+      "nom_officiel_en_majuscules": "nom_officiel_en_majuscules",
+      "numero_de_l_arrondissement": "numero_de_l_arrondissement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.arrondissementsdepartementauxdiledef.4d2f7baf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Arrondissements d\u00e9partementaux d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "arrondissements-departementaux-d-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/arrondissements-departementaux-d-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/OO2s4OoyCZkYJ6oE/arcgis/rest/services/BRI_infrastructure_Map_1106/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NYUSH BRI Project points' from 'BRI_infrastructure_Map_1106'. Location and information of China funded projects, such as The Belt and Road Initiative, and other infrastructure projects collected by NYU Shanghai, Boston University, Aid Data, and Reconnect Asia. Points are linked to satellite images.",
+  "format": "declarative",
+  "id": "arcgis.585106da71c5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "BRI infrastructure Map 1106 \u2014 NYUSH BRI Project points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "585106da71c5464eb85456f0998d8577",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=585106da71c5464eb85456f0998d8577",
+    "layerName": "NYUSH BRI Project points",
+    "license": "see upstream item/service terms",
+    "modified": 1636247432000,
+    "numViews": 19980,
+    "owner": "jl13323@nyu.edu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/OO2s4OoyCZkYJ6oE/arcgis/rest/services/BRI_infrastructure_Map_1106/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

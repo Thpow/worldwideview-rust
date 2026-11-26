@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://airquality.des.qld.gov.au/api-docs"
+  },
+  "description": "API for querying Queensland's live air quality data published on https://apps.des.qld.gov.au/air-quality/",
+  "format": "declarative",
+  "id": "ckan-open.australia.a6556a9a26",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Air Quality Monitoring Data API \u2014 OpenAPI docs",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "qld-air-quality-api",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://apps.des.qld.gov.au/air-quality/",
+    "license": "cc-by-4",
+    "modified": "2025-04-02T00:45:33.510875",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "1958987a-3970-4595-a0aa-7307aec541d0",
+    "resourceName": "OpenAPI docs",
+    "resourceUrl": "https://airquality.des.qld.gov.au/api-docs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

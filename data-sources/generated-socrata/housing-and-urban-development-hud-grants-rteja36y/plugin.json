@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.nola.gov/resource/rtej-a36y.json?$limit=5000"
+  },
+  "description": "The Office of Community Development manages federal grant money given to New Orleans by taking, selecting, and distributing funds to local service providers. Data below represents funding from the following HUD grants: HOME Investment Partnership Program (HOME) - Owner-occupied Rehabilitation Program, Rental Rehabilitation Program and the CDBG Disaster Recovery Grant - Homebuyer Soft Second Mortgage Program.",
+  "format": "declarative",
+  "id": "socrata.rteja36y.1cac37b5",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "Housing and Urban Development (HUD) Grants",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "disaster recovery",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.nola.gov/d/rtej-a36y",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "rtej-a36y",
+    "sourceDomain": "data.nola.gov",
+    "updateStrategy": "poll"
+  }
+}

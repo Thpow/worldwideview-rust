@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/V9zL6jzLdVCgrx6S/arcgis/rest/services/OPS_Board_ShipsInHarbor_Public_ViewOnly/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ship Visits Public View' from 'OPS_Board_ShipsInHarbor_Public_ViewOnly'. Created for the Public version...",
+  "format": "declarative",
+  "id": "arcgis.34c16ca49b81.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "OPS Board Ships In Harbor Public ViewOnly \u2014 Ship Visits Public View",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "34c16ca49b8142898937abf184c7dcdf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=34c16ca49b8142898937abf184c7dcdf",
+    "layerName": "Ship Visits Public View",
+    "license": "see upstream item/service terms",
+    "modified": 1606259726000,
+    "numViews": 20959,
+    "owner": "matthewj_napierport",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/V9zL6jzLdVCgrx6S/arcgis/rest/services/OPS_Board_ShipsInHarbor_Public_ViewOnly/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -6,11 +6,11 @@ This repository is private. The data-source ecosystem is designed for private op
 
 The goal is **1000+ fully integrated Earth data-source plugins** covering as many free/open world datasets as can be implemented reliably. Hand-writing one parser per source does not scale, so the implementation uses layered integration strategies:
 
-1. **Universal format adapters** in `wwv-ingest` for GeoJSON, JSON records, CSV, ArcGIS FeatureServer JSON, NOAA/NDBC XML, GDACS RSS XML, and UNESCO XML.
+1. **Universal format adapters** in `wwv-ingest` for GeoJSON, JSON records, CSV, ArcGIS FeatureServer JSON, generic GeoRSS, NOAA/NDBC XML, GDACS RSS XML, and UNESCO XML.
 2. **Automatic coordinate detection** for common JSON/CSV schemas (`latitude`/`lat`/`y`, `longitude`/`lon`/`lng`/`x`, nested GeoJSON-style locations), so long-tail open-data endpoints need only a declarative package.
 3. **Explicit field mappings** for high-value nonstandard feeds such as OpenSky state vectors and Launch Library pad coordinates.
 4. **Repo-ready packages** in `data-sources/`: every source has its own directory containing `plugin.json` and `README.md`, and each directory can become an independent private repository.
-5. **Generated long-tail packages** from public ArcGIS FeatureServer catalogs, OpenDataSoft portals, and CKAN-catalogued ArcGIS services. These common protocols span thousands of public agencies, so a small set of robust adapters can integrate many independently operated world datasets.
+5. **Generated long-tail packages** from public ArcGIS FeatureServer catalogs, OpenDataSoft portals, CKAN-catalogued ArcGIS services, and CKAN open resources (direct files, DataStore APIs, and GeoJSON-capable WFS services). These common protocols span thousands of public agencies, so a small set of robust adapters can integrate many independently operated world datasets.
 
 This is not a static list bolted onto the server. It is an extensible package system: source repositories can be added, removed, refreshed, or selectively activated without changing Rust code unless a genuinely new wire format appears.
 
@@ -28,6 +28,7 @@ Supported `dataSource.format` values:
 | `csv` | CSV with automatic coordinate-header detection or explicit field mappings |
 | `arcgis-json` | ArcGIS FeatureServer/MapServer layer query JSON |
 | `gdacs-rss` | GDACS disaster alert RSS with namespaced geolocation |
+| `georss` | Generic RSS/Atom GeoRSS point items |
 | `ndbc-xml` | NOAA NDBC active station XML |
 | `unesco-xml` | UNESCO World Heritage XML rows |
 
@@ -90,6 +91,7 @@ python3 tools/harvest_arcgis_sources.py      # generated ArcGIS long-tail catalo
 python3 tools/harvest_socrata_sources.py     # validated Socrata catalog
 python3 tools/harvest_opendatasoft_sources.py # validated OpenDataSoft catalog
 python3 tools/harvest_ckan_arcgis_sources.py  # CKAN ArcGIS supplement
+python3 tools/harvest_ckan_open_sources.py   # CKAN open files/DataStore/WFS supplement
 python3 tools/sync_data_sources.py           # all generated catalogs plus name/visual enrichment
 cargo test -p wwv-ingest
 ```
@@ -105,11 +107,12 @@ When the Rust entity, manifest, validation, rendering, or streaming contract cha
 
 ## Current package families
 
-Current synchronized catalog: **14152 packages** (31 curated core + 12000 generated ArcGIS + 684 validated Socrata + 168 generated USGS water + 1000 validated OpenDataSoft + 269 CKAN ArcGIS), generated from 22445 discovered candidate ArcGIS services, 1840 geospatial-looking Socrata datasets, 2317 OpenDataSoft geospatial candidates, and CKAN-catalogued ArcGIS resources. 14150 are loadable without optional API keys; NASA FIRMS and OpenAQ are key-gated.
+Current synchronized catalog: **20622 packages** (33 curated core + 16000 generated ArcGIS + 1347 validated Socrata + 168 generated USGS water + 2000 validated OpenDataSoft + 269 CKAN ArcGIS + 805 validated CKAN open resources), generated from 22444 discovered candidate ArcGIS services, 4038 geospatial-looking Socrata datasets, 2896 OpenDataSoft geospatial candidates, and 16323 CKAN open-resource candidates. 20620 are loadable without optional API keys; NASA FIRMS and OpenAQ are key-gated.
 
 
 - `data-sources/core`: curated high-value global/near-global feeds such as earthquakes/ISS (native built-ins), NASA EONET, NOAA alerts/buoys/tides/aurora, GDACS, OpenSky, ADS-B aggregators, Launch Library, PeeringDB, RIPE Atlas, OurAirports, WRI power plants, Natural Earth, submarine cable landing points, UNESCO, World Bank, optional NASA FIRMS, and optional OpenAQ.
 - `data-sources/generated`: machine-generated ArcGIS FeatureServer packages spanning hazards, weather, environment, ocean, infrastructure, aviation, conflict/security, human geography, economy, space, and science.
 - `data-sources/generated-opendatasoft`: validated point-bearing OpenDataSoft datasets, capped at 5000 exported records per poll.
 - `data-sources/generated-ckan-arcgis`: incremental CKAN-catalogued ArcGIS services deduplicated against the primary ArcGIS harvest.
+- `data-sources/generated-ckan-open`: validated direct GeoJSON/CSV/JSON resources, CKAN DataStore tabular exports, and WFS services whose feature requests are rewritten to bounded GeoJSON responses.
 - `data-sources/community`: reserved for independently maintained private source repositories.

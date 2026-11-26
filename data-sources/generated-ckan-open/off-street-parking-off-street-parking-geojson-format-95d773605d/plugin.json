@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.transport.nsw.gov.au/data/dataset/ba82882b-e145-4594-bc2a-f312397a9225/resource/5796550d-fc7d-43ef-900b-74de13eb23b5/download/offstreetparkingdata_2.geojson"
+  },
+  "description": "Parking spaces that are available for service and delivery drivers in Sydney\u2019s CBD (at commercial rates). Returns ZIP file containing GeoJSON and CSV files.",
+  "format": "declarative",
+  "id": "ckan-open.australia.95d773605d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Off-Street Parking \u2014 Off-Street Parking - GeoJSON Format",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "nsw-2-off-street-parking",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.transport.nsw.gov.au/data/dataset/ba82882b-e145-4594-bc2a-f312397a9225/resource/5796550d-fc7d-43ef-900b-74de13eb23b5/download/offstreetparkingdata_2.geojson",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2016-01-11T16:19:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "5eafdf75-3a2e-4b3f-be2b-aa6b114469c3",
+    "resourceName": "Off-Street Parking - GeoJSON Format",
+    "resourceUrl": "https://opendata.transport.nsw.gov.au/data/dataset/ba82882b-e145-4594-bc2a-f312397a9225/resource/5796550d-fc7d-43ef-900b-74de13eb23b5/download/offstreetparkingdata_2.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

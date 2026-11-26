@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofchicago.org/resource/6br9-quuz.json?$limit=5000"
+  },
+  "description": "<b>Note: For questions related to a specific violation or code requirements, please contact the department that issued the violation notice. For questions regarding the hearings process, a hearing date, or a hearing disposition, please contact the Department of Administrative Hearings.</b> Contact information can be found under \"Government\" at the top of https://www.chicago.gov. For questions related to using the dataset, please use the Contact Dataset Owner button below.\r \r List of ordinance violations filed with the Department of Administrative Hearings. This data set reflects violations brought before the Chicago Department of Administrative Hearings.  It does not reflect violations brought before the Circuit Court of Cook County. Each row of data represents a unique violation. Multiple",
+  "format": "declarative",
+  "id": "socrata.6br9quuz.db25415a",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Ordinance Violations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "code violation",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofchicago.org/d/6br9-quuz",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "6br9-quuz",
+    "sourceDomain": "data.cityofchicago.org",
+    "updateStrategy": "poll"
+  }
+}

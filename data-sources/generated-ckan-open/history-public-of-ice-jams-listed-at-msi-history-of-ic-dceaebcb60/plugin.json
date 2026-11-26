@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoegl.msp.gouv.qc.ca/apis/wss/historiquesc.fcgi?service=wfs&version=1.1.0&request=getfeature&typename=vg_observation_v_inondation_embacle_wmst&outputformat=geojson&srsName=epsg:4326"
+  },
+  "description": "This data layer comes from information recorded to the Operations Directorate of the Ministry of Homeland Security (MSI) during winter heat or spring flooding. The compilation was carried out using digital documents, papers, event reports or situation reports. The database also contains field observations made by municipal stakeholders grouped into river monitoring committees. These committees are set up and coordinated by the MSI regional directorates. Field observation is the collection of qualitative or quantitative data on the state of the river at a specific time. The level of the river can, when the situation applies, be measured using a limnimetric scale or evaluated using a geographic coordinate system as well as its trend (increasing, stable, or decreasing). General information ch",
+  "format": "declarative",
+  "id": "ckan-open.canada.dceaebcb60",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "History (public) of ice jams listed at MSI \u2014 History of ice jams listed in the MSP (GeoJSON)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "16b5e6bf-3fb6-4d4d-a87d-c79b7bfe8d9d",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoegl.msp.gouv.qc.ca/apis/wss/historiquesc.fcgi?service=wfs&version=1.1.0&request=getfeature&typename=vg_observation_v_inondation_embacle_wmst&outputformat=geojson&srsName=epsg:4326",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-11-25T18:34:07.797677",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "b8a12846-051b-410a-85ce-ca93cc55c1b5",
+    "resourceName": "History of ice jams listed in the MSP (GeoJSON)",
+    "resourceUrl": "https://geoegl.msp.gouv.qc.ca/apis/wss/historiquesc.fcgi?service=wfs&version=1.1.0&request=getfeature&typename=vg_observation_v_inondation_embacle_wmst&outputformat=geojson&srsName=epsg:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

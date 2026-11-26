@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/6czaFAhUmpKiwuMe/arcgis/rest/services/AUC_WindSolar_View_Layer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AUC_WindSolar' from 'AUC_WindSolar View Layer'. Polygon layer showing the location of wind and solar generation projects in Alberta. Data from the Alberta Utilities Commission (AUC) and showing power plants that have been approved, constructed and operating, have been approved by the AUC and not yet constructed, or where applicants have applied to the AUC for approval.",
+  "format": "declarative",
+  "id": "arcgis.ad4f6b1424d9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "AUC WindSolar View Layer \u2014 AUC WindSolar",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ad4f6b1424d9430fb1b7fda4cdd08f34",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ad4f6b1424d9430fb1b7fda4cdd08f34",
+    "layerName": "AUC_WindSolar",
+    "license": "see upstream item/service terms",
+    "modified": 1768858113000,
+    "numViews": 5817,
+    "owner": "cthomas.aeso",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/6czaFAhUmpKiwuMe/arcgis/rest/services/AUC_WindSolar_View_Layer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

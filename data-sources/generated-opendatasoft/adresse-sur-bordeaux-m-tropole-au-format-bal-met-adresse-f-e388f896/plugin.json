@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/met_adresse-format-bal/exports/json?limit=5000"
+  },
+  "description": " Cette couche de donn\u00e9es g\u00e9ographiques repr\u00e9sente par un ponctuel les adresses sur le territoire de Bordeaux M\u00e9tropole au format de la base adresse locale (BAL). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "lieudit_complement_nom",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "code_postal": "code_postal",
+      "commune_insee": "commune_insee",
+      "commune_nom": "commune_nom",
+      "lieudit_complement_nom": "lieudit_complement_nom",
+      "numero": "numero",
+      "position": "position",
+      "suffixe": "suffixe",
+      "toponyme": "toponyme"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.metadresseformatbal.e388f896",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Adresse sur Bordeaux M\u00e9tropole au format BAL",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "met_adresse-format-bal",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/met_adresse-format-bal/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/r5nMFFrM0YYutfJu/arcgis/rest/services/brand_trade_area/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'brand_trade_areas' from 'brand_trade_areas'. Trade areas created at the median distance derived from human movement data of people visiting store locations, 9.06 miles.",
+  "format": "declarative",
+  "id": "arcgis.aaac501ccfa3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "brand trade areas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aaac501ccfa34a16af4c9b75ef69d194",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aaac501ccfa34a16af4c9b75ef69d194",
+    "layerName": "brand_trade_areas",
+    "license": "see upstream item/service terms",
+    "modified": 1571697600000,
+    "numViews": 14879,
+    "owner": "jmccune_geoai",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/r5nMFFrM0YYutfJu/arcgis/rest/services/brand_trade_area/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

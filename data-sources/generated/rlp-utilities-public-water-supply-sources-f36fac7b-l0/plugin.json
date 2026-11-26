@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/04HiymDgLlsbhaV4/arcgis/rest/services/RLP_Utilities_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Public Water Supply Sources' from 'RLP Utilities'. Utilities within half a mile of the Red Line alignment",
+  "format": "declarative",
+  "id": "arcgis.f36fac7bd6d7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "RLP Utilities \u2014 Public Water Supply Sources",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f36fac7bd6d74460ab53c8d93929b96e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f36fac7bd6d74460ab53c8d93929b96e",
+    "layerName": "Public Water Supply Sources",
+    "license": "see upstream item/service terms",
+    "modified": 1791571908000,
+    "numViews": 21213,
+    "owner": "Savannah.Hardisky@hdrinc.com_HDR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/04HiymDgLlsbhaV4/arcgis/rest/services/RLP_Utilities_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

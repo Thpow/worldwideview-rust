@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data-1-hobartcc.opendata.arcgis.com/api/download/v1/items/d50fa3c9875d43fbb7e462248160e1ee/geojson?layers=0"
+  },
+  "description": "All tree features only with or without Asset ID",
+  "format": "declarative",
+  "id": "ckan-open.australia.b5f0b6d6f1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Trees With Asset ID \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "treeswithassetid",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data-1-hobartcc.opendata.arcgis.com/api/download/v1/items/d50fa3c9875d43fbb7e462248160e1ee/geojson?layers=0",
+    "license": "Other",
+    "modified": "2026-06-25T08:31:18.325678",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "b1725395-dc61-41d3-aca9-944b1a46a664",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://data-1-hobartcc.opendata.arcgis.com/api/download/v1/items/d50fa3c9875d43fbb7e462248160e1ee/geojson?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

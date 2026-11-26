@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.winnipeg.ca/resource/sjjm-nj47.json?$limit=5000"
+  },
+  "description": "This dataset contains the legal survey parcels as polygons along with registered plan information in a Lot, Block, Plan format. This dataset is for information only, any coordinates derived from this information are not accurate. The City recommends that you contact a land survey firm (a Manitoba Land Surveyor) prior to construction on your property to ensure you are building within your property limits. The Association of Manitoba Land Surveyors maintains a website that contains contact information for all Manitoba Land Surveyors, https://amls.ca/.",
+  "format": "declarative",
+  "id": "socrata.sjjmnj47.eeb18801",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Survey Parcels",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "parcel",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.winnipeg.ca/d/sjjm-nj47",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "sjjm-nj47",
+    "sourceDomain": "data.winnipeg.ca",
+    "updateStrategy": "poll"
+  }
+}

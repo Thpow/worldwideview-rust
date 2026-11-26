@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/urbanisme-transitoire/exports/json?limit=5000"
+  },
+  "description": " Cr\u00e9ation d\u2019une plateforme logistique, de jardins partag\u00e9s, de lieux culturels et festifs... la R\u00e9gion soutient les collectivit\u00e9s, am\u00e9nageurs ou associations dont les projets d'urbanisme transitoire permettent de redonner vie de fa\u00e7on \u00e9ph\u00e9m\u00e8re \u00e0 des b\u00e2timents ou des terrains en attendant qu\u2019ils soient transform\u00e9s. Le jeu de donn\u00e9es recense l'ensemble des initiatives vot\u00e9es et soutenues par la R\u00e9gion. Commune et d\u00e9partement concern\u00e9s Titre du projet Portage Description Montant vot\u00e9 Abandon (\"Oui\" pour les projets arr\u00eat\u00e9s) Date et rapport du vote de la commission permanente ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "id",
+    "latitude": "geopoint.lat",
+    "longitude": "geopoint.lon",
+    "properties": {
+      "abandon": "abandon",
+      "commune": "commune",
+      "departement": "departement",
+      "id": "id",
+      "participation_region": "participation_region",
+      "portage": "portage",
+      "projet": "projet",
+      "titre": "titre"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.urbanismetransitoire.7f960225",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Initiatives d\u2019urbanisme transitoire",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "urbanisme-transitoire",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geopoint",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/urbanisme-transitoire/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/z6hI6KRjKHvhNO0r/arcgis/rest/services/CCRO/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Distribution Work' from 'CCRO'. CCRO - Public Web App 5/8/2024",
+  "format": "declarative",
+  "id": "arcgis.dd9c16a4913a.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "CCRO \u2014 Distribution Work",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dd9c16a4913a467f8cca1bd0a2961a27",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dd9c16a4913a467f8cca1bd0a2961a27",
+    "layerName": "Distribution Work",
+    "license": "see upstream item/service terms",
+    "modified": 1736544862000,
+    "numViews": 17122,
+    "owner": "lej1_SCE2",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/z6hI6KRjKHvhNO0r/arcgis/rest/services/CCRO/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

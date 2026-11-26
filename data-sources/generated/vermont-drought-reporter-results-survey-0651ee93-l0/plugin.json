@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Uzks6LSde6r23wwG/arcgis/rest/services/survey123_dfd8d65a15f7458ba09040f72bff453a_results/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'Vermont Drought Reporter_results'.",
+  "format": "declarative",
+  "id": "arcgis.0651ee93cdd8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Vermont Drought Reporter results \u2014 survey",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0651ee93cdd844ed9d6fba997bd0b326",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0651ee93cdd844ed9d6fba997bd0b326",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1781268416000,
+    "numViews": 14064,
+    "owner": "anrDWGWP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Uzks6LSde6r23wwG/arcgis/rest/services/survey123_dfd8d65a15f7458ba09040f72bff453a_results/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

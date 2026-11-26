@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ug7Y0GY6kYE0tf0p/arcgis/rest/services/County_Maintained_Roads/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'State Roads' from 'County_Maintained_Roads'. County maintained roads",
+  "format": "declarative",
+  "id": "arcgis.f426cf33960e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "County Maintained Roads \u2014 State Roads",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f426cf33960e49978cfed34d7359e8d4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f426cf33960e49978cfed34d7359e8d4",
+    "layerName": "State Roads",
+    "license": "see upstream item/service terms",
+    "modified": 1466523157000,
+    "numViews": 14437,
+    "owner": "CGIT_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ug7Y0GY6kYE0tf0p/arcgis/rest/services/County_Maintained_Roads/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/hVnyNvwbpFFPDV5j/arcgis/rest/services/SoCalFires2023/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SoCalFires2023' from 'SoCal Historic Fires (2023)'. Provides a reasonable view of the spatial distribution of past large fires but is in no way complete. Due to missing perimeters (please see Use Limitations) this data should be used carefully for statistical analysis and reporting. Please contact the California Department of Forestry and Fire Protection\u2019s Fire and Resource Assessment Program for a ",
+  "format": "declarative",
+  "id": "arcgis.95a7beefe1bf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "SoCal Historic Fires (2023) \u2014 So Cal Fires2023",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "95a7beefe1bf4439a69cf4f782f167e8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=95a7beefe1bf4439a69cf4f782f167e8",
+    "layerName": "SoCalFires2023",
+    "license": "see upstream item/service terms",
+    "modified": 1786759102000,
+    "numViews": 15943,
+    "owner": "wybanp@pitzer.edu_claremont",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/hVnyNvwbpFFPDV5j/arcgis/rest/services/SoCalFires2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

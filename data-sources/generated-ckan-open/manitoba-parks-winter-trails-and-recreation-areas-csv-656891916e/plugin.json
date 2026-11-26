@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoportal.gov.mb.ca/api/download/v1/items/8f853ca57f1e4572a52795b0788f6a70/csv?layers=0"
+  },
+  "description": "Point feature layer showing the locations of winter trail and recreation areas in Manitoba's provincial parks. Point feature layer showing the locations of winter trail and recreation areas in Manitoba's provincial parks. This layer is utilized in the interactive map Manitoba Parks - Winter Activity Trails Map and the web app Manitoba Parks - Winter Trails and Recreation Areas. The dataset includes the following fields (Alias (Name): Description) Park (Park): Name of the provincial park where the trail or recreation area is located Feature (Feature): Name of the trail or recreation area Activity (Activity): Contains a list of activities designated for the trail Length (Length): Length of the trail in kilometres Groom Date (Groom_Date): Date of the most recent grooming of the trail Rating (",
+  "fieldMapping": {
+    "id": "ObjectId",
+    "latitude": "y",
+    "longitude": "x"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.656891916e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Manitoba Parks - Winter Trails and Recreation Areas \u2014 CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "8645a17a-4905-ed58-19f9-ae926feaee48",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoportal.gov.mb.ca/api/download/v1/items/8f853ca57f1e4572a52795b0788f6a70/csv?layers=0",
+    "license": "OpenMB Information and Data Use License",
+    "modified": "2024-12-06T14:23:00.351574",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "c5929586-cde5-4509-a781-1d77e9f98a66",
+    "resourceName": "CSV",
+    "resourceUrl": "https://geoportal.gov.mb.ca/api/download/v1/items/8f853ca57f1e4572a52795b0788f6a70/csv?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.orcities.org/resource/nb7c-wkjq.json?$limit=5000"
+  },
+  "description": "Data for the 2016 SDC Survey.\r \r NOTE: Some data (such as residential and non-residential fees) are based on an example given to member cities in the survey. The example is provided in the attached survey.",
+  "format": "declarative",
+  "id": "socrata.nb7cwkjq.abdc57df",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "System Development Charge Survey Data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "stormwater",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.orcities.org/d/nb7c-wkjq",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "nb7c-wkjq",
+    "sourceDomain": "data.orcities.org",
+    "updateStrategy": "poll"
+  }
+}

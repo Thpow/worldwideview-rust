@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/resultats-des-elections-municipales-2020-a-acigne/exports/json?limit=5000"
+  },
+  "description": " R\u00e9sultats des \u00e9lections municipales 2020 pour la ville d'Acign\u00e9. Le format est le m\u00eame que celui de Rennes. Les num\u00e9ros des bureaux de votes sont sous la forme \"num\u00e9ro du lieu num\u00e9ro du bureau\", bien qu'Acign\u00e9 n'ait qu'un seul lieu de vote. Par exemple, le bureau 2 du lieu 1 est not\u00e9 12. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_election",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "adresse_lieu": "adresse_lieu",
+      "code_election": "code_election",
+      "date_election": "date_election",
+      "niveau_detail": "niveau_detail",
+      "nom_election": "nom_election",
+      "nom_lieu": "nom_lieu",
+      "numero_lieu": "numero_lieu",
+      "numero_tour": "numero_tour"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.resultatsdeselectionsmunicipales2020.1b74a919",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9sultats des \u00e9lections Municipales 2020 \u00e0 Acign\u00e9",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "resultats-des-elections-municipales-2020-a-acigne",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/resultats-des-elections-municipales-2020-a-acigne/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/lieux_decheteries/exports/json?limit=5000"
+  },
+  "description": " D\u00e9ch\u00e8teries de l'Eurom\u00e9tropole de Strasbourg depuis le flux des fiches lieux . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "accessfordeficient": "accessfordeficient",
+      "accessfordisabled": "accessfordisabled",
+      "address": "address",
+      "friendlyurl": "friendlyurl",
+      "mail": "mail",
+      "name": "name",
+      "normalizedalias": "normalizedalias",
+      "phone": "phone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lieuxdecheteries.5cbb0a63",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Lieux - D\u00e9ch\u00e8teries",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lieux_decheteries",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/lieux_decheteries/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

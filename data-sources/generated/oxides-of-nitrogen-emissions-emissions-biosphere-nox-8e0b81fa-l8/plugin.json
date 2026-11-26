@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/rLkpFp1GxgPDr9HL/arcgis/rest/services/emissions_biosphere_nox/FeatureServer/8/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'emissions_biosphere_nox' from 'Oxides of Nitrogen emissions'. The Salish Sea Marine Emissions Tool (SSMET) is an interactive map of cumulative marine vessel emissions in the Salish Sea geographically displays information on existing and proposed marine activity and associated emissions in the Salish Sea. The interactive map pulls data from information gathered from environmental assessments in the Salish Sea ",
+  "format": "declarative",
+  "id": "arcgis.8e0b81fa63ac.l8",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Oxides of Nitrogen emissions \u2014 emissions biosphere nox",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8e0b81fa63ac4ee39c79d26673cb0689",
+    "arcgisLayerId": 8,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8e0b81fa63ac4ee39c79d26673cb0689",
+    "layerName": "emissions_biosphere_nox",
+    "license": "see upstream item/service terms",
+    "modified": 1651183311000,
+    "numViews": 15730,
+    "owner": "dsfgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/rLkpFp1GxgPDr9HL/arcgis/rest/services/emissions_biosphere_nox/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

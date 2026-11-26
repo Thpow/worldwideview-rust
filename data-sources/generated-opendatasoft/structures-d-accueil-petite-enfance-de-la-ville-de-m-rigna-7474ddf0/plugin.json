@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/mer_structures_accueil_petite_enfance/exports/json?limit=5000"
+  },
+  "description": " D\u00e9nomination, localisation, capacit\u00e9s d'accueil des structures petite enfance situ\u00e9es sur le territoire de la ville de M\u00e9rignac. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "test.lat",
+    "longitude": "test.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_insee": "code_insee",
+      "commune": "commune",
+      "cp": "cp",
+      "id": "id",
+      "nom": "nom",
+      "tel": "tel",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.merstructuresaccueilpetiteenfance.7474ddf0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Structures d'accueil Petite Enfance de la Ville de M\u00e9rignac",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "mer_structures_accueil_petite_enfance",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "test",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/mer_structures_accueil_petite_enfance/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

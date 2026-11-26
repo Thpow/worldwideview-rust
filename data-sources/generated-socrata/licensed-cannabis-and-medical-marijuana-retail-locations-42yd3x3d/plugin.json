@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://internal-data.ct.gov/resource/42yd-3x3d.json?$limit=5000"
+  },
+  "description": "List of operating cannabis and medical marijuana businesses",
+  "format": "declarative",
+  "id": "socrata.42yd3x3d.7cc33286",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Licensed Cannabis and Medical Marijuana Retail Locations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "cannabis",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://internal-data.ct.gov/d/42yd-3x3d",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "42yd-3x3d",
+    "sourceDomain": "internal-data.ct.gov",
+    "updateStrategy": "poll"
+  }
+}

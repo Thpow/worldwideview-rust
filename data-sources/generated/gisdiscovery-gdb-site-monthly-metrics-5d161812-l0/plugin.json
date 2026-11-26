@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/a5MzpHUiCyrTacW3/arcgis/rest/services/GISDiscovery_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'site_monthly_metrics' from 'GISDiscovery_gdb'.",
+  "format": "declarative",
+  "id": "arcgis.5d161812ca51.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "GIS Discovery \u2014 site monthly metrics",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5d161812ca514c3682e78a9c04ce8ba4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5d161812ca514c3682e78a9c04ce8ba4",
+    "layerName": "site_monthly_metrics",
+    "license": "see upstream item/service terms",
+    "modified": 1790265082000,
+    "numViews": 5090,
+    "owner": "twehr1986",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/a5MzpHUiCyrTacW3/arcgis/rest/services/GISDiscovery_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

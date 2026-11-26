@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/bdinventaire_voi_surf_aev_wgs84/exports/json?limit=5000"
+  },
+  "description": " Voirie lin\u00e9aire inventori\u00e9e par les agents de la Direction de l'Am\u00e9nagement et de la Gestion de l'Agence des espaces verts (AEV) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_park",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date": "date",
+      "etat_revet": "etat_revet",
+      "ident": "ident",
+      "natur_park": "natur_park",
+      "nom_park": "nom_park",
+      "num_prif": "num_prif",
+      "st_area_sh": "st_area_sh",
+      "type_park": "type_park"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bdinventairevoisurfaevwgs84.081a4b8d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Voirie surface \u00cele-de-France 2019",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bdinventaire_voi_surf_aev_wgs84",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/bdinventaire_voi_surf_aev_wgs84/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

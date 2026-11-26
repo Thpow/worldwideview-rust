@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.data.act.gov.au/api/v3/views/euix-ri7h/query.geojson?accessType=DOWNLOAD"
+  },
+  "description": "This point dataset shows the locations of Bridges in the Australian Capital Territory. These assets are either owned or managed by City Services, City and Environment Directorate (CED). Assets managed and / or owned privately, by other ACT Government Directorates or by the Federal Government may not be included.Attributes include location description, suburb, ownership, maintained by, asset type (Bridge, Culvert), asset sub type (Arch Bridge, Box Culvert, Cable Stayed Bridge, Cantilever Span Bridge, Concrete Slab, Culvert - Combination, Culvert Footbridge, Equestrian Ford, Footbridge, Girder Continuous, Girder Simply Supported, Light Rail Bridge, Pipe Culvert, Road Bridge, Steel Pipe Culvert, Stock Movement Tunnel, Truss Bridge, Vehicle Tunnel), function, materials, lengths, span numbers, ",
+  "format": "declarative",
+  "id": "ckan-open.australia.5b34751099",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "ACTGOV Bridge Assets",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "euix-ri7h",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.data.act.gov.au/api/v3/views/euix-ri7h/query.geojson?accessType=DOWNLOAD",
+    "license": "Other",
+    "modified": "2026-09-30T16:30:41.145064",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "97031478-c3b5-46c1-8f8c-3f30631e39d0",
+    "resourceName": "ACTGOV Bridge Assets",
+    "resourceUrl": "https://www.data.act.gov.au/api/v3/views/euix-ri7h/query.geojson?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

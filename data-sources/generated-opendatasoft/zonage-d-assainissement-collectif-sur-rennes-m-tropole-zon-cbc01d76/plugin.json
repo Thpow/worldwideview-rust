@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/zonage_assainissement/exports/json?limit=5000"
+  },
+  "description": "Cette couche d\u00e9termine sur les 43 communes de Rennes M\u00e9tropole la d\u00e9limitation des secteurs qui seront raccord\u00e9s \u00e0 terme \u00e0 l'assainissement collectif et de ceux qui resteront en assainissement non collectif, en coh\u00e9rence avec le Plan Local d'Urbanisme Intercommunal (PLUi) approuv\u00e9 le 19 d\u00e9cembre 2019 par le Conseil de Rennes M\u00e9tropole.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "gml_id": "gml_id",
+      "id_zonage": "id_zonage",
+      "nom_commune": "nom_commune",
+      "proposition": "proposition",
+      "systeme": "systeme"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zonageassainissement.cbc01d76",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Zonage d'assainissement collectif sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zonage_assainissement",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/zonage_assainissement/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

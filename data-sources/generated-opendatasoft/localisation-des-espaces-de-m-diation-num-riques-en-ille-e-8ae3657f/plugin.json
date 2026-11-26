@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/localisation-des-espaces-de-mediation-numeriques/exports/json?limit=5000"
+  },
+  "description": " Ces donn\u00e9es sont issues d'une cartographie collaborative offrant plusieurs niveaux d\u2019usages : - Pour les diff\u00e9rents acteurs du territoire, une connaissance partag\u00e9e de l\u2019existant et du qui fait quoi en temps r\u00e9el - Pour les pilotes du SDAASP (Sch\u00e9ma D\u00e9partemental de l'A\u00e9m\u00e9lioration et Accessibilit\u00e9 des Services au Public) , une visibilit\u00e9 \u00e0 l\u2019\u00e9chelle du territoire des zones peu ou mal couvertes en terme d\u2019offre de services - Pour les travailleurs sociaux, la possibilit\u00e9 d'orienter un usager vers l\u2019interlocuteur pertinent le plus proche de son domicile. La cartographie est aliment\u00e9e gr\u00e2ce aux partenaires du SDAASP. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomstr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adr": "adr",
+      "cp": "cp",
+      "mail": "mail",
+      "nomstr": "nomstr",
+      "objectid": "objectid",
+      "tel": "tel",
+      "ville": "ville",
+      "web": "web"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.localisationdesespacesdemediationnum.8ae3657f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Localisation des espaces de m\u00e9diation num\u00e9riques en Ille-et-Vilaine",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "localisation-des-espaces-de-mediation-numeriques",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/localisation-des-espaces-de-mediation-numeriques/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.data.act.gov.au/api/v3/views/nptn-pc8r/query.geojson?accessType=DOWNLOAD"
+  },
+  "description": "This point dataset shows the locations of Power Outlets in the Australian Capital Territory. These assets are either owned or managed by City Services, City and Environment Directorate (CED) and Parks and Conservation Service, City and Environment Directorate (CED). Assets managed and / or owned privately, by other ACT Government Directorates or by the Federal Government may not be included.Attributes include location description, suburb, ownership, maintained by, asset sub type (Single Power Outlet, Multiple Power Outlet), material, amperage and voltage.These assets are captured and maintained in the asset database through the works as executed (WAE) handover process or field audits.For additional information, please see the relevant municipal infrastructure standard (https://www.cityserv",
+  "format": "declarative",
+  "id": "ckan-open.australia.26fba96c75",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "ACTGOV Power Outlet Assets",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "nptn-pc8r",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.data.act.gov.au/api/v3/views/nptn-pc8r/query.geojson?accessType=DOWNLOAD",
+    "license": "notspecified",
+    "modified": "2026-09-30T16:40:06.058744",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "17b249be-fd29-4d62-975f-e03058f720fc",
+    "resourceName": "ACTGOV Power Outlet Assets",
+    "resourceUrl": "https://www.data.act.gov.au/api/v3/views/nptn-pc8r/query.geojson?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

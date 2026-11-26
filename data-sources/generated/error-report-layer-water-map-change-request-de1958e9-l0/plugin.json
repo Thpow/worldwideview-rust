@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/mjEvhc9AE3ceAXtG/arcgis/rest/services/Error_Report_Layer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Map Change Request' from 'Error Report Layer'. Enables field crews to log discrepancies between water utility asset maps and what they see in the field.",
+  "format": "declarative",
+  "id": "arcgis.de1958e98f4c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Error Report Layer \u2014 Water Map Change Request",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "de1958e98f4c4b9bbad1b71009422f20",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=de1958e98f4c4b9bbad1b71009422f20",
+    "layerName": "Water Map Change Request",
+    "license": "see upstream item/service terms",
+    "modified": 1711548789000,
+    "numViews": 12446,
+    "owner": "AmberKingsley",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/mjEvhc9AE3ceAXtG/arcgis/rest/services/Error_Report_Layer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

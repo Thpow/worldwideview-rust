@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services4.arcgis.com/wyNGOB7qusRtCAPP/arcgis/rest/services/Stolen_Volcanoes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Stolen_Volcanoes' from 'Stolen_Volcanoes'. Feature layer generated from Find Existing Locations",
+  "format": "declarative",
+  "id": "arcgis.d8ec790b3439.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Stolen Volcanoes",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d8ec790b34394294822f9b0410320c03",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d8ec790b34394294822f9b0410320c03",
+    "layerName": "Stolen_Volcanoes",
+    "license": "see upstream item/service terms",
+    "modified": 1558032448000,
+    "numViews": 15432,
+    "owner": "jtsmolinski_ga",
+    "packageVersion": 1,
+    "serviceUrl": "https://services4.arcgis.com/wyNGOB7qusRtCAPP/arcgis/rest/services/Stolen_Volcanoes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

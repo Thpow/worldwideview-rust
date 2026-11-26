@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.canada.ca/data/api/action/datastore_search?resource_id=a691dd5d-c3e4-4ab5-b23c-2c190f83a697&limit=5000"
+  },
+  "description": "Dataset in support of Bayesian removal models to estimate the change in efficiency of various hunting methods with deer density based on a power function. Hunting methods assessed included bait station hunting, boat hunting, aerial hunting and dog-based ground hunting and were adaptively combined throughout operations. Coding on GitHub used to analyze the data is only available in English.",
+  "format": "declarative",
+  "id": "ckan-open.canada.35d368c1d2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Dataset \u2014 Relative efficiency of hunting methods during an incomplete Sitka black-tailed deer",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "f41943b1-fbd7-47ec-8311-d6a0ab379d25",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://open.canada.ca/data/dataset/f41943b1-fbd7-47ec-8311-d6a0ab379d25/resource/a691dd5d-c3e4-4ab5-b23c-2c190f83a697/download/encounters.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2023-12-07T19:06:02.672375",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "a691dd5d-c3e4-4ab5-b23c-2c190f83a697",
+    "resourceName": "encounters",
+    "resourceUrl": "https://open.canada.ca/data/dataset/f41943b1-fbd7-47ec-8311-d6a0ab379d25/resource/a691dd5d-c3e4-4ab5-b23c-2c190f83a697/download/encounters.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

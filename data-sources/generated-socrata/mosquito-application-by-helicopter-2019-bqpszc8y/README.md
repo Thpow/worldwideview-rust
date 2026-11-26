@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.edmonton.ca/d/bqps-zc8y
 - Portal domain: `data.edmonton.ca`
 - Resource ID: `bqps-zc8y`
-- Discovery term: `satellite`
+- Discovery term: `mosquito`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

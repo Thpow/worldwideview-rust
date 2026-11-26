@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/fjst9C4kBtvXuiLQ/arcgis/rest/services/Airports/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DC_Airports' from 'Airports'. The purpose of this layer is to display public and private airplane runways within Douglas County, WA.",
+  "format": "declarative",
+  "id": "arcgis.d5a6b1fe15f1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "DC Airports",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d5a6b1fe15f1494599167cd7b8972aad",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d5a6b1fe15f1494599167cd7b8972aad",
+    "layerName": "DC_Airports",
+    "license": "see upstream item/service terms",
+    "modified": 1782179679000,
+    "numViews": 19174,
+    "owner": "tlarsen_DouglasWA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/fjst9C4kBtvXuiLQ/arcgis/rest/services/Airports/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

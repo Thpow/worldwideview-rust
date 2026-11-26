@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.cer-rec.gc.ca/ouvert/incident/donnees-incidents-pipelines.csv"
+  },
+  "description": "The Canada Energy Regulator provides data on incidents at CER-regulated pipelines and facilities, as defined by the Onshore Pipeline Regulations and Processing Plant regulations. Data is updated quarterly. The data provided below, from 2008 to current, is what is used in the visualization tool on the Canada Energy Regulator's website. The source code for the visualization tool is also available.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.c32b0580c9",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Incidents At CER-Regulated Pipelines And Facilities \u2014 Pipeline Incidents (canada)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "fd17f08f-f14d-433f-91df-c90a34e1e9a6",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.cer-rec.gc.ca/ouvert/incident/donnees-incidents-pipelines.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2017-11-28T20:30:15.111586",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "7ef3c4fd-d8af-4720-ae37-74379c6b503e",
+    "resourceName": "Pipeline Incidents",
+    "resourceUrl": "https://www.cer-rec.gc.ca/ouvert/incident/donnees-incidents-pipelines.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

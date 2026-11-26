@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=fa176114-e9ef-4f57-ab81-30d7dd1ceaee&limit=5000"
+  },
+  "description": "Ground storey vegetation species cover data (species x percent cover) collected as part of the Commonwealth Environmental Water Holder (CEWH) Flow-MER program in the Murray-Darling Basin. The CEWH\u2019s Flow-MER program examines the contribution of Commonwealth environmental water to the environmental objectives of the Basin Plan 2012 (Basin Plan) and is assisting the CEWH to demonstrate environmental outcomes and adaptively manage the water holdings. Monitoring and evaluation is focused in seven Selected Areas: the Junction of the Warrego and Darling rivers, Gwydir river system, Lachlan river system, Murrumbidgee river system, Edward/Kolety-Wakool river system, Goulburn River and Lower Murray River. This Flow-MER data set includes and extends the long-term data collected at the same sites dur",
+  "format": "declarative",
+  "id": "ckan-open.australia.f597cad0c4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Flow-MER Vegetation Species Abundance",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "flow-mer-vegetation-species-abundance",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/2d490103-2607-4ffb-8426-1fac84f3e8e8/resource/fa176114-e9ef-4f57-ab81-30d7dd1ceaee/download/flow-mer_vegetation_species_abundance_2014-2023.csv",
+    "license": "Creative Commons Attribution Share Alike 4.0 International",
+    "modified": "2024-10-04T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "fa176114-e9ef-4f57-ab81-30d7dd1ceaee",
+    "resourceName": "Vegetation Species Abundance 2014-2023.csv",
+    "resourceUrl": "https://data.gov.au/data/dataset/2d490103-2607-4ffb-8426-1fac84f3e8e8/resource/fa176114-e9ef-4f57-ab81-30d7dd1ceaee/download/flow-mer_vegetation_species_abundance_2014-2023.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

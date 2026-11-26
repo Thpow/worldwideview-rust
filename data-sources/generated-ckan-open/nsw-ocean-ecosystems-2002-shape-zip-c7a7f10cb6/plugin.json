@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoserver.imas.utas.edu.au/geoserver/seamap/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=SeamapAus_NSW_ocean_ecosystems_2002&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "An environmental classification developed in conjunction with the NSW Marine Parks Authority Research Committee. For more information see: Breen D.A. and R.P. Avery. (2002). Broad-scale biodiversity assessment of the Manning Shelf marine bioregion. Draft final report for the NSW Marine Parks Authority. Copies of the report may be borrowed from the library: Environment Australia, GPO Box 787, Canberra ACT 2601 Australia. This coverage is intended for used in regional level marine conservation assessment. It was prepared using very low cost techniques (ie. unrectified API) and should not be relied upon for navigation purposes. This record describes the environmental classification of the four ocean ocean ecosystems classified by depth. The full study also describes classes for each of the fi",
+  "format": "declarative",
+  "id": "ckan-open.australia.c7a7f10cb6",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "NSW Ocean Ecosystems 2002 \u2014 Shape-zip",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "nsw-ocean-ecosystems-20023",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoserver.imas.utas.edu.au/geoserver/seamap/wfs?version=1.0.0&request=GetFeature&typeName=SeamapAus_NSW_ocean_ecosystems_2002&outputFormat=SHAPE-ZIP",
+    "license": "notspecified",
+    "modified": "2026-09-18T23:57:16.776952",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "256f84ac-527d-46db-be74-6f5660c1be8c",
+    "resourceName": "SHAPE-ZIP",
+    "resourceUrl": "https://geoserver.imas.utas.edu.au/geoserver/seamap/wfs?version=1.0.0&request=GetFeature&typeName=SeamapAus_NSW_ocean_ecosystems_2002&outputFormat=SHAPE-ZIP",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "SeamapAus_NSW_ocean_ecosystems_2002",
+    "wfsVersion": "2.0.0"
+  }
+}

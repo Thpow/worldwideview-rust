@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/Sxi4gbfYsgxpuujE/arcgis/rest/services/Buildings_19_Nov_25/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'buildings_new' from 'Buildings_19 Nov 25'. This entity is supported by policy directives and/or indirect drivers (DoDI 8130.01, DoDI 4165.14, DoDI 6055.17, DoDD 3020.45, DoD 6055.09-M, DoDM 4715.20, UFC 2-100-02) in these functional area categories: Real Property, Emergency Response, DCIP, DDESB. The CIP will include a geospatial feature representing each DoD real Property asset as required",
+  "format": "declarative",
+  "id": "arcgis.5bb24b44f142.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "Buildings 19 Nov 25 \u2014 buildings new",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5bb24b44f142411abdd79f42b7135702",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5bb24b44f142411abdd79f42b7135702",
+    "layerName": "buildings_new",
+    "license": "see upstream item/service terms",
+    "modified": 1763596537000,
+    "numViews": 24709,
+    "owner": "therobinnorman",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/Sxi4gbfYsgxpuujE/arcgis/rest/services/Buildings_19_Nov_25/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

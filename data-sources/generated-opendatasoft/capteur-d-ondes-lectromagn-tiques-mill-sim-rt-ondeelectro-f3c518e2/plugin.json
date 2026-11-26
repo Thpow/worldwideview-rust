@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/rt_ondeelectro_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Le jeu de donn\u00e9es fournit les mesures r\u00e9alis\u00e9es par l\u2019 observatoire des ondes m\u00e9tropolitain. Cet observatoire des ondes consiste en une trentaine de capteurs install\u00e9s dans les communes de notre territoire qui mesurent l\u2019exposition aux ondes. La bande des fr\u00e9quences mesur\u00e9es est tr\u00e8s large puisqu\u2019elle part de la bande FM (80 MHz) jusqu\u2019aux fr\u00e9quences les plus \u00e9lev\u00e9es du Wifi (6 GHz). Les ondes \u00e9mises par les antennes FM, TV, PMR (professional mobile radio), t\u00e9l\u00e9phonie mobile (2G, 3G, 4G, 5G), Wifi, radioamateur, Bluetooth, micro-ondes, \u2026 sont ainsi prises en compte dans les mesures effectu\u00e9es. Les capteurs sont install\u00e9s \u00e0 quelques m\u00e8tres de hauteur, la plupart du temps sur des lampadaires. Ce sont les communes qui choisissent les emplacements. Ils p\u00e8sent environ 1 Kg,",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "etat": "etat",
+      "gid": "gid",
+      "ident": "ident",
+      "mdate": "mdate",
+      "mesure": "mesure",
+      "nom": "nom",
+      "urlimage": "urlimage"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.rtondeelectrop.f3c518e2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Capteur d'ondes \u00e9lectromagn\u00e9tiques - mill\u00e9sim\u00e9",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "rt_ondeelectro_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/rt_ondeelectro_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

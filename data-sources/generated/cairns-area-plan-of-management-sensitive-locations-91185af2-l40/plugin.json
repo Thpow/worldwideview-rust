@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/8gXWSCxaJlFIfiTr/arcgis/rest/services/Cairns_Area_Plan_of_Management_20/FeatureServer/40/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sensitive Locations' from 'Cairns Area Plan of Management '. A layer containing the Cairns Area Plan of Management (CAPOM) datasets, including boundary, sectors, sensitive locations, level of use at locations, reef anchorages, and bad weather anchorages for large vessels.",
+  "format": "declarative",
+  "id": "arcgis.91185af2bf51.l40",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Cairns Area Plan of Management \u2014 Sensitive Locations",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "91185af2bf514319990d4f70c1896373",
+    "arcgisLayerId": 40,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=91185af2bf514319990d4f70c1896373",
+    "layerName": "Sensitive Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1792109762000,
+    "numViews": 10040,
+    "owner": "gbrmpa_open_data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/8gXWSCxaJlFIfiTr/arcgis/rest/services/Cairns_Area_Plan_of_Management_20/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

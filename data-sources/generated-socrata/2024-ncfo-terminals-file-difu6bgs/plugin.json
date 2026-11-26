@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.bts.gov/resource/difu-6bgs.json?$limit=5000"
+  },
+  "description": "This is information about ferry terminals that are included in the 2024 NCFO dataset.  New for this year, the terminals file is presented as a single entry per terminal. In the case where multiple operators use a terminal and their answers disagree, the answers have been combined. see Methodology for information.",
+  "format": "declarative",
+  "id": "socrata.difu6bgs.07ec3134",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "socrata-open-data"
+  ],
+  "name": "2024 NCFO Terminals File",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "waterway",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.bts.gov/d/difu-6bgs",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "difu-6bgs",
+    "sourceDomain": "data.bts.gov",
+    "updateStrategy": "poll"
+  }
+}

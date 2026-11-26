@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/annuaire-de-leducation/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9es sur les \u00e9tablissements publics et priv\u00e9s ouverts situ\u00e9s en \u00cele-de-France. Le jeu de donn\u00e9es couvre le premier degr\u00e9, le second degr\u00e9, les \u00e9tablissements m\u00e9dico-sociaux, les Centre d'Information et d'Orientation ainsi que les \u00e9tablissements administratifs. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_etablissement",
+    "latitude": "position.lat",
+    "longitude": "position.lon",
+    "properties": {
+      "adresse_1": "adresse_1",
+      "adresse_2": "adresse_2",
+      "adresse_3": "adresse_3",
+      "code_postal": "code_postal",
+      "identifiant_de_l_etablissement": "identifiant_de_l_etablissement",
+      "nom_etablissement": "nom_etablissement",
+      "statut_public_prive": "statut_public_prive",
+      "type_etablissement": "type_etablissement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.annuairedeleducation.41a74cc7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Annuaire de l'\u00e9ducation",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "annuaire-de-leducation",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/annuaire-de-leducation/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

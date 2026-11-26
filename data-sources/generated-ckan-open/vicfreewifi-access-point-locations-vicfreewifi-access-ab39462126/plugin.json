@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/dataset/2f2b954a-ee69-493e-8071-0754d01fd11f/resource/1922597e-c989-4ebd-bec9-afcc284e5b2c/download/vicfreewifi20ap20map20data2020170724.csv"
+  },
+  "description": "VicFreeWiFi, is Victoria's free Public WiFi pilot. Free public WiFi is available in central Melbourne and Melbourne CBD train stations, and in central Ballarat and central Bendigo. The VicFreeWiFi pilot is managed and maintained by telecommunications company TPG and allows for up to 250 MB per device, per day and does not require personal information or feature pop-up advertising.",
+  "fieldMapping": {
+    "id": "id",
+    "label": "Name",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.ab39462126",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "VicFreeWiFi Access Point locations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "vicfreewifi-access-point-locations",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://discover.data.vic.gov.au/dataset/2f2b954a-ee69-493e-8071-0754d01fd11f/resource/1922597e-c989-4ebd-bec9-afcc284e5b2c/download/vicfreewifi20ap20map20data2020170724.csv",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2019-04-25T12:52:19.803232",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "1922597e-c989-4ebd-bec9-afcc284e5b2c",
+    "resourceName": "VicFreeWiFi Access Point locations",
+    "resourceUrl": "https://discover.data.vic.gov.au/dataset/2f2b954a-ee69-493e-8071-0754d01fd11f/resource/1922597e-c989-4ebd-bec9-afcc284e5b2c/download/vicfreewifi20ap20map20data2020170724.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

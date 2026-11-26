@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/tache_urbaine/exports/json?limit=5000"
+  },
+  "description": "Cette couche contient la tache urbaine sur le territoire de Rennes M\u00e9tropole. Il s'agit d'une couche de polygones permettant d'identifier et de qualifier les surfaces urbanis\u00e9es. Elle a \u00e9t\u00e9 g\u00e9r\u00e9e jusqu'en 2024 par l'Agence d'Urbanisme et de D\u00e9veloppement Intercommunal de l'Agglom\u00e9ration Rennaise (Audiar). Liste des champs contenus : nom_com : Nom de la commune insee : Code INSEE de la commune epci : Nom de l\u2019EPCI typotu : Code li\u00e9 \u00e0 l\u2019affectation de la zone (1=Habitat, 2=Activit\u00e9s, 3=\u00c9quipements, 4= Espaces Verts) txttu : Affectation de la zone annee_tu : Ann\u00e9e de l\u2019urbanisation de la zone surf_ha : Surface en hectares de la zone Plus d'information sur le document descriptif fourni par l'Audiar. Cette couche a fait l'objet d'une mise \u00e0 jour par Rennes M\u00e9tropole en 2024 afin d'\u00eatre compl\u00e9t\u00e9",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_com",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee_tu": "annee_tu",
+      "epci": "epci",
+      "gml_id": "gml_id",
+      "insee": "insee",
+      "nom_com": "nom_com",
+      "objectid": "objectid",
+      "txttu": "txttu",
+      "typotu": "typotu"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tacheurbaine.b7e94799",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Couche des surfaces urbanis\u00e9es (tache urbaine) sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "tache_urbaine",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/tache_urbaine/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

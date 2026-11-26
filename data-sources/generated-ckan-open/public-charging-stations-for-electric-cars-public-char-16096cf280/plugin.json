@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://donnees.montreal.ca/dataset/c999d1a9-8333-4871-9226-7d3a53f490a6/resource/98ef3ed6-56ca-4d5e-a213-fd72066b18b5/download/bornes-recharge-publiques.csv"
+  },
+  "description": "Location of public charging stations for electric vehicles. This information can also be viewed on the [interactive map of the Electric Circuit] (https://lecircuitelectrique.com/fr/trouver-une-borne/).**This third party metadata element was translated using an automated translation tool (Amazon Translate).**",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.16096cf280",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Public charging stations for electric cars \u2014 Public charging stations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "c999d1a9-8333-4871-9226-7d3a53f490a6",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://donnees.montreal.ca/dataset/c999d1a9-8333-4871-9226-7d3a53f490a6/resource/98ef3ed6-56ca-4d5e-a213-fd72066b18b5/download/bornes-recharge-publiques.csv",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-09-02T17:35:20.386030",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "daba1443-da7d-4ed0-9a97-ec406196b850",
+    "resourceName": "Public charging stations",
+    "resourceUrl": "https://donnees.montreal.ca/dataset/c999d1a9-8333-4871-9226-7d3a53f490a6/resource/98ef3ed6-56ca-4d5e-a213-fd72066b18b5/download/bornes-recharge-publiques.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/dataset/5bc02db6-8c70-49a4-a3c1-9a5b1837844c/resource/ba26968c-08ad-44ed-8ed8-16356ac17b7f/download/flow-mer_fish_larvae_2014_2023.csv"
+  },
+  "description": "Fish larvae counts from light traps and drift nets collected as part of the Commonwealth Environmental Water Office's (CEWO) Flow-MER program in the Murray-Darling Basin. Spawning of both native and introduced species was measured by collecting eggs and fish larvae using drift nets and light traps during the known spawning period at five Selected Areas (Edward/Kolety\u2013Wakool River System, Goulburn River, Lachlan River System, Lower Murray River, Murrumbidgee River). Bongo tow nets, rather than drift nets, were used to sample pelagic fish in the Lower Murray River due to very slow flow velocities. The CEWO\u2019s Flow-MER program examines the contribution of Commonwealth environmental water to the environmental objectives of the Basin Plan 2012 (Basin Plan) and is assisting the CEWO to demonstrat",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.bde1cc7c7c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Flow-MER Fish Larvae",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "flow-mer-fish-larvae",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/5bc02db6-8c70-49a4-a3c1-9a5b1837844c/resource/ba26968c-08ad-44ed-8ed8-16356ac17b7f/download/flow-mer_fish_larvae_2014_2023.csv",
+    "license": "Creative Commons Attribution Share Alike 4.0 International",
+    "modified": "2024-10-04T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "ba26968c-08ad-44ed-8ed8-16356ac17b7f",
+    "resourceName": "Flow-MER Fish Larvae 2014-2023",
+    "resourceUrl": "https://data.gov.au/data/dataset/5bc02db6-8c70-49a4-a3c1-9a5b1837844c/resource/ba26968c-08ad-44ed-8ed8-16356ac17b7f/download/flow-mer_fish_larvae_2014_2023.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/ZOdjAzAQ2B0f85zi/arcgis/rest/services/WBDHU12mod_pmp_v0/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WBDHU12mod_pmp_v0' from 'Kansas HUC-12 Probable Maximum Precipitation (PMP)'. This dataset contains all 3,080 of the 12-digit hydrologic unit code (HUC-12) drainage units covering Kansas in the statewide USGS National Hydrography Dataset (NHD) watershed boundary layer (the extent of which is defined by the HUC-8 regions that intersect Kansas). Each polygon is attributed with probable maximum precipitation (PMP) values from 9",
+  "format": "declarative",
+  "id": "arcgis.88a19fcf007a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Kansas HUC-12 Probable Maximum Precipitation (PMP) \u2014 WBDHU12mod pmp",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "88a19fcf007a4eabbed5518b32f7919d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=88a19fcf007a4eabbed5518b32f7919d",
+    "layerName": "WBDHU12mod_pmp_v0",
+    "license": "see upstream item/service terms",
+    "modified": 1682531975000,
+    "numViews": 24091,
+    "owner": "jkastens_KU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/ZOdjAzAQ2B0f85zi/arcgis/rest/services/WBDHU12mod_pmp_v0/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

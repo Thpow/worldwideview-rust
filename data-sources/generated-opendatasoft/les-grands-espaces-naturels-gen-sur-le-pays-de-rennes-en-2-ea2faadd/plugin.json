@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/grands_espaces_naturels_pdr_2016/exports/json?limit=5000"
+  },
+  "description": "L\u2019inventaire des Milieux Naturels d\u2019Int\u00e9r\u00eat Ecologique (MNIE) a \u00e9t\u00e9 lanc\u00e9 sous l\u2019impulsion des \u00e9lus du District de Rennes d\u00e8s les ann\u00e9es 1990. Cette d\u00e9marche volontaire des \u00e9lus pour am\u00e9liorer la prise en compte de la biodiversit\u00e9 \u00e0 l\u2019\u00e9chelle de leur territoire a permis d\u2019enrichir de mani\u00e8re notable la connaissance et la r\u00e9partition des milieux naturels du territoire. Les \u00e9lus du SCoT ont d\u00e9cid\u00e9 d\u2019\u00e9largir cet inventaire \u00e0 l\u2019ensemble du territoire du Pays de Rennes. Le SCoT a \u00e9tabli une protection stricte de ces milieux. Depuis son approbation en d\u00e9cembre 2007, ils sont devenus r\u00e9glementairement inconstructibles. Un document unique \u00ab l\u2019Atlas des MNIE du Pays de Rennes \u00bb localise l\u2019ensemble des sites identifi\u00e9s sur le territoire du Pays de Rennes. Le Syndicat mixte du SCoT est d\u00e9sormais la s",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_gen",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "aire_geo": "aire_geo",
+      "code_gen": "code_gen",
+      "commune": "commune",
+      "gml_id": "gml_id",
+      "insee": "insee",
+      "interet": "interet",
+      "nom_gen": "nom_gen",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.grandsespacesnaturelspdr2016.ea2faadd",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Les Grands Espaces Naturels (GEN) sur le Pays de Rennes en 2016",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "grands_espaces_naturels_pdr_2016",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/grands_espaces_naturels_pdr_2016/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

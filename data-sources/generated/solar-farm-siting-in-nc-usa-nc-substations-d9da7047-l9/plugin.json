@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/Final_Part_1__Potential_Sites_for_Solar_Farm_Installation_in_NC_WFL1/FeatureServer/9/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NC_Substations' from 'Solar Farm Siting in NC, USA'. This map presents 157 potential locations for solar farm installation in North Carolina based on land qualifications.",
+  "format": "declarative",
+  "id": "arcgis.d9da7047e43d.l9",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Solar Farm Siting in NC, USA \u2014 NC Substations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d9da7047e43d44e38b5b80a0b7041f8f",
+    "arcgisLayerId": 9,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d9da7047e43d44e38b5b80a0b7041f8f",
+    "layerName": "NC_Substations",
+    "license": "see upstream item/service terms",
+    "modified": 1684255063000,
+    "numViews": 7435,
+    "owner": "knfontan_NCSU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/Final_Part_1__Potential_Sites_for_Solar_Farm_Installation_in_NC_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

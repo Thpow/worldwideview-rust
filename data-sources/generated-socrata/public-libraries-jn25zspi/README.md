@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.edmonton.ca/d/jn25-zspi
 - Portal domain: `data.edmonton.ca`
 - Resource ID: `jn25-zspi`
-- Discovery term: `public wifi`
+- Discovery term: `library`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

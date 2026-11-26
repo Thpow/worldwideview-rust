@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.canada.ca/data/api/action/datastore_search?resource_id=76b9fa58-b0f9-423a-95e0-244eb176e944&limit=5000"
+  },
+  "description": "Blister rust (Cronartium ribicola) is an introduced pathogen affecting whitebark pine (Pinus albicaulis) and limber pine (Pinus flexilis). Whitebark pine is an endangered species protected under the Federal Species at Risk Act (SARA) and Limber pine is designated as an endangered species by the Committee on the Status of Endangered Wildlife in Canada (COSEWIC). Infection and mortality rates of these species are increasing across their northern range. Every five years, data are collected from permanently marked plots to monitor infection levels across all mountain national parks and at various sites across provinces. Survey data are collected yearly to quantify infection in Jasper National Park to inform management action. Limber pine is not found in Jasper National Park. ",
+  "format": "declarative",
+  "id": "ckan-open.canada.99617b4a95",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Blister rust infection - Jasper",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "a417fe76-98f2-4f38-809b-3e466b6daf79",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://open.canada.ca/data/dataset/a417fe76-98f2-4f38-809b-3e466b6daf79/resource/76b9fa58-b0f9-423a-95e0-244eb176e944/download/jasper_np_forest_blister_rust_infection_2003-2009_data.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2024-05-08T18:41:27.866498",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "76b9fa58-b0f9-423a-95e0-244eb176e944",
+    "resourceName": "Blister rust infection - Jasper",
+    "resourceUrl": "https://open.canada.ca/data/dataset/a417fe76-98f2-4f38-809b-3e466b6daf79/resource/76b9fa58-b0f9-423a-95e0-244eb176e944/download/jasper_np_forest_blister_rust_infection_2003-2009_data.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/rqsYvPKZmvSrSWbw/arcgis/rest/services/CPW_OilandGas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CPW - Proposed Restricted Habitats' from 'CPW_OilandGas'. CPW layers for oil and gas team",
+  "format": "declarative",
+  "id": "arcgis.28be757c0dbb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "CPW OilandGas \u2014 CPW - Proposed Restricted Habitats",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "28be757c0dbb4b97ac7a98117686d78a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=28be757c0dbb4b97ac7a98117686d78a",
+    "layerName": "CPW - Proposed Restricted Habitats",
+    "license": "see upstream item/service terms",
+    "modified": 1605655814000,
+    "numViews": 9075,
+    "owner": "martinwi",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/rqsYvPKZmvSrSWbw/arcgis/rest/services/CPW_OilandGas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

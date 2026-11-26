@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Qu4yM4JJvNoC2GKw/arcgis/rest/services/POI_Severe_Weather_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Point layer' from 'POI Severe Weather Public'.",
+  "format": "declarative",
+  "id": "arcgis.3dd0883cb330.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "POI Severe Weather Public \u2014 Point layer",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3dd0883cb33042d49d925781f9a927f4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3dd0883cb33042d49d925781f9a927f4",
+    "layerName": "Point layer",
+    "license": "see upstream item/service terms",
+    "modified": 1550969206000,
+    "numViews": 7060,
+    "owner": "swhaley",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Qu4yM4JJvNoC2GKw/arcgis/rest/services/POI_Severe_Weather_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

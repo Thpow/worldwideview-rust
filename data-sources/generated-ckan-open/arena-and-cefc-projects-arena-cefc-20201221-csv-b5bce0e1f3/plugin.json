@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=3ebed5b0-2e88-4d7d-8a40-ca2055a05ac2&limit=5000"
+  },
+  "description": "Map showing the location of Australian Renewable Energy Agency (ARENA) and Clean Energy Finance Corporation (CEFC) projects across Australia. Data can be downloaded as a csv file or zipped ESRI shapefile",
+  "format": "declarative",
+  "id": "ckan-open.australia.b5bce0e1f3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "ARENA and CEFC projects",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "arena-and-cefc-projects",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/9bac2ca8-94f7-47aa-93aa-e9315f683237/resource/3ebed5b0-2e88-4d7d-8a40-ca2055a05ac2/download/arena_cefc_20201221.csv",
+    "license": "Creative Commons Attribution 2.5 Australia",
+    "modified": "2020-12-21T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "3ebed5b0-2e88-4d7d-8a40-ca2055a05ac2",
+    "resourceName": "arena_cefc_20201221.csv",
+    "resourceUrl": "https://data.gov.au/data/dataset/9bac2ca8-94f7-47aa-93aa-e9315f683237/resource/3ebed5b0-2e88-4d7d-8a40-ca2055a05ac2/download/arena_cefc_20201221.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/ppri-eurometrostras-cotes-piezo/exports/json?limit=5000"
+  },
+  "description": " Cotes Pi\u00e9zom\u00e9triques du Plan de Pr\u00e9vention des Risques d\u2019inondation (PPRi) de l'Eurom\u00e9tropole de Strasbourg approuv\u00e9 le 20 avril 218. La modification n\u00b01 du PPRi de l'EMS sur les communes de Blaesheim, de Fegersheim, de Geispolsheim et de Lipsheim a \u00e9t\u00e9 prescrite par arr\u00eat\u00e9 pr\u00e9fectoral du 16 septembre 2024 et a \u00e9t\u00e9 approuv\u00e9e par arr\u00eat\u00e9 pr\u00e9fectoral du 5 septembre 2025 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "cote_piezo",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cote_piezo": "cote_piezo"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pprieurometrostrascotespiezo.acf79f64",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "opendatasoft"
+  ],
+  "name": "PPRi Eurom\u00e9tropole de Strasbourg \u2013 Cotes pi\u00e9zom\u00e9triques",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ppri-eurometrostras-cotes-piezo",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/ppri-eurometrostras-cotes-piezo/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/tal_airesjeux/exports/json?limit=5000"
+  },
+  "description": " En 2018, la mairie a d\u00e9cid\u00e9 un plan g\u00e9n\u00e9ral de renouvellement de ses aires de jeux. Au programme : extension, remplacement et valorisation avec des mat\u00e9riaux choisis pour leur faible impact sur l\u2019environnement et les personnes. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "description": "description",
+      "gx_media_links": "gx_media_links",
+      "name": "name",
+      "stylehash": "stylehash",
+      "stylemaphash": "stylemaphash",
+      "styleurl": "styleurl",
+      "umap_options": "umap_options"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.talairesjeux.802758e7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Aires de jeux talen\u00e7aises",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "tal_airesjeux",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/tal_airesjeux/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

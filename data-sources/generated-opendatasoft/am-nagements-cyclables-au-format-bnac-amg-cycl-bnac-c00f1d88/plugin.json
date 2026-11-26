@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/amg_cycl_bnac/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9es issues du filaire de voie de l'Eurom\u00e9tropole de Strasbourg structur\u00e9es dans un sch\u00e9ma permettant de mod\u00e9liser et d\u00e9finir les am\u00e9nagements cyclables sur le territoire national : la Base Nationale des Am\u00e9nagements Cyclables (BNAC). Les traitements sont bas\u00e9s sur un fichier json de r\u00e9f\u00e9rence et un guide de num\u00e9risation. Ces documents sont accessibles via les \"Liens utiles\" ci-apr\u00e8s. Au final, tr\u00e8s peu d'informations sont obligatoires m\u00eame si toutes doivent figurer dans la structure, m\u00eame non compl\u00e9t\u00e9es. Par ailleurs, des \u00e9change sont en cours sur des aspects techniques concernant les diff\u00e9rences entre documents de r\u00e9f\u00e9rence. Ces donn\u00e9es sont moissonn\u00e9es par data.gouv.fr. Liens utiles : Documentation sur les am\u00e9nagements cyclables Sch\u00e9ma de la BNAC Sch\u00e9ma BNAC au format json Guide de ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_loc",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "acces_ame": "acces_ame",
+      "d_service": "d_service",
+      "id_local": "id_local",
+      "id_osm": "id_osm",
+      "nom_loc": "nom_loc",
+      "num_iti": "num_iti",
+      "reseau_loc": "reseau_loc",
+      "trafic_vit": "trafic_vit"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.amgcyclbnac.c00f1d88",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Am\u00e9nagements cyclables au format BNAC",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "amg_cycl_bnac",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/amg_cycl_bnac/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

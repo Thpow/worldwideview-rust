@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datahub.austintexas.gov/resource/22a8-x3u6.json?$limit=5000"
+  },
+  "description": "This dataset represents wetland CEFs identified during the development review process since 1995. Prior to 1995, data is either unavailable or lost.Wetland CEFs were digitized from construction plans, environmental assessments, and City of Austin staff field observations. Features were digitized into a versioned SDE database in ArcMap. Wetland delineation may be determined through a process of negotiation with land development interests and generally reflect the most protective arrangement that could be obtained. Additionally, \u201cfringe wetlands\u201d were drawn using a standard 2\u2019 width on either side of a waterway.",
+  "format": "declarative",
+  "id": "socrata.22a8x3u6.5fcce9b9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Wetland",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "wetland",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.austintexas.gov/d/22a8-x3u6",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "22a8-x3u6",
+    "sourceDomain": "datahub.austintexas.gov",
+    "updateStrategy": "poll"
+  }
+}

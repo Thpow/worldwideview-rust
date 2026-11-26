@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/FjPcSmEFuDYlIdKC/arcgis/rest/services/Chanels_Basins_and_Anchorages/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Channels, Basins, and Anchorages' from 'Channels, Basins, and Anchorages'. Channels, Basins, and Anchorages is 1:20,000-scale data. It depicts the location of federal and non-federal channels, basins, and anchorages areas.",
+  "format": "declarative",
+  "id": "arcgis.6b4c8b0fe9cc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Channels, Basins, and Anchorages",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6b4c8b0fe9cc4912b0c230ae67336d20",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6b4c8b0fe9cc4912b0c230ae67336d20",
+    "layerName": "Channels, Basins, and Anchorages",
+    "license": "see upstream item/service terms",
+    "modified": 1688410161000,
+    "numViews": 12054,
+    "owner": "deepgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/FjPcSmEFuDYlIdKC/arcgis/rest/services/Chanels_Basins_and_Anchorages/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

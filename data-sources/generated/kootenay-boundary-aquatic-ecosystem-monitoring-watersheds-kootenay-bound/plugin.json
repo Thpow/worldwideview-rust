@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/Kootenay_Boundary_Regional_Watershed_Drought/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Kootenay_Boundary_Watershed_Watch' from 'Kootenay Boundary Aquatic Ecosystem Monitoring Watersheds'. Regional Watershed Drought Levels. Local water restriction stages may not match provincial drought levels for a given area. Water restrictions implemented by water suppliers are based on variable local drought conditions and available local storage. Provincial drought levels apply generally across large areas and may not reflect local stream or aqu",
+  "format": "declarative",
+  "id": "arcgis.b81b23411d11.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Kootenay Boundary Aquatic Ecosystem Monitoring Watersheds \u2014 Kootenay Boundary Watershed Watch",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b81b23411d114721a0d1b7990dfa2d46",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b81b23411d114721a0d1b7990dfa2d46",
+    "layerName": "Kootenay_Boundary_Watershed_Watch",
+    "license": "see upstream item/service terms",
+    "modified": 1750281654000,
+    "numViews": 16652,
+    "owner": "EM.Drought",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/Kootenay_Boundary_Regional_Watershed_Drought/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

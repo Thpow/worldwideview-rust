@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.norfolk.gov/resource/x3iy-p3xt.json?$limit=5000"
+  },
+  "description": "Bike and pedestrian counters have been installed at six locations along the Elizabeth River Trail and at 15 locations along Norfolk\u2019s existing bike lanes to accurately track pedestrian and cyclist use along the trail and bike network. This counter system combines the passive infrared sensor to count pedestrians on the adjacent sidewalk and an inductive loop sensor to detect bicycles in existing bike lanes. This dataset comprises data from two types of counters \u2013 Eco-Counter and Roadsys. The Eco-Counter data begins in April 2019 and is updated quarterly. The Roadsys data begins in April 2021 and is updated quarterly.",
+  "format": "declarative",
+  "id": "socrata.x3iyp3xt.07fa016a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Bike and Pedestrian Trip Counts",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "trail",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.norfolk.gov/d/x3iy-p3xt",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "x3iy-p3xt",
+    "sourceDomain": "data.norfolk.gov",
+    "updateStrategy": "poll"
+  }
+}

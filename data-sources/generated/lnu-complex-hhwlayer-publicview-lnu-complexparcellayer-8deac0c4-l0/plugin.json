@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/Oy2JTCD10wkoelxS/arcgis/rest/services/LNU_COMPLEX_HHWLayer_PublicView/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LNU_ComplexParcelLayer' from 'LNU_COMPLEX_HHWLayer_PublicView'. LNU Lightning Complex Household Hazardous Waste Assessment Layer and Collection Table",
+  "format": "declarative",
+  "id": "arcgis.8deac0c4ccd0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "LNU Complex HHWLayer PublicView \u2014 LNU Complex Parcel Layer",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8deac0c4ccd04155826b449a506dd792",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8deac0c4ccd04155826b449a506dd792",
+    "layerName": "LNU_ComplexParcelLayer",
+    "license": "see upstream item/service terms",
+    "modified": 1661885887000,
+    "numViews": 20019,
+    "owner": "DTSC_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/Oy2JTCD10wkoelxS/arcgis/rest/services/LNU_COMPLEX_HHWLayer_PublicView/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

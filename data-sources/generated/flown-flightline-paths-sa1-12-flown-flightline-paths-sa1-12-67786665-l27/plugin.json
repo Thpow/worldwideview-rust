@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/aa38u6OgfNoCkTJ6/arcgis/rest/services/Flown_FlightLine_Paths_SA1_8/FeatureServer/275/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flown_FlightLine_Paths_SA1_12' from 'Flown_FlightLine_Paths_SA1_12'. DWR's Statewide AEM Survey flown flight paths.",
+  "format": "declarative",
+  "id": "arcgis.677866658028.l275",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "Flown FlightLine Paths SA1 12",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "67786665802841a7b0c5609880944a14",
+    "arcgisLayerId": 275,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=67786665802841a7b0c5609880944a14",
+    "layerName": "Flown_FlightLine_Paths_SA1_12",
+    "license": "see upstream item/service terms",
+    "modified": 1708633233000,
+    "numViews": 23814,
+    "owner": "Katherine.Dlubac@water.ca.gov_DWR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/aa38u6OgfNoCkTJ6/arcgis/rest/services/Flown_FlightLine_Paths_SA1_8/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

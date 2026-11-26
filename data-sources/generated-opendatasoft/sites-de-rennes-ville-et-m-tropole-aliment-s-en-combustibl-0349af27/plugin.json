@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/conso_combustible_stockable_vdr_rm/exports/json?limit=5000"
+  },
+  "description": "Cette couche localise et indique les caract\u00e9ristiques des sites dont les b\u00e2timents ou les process sont aliment\u00e9s en combustible stockable (bois, fioul, propane) pour la Ville de Rennes et Rennes M\u00e9tropole. Parmi les attributs : - contrat_souscrit : Indique si l'installation est en service - collectivite : Collectivit\u00e9 propri\u00e9taire de l'installation - categorie : Type d'\u00e9quipement aliment\u00e9 par le compteur (BATIMENT ou PROCESS) - reference : R\u00e9f\u00e9rence du point de livraison (d\u00e9fini par DPB, GRX : Bois Granul\u00e9, PLX : Bois Plaquettes, FCX : Fioul, GNR : Gazole Non Routier) - nom : Nom de l'\u00e9tablissement concern\u00e9 par l'installation - adresse : Adresse de l'installation - commune : Commune o\u00f9 se situe l'installation - puissance_chaudiere_bois_kw : Puissance de la chaudi\u00e8re bois en Kw - ecs : Pr\u00e9s",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "categorie": "categorie",
+      "collectivite": "collectivite",
+      "contrat_souscrit": "contrat_souscrit",
+      "gml_id": "gml_id",
+      "id_conso_comb_vdr_rm": "id_conso_comb_vdr_rm",
+      "nom": "nom",
+      "nom_commune": "nom_commune"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.consocombustiblestockablevdrrm.0349af27",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Sites de Rennes, Ville et M\u00e9tropole aliment\u00e9s en combustible stockable",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "conso_combustible_stockable_vdr_rm",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/conso_combustible_stockable_vdr_rm/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

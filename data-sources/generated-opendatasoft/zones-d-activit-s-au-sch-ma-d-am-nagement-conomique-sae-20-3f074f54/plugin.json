@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/za_sae/exports/json?limit=5000"
+  },
+  "description": "Cette donn\u00e9e est issue du Sch\u00e9ma d'Am\u00e9nagement \u00c9conomique (SAE) de Rennes M\u00e9tropole approuv\u00e9 le 17/10/2017. Le SAE est une d\u00e9clinaison de la strat\u00e9gie de d\u00e9veloppement \u00e9conomique et s'inscrit dans le projet communautaire (m\u00e9tropole entreprenante, innovante, capitale r\u00e9gionale attractive et entra\u00eenante). Il identifie les potentiels diff\u00e9renci\u00e9s des communes en mati\u00e8re de production de foncier d'activit\u00e9s et les priorit\u00e9s de mise en \u0153uvre de ces fonciers Les attributs sont les suivants : codcom : code de la commune (INSEE) nomcom : nom de la commune (INSEE) nomza : nom de la ZA surfha : surface SIG calcul\u00e9e en hectares observation : observations idza : num\u00e9ro d'identification de la ZA (exemple : ZA40) dermodif_date : date de la derni\u00e8re mise \u00e0 jour de la donn\u00e9e datecreationza : date de cr\u00e9at",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomza",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "dermodif_date": "dermodif_date",
+      "etape1": "etape1",
+      "gml_id": "gml_id",
+      "id": "id",
+      "idza": "idza",
+      "nomza": "nomza",
+      "ql3": "ql3",
+      "surf_ha": "surf_ha"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zasae.3f074f54",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Zones d'activit\u00e9s au Sch\u00e9ma d'Am\u00e9nagement \u00c9conomique (SAE) 2017 de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "za_sae",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/za_sae/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

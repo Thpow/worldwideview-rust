@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/les_structures_d_acces_au_droit_en_ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Sont r\u00e9f\u00e9renc\u00e9s : les relais et points d'acc\u00e8s au droit ; les maisons de justice et de droit les association socio-judiciaires ; les Centres d'Information sur les droits des femmes et des familles ; les organismes d'aide aux victimes ; les Commissions d'indemnisation des victimes d'infractions. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomenclature_dila",
+    "latitude": "lat_lon.lat",
+    "longitude": "lat_lon.lon",
+    "properties": {
+      "categories": "categories",
+      "code_insee_commune": "code_insee_commune",
+      "code_postal": "code_postal",
+      "date_de_derniere_modification": "date_de_derniere_modification",
+      "identifiant": "identifiant",
+      "intitule": "intitule",
+      "nomenclature_dila": "nomenclature_dila",
+      "sigle": "sigle"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lesstructuresdaccesaudroiteniledefra.cdf8d53e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Les structures d'acc\u00e8s au droit en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "les_structures_d_acces_au_droit_en_ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "lat_lon",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/les_structures_d_acces_au_droit_en_ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

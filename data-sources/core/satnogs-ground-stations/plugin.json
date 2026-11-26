@@ -1,0 +1,41 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://network.satnogs.org/api/stations/"
+  },
+  "description": "Community satellite ground stations registered with the SatNOGS open satellite communications network.",
+  "format": "declarative",
+  "id": "earth.satnogs-ground-stations",
+  "mcpCapabilities": [
+    "point-layer",
+    "space"
+  ],
+  "name": "SatNOGS Ground Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://network.satnogs.org/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

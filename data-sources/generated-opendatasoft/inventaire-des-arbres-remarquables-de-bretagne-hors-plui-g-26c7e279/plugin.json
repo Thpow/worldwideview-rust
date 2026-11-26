@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/mce_arbre_remarquable/exports/json?limit=5000"
+  },
+  "description": "Cette couche de points repr\u00e9sente la localisation des arbres \"remarquables\" dans le cadre du projet d'inventaire \"Arbres remarquables en Bretagne\". Lanc\u00e9 en avril 2007, celui-ci recense les arbres identifi\u00e9s comme \"remarquables\" aux yeux du grand public. Il peut s\u2019agir d\u2019un arbre isol\u00e9, d\u2019un alignement, d\u2019une all\u00e9e ou d\u2019un arbuste, qu'il soit sur le domaine public ou priv\u00e9. De nombreux crit\u00e8res interviennent dans la caract\u00e9risation d'un arbre comme \"remarquable\" : \u2022 Son caract\u00e8re morphologique particulier : arbre creux, fastigi\u00e9, panach\u00e9, \u00e0 double tronc, ou tout simplement \u00ab beau \u00bb ; \u2022 Son \u00e2ge ; \u2022 Ses dimensions ; \u2022 Sa raret\u00e9, dans sa r\u00e9gion ou parce qu\u2019il est menac\u00e9 de disparition ; \u2022 Sa situation g\u00e9ographique, comme rep\u00e8re (entr\u00e9e de bourg, place de village, amer\u2026) ; \u2022 Son histoire ; \u2022 S",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_latin",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "classe": "classe",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "espece": "espece",
+      "gml_id": "gml_id",
+      "id_mce_arbre_remarquable": "id_mce_arbre_remarquable",
+      "nom_latin": "nom_latin"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.mcearbreremarquable.26c7e279",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Inventaire des arbres remarquables de Bretagne hors PLUi g\u00e9r\u00e9 par la MCE",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "mce_arbre_remarquable",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/mce_arbre_remarquable/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/travaux_30_jours/exports/json?limit=5000"
+  },
+  "description": "D\u00e9limitation des travaux de voirie g\u00e9n\u00e9rant des perturbations pour la circulation automobile dans les 30 prochains jours y compris le jour courant. Cette information est mise \u00e0 jour en continu par les services de la voirie et de la communication de Rennes M\u00e9tropole. Cette couche est consultable par le grand public \u00e0 travers le site https://travaux.rennesmetropole.fr/",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commentaire": "commentaire",
+      "commune": "commune",
+      "date_deb": "date_deb",
+      "gml_id": "gml_id",
+      "id": "id",
+      "id_evt": "id_evt",
+      "localisation": "localisation",
+      "quartier": "quartier"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.travaux30jours.f085c62d",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Travaux de voirie impactant la circulation automobile sur Rennes M\u00e9tropole pour les 30",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "travaux_30_jours",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/travaux_30_jours/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

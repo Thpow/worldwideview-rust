@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ug7Y0GY6kYE0tf0p/arcgis/rest/services/CityBoundary2019/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Coral Gables Boundary' from 'CityBoundary2019'. Coral Gables city limits",
+  "format": "declarative",
+  "id": "arcgis.fe8d57d4dd84.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "City Boundary2019 \u2014 Coral Gables Boundary",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fe8d57d4dd8443d998a340d9e80b78e5",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fe8d57d4dd8443d998a340d9e80b78e5",
+    "layerName": "Coral Gables Boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1564175361000,
+    "numViews": 14249,
+    "owner": "mhebert",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ug7Y0GY6kYE0tf0p/arcgis/rest/services/CityBoundary2019/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

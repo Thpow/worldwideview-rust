@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/LCT_Habitat___Utah_State/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'transects' from 'LCT Habitat - Utah State University'. This data represents remote habitat surveys that were performed throughout Nevada in order to assist in the status assessment of Lahontan cutthroat trout (*Oncorhynchus clarkii henshawi*) habitat.These surveys provide a larger scale assessment of riverscape health by utilizing high-resolution drone products.",
+  "format": "declarative",
+  "id": "arcgis.2402ed651448.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "LCT Habitat - Utah State University \u2014 transects",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2402ed65144842ff9ec515d014f028ba",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2402ed65144842ff9ec515d014f028ba",
+    "layerName": "transects",
+    "license": "see upstream item/service terms",
+    "modified": 1684536297000,
+    "numViews": 16809,
+    "owner": "matthew_heller@fws.gov_fws",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/LCT_Habitat___Utah_State/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

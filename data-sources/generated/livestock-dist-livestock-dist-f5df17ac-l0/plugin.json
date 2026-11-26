@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/2u6YTNFrXNL3rusb/arcgis/rest/services/Livestock_Dist/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Livestock_Dist' from 'Livestock Dist'.",
+  "format": "declarative",
+  "id": "arcgis.f5df17ac4304.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Livestock Dist",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f5df17ac4304419dba0f3c2eb50a5e39",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f5df17ac4304419dba0f3c2eb50a5e39",
+    "layerName": "Livestock_Dist",
+    "license": "see upstream item/service terms",
+    "modified": 1714607854000,
+    "numViews": 11720,
+    "owner": "unioncounty_jasonfouts",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/2u6YTNFrXNL3rusb/arcgis/rest/services/Livestock_Dist/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

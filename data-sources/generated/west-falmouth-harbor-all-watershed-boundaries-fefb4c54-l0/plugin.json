@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/gybQ5woKRguHLABx/arcgis/rest/services/West_Falmouth_Harbor/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'All Watershed Boundaries' from 'West_Falmouth_Harbor'. Data from MassGIS for subwatersheds of West Falmouth Harbor, Falmouth MA, for educational purposes only for use by SES class at MBL.",
+  "format": "declarative",
+  "id": "arcgis.fefb4c543589.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "West Falmouth Harbor \u2014 All Watershed Boundaries",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fefb4c5435894dd7b426bf1a4c55d2a6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fefb4c5435894dd7b426bf1a4c55d2a6",
+    "layerName": "All Watershed Boundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1695835777000,
+    "numViews": 16987,
+    "owner": "mhayn_MBL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/gybQ5woKRguHLABx/arcgis/rest/services/West_Falmouth_Harbor/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

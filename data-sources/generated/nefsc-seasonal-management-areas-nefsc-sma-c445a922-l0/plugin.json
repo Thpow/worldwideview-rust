@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/NEFSC_Seasonal_Management_Areas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NEFSC_SMA' from 'NEFSC_Seasonal_Management_Areas'. Seasonal Management Areas (SMAs) are mandatory speed restricted areas for most vessels 65 feet or longer where they must travel at 10 knots or less in locations along the U.S. East Coast at times of the year when right whales are typically present. More information about these regulations is available here: https://www.fisheries.noaa.gov/national/e",
+  "format": "declarative",
+  "id": "arcgis.c445a92228fc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "NEFSC Seasonal Management Areas \u2014 NEFSC SMA",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c445a92228fc4b2a8fa3543f0ad811e3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c445a92228fc4b2a8fa3543f0ad811e3",
+    "layerName": "NEFSC_SMA",
+    "license": "see upstream item/service terms",
+    "modified": 1795669288000,
+    "numViews": 10991,
+    "owner": "nmfs.nefsc_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/NEFSC_Seasonal_Management_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

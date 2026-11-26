@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/wfNKYeHsOyaFyPw3/arcgis/rest/services/AIS_2020_Vessel_Tracks/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AIS_2020_Vessel_Tracks' from 'AIS 2020 Vessel Tracks'. Aggregated vessel traffic data from a variety of sources, including terrestrial and satellite shipborne Automatic Identification System (AIS) data sources, for 2020.",
+  "format": "declarative",
+  "id": "arcgis.78b4a7e475d5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "AIS 2020 Vessel Tracks",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "78b4a7e475d54772b3d60dd734324d5b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=78b4a7e475d54772b3d60dd734324d5b",
+    "layerName": "AIS_2020_Vessel_Tracks",
+    "license": "see upstream item/service terms",
+    "modified": 1738713236000,
+    "numViews": 18049,
+    "owner": "geoscienceaustralia",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/wfNKYeHsOyaFyPw3/arcgis/rest/services/AIS_2020_Vessel_Tracks/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

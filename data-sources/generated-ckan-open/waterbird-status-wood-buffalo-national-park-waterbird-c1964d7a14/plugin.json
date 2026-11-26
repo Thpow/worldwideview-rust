@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.canada.ca/data/api/action/datastore_search?resource_id=83eacbda-b5b7-4d0b-ae25-4e6b79e547a3&limit=5000"
+  },
+  "description": "Monitoring the abundance diversity and distribution of birds in wetlands is used to track the effect of changes in hydrology and water quality related to human activities, flow regulation and climate change. Automated Recording Units (ARU) are deployed annually in the spring prior to the breeding season, to detect presence and estimate the relative abundance of birds and amphibians. The ARU\u2019s are programmed to take a 10-minute recording at dusk and dawn. Randomly selected recordings are professionally transcribed to identify species and abundance. ",
+  "format": "declarative",
+  "id": "ckan-open.canada.c1964d7a14",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Waterbird status - Wood Buffalo National Park \u2014 Waterbird status - Wood Buffalo",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "6ee442d6-96f1-41ec-a489-20eab70f489b",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://open.canada.ca/data/dataset/6ee442d6-96f1-41ec-a489-20eab70f489b/resource/83eacbda-b5b7-4d0b-ae25-4e6b79e547a3/download/wood_buffalo_np_wetland_bird_community_2014-2015_data_1.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2024-05-13T14:52:26.402571",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "83eacbda-b5b7-4d0b-ae25-4e6b79e547a3",
+    "resourceName": "Waterbird status - Wood Buffalo",
+    "resourceUrl": "https://open.canada.ca/data/dataset/6ee442d6-96f1-41ec-a489-20eab70f489b/resource/83eacbda-b5b7-4d0b-ae25-4e6b79e547a3/download/wood_buffalo_np_wetland_bird_community_2014-2015_data_1.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

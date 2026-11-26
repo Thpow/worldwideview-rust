@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/odata3d_lidar/exports/json?limit=5000"
+  },
+  "description": " Nuage de points 3D haute densit\u00e9 obtenu par proc\u00e9d\u00e9 Lidar a\u00e9roport\u00e9. Sur l'ensemble du territoire, le nuage de points 3D, classifi\u00e9 et coloris\u00e9, est compos\u00e9 de 13 milliards de points. En cliquant sur un d\u00e9coupage, vous acc\u00e9dez \u00e0 la fen\u00eatre de t\u00e9l\u00e9chargement. Les donn\u00e9es 2016 accessibles en t\u00e9l\u00e9chargement sont : Le nuage de points 3D , dans les formats las et e57 Le raster d\u2019\u00e9l\u00e9vation SOL, dans les formats TIF et ASCII Grid La grille r\u00e9guli\u00e8re de points altim\u00e9triques, format shapefile Le raster de hauteur des toitures , format TIF Le raster de hauteur de v\u00e9g\u00e9tation , format TIF Lien vers la fiche de m\u00e9tadonn\u00e9es ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ascii_grid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "ascii_grid": "ascii_grid",
+      "e57": "e57",
+      "las": "las",
+      "mnt_grille": "mnt_grille",
+      "raster_elevation_sol": "raster_elevation_sol",
+      "raster_hauteur_toits": "raster_hauteur_toits",
+      "raster_hauteur_vegetation": "raster_hauteur_vegetation"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.odata3dlidar.81c330a4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "LIDAR 2016 - Nuage de points 3D",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "odata3d_lidar",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/odata3d_lidar/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

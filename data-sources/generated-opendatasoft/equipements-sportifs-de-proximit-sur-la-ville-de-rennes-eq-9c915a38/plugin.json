@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/equipements_sportifs_proximite_rennes/exports/json?limit=5000"
+  },
+  "description": "Cette couche de points localise les \u00e9quipements sportifs rennais du plus petit (table de ping-pong dans un square) au plus grand (complexe sportif) avec diverses informations dont les principales sont : - le type d'\u00e9quipement (attribut : equip_type) d\u00e9crit par 9 grandes th\u00e9matiques : activit\u00e9s de glisse, \u00e9quipements de d\u00e9tente, fitness, parcours de sant\u00e9, piste d'athl\u00e9tisme, street workout, terrains de grands jeux, terrains de tennis, terrains et plateaux multisports. - la pratique d\u00e9crivant plus finement l'\u00e9quipement (football, basketball, fitness, glisse urbaine,...) - les crit\u00e8res d'accessibilit\u00e9 (attribut : crit_acces) : libre acc\u00e8s, restreint, ferm\u00e9 au public - les information sur les horaires d'ouverture au public (attribut : horaires) - le(s) service(s) gestionnaire(s) de l'\u00e9quipeme",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_eqt",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "crit_acces": "crit_acces",
+      "description": "description",
+      "equip_type": "equip_type",
+      "gml_id": "gml_id",
+      "horaires": "horaires",
+      "nom_eqt": "nom_eqt",
+      "objectid": "objectid",
+      "pratiques": "pratiques"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.equipementssportifsproximiterennes.9c915a38",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Equipements sportifs de proximit\u00e9 sur la Ville de Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "equipements_sportifs_proximite_rennes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/equipements_sportifs_proximite_rennes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

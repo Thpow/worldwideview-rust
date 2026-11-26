@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/panneaux_entree_sortie_agglomeration/exports/json?limit=5000"
+  },
+  "description": "Cette couche localise les panneaux d'entr\u00e9e et de sortie d'agglom\u00e9ration sur le territoire de Rennes M\u00e9tropole g\u00e9r\u00e9s par la direction de la voirie m\u00e9tropolitaine. Ces panneaux d\u00e9limitent \"l'agglom\u00e9ration\". Le code de la route d\u00e9finit l'agglom\u00e9ration comme un \u00ab espace sur lequel sont group\u00e9s des immeubles b\u00e2tis rapproch\u00e9s et dont l'entr\u00e9e et la sortie sont signal\u00e9es par des panneaux plac\u00e9s \u00e0 cet effet le long de la route... \u00bb (article R. 110-2). Ces panneaux d'entr\u00e9e et de sortie d'agglom\u00e9ration sont d\u00e9crits par l'arr\u00eat\u00e9 du 24 novembre 1967 modifi\u00e9 relatif \u00e0 la signalisation des routes et autoroutes. Parmi les attributs disponibles, plusieurs sont destin\u00e9s \u00e0 la gestion des panneaux par la Direction de la Voirie (ident_panneau, etat, a_controler, observation).",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "designation": "designation",
+      "etat": "etat",
+      "gml_id": "gml_id",
+      "ident_panneau": "ident_panneau",
+      "nom_commune": "nom_commune",
+      "objectid": "objectid",
+      "position": "position"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.panneauxentreesortieagglomeration.cd68bece",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Panneaux d'entr\u00e9e-sortie d'agglom\u00e9ration sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "panneaux_entree_sortie_agglomeration",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/panneaux_entree_sortie_agglomeration/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/dotation-de-laide-regionale-aux-frais-de-concours-en-2013-2014/exports/json?limit=5000"
+  },
+  "description": " L\u2019objectif de l\u2019aide est de pallier les difficult\u00e9s financi\u00e8res li\u00e9es au paiement des frais de concours (inscription, h\u00e9bergement, transport) des \u00e9l\u00e8ves des classes pr\u00e9paratoires. Les b\u00e9n\u00e9ficiaires sont les \u00e9l\u00e8ves de derni\u00e8re ann\u00e9e des CPGE des \u00e9tablissements publics, sous condition de ressources. Le montant de l\u2019aide r\u00e9gionale est plafonn\u00e9 par concours et limit\u00e9 \u00e0 3 concours maximum par an pour chaque \u00e9l\u00e8ve \u00e9ligible. L\u2019attribution de l\u2019aide est effectu\u00e9e par le lyc\u00e9e au regard des justificatifs des d\u00e9penses engag\u00e9es par les \u00e9tudiants. Description des champs : Dotation brute : valeur calcul\u00e9e suivant le bar\u00e8me annuel sans prise en compte du reliquat. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_departement": "code_departement",
+      "commune": "commune",
+      "cp": "cp",
+      "dotation_brute": "dotation_brute",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dotationdelaideregionaleauxfraisdeco.b353d445",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Dotation de l\u2019aide r\u00e9gionale aux frais de concours en 2013-2014",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dotation-de-laide-regionale-aux-frais-de-concours-en-2013-2014",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/dotation-de-laide-regionale-aux-frais-de-concours-en-2013-2014/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

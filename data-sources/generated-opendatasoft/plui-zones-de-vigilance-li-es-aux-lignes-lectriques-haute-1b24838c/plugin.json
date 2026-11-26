@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/plui-zones-de-vigilance-liees-aux-lignes-electriques-haute-et-tres-haute-tension/exports/json?limit=5000"
+  },
+  "description": "Ces secteurs recensent les zones de vigilance au regard de la qualit\u00e9 de l'air et de nuisances sonores. Des zones de vigilance li\u00e9es aux lignes \u00e9lectriques Hautes et Tr\u00e8s Haute tension (HT/THT) sont d\u00e9finies pour prendre en compte trois enjeux : l'exploitation et la maintenance des ouvrages, les champs \u00e9lectro-magn\u00e9tiques et le risque \u00e9lectrique. On recense : (1) les zones de vigilance li\u00e9e aux lignes \u00e9lectriques de haute et tr\u00e8s haute tension (HT/THT), souterraines ou a\u00e9riennes, de type 63-90 kV (emprise de 25m. de part et d'autre de l'axe pour les lignes a\u00e9riennes et de 5m. pour les souterraines) ; (2) les zones de vigilance li\u00e9e aux lignes \u00e9lectriques de haute et tr\u00e8s haute tension (HT/THT), souterraines ou a\u00e9riennes, de type 225 kV (emprise de 50m. de part et d'autre de l'axe pour les ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "etiquette_angle": "etiquette_angle",
+      "gml_id": "gml_id",
+      "id": "id",
+      "semio": "semio",
+      "semio_categorie": "semio_categorie",
+      "semio_type": "semio_type",
+      "stypepsc": "stypepsc",
+      "typepsc": "typepsc"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pluizonesdevigilancelieesauxlignesel.1b24838c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "PLUi - Zones de vigilance li\u00e9es aux lignes \u00e9lectriques Haute et Tr\u00e8s Haute Tension (HT/THT)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plui-zones-de-vigilance-liees-aux-lignes-electriques-haute-et-tres-haute-tension",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/plui-zones-de-vigilance-liees-aux-lignes-electriques-haute-et-tres-haute-tension/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

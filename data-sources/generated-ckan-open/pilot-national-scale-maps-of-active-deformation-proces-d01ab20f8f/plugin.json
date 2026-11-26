@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://datacube.services.geo.ca/stac/api/collections/land-deformation-mosaic"
+  },
+  "description": "The maps show a multiyear ground deformation rate caused by small-scale deformation processes in Canada, measured in meters per year. Horizontal-east and vertical deformation components were computed from data acquired on ascending and descending orbits. This horizontal-east/vertical 2D decomposition is approximate and assumes constant viewing geometry and the absence of horizontal-north deformation. In the line-of-sight (LOS) map computed from ascending orbit data, a negative signal approximately corresponds to either subsidence or eastward motion, while a positive signal corresponds to uplift or westward motion. In the LOS map computed from descending orbit data, a negative signal approximately corresponds to either subsidence or westward motion, while a positive signal corresponds to up",
+  "format": "declarative",
+  "id": "ckan-open.canada.d01ab20f8f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Pilot national scale maps of active deformation processes in Canada \u2014 Spatio Temporal Asset",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "1da588c1-0dc6-45e4-9e63-9acf2fdc353a",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://datacube.services.geo.ca/stac/api/collections/land-deformation-mosaic",
+    "license": "Open Government Licence - Canada",
+    "modified": "2025-09-29T12:20:24.100570",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "9092475c-a6ab-4460-8df7-8a23f3894f6b",
+    "resourceName": "National Mosaics: SpatioTemporal Asset Catalog (STAC) Application Programming Interface (API)",
+    "resourceUrl": "https://datacube.services.geo.ca/stac/api/collections/land-deformation-mosaic",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

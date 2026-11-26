@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.mmcp.ms.gov/resource/g2nc-249v.json?$limit=5000"
+  },
+  "description": "Socrata open dataset g2nc-249v.",
+  "format": "declarative",
+  "id": "socrata.g2nc249v.8187e5bc",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Drainage Outfall (data.mmcp.ms.gov)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "drainage",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.mmcp.ms.gov/d/g2nc-249v",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "g2nc-249v",
+    "sourceDomain": "data.mmcp.ms.gov",
+    "updateStrategy": "poll"
+  }
+}

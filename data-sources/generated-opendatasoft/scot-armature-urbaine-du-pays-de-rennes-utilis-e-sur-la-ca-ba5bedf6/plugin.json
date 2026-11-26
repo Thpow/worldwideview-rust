@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/scot-armature-urbaine-du-pays-de-rennes-utilisee-sur-la-cartographie-du-document/exports/json?limit=5000"
+  },
+  "description": "Cette couche de polygones permet de d\u00e9finir l'armature urbaine \u00e0 l'horizon 2030 du Pays de Rennes sur la carte du Document d'Orientations et d'Objectifs (DOO) du SCoT. Cette donn\u00e9e est \u00e0 utiliser avec les autres couches constituant le SCoT du Pays de Rennes. Elle est \u00e0 consulter \u00e0 l'\u00e9chelle du 1:50000\u00e8me.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "epci_nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "comm_insee": "comm_insee",
+      "epci_nom": "epci_nom",
+      "gml_id": "gml_id",
+      "niveau": "niveau",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.scotarmatureurbainedupaysderennesuti.ba5bedf6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "SCoT - Armature urbaine du Pays de Rennes utilis\u00e9e sur la cartographie du Document",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "scot-armature-urbaine-du-pays-de-rennes-utilisee-sur-la-cartographie-du-document",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/scot-armature-urbaine-du-pays-de-rennes-utilisee-sur-la-cartographie-du-document/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

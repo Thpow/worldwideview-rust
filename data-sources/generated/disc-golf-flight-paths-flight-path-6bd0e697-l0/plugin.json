@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/AFmms6ZaYBqCn2O3/arcgis/rest/services/Disc_golf_flight_paths/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'flight_path' from 'Disc golf flight paths'. flight paths for disc golf course",
+  "format": "declarative",
+  "id": "arcgis.6bd0e697550a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "Disc golf flight paths \u2014 flight path",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6bd0e697550a4f1d99c3db9260d651f5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6bd0e697550a4f1d99c3db9260d651f5",
+    "layerName": "flight_path",
+    "license": "see upstream item/service terms",
+    "modified": 1687984374000,
+    "numViews": 10205,
+    "owner": "public-works",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/AFmms6ZaYBqCn2O3/arcgis/rest/services/Disc_golf_flight_paths/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

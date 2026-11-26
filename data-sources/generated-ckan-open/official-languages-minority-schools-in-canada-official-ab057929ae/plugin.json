@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.canada.ca/data/dataset/340649e1-385a-45de-9b6c-753d0b54868c/resource/c32edbe0-2ef7-4dcb-b305-f32ad6786962/download/ecoles-minorites-minority-schools-bil.csv"
+  },
+  "description": "Characteristics and Distribution of Canadian schools teaching in the minority official language, by province and territory, by different levels of geographies along with the longitudinal coordinates.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.ab057929ae",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Official Languages Minority Schools in Canada",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "340649e1-385a-45de-9b6c-753d0b54868c",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "{u'fr': u'http://www.pch.gc.ca/fra/1358782271442/1358782541079 ', u'en': u' http://www.pch.gc.ca/eng/1358782271442/1358782541079'}",
+    "license": "Open Government Licence - Canada",
+    "modified": "2015-12-08T13:08:07.874997",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "c32edbe0-2ef7-4dcb-b305-f32ad6786962",
+    "resourceName": "Official Languages Minority Schools in Canada",
+    "resourceUrl": "https://open.canada.ca/data/dataset/340649e1-385a-45de-9b6c-753d0b54868c/resource/c32edbe0-2ef7-4dcb-b305-f32ad6786962/download/ecoles-minorites-minority-schools-bil.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

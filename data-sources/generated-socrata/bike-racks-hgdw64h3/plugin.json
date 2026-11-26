@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofchicago.org/resource/hgdw-64h3.json?$limit=5000"
+  },
+  "description": "Bike racks in Chicago.  This dataset contains bike racks installed between 2015-2026. There is another dataset from 2011 at https://data.cityofchicago.org/d/cbyb-69xx that shows bike racks in existence at that time. We hope eventually to consolidate the data into this dataset.  \u200b\u200b\u200b\u200b\u200bThis dataset is in a forma\u200b\u200bt for spatial datasets that is inherently tabular but allows for a map as a derived view. Please click the indicated link below for such a map.  To export the data in either tabular or geographic format, please use the Export button on this dataset.  To attempt to make historical versions of this dataset more available, \"<a href=\"https://support.socrata.com/hc/en-us/articles/9486838238743-Introducing-Dataset-Archiving\">Dataset Changelog</a>\" is enabled at the bottom of the main page.",
+  "format": "declarative",
+  "id": "socrata.hgdw64h3.8ab0e41a",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Bike Racks",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "bike",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofchicago.org/d/hgdw-64h3",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "hgdw-64h3",
+    "sourceDomain": "data.cityofchicago.org",
+    "updateStrategy": "poll"
+  }
+}

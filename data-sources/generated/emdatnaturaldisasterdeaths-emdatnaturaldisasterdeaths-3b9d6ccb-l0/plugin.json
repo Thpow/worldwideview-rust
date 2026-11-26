@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/jbdCPRrwkIrZb0KZ/arcgis/rest/services/EMDatNaturalDisasterDeaths/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EMDatNaturalDisasterDeaths' from 'EMDatNaturalDisasterDeaths'. Emergency Events Database (EM-DAT) Data for South Africa from 1997 to 2016. EM-DAT was created with the initial support of the World Health Organisation (WHO) and the Belgian Government. The main objective of the database is to serve the purposes of humanitarian action at national and international levels. The initiative aims to rationalise decisio",
+  "format": "declarative",
+  "id": "arcgis.3b9d6ccbb165.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "EM Dat Natural Disaster Deaths",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3b9d6ccbb1654e24b72c8838ffcb833d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3b9d6ccbb1654e24b72c8838ffcb833d",
+    "layerName": "EMDatNaturalDisasterDeaths",
+    "license": "see upstream item/service terms",
+    "modified": 1674546893000,
+    "numViews": 14374,
+    "owner": "datascience_SAEON",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/jbdCPRrwkIrZb0KZ/arcgis/rest/services/EMDatNaturalDisasterDeaths/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

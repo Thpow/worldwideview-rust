@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/reseau-routier-dans-la-premiere-moitie-du-xixdeg-siecle-carte-detat-major-dile-0/exports/json?limit=5000"
+  },
+  "description": " [Situation 1800] Ce jeu de donn\u00e9es repr\u00e9sente le r\u00e9seau routier d'\u00cele-de-France de la premi\u00e8re moiti\u00e9 du XIX\u00b0 si\u00e8cle (carte d'Etat-Major. Crois\u00e9e avec d'autres jeux de donn\u00e9es du SIGR (limites communales, couvert forestier...), cette donn\u00e9e sch\u00e9matique permet d'approcher et de quantifier l'\u00e9volution des territoires analys\u00e9s et d'avoir une id\u00e9e globale du d\u00e9veloppement des infrastructures. Elle ne couvre pas toute l'\u00cele-de-France mais seulement l'emprise des 9 feuilles au 1/50.000 centr\u00e9es sur Paris (de Melun \u00e0 Meaux, de l'Isle-Adam \u00e0 Corbeil). Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "idarc",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "idarc": "idarc",
+      "objectid": "objectid",
+      "st_lengthshape": "st_lengthshape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.reseauroutierdanslapremieremoitiedux.c8572aa8",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9seau routier dans la premi\u00e8re moiti\u00e9 du XIX\u00b0 si\u00e8cle (carte d'Etat-Major) d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "reseau-routier-dans-la-premiere-moitie-du-xixdeg-siecle-carte-detat-major-dile-0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/reseau-routier-dans-la-premiere-moitie-du-xixdeg-siecle-carte-detat-major-dile-0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

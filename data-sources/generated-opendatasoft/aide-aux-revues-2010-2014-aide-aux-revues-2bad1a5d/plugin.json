@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/aide-aux-revues/exports/json?limit=5000"
+  },
+  "description": " Cette aide globale vise \u00e0 favoriser le d\u00e9veloppement et la permanence des activit\u00e9s des revues du champ artistique et litt\u00e9raire. Sont concern\u00e9es les revues en langue fran\u00e7aise, diffus\u00e9es \u00e0 titre payant \u00e0 au moins 250 exemplaires (ne sont pas concern\u00e9es les journaux, annuaires, magazines, bulletins et autres publications gratuites, \u00e0 caract\u00e8re pratique, professionnelles ou li\u00e9es \u00e0 l\u2019actualit\u00e9, apolog\u00e9tiques, faisant oeuvre de pros\u00e9lytisme, faisant largement appel \u00e0 la publicit\u00e9). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_administrative_du_tiers_beneficiaire",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse_administrative_code_postal_du_tiers_beneficiaire": "adresse_administrative_code_postal_du_tiers_beneficiaire",
+      "adresse_administrative_du_tiers_beneficiaire": "adresse_administrative_du_tiers_beneficiaire",
+      "beneficiaire": "beneficiaire",
+      "exercice_de_la_premiere_decision": "exercice_de_la_premiere_decision",
+      "localisation_projet": "localisation_projet",
+      "montant_vote": "montant_vote",
+      "objet_du_dossier": "objet_du_dossier",
+      "type_de_tiers": "type_de_tiers"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.aideauxrevues.2bad1a5d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Aide aux revues 2010 - 2014",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aide-aux-revues",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/aide-aux-revues/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

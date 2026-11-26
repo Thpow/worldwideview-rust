@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.novascotia.ca/api/views/5daj-5icy/rows.csv?accessType=DOWNLOAD&bom=true&format=true"
+  },
+  "description": "Oceanographic data from stationary moorings deployed as part of the Centre for Marine Applied Research's (CMAR) Coastal Monitoring Program.",
+  "fieldMapping": {
+    "id": "id",
+    "label": "station",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.61d6d60c99",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Cape Breton County Water Quality Data \u2014 Cape Breton County Water Quality Data (CSV Excel)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "618f27d5-2b24-5a27-8d78-361a22e1e7c4",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.novascotia.ca/api/views/5daj-5icy/rows.csv?accessType=DOWNLOAD&bom=true&format=true",
+    "license": "Open Government Licence \u2013 Nova Scotia",
+    "modified": "2026-11-11T17:37:27.095441",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "4f8dfdea-8962-4df5-8818-7e05fc29c82f",
+    "resourceName": "Cape Breton County Water Quality Data (CSV Excel)",
+    "resourceUrl": "https://data.novascotia.ca/api/views/5daj-5icy/rows.csv?accessType=DOWNLOAD&bom=true&format=true",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

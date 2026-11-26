@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.winnipeg.ca/d/gp3k-am4u
 - Portal domain: `data.winnipeg.ca`
 - Resource ID: `gp3k-am4u`
-- Discovery term: `transit stop`
+- Discovery term: `well`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

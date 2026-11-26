@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.canada.ca/data/api/action/datastore_search?resource_id=f625911c-7625-44b5-abca-9154899d3d95&limit=5000"
+  },
+  "description": "Depth of larvae and prepupae of the species Agrilus anxius (bronze birch borer) and A. planipennis (emerald ash borer) developing in paper and yellow birch and ash trees respectively. Samples were taken in several sites in the province of Quebec. The thickness of the bark is also provided for each sample, thus allowing the calculation of the depth of the insect inside the sapwood.",
+  "format": "declarative",
+  "id": "ckan-open.canada.766a42dc76",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Depth of immatures of the genus Agrilus in paper and yellow birch and ash trees \u2014 Dataset",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "4f64ff35-5981-499e-bd60-283abb307807",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "/data/dataset/4f64ff35-5981-499e-bd60-283abb307807/resource/f625911c-7625-44b5-abca-9154899d3d95/download/depth_agrilus_dataset.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2026-10-29T20:43:35.825276",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "f625911c-7625-44b5-abca-9154899d3d95",
+    "resourceName": "Dataset",
+    "resourceUrl": "/data/dataset/4f64ff35-5981-499e-bd60-283abb307807/resource/f625911c-7625-44b5-abca-9154899d3d95/download/depth_agrilus_dataset.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

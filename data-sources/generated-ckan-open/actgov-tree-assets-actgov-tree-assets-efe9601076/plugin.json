@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.data.act.gov.au/api/v3/views/9qch-rvqr/query.geojson?accessType=DOWNLOAD"
+  },
+  "description": "This point dataset shows the Trees in the Australian Capital Territory. These assets are either owned or managed by City Services, City and Environment Directorate (CED) and Parks and Conservation Service, City and Environment Directorate (CED). Assets managed and / or owned privately, by other ACT Government Directorates or by the Federal Government may not be included.Attributes include location description, suburb, ownership, maintained by, asset sub type (Laneway Tree, Median Tree, Open Space Tree, Reserve Tree, Street Tree), registration, botanical name, genus, species, Native or Exotic, tree tree grates, tree guards, root barrier and watering coil, heritage listing, consolidation date and handover date.These assets are captured and maintained in the asset database through the works a",
+  "format": "declarative",
+  "id": "ckan-open.australia.efe9601076",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "ACTGOV Tree Assets (australia)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "9qch-rvqr",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.data.act.gov.au/api/v3/views/9qch-rvqr/query.geojson?accessType=DOWNLOAD",
+    "license": "Other",
+    "modified": "2026-09-30T16:24:50.019913",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "7be92d79-f521-4401-96b9-140b5f61990f",
+    "resourceName": "ACTGOV Tree Assets",
+    "resourceUrl": "https://www.data.act.gov.au/api/v3/views/9qch-rvqr/query.geojson?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

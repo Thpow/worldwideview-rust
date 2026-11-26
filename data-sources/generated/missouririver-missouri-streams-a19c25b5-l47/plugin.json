@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/Q6wTdPdCh608iNrJ/arcgis/rest/services/MissouriRiver/FeatureServer/47/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Missouri_Streams' from 'MissouriRiver'. Missouri River Watershed",
+  "format": "declarative",
+  "id": "arcgis.a19c25b54969.l47",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polyline"
+  ],
+  "name": "Missouri River \u2014 Missouri Streams",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a19c25b549694f65b595ed88066e6d31",
+    "arcgisLayerId": 47,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a19c25b549694f65b595ed88066e6d31",
+    "layerName": "Missouri_Streams",
+    "license": "see upstream item/service terms",
+    "modified": 1784034757000,
+    "numViews": 17902,
+    "owner": "michael.pegg.kdhe",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/Q6wTdPdCh608iNrJ/arcgis/rest/services/MissouriRiver/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/WyuHwdftppQLa5KO/arcgis/rest/services/Camping_view/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Camping' from 'Camping view'. Glacier and Yellowstone NPs",
+  "format": "declarative",
+  "id": "arcgis.b2ff6e9a49a7.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Camping view \u2014 Camping",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b2ff6e9a49a743d89cd428d0e29247f0",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b2ff6e9a49a743d89cd428d0e29247f0",
+    "layerName": "Camping",
+    "license": "see upstream item/service terms",
+    "modified": 1790807004000,
+    "numViews": 8411,
+    "owner": "CDTCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/WyuHwdftppQLa5KO/arcgis/rest/services/Camping_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

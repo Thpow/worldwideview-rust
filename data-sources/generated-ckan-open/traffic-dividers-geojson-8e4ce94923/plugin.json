@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://opendata.launceston.tas.gov.au/api/download/v1/items/667d36e865614aeb9bff0d0ee9da2b4f/geojson?layers=6"
+  },
+  "description": "No description available.",
+  "format": "declarative",
+  "id": "ckan-open.australia.8e4ce94923",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Traffic Dividers \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "traffic-dividers",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.launceston.tas.gov.au/api/download/v1/items/667d36e865614aeb9bff0d0ee9da2b4f/geojson?layers=6",
+    "license": "Other",
+    "modified": "2026-06-25T08:37:14.714067",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "16e5708b-6624-4a00-9936-56c49ff2dca7",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://opendata.launceston.tas.gov.au/api/download/v1/items/667d36e865614aeb9bff0d0ee9da2b4f/geojson?layers=6",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/arbre_abattu_compense/exports/json?limit=5000"
+  },
+  "description": "Cette couche de donn\u00e9es repr\u00e9sente le positionnement des arbres abattus ainsi que le positionnement des arbres plant\u00e9s au titre d'une compensation suite \u00e0 abattage. Parmi les informations de cette couche, figurent la cause de l'abattage, la date pr\u00e9visionnelle d'abattage, ainsi que l'\u00e9chelle compensatoire (en lieu de place de l'arbre abattu, \u00e0 proximit\u00e9 ou \u00e0 l'\u00e9chelle du projet). Les arbres qualifi\u00e9s comme la r\u00e9sultante d'une compensation sont identifi\u00e9s \u00e0 des fins r\u00e9glementaires.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "abattu": "abattu",
+      "cause_abattage": "cause_abattage",
+      "code_insee": "code_insee",
+      "compensation_abattage": "compensation_abattage",
+      "date_abattage": "date_abattage",
+      "gml_id": "gml_id",
+      "id": "id",
+      "id_arbre": "id_arbre"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.arbreabattucompense.6c111908",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Arbres abattus et compens\u00e9s sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "arbre_abattu_compense",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/arbre_abattu_compense/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

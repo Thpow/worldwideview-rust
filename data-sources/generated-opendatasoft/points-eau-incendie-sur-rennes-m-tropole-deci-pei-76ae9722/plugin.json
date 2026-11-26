@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/deci-pei/exports/json?limit=5000"
+  },
+  "description": "Cette couche de points localise les Points Eau Incendie (PEI) sur le territoire de Rennes M\u00e9tropole, la m\u00e9tropole ayant la comp\u00e9tence D\u00e9fense Ext\u00e9rieure Contre L'incendie (DECI) depuis 2015. La mise \u00e0 jour de cette couche est d\u00e9l\u00e9gu\u00e9e \u00e0 la Collectivit\u00e9 Eau du Bassin Rennais (CEBR) en tant que gestionnaire de l'ensemble des \u00e9quipements DECI aliment\u00e9s par le r\u00e9seau d'adduction d'eau potable. Les Points d'Eau Naturels Am\u00e9nag\u00e9s (PENA), qui contribuent \u00e9galement \u00e0 la DECI du territoire m\u00e9tropolitain, sont localis\u00e9s sur cette couche sous la responsabilit\u00e9 de saisie de la Direction de la Voirie de Rennes M\u00e9tropole. L'information de disponibilit\u00e9 consultable ici est une **disponibilit\u00e9 hydraulique** et non pas une **disponibilit\u00e9 op\u00e9rationnelle**. Les PEI mis en indisponibilit\u00e9 le sont par d\u00e9faut ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "fabricant": "fabricant",
+      "gml_id": "gml_id",
+      "id_pei_rm": "id_pei_rm",
+      "id_pei_sdis": "id_pei_sdis",
+      "num_serie": "num_serie",
+      "proprietaire": "proprietaire",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.decipei.76ae9722",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "opendatasoft"
+  ],
+  "name": "Points eau incendie sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "deci-pei",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/deci-pei/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

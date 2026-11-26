@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/ppri_zorn_lan_inond_debt/exports/json?limit=5000"
+  },
+  "description": " Zones d'inondation par d\u00e9bordement de cours d'eau du porter \u00e0 connaissance (PAC) du risque inondation du Gebolsheimerbach, du Minversheimerbach, du Muehlbach, du Muhlbaechel, du Rissbach et du Rohrbach (affluents de la Zorn aval et du Landgraben). Attention, sur cette zone et en attendant la mise \u00e0 jour du PPRI de l'Eurom\u00e9tropole, il faut cumuler les al\u00e9as de ce PAC \u00e0 ceux du PPRI en prenant le pire des deux al\u00e9as. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "identifiant",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_creation": "date_creation",
+      "date_maj": "date_maj",
+      "identifiant": "identifiant",
+      "niveau_alea": "niveau_alea",
+      "niveau_alea_st": "niveau_alea_st"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pprizornlaninonddebt.7ba0aa0c",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "opendatasoft"
+  ],
+  "name": "PAC inondation des affluents de la Zorn aval et du Landgraben - Inondation par d\u00e9bordement",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ppri_zorn_lan_inond_debt",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/ppri_zorn_lan_inond_debt/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

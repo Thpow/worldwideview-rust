@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/pc_captv_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Le jeu de donn\u00e9es localise sur Bordeaux M\u00e9tropole les diff\u00e9rents sites de comptage r\u00e9currents des flux cyclistes. Il distingue : les capteurs v\u00e9los (compteurs/boucles automatiques) qui comptabilisent le nombre de cyclistes en \"temps r\u00e9el\" au pas de temps de 5 minutes les capteurs v\u00e9los de type 4G qui comptabilisent le nombre de cyclistes \u00e0 \"J+1\" au pas de temps d'1 heure. Les donn\u00e9es de comptages sont disponibles dans le jeu Capteur de trafic v\u00e9lo unifi\u00e9 - historique horaire les sites d'enqu\u00eate ponctuels qui font l'objet d'un recensement p\u00e9riodique dans le cadre de l'observatoire v\u00e9los de Bordeaux M\u00e9tropole. Les capteurs automatiques sont des boucles magn\u00e9tiques localis\u00e9es sur une partie de la chauss\u00e9e permettant d'identifier le flux de v\u00e9los en le discriminant vis-\u00e0-v",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "comptage_5m": "comptage_5m",
+      "gid": "gid",
+      "ident": "ident",
+      "libelle": "libelle",
+      "mdate": "mdate",
+      "type": "type",
+      "zone": "zone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pccaptvp.a96ddfad",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Capteur de trafic v\u00e9lo",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "pc_captv_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/pc_captv_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/qWbGMYB49y8mLbRt/arcgis/rest/services/NAVAIDs_Location_Points_view/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Instrument Landing System (ILS)' from 'NAVAIDs Location Points'. Point layer containing the location of navigational systems (NAVAIDs) in Minnesota, including instrument landing systems (ILS), VHF Omnidirectional Range (VOR), Distance Measuring Equipment (DME), Tactical Air Navigation System (TACAN), and VORTAC",
+  "format": "declarative",
+  "id": "arcgis.2b4bea0b27e9.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "NAVAIDs Location Points \u2014 Instrument Landing System (ILS)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2b4bea0b27e94f23b602a27be73b4877",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2b4bea0b27e94f23b602a27be73b4877",
+    "layerName": "Instrument Landing System (ILS)",
+    "license": "see upstream item/service terms",
+    "modified": 1699639365000,
+    "numViews": 5845,
+    "owner": "damir.hrnjez_mndot",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/qWbGMYB49y8mLbRt/arcgis/rest/services/NAVAIDs_Location_Points_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

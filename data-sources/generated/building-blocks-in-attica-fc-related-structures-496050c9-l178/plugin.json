@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/zX8NTiUjIKUVyth8/arcgis/rest/services/Building_blocks_in_Attica/FeatureServer/178/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FC_Related_structures_' from 'Building blocks in Attica'.",
+  "format": "declarative",
+  "id": "arcgis.496050c97f5a.l178",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Building blocks in Attica \u2014 FC Related structures",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "496050c97f5a438c81d38a3bbda51460",
+    "arcgisLayerId": 178,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=496050c97f5a438c81d38a3bbda51460",
+    "layerName": "FC_Related_structures_",
+    "license": "see upstream item/service terms",
+    "modified": 1758546319000,
+    "numViews": 5687,
+    "owner": "kamygdalou_ntua_gis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/zX8NTiUjIKUVyth8/arcgis/rest/services/Building_blocks_in_Attica/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

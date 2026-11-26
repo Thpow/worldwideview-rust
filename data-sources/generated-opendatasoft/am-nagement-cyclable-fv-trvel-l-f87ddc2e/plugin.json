@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/fv_trvel_l/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente sous forme de tron\u00e7ons lin\u00e9aires les am\u00e9nagements cyclables permettant la pratique du v\u00e9lo sur le territoire de Bordeaux M\u00e9tropole. Il informe sur l'ann\u00e9e de mise en service de l'am\u00e9nagement et son type, qu'il soit d\u00e9di\u00e9 au v\u00e9lo comme les pistes cyclables, ou qu'il en facilite l'utilisation comme les zones pi\u00e9tonnes ou les couloir de bus Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "typamena",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee": "annee",
+      "gid": "gid",
+      "rg_fv_graph_ca": "rg_fv_graph_ca",
+      "rg_fv_graph_cd": "rg_fv_graph_cd",
+      "rg_fv_graph_dbl": "rg_fv_graph_dbl",
+      "rg_fv_graph_na": "rg_fv_graph_na",
+      "rg_fv_graph_nd": "rg_fv_graph_nd",
+      "typamena": "typamena"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fvtrvell.f87ddc2e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Am\u00e9nagement cyclable",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fv_trvel_l",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/fv_trvel_l/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

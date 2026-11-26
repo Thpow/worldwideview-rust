@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.montgomerycountymd.gov/d/ydri-y5u9
 - Portal domain: `data.montgomerycountymd.gov`
 - Resource ID: `ydri-y5u9`
-- Discovery term: `business license`
+- Discovery term: `electric`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

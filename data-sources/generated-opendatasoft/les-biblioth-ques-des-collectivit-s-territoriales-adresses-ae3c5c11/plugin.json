@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/adresses_et_donnees_gps_des_bibliotheques_municipales/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense les biblioth\u00e8ques et m\u00e9diath\u00e8ques publiques d'\u00cele-de-France \u2014 municipales, intercommunales, d\u00e9partementales et associatives \u2014 avec leur adresse, leurs coordonn\u00e9es g\u00e9ographiques, leurs coordonn\u00e9es de contact et les principaux indicateurs de leur activit\u00e9. Il permet de localiser les \u00e9quipements de lecture publique sur les huit d\u00e9partements franciliens, et de conna\u00eetre pour chacun ses horaires d'ouverture, ses collections, sa fr\u00e9quentation, ses moyens humains et son action culturelle. Origine des donn\u00e9es Les donn\u00e9es proviennent de l' enqu\u00eate statistique annuelle sur les biblioth\u00e8ques publiques , conduite par le Service du livre et de la lecture du minist\u00e8re de la Culture en partenariat avec les biblioth\u00e8ques d\u00e9partementales. Les adresses et les indicateurs d'activit",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_l_etablissement",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_bib": "code_bib",
+      "complement": "complement",
+      "cp": "cp",
+      "libelle_2": "libelle_2",
+      "nom_de_l_etablissement": "nom_de_l_etablissement",
+      "statut": "statut",
+      "type_adresse": "type_adresse"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.adressesetdonneesgpsdesbibliotheques.ae3c5c11",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Les biblioth\u00e8ques des collectivit\u00e9s territoriales \u2014 adresses et donn\u00e9es d\u2019activit\u00e9",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "adresses_et_donnees_gps_des_bibliotheques_municipales",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/adresses_et_donnees_gps_des_bibliotheques_municipales/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/zones_dactivites_economiques_existantes/exports/json?limit=5000"
+  },
+  "description": " Ce jeu contient les donn\u00e9es relatives aux zones d'activit\u00e9s \u00e9conomiques existantes en 2022. Vous trouverez les informations d\u00e9taill\u00e9es ici: Fiche de m\u00e9tadonn\u00e9es ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_zae",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "assoc_entreprises": "assoc_entreprises",
+      "commune": "commune",
+      "id_zae": "id_zae",
+      "nom_zae": "nom_zae",
+      "situ_geo": "situ_geo",
+      "superficie": "superficie",
+      "thd": "thd",
+      "voca": "voca"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zonesdactiviteseconomiquesexistantes.1314cafb",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Zones d'activit\u00e9s \u00e9conomiques existantes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zones_dactivites_economiques_existantes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/zones_dactivites_economiques_existantes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

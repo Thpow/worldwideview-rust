@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/trambus-parcs-relais/exports/json?limit=5000"
+  },
+  "description": "Cette couche de points localise les parcs-relais d\u00e9j\u00e0 existants ou en projet accompagnant les lignes en projet du trambus de Rennes M\u00e9tropole. L'attribut 'version' permet d'identifier la version des donn\u00e9es consultable. Des r\u00e9visions sont en effet possibles \u00e0 tout moment.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arret_nom": "arret_nom",
+      "gml_id": "gml_id",
+      "id": "id",
+      "li_code": "li_code",
+      "nb_max_places": "nb_max_places",
+      "nb_min_places": "nb_min_places",
+      "nom": "nom",
+      "version": "version"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.trambusparcsrelais.8a60b410",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Projet trambus de Rennes M\u00e9tropole \u2014 parcs-relais XXXXX",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "trambus-parcs-relais",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/trambus-parcs-relais/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

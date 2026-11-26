@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/centres-de-vote/exports/json?limit=5000"
+  },
+  "description": "Localisation des centres de vote sur les communes de Rennes M\u00e9tropole. Un centre de vote abrite un ou plusieurs bureaux de vote identifi\u00e9(s) par leur num\u00e9ro. Figurent \u00e9galement des pr\u00e9cisions sur leur localisation (adresse et b\u00e2timent).",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "c_nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "c_nom": "c_nom",
+      "centre_id": "centre_id",
+      "code_insee": "code_insee",
+      "loc_adr": "loc_adr",
+      "loc_bat": "loc_bat",
+      "loc_salle": "loc_salle",
+      "loc_voie": "loc_voie",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.centresdevote.096cd70d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Centres de vote sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "centres-de-vote",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/centres-de-vote/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

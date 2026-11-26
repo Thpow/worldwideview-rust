@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/eg_geothermie_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es surfaciques, repr\u00e9sente \u00e0 la maille 100m x 100m, le potentiel g\u00e9othermique du sous-sol de la m\u00e9tropole bordelaise (disponibilit\u00e9 de la ressource, gamme de d\u00e9bits maximum agr\u00e9g\u00e9s par plage de profondeur, conductivit\u00e9 thermique estim\u00e9e par plage de profondeur, zone potentielle de stockage souterrain) ainsi que les contraintes r\u00e9glementaires et techniques. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "geom_err",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "conductivite200m": "conductivite200m",
+      "conductivite50m": "conductivite50m",
+      "geom_err": "geom_err",
+      "gid": "gid",
+      "ident": "ident",
+      "q100m": "q100m",
+      "q200m": "q200m",
+      "q50m": "q50m"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.eggeothermies.c8509b44",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Potentiel g\u00e9othermique du sous-sol",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "eg_geothermie_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/eg_geothermie_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

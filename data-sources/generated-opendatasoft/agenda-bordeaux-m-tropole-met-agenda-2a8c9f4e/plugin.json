@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/met_agenda/exports/json?limit=5000"
+  },
+  "description": " Liste des \u00e9v\u00e9nements publics de Bordeaux M\u00e9tropole publi\u00e9s dans les agendas OpenAgenda. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "location_name",
+    "latitude": "location_coordinates.lat",
+    "longitude": "location_coordinates.lon",
+    "properties": {
+      "firstdate_begin": "firstdate_begin",
+      "firstdate_end": "firstdate_end",
+      "lastdate_begin": "lastdate_begin",
+      "lastdate_end": "lastdate_end",
+      "slug": "slug",
+      "title_fr": "title_fr",
+      "uid": "uid",
+      "updatedat": "updatedat"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.metagenda.2a8c9f4e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Agenda Bordeaux M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "met_agenda",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "location_coordinates",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/met_agenda/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

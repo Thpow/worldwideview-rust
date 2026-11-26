@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/YTApDBs0YanBdxkq/arcgis/rest/services/DroneAreas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Airports' from 'DroneAreas'. Airports and 5 mile buffer areas around each airport.",
+  "format": "declarative",
+  "id": "arcgis.74420db4e3d7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "DroneAreas \u2014 Airports",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "74420db4e3d741a0bc9687df92c7574e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=74420db4e3d741a0bc9687df92c7574e",
+    "layerName": "Airports",
+    "license": "see upstream item/service terms",
+    "modified": 1521549695000,
+    "numViews": 21237,
+    "owner": "DPotter@tampaairport.com_flytpa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/YTApDBs0YanBdxkq/arcgis/rest/services/DroneAreas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

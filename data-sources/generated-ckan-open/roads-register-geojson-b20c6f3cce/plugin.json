@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/roads-register/exports/geojson"
+  },
+  "description": "This dataset describes the register of public roads to record the details of the public roads, and ancillary areas, for which the City of Ballarat is responsible under the requirements of the Road Management Act (2004). The register contains the name of the public road, it's location, the suburb where the public road is located, the surface treatment and the category of the public road. The information was collected as the road were established and modified. The intended use of the information is to inform the public of the register of public roads for the City of Ballarat. This dataset is static and is only updated if there is a change.",
+  "format": "declarative",
+  "id": "ckan-open.australia.b20c6f3cce",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Roads Register \u2014 Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "roads-register",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/roads-register",
+    "license": "Other (Open)",
+    "modified": "2025-01-10T01:38:13.452045",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "9ac2da1f-6edc-5ff4-ba51-b6e9fb89d7cc",
+    "resourceName": "GEOJSON",
+    "resourceUrl": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/roads-register/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

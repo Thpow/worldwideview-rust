@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoportal.gov.mb.ca/api/download/v1/items/619eac487cd84953adfd1e72b78f1990/geojson?layers=0"
+  },
+  "description": "Weather stations operated by Manitoba Agriculture. Manitoba Agriculture operates a network of over 100 weather stations across Manitoba's agricultural region which provide hourly updated air temperature, relative humidity, precipitation, wind speed and direction, soil temperature and soil moisture. The WeatherStations feature class displays the location of the weather stations and its table contains a link to current weather for each station. Fields included: Weather Stations (StnName) Weather station name Latitude (LatDD) Latitude in decimal degrees Longitude (LongDD) Longitude in decimal degrees Elevation (m) (Elevation) Elevation in metres above sea level AgRegion Local geographic region for agriculture management in Manitoba More information (URL) Website link to information sheet on t",
+  "format": "declarative",
+  "id": "ckan-open.canada.e5023c2845",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Weather Stations \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "31f8ba16-7c2f-a4c1-483b-38d5aaeca3cd",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoportal.gov.mb.ca/api/download/v1/items/619eac487cd84953adfd1e72b78f1990/geojson?layers=0",
+    "license": "OpenMB Information and Data Use License",
+    "modified": "2025-02-05T19:09:43.299111",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "adeb1ecc-3730-455f-959a-a5b6b8c59da2",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://geoportal.gov.mb.ca/api/download/v1/items/619eac487cd84953adfd1e72b78f1990/geojson?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

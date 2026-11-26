@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/wHtOhDQeUxQY5fQy/arcgis/rest/services/Water_Service_CCNs/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water_Service_CCNs' from 'Water Service CCNs'. This dataset is used by PUCT's Water Utility Regulation Division to maintain a current spatial inventory of all CCNs. This information is used by state and local governmental agencies, water and sewer utility service purveyors, and the public. This layer shows the official water CCN service areas that have been designated by the PUCT. All CCNs go t",
+  "format": "declarative",
+  "id": "arcgis.945cecc15098.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Water Service CCNs",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "945cecc1509845ee8b0428da5303269b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=945cecc1509845ee8b0428da5303269b",
+    "layerName": "Water_Service_CCNs",
+    "license": "see upstream item/service terms",
+    "modified": 1794854642000,
+    "numViews": 12182,
+    "owner": "ipatrick_Granbury_Tx",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/wHtOhDQeUxQY5fQy/arcgis/rest/services/Water_Service_CCNs/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

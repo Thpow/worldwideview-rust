@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/xeqp-qz8h.json?$limit=5000"
+  },
+  "description": "In accordance with NYC Administrative Code section 19-182.3, the Serious Injury Response, Tracking & Analysis Program (SIRTA) is a program at the New York City Department of Transportation (NYC DOT) that investigates, analyzes and reports on serious vehicular crashes, review street design, infrastructure and driver behavior at each crash location, and makes recommendations for safety street design or infrastructure. This dataset provides information on serious vehicular crashes that were analyzed and reported on as part of SIRTA.   For more information, please visit the NYC DOT website: https://www.nyc.gov/html/dot/html/about/dotlibrary.shtml#data",
+  "format": "declarative",
+  "id": "socrata.xeqpqz8h.cdc731be",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Serious Injury Response, Tracking & Analysis Program (SIRTA)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "crashes",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/xeqp-qz8h",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "xeqp-qz8h",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

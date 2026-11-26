@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/elytrtr_qpv/exports/json?limit=5000"
+  },
+  "description": " Le Contrat de Ville de l'Eurom\u00e9tropole de Strasbourg a \u00e9t\u00e9 vot\u00e9 \u00e0 l'unanimit\u00e9 lors du Conseil de l'Eurom\u00e9tropole du 26 juin 2015. Ce nouveau contrat fait suite au Contrat urbain de coh\u00e9sion sociale (CUCS) et est pleinement articul\u00e9 avec la r\u00e9novation urbaine. Le Contrat de Ville identifie 18 Quartiers prioritaires de la Politique de la Ville (QPV). Ces 18 quartiers repr\u00e9sentent plus de 77.000 habitants r\u00e9partis sur 5 communes, soit plus de 16% de la population de l'agglom\u00e9ration. Sept de ces 18 QPV font l'objet d'un Projet de r\u00e9novation urbaine (PRU), qui vise \u00e0 am\u00e9liorer le cadre de vie de ces quartiers. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_qp",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_qp": "code_qp",
+      "commune_qp": "commune_qp",
+      "nom_qp": "nom_qp"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.elytrtrqpv.00306b8a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Quartiers prioritaires de la politique de la ville 2015-2023",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "elytrtr_qpv",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/elytrtr_qpv/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

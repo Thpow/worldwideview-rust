@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://internal.open.piercecountywa.gov/resource/q79c-akif.json?$limit=5000"
+  },
+  "description": "The Housing Affordability Index, calculated by the Runstad Center for Real Estate Studies, measures the ability of a middle-income family to carry the mortgage payments on a median-price home. When the index is 100 there is a balance\r between the family\u2019s ability to pay and the cost. Higher indexes indicate housing is more affordable.\r \r For example, an index of 126 means that a median-income family has 26 percent more income than the bare minimum required to qualify for a mortgage on a median-price home. An index of 80 means that a median-income family has less income than the minimum required.",
+  "format": "declarative",
+  "id": "socrata.q79cakif.4b7a2fe9",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Housing Affordability Index",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "housing",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://internal.open.piercecountywa.gov/d/q79c-akif",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "q79c-akif",
+    "sourceDomain": "internal.open.piercecountywa.gov",
+    "updateStrategy": "poll"
+  }
+}

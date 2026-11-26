@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/6fiE7QkLWSPMd0N5/arcgis/rest/services/Sustainable_Transportation/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sustainable Transporation' from 'Indego Bike Share Stations - MAIN'. Sustainable Transportation layer contains the location of Bicycle Repair Stations, Bike Racks, and Electric Car Charging Stations.",
+  "format": "declarative",
+  "id": "arcgis.606400d3e56c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Indego Bike Share Stations - MAIN \u2014 Sustainable Transporation",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "606400d3e56c41fc94246be15c2d245f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=606400d3e56c41fc94246be15c2d245f",
+    "layerName": "Sustainable Transporation",
+    "license": "see upstream item/service terms",
+    "modified": 1698951547000,
+    "numViews": 20528,
+    "owner": "rebecca.collins@temple.edu_Temple",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/6fiE7QkLWSPMd0N5/arcgis/rest/services/Sustainable_Transportation/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

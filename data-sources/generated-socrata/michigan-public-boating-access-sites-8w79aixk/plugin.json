@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://michigan-data.demo.socrata.com/resource/8w79-aixk.json?$limit=5000"
+  },
+  "description": "Socrata open dataset 8w79-aixk.",
+  "format": "declarative",
+  "id": "socrata.8w79aixk.4b1a9208",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "socrata-open-data"
+  ],
+  "name": "Michigan Public Boating Access Sites",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "boat",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://michigan-data.demo.socrata.com/d/8w79-aixk",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "8w79-aixk",
+    "sourceDomain": "michigan-data.demo.socrata.com",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.pa.gov/resource/sbd3-dcfc.json?$limit=5000"
+  },
+  "description": "The juvenile justice system has a responsibility to protect the community from known juvenile offenders. Juveniles who do not commit a new offense while under court supervision have a higher probability of remaining crime free. This data represents the number and percentage of juveniles who successfully completed supervision without a new offense resulting in a Consent Decree, Adjudication of Delinquency, ARD, Nolo Contendere, or finding of guilt in a criminal procedure. <br/> CY - Calendar Year  This dataset is contained within the Juvenile Court Judges' Commission\u2019s 2018 Statewide Juvenile Justice Outcome Measure report: this report reflects outcomes of juvenile offenders whose cases were closed during the report period and who have received a period of supervision from a county juvenile",
+  "format": "declarative",
+  "id": "socrata.sbd3dcfc.bce37792",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Case Closing without a New Offense CY 2018 By County as Reported by the Juvenile Court Judges'",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "offenses",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.pa.gov/d/sbd3-dcfc",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "sbd3-dcfc",
+    "sourceDomain": "data.pa.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/sv_angela_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es pr\u00e9sente la localisation des partenaires membres du dispositif \"Demandez Angela\", un dispositif qui vise \u00e0 lutter contre le harc\u00e8lement et les violences sexistes et sexuelles dans l'espace public ainsi que le sentiment d'ins\u00e9curit\u00e9. Les partenaires sont des \u00e9tablissements priv\u00e9s et publics, de jour et de nuit, qui s'engagent \u00e0 respecter la charte d'adh\u00e9sion, \u00e0 suivre une s\u00e9quence de sensibilisation sur la pr\u00e9vention des violences sexistes et sexuelles et l'accueil des victimes et \u00e0 communiquer aupr\u00e8s du public sur leur adh\u00e9sion. Ce jeu de donn\u00e9es indique le nom du partenaire, son adresse et sa typologie d'ouverture (jour/nuit) ainsi qu'un lien vers sa page Instagram ou \u00e0 d\u00e9faut son site web. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "cdate": "cdate",
+      "complement_adresse": "complement_adresse",
+      "gid": "gid",
+      "libelle": "libelle",
+      "mdate": "mdate",
+      "ouverture": "ouverture",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.svangelap.37f83186",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Lieux du dispositif Demandez Angela",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sv_angela_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/sv_angela_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

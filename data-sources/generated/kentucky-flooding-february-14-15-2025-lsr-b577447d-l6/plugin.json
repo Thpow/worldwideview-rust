@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/LT1iWT50Endhh6TU/arcgis/rest/services/Kentucky_Flooding_February_14_15__2025/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LSR' from 'Kentucky Flooding February 14-15, 2025'. The Kentucky flooding event on February 14, 2025, resulted in significant damage and loss of life. Approximately nine inches of rain fell, causing widespread flooding and at least 22 fatalities in Kentucky. The damage was extensive, with initial assessments indicating more than $50 million in damage to roads and infrastructure, including the destru",
+  "format": "declarative",
+  "id": "arcgis.b577447d05ad.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "LSR",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b577447d05ad40f198c61ef63fcea0a5",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b577447d05ad40f198c61ef63fcea0a5",
+    "layerName": "LSR",
+    "license": "see upstream item/service terms",
+    "modified": 1768185405000,
+    "numViews": 5987,
+    "owner": "jeffhuffman",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/LT1iWT50Endhh6TU/arcgis/rest/services/Kentucky_Flooding_February_14_15__2025/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

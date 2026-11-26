@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/les_hotels_classes_en_ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Liste et g\u00e9olocalisation des h\u00f4tels franciliens class\u00e9s de 1 \u00e0 5 \u00e9toiles selon l'article 4 de l'arr\u00eat\u00e9 du 23 d\u00e9cembre 2009 fixant les normes et la proc\u00e9dure de classement des h\u00f4tels de tourisme 1 \u00e9toile correspond \u00e0 l'h\u00f4tellerie \u00e9conomique Surface minimum d'une chambre double doit \u00eatre de 9 m\u00b2, hors sanitaires. Ceux-ci peuvent \u00eatre priv\u00e9s ou communs. 2 et 3 \u00e9toiles correspondent au milieu de gamme Personnel qui parle au moins une langue officielle europ\u00e9enne en plus du fran\u00e7ais. Accueil garanti au moins dix heures par jour. Surface minimale de la chambre double est de 9 m\u00b2 hors sanitaires pour les 2 \u00e9toiles et de 13,5 m\u00b2, sanitaires inclus, pour les 3 \u00e9toiles. 4 et 5 \u00e9toiles indiquent une h\u00f4tellerie haut de gamme et tr\u00e8s haut de gamme Chambres spacieuses, au moins 16 m\u00b2, sanitaires inclus",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commercial",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "classement": "classement",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "date_de_classement": "date_de_classement",
+      "date_de_publication_de_l_etablissement": "date_de_publication_de_l_etablissement",
+      "departement": "departement",
+      "nom_commercial": "nom_commercial"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.leshotelsclasseseniledefrance.73b78388",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "La carte des h\u00f4tels class\u00e9s en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "les_hotels_classes_en_ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/les_hotels_classes_en_ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

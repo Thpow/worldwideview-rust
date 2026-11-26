@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/uKh72TYBlxpm42Cm/arcgis/rest/services/Volcanic_MtAdams_NearVolcanoHazards/FeatureServer/16/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Volcanic_MtAdams_NearVolcanoHazards' from 'Volcanic_MtAdams_NearVolcanoHazards'. The purpose of this compilation is to provide information on volcanic hazards in Washington State.",
+  "format": "declarative",
+  "id": "arcgis.498466814619.l16",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Volcanic MtAdams Near Volcano Hazards",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4984668146194afb90b68fd31083d801",
+    "arcgisLayerId": 16,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4984668146194afb90b68fd31083d801",
+    "layerName": "Volcanic_MtAdams_NearVolcanoHazards",
+    "license": "see upstream item/service terms",
+    "modified": 1753731265000,
+    "numViews": 6272,
+    "owner": "SkamaniaGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/uKh72TYBlxpm42Cm/arcgis/rest/services/Volcanic_MtAdams_NearVolcanoHazards/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

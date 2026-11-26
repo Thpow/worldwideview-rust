@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoserver.imas.utas.edu.au/geoserver/seamap/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=SeamapAus_QLD_MoretonBay_seagrass_2015&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The aim of this study was to create a seagrass presence/absence map for the optically complex waters of Moreton Bay. The capability to map seagrass meadows in waters of varying clarity using a consistent and repeatable method is an invaluable resource for conservation and management of seagrass regionally and globally. The map was created using an adaptation of a Google Earth Engine (GEE) cloud processing and machine learning algorithm which for seagrass, utilized citizen science spot check field data, Landsat 8 OLI imagery pulled directly from GEE, a bathymetry layer (30 m), slope derived from depth and a coral mask. This dataset consists of a shapefile that shows seagrass presence (\u2265 25 % cover) and substrate mapped simultaneously for the turbid waters of the Western Bay coastline and th",
+  "format": "declarative",
+  "id": "ckan-open.australia.3fa08f7036",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Seagrass cover map for the optically complex waters of Moreton Bay, Queensland \u2014 Shape-zip",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "seagrass-cover-map-for-the-optically-complex-waters-of-moreton-bay-queensland3",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoserver.imas.utas.edu.au/geoserver/seamap/wfs?version=1.0.0&request=GetFeature&typeName=SeamapAus_QLD_MoretonBay_seagrass_2015&outputFormat=SHAPE-ZIP",
+    "license": "notspecified",
+    "modified": "2026-10-01T01:43:41.883463",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "5ee31bfe-aa6a-4912-9c4a-b5215065cf73",
+    "resourceName": "SHAPE-ZIP",
+    "resourceUrl": "https://geoserver.imas.utas.edu.au/geoserver/seamap/wfs?version=1.0.0&request=GetFeature&typeName=SeamapAus_QLD_MoretonBay_seagrass_2015&outputFormat=SHAPE-ZIP",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "SeamapAus_QLD_MoretonBay_seagrass_2015",
+    "wfsVersion": "2.0.0"
+  }
+}

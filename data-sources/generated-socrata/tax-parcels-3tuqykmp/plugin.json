@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://internal.open.piercecountywa.gov/resource/3tuq-ykmp.json?$limit=5000"
+  },
+  "description": "Tax parcel polygons throughout Pierce County, including condos, but not including mobile homes which can be found in the \"Mobile Home\" layer instead.   Parcel number is the unique identifier and additional parcel attribution can be found here (https://www.piercecountywa.gov/736/Data-Downloads).  Click the link for Use Code Descriptions (https://www.piercecountywa.gov/DocumentCenter/View/604/Use-Code-Listing?bidId=).    Please read metadata (https://matterhorn.piercecountywa.gov/GISmetadata/pdbparc_taxparcel.html) for additional information.  Any use or data download constitutes acceptance of the Terms of Use (https://matterhorn.piercecountywa.gov/disclaimer/PierceCountyGISDataTermsofUse.pdf). If you have questions or need supplemental information, please call the Assessor-Treasurer Operati",
+  "format": "declarative",
+  "id": "socrata.3tuqykmp.d7fd367e",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Tax Parcels",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "commercial property",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://internal.open.piercecountywa.gov/d/3tuq-ykmp",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "3tuq-ykmp",
+    "sourceDomain": "internal.open.piercecountywa.gov",
+    "updateStrategy": "poll"
+  }
+}

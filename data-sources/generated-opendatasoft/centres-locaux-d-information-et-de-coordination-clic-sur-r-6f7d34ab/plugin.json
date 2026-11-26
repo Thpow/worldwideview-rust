@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/clic_rm/exports/json?limit=5000"
+  },
+  "description": "Les Centre Locaux d'Information et de Coordination (CLIC) sont des espaces d'accueil, d'\u00e9coute, d'information et d'orientation pour aider les personnes \u00e2g\u00e9es et (sauf \u00e0 Rennes) les personnes handicap\u00e9es dans leur vie quotidienne. Les CLIC s'adressent aussi aux professionnels du secteur social et de la sant\u00e9.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_clic_min",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "id_clic": "id_clic",
+      "nom_clic_maj": "nom_clic_maj",
+      "nom_clic_min": "nom_clic_min"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.clicrm.6f7d34ab",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Centres Locaux d'Information et de Coordination (CLIC) sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "clic_rm",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/clic_rm/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

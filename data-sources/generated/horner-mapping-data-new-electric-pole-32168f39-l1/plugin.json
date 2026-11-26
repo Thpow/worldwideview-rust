@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/cRvLdSPAsRupRo7I/arcgis/rest/services/Horner_Mapping_Data/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'New Electric Pole' from 'Horner Mapping Data'.",
+  "format": "declarative",
+  "id": "arcgis.32168f39b12b.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Horner Mapping Data \u2014 New Electric Pole",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "32168f39b12b480dbbdd2940fb79fc4a",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=32168f39b12b480dbbdd2940fb79fc4a",
+    "layerName": "New Electric Pole",
+    "license": "see upstream item/service terms",
+    "modified": 1727964502000,
+    "numViews": 4670,
+    "owner": "khluca01",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/cRvLdSPAsRupRo7I/arcgis/rest/services/Horner_Mapping_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

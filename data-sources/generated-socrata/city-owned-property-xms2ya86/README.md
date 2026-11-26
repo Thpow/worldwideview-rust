@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://citydata.mesaaz.gov/d/xms2-ya86
 - Portal domain: `citydata.mesaaz.gov`
 - Resource ID: `xms2-ya86`
-- Discovery term: `property`
+- Discovery term: `cemetery`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

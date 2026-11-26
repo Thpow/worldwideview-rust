@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/CzWZ8m5FuciqBibe/arcgis/rest/services/Manawatu_Active_Folds/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Manawatu_Active_Folds' from 'Manawatu Active Folds'. The location of active surface folds mapped as part of a project to define Fault Avoidance Zones in Manawatu District. Created by GNS Science using LiDAR data and a regional Digital Surface Model provided by Horizons Regional Council, and from data extracted from the current Geological Map of New Zealand 1:250,000 (Heron 2018).",
+  "format": "declarative",
+  "id": "arcgis.db8bfce7b04d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Manawatu Active Folds",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "db8bfce7b04d4883af231c9dbb3cb6e9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=db8bfce7b04d4883af231c9dbb3cb6e9",
+    "layerName": "Manawatu_Active_Folds",
+    "license": "see upstream item/service terms",
+    "modified": 1657756019000,
+    "numViews": 24328,
+    "owner": "EOC_ManawatuDC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/CzWZ8m5FuciqBibe/arcgis/rest/services/Manawatu_Active_Folds/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

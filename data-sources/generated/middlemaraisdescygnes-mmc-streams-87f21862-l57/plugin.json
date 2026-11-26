@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/Q6wTdPdCh608iNrJ/arcgis/rest/services/MiddleMaraisdesCygnes/FeatureServer/57/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MMC_Streams' from 'MiddleMaraisdesCygnes'. Middle Marais des Cygnes watershed",
+  "format": "declarative",
+  "id": "arcgis.87f2186212e7.l57",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polyline"
+  ],
+  "name": "Middle Maraisdes Cygnes \u2014 MMC Streams",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "87f2186212e74e79a0785061cd61b4d9",
+    "arcgisLayerId": 57,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=87f2186212e74e79a0785061cd61b4d9",
+    "layerName": "MMC_Streams",
+    "license": "see upstream item/service terms",
+    "modified": 1784033843000,
+    "numViews": 17884,
+    "owner": "michael.pegg.kdhe",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/Q6wTdPdCh608iNrJ/arcgis/rest/services/MiddleMaraisdesCygnes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

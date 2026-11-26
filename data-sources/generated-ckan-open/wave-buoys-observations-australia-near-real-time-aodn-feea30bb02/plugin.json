@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "http://geoserver-123.aodn.org.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=imos%3Aanmn_nrs_rt_wave_timeseries_data&outputFormat=json&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Buoys provide integral wave parameters. Buoy data from the following organisations contribute to the National Wave Archive: Manly Hydraulics Laboratory (part of the NSW Department of Climate Change, Energy, the Environment and Water (DCCEEW), which has assumed function of the former NSW Office of Environment and Heritage (OEH)); Bureau of Meteorology; Western Australia Department of Transport (DOT); the Queensland Department of Environment and Science (DES); the Integrated Marine Observing System (IMOS); Gippsland Ports; the NSW Nearshore Wave Data Program from the NSW Department of Climate Change, Energy, the Environment and Water (DCCEEW); the University of Western Australia (UWA); Deakin University, Pilbara Ports Authority and Flinders University and South Australian Research and Develo",
+  "format": "declarative",
+  "id": "ckan-open.australia.feea30bb02",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Wave buoys Observations - Australia - near real-time \u2014 aodn wave nrt timeseries data (australia)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "wave-buoys-observations-australia-near-real-time1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://geoserver-123.aodn.org.au/geoserver/ows",
+    "license": "notspecified",
+    "modified": "2026-07-10T15:08:31.244161",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "e6c43f90-c679-4aaa-b7a9-a3737e7b2d0a",
+    "resourceName": "aodn:aodn_wave_nrt_v2_timeseries_data",
+    "resourceUrl": "http://geoserver-123.aodn.org.au/geoserver/ows",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "imos:anmn_nrs_rt_wave_timeseries_data",
+    "wfsVersion": "2.0.0"
+  }
+}

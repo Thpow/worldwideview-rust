@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Ezk9fcjSUkeadg6u/arcgis/rest/services/nuclear_plants_052017/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'nuclear_plants_052017' from 'nuclear_plants_052017'. Nuclear plants in the USA. EIA data as processed by Meg on 5.20.17.",
+  "format": "declarative",
+  "id": "arcgis.172abb8243bd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "nuclear plants 052017",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "172abb8243bd46a08b824c1baa072a79",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=172abb8243bd46a08b824c1baa072a79",
+    "layerName": "nuclear_plants_052017",
+    "license": "see upstream item/service terms",
+    "modified": 1520550297000,
+    "numViews": 10332,
+    "owner": "Remysfranklin_uagis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Ezk9fcjSUkeadg6u/arcgis/rest/services/nuclear_plants_052017/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

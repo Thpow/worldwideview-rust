@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://gnb.socrata.com/api/geospatial/gdx2-xdus?method=export&format=GeoJSON"
+  },
+  "description": "This dataset shows the average annual daily traffic (AADT) counts at specific point locations on the DTI highway network. Data was collected in 2023.",
+  "format": "declarative",
+  "id": "ckan-open.canada.7fd27224a8",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Average Annual Daily Traffic (AADT) Counts at Point Locations on the DTI Highway Network",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "7d99f548-b36d-3b82-bb7f-36c7fff71baa",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gnb.socrata.com/api/geospatial/gdx2-xdus?method=export&format=GeoJSON",
+    "license": "Open Government Licence - New Brunswick",
+    "modified": "2026-11-25T15:31:25.936147",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "fc36b618-3c98-4522-8e14-14768685f979",
+    "resourceName": "Average Annual Daily Traffic (AADT) Counts at Point Locations on the DTI Highway Network (Geojson)",
+    "resourceUrl": "https://gnb.socrata.com/api/geospatial/gdx2-xdus?method=export&format=GeoJSON",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

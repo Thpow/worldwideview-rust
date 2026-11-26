@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoserver.imas.utas.edu.au/geoserver/imas/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=Palmer_TasTideMonitoring&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "In collaboration with the Tasmanian State Emergency Service, water level monitoring instruments were installed to enable the collection of data in four estuaries identified as being vulnerable to coastal and compound flooding: Derwent Estuary, Huon Estuary, Georges Bay, and Macquarie Harbour. These instruments recorded fluctuations in water levels due to the combined influences of tide, river discharge, and weather events. The effects of the January 2022 Hunga Tonga-Hunga Ha\u2019apai tsunami following a significant submarine volcanic explosion was also recorded in three out of the four estuaries. The datasets, comprising reduced water level observations, predicted water level, and residuals, are available from the IMAS Data Portal. Water level observations of varying duration were recorded bet",
+  "format": "declarative",
+  "id": "ckan-open.australia.2850f370b3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Tasmania Tide Monitoring Project \u2014 DATA Access - download full complied dataset via WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "tasmania-tide-monitoring-project2",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoserver.imas.utas.edu.au/geoserver/imas/wfs?version=1.0.0&request=GetFeature&typeName=Palmer_TasTideMonitoring&outputFormat=csv",
+    "license": "notspecified",
+    "modified": "2026-09-10T01:06:00.221857",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "c811d2b0-8743-4b65-a130-6807c01d4af9",
+    "resourceName": "DATA ACCESS - download full complied dataset via WFS",
+    "resourceUrl": "https://geoserver.imas.utas.edu.au/geoserver/imas/wfs?version=1.0.0&request=GetFeature&typeName=Palmer_TasTideMonitoring&outputFormat=csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "Palmer_TasTideMonitoring",
+    "wfsVersion": "2.0.0"
+  }
+}

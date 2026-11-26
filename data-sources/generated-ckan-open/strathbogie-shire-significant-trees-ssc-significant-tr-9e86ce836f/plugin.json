@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=2cf3acb6-b216-490d-a911-d3da30622061&limit=5000"
+  },
+  "description": "Point data of significant trees within Strathbogie Shire Council Although due care has been taken to ensure that this data is correct no warranty is expressed or implied by the Strathbogie Shire Council in its use.",
+  "format": "declarative",
+  "id": "ckan-open.australia.9e86ce836f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Strathbogie Shire Significant Trees \u2014 ssc significant trees point.csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "strathbogie-shire-significant-trees",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/5f945c9d-5e71-446e-81e7-7a4e40ae9d2f/resource/2cf3acb6-b216-490d-a911-d3da30622061/download/ssc_significant_trees_point.csv",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2025-10-27T05:47:46.628328",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "2cf3acb6-b216-490d-a911-d3da30622061",
+    "resourceName": "ssc_significant_trees_point.csv",
+    "resourceUrl": "https://data.gov.au/data/dataset/5f945c9d-5e71-446e-81e7-7a4e40ae9d2f/resource/2cf3acb6-b216-490d-a911-d3da30622061/download/ssc_significant_trees_point.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

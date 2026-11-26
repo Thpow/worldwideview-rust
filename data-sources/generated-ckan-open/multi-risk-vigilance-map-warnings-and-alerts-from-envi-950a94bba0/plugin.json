@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoegl.msp.gouv.qc.ca/apis/wss/aleas.fcgi?service=wfs&version=1.1.0&request=getfeature&typename=masas_naad_adna_s_public&outputformat=geojson&srsName=epsg:4326"
+  },
+  "description": "The Multi-Risk Vigilance Card is a product developed by the Ministry of Internal Security (MSI) that brings together warnings and reports on phenomena of natural origin that may have consequences on the safety of citizens, goods and services to the population. It is updated continuously automatically. It allows for continuous monitoring of the province's territory in relation to dangerous natural phenomena. Environment and Climate Change Canada weather warnings for blizzard, fog, freezing rain, rain, fog, freezing rain, rain, snow, hail, hurricanes, tropical storms, winter storms, severe storms, tornadoes, tornadoes, storm winds, storm winds, strong winds, strong winds, strong winds, hurricane force winds, high winds, hurricane-force winds, heat waves, and all weather events whose severity",
+  "format": "declarative",
+  "id": "ckan-open.canada.950a94bba0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Multi-risk vigilance map-warnings and alerts from Environment and Climate Change Canada \u2014 Alert",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "faa9277d-e679-4d81-9511-5916806eeb23",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoegl.msp.gouv.qc.ca/apis/wss/aleas.fcgi?service=wfs&version=1.1.0&request=getfeature&typename=masas_naad_adna_s_public&outputformat=geojson&srsName=epsg:4326",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-11-25T19:03:29.829968",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "60c5055e-51b4-4ba7-87b2-9d523581fd71",
+    "resourceName": "Alert weather alerts in GeoJSON",
+    "resourceUrl": "https://geoegl.msp.gouv.qc.ca/apis/wss/aleas.fcgi?service=wfs&version=1.1.0&request=getfeature&typename=masas_naad_adna_s_public&outputformat=geojson&srsName=epsg:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/synthese_pos_plu_2016/exports/json?limit=5000"
+  },
+  "description": "Synth\u00e8se des zonages des Plans d'Occupation des Sols (POS) et des Plans Locaux d'Urbanisme (PLU) des communes de Rennes M\u00e9tropole, au 31/12/2016. Synth\u00e8se annuelle issues des POS/PLU opposables, saisis et r\u00e9alis\u00e9s sur SIG par le Service Planification et \u00c9tudes Urbaines de Rennes M\u00e9tropole.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "datvalid": "datvalid",
+      "gml_id": "gml_id",
+      "id": "id",
+      "id_docurba": "id_docurba",
+      "libelle": "libelle",
+      "libelong": "libelong",
+      "objectid": "objectid",
+      "typezone": "typezone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.syntheseposplu2016.5d87821f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Synth\u00e8se des zonages POS et PLU des communes de Rennes M\u00e9tropole (d\u00e9cembre 2016)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "synthese_pos_plu_2016",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/synthese_pos_plu_2016/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/bornes_fr1/exports/json?limit=5000"
+  },
+  "description": " La loi de 1922 fixait un cadre au d\u00e9veloppement et l\u2019urbanisation des terrains de l\u2019ancienne zone militaire c\u00e9d\u00e9s \u00e0 la Ville. L'emprise concern\u00e9e s'appuyait notamment sur le premier rayon de servitude militaire (Festungsrayon 1 - FR1) qui avait fait l'objet d'un bornage : ce jeu de donn\u00e9es contient les coordonn\u00e9es de ces bornes. Plus d'information sur la ceinture verte Quelques \u00e9l\u00e9ments techniques quant aux sources ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "num_fr1",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commentaire": "commentaire",
+      "existe": "existe",
+      "num_fr1": "num_fr1",
+      "photo": "photo",
+      "x_cc48": "x_cc48",
+      "y_cc48": "y_cc48"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bornesfr1.0b2f97a1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Bornes du Festungsrayon 1",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bornes_fr1",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/bornes_fr1/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/viabilite-hivernale/exports/json?limit=5000"
+  },
+  "description": "La Viabilit\u00e9 Hivernale est l\u2019\u00e9tat des conditions de circulation et du trafic r\u00e9sultant des diverses actions et dispositions prises par tous ces acteurs pour s\u2019adapter ou combattre directement ou indirectement les ph\u00e9nom\u00e8nes routiers hivernaux. Rennes M\u00e9tropole, en tant qu'acteur charg\u00e9 de g\u00e9rer les routes sur son territoire, doit mettre en \u0153uvre les moyens n\u00e9cessaires pour garantir une s\u00e9curit\u00e9 maximale aux conducteurs y compris lors de ph\u00e9nom\u00e8nes m\u00e9t\u00e9orologiques hivernaux pouvant entraver la circulation. Cette couche de donn\u00e9es identifie les tron\u00e7ons de route class\u00e9s selon leur niveau de priorit\u00e9 de prise en charge par les services voirie m\u00e9tropolitains.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "domaine": "domaine",
+      "facturation_tiers": "facturation_tiers",
+      "gestionnaire": "gestionnaire",
+      "gml_id": "gml_id",
+      "hors_rm": "hors_rm",
+      "id": "id",
+      "id_circuit": "id_circuit",
+      "niveau_service": "niveau_service"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.viabilitehivernale.96204ae2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Viabilit\u00e9 Hivernale (VH) sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "viabilite-hivernale",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/viabilite-hivernale/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

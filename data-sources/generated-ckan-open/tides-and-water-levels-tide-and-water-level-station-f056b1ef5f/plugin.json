@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/87b08750-4180-4d31-9414-a9470eba9b42/attachments/tide%20and%20water%20level%20station.csv"
+  },
+  "description": "Canadian tides and water level station information, benchmarks, observed water level data, and tidal predictions. The Canadian tide and water level data archive presently holds water level observations reported from over a thousand stations, with the earliest dating back to 1848. The number of observations spans on average 6 years per station, with 60 stations measuring water levels for over 50 years. Over 800 stations are subjected to appreciable effect of tides, and for most of these stations, the Canadian Hydrographic Service (CHS) calculates and publishes predictions of the water levels associated with the vertical movement of the tide. Observations from the CHS Permanent Water Level Network are added on a daily to monthly basis. Data are also exchanged annually with the Water Survey o",
+  "fieldMapping": {
+    "id": "id",
+    "label": "STATION_NAME",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.f056b1ef5f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Tides and Water Levels \u2014 tide and water level station",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "87b08750-4180-4d31-9414-a9470eba9b42",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/87b08750-4180-4d31-9414-a9470eba9b42/attachments/tide%20and%20water%20level%20station.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2026-03-24T09:06:43.718001",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "80590b31-5b20-4a9d-80fd-0e5922801a97",
+    "resourceName": "tide and water level station",
+    "resourceUrl": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/87b08750-4180-4d31-9414-a9470eba9b42/attachments/tide%20and%20water%20level%20station.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

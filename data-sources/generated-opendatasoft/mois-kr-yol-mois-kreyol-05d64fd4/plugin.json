@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/mois-kreyol/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense les \u00e9v\u00e8nements organis\u00e9s en \u00cele-de-France dans le cadre du Mois Kr\u00e9yol de la R\u00e9gion \u00cele-de-France. Chaque ann\u00e9e au mois d'octobre, traditionnellement consacr\u00e9 \u00e0 la c\u00e9l\u00e9bration des langues et cultures cr\u00e9oles, la R\u00e9gion soutient les associations franciliennes qui organisent des \u00e9v\u00e8nements festifs valorisant la culture cr\u00e9ole et ultramarine : musiques et danses traditionnelles, dict\u00e9es cr\u00e9oles, journ\u00e9es culturelles, gastronomie, concerts\u2026 Ces initiatives citoyennes contribuent \u00e0 renforcer le lien social, \u00e0 favoriser la transmission et \u00e0 mettre en valeur le patrimoine vivant francilien. Pour chaque \u00e9v\u00e8nement, le jeu de donn\u00e9es pr\u00e9cise notamment son titre, sa description, ses dates et horaires, le lieu (nom, adresse, commune, code Insee, coordonn\u00e9es g\u00e9ographiques), l",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "location_name",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "accessibilite": "accessibilite",
+      "daterange": "daterange",
+      "description": "description",
+      "keywords": "keywords",
+      "longdescription": "longdescription",
+      "slug": "slug",
+      "title": "title",
+      "uid": "uid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.moiskreyol.05d64fd4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Mois Kr\u00e9yol",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "mois-kreyol",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/mois-kreyol/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/wi1yEacfYjH5viqb/arcgis/rest/services/Historic_Fire_Locations_2008_2016/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Historic_Fire_Locations_2008_2016' from 'Historic_Fire_Locations_2008_2016'. A component of the California Wildfire Smoke and Air Pollution Health Burden Mapping Dashboard",
+  "format": "declarative",
+  "id": "arcgis.a66d26952c35.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Historic Fire Locations 2008 2016",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a66d26952c3543a4867e6430ef1635c4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a66d26952c3543a4867e6430ef1635c4",
+    "layerName": "Historic_Fire_Locations_2008_2016",
+    "license": "see upstream item/service terms",
+    "modified": 1673631577000,
+    "numViews": 10634,
+    "owner": "Thomas.Hayashi@cdph.ca.gov_CDPHDATA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/wi1yEacfYjH5viqb/arcgis/rest/services/Historic_Fire_Locations_2008_2016/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

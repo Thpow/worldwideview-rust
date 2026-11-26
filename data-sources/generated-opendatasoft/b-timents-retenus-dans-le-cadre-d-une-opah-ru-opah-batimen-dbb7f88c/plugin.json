@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/opah_batiment_point/exports/json?limit=5000"
+  },
+  "description": "Cette couche de points permet de localiser les immeubles retenus dans le cadre des op\u00e9rations programm\u00e9es d'am\u00e9lioration de l'habitat (OPAH) de la ville de Rennes. Elles sont \u00e0 lire et analyser au regard de la couches des p\u00e9rim\u00e8tres des OPAH qui recense les Op\u00e9rations Programm\u00e9es d'Am\u00e9lioration de l'Habitat et de Renouvellement Urbain (OPAH-RU) de Rennes Centre Ancien d\u00e8s 2011. Ces diff\u00e9rentes OPAH s'attachent \u00e0 la requalification de l'offre d'habitat dans le centre historique de la ville de Rennes. Le suivi et l'animation de l'op\u00e9ration est confi\u00e9 depuis 2011 \u00e0 la soci\u00e9t\u00e9 publique locale d'am\u00e9nagement (SPLA) Territoires Publics. Ces donn\u00e9es qui ne concernent qu'une version actualis\u00e9e en date du 12/03/2021 (non mises \u00e0 jour depuis).",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "archive": "archive",
+      "code_insee": "code_insee",
+      "gml_id": "gml_id",
+      "id_rva_adr": "id_rva_adr",
+      "id_rva_voie": "id_rva_voie",
+      "objectid": "objectid",
+      "observation": "observation"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.opahbatimentpoint.dbb7f88c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "B\u00e2timents retenus dans le cadre d'une OPAH-RU",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "opah_batiment_point",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/opah_batiment_point/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

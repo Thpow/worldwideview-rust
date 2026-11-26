@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.winnipeg.ca/resource/dxrp-w6re.json?$limit=5000"
+  },
+  "description": "This dataset provides parcel-based zoning information under the City of Winnipeg Zoning By-law No. 200/2006 and Downtown Zoning By-law No. 2004/100. It includes zoning designations for all properties within the city. The data is supplied by the Planning, Property and Development Department and is intended for general reference and informational use. Zoning boundaries and attributes should not be relied upon as a legal survey. For formal zoning interpretations, users should consult the Zoning By-law and confirm details with City staff.",
+  "format": "declarative",
+  "id": "socrata.dxrpw6re.ac8a1270",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "City of Winnipeg Zoning By-law Parcels and Zoning Information",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "zoning",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.winnipeg.ca/d/dxrp-w6re",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "dxrp-w6re",
+    "sourceDomain": "data.winnipeg.ca",
+    "updateStrategy": "poll"
+  }
+}

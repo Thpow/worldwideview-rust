@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/recycleries-ressourceries-d-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Carte des recycleries et ressourceries d\u2019\u00cele-de-France. La gestion des donn\u00e9es de ces structures et leur suivi sont effectu\u00e9s par les \u00e9quipes du service pr\u00e9vention et gestion des d\u00e9chets. Les recycleries et les ressourceries sont des acteurs que la R\u00e9gion finance pour la majeure partie d\u2019entre eux (via le service pr\u00e9vention et gestion des d\u00e9chets et le service emploi). Le PREDMA (plan r\u00e9gional d\u2019\u00e9limination des d\u00e9chets m\u00e9nagers et assimil\u00e9s) dispose d\u2019un objectif de 30 recycleries d\u2019ici \u00e0 2019. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_la_recyclerie",
+    "latitude": "wsg84.lat",
+    "longitude": "wsg84.lon",
+    "properties": {
+      "adresse": "adresse",
+      "adresse_boutique": "adresse_boutique",
+      "departement": "departement",
+      "localisation_carte": "localisation_carte",
+      "nom_de_la_recyclerie": "nom_de_la_recyclerie",
+      "site_internet": "site_internet",
+      "situation_etat_d_avancement": "situation_etat_d_avancement",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.recycleriesressourceriesdiledefrance.8eaca371",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Recycleries et ressourceries d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "recycleries-ressourceries-d-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wsg84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/recycleries-ressourceries-d-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

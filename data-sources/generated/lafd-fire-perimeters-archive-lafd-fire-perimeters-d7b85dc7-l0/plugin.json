@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/xsiPoFK0f7RrxF0D/arcgis/rest/services/LAFD_Fire_Perimeters_(Public)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LAFD Fire Perimeters' from 'LAFD Fire Perimeters (Archive)'. LAFD fire perimeter data for public access",
+  "format": "declarative",
+  "id": "arcgis.d7b85dc74b20.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "LAFD Fire Perimeters (Archive) \u2014 LAFD Fire Perimeters",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d7b85dc74b2042abb8f30c75ffd188f9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d7b85dc74b2042abb8f30c75ffd188f9",
+    "layerName": "LAFD Fire Perimeters",
+    "license": "see upstream item/service terms",
+    "modified": 1539636306000,
+    "numViews": 24033,
+    "owner": "rene.gonzalez_lafd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/xsiPoFK0f7RrxF0D/arcgis/rest/services/LAFD_Fire_Perimeters_(Public)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

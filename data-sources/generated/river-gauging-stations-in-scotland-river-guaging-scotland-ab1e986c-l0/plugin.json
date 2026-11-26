@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/E0EowMpDSIln8rmj/arcgis/rest/services/River_Gauging_Stations_in_Scotland/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'River_Guaging_Scotland' from 'River Gauging Stations in Scotland'. Summary of River flow gauging stations in Scotland. Acknowledgement: Data from the UK National River Flow Archive",
+  "format": "declarative",
+  "id": "arcgis.ab1e986cccc8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "River Gauging Stations in Scotland \u2014 River Guaging Scotland",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ab1e986cccc84e78ae638477350fed01",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ab1e986cccc84e78ae638477350fed01",
+    "layerName": "River_Guaging_Scotland",
+    "license": "see upstream item/service terms",
+    "modified": 1700049622000,
+    "numViews": 5950,
+    "owner": "Graeme.C@SFCC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/E0EowMpDSIln8rmj/arcgis/rest/services/River_Gauging_Stations_in_Scotland/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

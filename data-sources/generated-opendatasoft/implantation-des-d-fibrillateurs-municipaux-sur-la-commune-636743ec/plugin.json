@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/leh-implantation-defibrillateurs-municipaux/exports/json?limit=5000"
+  },
+  "description": "OpenDataSoft geospatial dataset.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "y_coor2.lat",
+    "longitude": "y_coor2.lon",
+    "properties": {
+      "etat_valid": "etat_valid",
+      "gid": "gid",
+      "id_adr": "id_adr",
+      "lat_coor1": "lat_coor1",
+      "long_coor1": "long_coor1",
+      "nom": "nom",
+      "x_coor2": "x_coor2",
+      "xy_precis": "xy_precis"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lehimplantationdefibrillateursmunici.636743ec",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Implantation des d\u00e9fibrillateurs municipaux sur la commune du Haillan",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "leh-implantation-defibrillateurs-municipaux",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "y_coor2",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/leh-implantation-defibrillateurs-municipaux/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

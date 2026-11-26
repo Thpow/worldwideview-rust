@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/taxe_amenagement/exports/json?limit=5000"
+  },
+  "description": "La taxe d\u2019am\u00e9nagement (TA) est institu\u00e9e de plein droit dans les communes dot\u00e9es d\u2019un plan local d\u2019urbanisme (PLU) ou d\u2019un plan d\u2019occupation des sols (POS) et dans les communaut\u00e9s urbaines, par d\u00e9lib\u00e9ration dans les autres communes. La taxe d\u2019am\u00e9nagement s\u2019applique aux op\u00e9rations d'am\u00e9nagement et aux op\u00e9rations de construction, de reconstruction et d'agrandissement des b\u00e2timents, installations ou am\u00e9nagements de toute nature soumises \u00e0 un r\u00e9gime d'autorisation, sous r\u00e9serve des exon\u00e9rations. Elle se substitue \u00e0 la taxe locale d\u2019\u00e9quipement (TLE), \u00e0 la taxe compl\u00e9mentaire \u00e0 la TLE en r\u00e9gion \u00cele-de-France, \u00e0 la taxe d\u00e9partementale des espaces naturels et sensibles (TDENS), \u00e0 la taxe d\u00e9partementale destin\u00e9e au financement des conseils d\u2019architecture, d\u2019urbanisme et de l\u2019environnement(TDCAUE), ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_ta",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "datedecis": "datedecis",
+      "decis": "decis",
+      "emprise": "emprise",
+      "gml_id": "gml_id",
+      "id_ta": "id_ta",
+      "nom_ta": "nom_ta",
+      "type_ta": "type_ta"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.taxeamenagement.7748a89e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Taxe d'Am\u00e9nagement (TA) sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "taxe_amenagement",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/taxe_amenagement/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

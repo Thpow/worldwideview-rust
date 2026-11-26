@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/wU8B1yHHaE2kdIET/arcgis/rest/services/Ground_Control_Points/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ground_Control' from 'Ground Control Points'. Map for ground control point collection for use in georeferencing aerial drone imagery.",
+  "format": "declarative",
+  "id": "arcgis.b7e06c19c8e9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Ground Control Points \u2014 Ground Control",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b7e06c19c8e9439690f58e874f637a0f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b7e06c19c8e9439690f58e874f637a0f",
+    "layerName": "Ground_Control",
+    "license": "see upstream item/service terms",
+    "modified": 1787426252000,
+    "numViews": 5435,
+    "owner": "AtlantisGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/wU8B1yHHaE2kdIET/arcgis/rest/services/Ground_Control_Points/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/iles_de_loisirs_activites/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es localisant les \u00e9quipements et activit\u00e9s des \u00eeles de loisirs r\u00e9gionales, sur la base de relev\u00e9s terrain r\u00e9alis\u00e9s pour le compte de la R\u00e9gion (prestataire ALP COM). Processus de cr\u00e9ation de la donn\u00e9e Relev\u00e9s r\u00e9alis\u00e9s sur le terrain. Les administrateurs du SIG r\u00e9gional ont r\u00e9alis\u00e9 un travail sur les entit\u00e9s (re-localisation, suppression de doublons, cr\u00e9ation de nouvelles, donn\u00e9es attributaires,\u2026) sur la base de la photographie a\u00e9rienne et des remont\u00e9es d\u2019informations du service Loisirs, ainsi que des \u00eeles de loisirs. Les remont\u00e9es du terrain sont en cours et certaines donn\u00e9es pourraient \u00eatre corrig\u00e9es ou modifi\u00e9es. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "idl",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_mobil": "code_mobil",
+      "equipement": "equipement",
+      "fonction": "fonction",
+      "idl": "idl",
+      "latitude": "latitude",
+      "longitude": "longitude",
+      "objectid": "objectid",
+      "type_equip": "type_equip"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ilesdeloisirsactivites.90647005",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "\u00c9quipements et activit\u00e9s des \u00eeles de loisirs d\u2019\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "iles_de_loisirs_activites",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/iles_de_loisirs_activites/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

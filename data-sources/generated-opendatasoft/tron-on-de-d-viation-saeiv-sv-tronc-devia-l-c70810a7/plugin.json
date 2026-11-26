@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/sv_tronc_devia_l/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es lin\u00e9aires issu du Syst\u00e8me d'Aide \u00e0 l'Exploitation et d'Information des Voyageurs (SAEIV) repr\u00e9sente les tron\u00e7ons de d\u00e9viations entre deux arr\u00eats physiques du r\u00e9seau de la M\u00e9tropole Bordelaise TBM. Ce jeu de donn\u00e9es peut \u00eatre mis en relation avec Arr\u00eat physique sur le r\u00e9seau SAEIV , D\u00e9viation programm\u00e9e sur une ligne et Chemin d'une ligne SAEIV Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG Ce jeu de donn\u00e9e est rafraichi toutes les : 5 Minute(s) . Attention, pour des raisons de performance, ce jeu de donn\u00e9es (onglets Tableau, Carte, Analyse et Export) peut \u00eatre mis \u00e0 jour moins fr\u00e9quemment que ne l'est la source et un \u00e9cart peut exister. Aussi nous vous invitons \u00e0 utiliser nos Webservices (voir onglet",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "geom_err",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "geom_err": "geom_err",
+      "gid": "gid",
+      "mdate": "mdate",
+      "ordre": "ordre",
+      "rg_sv_arret_p_na": "rg_sv_arret_p_na",
+      "rg_sv_arret_p_nd": "rg_sv_arret_p_nd"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.svtroncdevial.c70810a7",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Tron\u00e7on de d\u00e9viation SAEIV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sv_tronc_devia_l",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/sv_tronc_devia_l/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

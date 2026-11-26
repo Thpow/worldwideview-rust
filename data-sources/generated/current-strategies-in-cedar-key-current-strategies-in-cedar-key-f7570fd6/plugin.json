@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/LBbVDC0hKPAnLRpO/arcgis/rest/services/Current_Strategies_in_Cedar_Key/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Current Strategies in Cedar Key' from 'Current Strategies in Cedar Key'.",
+  "format": "declarative",
+  "id": "arcgis.f7570fd61f50.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Current Strategies in Cedar Key",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f7570fd61f5041b4ac7802e1d8977242",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f7570fd61f5041b4ac7802e1d8977242",
+    "layerName": "Current Strategies in Cedar Key",
+    "license": "see upstream item/service terms",
+    "modified": 1649977700000,
+    "numViews": 18232,
+    "owner": "kifrank_ufl",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/LBbVDC0hKPAnLRpO/arcgis/rest/services/Current_Strategies_in_Cedar_Key/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

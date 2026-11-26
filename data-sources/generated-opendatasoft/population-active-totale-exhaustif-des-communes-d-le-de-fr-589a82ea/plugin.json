@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/population-active-totale-exhaustif-des-communes-dile-de-france-donnee-insee0/exports/json?limit=5000"
+  },
+  "description": "[Situation 2017] Total des actifs de 1975 \u00e0 2017 (exhaustif) : la population active regroupe les actifs ayant un emploi et les ch\u00f4meurs, parfois ventil\u00e9e par homme et femme, parfois en militaire du contingent Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "insee",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "act2007": "act2007",
+      "actf2006": "actf2006",
+      "actf2007": "actf2007",
+      "actf2008": "actf2008",
+      "acth2006": "acth2006",
+      "acth2007": "acth2007",
+      "acth2008": "acth2008",
+      "insee": "insee"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.populationactivetotaleexhaustifdesco.589a82ea",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Population active totale (exhaustif) des communes d'\u00cele-de-France (donn\u00e9es Insee)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "population-active-totale-exhaustif-des-communes-dile-de-france-donnee-insee0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/population-active-totale-exhaustif-des-communes-dile-de-france-donnee-insee0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

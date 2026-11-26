@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/A9ICnAk87xICuV4H/arcgis/rest/services/Nodes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Nodes' from 'Nodes'. Nodes that are joined together by flows across the Middle East and North Africa. Used in Conflict Economies Application.",
+  "format": "declarative",
+  "id": "arcgis.bb9898e36d56.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Nodes",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bb9898e36d56474f80729d453ce5ee31",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bb9898e36d56474f80729d453ce5ee31",
+    "layerName": "Nodes",
+    "license": "see upstream item/service terms",
+    "modified": 1685008690000,
+    "numViews": 17041,
+    "owner": "nicole.ek",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/A9ICnAk87xICuV4H/arcgis/rest/services/Nodes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

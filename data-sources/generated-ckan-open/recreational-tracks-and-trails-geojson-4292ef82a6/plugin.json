@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data-1-hobartcc.opendata.arcgis.com/api/download/v1/items/a6a048dd9cdf4d0291498eadd5bfd9c3/geojson?layers=0"
+  },
+  "description": "This dataset defines tracks and trails within the City of Hobart that are suitable for recreational use. Fire trails and tracks are given relevant attributes for operational use, management purposes, and public distribution such as permitted recreational use, recreational difficulty, regulatory permissions, as well as a public status to define tracks or fire trails that may not be suitable for public use.The Rec_Use attributes is used to designate one of four types of recreational track/trail:Bike Track (bikes only)Fire Trail (walkers and bikes permitted)Shared Use (walkers and bikes permitted)Walking Track (walkers only)The values for the Bike_Grade and Walk_Grade attributes represent the difficulty rating for each activity (actually 1-5). They are mostly the same between each activity, b",
+  "format": "declarative",
+  "id": "ckan-open.australia.4292ef82a6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Recreational Tracks and Trails \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "recreational-tracks-and-trails",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data-1-hobartcc.opendata.arcgis.com/api/download/v1/items/a6a048dd9cdf4d0291498eadd5bfd9c3/geojson?layers=0",
+    "license": "Other",
+    "modified": "2025-06-24T21:13:38.015223",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "b20521cc-d11f-426e-a9d1-99497d2bb617",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://data-1-hobartcc.opendata.arcgis.com/api/download/v1/items/a6a048dd9cdf4d0291498eadd5bfd9c3/geojson?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

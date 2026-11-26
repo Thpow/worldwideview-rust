@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/architecture-contemporaine-remarquable-en-ile-de-france-biens-labellises-et-prot/exports/json?limit=5000"
+  },
+  "description": " Le label architecture contemporaine remarquable a \u00e9t\u00e9 lanc\u00e9 par le minist\u00e8re de la culture et de la communication en 1999, il a pour objet d'identifier et de signaler \u00e0 l'attention du public, au moyen d'un logotype con\u00e7u \u00e0 cet effet, les constructions et ensembles urbains prot\u00e9g\u00e9s ou non au titre des Monuments Historiques ou des espaces prot\u00e9g\u00e9s. Processus de cr\u00e9ation de la donn\u00e9e T\u00e9l\u00e9charg\u00e9e sur le site du Minist\u00e8re de la Culture et de la Communication, ces donn\u00e9es ont \u00e9t\u00e9 corrig\u00e9es et g\u00e9ocod\u00e9es par l'Institut Paris Region Documents associ\u00e9s http://www.culture.gouv.fr/documentation/memoire/VISITES/labelxx/lieu_frameset.htm Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "denominat",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commune": "commune",
+      "dpt": "dpt",
+      "id": "id",
+      "insee": "insee",
+      "mh": "mh",
+      "objectid": "objectid",
+      "titre_cour": "titre_cour"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.architecturecontemporaineremarquable.e53821bf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Architecture contemporaine remarquable en \u00cele-de-France (biens labellis\u00e9s et prot\u00e9g\u00e9s)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "architecture-contemporaine-remarquable-en-ile-de-france-biens-labellises-et-prot",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/architecture-contemporaine-remarquable-en-ile-de-france-biens-labellises-et-prot/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/street-lights-with-emitted-lux-level-council-owned-lights-only/exports/geojson"
+  },
+  "description": "This dataset outline the Lux levels emitted from the City of Melbourne owned street lights. The Lux level is stored in the label field and the higher the Lux level the brighter the point of measurement will be.",
+  "format": "declarative",
+  "id": "ckan-open.australia.916c8ff4e4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Street lights with emitted lux level (council-owned lights only) \u2014 Street lights with emitted (australia)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "street-lights-with-emitted-lux-level-council-owned-lights-only1",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/street-lights-with-emitted-lux-level-council-owned-lights-only/exports/geojson",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2026-10-01T14:31:51.944169",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "8902a6dd-34fe-4449-ba31-a7e23c2e307f",
+    "resourceName": "Street lights with emitted lux level (council-owned lights only)",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/street-lights-with-emitted-lux-level-council-owned-lights-only/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

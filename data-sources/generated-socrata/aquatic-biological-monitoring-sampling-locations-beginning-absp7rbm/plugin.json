@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.ny.gov/resource/absp-7rbm.json?$limit=5000"
+  },
+  "description": "The Division of Water Stream Biomonitoring Unit (SBU) dataset contains the point sampling locations at which benthic macroinvertebrates, field chemistry, and at some locations, sediment, fish or diatoms have been collected as part of the Rotating Integrated Basin Studies (RIBS) program, Rapid Biological Assessments (RAS), or special studies. The data collected are used for water quality assessment (input to the Waterbody Inventory, completion of the 305(b) report and 303(d) list of impaired Waters) and for track-down of water quality problems. The data set is maintained by the Division of Water, Bureau of Water Assessment and Management, Stream Biomonitoring Unit.",
+  "format": "declarative",
+  "id": "socrata.absp7rbm.43ac69bf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Aquatic Biological Monitoring Sampling Locations \u2014 Beginning 1980",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "stream",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.ny.gov/d/absp-7rbm",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "absp-7rbm",
+    "sourceDomain": "data.ny.gov",
+    "updateStrategy": "poll"
+  }
+}

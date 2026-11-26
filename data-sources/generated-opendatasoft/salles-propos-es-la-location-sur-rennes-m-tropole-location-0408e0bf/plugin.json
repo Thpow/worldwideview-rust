@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/location_salle_rm/exports/json?limit=5000"
+  },
+  "description": "Localisation des salles en location sur la Ville de Rennes, avec pour attributs : l'adresse, les coordonn\u00e9es du contact et diverses informations concernant la location (capacit\u00e9, horaires, \u00e9quipements, conditions,...) Ce jeu de donn\u00e9e est actuellement limit\u00e9 \u00e0 la Ville de Rennes mais a pour vocation d'\u00eatre \u00e9tendu au territoire de Rennes M\u00e9tropole.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_salle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse_postale_adr": "adresse_postale_adr",
+      "adresse_postale_cp": "adresse_postale_cp",
+      "gml_id": "gml_id",
+      "id": "id",
+      "id_organisme": "id_organisme",
+      "id_site": "id_site",
+      "nom_salle": "nom_salle",
+      "nom_site": "nom_site"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.locationsallerm.0408e0bf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Salles propos\u00e9es \u00e0 la location sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "location_salle_rm",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/location_salle_rm/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

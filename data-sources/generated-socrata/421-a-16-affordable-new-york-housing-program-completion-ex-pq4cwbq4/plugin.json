@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/pq4c-wbq4.json?$limit=5000"
+  },
+  "description": "Buildings which intend to seek partial real estate tax exemption under New York State Real Property Tax Law Section 421-a Subdivision 16 are required to commence and complete construction, as those terms are defined by the law, by certain dates. On April 20th, 2024, New York State extended the date by which buildings can complete construction from June 15, 2026 to June 15, 2031, for projects that, among other things, submit a form created by the agency within 90 days of the agency providing such form to the public. This form includes owner reported data including, but not limited to, information about ownership, the reported number of dwelling units and affordable housing units anticipated to be included in the building and reported commencement dates and reported, anticipated completion d",
+  "format": "declarative",
+  "id": "socrata.pq4cwbq4.00f879d1",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "421-a(16) Affordable New York Housing Program Completion Extension - Letters of Intent",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "affordable housing",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/pq4c-wbq4",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "pq4c-wbq4",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

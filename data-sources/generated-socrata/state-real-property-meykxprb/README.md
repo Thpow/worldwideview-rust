@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.ct.gov/d/meyk-xprb
 - Portal domain: `data.ct.gov`
 - Resource ID: `meyk-xprb`
-- Discovery term: `property`
+- Discovery term: `municipal building`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

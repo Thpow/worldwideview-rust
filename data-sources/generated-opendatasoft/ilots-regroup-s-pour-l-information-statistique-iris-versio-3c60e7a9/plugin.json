@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/iris_version_rennes_metropole/exports/json?limit=5000"
+  },
+  "description": "Afin de pr\u00e9parer la diffusion du recensement de la population de 1999, l'Insee avait d\u00e9velopp\u00e9 un d\u00e9coupage du territoire en mailles de taille homog\u00e8ne appel\u00e9es Iris2000. Un sigle qui signifiait \u00ab Ilots Regroup\u00e9s pour l'Information Statistique \u00bb et qui faisait r\u00e9f\u00e9rence \u00e0 la taille vis\u00e9e de 2 000 habitants par maille \u00e9l\u00e9mentaire. Depuis, l'Iris (appellation qui se substitue d\u00e9sormais \u00e0 Iris2000) constitue la brique de base en mati\u00e8re de diffusion de donn\u00e9es infra-communales. Il doit respecter des crit\u00e8res g\u00e9ographiques et d\u00e9mographiques et avoir des contours identifiables sans ambig\u00fcit\u00e9 et stables dans le temps. Les communes d'au moins 10 000 habitants et une forte proportion des communes de 5 000 \u00e0 10 000 habitants sont d\u00e9coup\u00e9es en Iris. Ce d\u00e9coupage constitue une partition de leur terri",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_com",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "code_iris": "code_iris",
+      "gml_id": "gml_id",
+      "nom_com": "nom_com",
+      "nom_iris": "nom_iris",
+      "nom_maj_iris": "nom_maj_iris",
+      "objectid": "objectid",
+      "type_iris": "type_iris"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.irisversionrennesmetropole.3c60e7a9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Ilots Regroup\u00e9s pour l'Information Statistique (Iris) version Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "iris_version_rennes_metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/iris_version_rennes_metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

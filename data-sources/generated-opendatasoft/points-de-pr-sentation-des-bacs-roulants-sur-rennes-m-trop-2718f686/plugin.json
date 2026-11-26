@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/points-presentation-bacs-roulants/exports/json?limit=5000"
+  },
+  "description": "Points localisant les points de pr\u00e9sentation (PP) des bacs roulants permettant la collecte des d\u00e9chets m\u00e9nagers. L'usager pr\u00e9sente son bac en un lieu distant de son logement. Ce d\u00e9placement par l'usager est en g\u00e9n\u00e9ral impos\u00e9 pour des raisons de s\u00e9curit\u00e9 et / ou techniques. Exemple fr\u00e9quent : point de pr\u00e9sentation \u00e0 l\u2019entr\u00e9e d\u2019une impasse dans laquelle le v\u00e9hicule de collecte ne peut circuler. Le site de pr\u00e9sentation peut donc accueillir des bacs de diff\u00e9rents flux : verre (VE), ordures m\u00e9nag\u00e8res (OM) ou collecte s\u00e9lective (CS). Ces bacs peuvent \u00eatre de taille diff\u00e9rente. Ce site correspond g\u00e9n\u00e9ralement \u00e0 des entr\u00e9es d'impasse ou des regroupements d'habitation en habitat dense.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_complete",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse_complete": "adresse_complete",
+      "code_insee": "code_insee",
+      "domaine": "domaine",
+      "flux_om": "flux_om",
+      "gml_id": "gml_id",
+      "id_pp": "id_pp",
+      "nb_flux": "nb_flux",
+      "quartier": "quartier"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pointspresentationbacsroulants.2718f686",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Points de pr\u00e9sentation des bacs roulants sur Rennes M\u00e9tropole (PP)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "points-presentation-bacs-roulants",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/points-presentation-bacs-roulants/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

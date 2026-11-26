@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/FtJyXM7nBotS8g5t/arcgis/rest/services/Chinese_Space_Satellite_Stations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Chinese_Space_Satellite_Stations' from 'Chinese Space_Satellite Stations'.",
+  "format": "declarative",
+  "id": "arcgis.0f1af8ddc371.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Chinese Space Satellite Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0f1af8ddc37145e49c65bf3664a11187",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0f1af8ddc37145e49c65bf3664a11187",
+    "layerName": "Chinese_Space_Satellite_Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1693579039000,
+    "numViews": 15481,
+    "owner": "agocso_FIUGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/FtJyXM7nBotS8g5t/arcgis/rest/services/Chinese_Space_Satellite_Stations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

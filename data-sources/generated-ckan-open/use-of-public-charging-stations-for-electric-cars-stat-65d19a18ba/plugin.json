@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://donnees.montreal.ca/fr/dataset/4b2f9b4c-abac-4c36-997a-85c22e22bf0b/resource/a9050c7b-2337-4cc2-ae07-6a53c99e01f6/download/chargeurs_statistiques.csv"
+  },
+  "description": "Statistics concerning the use of public charging stations in the City of Montreal for electric cars.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.65d19a18ba",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Use of public charging stations for electric cars \u2014 Statistics on the use of public charging",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "4b2f9b4c-abac-4c36-997a-85c22e22bf0b",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://donnees.montreal.ca/fr/dataset/4b2f9b4c-abac-4c36-997a-85c22e22bf0b/resource/a9050c7b-2337-4cc2-ae07-6a53c99e01f6/download/chargeurs_statistiques.csv",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-09-02T16:01:07.172404",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "6773a89d-d3ad-4e22-9348-cfb2ea65724b",
+    "resourceName": "Statistics on the use of public charging stations",
+    "resourceUrl": "https://donnees.montreal.ca/fr/dataset/4b2f9b4c-abac-4c36-997a-85c22e22bf0b/resource/a9050c7b-2337-4cc2-ae07-6a53c99e01f6/download/chargeurs_statistiques.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

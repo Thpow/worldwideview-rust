@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoportal.gov.mb.ca/api/download/v1/items/24b11a375afa475d9925d705fdb14e11/geojson?layers=0"
+  },
+  "description": "This polygon layer presents 7\u2011day and 10\u2011day accumulated precipitation forecasts from the Global Deterministic Prediction System (GDPS), aggregated by sub-basin. It is designed to help hydrologists, water resource managers, and emergency planners pinpoint watersheds facing higher rainfall or snowfall totals in the medium-to-long range, enabling proactive flood risk assessment, drought monitoring, and resource allocation. Developed by Environment and Climate Change Canada (ECCC), the GDPS is a global numerical weather prediction model running at approximately 15km resolution, updated twice daily (00Z and 12Z). This layer integrates 168-hour (7\u2011day) and 240-hour (10\u2011day) precipitation forecasts into sub-basin polygons, offering a comprehensive view of expected cumulative precipitation. By fo",
+  "format": "declarative",
+  "id": "ckan-open.canada.513dbd5c96",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Forecasted Basin-Average Accumulated Precipitation (GDPS - 168 hrs / 240 hrs) \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "37d947c0-7930-097f-0cff-ff511ea9b423",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoportal.gov.mb.ca/api/download/v1/items/24b11a375afa475d9925d705fdb14e11/geojson?layers=0",
+    "license": "OpenMB Information and Data Use License",
+    "modified": "2026-03-25T11:31:24.135693",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "61c2a6a6-80f6-45ab-bc5f-f5e3b945702f",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://geoportal.gov.mb.ca/api/download/v1/items/24b11a375afa475d9925d705fdb14e11/geojson?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

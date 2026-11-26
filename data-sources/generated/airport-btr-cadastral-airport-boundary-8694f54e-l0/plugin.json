@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/KYvXadMcgf0K1EzK/arcgis/rest/services/Airport_BTR_Cadastral/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Airport Boundary' from 'Airport_BTR_Cadastral'. Airspace Map",
+  "format": "declarative",
+  "id": "arcgis.8694f54ed1d2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Airport BTR Cadastral \u2014 Airport Boundary",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8694f54ed1d242caa506b36aca947f77",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8694f54ed1d242caa506b36aca947f77",
+    "layerName": "Airport Boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1698696014000,
+    "numViews": 19538,
+    "owner": "EBRGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/KYvXadMcgf0K1EzK/arcgis/rest/services/Airport_BTR_Cadastral/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

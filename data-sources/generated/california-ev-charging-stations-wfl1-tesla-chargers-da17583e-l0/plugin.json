@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/uRrQ0O3z2aaiIWYU/arcgis/rest/services/California_EV_Charging_Stations_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tesla Chargers' from 'California EV Charging Stations_WFL1'. California EV Charging Stations from US Department of Energy (March 3)",
+  "format": "declarative",
+  "id": "arcgis.da17583eb55d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "California EV Charging Stations \u2014 Tesla Chargers",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "da17583eb55d4b448bec791938cd08d6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=da17583eb55d4b448bec791938cd08d6",
+    "layerName": "Tesla Chargers",
+    "license": "see upstream item/service terms",
+    "modified": 1788189906000,
+    "numViews": 7836,
+    "owner": "JPChen@menlopark.gov_MenloPark",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/uRrQ0O3z2aaiIWYU/arcgis/rest/services/California_EV_Charging_Stations_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

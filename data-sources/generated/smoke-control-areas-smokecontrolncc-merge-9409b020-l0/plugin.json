@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/LrUbY6lLLgV3tEa5/arcgis/rest/services/SmokeControlZone/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SmokeControlNCC_Merge' from 'Smoke Control Areas'. Smoke Control Areas across Northumberland. These are areas where it is illegal to burn any unauthorised fuels and instead an exempt appliance must be used such as a fire, stove, boiler, cooker or heater. ",
+  "format": "declarative",
+  "id": "arcgis.9409b0209fcd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Smoke Control Areas \u2014 Smoke Control NCC Merge",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9409b0209fcd45a487d4425275de394f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9409b0209fcd45a487d4425275de394f",
+    "layerName": "SmokeControlNCC_Merge",
+    "license": "see upstream item/service terms",
+    "modified": 1782135497000,
+    "numViews": 6499,
+    "owner": "Gary.Park_ncc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/LrUbY6lLLgV3tEa5/arcgis/rest/services/SmokeControlZone/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

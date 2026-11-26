@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.montgomerycountymd.gov/d/5pue-gfbe
 - Portal domain: `data.montgomerycountymd.gov`
 - Resource ID: `5pue-gfbe`
-- Discovery term: `food inspection`
+- Discovery term: `hazard`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

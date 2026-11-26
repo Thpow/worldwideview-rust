@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/stormwater-pits/exports/geojson"
+  },
+  "description": "This dataset captures all stormwater pits throughout the City of Melbourne. A stormwater pit is designed to hold water so that the drainage system can process the run off and not be overloaded. This dataset can be used in conjunction with the drainpipe dataset https://data.melbourne.vic.gov.au/Assets-Infrastructure/Drainpipes/3bff-vaa5 The litter trap dataset https://data.melbourne.vic.gov.au/Assets-Infrastructure/Litter-Trap/4spx-8bh5 and also the pumping station dataset https://data.melbourne.vic.gov.au/Assets-Infrastructure/Pumping-Station/55z9-zqzu",
+  "format": "declarative",
+  "id": "ckan-open.australia.f374d99deb",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Stormwater Pits",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "stormwater-pits1",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/stormwater-pits/exports/geojson",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2026-10-01T14:30:00.943289",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "1042d34b-eb46-46fe-8747-d66801cf3de2",
+    "resourceName": "Stormwater Pits",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/stormwater-pits/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

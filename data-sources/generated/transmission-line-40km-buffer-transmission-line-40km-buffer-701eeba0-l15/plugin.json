@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/s047i49VH0D2nqIM/arcgis/rest/services/Transmission_Line_40km_Buffer/FeatureServer/1542/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Transmission_Line_40km_Buffer' from 'Transmission_Line_40km_Buffer'. These target buffer zones help identify suitable areas for wind farm development by considering factors such as wind speed, land use, topography, and distance from residential areas or protected zones.",
+  "format": "declarative",
+  "id": "arcgis.701eeba044aa.l1542",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Transmission Line 40km Buffer",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "701eeba044aa44c1b14bf025eff9b13a",
+    "arcgisLayerId": 1542,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=701eeba044aa44c1b14bf025eff9b13a",
+    "layerName": "Transmission_Line_40km_Buffer",
+    "license": "see upstream item/service terms",
+    "modified": 1750306423000,
+    "numViews": 5115,
+    "owner": "mike@enhar.com.au",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/s047i49VH0D2nqIM/arcgis/rest/services/Transmission_Line_40km_Buffer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

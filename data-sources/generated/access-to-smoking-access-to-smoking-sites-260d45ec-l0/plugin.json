@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/GHL0TW95ivGM736Z/arcgis/rest/services/Access_to_Smoking_sites_(View)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Access_to_Smoking_sites' from 'Access to Smoking'. View shapefile layer taken from featured shapefile layer. Southends access to Smoking sites, namely Tobacconists, by LSOA. Sourced from CDRC",
+  "format": "declarative",
+  "id": "arcgis.260d45ec3dbd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Access to Smoking \u2014 Access to Smoking sites",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "260d45ec3dbd44c780f217abdd4debbf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=260d45ec3dbd44c780f217abdd4debbf",
+    "layerName": "Access_to_Smoking_sites",
+    "license": "see upstream item/service terms",
+    "modified": 1634901906000,
+    "numViews": 5176,
+    "owner": "SBC_Publisher1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/GHL0TW95ivGM736Z/arcgis/rest/services/Access_to_Smoking_sites_(View)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

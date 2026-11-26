@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/label-ville-amie-des-animaux/exports/json?limit=5000"
+  },
+  "description": " Depuis 2020, la R\u00e9gion distingue avec le label \u00ab Ville amie des animaux \u00bb, de 1 \u00e0 3 pattes, les communes franciliennes qui \u0153uvrent en faveur de la protection des animaux de compagnie, contre la maltraitance et l'abandon. Les crit\u00e8res du label Sont pris en compte pour l'attribution du label : La d\u00e9marche globale de valorisation communale de la place accord\u00e9e aux animaux de compagnie, Les actions de sensibilisation , d\u2019information et de promotion de cette d\u00e9marche aupr\u00e8s de la population, Le soutien aux associations de protection animale engag\u00e9es sur le territoire communal, La cr\u00e9ation d\u2019\u00e9quipements publics , Le soutien aux personnes les plus fragiles , Les actions de m\u00e9diation animale . Trois axes d'engagement pour les villes candidates Pour devenir Ville amie des animaux, une commune cand",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "distinction": "distinction",
+      "edition_2020": "edition_2020",
+      "edition_2022": "edition_2022",
+      "insee": "insee",
+      "mention_2020": "mention_2020",
+      "mention_2022": "mention_2022",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.labelvilleamiedesanimaux.2fe06da7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Label Ville amie des animaux",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "label-ville-amie-des-animaux",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/label-ville-amie-des-animaux/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

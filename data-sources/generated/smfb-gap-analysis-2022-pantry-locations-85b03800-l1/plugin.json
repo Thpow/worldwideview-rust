@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/6Lv0D4YJVb4vr6VH/arcgis/rest/services/SMFB_Gap_Analysis_2022/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Pantry_Locations' from 'SMFB_Gap_Analysis_2022'. SMFB Gap Analysis - 2022. The Gap Analysis is designed to help understand the where needs remain after food distrubition",
+  "format": "declarative",
+  "id": "arcgis.85b03800c45e.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "SMFB Gap Analysis 2022 \u2014 Pantry Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "85b03800c45e490ea5a4852581e44da6",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=85b03800c45e490ea5a4852581e44da6",
+    "layerName": "Pantry_Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1687538704000,
+    "numViews": 10643,
+    "owner": "Steve_FBCMich",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/6Lv0D4YJVb4vr6VH/arcgis/rest/services/SMFB_Gap_Analysis_2022/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

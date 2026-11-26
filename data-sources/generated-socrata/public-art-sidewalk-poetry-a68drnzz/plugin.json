@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cambridgema.gov/resource/a68d-rnzz.json?$limit=5000"
+  },
+  "description": "This data set contains information about poems on sidewalks throughout Cambridge.  Launched in 2015, Sidewalk Poetry invites Cambridge residents of all ages to submit their poetry for a chance to get their words stamped in concrete as part of the City\u2019s sidewalk repair program. At the core of the Sidewalk Poetry program is access and opportunity\u2014providing opportunities for more people to freely experience poetry and more writers to share their work.  The Sidewalk Poetry Contest is a collaborative project of the Department of Public Works, Cambridge Arts, and the Cambridge Public Library.",
+  "format": "declarative",
+  "id": "socrata.a68drnzz.4f9436d0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Public Art \u2014 Sidewalk Poetry",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "public art",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cambridgema.gov/d/a68d-rnzz",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "a68d-rnzz",
+    "sourceDomain": "data.cambridgema.gov",
+    "updateStrategy": "poll"
+  }
+}

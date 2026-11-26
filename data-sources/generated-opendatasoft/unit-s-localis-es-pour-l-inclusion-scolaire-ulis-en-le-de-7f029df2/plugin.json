@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/ulis-en-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense les \u00e9coles, coll\u00e8ges et lyc\u00e9es d'\u00cele-de-France qui accueillent une Ulis , dispositif de scolarisation des \u00e9l\u00e8ves en situation de handicap dans le premier et le second degr\u00e9s. Chaque ligne correspond \u00e0 un \u00e9tablissement dot\u00e9 d'au moins une Ulis, et non \u00e0 une Ulis. Pour chaque \u00e9tablissement figurent son identit\u00e9, son statut public ou priv\u00e9, son adresse et ses coordonn\u00e9es g\u00e9ographiques, ses contacts, ainsi que ses rattachements administratifs : acad\u00e9mie, circonscription, bassin de formation et PIAL . Qu'est-ce qu'une Ulis ? Depuis le 1er septembre 2015, les dispositifs de scolarisation destin\u00e9s aux \u00e9l\u00e8ves en situation de handicap portent le nom d'unit\u00e9s localis\u00e9es pour l'inclusion scolaire, qu'ils soient situ\u00e9s dans une \u00e9cole, un coll\u00e8ge ou un lyc\u00e9e. Dans le premier ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_etablissement",
+    "latitude": "position.lat",
+    "longitude": "position.lon",
+    "properties": {
+      "adresse_1": "adresse_1",
+      "adresse_2": "adresse_2",
+      "adresse_3": "adresse_3",
+      "code_postal": "code_postal",
+      "identifiant_de_l_etablissement": "identifiant_de_l_etablissement",
+      "nom_etablissement": "nom_etablissement",
+      "statut_public_prive": "statut_public_prive",
+      "type_etablissement": "type_etablissement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.uliseniledefrance.7f029df2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Unit\u00e9s localis\u00e9es pour l'inclusion scolaire (Ulis) en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ulis-en-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/ulis-en-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

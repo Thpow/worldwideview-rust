@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/Replica_Layers_view/FeatureServer/10/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Replica Parcel Layer' from 'Future Charging Events Potential - (Parcel Level)'. This layer is based on Replica source data and symbolized for Trip Count within Parcels. It is used for the WA State Publicly Available EVSE Site Applications. Future Charging Events Potential is based on Trip Count at an individual POI (Point of Interest) so the average number of modeled daily trips. (Calibrated to ground truth sampling data).",
+  "format": "declarative",
+  "id": "arcgis.e38a45416b46.l10",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Future Charging Events Potential - (Parcel Level) \u2014 Replica Parcel Layer",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e38a45416b46472f9ad0c02f50333e94",
+    "arcgisLayerId": 10,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e38a45416b46472f9ad0c02f50333e94",
+    "layerName": "Replica Parcel Layer",
+    "license": "see upstream item/service terms",
+    "modified": 1699541725000,
+    "numViews": 8229,
+    "owner": "Timmons@WACOM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/Replica_Layers_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

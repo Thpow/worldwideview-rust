@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.novascotia.ca/api/views/eda5-aubu/rows.csv?accessType=DOWNLOAD"
+  },
+  "description": "Oceanographic data from stationary moorings deployed as part of the Centre for Marine Applied Research's (CMAR) Coastal Monitoring Program.",
+  "fieldMapping": {
+    "id": "id",
+    "label": "station",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.8edd52930c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Lunenburg County Water Quality Data \u2014 Lunenburg County Water Quality Data (CSV)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "98896179-a7d5-575c-a9dd-77b086f0418c",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.novascotia.ca/api/views/eda5-aubu/rows.csv?accessType=DOWNLOAD",
+    "license": "Open Government Licence \u2013 Nova Scotia",
+    "modified": "2026-11-25T17:31:03.944876",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "4cce13f6-6de6-4a8e-97b1-ad170cfdcd3b",
+    "resourceName": "Lunenburg County Water Quality Data (CSV)",
+    "resourceUrl": "https://data.novascotia.ca/api/views/eda5-aubu/rows.csv?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/zxOMWqh0yAD6mMsJ/arcgis/rest/services/ottawa_flood_NEW/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Export_Output_4' from 'Ottawa Flood NEW'. Grants used in Ottawa, OH to mitigate flooding",
+  "format": "declarative",
+  "id": "arcgis.5d44f2ac794c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Ottawa Flood NEW \u2014 Export Output 4",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5d44f2ac794c473da90ddc1fb348d4ad",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5d44f2ac794c473da90ddc1fb348d4ad",
+    "layerName": "Export_Output_4",
+    "license": "see upstream item/service terms",
+    "modified": 1692722502000,
+    "numViews": 5440,
+    "owner": "mitigation_oema",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/zxOMWqh0yAD6mMsJ/arcgis/rest/services/ottawa_flood_NEW/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

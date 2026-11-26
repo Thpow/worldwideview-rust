@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/nRHtyn3uE1kyzoYc/arcgis/rest/services/Mooring_buoy_locations_2024/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Mooring_buoy_locations_2024' from 'Mooring buoy locations 2024'. Coordinates of the mooring buoy sites in the Kristin Jacobs Coral Reef Ecosystem Conservation Area ",
+  "format": "declarative",
+  "id": "arcgis.832744b255e9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Mooring buoy locations 2024",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "832744b255e94e569fe12de9c891d687",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=832744b255e94e569fe12de9c891d687",
+    "layerName": "Mooring_buoy_locations_2024",
+    "license": "see upstream item/service terms",
+    "modified": 1759506116000,
+    "numViews": 5785,
+    "owner": "Megan.A.Miller@FloridaDEP.gov_FDEP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/nRHtyn3uE1kyzoYc/arcgis/rest/services/Mooring_buoy_locations_2024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

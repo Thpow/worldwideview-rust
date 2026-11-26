@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.canada.ca/data/api/action/datastore_search?resource_id=f987d6f2-97e1-4f00-8fad-a9a4229e4038&limit=5000"
+  },
+  "description": "\u200bCFIA observations of insect and plant species in Canada used for the validation of the standardized Mahalanobis distance species distribution model. Co-ordinates are rounded to a single decimal place.",
+  "format": "declarative",
+  "id": "ckan-open.canada.3eb98ed490",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Insect and plant species occurrence data to validate standardized Mahalanobis distance model",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "0f679b1a-97a5-4460-bc3b-6c46fc16a978",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://open.canada.ca/data/dataset/0f679b1a-97a5-4460-bc3b-6c46fc16a978/resource/f987d6f2-97e1-4f00-8fad-a9a4229e4038/download/cfiavalidationdatastandardizedmahalanobismodelen.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2024-12-11T14:04:30.617907",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "f987d6f2-97e1-4f00-8fad-a9a4229e4038",
+    "resourceName": "Insect and plant species occurrence data to validate standardized Mahalanobis distance model",
+    "resourceUrl": "https://open.canada.ca/data/dataset/0f679b1a-97a5-4460-bc3b-6c46fc16a978/resource/f987d6f2-97e1-4f00-8fad-a9a4229e4038/download/cfiavalidationdatastandardizedmahalanobismodelen.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

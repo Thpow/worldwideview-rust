@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.ontario.ca/dataset/37a472f6-b7ea-4a41-9d4b-64a0c8e5025a/resource/703cdf01-ff09-4b86-b017-6e8d87b11fd2/download/bridge_condition_open_data_2020_en.csv"
+  },
+  "description": "All bridges in Ontario are inspected every 2 years using the Ontario Structure Inspection Manual (OSIM) format. The weighted condition of all elements is summarized in the Bridge Condition Index (BCI). More details about the BCI can be found on [the Bridge Safety page](http://www.mto.gov.on.ca/english/highway-bridges/ontario-bridges.shtml) on the Ministry of Transportation website. Bridges that were recently constructed or recently transferred to the Ministry of Transportation may not have been inspected in OSIM format yet. *[OSIM]: Ontario Structure Inspection Manual *[BCI]: Bridge Condition Index",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.f7d25b985d",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Bridge conditions (canada)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "37a472f6-b7ea-4a41-9d4b-64a0c8e5025a",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.ontario.ca/dataset/37a472f6-b7ea-4a41-9d4b-64a0c8e5025a/resource/703cdf01-ff09-4b86-b017-6e8d87b11fd2/download/bridge_condition_open_data_2020_en.csv",
+    "license": "Open Government Licence \u2013 Ontario",
+    "modified": "2026-08-12T13:31:04.722853",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "afe074b6-354f-4c77-8fe6-a461c21650dd",
+    "resourceName": "Bridge conditions",
+    "resourceUrl": "https://data.ontario.ca/dataset/37a472f6-b7ea-4a41-9d4b-64a0c8e5025a/resource/703cdf01-ff09-4b86-b017-6e8d87b11fd2/download/bridge_condition_open_data_2020_en.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

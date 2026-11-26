@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.winnipeg.ca/resource/4her-3th5.json?$limit=5000"
+  },
+  "description": "This dataset has been deprecated and superceded by the new dataset 311 Requests: https://data.winnipeg.ca/Contact-Centre-311/311-Requests/u7f6-5326. This dataset is limited to a subset of certain request types, and new dataset is a complete list of every service and information request submitted to 311 from 2008 to present.  The original description for the dataset is below:  Service Requests received by 311. The following Service Requests have their location randomized: Dog Complaints, Graffiti, Mosquito Complaints, Neighborhood Liveability Complaints, Sewer Backups, and Vacant or Derelict Building Complaints.  The randomization function changes the location to less than 500m in the X and Y directions, and always within the same neighbourhood.  The randomization occurs as a mechanism to e",
+  "format": "declarative",
+  "id": "socrata.4her3th5.fefdce6f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "311 Service Request ( )",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "mosquito",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.winnipeg.ca/d/4her-3th5",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "4her-3th5",
+    "sourceDomain": "data.winnipeg.ca",
+    "updateStrategy": "poll"
+  }
+}

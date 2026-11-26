@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/30usvfexPlGhD61v/arcgis/rest/services/USMC/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USMCLocation' from 'USMC'.",
+  "format": "declarative",
+  "id": "arcgis.8a5ff9181c2f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "USMC \u2014 USMC Location",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8a5ff9181c2f48c79041fe7822af4498",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8a5ff9181c2f48c79041fe7822af4498",
+    "layerName": "USMCLocation",
+    "license": "see upstream item/service terms",
+    "modified": 1643377042000,
+    "numViews": 13717,
+    "owner": "cskeete_DCGSMARINECORPS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/30usvfexPlGhD61v/arcgis/rest/services/USMC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

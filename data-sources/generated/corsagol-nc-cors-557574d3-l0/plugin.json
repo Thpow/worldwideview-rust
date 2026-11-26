@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/YBWrN5qiESVpqi92/arcgis/rest/services/corsAGOL/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NC_CORS' from 'corsAGOL'. NCGC established and maintains the North Carolina Continuously Operating Reference Station (CORS) Network of Global Navigation Satellite System (GNSS) base stations for GPS and GNSS users needing to differentially correct their raw field data. ",
+  "format": "declarative",
+  "id": "arcgis.557574d32e47.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "corsAGOL \u2014 NC CORS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "557574d32e474a3e91aab4a695c7b350",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=557574d32e474a3e91aab4a695c7b350",
+    "layerName": "NC_CORS",
+    "license": "see upstream item/service terms",
+    "modified": 1692710106000,
+    "numViews": 16437,
+    "owner": "watson.ross_NCEM_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/YBWrN5qiESVpqi92/arcgis/rest/services/corsAGOL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

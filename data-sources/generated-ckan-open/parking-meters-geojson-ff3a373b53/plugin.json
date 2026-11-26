@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/realtime1/exports/geojson"
+  },
+  "description": "This dataset describes the type and location of car parking meters located in Ballarat. The information was collected as the meters were installed. The intended use of the information is to inform the public of the locations of Ballarat's car parking meters. The dataset is typically updated monthly on an automated schedule.",
+  "format": "declarative",
+  "id": "ckan-open.australia.ff3a373b53",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Parking Meters \u2014 Geojson (australia)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "parking-meters1",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/realtime1",
+    "license": "Other (Open)",
+    "modified": "2025-01-10T01:39:57.156664",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "4091744f-4be2-53a1-b05e-3a20d1184870",
+    "resourceName": "GEOJSON",
+    "resourceUrl": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/realtime1/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

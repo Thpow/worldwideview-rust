@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/uoH0krU6mYNGfwti/arcgis/rest/services/California_International_Airshow_2025_Data/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AirOpsPolylines' from 'California International Airshow 2025 Data'. The feature service used in the California International Airshow App. Currently in a development phase.",
+  "format": "declarative",
+  "id": "arcgis.b6e33feb2ace.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "California International Airshow 2025 Data \u2014 Air Ops Polylines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b6e33feb2ace47efae13833fe87ca44c",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b6e33feb2ace47efae13833fe87ca44c",
+    "layerName": "AirOpsPolylines",
+    "license": "see upstream item/service terms",
+    "modified": 1759429923000,
+    "numViews": 22037,
+    "owner": "tony@ci.salinas.ca.us_Salinas",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/uoH0krU6mYNGfwti/arcgis/rest/services/California_International_Airshow_2025_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

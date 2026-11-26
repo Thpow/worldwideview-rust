@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/8df8p0NlLFEShl0r/arcgis/rest/services/TransitStops_5minWalking/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TransitStops_5minWalking' from 'TransitStops_5minWalking'. This buffer data layer shows areas that are within a 5 minute walk from an active transit stop in the Twin Cities metropolitan area. The buffer was calculated from TransitStops (published by Metropolitan Council and last updated Jan 22 2022) using the \"Generate Drive Time Trade Areas\" tool in ArcGIS Pro 2.9.",
+  "format": "declarative",
+  "id": "arcgis.ed49c5a08639.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Transit Stops 5minWalking",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ed49c5a086394043befd264223acda82",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ed49c5a086394043befd264223acda82",
+    "layerName": "TransitStops_5minWalking",
+    "license": "see upstream item/service terms",
+    "modified": 1691699258000,
+    "numViews": 15708,
+    "owner": "kerni016_UMN",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/8df8p0NlLFEShl0r/arcgis/rest/services/TransitStops_5minWalking/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

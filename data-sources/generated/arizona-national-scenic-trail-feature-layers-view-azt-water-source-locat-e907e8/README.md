@@ -1,4 +1,4 @@
-# Arizona National Scenic Trail Feature Layers view — AZT Water Source Locations (Az Trails Assn
+# Arizona National Scenic Trail Feature Layers view — AZT Water Source Locations (Az Trails Assn official azgeo)
 
 WorldWideView Rust data-source package for `arcgis.7219ab5c70f5.l0`.
 

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.nola.gov/resource/ufdg-ajws.json?$limit=5000"
+  },
+  "description": "All Active Short-Term Licenses.  This dataset includes Commercial, Non-Commercial, and Operator Licenses, as well as listings for lodging providers exempt from STR licensing (i.e., licensed Hotels, Motels, and Bed and Breakfasts who may list their properties on Short-Term Rental platforms).",
+  "format": "declarative",
+  "id": "socrata.ufdgajws.f92862dd",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Active Short-Term Rental Licenses",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "short term rental",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.nola.gov/d/ufdg-ajws",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ufdg-ajws",
+    "sourceDomain": "data.nola.gov",
+    "updateStrategy": "poll"
+  }
+}

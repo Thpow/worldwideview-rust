@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/CWv1abTnC3urn4bV/arcgis/rest/services/Tradelands/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tradelands' from 'Tradelands'. Location of tradeland properties for sale",
+  "format": "declarative",
+  "id": "arcgis.65776ebf5053.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Tradelands",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "65776ebf5053452c9b72883f06bfa467",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=65776ebf5053452c9b72883f06bfa467",
+    "layerName": "Tradelands",
+    "license": "see upstream item/service terms",
+    "modified": 1780069658000,
+    "numViews": 21218,
+    "owner": "E55410@cabq.gov_CABQ",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/CWv1abTnC3urn4bV/arcgis/rest/services/Tradelands/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

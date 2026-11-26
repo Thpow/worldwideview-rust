@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/feUM6sTOP0Mfde8s/arcgis/rest/services/Evacuation_Routes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Evacuation Routes' from 'Evacuation Routes'. Primary roads used for high volume traffic during Tropical Cyclone evacuations to relocate people inland",
+  "format": "declarative",
+  "id": "arcgis.42a04962683a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Evacuation Routes",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "42a04962683a4c9b9a3b8aa790efb899",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=42a04962683a4c9b9a3b8aa790efb899",
+    "layerName": "Evacuation Routes",
+    "license": "see upstream item/service terms",
+    "modified": 1716925743000,
+    "numViews": 9796,
+    "owner": "tsjohnson_CCBOC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/feUM6sTOP0Mfde8s/arcgis/rest/services/Evacuation_Routes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

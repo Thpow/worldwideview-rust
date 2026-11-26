@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/composteurs-collectifs/exports/json?limit=5000"
+  },
+  "description": "Points localisant les sites de compostage partag\u00e9 en immeuble ou (plus rarement) en lotissement. Ces aires de compostage partag\u00e9 sont mises en place par Rennes M\u00e9tropole dans le cadre de sa politique de r\u00e9duction des d\u00e9chets. Elles ne sont pas publiques et sont r\u00e9serv\u00e9es aux habitants des immeubles (ou pavillons) situ\u00e9s \u00e0 proximit\u00e9. La gestion des aires est d\u00e9volue aux habitants eux-m\u00eames dont certains, appel\u00e9s \"r\u00e9f\u00e9rents\", veillent au fonctionnement du site. NB : pendant une ann\u00e9e, au d\u00e9marrage de chaque aire, un prestataire de Rennes M\u00e9tropole assure l'accompagnement des habitants.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_complete",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse_complete": "adresse_complete",
+      "code_insee": "code_insee",
+      "domaine": "domaine",
+      "gml_id": "gml_id",
+      "id_cmp": "id_cmp",
+      "x_cc48": "x_cc48",
+      "x_wgs84": "x_wgs84",
+      "y_cc48": "y_cc48"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.composteurscollectifs.ddcc6c8d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Composteurs collectifs sur Rennes M\u00e9tropole (CMP)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "composteurs-collectifs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/composteurs-collectifs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

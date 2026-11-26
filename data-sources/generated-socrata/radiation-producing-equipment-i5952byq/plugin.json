@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/i595-2byq.json?$limit=5000"
+  },
+  "description": "This dataset consists of registrations for radiation producing equipment. The owner or operator of any radiation installation or of any radiation equipment in operable condition intended to be used for patient clinical diagnosis and/or treatment must obtain a current Radiation Producing Equipment - Certificate of Registration from the NYC Department of Health and Mental Hygiene (DOHMH) in order to establish (set up), maintain or operate such equipment. Registrations are categorized by facility and must be renewed every two years.",
+  "format": "declarative",
+  "id": "socrata.i5952byq.70c07ac0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Radiation Producing Equipment",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "public facility",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/i595-2byq",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "i595-2byq",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

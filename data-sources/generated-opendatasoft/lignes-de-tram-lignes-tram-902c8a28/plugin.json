@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/lignes_tram/exports/json?limit=5000"
+  },
+  "description": " Cette donn\u00e9e est issue du r\u00e9f\u00e9rentiel cartographique au 1/10000\u00e8me et est con\u00e7ue pour des \u00e9chelles moyennes (du 1/5 000e au 1/25 000e). Sa pr\u00e9cision est de 5 \u00e0 10m. La donn\u00e9e refl\u00e8te l'\u00e9tat du r\u00e9seau dans notre SIG en date du 20 novembre 2025. Les informations pr\u00e9sentent dans ce jeu ont \u00e9t\u00e9 publi\u00e9es pour un besoin sp\u00e9cifique de nos cartographies. Pour plus de d\u00e9tails vous pouvez consulter le site de la CTS . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_ligne",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "nom_ligne": "nom_ligne"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lignestram.902c8a28",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Lignes de tram",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lignes_tram",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/lignes_tram/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.datos.gov.co/resource/v8sa-zb2t.json?$limit=5000"
+  },
+  "description": "GDB de la informaci\u00f3n de la localizaci\u00f3n y unidades bi\u00f3ticas, geomorfol\u00f3gicas y ecol\u00f3gicas de las \u00c1reas Coralinas de Colombia identificadas hasta el a\u00f1o 2020. Para uso del Atlas digital de las \u00c1reas Coralinas de Colombia.",
+  "format": "declarative",
+  "id": "socrata.v8sazb2t.f6777b3c",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "socrata-open-data"
+  ],
+  "name": "Unidades de las \u00c1reas Coralinas (Punto)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "marina",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://www.datos.gov.co/d/v8sa-zb2t",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "v8sa-zb2t",
+    "sourceDomain": "www.datos.gov.co",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/bassin_retention/exports/json?limit=5000"
+  },
+  "description": "Cette couche repr\u00e9sente les bassins de r\u00e9tention destin\u00e9s \u00e0 r\u00e9guler le d\u00e9bit des eaux pluviales lors d'\u00e9v\u00e8nements pluvieux importants. Elle contient des informations sur le propri\u00e9taire de ces bassins (domanialit\u00e9), sur le mode de gestion des espaces verts associ\u00e9s ainsi que sur l'int\u00e9r\u00eat \u00e9cologique du bassin (issu d'une \u00e9tude r\u00e9alis\u00e9e en 2017 - attribut non mis \u00e0 jour). A terme, elle contiendra \u00e9galement des informations sur les volumes de stockage et les d\u00e9bits de fuite de ces bassins.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code": "code",
+      "code_insee": "code_insee",
+      "designation": "designation",
+      "gml_id": "gml_id",
+      "id_ass_bassin_retention": "id_ass_bassin_retention",
+      "interet_ecologique": "interet_ecologique",
+      "proprietaire": "proprietaire",
+      "type_ouvrage": "type_ouvrage"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bassinretention.56361dc6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Bassins de r\u00e9tention sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bassin_retention",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/bassin_retention/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.emnrd.nm.gov/arcgis/rest/services/OCDView/Incidents_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Incident Release' from 'New Mexico OCD Incidents (C-141)'. The C-141 Release Notification and Corrective Action form is used by Operators to notify, request approvals, and communicate the progress of unauthorized Oil & Gas releases pursuant to 19.15.29 NMAC.",
+  "format": "declarative",
+  "id": "arcgis.a0a5dfc0206c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "New Mexico OCD Incidents (C-141) \u2014 Incident Release",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a0a5dfc0206c4cd8a40023badae1114c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a0a5dfc0206c4cd8a40023badae1114c",
+    "layerName": "Incident Release",
+    "license": "see upstream item/service terms",
+    "modified": 1749139913000,
+    "numViews": 21903,
+    "owner": "jlivengood_EMNRD",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.emnrd.nm.gov/arcgis/rest/services/OCDView/Incidents_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

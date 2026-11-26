@@ -340,3 +340,66 @@ pub async fn create_alert_event(
     .fetch_one(pool)
     .await
 }
+
+pub async fn marketplace_upsert_plugin(
+    pool: &PgPool,
+    plugin_id: &str,
+    version: &str,
+    config: Option<&str>,
+) -> Result<InstalledPlugin, sqlx::Error> {
+    if let Some(existing) = sqlx::query_as::<_, InstalledPlugin>(
+        r#"SELECT id,"tenantId","pluginId",version,config,enabled,"installedAt","updatedAt" FROM installed_plugins WHERE "pluginId"=$1 LIMIT 1"#,
+    ).bind(plugin_id).fetch_optional(pool).await? {
+        return sqlx::query_as::<_, InstalledPlugin>(
+            r#"UPDATE installed_plugins SET version=$2,config=COALESCE($3,config),enabled=true,"updatedAt"=now() WHERE id=$1
+            RETURNING id,"tenantId","pluginId",version,config,enabled,"installedAt","updatedAt""#,
+        ).bind(existing.id).bind(version).bind(config).fetch_one(pool).await;
+    }
+    sqlx::query_as::<_, InstalledPlugin>(
+        r#"INSERT INTO installed_plugins (id,"pluginId",version,config,enabled) VALUES ($1,$2,$3,$4,true)
+        RETURNING id,"tenantId","pluginId",version,config,enabled,"installedAt","updatedAt""#,
+    ).bind(Uuid::new_v4().to_string()).bind(plugin_id).bind(version).bind(config.unwrap_or("{}")).fetch_one(pool).await
+}
+
+pub async fn marketplace_uninstall_plugin(
+    pool: &PgPool,
+    plugin_id: &str,
+) -> Result<u64, sqlx::Error> {
+    Ok(
+        sqlx::query(r#"DELETE FROM installed_plugins WHERE "pluginId"=$1"#)
+            .bind(plugin_id)
+            .execute(pool)
+            .await?
+            .rows_affected(),
+    )
+}
+
+pub async fn marketplace_set_enabled(
+    pool: &PgPool,
+    plugin_id: &str,
+    enabled: bool,
+    create_missing: bool,
+) -> Result<u64, sqlx::Error> {
+    let rows = sqlx::query(
+        r#"UPDATE installed_plugins SET enabled=$2,"updatedAt"=now() WHERE "pluginId"=$1"#,
+    )
+    .bind(plugin_id)
+    .bind(enabled)
+    .execute(pool)
+    .await?
+    .rows_affected();
+    if rows == 0 && create_missing && !enabled {
+        sqlx::query(r#"INSERT INTO installed_plugins (id,"pluginId",version,config,enabled) VALUES ($1,$2,'built-in','{}',false)"#)
+            .bind(Uuid::new_v4().to_string()).bind(plugin_id).execute(pool).await?;
+        return Ok(1);
+    }
+    Ok(rows)
+}
+
+pub async fn marketplace_enabled_plugins(
+    pool: &PgPool,
+) -> Result<Vec<InstalledPlugin>, sqlx::Error> {
+    sqlx::query_as::<_, InstalledPlugin>(
+        r#"SELECT id,"tenantId","pluginId",version,config,enabled,"installedAt","updatedAt" FROM installed_plugins WHERE enabled=true ORDER BY "installedAt" DESC"#,
+    ).fetch_all(pool).await
+}

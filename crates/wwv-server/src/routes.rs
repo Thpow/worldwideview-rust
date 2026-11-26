@@ -68,43 +68,219 @@ async fn entity_summary(State(state): State<AppState>) -> Json<EntitySummary> {
     Json(state.store.summary())
 }
 
+#[derive(Debug, Serialize)]
+struct EntitySearchResult {
+    id: String,
+    #[serde(rename = "pluginId")]
+    plugin_id: String,
+    name: String,
+    latitude: f64,
+    longitude: f64,
+}
+
+impl From<&GeoEntity> for EntitySearchResult {
+    fn from(entity: &GeoEntity) -> Self {
+        Self {
+            id: entity.id.clone(),
+            plugin_id: entity.plugin_id.clone(),
+            name: entity.label.clone().unwrap_or_else(|| entity.id.clone()),
+            latitude: entity.latitude,
+            longitude: entity.longitude,
+        }
+    }
+}
+
+fn api_error(status: StatusCode, message: &str) -> (StatusCode, Json<Value>) {
+    (status, Json(json!({ "error": message })))
+}
+
+fn parse_int_prefix(raw: &str) -> Option<i64> {
+    let trimmed = raw.trim_start();
+    let mut end = 0;
+    for (index, c) in trimmed.char_indices() {
+        let valid = c.is_ascii_digit() || (index == 0 && matches!(c, '-' | '+'));
+        if !valid {
+            break;
+        }
+        end = index + c.len_utf8();
+    }
+    let prefix = &trimmed[..end];
+    if prefix.is_empty() || prefix == "-" || prefix == "+" {
+        None
+    } else {
+        prefix.parse().ok()
+    }
+}
+
+fn parse_float_prefix(raw: &str) -> Option<f64> {
+    let trimmed = raw.trim_start();
+    let mut result = None;
+    for (index, _) in trimmed.char_indices().skip(1) {
+        if let Ok(value) = trimmed[..index].parse::<f64>() {
+            result = Some(value);
+        }
+    }
+    if let Ok(value) = trimmed.parse::<f64>() {
+        result = Some(value);
+    }
+    result.filter(|value| value.is_finite())
+}
+
 #[derive(Debug, Deserialize)]
 struct SearchQuery {
     q: Option<String>,
-    layer: Option<String>,
+    #[serde(rename = "pluginId")]
+    plugin_id: Option<String>,
+    limit: Option<String>,
 }
 
 async fn search_entities(
     State(state): State<AppState>,
     Query(query): Query<SearchQuery>,
-) -> Json<Vec<GeoEntity>> {
-    Json(
-        state
-            .store
-            .search(query.q.as_deref().unwrap_or(""), query.layer.as_deref()),
-    )
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let Some(q) = query.q.filter(|q| !q.trim().is_empty()) else {
+        return Err(api_error(
+            StatusCode::BAD_REQUEST,
+            "Missing query parameter: q",
+        ));
+    };
+    let parsed_limit = query
+        .limit
+        .as_deref()
+        .and_then(parse_int_prefix)
+        .unwrap_or(20);
+    let limit = parsed_limit.clamp(1, 100) as usize;
+    let plugin_id = query.plugin_id.as_deref();
+
+    if let Some(plugin_id) = plugin_id {
+        if !state.store.has_layer(plugin_id) {
+            return Ok(Json(json!({
+                "entities": [],
+                "count": 0,
+                "query": q,
+                "pluginId": plugin_id,
+                "emptyReason": "plugin_not_streaming",
+            })));
+        }
+    }
+
+    let matches = state
+        .store
+        .search(&q, plugin_id)
+        .iter()
+        .take(limit)
+        .map(EntitySearchResult::from)
+        .collect::<Vec<_>>();
+    let mut response = json!({
+        "entities": matches,
+        "count": matches.len(),
+        "query": q,
+    });
+    if let Some(plugin_id) = plugin_id {
+        response["pluginId"] = json!(plugin_id);
+    }
+    if matches.is_empty() {
+        let empty_reason = if state.store.summary().total_entities == 0 {
+            "plugin_not_streaming"
+        } else {
+            "no_data_matches"
+        };
+        response["emptyReason"] = json!(empty_reason);
+    }
+    Ok(Json(response))
 }
 
 #[derive(Debug, Deserialize)]
 struct RegionQuery {
-    min_lat: f64,
-    min_lon: f64,
-    max_lat: f64,
-    max_lon: f64,
-    layer: Option<String>,
+    north: Option<String>,
+    south: Option<String>,
+    east: Option<String>,
+    west: Option<String>,
+    #[serde(rename = "pluginId")]
+    plugin_id: Option<String>,
+    limit: Option<String>,
 }
 
 async fn region_entities(
     State(state): State<AppState>,
     Query(query): Query<RegionQuery>,
-) -> Json<Vec<GeoEntity>> {
-    let bbox = BoundingBox {
-        min_latitude: query.min_lat,
-        min_longitude: query.min_lon,
-        max_latitude: query.max_lat,
-        max_longitude: query.max_lon,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let values = [&query.north, &query.south, &query.east, &query.west]
+        .into_iter()
+        .map(|value| value.as_deref().and_then(parse_float_prefix))
+        .collect::<Vec<_>>();
+    let (Some(north), Some(south), Some(east), Some(west)) =
+        (values[0], values[1], values[2], values[3])
+    else {
+        return Err(api_error(
+            StatusCode::BAD_REQUEST,
+            "Missing or invalid bounding box parameters (north, south, east, west)",
+        ));
     };
-    Json(state.store.region(bbox, query.layer.as_deref()))
+    if !(-90.0..=90.0).contains(&north) || !(-90.0..=90.0).contains(&south) {
+        return Err(api_error(
+            StatusCode::BAD_REQUEST,
+            "north and south must be within [-90, 90]",
+        ));
+    }
+    if !(-180.0..=180.0).contains(&east) || !(-180.0..=180.0).contains(&west) {
+        return Err(api_error(
+            StatusCode::BAD_REQUEST,
+            "east and west must be within [-180, 180]",
+        ));
+    }
+
+    let plugin_id = query.plugin_id.as_deref();
+    if let Some(plugin_id) = plugin_id {
+        if !state.store.has_layer(plugin_id) {
+            return Ok(Json(json!({
+                "entities": [],
+                "count": 0,
+                "bounds": {"north": north, "south": south, "east": east, "west": west},
+                "emptyReason": "plugin_not_streaming",
+            })));
+        }
+    }
+
+    let parsed_limit = query
+        .limit
+        .as_deref()
+        .and_then(parse_int_prefix)
+        .unwrap_or(100);
+    let limit = parsed_limit.clamp(1, 1000) as usize;
+    let bbox = BoundingBox {
+        min_latitude: south,
+        min_longitude: west,
+        max_latitude: north,
+        max_longitude: east,
+    };
+    let all_matched = state
+        .store
+        .region(bbox, plugin_id)
+        .iter()
+        .map(EntitySearchResult::from)
+        .collect::<Vec<_>>();
+    let total_matched = all_matched.len();
+    let truncated = total_matched > limit;
+    let entities = all_matched.into_iter().take(limit).collect::<Vec<_>>();
+
+    let mut response = json!({
+        "entities": entities,
+        "count": entities.len(),
+        "bounds": {"north": north, "south": south, "east": east, "west": west},
+    });
+    if total_matched == 0 {
+        let empty_reason = if state.store.summary().total_entities == 0 {
+            "plugin_not_streaming"
+        } else {
+            "no_data_matches"
+        };
+        response["emptyReason"] = json!(empty_reason);
+    }
+    if truncated {
+        response["totalMatched"] = json!(total_matched);
+    }
+    Ok(Json(response))
 }
 
 async fn globe_state(State(state): State<AppState>) -> Json<Value> {

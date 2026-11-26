@@ -49,6 +49,13 @@ impl EntityStore {
             .collect()
     }
 
+    pub fn has_layer(&self, layer_id: &str) -> bool {
+        self.inner
+            .read()
+            .expect("entity store poisoned")
+            .contains_key(layer_id)
+    }
+
     pub fn layer_entities(&self, layer_id: &str) -> Vec<GeoEntity> {
         self.inner
             .read()

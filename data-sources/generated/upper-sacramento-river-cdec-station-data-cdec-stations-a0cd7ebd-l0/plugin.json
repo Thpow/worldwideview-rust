@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/kpMKjjLr8H1rZ4XO/arcgis/rest/services/Upper_Sacramento_River_CDEC_Station_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CDEC_Stations' from 'Upper Sacramento River CDEC Station Data'.  Data is harvested from CDEC to provide the most updated information possible. This layer was created for use in the Red Bluff Field Office daily operations dashboard to inform personnel and collaborating agencies of environmental conditions.",
+  "format": "declarative",
+  "id": "arcgis.a0cd7ebdbfb7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Upper Sacramento River CDEC Station Data \u2014 CDEC Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a0cd7ebdbfb74cba9d708106a0253417",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a0cd7ebdbfb74cba9d708106a0253417",
+    "layerName": "CDEC_Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1765237683000,
+    "numViews": 830,
+    "owner": "RBFO_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/kpMKjjLr8H1rZ4XO/arcgis/rest/services/Upper_Sacramento_River_CDEC_Station_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/HQ0xoN0EzDPBOEci/arcgis/rest/services/EPA_eGRID_Hawaii_Plants/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'eGRID2020_Hawaii' from 'EPA eGRID Hawaii Plants'. The Emissions & Generation Resource Integrated Database (eGRID) is a comprehensive inventory of environmental attributes of electric power systems. The preeminent source of air emission data for the electric power sector, eGRID is based on available plant-specific data for all U.S. electricity generating plants that provide power to the electric gr",
+  "format": "declarative",
+  "id": "arcgis.c2168365200d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "EPA eGRID Hawaii Plants \u2014 eGRID2020 Hawaii",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c2168365200d4a408734e570b1a64b38",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c2168365200d4a408734e570b1a64b38",
+    "layerName": "eGRID2020_Hawaii",
+    "license": "see upstream item/service terms",
+    "modified": 1659575398000,
+    "numViews": 1597,
+    "owner": "dbedt_mschafer",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/HQ0xoN0EzDPBOEci/arcgis/rest/services/EPA_eGRID_Hawaii_Plants/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

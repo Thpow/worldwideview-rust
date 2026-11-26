@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://servicesdev1.arcgis.com/4dUZrgeYblcQBSvX/arcgis/rest/services/Refugee_Origins/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Refugee_Origins' from 'Refugee Origins'.",
+  "format": "declarative",
+  "id": "arcgis.379901cc8c49.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Refugee Origins",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "379901cc8c494888a6a885b94b81dd2c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=379901cc8c494888a6a885b94b81dd2c",
+    "layerName": "Refugee_Origins",
+    "license": "see upstream item/service terms",
+    "modified": 1642604708000,
+    "numViews": 3242,
+    "owner": "nilaskhi_wma",
+    "packageVersion": 1,
+    "serviceUrl": "https://servicesdev1.arcgis.com/4dUZrgeYblcQBSvX/arcgis/rest/services/Refugee_Origins/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

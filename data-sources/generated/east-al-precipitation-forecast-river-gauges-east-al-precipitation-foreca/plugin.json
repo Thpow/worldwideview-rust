@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/East_AL_Precipitation_Forecast_River_Gauges/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'East_AL_Precipitation_Forecast_River_Gauges' from 'East_AL_Precipitation_Forecast_River_Gauges'.",
+  "format": "declarative",
+  "id": "arcgis.325f7d6f85d9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "East AL Precipitation Forecast River Gauges",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "325f7d6f85d943dfa7cf35f3848bfd62",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=325f7d6f85d943dfa7cf35f3848bfd62",
+    "layerName": "East_AL_Precipitation_Forecast_River_Gauges",
+    "license": "see upstream item/service terms",
+    "modified": 1727732793000,
+    "numViews": 106,
+    "owner": "sirtavion.mcghee@fema.dhs.gov_FEMA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/East_AL_Precipitation_Forecast_River_Gauges/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

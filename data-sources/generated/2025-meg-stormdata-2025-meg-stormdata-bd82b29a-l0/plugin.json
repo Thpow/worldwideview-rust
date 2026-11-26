@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/2025_MEG_StormData/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer '2025_MEG_StormData' from '2025 MEG StormData'. Storm Data from the Memphis, TN Weather Forecast Office in 2025",
+  "format": "declarative",
+  "id": "arcgis.bd82b29aab5c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "2025 MEG StormData",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bd82b29aab5c45349188776e1417bf32",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bd82b29aab5c45349188776e1417bf32",
+    "layerName": "2025_MEG_StormData",
+    "license": "see upstream item/service terms",
+    "modified": 1767734817000,
+    "numViews": 1004,
+    "owner": "NWS.MEG_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/2025_MEG_StormData/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/SB_National_Forest_Priority_Recreation_Opportunities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SB_National_Forest_Priority_Recreation_Opportunities' from 'SBNF Rec & Fire: San Bernardino National Forest Priority Recreation Opportunities'. This is a point layer of priority recreation opportunity locations in San Bernardino National Forest for the PSW Research Station Recreation Displacement Project",
+  "format": "declarative",
+  "id": "arcgis.3f7e54f294c2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "SBNF Rec & Fire \u2014 SB National Forest Priority Recreatio (USFS PSW Research Station)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3f7e54f294c24068b56d464b58bc7768",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3f7e54f294c24068b56d464b58bc7768",
+    "layerName": "SB_National_Forest_Priority_Recreation_Opportunities",
+    "license": "see upstream item/service terms",
+    "modified": 1765436846000,
+    "numViews": 665,
+    "owner": "USFS_PSWResearchStation",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/SB_National_Forest_Priority_Recreation_Opportunities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

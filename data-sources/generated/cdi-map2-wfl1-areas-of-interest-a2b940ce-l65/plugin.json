@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/s7sf6tjwacbC63i1/arcgis/rest/services/CDI_Map2_WFL1/FeatureServer/65/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Areas of Interest' from 'CDI Map2_WFL1'. Map showing infrastructure (buildings and roads) at risk to multiple flooding hazards. ",
+  "format": "declarative",
+  "id": "arcgis.a2b940ce2d89.l65",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "CDI Map2 \u2014 Areas of Interest",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a2b940ce2d894c9cbe954dcd10010e95",
+    "arcgisLayerId": 65,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a2b940ce2d894c9cbe954dcd10010e95",
+    "layerName": "Areas of Interest",
+    "license": "see upstream item/service terms",
+    "modified": 1698161203000,
+    "numViews": 3398,
+    "owner": "joseph.dwyer_uvigeocas11",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/s7sf6tjwacbC63i1/arcgis/rest/services/CDI_Map2_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

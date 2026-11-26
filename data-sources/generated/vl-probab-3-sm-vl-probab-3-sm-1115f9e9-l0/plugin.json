@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/poOcx60xJtGtoR7g/arcgis/rest/services/VL_Probab_3_SM/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'VL_Probab_3_SM' from 'VL_Probab_3_SM'. VL Probability map of Nepal based on Elevation, Temperature, Precipitation and Soil Moisture",
+  "format": "declarative",
+  "id": "arcgis.1115f9e92b08.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "VL Probab 3 SM",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1115f9e92b084d90935d3f594c9ff3f7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1115f9e92b084d90935d3f594c9ff3f7",
+    "layerName": "VL_Probab_3_SM",
+    "license": "see upstream item/service terms",
+    "modified": 1714725492000,
+    "numViews": 338,
+    "owner": "mchand_explorer",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/poOcx60xJtGtoR7g/arcgis/rest/services/VL_Probab_3_SM/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

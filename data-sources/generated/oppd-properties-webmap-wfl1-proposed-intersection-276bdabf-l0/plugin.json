@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/OiG7dbwhQEWoy77N/arcgis/rest/services/OPPD_Properties_Webmap_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Proposed Intersection' from 'OPPD Properties Webmap_WFL1'. Map of the properties acquired by OPPD for a planned solar farm",
+  "format": "declarative",
+  "id": "arcgis.276bdabf73cb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "OPPD Properties Webmap \u2014 Proposed Intersection",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "276bdabf73cb4c8fa35fb8643141bbaf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=276bdabf73cb4c8fa35fb8643141bbaf",
+    "layerName": "Proposed Intersection",
+    "license": "see upstream item/service terms",
+    "modified": 1734445534000,
+    "numViews": 258,
+    "owner": "erick@sarpy.com",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/OiG7dbwhQEWoy77N/arcgis/rest/services/OPPD_Properties_Webmap_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

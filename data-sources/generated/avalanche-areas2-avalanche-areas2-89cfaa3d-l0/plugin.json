@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/r4A0V7UzH9fcLVvv/arcgis/rest/services/Avalanche_Areas2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Avalanche_Areas2' from 'Avalanche_Areas2'.",
+  "format": "declarative",
+  "id": "arcgis.89cfaa3daccf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Avalanche Areas2",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "89cfaa3daccf4e078cc2ec7929dc3190",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=89cfaa3daccf4e078cc2ec7929dc3190",
+    "layerName": "Avalanche_Areas2",
+    "license": "see upstream item/service terms",
+    "modified": 1691624013000,
+    "numViews": 898,
+    "owner": "LandslideTech_LST",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/r4A0V7UzH9fcLVvv/arcgis/rest/services/Avalanche_Areas2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

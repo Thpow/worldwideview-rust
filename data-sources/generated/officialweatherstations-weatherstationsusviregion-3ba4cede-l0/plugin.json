@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/s7sf6tjwacbC63i1/arcgis/rest/services/OfficialWeatherStations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WeatherStationsUSVIRegion' from 'OfficialWeatherStations'. Weather stations in US Virgin Islands and the Caribbean region",
+  "format": "declarative",
+  "id": "arcgis.3ba4ceded4f8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Official Weather Stations \u2014 Weather Stations USVI Region",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3ba4ceded4f848abae7d2338fa0ef2dc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3ba4ceded4f848abae7d2338fa0ef2dc",
+    "layerName": "WeatherStationsUSVIRegion",
+    "license": "see upstream item/service terms",
+    "modified": 1491414910000,
+    "numViews": 3061,
+    "owner": "kalexan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/s7sf6tjwacbC63i1/arcgis/rest/services/OfficialWeatherStations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

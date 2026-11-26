@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/HLC8bAygObK4fhPW/arcgis/rest/services/Chimney_Tops_Fire/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Pigeon_Forge_Fires' from 'Chimney Tops Fire'. Burn Scar of Chimney Top",
+  "format": "declarative",
+  "id": "arcgis.e989624eed44.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Chimney Tops Fire \u2014 Pigeon Forge Fires",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e989624eed444e50bce091a25703a4c1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e989624eed444e50bce091a25703a4c1",
+    "layerName": "Pigeon_Forge_Fires",
+    "license": "see upstream item/service terms",
+    "modified": 1680106485000,
+    "numViews": 52,
+    "owner": "sbento11_myUTK",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/HLC8bAygObK4fhPW/arcgis/rest/services/Chimney_Tops_Fire/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ue9rwulIoeLEI9bj/arcgis/rest/services/Research_Station/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ResearchStation' from 'Research Station'. Research station for studying coral bleaching in the Great Barrier Reef.",
+  "format": "declarative",
+  "id": "arcgis.f77c422c65a0.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Research Station",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f77c422c65a0488daf10d300bf478a63",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f77c422c65a0488daf10d300bf478a63",
+    "layerName": "ResearchStation",
+    "license": "see upstream item/service terms",
+    "modified": 1687980145000,
+    "numViews": 720,
+    "owner": "EsriTrainingSvc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ue9rwulIoeLEI9bj/arcgis/rest/services/Research_Station/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

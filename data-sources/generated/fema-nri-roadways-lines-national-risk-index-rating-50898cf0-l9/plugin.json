@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/FEMA_NRI_Roadways_Lines/FeatureServer/9/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'National Risk Index Rating' from 'FEMA NRI Roadways Lines'.",
+  "format": "declarative",
+  "id": "arcgis.50898cf0bcf5.l9",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "FEMA NRI Roadways Lines \u2014 National Risk Index Rating",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "50898cf0bcf549889d9c01dcd8862499",
+    "arcgisLayerId": 9,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=50898cf0bcf549889d9c01dcd8862499",
+    "layerName": "National Risk Index Rating",
+    "license": "see upstream item/service terms",
+    "modified": 1755809548000,
+    "numViews": 1231,
+    "owner": "dmorrissey@vhb.com_VHB",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/9lDFdeC4JIBgML6L/arcgis/rest/services/FEMA_NRI_Roadways_Lines/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

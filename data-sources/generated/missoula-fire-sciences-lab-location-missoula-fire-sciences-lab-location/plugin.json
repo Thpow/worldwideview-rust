@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/Missoula_Fire_Sciences_Lab_Location/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Missoula_Fire_Sciences_Lab_Location' from 'Missoula Fire Sciences Lab Location'. A point locating the Missoula Fire Sciences Lab",
+  "format": "declarative",
+  "id": "arcgis.a653f606c118.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Missoula Fire Sciences Lab Location",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a653f606c11842048307d4940bad7473",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a653f606c11842048307d4940bad7473",
+    "layerName": "Missoula_Fire_Sciences_Lab_Location",
+    "license": "see upstream item/service terms",
+    "modified": 1562799456000,
+    "numViews": 717,
+    "owner": "USFSRMResearchStation",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/Missoula_Fire_Sciences_Lab_Location/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/6o0M9YyJcHjZF5MP/arcgis/rest/services/LI_Burn_Scar_EG/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LI Burn Scar EG' from 'LI Burn Scar EG'.",
+  "format": "declarative",
+  "id": "arcgis.52a1aa4ab93a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "LI Burn Scar EG",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "52a1aa4ab93a427aac6d1ed6833c354a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=52a1aa4ab93a427aac6d1ed6833c354a",
+    "layerName": "LI Burn Scar EG",
+    "license": "see upstream item/service terms",
+    "modified": 1776302379000,
+    "numViews": 14,
+    "owner": "GONZES@farmingdale.edu_FarmingdaleSC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/6o0M9YyJcHjZF5MP/arcgis/rest/services/LI_Burn_Scar_EG/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

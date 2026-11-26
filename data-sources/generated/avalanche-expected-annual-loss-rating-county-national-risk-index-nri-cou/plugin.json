@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/National_Risk_Index_County_Avalanche_Expected_Annual_Loss_Rating/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NRI_Counties_Prod' from 'Avalanche Expected Annual Loss Rating, County, National Risk Index'. The Avalanche Expected Annual Loss Rating, County, National Risk Index view feature layer contains Expected Annual Loss data for avalanche at the county level. The data are a subset of the National Risk Index data, a dataset that helps to illustrate the communities most at risk for 18 natural hazards across the United States and territories.",
+  "format": "declarative",
+  "id": "arcgis.aeddab49d887.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Avalanche Expected Annual Loss Rating, County, National Risk Index \u2014 NRI Counties Prod",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aeddab49d887426eb217359bac5eb171",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aeddab49d887426eb217359bac5eb171",
+    "layerName": "NRI_Counties_Prod",
+    "license": "see upstream item/service terms",
+    "modified": 1765892356000,
+    "numViews": 896,
+    "owner": "FEMA_NationalRiskIndex",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/National_Risk_Index_County_Avalanche_Expected_Annual_Loss_Rating/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

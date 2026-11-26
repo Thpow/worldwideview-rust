@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/fI7ToVSY6ywRM8Si/arcgis/rest/services/Hail_2022/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hail 2022' from 'Hail 2022'. A Feature Layer to display the historical severe weather of hail in Mississippi.",
+  "format": "declarative",
+  "id": "arcgis.369b4cfc5aab.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Hail 2022",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "369b4cfc5aab4780913e924e5eb0f9d6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=369b4cfc5aab4780913e924e5eb0f9d6",
+    "layerName": "Hail 2022",
+    "license": "see upstream item/service terms",
+    "modified": 1721766337000,
+    "numViews": 1893,
+    "owner": "cdsmith@mema.ms.gov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/fI7ToVSY6ywRM8Si/arcgis/rest/services/Hail_2022/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/Ocean_Mask_Arctic_North/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'OceanMask' from 'Ocean Mask Arctic North'. Ocean Mask",
+  "format": "declarative",
+  "id": "arcgis.5644a3d7706a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Ocean Mask Arctic North \u2014 OceanMask",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5644a3d7706a4151ab64773053dda15f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5644a3d7706a4151ab64773053dda15f",
+    "layerName": "OceanMask",
+    "license": "see upstream item/service terms",
+    "modified": 1561159923000,
+    "numViews": 1315,
+    "owner": "EMeriam",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/Ocean_Mask_Arctic_North/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/arcgisOnline_BuoysOnly_Update20221017/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'arcgisOnline_BuoysOnly_Update20221017' from 'arcgisOnline_BuoysOnly_Update20221017'. Feature Layer containing locations and status of shipwreck mooring buoys in the Thunder Bay National Marine Sanctuary.",
+  "format": "declarative",
+  "id": "arcgis.4cd1b7928fc7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "arcgis Online BuoysOnly Update20221017",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4cd1b7928fc74232869988637a3a0d9c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4cd1b7928fc74232869988637a3a0d9c",
+    "layerName": "arcgisOnline_BuoysOnly_Update20221017",
+    "license": "see upstream item/service terms",
+    "modified": 1692366193000,
+    "numViews": 2164,
+    "owner": "cassandra.sadler_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/arcgisOnline_BuoysOnly_Update20221017/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

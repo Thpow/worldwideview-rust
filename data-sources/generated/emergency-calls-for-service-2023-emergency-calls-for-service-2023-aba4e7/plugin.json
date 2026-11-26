@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/RDwj07EIWs41gxeI/arcgis/rest/services/Emergency_Calls_for_Service_2023/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Emergency_Calls_for_Service_2023' from 'Emergency_Calls_for_Service_2023'. Data from City of New Orleans Open Data Portal. Calls for service to New Orleans Police Department in 2023. Data here only includes calls that were coded as priority 2 (emergency) or priority 3 (officer needs assistance), excluding calls coded as priority 0 or priority 1. Data clipped to Hoffman Triangle neighborhood.",
+  "format": "declarative",
+  "id": "arcgis.aba4e713a442.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Emergency Calls for Service 2023",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aba4e713a4424025adf0792c31ba23cc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aba4e713a4424025adf0792c31ba23cc",
+    "layerName": "Emergency_Calls_for_Service_2023",
+    "license": "see upstream item/service terms",
+    "modified": 1715098219000,
+    "numViews": 36,
+    "owner": "gtian@uno.edu_UNOLA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/RDwj07EIWs41gxeI/arcgis/rest/services/Emergency_Calls_for_Service_2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

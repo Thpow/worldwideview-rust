@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/ag0PQXb0mBxAuSZw/arcgis/rest/services/MilitaryAreas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MilitaryAreas' from 'Military Areas'. Polygons that display the Department of Defense sea areas including the sea area name, the airspace it resides in, and the type of employment of the DND exercise area.",
+  "format": "declarative",
+  "id": "arcgis.c7d7ef58799c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Military Areas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c7d7ef58799c47df82c57c5c42936e6e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c7d7ef58799c47df82c57c5c42936e6e",
+    "layerName": "MilitaryAreas",
+    "license": "see upstream item/service terms",
+    "modified": 1666201994000,
+    "numViews": 1515,
+    "owner": "seasketchuser1_mappocean",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/ag0PQXb0mBxAuSZw/arcgis/rest/services/MilitaryAreas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

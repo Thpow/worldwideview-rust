@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/wQnFk5ouCfPzTlPw/arcgis/rest/services/Hurricanes_Cyclones_and_Typhoons_WFL1/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hurricane, Cyclone, Typhoon - Observed Position' from 'Hurricanes Cyclones and Typhoons_WFL1'. This map features tropical storm (hurricanes, typhoons, cyclones) tracks, positions, and observed wind swaths from the past hurricane season for the Atlantic, Pacific, and Indian Basins. Content provided by the National Hurricane Center (NHC) and the Joint Typhoon Warning Center (JTWC).",
+  "format": "declarative",
+  "id": "arcgis.aafe13481ba9.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Hurricanes Cyclones and Typhoons \u2014 Hurricane, Cyclone, Typhoon - Observed Position",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aafe13481ba945ef82350319148d7b2c",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aafe13481ba945ef82350319148d7b2c",
+    "layerName": "Hurricane, Cyclone, Typhoon - Observed Position",
+    "license": "see upstream item/service terms",
+    "modified": 1765851011000,
+    "numViews": 1805,
+    "owner": "GBrunner@esri.com_prof_services",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/wQnFk5ouCfPzTlPw/arcgis/rest/services/Hurricanes_Cyclones_and_Typhoons_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

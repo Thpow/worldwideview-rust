@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services4.arcgis.com/z5QlFXK0gOIvsPsP/arcgis/rest/services/perim_May14/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'perim_May14' from 'perim_May14'. Static snapshot of data from Esri's USA Current Wildfires feature service in ArcGIS Online's Living Atlas. This layer shows wildfires that have been updated within the past 7 days in the United States from IRWIN and NIFC information.",
+  "format": "declarative",
+  "id": "arcgis.6601a911c5ee.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "perim May14",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6601a911c5ee4f488bc38390b71abc79",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6601a911c5ee4f488bc38390b71abc79",
+    "layerName": "perim_May14",
+    "license": "see upstream item/service terms",
+    "modified": 1776107728000,
+    "numViews": 228,
+    "owner": "cwelsh@isd94.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services4.arcgis.com/z5QlFXK0gOIvsPsP/arcgis/rest/services/perim_May14/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

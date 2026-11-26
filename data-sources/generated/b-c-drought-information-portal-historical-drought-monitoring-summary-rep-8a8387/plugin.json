@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/B.C._Drought_Information_Portal_-_Historical_Drought_Monitoring_Summary_Reports/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'drought_report_archive' from 'B.C. Drought Information Portal - Historical Drought Monitoring Summary Reports'. This feature contains the drought monitoring summary reports for 2026. New reports are submitted as the drought season progresses, and can be accessed through the Drought Monitoring Summaries Archive page in the B.C. Drought Information Portal: Historical Drought Levels App. ",
+  "format": "declarative",
+  "id": "arcgis.fe7ec8d1f9ef.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "B.C. Drought Information Portal - Historical Drought Monitoring Summary Reports \u2014 drought (Eli.Braunstein.Geo HUB)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fe7ec8d1f9ef40bc98f4484962c84210",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fe7ec8d1f9ef40bc98f4484962c84210",
+    "layerName": "drought_report_archive",
+    "license": "see upstream item/service terms",
+    "modified": 1779815505000,
+    "numViews": 728,
+    "owner": "Eli.Braunstein.GeoHUB",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/B.C._Drought_Information_Portal_-_Historical_Drought_Monitoring_Summary_Reports/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

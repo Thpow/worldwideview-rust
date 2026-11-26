@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/t4l5MlZWeZ3C03RW/arcgis/rest/services/Baylor_Cell_Towers/FeatureServer/26/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cell Towers' from 'Baylor_Cell_Towers'. Baylor Cell Towers",
+  "format": "declarative",
+  "id": "arcgis.fc0509e1a703.l26",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Baylor Cell Towers",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fc0509e1a70345c6a30a4dc6e7ef9349",
+    "arcgisLayerId": 26,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fc0509e1a70345c6a30a4dc6e7ef9349",
+    "layerName": "Cell Towers",
+    "license": "see upstream item/service terms",
+    "modified": 1782150262000,
+    "numViews": 2894,
+    "owner": "NExley_Baylor",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/t4l5MlZWeZ3C03RW/arcgis/rest/services/Baylor_Cell_Towers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

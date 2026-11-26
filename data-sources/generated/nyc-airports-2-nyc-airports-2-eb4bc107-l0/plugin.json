@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/tuxY7TQIaDhLWARO/arcgis/rest/services/NYC_Airports_(2)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NYC_Airports_(2)' from 'NYC Airports (2)'. The dataset provides users with information about airport locations and attributes and can be used for national and regional analysis applications.",
+  "format": "declarative",
+  "id": "arcgis.eb4bc10756ca.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "NYC Airports (2)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eb4bc10756ca43eea0b3992c566511cb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eb4bc10756ca43eea0b3992c566511cb",
+    "layerName": "NYC_Airports_(2)",
+    "license": "see upstream item/service terms",
+    "modified": 1733506151000,
+    "numViews": 2130,
+    "owner": "IDM802434006_ohiostate",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/tuxY7TQIaDhLWARO/arcgis/rest/services/NYC_Airports_(2)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

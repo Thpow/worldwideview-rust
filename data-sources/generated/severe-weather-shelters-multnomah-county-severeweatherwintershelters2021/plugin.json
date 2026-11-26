@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/x7DNZL1YqNQVNykA/arcgis/rest/services/Severe_Weather_Shelters_Multnomah_County/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SevereWeatherWinterShelters2021_22' from 'Severe Weather Shelters Multnomah County'. 2021-22 Winter Shelters coordinated by MultCo EOC and City of Portland PBEM",
+  "format": "declarative",
+  "id": "arcgis.d72b499da38a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Severe Weather Shelters Multnomah County \u2014 Severe Weather Winter Shelters2021 22",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d72b499da38a45178fe89e60ee40edf9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d72b499da38a45178fe89e60ee40edf9",
+    "layerName": "SevereWeatherWinterShelters2021_22",
+    "license": "see upstream item/service terms",
+    "modified": 1640391011000,
+    "numViews": 2241,
+    "owner": "waynec@co.multnomah.or.us_multco",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/x7DNZL1YqNQVNykA/arcgis/rest/services/Severe_Weather_Shelters_Multnomah_County/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

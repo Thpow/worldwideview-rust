@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/OoHBsnqevYljcMGr/arcgis/rest/services/CA_EL_DORADO_PFB/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CA_EL_DORADO_PFB' from 'CA_EL_DORADO_PFB'. Feature layer generated from Find Existing Locations",
+  "format": "declarative",
+  "id": "arcgis.d557feed05f4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "CA EL Dorado PFB",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d557feed05f441efbb9edf40fe2640e0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d557feed05f441efbb9edf40fe2640e0",
+    "layerName": "CA_EL_DORADO_PFB",
+    "license": "see upstream item/service terms",
+    "modified": 1599582384000,
+    "numViews": 108,
+    "owner": "blackbpf_JMU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/OoHBsnqevYljcMGr/arcgis/rest/services/CA_EL_DORADO_PFB/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

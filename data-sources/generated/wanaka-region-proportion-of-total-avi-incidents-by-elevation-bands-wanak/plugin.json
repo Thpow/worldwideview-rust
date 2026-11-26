@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/NIkwK16KnqB4PR1J/arcgis/rest/services/Wanaka_Region__Proportion_of_total_avi_incidents_by_elevation_bands/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wanaka Region: Proportion of total avi incidents by elevation bands' from 'Wanaka Region_ Proportion of total avi incidents by elevation bands'. This is a visualisation of New Zealand Mountain Safety Council (MSC) avalanche incidents reported in MSC forecast regions. This shows the proportion of incidents recorded by elevation bands. These data are for visualisation purposes only. Produced by the University of Otago Mountain Research Centre in collaboration with the Mountain Safety Council.",
+  "format": "declarative",
+  "id": "arcgis.d54c68f5c0b9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Wanaka Region Proportion of total avi incidents by elevation bands \u2014 Proportion of total avi",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d54c68f5c0b94b6db4283b0ba46a4161",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d54c68f5c0b94b6db4283b0ba46a4161",
+    "layerName": "Wanaka Region: Proportion of total avi incidents by elevation bands",
+    "license": "see upstream item/service terms",
+    "modified": 1597961377000,
+    "numViews": 1761,
+    "owner": "aubrey.miller_otago",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/NIkwK16KnqB4PR1J/arcgis/rest/services/Wanaka_Region__Proportion_of_total_avi_incidents_by_elevation_bands/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

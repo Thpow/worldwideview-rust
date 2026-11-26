@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/SXbDpmb7xQkk44JV/arcgis/rest/services/June_Weekly_2026/FeatureServer/17/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DM_06302026' from 'June Weekly 2026'. June 2026 weekly TN Drought Monitor Forage Loss layers ",
+  "format": "declarative",
+  "id": "arcgis.e3afc63b54cd.l17",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "June Weekly 2026",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e3afc63b54cd4f02a49ffe1cf7133558",
+    "arcgisLayerId": 17,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e3afc63b54cd4f02a49ffe1cf7133558",
+    "layerName": "DM_06302026",
+    "license": "see upstream item/service terms",
+    "modified": 1786385871000,
+    "numViews": 385,
+    "owner": "daniel.jones4_nrcs",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/SXbDpmb7xQkk44JV/arcgis/rest/services/June_Weekly_2026/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

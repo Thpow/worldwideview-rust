@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/z1S7iMa3ZcbplKGG/arcgis/rest/services/Wind_Farm_Labels/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wind Farm Labels' from 'SWF - Wind Farm Labels'. Simple point file for displaying wind farm labels.",
+  "format": "declarative",
+  "id": "arcgis.7bc2abe02c49.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "SWF - Wind Farm Labels",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7bc2abe02c4949f39b87455efcff78f9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7bc2abe02c4949f39b87455efcff78f9",
+    "layerName": "Wind Farm Labels",
+    "license": "see upstream item/service terms",
+    "modified": 1770075608000,
+    "numViews": 3720,
+    "owner": "CEN_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/z1S7iMa3ZcbplKGG/arcgis/rest/services/Wind_Farm_Labels/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

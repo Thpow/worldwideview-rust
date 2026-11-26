@@ -1,0 +1,19 @@
+# PAH Flash Flood Hotspots
+
+WorldWideView Rust data-source package for `arcgis.588c3ec06bf1.l0`.
+
+ArcGIS FeatureServer layer 'PAH_Flash_Flood_Hotspots' from 'PAH Flash Flood Hotspots'. PAH Flash Flood Hotspots
+
+- ArcGIS item: https://www.arcgis.com/home/item.html?id=588c3ec06bf14b338315fb395e466d6a
+- Service: https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/PAH_Flash_Flood_Hotspots/FeatureServer
+- Layer: `PAH_Flash_Flood_Hotspots` (`esriGeometryPoint`)
+- Owner: `NWS.LMK_noaa`
+- Runtime contract: `plugin.json`
+- Format adapter: `arcgis-json`
+- License/terms: see the upstream ArcGIS item and service metadata
+
+This generated directory is repo-ready. It can be split or copied into its own
+private git repository and cloned under `data-sources/`; WorldWideView Rust
+loads any directory containing `plugin.json` through `WWV_DATA_SOURCE_DIRS`.
+Re-run `tools/harvest_arcgis_sources.py` in the monorepo to refresh generated
+metadata and query settings when upstream services change.

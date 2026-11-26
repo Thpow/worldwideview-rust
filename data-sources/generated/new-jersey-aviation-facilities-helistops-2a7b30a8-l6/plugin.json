@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/HggmsDF7UJsNN1FK/arcgis/rest/services/New_Jersey_Aviation_Facilities_26/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Helistops' from 'New Jersey Aviation Facilities'. This features shows NJ Airports, Heliports and Helistops features. A Helistop is a landing area for helicopters that isn't dedicated solely to that purpose. Helistops can be in multiple use areas like parking lots, dock areas, parks, athletic fields or other suitable open areas. A heliport is a dedicated helicopter landing pad used solely for helic",
+  "format": "declarative",
+  "id": "arcgis.2a7b30a81822.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "New Jersey Aviation Facilities \u2014 Helistops",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2a7b30a8182244749e789c7fe4c4670b",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2a7b30a8182244749e789c7fe4c4670b",
+    "layerName": "Helistops",
+    "license": "see upstream item/service terms",
+    "modified": 1792698637000,
+    "numViews": 572,
+    "owner": "NJDOTGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/HggmsDF7UJsNN1FK/arcgis/rest/services/New_Jersey_Aviation_Facilities_26/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

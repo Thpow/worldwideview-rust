@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/jBwQkR3w7hS402gV/arcgis/rest/services/Emergency_Call_Boxes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Point layer' from 'Emergency Call Boxes'. layer to collect and display locations and info about the emergency towers",
+  "format": "declarative",
+  "id": "arcgis.646f1b2c1e03.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Emergency Call Boxes \u2014 Point layer",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "646f1b2c1e034945aa33d0b41b860de7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=646f1b2c1e034945aa33d0b41b860de7",
+    "layerName": "Point layer",
+    "license": "see upstream item/service terms",
+    "modified": 1669733721000,
+    "numViews": 1846,
+    "owner": "ANP_Manager",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/jBwQkR3w7hS402gV/arcgis/rest/services/Emergency_Call_Boxes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

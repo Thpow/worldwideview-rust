@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/NERRBoundaries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NERRBoundaries' from 'NERRBoundaries'. This data came from the NOAA NERRS Centralized Data Management Office - All NERRS Boundaries shapefile, except for two boundaries that I got updated directly from the Reserves: Connecticut \u2013 from their NERR research coordinator and Weeks Bay \u2013 from their NERR GIS specialist. This layer contains all NERRS boundaries, that were edited to just contain",
+  "format": "declarative",
+  "id": "arcgis.8aca6f37c0c5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "NERR Boundaries",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8aca6f37c0c543f78680ff43cf337ab6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8aca6f37c0c543f78680ff43cf337ab6",
+    "layerName": "NERRBoundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1720459291000,
+    "numViews": 765,
+    "owner": "elizabeth.pinnix_ncdenr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/NERRBoundaries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

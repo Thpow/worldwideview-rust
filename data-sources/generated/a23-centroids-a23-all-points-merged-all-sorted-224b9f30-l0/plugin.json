@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/tPxy1hrFDhJfZ0Mf/arcgis/rest/services/a23_centroids/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'A23_all_points_merged_all_sorted' from 'a23_centroids'. Positions of A23a iceberg 1986/09/28 - 2025/03/03",
+  "format": "declarative",
+  "id": "arcgis.224b9f30f86d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "a23 centroids \u2014 A23 all points merged all sorted",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "224b9f30f86d4584a33a95de50602e46",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=224b9f30f86d4584a33a95de50602e46",
+    "layerName": "A23_all_points_merged_all_sorted",
+    "license": "see upstream item/service terms",
+    "modified": 1790252069000,
+    "numViews": 175,
+    "owner": "aliska@bas.ac.uk",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/tPxy1hrFDhJfZ0Mf/arcgis/rest/services/a23_centroids/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

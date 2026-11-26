@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/HLC8bAygObK4fhPW/arcgis/rest/services/Ragan_Point_count_final_attempt/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'resultLayer' from 'Ragan_Point_count_final_attempt'. Feature layer generated from Summarize Within",
+  "format": "declarative",
+  "id": "arcgis.55e7b057ba09.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Ragan Point count final attempt \u2014 resultLayer",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "55e7b057ba09405882dc25a27c836330",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=55e7b057ba09405882dc25a27c836330",
+    "layerName": "resultLayer",
+    "license": "see upstream item/service terms",
+    "modified": 1699069000000,
+    "numViews": 53,
+    "owner": "wragan_myUTK",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/HLC8bAygObK4fhPW/arcgis/rest/services/Ragan_Point_count_final_attempt/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

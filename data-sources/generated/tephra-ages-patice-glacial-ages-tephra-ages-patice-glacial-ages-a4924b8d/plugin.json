@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/AfAsr0V4hHFWm0h5/arcgis/rest/services/Tephra_ages_(PATICE_Glacial_Ages)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tephra_ages_(PATICE_Glacial_Ages)' from 'Tephra ages (PATICE Glacial Ages)'. Tephra is the volcanic ash that is ejected during volcanic eruptions. Each eruption has a distinctive chemical signature and can be used to date past environments.",
+  "format": "declarative",
+  "id": "arcgis.a4924b8deddf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Tephra ages (Patice Glacial Ages)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a4924b8deddf43a395bdce4166413982",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a4924b8deddf43a395bdce4166413982",
+    "layerName": "Tephra_ages_(PATICE_Glacial_Ages)",
+    "license": "see upstream item/service terms",
+    "modified": 1584374765000,
+    "numViews": 3301,
+    "owner": "Bethan.Davies",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/AfAsr0V4hHFWm0h5/arcgis/rest/services/Tephra_ages_(PATICE_Glacial_Ages)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

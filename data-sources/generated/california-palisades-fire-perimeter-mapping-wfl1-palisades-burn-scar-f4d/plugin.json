@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/u2lwe9zFvnPuAwZs/arcgis/rest/services/California_Palisades_Fire_Perimeter_Mapping_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Palisades_Burn_Scar' from 'California Palisades Fire Perimeter Mapping_WFL1'. Class project working on Landsat Imaging and custom band combinations to look at different aspects of the environment. ",
+  "format": "declarative",
+  "id": "arcgis.f4d29bedaa94.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "California Palisades Fire Perimeter Mapping \u2014 Palisades Burn Scar",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f4d29bedaa9440bf9cc54c8a933093e5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f4d29bedaa9440bf9cc54c8a933093e5",
+    "layerName": "Palisades_Burn_Scar",
+    "license": "see upstream item/service terms",
+    "modified": 1770693222000,
+    "numViews": 68,
+    "owner": "sas2237_NAU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/u2lwe9zFvnPuAwZs/arcgis/rest/services/California_Palisades_Fire_Perimeter_Mapping_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

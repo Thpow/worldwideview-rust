@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/68JTBa9Pi1Ub1rvX/arcgis/rest/services/Wildfire_Points_Nov_06_2024/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FindExistingLocationsOutput' from 'Wildfire_Points_Nov_06_2024'. Feature layer generated from Find Existing Locations",
+  "format": "declarative",
+  "id": "arcgis.52d4a6adc310.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Wildfire Points Nov 06 2024 \u2014 Find Existing Locations Output",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "52d4a6adc31043ce8db36f21ee68ac90",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=52d4a6adc31043ce8db36f21ee68ac90",
+    "layerName": "FindExistingLocationsOutput",
+    "license": "see upstream item/service terms",
+    "modified": 1730909280000,
+    "numViews": 635,
+    "owner": "jtsmolinski_gss",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/68JTBa9Pi1Ub1rvX/arcgis/rest/services/Wildfire_Points_Nov_06_2024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/xYbmdyJFb3eEmMJp/arcgis/rest/services/River_Gauges/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'River Gauge Catchment Points' from 'River_Gauges'.",
+  "format": "declarative",
+  "id": "arcgis.775378755dc5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "River Gauges \u2014 River Gauge Catchment Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "775378755dc546a7b7e2f5ca3afb9dbd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=775378755dc546a7b7e2f5ca3afb9dbd",
+    "layerName": "River Gauge Catchment Points",
+    "license": "see upstream item/service terms",
+    "modified": 1791867782000,
+    "numViews": 2392,
+    "owner": "chrcapac",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/xYbmdyJFb3eEmMJp/arcgis/rest/services/River_Gauges/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

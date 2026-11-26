@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/NVedHJv6YhVCFBci/arcgis/rest/services/Commercial_Airports/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Commercial Airports' from 'Commercial_Airports'. The dataset provides users with information about airport locations and attributes and can be used for national and regional analysis applications.",
+  "format": "declarative",
+  "id": "arcgis.d6f642a8f21e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Commercial Airports",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d6f642a8f21e462a81d75e2e7216680f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d6f642a8f21e462a81d75e2e7216680f",
+    "layerName": "Commercial Airports",
+    "license": "see upstream item/service terms",
+    "modified": 1749061738000,
+    "numViews": 819,
+    "owner": "grock_CPCS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/NVedHJv6YhVCFBci/arcgis/rest/services/Commercial_Airports/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/5ZjkDcAQQjFnTEkh/arcgis/rest/services/Severe_Weather_Tornado_Paths/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Round Rock Tornado' from 'Severe Weather Tornado Paths'. Williamson County severe weather tornado paths in Round Rock and Jarrell March 21, 2022.",
+  "format": "declarative",
+  "id": "arcgis.cc9583bc662d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Severe Weather Tornado Paths \u2014 Round Rock Tornado",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cc9583bc662d43059eb015fcc562ea60",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cc9583bc662d43059eb015fcc562ea60",
+    "layerName": "Round Rock Tornado",
+    "license": "see upstream item/service terms",
+    "modified": 1648562572000,
+    "numViews": 2153,
+    "owner": "esriadmin@wilco.org_WILCO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/5ZjkDcAQQjFnTEkh/arcgis/rest/services/Severe_Weather_Tornado_Paths/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/4XlTp6SwwtAtXgjj/arcgis/rest/services/Current_Wildfires_21/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Current_Wildfires_21' from 'Current_Wildfires_21'. A feature class showing the recent wildfires in the San Diego County.",
+  "format": "declarative",
+  "id": "arcgis.fcdbdd2f5634.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Current Wildfires 21",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fcdbdd2f563443778357c418fbcbc393",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fcdbdd2f563443778357c418fbcbc393",
+    "layerName": "Current_Wildfires_21",
+    "license": "see upstream item/service terms",
+    "modified": 1638346949000,
+    "numViews": 243,
+    "owner": "anbazujk_f21",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/4XlTp6SwwtAtXgjj/arcgis/rest/services/Current_Wildfires_21/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

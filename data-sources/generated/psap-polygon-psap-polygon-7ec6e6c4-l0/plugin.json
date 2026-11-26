@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/jjSk6t82vIntwDbs/arcgis/rest/services/PSAP_Polygon/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PSAP Polygon' from 'PSAP Polygon'. A **Public Safety Answering Point (PSAP)** is a facility\u2014either physical or virtual\u2014where 9-1-1 emergency calls are received and managed. Staffed by trained telecommunicators, PSAPs are responsible for answering emergency calls, gathering critical information, and dispatching appropriate emergency services such as police, fire, or medical assistanc",
+  "format": "declarative",
+  "id": "arcgis.7ec6e6c4948c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "PSAP Polygon",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7ec6e6c4948c40e48aa20d5458a880ce",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7ec6e6c4948c40e48aa20d5458a880ce",
+    "layerName": "PSAP Polygon",
+    "license": "see upstream item/service terms",
+    "modified": 1747760112000,
+    "numViews": 7,
+    "owner": "LVMPD_GIS_ADMIN",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/jjSk6t82vIntwDbs/arcgis/rest/services/PSAP_Polygon/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

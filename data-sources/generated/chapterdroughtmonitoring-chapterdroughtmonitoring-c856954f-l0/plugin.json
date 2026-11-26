@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/lDFzr3JyGEn5Eymu/arcgis/rest/services/ChapterDroughtMonitoring/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ChapterDroughtMonitoring' from 'ChapterDroughtMonitoring'.",
+  "format": "declarative",
+  "id": "arcgis.c856954f8865.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Chapter Drought Monitoring",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c856954f88654d8c8305bf743956d0a8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c856954f88654d8c8305bf743956d0a8",
+    "layerName": "ChapterDroughtMonitoring",
+    "license": "see upstream item/service terms",
+    "modified": 1712164682000,
+    "numViews": 617,
+    "owner": "Daniel.Orr@audubon.org_audubon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/lDFzr3JyGEn5Eymu/arcgis/rest/services/ChapterDroughtMonitoring/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

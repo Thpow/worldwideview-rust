@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/E0jzW6yplmtrRw7o/arcgis/rest/services/Stream_Gauges/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USGS_StreamGauges' from 'Stream Gauges w/ PopUps'. Information on the amount of water flowing in streams and rivers is critical to the management of water resources, emergency response to flooding, fisheries management, and many other uses. This layer provides access to near real-time stream gauge readings compiled from a variety of agencies and organizations. https://biohabitats.maps.arcgis.com/ho",
+  "format": "declarative",
+  "id": "arcgis.61027dca49dd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Stream Gauges w/ PopUps \u2014 USGS Stream Gauges",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "61027dca49dd4795a26bd6b705057c51",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=61027dca49dd4795a26bd6b705057c51",
+    "layerName": "USGS_StreamGauges",
+    "license": "see upstream item/service terms",
+    "modified": 1763657210000,
+    "numViews": 1231,
+    "owner": "leif_kindberg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/E0jzW6yplmtrRw7o/arcgis/rest/services/Stream_Gauges/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

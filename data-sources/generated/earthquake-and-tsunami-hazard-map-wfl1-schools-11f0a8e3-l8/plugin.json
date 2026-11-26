@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/s7sf6tjwacbC63i1/arcgis/rest/services/Earthquake_and_Tsunami_Hazard_Map_WFL1/FeatureServer/8/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Schools' from 'Earthquake and Tsunami Hazard Map_WFL1'. Earthquake and tsunami hazard map and intersection of critical infrastructure and sector assets",
+  "format": "declarative",
+  "id": "arcgis.11f0a8e3f7c2.l8",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Earthquake and Tsunami Hazard Map \u2014 Schools",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "11f0a8e3f7c24c9c9f0c4cab927e43e2",
+    "arcgisLayerId": 8,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=11f0a8e3f7c24c9c9f0c4cab927e43e2",
+    "layerName": "Schools",
+    "license": "see upstream item/service terms",
+    "modified": 1669733970000,
+    "numViews": 513,
+    "owner": "nikita.beck_uvigeocas",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/s7sf6tjwacbC63i1/arcgis/rest/services/Earthquake_and_Tsunami_Hazard_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

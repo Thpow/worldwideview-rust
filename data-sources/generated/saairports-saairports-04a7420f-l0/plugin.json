@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/F0CjV9xC6jjwGA9r/arcgis/rest/services/SAairports/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SAairports' from 'SAairports'. Airports of the world crowdsourced from OurAirports.com Updated Feb 2024 This provides a database of worldwide airport locations and aviation information. It includes information about large, medium and small airports and heliports. Licence: All the aviation data has been released into Public Domain by OurAirports.com, Megginson Technologies Ltd.",
+  "format": "declarative",
+  "id": "arcgis.04a7420f2d85.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "SAairports",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "04a7420f2d854dbf9c60f268c2a4bfe9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=04a7420f2d854dbf9c60f268c2a4bfe9",
+    "layerName": "SAairports",
+    "license": "see upstream item/service terms",
+    "modified": 1763018639000,
+    "numViews": 1605,
+    "owner": "megancole_acdi",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/F0CjV9xC6jjwGA9r/arcgis/rest/services/SAairports/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

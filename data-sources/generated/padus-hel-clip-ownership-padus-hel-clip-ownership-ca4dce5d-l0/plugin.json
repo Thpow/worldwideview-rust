@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/17F7m6SrhCakwCcI/arcgis/rest/services/PADUS_Hel_Clip_Ownership/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PADUS_Hel_Clip_Ownership' from 'PADUS_Hel_Clip_Ownership'. This PAD-US dataset is clipped to the Helene study area (as produced by HiForm and the USFS Southern Research Station), and was pared down to prioritize visualization of Ownership Status and reduce overlap for analytical purposes. This should not be considered an authoritative source, as there may be some missing features and/or ownership data. The",
+  "format": "declarative",
+  "id": "arcgis.ca4dce5d7c47.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "PADUS Hel Clip Ownership",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ca4dce5d7c474cb6b0d8c82a036188d6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ca4dce5d7c474cb6b0d8c82a036188d6",
+    "layerName": "PADUS_Hel_Clip_Ownership",
+    "license": "see upstream item/service terms",
+    "modified": 1753882577000,
+    "numViews": 666,
+    "owner": "GIS_CP2",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/17F7m6SrhCakwCcI/arcgis/rest/services/PADUS_Hel_Clip_Ownership/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/tuNLpt6Wfhd22qmO/arcgis/rest/services/Broken_Windows_v1_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Buildings Observed with Broken Glass' from 'Broken Windows v1_WFL1'. Basemap for Broken Windows",
+  "format": "declarative",
+  "id": "arcgis.0c46e5267df2.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "Broken Windows \u2014 Buildings Observed with Broken Glass",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0c46e5267df24589868033e637816605",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0c46e5267df24589868033e637816605",
+    "layerName": "Buildings Observed with Broken Glass",
+    "license": "see upstream item/service terms",
+    "modified": 1659435341000,
+    "numViews": 1000,
+    "owner": "hb98_AUB",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/tuNLpt6Wfhd22qmO/arcgis/rest/services/Broken_Windows_v1_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

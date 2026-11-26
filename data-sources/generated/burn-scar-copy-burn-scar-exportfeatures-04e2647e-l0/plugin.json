@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/66oTAZqV9EECwQFy/arcgis/rest/services/Burn_Scar_Copy/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Burn_Scar_ExportFeatures' from 'Burn_Scar_Copy'.",
+  "format": "declarative",
+  "id": "arcgis.04e2647e97eb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Burn Scar \u2014 Burn Scar Export Features",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "04e2647e97eb41e482be3fbc7eb7806f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=04e2647e97eb41e482be3fbc7eb7806f",
+    "layerName": "Burn_Scar_ExportFeatures",
+    "license": "see upstream item/service terms",
+    "modified": 1776988071000,
+    "numViews": 1848,
+    "owner": "dwdukes007",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/66oTAZqV9EECwQFy/arcgis/rest/services/Burn_Scar_Copy/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

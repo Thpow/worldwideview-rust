@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/HhIFytKvmKL1TPAC/arcgis/rest/services/buoy_PolecatCreekSite/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'buoy_PolecatCreekSite' from 'buoy_PolecatCreekSite'. Boom tactics for Polecat Creek Site",
+  "format": "declarative",
+  "id": "arcgis.af168f60216d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "buoy Polecat Creek Site",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "af168f60216d4bb18c7e7a9c4386397e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=af168f60216d4bb18c7e7a9c4386397e",
+    "layerName": "buoy_PolecatCreekSite",
+    "license": "see upstream item/service terms",
+    "modified": 1663095023000,
+    "numViews": 2289,
+    "owner": "cmecham_rrs1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/HhIFytKvmKL1TPAC/arcgis/rest/services/buoy_PolecatCreekSite/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

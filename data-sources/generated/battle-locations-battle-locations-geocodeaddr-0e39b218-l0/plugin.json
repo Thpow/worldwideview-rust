@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/qhynoVw5T9yqhTn0/arcgis/rest/services/battle_locations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'battle_locations_GeocodeAddr' from 'battle locations'. This layer contains battle locations for Medal of Honor recipients during the Global War on Terror.",
+  "format": "declarative",
+  "id": "arcgis.0e39b218d9c9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "battle locations \u2014 battle locations GeocodeAddr",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0e39b218d9c944399a7975240f951b11",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0e39b218d9c944399a7975240f951b11",
+    "layerName": "battle_locations_GeocodeAddr",
+    "license": "see upstream item/service terms",
+    "modified": 1548015159000,
+    "numViews": 300,
+    "owner": "Ronney.Phillips_TCCD4",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/qhynoVw5T9yqhTn0/arcgis/rest/services/battle_locations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

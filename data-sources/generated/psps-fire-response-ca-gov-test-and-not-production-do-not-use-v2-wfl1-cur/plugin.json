@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/uknczv4rpevve42E/arcgis/rest/services/PSPS_FIRE_RESPONSE_CA_GOV_TEST_AND_NOT_PRODUCTION_DO_NOT_USE_V2_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Current Wildfires' from 'PSPS_FIRE_RESPONSE_CA_GOV TEST AND NOT PRODUCTION DO NOT USE V2_WFL1'. PSPS / FIRE Map for Rresponse.ca.gov",
+  "format": "declarative",
+  "id": "arcgis.2a7a4b573a00.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "PSPS FIRE Response CA GOV TEST AND NOT Production DO NOT USE \u2014 Current Wildfires",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2a7a4b573a0046bbb6beaa3332956dcf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2a7a4b573a0046bbb6beaa3332956dcf",
+    "layerName": "Current Wildfires",
+    "license": "see upstream item/service terms",
+    "modified": 1598828923628,
+    "numViews": 630,
+    "owner": "CDT_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/uknczv4rpevve42E/arcgis/rest/services/PSPS_FIRE_RESPONSE_CA_GOV_TEST_AND_NOT_PRODUCTION_DO_NOT_USE_V2_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/yuDfGMaoVTcDkkTj/arcgis/rest/services/EM3628NM_Burnscars/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EM3628NM_Burnscars' from 'EM3628NM_Burnscars'. Burn Scars for the following fires: Trout, Salt Fire, South Fork, McBride, Hermits Peak and Calf Canyon ",
+  "format": "declarative",
+  "id": "arcgis.2926e5c3af5e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "EM3628NM Burnscars",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2926e5c3af5e437f8e7fad47390b3e7f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2926e5c3af5e437f8e7fad47390b3e7f",
+    "layerName": "EM3628NM_Burnscars",
+    "license": "see upstream item/service terms",
+    "modified": 1772816450000,
+    "numViews": 197,
+    "owner": "admin_nmdhsem",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/yuDfGMaoVTcDkkTj/arcgis/rest/services/EM3628NM_Burnscars/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

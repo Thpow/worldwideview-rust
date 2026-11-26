@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/j4iUeJBDjMxiPkVg/arcgis/rest/services/Trolley_Line_Path_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Low-Stress Street Connections' from 'Trolley Line Path_WFL1'. A map showing the favored route for a future Trolley Line Path shared-use trail, as well as affected parcels and low-stress street connectors. ",
+  "format": "declarative",
+  "id": "arcgis.9810f98be3a3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Trolley Line Path \u2014 Low-Stress Street Connections",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9810f98be3a3436889b231118530fd2e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9810f98be3a3436889b231118530fd2e",
+    "layerName": "Low-Stress Street Connections",
+    "license": "see upstream item/service terms",
+    "modified": 1697814547000,
+    "numViews": 2463,
+    "owner": "spage_BenningtonRPC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/j4iUeJBDjMxiPkVg/arcgis/rest/services/Trolley_Line_Path_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

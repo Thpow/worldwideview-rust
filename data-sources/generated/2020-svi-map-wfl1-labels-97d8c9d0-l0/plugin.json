@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/s7sf6tjwacbC63i1/arcgis/rest/services/2020_SVI_Map_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Labels' from '2020 SVI Map_WFL1'. 2020 Social Vulnerability Index with additional layers",
+  "format": "declarative",
+  "id": "arcgis.97d8c9d0f545.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "2020 SVI Map \u2014 Labels",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "97d8c9d0f5454d7085fa0694e3ea106d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=97d8c9d0f5454d7085fa0694e3ea106d",
+    "layerName": "Labels",
+    "license": "see upstream item/service terms",
+    "modified": 1693597557000,
+    "numViews": 4134,
+    "owner": "joseph.dwyer_uvigeocas11",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/s7sf6tjwacbC63i1/arcgis/rest/services/2020_SVI_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

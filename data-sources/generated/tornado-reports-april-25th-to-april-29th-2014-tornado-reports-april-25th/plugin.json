@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/DO4gTjwJVIJ7O9Ca/arcgis/rest/services/Tornado_Reports_April_25th_to_April_29th_2014/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tornado_Reports_April_25th_to_April_29th_2014' from 'Tornado Reports April 25th to April 29th 2014'. Tornado data originally provided by NOAA\u2019s National Weather Service Storm Prediction Center.",
+  "format": "declarative",
+  "id": "arcgis.0eb48e8c3bb5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Tornado Reports April 25th to April 29th 2014",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0eb48e8c3bb54a77be1696f52fd9a166",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0eb48e8c3bb54a77be1696f52fd9a166",
+    "layerName": "Tornado_Reports_April_25th_to_April_29th_2014",
+    "license": "see upstream item/service terms",
+    "modified": 1490963152000,
+    "numViews": 1052,
+    "owner": "archiveDRP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/DO4gTjwJVIJ7O9Ca/arcgis/rest/services/Tornado_Reports_April_25th_to_April_29th_2014/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

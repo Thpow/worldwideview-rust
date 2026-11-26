@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/HA2thkMWRBDb77XN/arcgis/rest/services/Drought_Data/FeatureServer/195/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Drought Data Finalized' from 'Drought Data'. Created on: 7/11/2024 Weekly Drought Monitor data since 2021 Updated: 8/9/2024",
+  "format": "declarative",
+  "id": "arcgis.41aa4c342019.l195",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Drought Data \u2014 Drought Data Finalized",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "41aa4c34201942c7b88959dea7be0b78",
+    "arcgisLayerId": 195,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=41aa4c34201942c7b88959dea7be0b78",
+    "layerName": "Drought Data Finalized",
+    "license": "see upstream item/service terms",
+    "modified": 1723214303000,
+    "numViews": 25,
+    "owner": "rstrom_sgrc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/HA2thkMWRBDb77XN/arcgis/rest/services/Drought_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/7CRlmWNEbeCqEJ6a/arcgis/rest/services/Buffer_south_pen/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Buffer_south_pen' from 'Buffer_south_pen'. Feature layer generated from Buffer",
+  "format": "declarative",
+  "id": "arcgis.ce253cd41822.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Buffer south pen",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ce253cd41822461cabade2fa58785f5d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ce253cd41822461cabade2fa58785f5d",
+    "layerName": "Buffer_south_pen",
+    "license": "see upstream item/service terms",
+    "modified": 1597777901000,
+    "numViews": 131,
+    "owner": "jissavi@stanford.edu_Stanford",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/7CRlmWNEbeCqEJ6a/arcgis/rest/services/Buffer_south_pen/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

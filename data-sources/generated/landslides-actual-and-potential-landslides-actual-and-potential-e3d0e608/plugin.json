@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/utVR6GjejYAZciWt/arcgis/rest/services/Landslides_-_Actual_and_Potential/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Landslides_-_Actual_and_Potential' from 'Landslides - Actual and Potential'. To illustrate the location of prior actual landslides (dibblee and Qls) and potential landslides.",
+  "format": "declarative",
+  "id": "arcgis.e3d0e608189e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Landslides - Actual and Potential",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e3d0e608189e4d77af346350abbdde98",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e3d0e608189e4d77af346350abbdde98",
+    "layerName": "Landslides_-_Actual_and_Potential",
+    "license": "see upstream item/service terms",
+    "modified": 1644010940000,
+    "numViews": 1407,
+    "owner": "haleyehlers",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/utVR6GjejYAZciWt/arcgis/rest/services/Landslides_-_Actual_and_Potential/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

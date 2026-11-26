@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ehmkfEMN55hUsomR/arcgis/rest/services/River_Gauges_Latest/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'River_Gauges_Latest' from 'River_Gauges_Latest'.",
+  "format": "declarative",
+  "id": "arcgis.cc90e6a5b129.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "River Gauges Latest",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cc90e6a5b12945b585d05388c50889ae",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cc90e6a5b12945b585d05388c50889ae",
+    "layerName": "River_Gauges_Latest",
+    "license": "see upstream item/service terms",
+    "modified": 1780540678000,
+    "numViews": 77,
+    "owner": "TProctor_DCSCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ehmkfEMN55hUsomR/arcgis/rest/services/River_Gauges_Latest/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

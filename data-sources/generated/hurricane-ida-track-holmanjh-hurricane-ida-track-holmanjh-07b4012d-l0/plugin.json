@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/OoHBsnqevYljcMGr/arcgis/rest/services/Hurricane_Ida_Track___holmanjh/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hurricane_Ida_Track___holmanjh' from 'Hurricane_Ida_Track___holmanjh'. Feature layer generated from Find Existing Locations",
+  "format": "declarative",
+  "id": "arcgis.07b4012d19fe.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Hurricane Ida Track holmanjh",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "07b4012d19fe4b1fbd81072afffb67c2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=07b4012d19fe4b1fbd81072afffb67c2",
+    "layerName": "Hurricane_Ida_Track___holmanjh",
+    "license": "see upstream item/service terms",
+    "modified": 1630593821000,
+    "numViews": 1009,
+    "owner": "holmanjh_JMU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/OoHBsnqevYljcMGr/arcgis/rest/services/Hurricane_Ida_Track___holmanjh/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/0OTVzJS4K09zlixn/arcgis/rest/services/NADM_Current/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'nadm_detailed_MC' from 'NADM Current'. The North American Drought Monitor (NADM) is a cooperative effort between drought experts in Canada, Mexico and the United States to monitor drought across the continent on an ongoing basis. ... 2002) has been extremely successful in assessing and communicating the state of drought in the US on a weekly basis.",
+  "format": "declarative",
+  "id": "arcgis.2528f4f6b321.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NADM Current \u2014 nadm detailed MC",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2528f4f6b3214851a02549cef730726a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2528f4f6b3214851a02549cef730726a",
+    "layerName": "nadm_detailed_MC",
+    "license": "see upstream item/service terms",
+    "modified": 1771952398000,
+    "numViews": 633,
+    "owner": "cpoulsen2",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/0OTVzJS4K09zlixn/arcgis/rest/services/NADM_Current/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

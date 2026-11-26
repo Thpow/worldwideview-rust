@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/rvD4Y1nm1VbVDxJv/arcgis/rest/services/NOAA_Weather_Stations_with_Record_Matching_or_Breaking_Temperatures_2025/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NOAA Weather Stations with Record Matching or Breaking Temperatures' from 'NOAA Weather Stations with Record Matching or Breaking Temperatures 2025'. Record matching or breaking temperatures across the USA observed between 1/1/25 and 1/8/25",
+  "format": "declarative",
+  "id": "arcgis.eb5b415a0614.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "NOAA Weather Stations with Record Matching or Breaking Temperatures 2025 \u2014 NOAA Weather",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eb5b415a061449f496a843788ba5ca8d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eb5b415a061449f496a843788ba5ca8d",
+    "layerName": "NOAA Weather Stations with Record Matching or Breaking Temperatures",
+    "license": "see upstream item/service terms",
+    "modified": 1738464951000,
+    "numViews": 2648,
+    "owner": "whcheung",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/rvD4Y1nm1VbVDxJv/arcgis/rest/services/NOAA_Weather_Stations_with_Record_Matching_or_Breaking_Temperatures_2025/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

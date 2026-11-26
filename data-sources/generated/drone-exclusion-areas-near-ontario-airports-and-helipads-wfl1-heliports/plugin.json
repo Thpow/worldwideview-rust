@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/AHJOWTX3sFcnmA9U/arcgis/rest/services/Drone_exclusion_areas_near_Ontario_Airports_and_Helipads_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'heliports' from 'Drone exclusion areas near Ontario Airports and Helipads_WFL1'. If you are considering using a drone service for an event, you'll need to determine how close your event is to any nearby airports and helipads. Transport Canada restricts drones from flying near these areas. The distances are: 5.6 kilometres (3 nautical miles) from airports 1.9 kilometres (1 nautical mile) from heliports If you are near a boundary",
+  "format": "declarative",
+  "id": "arcgis.77ff95fc2eb2.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Drone exclusion areas near Ontario Airports and Helipads \u2014 heliports",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "77ff95fc2eb24fd9851f823baa9900ee",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=77ff95fc2eb24fd9851f823baa9900ee",
+    "layerName": "heliports",
+    "license": "see upstream item/service terms",
+    "modified": 1689014848000,
+    "numViews": 1509,
+    "owner": "Motemp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/AHJOWTX3sFcnmA9U/arcgis/rest/services/Drone_exclusion_areas_near_Ontario_Airports_and_Helipads_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/s047i49VH0D2nqIM/arcgis/rest/services/WA_Suitable_Land_Suites_V1/FeatureServer/359/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WA_Suitable_Land_Suites_V2' from 'WA_Suitable_Land_Suites_V1'. These parcels are suitable land for a wind farm due to their optimal wind speeds, proximity to existing electrical infrastructure, and minimal environmental and community impact.",
+  "format": "declarative",
+  "id": "arcgis.0c301706b1cd.l359",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "WA Suitable Land Suites",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0c301706b1cd4b39866f3d3b173550f6",
+    "arcgisLayerId": 359,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0c301706b1cd4b39866f3d3b173550f6",
+    "layerName": "WA_Suitable_Land_Suites_V2",
+    "license": "see upstream item/service terms",
+    "modified": 1741304303000,
+    "numViews": 2553,
+    "owner": "mike@enhar.com.au",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/s047i49VH0D2nqIM/arcgis/rest/services/WA_Suitable_Land_Suites_V1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

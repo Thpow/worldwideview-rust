@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Sb0rgSd67ecLKIvl/arcgis/rest/services/Health_HeartDis_Final/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Health_HeartDis_Final' from 'Health_HeartDis_Final'. This layer includes heart disease prevalence for Neighborhood Districts in Longmont. This map is one of the layers used to create an health vulnerability layer for the Climate Risk Mapping Tool. Climate hazards, including air pollution, extreme heat and severe weather, including flooding that causes power outages, have negative impacts on cardiovas",
+  "format": "declarative",
+  "id": "arcgis.b2af81cfae3e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Health HeartDis Final",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b2af81cfae3e45f093974a208d8dcbc9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b2af81cfae3e45f093974a208d8dcbc9",
+    "layerName": "Health_HeartDis_Final",
+    "license": "see upstream item/service terms",
+    "modified": 1725042547000,
+    "numViews": 2056,
+    "owner": "Francie_Jaffe",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Sb0rgSd67ecLKIvl/arcgis/rest/services/Health_HeartDis_Final/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/eJAHVQ8gexee8PAS/arcgis/rest/services/Drought_Monitor/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Drought_Monitor' from 'Drought Monitor'.",
+  "format": "declarative",
+  "id": "arcgis.bbeeedf752d0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Drought Monitor (ac0252@uah.edu UA Huntsville)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bbeeedf752d04a7b954d0d66553aba9c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bbeeedf752d04a7b954d0d66553aba9c",
+    "layerName": "Drought_Monitor",
+    "license": "see upstream item/service terms",
+    "modified": 1760451828000,
+    "numViews": 91,
+    "owner": "ac0252@uah.edu_UAHuntsville",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/eJAHVQ8gexee8PAS/arcgis/rest/services/Drought_Monitor/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

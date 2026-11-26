@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/HdtZMT2FmI4wPzTM/arcgis/rest/services/TT_HappyCampComplex_FieldMap_WEB/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'State Roads' from 'TT_HappyCampComplex_FieldMap_WEB'.",
+  "format": "declarative",
+  "id": "arcgis.bc40dd6004d0.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "TT Happy Camp Complex FieldMap WEB \u2014 State Roads",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bc40dd6004d04687832332b3d96acb91",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bc40dd6004d04687832332b3d96acb91",
+    "layerName": "State Roads",
+    "license": "see upstream item/service terms",
+    "modified": 1724337380000,
+    "numViews": 720,
+    "owner": "emi.tetratech",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/HdtZMT2FmI4wPzTM/arcgis/rest/services/TT_HappyCampComplex_FieldMap_WEB/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

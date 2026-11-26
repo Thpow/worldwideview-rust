@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/6lCKYNJLvwTXqrmp/arcgis/rest/services/PadillaBayVeg2004/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'YSIs and Weather Station' from 'PadillaBayVeg2004'. These polygons represent habitat classes for the intertidal lands of the Padilla Bay National Estuarine Research Reserve. Padilla Bay hosts extensive eelgrasss (Zostera) meadows in a mosaic network of subtidal channnels and fringing salt marsh.",
+  "format": "declarative",
+  "id": "arcgis.760886623a19.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Padilla Bay Veg2004 \u2014 YSIs and Weather Station",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "760886623a19493fb07171e6f585ed38",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=760886623a19493fb07171e6f585ed38",
+    "layerName": "YSIs and Weather Station",
+    "license": "see upstream item/service terms",
+    "modified": 1604707826104,
+    "numViews": 3369,
+    "owner": "sshull@padillabay.gov_waecy",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/6lCKYNJLvwTXqrmp/arcgis/rest/services/PadillaBayVeg2004/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

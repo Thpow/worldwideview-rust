@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/9ALftzD3ElQ7KAgT/arcgis/rest/services/Water_Gauge_Map_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WaterGaugeLocations' from 'Water Gauge Map_WFL1'. A map showing the rain and river gauges located in and around Midland County",
+  "format": "declarative",
+  "id": "arcgis.82c8dbfbe9ea.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Water Gauge Map \u2014 Water Gauge Locations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "82c8dbfbe9ea4c40bac76f2c850715f3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=82c8dbfbe9ea4c40bac76f2c850715f3",
+    "layerName": "WaterGaugeLocations",
+    "license": "see upstream item/service terms",
+    "modified": 1675096929000,
+    "numViews": 273,
+    "owner": "nmiller_midlandcounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/9ALftzD3ElQ7KAgT/arcgis/rest/services/Water_Gauge_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

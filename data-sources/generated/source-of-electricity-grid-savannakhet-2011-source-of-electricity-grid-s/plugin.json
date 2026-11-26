@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.cde.unibe.ch/gis/rest/services/Hosted/svk_2011_elect_grid/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Source of electricity: grid (Savannakhet, 2011)' from 'Source of electricity: grid (Savannakhet, 2011)'.",
+  "format": "declarative",
+  "id": "arcgis.29cab7d70e90.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Source of electricity \u2014 grid (Savannakhet, 2011)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "29cab7d70e90461da53712b8af613bcc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=29cab7d70e90461da53712b8af613bcc",
+    "layerName": "Source of electricity: grid (Savannakhet, 2011)",
+    "license": "see upstream item/service terms",
+    "modified": 1610640222000,
+    "numViews": 670,
+    "owner": "savannakhet.K4D",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.cde.unibe.ch/gis/rest/services/Hosted/svk_2011_elect_grid/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

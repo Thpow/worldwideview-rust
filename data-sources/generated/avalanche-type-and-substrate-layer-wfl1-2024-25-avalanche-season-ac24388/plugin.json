@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/9ecg2KpMLcsUv1Oh/arcgis/rest/services/Avalanche_Type_and_Substrate_layer__WFL1/FeatureServer/13/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '2024/25 Avalanche Season.' from 'Avalanche Type and Substrate layer__WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.ac2438874093.l13",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Avalanche Type and Substrate layer \u2014 2024/25 Avalanche Season.",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ac24388740934739bf1dafdc9bab38c1",
+    "arcgisLayerId": 13,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ac24388740934739bf1dafdc9bab38c1",
+    "layerName": "2024/25 Avalanche Season.",
+    "license": "see upstream item/service terms",
+    "modified": 1763506759000,
+    "numViews": 713,
+    "owner": "s55m838_sscmsu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/9ecg2KpMLcsUv1Oh/arcgis/rest/services/Avalanche_Type_and_Substrate_layer__WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

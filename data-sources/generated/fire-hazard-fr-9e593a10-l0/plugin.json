@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/Zv0RIYAGQwkwOGPJ/arcgis/rest/services/Fire_hazard/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'fr' from 'Fire_hazard'. This is the class project to Assess burn scars with satellite imagery. This is made by Arjun Bhandari as the class assignment following the steps from \"https://learn.arcgis.com/en/projects/assess-burn-scars-with-satellite-imagery/\"",
+  "format": "declarative",
+  "id": "arcgis.9e593a106caa.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Fire hazard",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9e593a106caa4e67bb66cd896eccc810",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9e593a106caa4e67bb66cd896eccc810",
+    "layerName": "fr",
+    "license": "see upstream item/service terms",
+    "modified": 1680720865000,
+    "numViews": 19,
+    "owner": "abhanda4_OleMiss",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/Zv0RIYAGQwkwOGPJ/arcgis/rest/services/Fire_hazard/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

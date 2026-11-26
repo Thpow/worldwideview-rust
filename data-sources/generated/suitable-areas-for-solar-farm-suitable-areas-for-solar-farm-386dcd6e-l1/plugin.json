@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services4.arcgis.com/hd0HoCbCzUDSNabB/arcgis/rest/services/Suitable_Areas_for_Solar_Farm/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Suitable Areas for Solar Farm' from 'Suitable Areas for Solar Farm'. areas of loudoun county that fit criteria to build",
+  "format": "declarative",
+  "id": "arcgis.386dcd6e814b.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Suitable Areas for Solar Farm",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "386dcd6e814b46958d7bc47db2a2f28c",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=386dcd6e814b46958d7bc47db2a2f28c",
+    "layerName": "Suitable Areas for Solar Farm",
+    "license": "see upstream item/service terms",
+    "modified": 1776437410000,
+    "numViews": 118,
+    "owner": "1095420_BRH_BRHgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services4.arcgis.com/hd0HoCbCzUDSNabB/arcgis/rest/services/Suitable_Areas_for_Solar_Farm/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

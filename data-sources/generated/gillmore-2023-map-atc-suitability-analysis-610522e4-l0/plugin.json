@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/GL0fWlNkwysZaKeV/arcgis/rest/services/Gillmore_2023_Map_ATC/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Suitability Analysis' from 'Gillmore_2023_Map_ATC'. Suitability analysis for air traffic controller. Employment based on 2021 data from the Bureau of Labor Statistics and the U.S. Census Bureau. ",
+  "format": "declarative",
+  "id": "arcgis.610522e41692.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Gillmore 2023 Map ATC \u2014 Suitability Analysis",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "610522e41692415898516c3ff48e0f02",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=610522e41692415898516c3ff48e0f02",
+    "layerName": "Suitability Analysis",
+    "license": "see upstream item/service terms",
+    "modified": 1786748668000,
+    "numViews": 99,
+    "owner": "tg19@illinois.edu_UnivofIllinois_1190444167",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/GL0fWlNkwysZaKeV/arcgis/rest/services/Gillmore_2023_Map_ATC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

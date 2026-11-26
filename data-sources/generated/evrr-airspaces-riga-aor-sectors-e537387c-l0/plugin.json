@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/k6qYKnqZtsY84sqK/arcgis/rest/services/EVRR_Airspaces/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RIGA AOR sectors' from 'EVRR_Airspaces'. NOTAM datas and airspaces",
+  "format": "declarative",
+  "id": "arcgis.e537387ce376.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "EVRR Airspaces \u2014 RIGA AOR sectors",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e537387ce376420eb0c4837628d793d7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e537387ce376420eb0c4837628d793d7",
+    "layerName": "RIGA AOR sectors",
+    "license": "see upstream item/service terms",
+    "modified": 1421245817000,
+    "numViews": 3594,
+    "owner": "GPetersons",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/k6qYKnqZtsY84sqK/arcgis/rest/services/EVRR_Airspaces/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

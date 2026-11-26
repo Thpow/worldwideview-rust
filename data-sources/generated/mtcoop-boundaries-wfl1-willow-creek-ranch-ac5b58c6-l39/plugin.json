@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/j1bM53WNCCfsO6vj/arcgis/rest/services/MTCOOP_Boundaries_WFL1/FeatureServer/39/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Willow Creek Ranch' from 'MTCOOP Boundaries_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.ac5b58c6027f.l39",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Mtcoop Boundaries \u2014 Willow Creek Ranch",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ac5b58c6027f40108eac216dacc24c98",
+    "arcgisLayerId": 39,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ac5b58c6027f40108eac216dacc24c98",
+    "layerName": "Willow Creek Ranch",
+    "license": "see upstream item/service terms",
+    "modified": 1784912270000,
+    "numViews": 543,
+    "owner": "sderosa_climatetrust",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/j1bM53WNCCfsO6vj/arcgis/rest/services/MTCOOP_Boundaries_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

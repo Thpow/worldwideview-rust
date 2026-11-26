@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/iuNbZYJOrAYBrPyC/arcgis/rest/services/Morels_Within_Fires_WFL1/FeatureServer/18/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'observations_Elm' from 'Morels Within Fires_WFL1'. Mapping ideal morel spots weighted within burn scars",
+  "format": "declarative",
+  "id": "arcgis.18b0c5522d30.l18",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Morels Within Fires \u2014 observations Elm",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "18b0c5522d304a119efa421df34e78d0",
+    "arcgisLayerId": 18,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=18b0c5522d304a119efa421df34e78d0",
+    "layerName": "observations_Elm",
+    "license": "see upstream item/service terms",
+    "modified": 1683490124000,
+    "numViews": 836,
+    "owner": "qkesse01_TuftsGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/iuNbZYJOrAYBrPyC/arcgis/rest/services/Morels_Within_Fires_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

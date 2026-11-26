@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/Bb8lfThdhugyc4G3/arcgis/rest/services/EA_Ecology_Surveys/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Invertebrates' from 'EA Ecology Surveys'. Macrophyte and Invertebrate surveys for drought monitoring 2018-19",
+  "format": "declarative",
+  "id": "arcgis.48e82e17f71e.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "EA Ecology Surveys \u2014 Invertebrates",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "48e82e17f71e4035a339a8f02b2a484c",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=48e82e17f71e4035a339a8f02b2a484c",
+    "layerName": "Invertebrates",
+    "license": "see upstream item/service terms",
+    "modified": 1574856590000,
+    "numViews": 309,
+    "owner": "RTmichelle",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/Bb8lfThdhugyc4G3/arcgis/rest/services/EA_Ecology_Surveys/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

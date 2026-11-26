@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XAnuVx6VEMybNvyd/arcgis/rest/services/EmploymentServices/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EmployAddressSelect' from 'EmploymentServices'. Employment services for immigrant and refugee population. ",
+  "format": "declarative",
+  "id": "arcgis.aa6a9a80b32e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Employment Services \u2014 Employ Address Select",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aa6a9a80b32e484d909c983259d892d6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aa6a9a80b32e484d909c983259d892d6",
+    "layerName": "EmployAddressSelect",
+    "license": "see upstream item/service terms",
+    "modified": 1673367454000,
+    "numViews": 3311,
+    "owner": "robertth@CITYOFWS.ORG_CoWS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XAnuVx6VEMybNvyd/arcgis/rest/services/EmploymentServices/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/CNF_Trails/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CNF_Trails' from 'CNF Rec & Fire: Cleveland National Forest Trails'. This is polyline layer that contains Cleveland National Forest trails for the PSW research station recreation displacement project.",
+  "format": "declarative",
+  "id": "arcgis.6acfcb35bc99.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polyline"
+  ],
+  "name": "CNF Rec & Fire \u2014 CNF Trails (USFS PSW Research Station)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6acfcb35bc99434fb98482ac8090204e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6acfcb35bc99434fb98482ac8090204e",
+    "layerName": "CNF_Trails",
+    "license": "see upstream item/service terms",
+    "modified": 1759857635000,
+    "numViews": 987,
+    "owner": "USFS_PSWResearchStation",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/CNF_Trails/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

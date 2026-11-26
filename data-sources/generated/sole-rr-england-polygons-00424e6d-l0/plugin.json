@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/eFOhiQKXfFKaEl5g/arcgis/rest/services/SolE_RR_England/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Polygons' from 'SolE RR England'. England et al. - Modeling the breakup of tabular icebergs",
+  "format": "declarative",
+  "id": "arcgis.00424e6d45c0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "SolE RR England \u2014 Polygons",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "00424e6d45c0449a99031b85ee72c670",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=00424e6d45c0449a99031b85ee72c670",
+    "layerName": "Polygons",
+    "license": "see upstream item/service terms",
+    "modified": 1610760511000,
+    "numViews": 153,
+    "owner": "dcaseyonline",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/eFOhiQKXfFKaEl5g/arcgis/rest/services/SolE_RR_England/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

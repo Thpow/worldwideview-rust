@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/avPnMsVZCi41V9RF/arcgis/rest/services/Hot_Spots_USA_Current_Wildfires___Current_Incidents7/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hot_Spots_USA_Current_Wildfires___Current_Incidents7' from 'Hot_Spots_USA_Current_Wildfires___Current_Incidents7'. \u00dcber \"Hot-Spots suchen\" erstellter Feature-Layer",
+  "format": "declarative",
+  "id": "arcgis.4245b82a131d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Hot Spots USA Current Wildfires Current Incidents7",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4245b82a131d453dad2b2c9800efd409",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4245b82a131d453dad2b2c9800efd409",
+    "layerName": "Hot_Spots_USA_Current_Wildfires___Current_Incidents7",
+    "license": "see upstream item/service terms",
+    "modified": 1626696894000,
+    "numViews": 194,
+    "owner": "Fnaber",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/avPnMsVZCi41V9RF/arcgis/rest/services/Hot_Spots_USA_Current_Wildfires___Current_Incidents7/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

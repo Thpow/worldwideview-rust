@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/2zdLB7oo67wV4Ezg/arcgis/rest/services/ICES_EcoRegion/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ICES_EcoRegion' from 'ICES EcoRegion'. International Council Exploration of the Seas (ICES) 'eco region' boundaries represent a reporting unit under ICES. ICES reporting area is divided into 17 marine regions based on ecosystem. ",
+  "format": "declarative",
+  "id": "arcgis.c5a87f1fd748.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "ICES EcoRegion",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c5a87f1fd74847f19e4fa14d01cf8e8a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c5a87f1fd74847f19e4fa14d01cf8e8a",
+    "layerName": "ICES_EcoRegion",
+    "license": "see upstream item/service terms",
+    "modified": 1737112629000,
+    "numViews": 695,
+    "owner": "ecunningham@marine.ie_ie_marine",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/2zdLB7oo67wV4Ezg/arcgis/rest/services/ICES_EcoRegion/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

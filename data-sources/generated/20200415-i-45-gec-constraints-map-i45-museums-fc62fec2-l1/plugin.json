@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/rD2ylXRs80UroD90/arcgis/rest/services/20200415_I_45_GEC_Constraints_Map/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'I45_Museums' from '20200415_I_45_GEC_Constraints_Map'. Constraints",
+  "format": "declarative",
+  "id": "arcgis.fc62fec215a2.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "I45 Museums",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fc62fec215a241b6bf5a6a1fce17d6ed",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fc62fec215a241b6bf5a6a1fce17d6ed",
+    "layerName": "I45_Museums",
+    "license": "see upstream item/service terms",
+    "modified": 1744051373000,
+    "numViews": 3504,
+    "owner": "anhernandez@hntb.com_HNTBCorp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/rD2ylXRs80UroD90/arcgis/rest/services/20200415_I_45_GEC_Constraints_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

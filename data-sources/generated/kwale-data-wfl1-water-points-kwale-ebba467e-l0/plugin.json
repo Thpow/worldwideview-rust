@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/NO2mqJqRjvPz7Kqb/arcgis/rest/services/Kwale_Data_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water_Points_Kwale' from 'Kwale Data_WFL1'. Kwale Data",
+  "format": "declarative",
+  "id": "arcgis.ebba467e16aa.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Kwale Data \u2014 Water Points Kwale",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ebba467e16aa4cb7ad7503cbffa0f0c2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ebba467e16aa4cb7ad7503cbffa0f0c2",
+    "layerName": "Water_Points_Kwale",
+    "license": "see upstream item/service terms",
+    "modified": 1765180021000,
+    "numViews": 4075,
+    "owner": "josylinemakena_nairobics",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/NO2mqJqRjvPz7Kqb/arcgis/rest/services/Kwale_Data_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

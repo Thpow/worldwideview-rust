@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/mkB6UG9aZJ47NKL0/arcgis/rest/services/FRC_GroundTruthing_20230925/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FRC_GroundTruthing_20230925' from 'FRC_GroundTruthing_20230925'. Created from in the field data collection of built recovery in the Almeda Fire burn scar post- Almeda Fire. To be used in a recovery dashboard for the FRC Loss and Recovery Project. This is the data after being cleaned up and filled in. Created by S. Cronk and A. Bayarsky 06052023, updated 09252023.",
+  "format": "declarative",
+  "id": "arcgis.365b864f2b68.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "FRC Ground Truthing 20230925",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "365b864f2b684c24a2a8ea7dd52dd03f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=365b864f2b684c24a2a8ea7dd52dd03f",
+    "layerName": "FRC_GroundTruthing_20230925",
+    "license": "see upstream item/service terms",
+    "modified": 1695687726000,
+    "numViews": 3069,
+    "owner": "RemakeTalent",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/mkB6UG9aZJ47NKL0/arcgis/rest/services/FRC_GroundTruthing_20230925/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

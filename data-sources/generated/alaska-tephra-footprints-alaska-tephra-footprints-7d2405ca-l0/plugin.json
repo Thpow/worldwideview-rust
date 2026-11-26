@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/2j08Y1PuezhQEfCz/arcgis/rest/services/Alaska_Tephra_Footprints/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Alaska_Tephra_Footprints' from 'Alaska Tephra Footprints'. Tephra fall (volcanic ash) studies are a key component to understanding the frequency and magnitude of volcanic eruptions and conducting volcano-hazard assessments. In addition, many interdisciplinary studies rely on tephra fall deposits as time-stratigraphic markers. Information on tephra deposits in Alaska has previously been dispersed amongst hu",
+  "format": "declarative",
+  "id": "arcgis.7d2405ca8e13.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Alaska Tephra Footprints",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7d2405ca8e134e438064050e346088ad",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7d2405ca8e134e438064050e346088ad",
+    "layerName": "Alaska_Tephra_Footprints",
+    "license": "see upstream item/service terms",
+    "modified": 1747773725000,
+    "numViews": 431,
+    "owner": "31086052@alaska.edu_uaa_geomatics",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/2j08Y1PuezhQEfCz/arcgis/rest/services/Alaska_Tephra_Footprints/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

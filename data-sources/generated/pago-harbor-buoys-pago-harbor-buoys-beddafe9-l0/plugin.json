@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ugcD1wqDyNIfJ9ce/arcgis/rest/services/Pago_Harbor_Buoys/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Pago Harbor Buoys' from 'Pago Harbor Buoys'. Harbor Buoys",
+  "format": "declarative",
+  "id": "arcgis.beddafe9a680.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Pago Harbor Buoys",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "beddafe9a68049808edaee6620a57ef5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=beddafe9a68049808edaee6620a57ef5",
+    "layerName": "Pago Harbor Buoys",
+    "license": "see upstream item/service terms",
+    "modified": 1549074610000,
+    "numViews": 2694,
+    "owner": "Joseph.Meredith_ASDOC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ugcD1wqDyNIfJ9ce/arcgis/rest/services/Pago_Harbor_Buoys/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

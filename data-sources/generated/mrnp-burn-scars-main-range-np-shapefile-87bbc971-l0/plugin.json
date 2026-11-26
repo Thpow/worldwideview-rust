@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/0BLakgVcDpWpuh4i/arcgis/rest/services/MRNP_Burn_Scars/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Main_Range_NP_Shapefile' from 'MRNP_Burn_Scars'. MRNP_Burn_Scars detcted using Sentinel 2 imagery and the normalised burn ratio",
+  "format": "declarative",
+  "id": "arcgis.87bbc9711108.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "MRNP Burn Scars \u2014 Main Range NP Shapefile",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "87bbc971110847e3899293c8580ecac3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=87bbc971110847e3899293c8580ecac3",
+    "layerName": "Main_Range_NP_Shapefile",
+    "license": "see upstream item/service terms",
+    "modified": 1729234736000,
+    "numViews": 534,
+    "owner": "s4697669_UQmaps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/0BLakgVcDpWpuh4i/arcgis/rest/services/MRNP_Burn_Scars/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

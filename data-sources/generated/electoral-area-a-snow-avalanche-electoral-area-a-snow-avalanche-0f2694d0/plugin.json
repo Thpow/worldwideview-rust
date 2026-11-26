@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/56eqCzQ5SZhBaDST/arcgis/rest/services/Electoral_Area_A__Snow_Avalanche/FeatureServer/9/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Electoral Area A- Snow Avalanche' from 'Electoral Area A - Snow Avalanche'. Represent potential snow avalanche travel path as observed in the aerial photograph or imagery consulted. It may underestimate the actual travel of large events. ",
+  "format": "declarative",
+  "id": "arcgis.0f2694d0c980.l9",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Electoral Area A - Snow Avalanche",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0f2694d0c9804468b73186638fcfc2e5",
+    "arcgisLayerId": 9,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0f2694d0c9804468b73186638fcfc2e5",
+    "layerName": "Electoral Area A- Snow Avalanche",
+    "license": "see upstream item/service terms",
+    "modified": 1720741680000,
+    "numViews": 2778,
+    "owner": "mvagoladmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/56eqCzQ5SZhBaDST/arcgis/rest/services/Electoral_Area_A__Snow_Avalanche/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

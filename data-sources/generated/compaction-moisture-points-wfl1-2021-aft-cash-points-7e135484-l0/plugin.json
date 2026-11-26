@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/whFP7sXcUCogtdJz/arcgis/rest/services/Compaction_moisture_points_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '2021 AFT CASH Points' from 'Compaction_moisture_points_WFL1'. UMASS and CASH sampling points for penitrometer and soil moisture in 2026",
+  "format": "declarative",
+  "id": "arcgis.7e135484df2a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Compaction moisture points \u2014 2021 AFT CASH Points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7e135484df2a45e092bac5378d413276",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7e135484df2a45e092bac5378d413276",
+    "layerName": "2021 AFT CASH Points",
+    "license": "see upstream item/service terms",
+    "modified": 1778605191000,
+    "numViews": 332,
+    "owner": "scampbell@thetrustees.org_TTOR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/whFP7sXcUCogtdJz/arcgis/rest/services/Compaction_moisture_points_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

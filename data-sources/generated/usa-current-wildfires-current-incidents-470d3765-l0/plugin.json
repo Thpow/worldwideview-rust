@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/arcgis/rest/services/USA_Current_Wildfires/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Current_Incidents' from 'USA Current Wildfires'. 29/06/2024",
+  "format": "declarative",
+  "id": "arcgis.470d376582cb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "USA Current Wildfires \u2014 Current Incidents (JBabatunde Cizoti)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "470d376582cb43f68b815262481b7b6a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=470d376582cb43f68b815262481b7b6a",
+    "layerName": "Current_Incidents",
+    "license": "see upstream item/service terms",
+    "modified": 1719662051000,
+    "numViews": 2611,
+    "owner": "JBabatunde_Cizoti",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/arcgis/rest/services/USA_Current_Wildfires/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

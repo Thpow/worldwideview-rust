@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/2jeUxh4seFhEFiKJ/arcgis/rest/services/BACOG_AGOL/FeatureServer/10/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Stream Gauges' from 'BACOG_AGOL'. BACOG_AGOL",
+  "format": "declarative",
+  "id": "arcgis.8463e9bcaf4b.l10",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "BACOG AGOL \u2014 Stream Gauges",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8463e9bcaf4b4849a81713d639f0e8d6",
+    "arcgisLayerId": 10,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8463e9bcaf4b4849a81713d639f0e8d6",
+    "layerName": "Stream Gauges",
+    "license": "see upstream item/service terms",
+    "modified": 1792098099000,
+    "numViews": 1229,
+    "owner": "bacog.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/2jeUxh4seFhEFiKJ/arcgis/rest/services/BACOG_AGOL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

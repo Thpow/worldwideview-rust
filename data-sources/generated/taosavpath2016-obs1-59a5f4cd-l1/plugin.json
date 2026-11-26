@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/GCnZOUuPzk5Nht4G/arcgis/rest/services/TaosAvPath2016/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Obs1' from 'TaosAvPath2016'.",
+  "format": "declarative",
+  "id": "arcgis.59a5f4cd0b10.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Taos Av Path2016 \u2014 Obs1",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "59a5f4cd0b10455184ecdf523b68871a",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=59a5f4cd0b10455184ecdf523b68871a",
+    "layerName": "Obs1",
+    "license": "see upstream item/service terms",
+    "modified": 1579561277000,
+    "numViews": 1857,
+    "owner": "ddscott40",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/GCnZOUuPzk5Nht4G/arcgis/rest/services/TaosAvPath2016/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

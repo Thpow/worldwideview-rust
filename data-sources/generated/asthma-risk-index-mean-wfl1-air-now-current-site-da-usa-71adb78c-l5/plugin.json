@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/YiULsZbgRKmBtdZN/arcgis/rest/services/Asthma_Risk_Index___Mean_WFL1/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Air_Now_Current_Site_Da_USA' from 'Asthma Risk Index _ Mean_WFL1'. Composite index of thermal hotspots, particulate matter, and asthma crude prevalence to calculate a risk factor by county in the US. ",
+  "format": "declarative",
+  "id": "arcgis.71adb78c3b76.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Asthma Risk Index Mean \u2014 Air Now Current Site Da USA",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "71adb78c3b7644dd93012f6c4e856e74",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=71adb78c3b7644dd93012f6c4e856e74",
+    "layerName": "Air_Now_Current_Site_Da_USA",
+    "license": "see upstream item/service terms",
+    "modified": 1733320299000,
+    "numViews": 3910,
+    "owner": "aacolwel@uvm.edu_UVM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/YiULsZbgRKmBtdZN/arcgis/rest/services/Asthma_Risk_Index___Mean_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

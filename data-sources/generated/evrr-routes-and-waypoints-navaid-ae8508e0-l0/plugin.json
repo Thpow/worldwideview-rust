@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/k6qYKnqZtsY84sqK/arcgis/rest/services/EVRR_routes_and_waypoints/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NAVAID' from 'EVRR_routes_and_waypoints'. NOTAM datas and airspaces",
+  "format": "declarative",
+  "id": "arcgis.ae8508e046e5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "EVRR routes and waypoints \u2014 Navaid",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ae8508e046e54a74983ca3b861d2c6ce",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ae8508e046e54a74983ca3b861d2c6ce",
+    "layerName": "NAVAID",
+    "license": "see upstream item/service terms",
+    "modified": 1421245870000,
+    "numViews": 3654,
+    "owner": "GPetersons",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/k6qYKnqZtsY84sqK/arcgis/rest/services/EVRR_routes_and_waypoints/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

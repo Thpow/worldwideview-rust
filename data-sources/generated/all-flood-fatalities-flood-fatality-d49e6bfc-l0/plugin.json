@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/cTNi34MxOdcfum3A/arcgis/rest/services/All_Flood_Fatalities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flood Fatality' from 'All_Flood_Fatalities'.",
+  "format": "declarative",
+  "id": "arcgis.d49e6bfc1406.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "All Flood Fatalities \u2014 Flood Fatality",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d49e6bfc14064765b82b53716b0a098a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d49e6bfc14064765b82b53716b0a098a",
+    "layerName": "Flood Fatality",
+    "license": "see upstream item/service terms",
+    "modified": 1784298159000,
+    "numViews": 1255,
+    "owner": "smmaynard",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/cTNi34MxOdcfum3A/arcgis/rest/services/All_Flood_Fatalities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/tYy9jh5OU966zn2n/arcgis/rest/services/Backcountry_Avalanche_Course_Route_Lines/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Adventure Consultants Route Lines' from 'Backcountry Avalanche Course Route Lines'. Backcountry Avalanche Course",
+  "format": "declarative",
+  "id": "arcgis.8302816ab516.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Backcountry Avalanche Course Route Lines \u2014 Adventure Consultants Route Lines",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8302816ab5164262bb6b8b917289fa43",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8302816ab5164262bb6b8b917289fa43",
+    "layerName": "Adventure Consultants Route Lines",
+    "license": "see upstream item/service terms",
+    "modified": 1590100466000,
+    "numViews": 625,
+    "owner": "AdvCon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/tYy9jh5OU966zn2n/arcgis/rest/services/Backcountry_Avalanche_Course_Route_Lines/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

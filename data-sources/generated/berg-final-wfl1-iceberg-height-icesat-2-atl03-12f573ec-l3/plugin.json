@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/qTQ6qYkHpxlu0G82/arcgis/rest/services/BERG_Final_WFL1/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Iceberg Height (ICESat-2: ATL03)' from 'BERG_Final_WFL1'. ICESat-2 Berg Final",
+  "format": "declarative",
+  "id": "arcgis.12f573ec7ec4.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "BERG Final \u2014 ATL03)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "12f573ec7ec4400a99ecefc7d7c08deb",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=12f573ec7ec4400a99ecefc7d7c08deb",
+    "layerName": "Iceberg Height (ICESat-2: ATL03)",
+    "license": "see upstream item/service terms",
+    "modified": 1648224912000,
+    "numViews": 149,
+    "owner": "jeun_UofMD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/qTQ6qYkHpxlu0G82/arcgis/rest/services/BERG_Final_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

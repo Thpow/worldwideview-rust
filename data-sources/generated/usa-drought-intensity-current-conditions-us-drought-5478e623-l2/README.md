@@ -1,4 +1,4 @@
-# USA Drought Intensity - Current Conditions — US Drought
+# USA Drought Intensity - Current Conditions — US Drought (esri observations)
 
 WorldWideView Rust data-source package for `arcgis.5478e6235436.l2`.
 

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/HLC8bAygObK4fhPW/arcgis/rest/services/Summarize_USA_Current_Wildfires___Current_Incidents_within_USA_States_(Generalized)_copy/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Summarize_USA_Current_Wildfires___Current_Incidents_within_USA_States_(Generalized)_copy' from 'Summarize_USA_Current_Wildfires___Current_Incidents_within_USA_States_(Generalized)_copy'. Feature layer generated from Summarize Within",
+  "format": "declarative",
+  "id": "arcgis.70967beedd01.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Summarize USA Current Wildfires Current Incidents within USA States (Generalized) \u2014 Summarize",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "70967beedd014da5bb9a0893bc77e6a1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=70967beedd014da5bb9a0893bc77e6a1",
+    "layerName": "Summarize_USA_Current_Wildfires___Current_Incidents_within_USA_States_(Generalized)_copy",
+    "license": "see upstream item/service terms",
+    "modified": 1625756089000,
+    "numViews": 171,
+    "owner": "nnagle_myUTK",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/HLC8bAygObK4fhPW/arcgis/rest/services/Summarize_USA_Current_Wildfires___Current_Incidents_within_USA_States_(Generalized)_copy/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

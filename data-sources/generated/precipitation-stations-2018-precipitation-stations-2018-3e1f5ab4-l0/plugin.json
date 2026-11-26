@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gisdata.in.gov/server/rest/services/Hosted/Precipitation_Stations_2018/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Precipitation Stations 2018' from 'Precipitation Stations 2018'. PRECIPITATION_NETWORK_TOTALS_2010-2018WYS_COCORAHS_IN.GDB was produced to provide access to the locations of precipitation monitoring stations of the CoCoRaHS Network and estimated total annual precipitation data arranged by water-year (October 1st through September 30st) for years 2010 through 2018, in a GIS environment.",
+  "format": "declarative",
+  "id": "arcgis.3e1f5ab47718.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Precipitation Stations 2018",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3e1f5ab47718454fbc3746071d3fb840",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3e1f5ab47718454fbc3746071d3fb840",
+    "layerName": "Precipitation Stations 2018",
+    "license": "see upstream item/service terms",
+    "modified": 1734547517000,
+    "numViews": 3175,
+    "owner": "IndianaMap",
+    "packageVersion": 1,
+    "serviceUrl": "https://gisdata.in.gov/server/rest/services/Hosted/Precipitation_Stations_2018/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

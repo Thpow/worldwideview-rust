@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/6j1KwZfY2fZrfNMR/arcgis/rest/services/Quick_earthquake_messages_in_Hong_Kong/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Points' from 'Quick earthquake messages in Hong Kong'. This layer shows the origin of quick eathquake messages in Hong Kong. ",
+  "format": "declarative",
+  "id": "arcgis.d02412b8eed6.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Quick earthquake messages in Hong Kong \u2014 Points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d02412b8eed64de3b5485c853936c64d",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d02412b8eed64de3b5485c853936c64d",
+    "layerName": "Points",
+    "license": "see upstream item/service terms",
+    "modified": 1756193123000,
+    "numViews": 814,
+    "owner": "esrichinahk",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/6j1KwZfY2fZrfNMR/arcgis/rest/services/Quick_earthquake_messages_in_Hong_Kong/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

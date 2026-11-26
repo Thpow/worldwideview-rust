@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/EiGeaCDLpVDPqdJ5/arcgis/rest/services/Avalanche_Deaths_1950_2025/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MAG Fatalities' from 'Avalanche Deaths Summit, Utah, and Wasatch Counties'. Avalanche deaths from 1950 to 2024 from Utah and Colorado avalanche centers.",
+  "format": "declarative",
+  "id": "arcgis.291949515d78.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Avalanche Deaths Summit, Utah, and Wasatch Counties \u2014 MAG Fatalities",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "291949515d78409bb2e2a7a74367443a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=291949515d78409bb2e2a7a74367443a",
+    "layerName": "MAG Fatalities",
+    "license": "see upstream item/service terms",
+    "modified": 1759810789000,
+    "numViews": 862,
+    "owner": "smecham",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/EiGeaCDLpVDPqdJ5/arcgis/rest/services/Avalanche_Deaths_1950_2025/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

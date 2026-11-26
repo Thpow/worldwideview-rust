@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/3DsRB1ZZo4DBTnH4/arcgis/rest/services/UTAA_Navaids/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DME' from 'UTAA_Navaids'. UTAA_Navaids",
+  "format": "declarative",
+  "id": "arcgis.bc0252d471d4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "UTAA Navaids \u2014 DME",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bc0252d471d44039b9cab7369db4288e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bc0252d471d44039b9cab7369db4288e",
+    "layerName": "DME",
+    "license": "see upstream item/service terms",
+    "modified": 1790925593000,
+    "numViews": 1685,
+    "owner": "YasminB_risk2015",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/3DsRB1ZZo4DBTnH4/arcgis/rest/services/UTAA_Navaids/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

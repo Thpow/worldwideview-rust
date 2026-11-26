@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/SIYkiqjmENweC50g/arcgis/rest/services/Pilot_Reduced_Workload_Corridors_2_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Airport's' from 'Pilot Reduced Workload Corridors 2_WFL1'. Corridors to avoid congested and dangerous airspace while navigating San Diego airspace. Specifically designed to help new pilot's prevent hazardous encounters.",
+  "format": "declarative",
+  "id": "arcgis.85bd144149f8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Pilot Reduced Workload Corridors 2 \u2014 Airport's",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "85bd144149f8422fa7177b36e487dbd1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=85bd144149f8422fa7177b36e487dbd1",
+    "layerName": "Airport's",
+    "license": "see upstream item/service terms",
+    "modified": 1733819796000,
+    "numViews": 2161,
+    "owner": "dbarragan0493_SDSUGeo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/SIYkiqjmENweC50g/arcgis/rest/services/Pilot_Reduced_Workload_Corridors_2_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

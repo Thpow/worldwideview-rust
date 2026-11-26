@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/o6ioDArHE4is3oSE/arcgis/rest/services/PermitsInDamagedAreas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PermitsInDamagedAreas' from 'PermitsInDamagedAreas'. Selection of permit applications highlighting areas damaged in severe weather.",
+  "format": "declarative",
+  "id": "arcgis.f371d6acaa7c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Permits In Damaged Areas",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f371d6acaa7c4c77b2cfce7c6ebc6d4b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f371d6acaa7c4c77b2cfce7c6ebc6d4b",
+    "layerName": "PermitsInDamagedAreas",
+    "license": "see upstream item/service terms",
+    "modified": 1644431379000,
+    "numViews": 1310,
+    "owner": "quentin.walker@ky.gov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/o6ioDArHE4is3oSE/arcgis/rest/services/PermitsInDamagedAreas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

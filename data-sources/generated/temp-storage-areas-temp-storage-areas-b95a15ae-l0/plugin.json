@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/ddPiVD6UwcHLH7Wg/arcgis/rest/services/Temp_Storage_Areas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Temp_Storage_Areas' from 'Temp_Storage_Areas'. Temporary Storage Areas for Handling Aftermath of Super Typhoon",
+  "format": "declarative",
+  "id": "arcgis.b95a15aeb6cb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Temp Storage Areas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b95a15aeb6cb4ab4ba56f95dd7efd7ef",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b95a15aeb6cb4ab4ba56f95dd7efd7ef",
+    "layerName": "Temp_Storage_Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1785119174000,
+    "numViews": 1956,
+    "owner": "admin_ekeo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/ddPiVD6UwcHLH7Wg/arcgis/rest/services/Temp_Storage_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

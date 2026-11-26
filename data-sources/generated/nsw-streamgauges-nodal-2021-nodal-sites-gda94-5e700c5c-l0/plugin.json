@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/Jufq6nv0RVQMYf0J/arcgis/rest/services/NSW_StreamGauges_Nodal_2021/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Nodal_sites_GDA94' from 'NSW_StreamGauges_Nodal_2021'.",
+  "format": "declarative",
+  "id": "arcgis.5e700c5cbc27.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "NSW Stream Gauges Nodal 2021 \u2014 Nodal sites GDA94",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5e700c5cbc2745b78aada97cfb12fe80",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5e700c5cbc2745b78aada97cfb12fe80",
+    "layerName": "Nodal_sites_GDA94",
+    "license": "see upstream item/service terms",
+    "modified": 1718584697000,
+    "numViews": 4044,
+    "owner": "nikhenry_CiboLabs",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/Jufq6nv0RVQMYf0J/arcgis/rest/services/NSW_StreamGauges_Nodal_2021/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

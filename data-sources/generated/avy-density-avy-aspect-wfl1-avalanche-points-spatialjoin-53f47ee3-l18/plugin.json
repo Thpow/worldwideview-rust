@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/9ecg2KpMLcsUv1Oh/arcgis/rest/services/Avy_density_Avy_aspect_WFL1/FeatureServer/18/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'avalanche_points_SpatialJoin' from 'Avy_density_Avy_aspect_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.53f47ee39334.l18",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Avy density Avy aspect \u2014 avalanche points SpatialJoin",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "53f47ee393344efbb2ff6b9e6bf2161c",
+    "arcgisLayerId": 18,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=53f47ee393344efbb2ff6b9e6bf2161c",
+    "layerName": "avalanche_points_SpatialJoin",
+    "license": "see upstream item/service terms",
+    "modified": 1763613136000,
+    "numViews": 701,
+    "owner": "s55m838_sscmsu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/9ecg2KpMLcsUv1Oh/arcgis/rest/services/Avy_density_Avy_aspect_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

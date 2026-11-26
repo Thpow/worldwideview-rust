@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/hRUr1F8lE8Jq2uJo/arcgis/rest/services/S_USA_ResearchStationBoundaries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'S_USA_ResearchStationBoundaries' from 'USA_ResearchStationBoundaries'. These data describe the administrative area boundaries for Research Stations in the U.S. Forest Service's Research & Development organization. The purpose of these data is to provide display, identification, and analysis tools for determining current boundary information for Forest Service employees and the public.",
+  "format": "declarative",
+  "id": "arcgis.71e8d4b74306.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "S USA Research Station Boundaries",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "71e8d4b7430645b6a7763d1214fa2407",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=71e8d4b7430645b6a7763d1214fa2407",
+    "layerName": "S_USA_ResearchStationBoundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1741719680000,
+    "numViews": 590,
+    "owner": "pau13939@esri.com_esrifederal",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/hRUr1F8lE8Jq2uJo/arcgis/rest/services/S_USA_ResearchStationBoundaries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

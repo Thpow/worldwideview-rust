@@ -1,4 +1,4 @@
-# TaxParcels public — TaxParcels
+# TaxParcels public — TaxParcels (tjones@douglas.co.us dougco)
 
 WorldWideView Rust data-source package for `arcgis.3c7c90a5c883.l0`.
 

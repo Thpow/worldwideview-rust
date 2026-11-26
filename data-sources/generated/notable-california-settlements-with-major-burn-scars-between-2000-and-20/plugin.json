@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Notable_California_Settlements_with_Major_Burn_Scars_Between_2000_and_2025/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bay Area' from 'Notable California Settlements with Major Burn Scars Between 2000 and 2025'. Data provided via multiple agencies including; U.S. Census Bureau, CalTrans, USFS, CDF and other local agencies. ",
+  "format": "declarative",
+  "id": "arcgis.a92089d509f7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Bay Area",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a92089d509f744fb938a9e49cb7b286b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a92089d509f744fb938a9e49cb7b286b",
+    "layerName": "Bay Area",
+    "license": "see upstream item/service terms",
+    "modified": 1772177533000,
+    "numViews": 1093,
+    "owner": "jkbranom_asu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Notable_California_Settlements_with_Major_Burn_Scars_Between_2000_and_2025/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

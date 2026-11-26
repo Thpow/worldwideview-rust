@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services4.arcgis.com/KnraeJ3dmnaCbnbO/arcgis/rest/services/Riverside_Fire_Sept28_JMU/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Riverside_Fire_Sept28_JMU' from 'Riverside_Fire_Sept28_JMU'. Feature layer generated from Find Existing Locations",
+  "format": "declarative",
+  "id": "arcgis.b8ecf356e8ca.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Riverside Fire Sept28 JMU",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b8ecf356e8ca48a4aed21e7e7b7adf55",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b8ecf356e8ca48a4aed21e7e7b7adf55",
+    "layerName": "Riverside_Fire_Sept28_JMU",
+    "license": "see upstream item/service terms",
+    "modified": 1601298609000,
+    "numViews": 66,
+    "owner": "jnelson_svgs",
+    "packageVersion": 1,
+    "serviceUrl": "https://services4.arcgis.com/KnraeJ3dmnaCbnbO/arcgis/rest/services/Riverside_Fire_Sept28_JMU/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

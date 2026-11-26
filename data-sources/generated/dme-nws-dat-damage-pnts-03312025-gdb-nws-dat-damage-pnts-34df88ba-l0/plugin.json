@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/argVNV76waOzEUCP/arcgis/rest/services/DME_nws_dat_damage_pnts_03312025_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'nws_dat_damage_pnts' from 'DME_nws_dat_damage_pnts_03312025_gdb'. National Weather Service Damage Assessment Toolkit (DAT). Data on this interface is collected during NWS Post-Event Damage Assessments.",
+  "format": "declarative",
+  "id": "arcgis.34df88ba3aa8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "nws dat damage pnts (FTLA wookim2)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "34df88ba3aa848d38a87fd956d040926",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=34df88ba3aa848d38a87fd956d040926",
+    "layerName": "nws_dat_damage_pnts",
+    "license": "see upstream item/service terms",
+    "modified": 1744898098000,
+    "numViews": 937,
+    "owner": "FTLA_wookim2",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/argVNV76waOzEUCP/arcgis/rest/services/DME_nws_dat_damage_pnts_03312025_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

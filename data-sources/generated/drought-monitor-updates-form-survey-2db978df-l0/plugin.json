@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/nRHtyn3uE1kyzoYc/arcgis/rest/services/survey123_26dde11714614d249e72f25e85fe2956_form/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'Drought Monitor Updates_form'.",
+  "format": "declarative",
+  "id": "arcgis.2db978df2b44.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Drought Monitor Updates form \u2014 survey",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2db978df2b444f8cbbca4f0ac666427b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2db978df2b444f8cbbca4f0ac666427b",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1778080670000,
+    "numViews": 70,
+    "owner": "andrew.clement@floridadep.gov_FDEP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/nRHtyn3uE1kyzoYc/arcgis/rest/services/survey123_26dde11714614d249e72f25e85fe2956_form/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

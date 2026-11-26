@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/xH8UmTNerx1qYfXM/arcgis/rest/services/emergency_call_in_18_districts_WFL1/FeatureServer/16/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Emergency_call_ambulance' from 'emergency call in 18 districts_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.e82a11b7dab1.l16",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "emergency call in 18 districts \u2014 Emergency call ambulance",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e82a11b7dab1432d961d8f78110e9f80",
+    "arcgisLayerId": 16,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e82a11b7dab1432d961d8f78110e9f80",
+    "layerName": "Emergency_call_ambulance",
+    "license": "see upstream item/service terms",
+    "modified": 1710259290000,
+    "numViews": 54,
+    "owner": "chloe510_FoA_HKU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/xH8UmTNerx1qYfXM/arcgis/rest/services/emergency_call_in_18_districts_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

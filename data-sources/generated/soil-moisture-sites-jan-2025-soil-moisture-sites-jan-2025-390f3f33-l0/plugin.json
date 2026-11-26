@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/ZaNydk6BKndah9dp/arcgis/rest/services/Soil_Moisture_Sites_Jan_2025/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Soil_Moisture_Sites_Jan_2025' from 'Soil_Moisture_Sites_Jan_2025'.",
+  "format": "declarative",
+  "id": "arcgis.390f3f333514.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-multipoint"
+  ],
+  "name": "Soil Moisture Sites Jan 2025",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "390f3f3335144381950c41c08356d3f8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=390f3f3335144381950c41c08356d3f8",
+    "layerName": "Soil_Moisture_Sites_Jan_2025",
+    "license": "see upstream item/service terms",
+    "modified": 1750819683000,
+    "numViews": 176,
+    "owner": "sthompson_CMC_Colorado",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/ZaNydk6BKndah9dp/arcgis/rest/services/Soil_Moisture_Sites_Jan_2025/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

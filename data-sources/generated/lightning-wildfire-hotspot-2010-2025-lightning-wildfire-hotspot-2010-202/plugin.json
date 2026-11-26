@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/MvVEDRWecTZBD2xl/arcgis/rest/services/Lightning_Wildfire_Hotspot_2010_2025/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Lightning_Wildfire_Hotspot_2010_2025' from 'Lightning_Wildfire_Hotspot_2010_2025'.",
+  "format": "declarative",
+  "id": "arcgis.0dab79939530.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Lightning Wildfire Hotspot 2010 2025",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0dab799395304e8e9ceb618938d2f905",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0dab799395304e8e9ceb618938d2f905",
+    "layerName": "Lightning_Wildfire_Hotspot_2010_2025",
+    "license": "see upstream item/service terms",
+    "modified": 1762972398000,
+    "numViews": 267,
+    "owner": "vfrontroth.scfc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/MvVEDRWecTZBD2xl/arcgis/rest/services/Lightning_Wildfire_Hotspot_2010_2025/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

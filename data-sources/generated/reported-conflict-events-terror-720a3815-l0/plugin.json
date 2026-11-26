@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/Tmgxmv8CXuSVl5VH/arcgis/rest/services/Reported_conflict_events/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'terror' from 'Reported conflict events'.",
+  "format": "declarative",
+  "id": "arcgis.720a38156e47.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Reported conflict events \u2014 terror",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "720a38156e47433995a1877ca6238388",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=720a38156e47433995a1877ca6238388",
+    "layerName": "terror",
+    "license": "see upstream item/service terms",
+    "modified": 1788335841000,
+    "numViews": 1101,
+    "owner": "yeseul.choi@un.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/Tmgxmv8CXuSVl5VH/arcgis/rest/services/Reported_conflict_events/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

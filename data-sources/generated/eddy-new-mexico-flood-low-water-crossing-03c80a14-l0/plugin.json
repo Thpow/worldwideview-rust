@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/4ii5mmz1d3LIlzwY/arcgis/rest/services/Eddy_New_Mexico_Flood/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Low Water Crossing' from 'Eddy New Mexico Flood'. This web map shows the flood zones, stream gauges, linear water, bridges and low water crossings in Eddy County New Mexico.",
+  "format": "declarative",
+  "id": "arcgis.03c80a145f0c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Eddy New Mexico Flood \u2014 Low Water Crossing",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "03c80a145f0c470380cd3bd6d9fd2d55",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=03c80a145f0c470380cd3bd6d9fd2d55",
+    "layerName": "Low Water Crossing",
+    "license": "see upstream item/service terms",
+    "modified": 1753972119000,
+    "numViews": 867,
+    "owner": "cocarlsbad",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/4ii5mmz1d3LIlzwY/arcgis/rest/services/Eddy_New_Mexico_Flood/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

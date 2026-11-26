@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/0Q7l03Ls62VG0fy4/arcgis/rest/services/DigitalGateway_TransmissionLines/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DigitalGateway_TransmissionLines' from 'High-Voltage Transmission Lines'. This layer was created in the Planning Office for analysis of the Data Center Opportunity Zone Overlay District. It shows the high-voltage transmission lines as identified using aerial imagery from 2015 and 2017 with revisions since that time. It is only for the purpose of analysis for this project.",
+  "format": "declarative",
+  "id": "arcgis.e811c8218952.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "High-Voltage Transmission Lines \u2014 Digital Gateway Transmission Lines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e811c821895244809dd1ac61b3427a3d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e811c821895244809dd1ac61b3427a3d",
+    "layerName": "DigitalGateway_TransmissionLines",
+    "license": "see upstream item/service terms",
+    "modified": 1633101477000,
+    "numViews": 3182,
+    "owner": "jmccleary@pwcgov.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/0Q7l03Ls62VG0fy4/arcgis/rest/services/DigitalGateway_TransmissionLines/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

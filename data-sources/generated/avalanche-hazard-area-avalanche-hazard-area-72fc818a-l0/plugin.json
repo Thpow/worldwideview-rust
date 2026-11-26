@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/NENkjkswKTzMfG3A/arcgis/rest/services/Avalanche_Hazard_Area/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Avalanche Hazard Area' from 'Avalanche Hazard Area'.",
+  "format": "declarative",
+  "id": "arcgis.72fc818a130f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Avalanche Hazard Area",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "72fc818a130f43a790e1cf32c7fe4499",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=72fc818a130f43a790e1cf32c7fe4499",
+    "layerName": "Avalanche Hazard Area",
+    "license": "see upstream item/service terms",
+    "modified": 1753279481000,
+    "numViews": 729,
+    "owner": "tetratech_jcucino",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/NENkjkswKTzMfG3A/arcgis/rest/services/Avalanche_Hazard_Area/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

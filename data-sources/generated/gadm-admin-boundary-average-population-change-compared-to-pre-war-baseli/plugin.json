@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ZGrptGlLV2IILABw/arcgis/rest/services/GADM_admin_boundary_average_population_change_compared_to_pre_war_baseline/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'admin level 1 population change' from 'GADM admin boundary average population change compared to pre war baseline'. GADM admin boundary average population change compared to pre war baseline (updated to 2022-05-20).",
+  "format": "declarative",
+  "id": "arcgis.aeec14ed5147.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "admin level 1 population change",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aeec14ed51474ad694d38eb486eed00d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aeec14ed51474ad694d38eb486eed00d",
+    "layerName": "admin level 1 population change",
+    "license": "see upstream item/service terms",
+    "modified": 1707256498000,
+    "numViews": 4089,
+    "owner": "Direct_Relief",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ZGrptGlLV2IILABw/arcgis/rest/services/GADM_admin_boundary_average_population_change_compared_to_pre_war_baseline/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

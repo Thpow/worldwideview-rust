@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/2REzQtl8TdVlI8S0/arcgis/rest/services/SPEN_Embedded_Capacity_Register_Connected_Apr2024/FeatureServer/1340/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SPEN_Embedded_Capacity_Register_Connected_Apr2024' from 'SPEN connected generation and storage (greater than 50kW) April 2024'. Generation and storage resources (greater than equal to 50kW) that are connected to the SP Energy Network's distribution network.",
+  "format": "declarative",
+  "id": "arcgis.5f765083ff8a.l1340",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "SPEN connected generation and storage (greater than 50kW) April 2024 \u2014 SPEN Embedded Capacity",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5f765083ff8a4672b83233e4cbcfe92f",
+    "arcgisLayerId": 1340,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5f765083ff8a4672b83233e4cbcfe92f",
+    "layerName": "SPEN_Embedded_Capacity_Register_Connected_Apr2024",
+    "license": "see upstream item/service terms",
+    "modified": 1715448669000,
+    "numViews": 197,
+    "owner": "kira.myers_edinclimate",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/2REzQtl8TdVlI8S0/arcgis/rest/services/SPEN_Embedded_Capacity_Register_Connected_Apr2024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

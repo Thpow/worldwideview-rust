@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/qovwaCdMoEzUUFzS/arcgis/rest/services/Somalia_Situation_WFL1/FeatureServer/16/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Refugee Returnees at district level' from 'Somalia Situation_WFL1'. Somalia PoCs and Points of Interest",
+  "format": "declarative",
+  "id": "arcgis.7a37558d0bb3.l16",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Somalia Situation \u2014 Refugee Returnees at district level",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7a37558d0bb3440dbeb24ef4925a221e",
+    "arcgisLayerId": 16,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7a37558d0bb3440dbeb24ef4925a221e",
+    "layerName": "Refugee Returnees at district level",
+    "license": "see upstream item/service terms",
+    "modified": 1766136155000,
+    "numViews": 2223,
+    "owner": "velas@unhcr.org_unhcr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/qovwaCdMoEzUUFzS/arcgis/rest/services/Somalia_Situation_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

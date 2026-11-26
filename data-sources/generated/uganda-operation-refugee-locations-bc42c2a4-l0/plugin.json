@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/qovwaCdMoEzUUFzS/arcgis/rest/services/Uganda_operation/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Refugee locations' from 'Uganda operation'. Uganda operation",
+  "format": "declarative",
+  "id": "arcgis.bc42c2a474ed.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Uganda operation \u2014 Refugee locations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bc42c2a474ed4728ad80bdac6dd48a87",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bc42c2a474ed4728ad80bdac6dd48a87",
+    "layerName": "Refugee locations",
+    "license": "see upstream item/service terms",
+    "modified": 1701174841000,
+    "numViews": 3217,
+    "owner": "kirungif@unhcr.org_unhcr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/qovwaCdMoEzUUFzS/arcgis/rest/services/Uganda_operation/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

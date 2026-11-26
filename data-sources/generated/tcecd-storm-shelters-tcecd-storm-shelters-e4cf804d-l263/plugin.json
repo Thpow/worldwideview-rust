@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/Q5V2C5fEuDrI64Ui/arcgis/rest/services/Storm_Shelters/FeatureServer/263/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TCECD_Storm_Shelters' from 'TCECD Storm Shelters'. Point locations of storm shelters with names, addresses, notes, and web links for emergency preparedness and public safety mapping.",
+  "format": "declarative",
+  "id": "arcgis.e4cf804d6ba8.l263",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "TCECD Storm Shelters",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e4cf804d6ba84ed799bb68d9ece09a4c",
+    "arcgisLayerId": 263,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e4cf804d6ba84ed799bb68d9ece09a4c",
+    "layerName": "TCECD_Storm_Shelters",
+    "license": "see upstream item/service terms",
+    "modified": 1794608752000,
+    "numViews": 3075,
+    "owner": "chutt1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/Q5V2C5fEuDrI64Ui/arcgis/rest/services/Storm_Shelters/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

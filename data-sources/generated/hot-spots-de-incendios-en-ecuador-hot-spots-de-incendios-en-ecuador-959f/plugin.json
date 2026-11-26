@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/PYyU96woLS4j2PN8/arcgis/rest/services/Hot_Spots_de_Incendios_en_Ecuador_/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hot Spots de Incendios en Ecuador ' from 'Hot Spots de Incendios en Ecuador '. Incendios en Ecuador 2023 obtenidos a partir de la actividad t\u00e9rmica detectable de los sat\u00e9lites VIIRS. VIIRS Thermal Hotspots and Fire Activity es un producto de la capacidad terrestre, atmosf\u00e9rica cercana en tiempo real de la NASA para datos de observaci\u00f3n de la Tierra EOS (LANCE), parte de los datos de ciencias de la Tierra de la NASA.",
+  "format": "declarative",
+  "id": "arcgis.959f932f3788.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Hot Spots de Incendios en Ecuador",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "959f932f37884b569ecee4f78cdf9de3",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=959f932f37884b569ecee4f78cdf9de3",
+    "layerName": "Hot Spots de Incendios en Ecuador ",
+    "license": "see upstream item/service terms",
+    "modified": 1693281109000,
+    "numViews": 229,
+    "owner": "kmeza_glxecuador",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/PYyU96woLS4j2PN8/arcgis/rest/services/Hot_Spots_de_Incendios_en_Ecuador_/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

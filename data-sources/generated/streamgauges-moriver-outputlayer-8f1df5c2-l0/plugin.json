@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/jWXb6JPWtBjOCalT/arcgis/rest/services/StreamGauges_MORiver/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'outputLayer' from 'StreamGauges_MORiver'. Feature class joing Missouri River mile markers with the USGS/ESRI LiveFeeds stream gauge data, allowing us to sort by river mile in the MO Rivers and Streams Monitoring Experience Builder.",
+  "format": "declarative",
+  "id": "arcgis.8f1df5c2d2c5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Stream Gauges MORiver \u2014 outputLayer",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8f1df5c2d2c549ada0dff8996044f064",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8f1df5c2d2c549ada0dff8996044f064",
+    "layerName": "outputLayer",
+    "license": "see upstream item/service terms",
+    "modified": 1711730820000,
+    "numViews": 2675,
+    "owner": "wolfeb_MOSEMA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/jWXb6JPWtBjOCalT/arcgis/rest/services/StreamGauges_MORiver/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

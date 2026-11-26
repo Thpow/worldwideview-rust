@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/HJzgwvlNIXssnQar/arcgis/rest/services/Ontsgoi_aimag_bus/FeatureServer/40/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '2020_year_PGA_2500' from 'Ontsgoi_aimag_bus'.",
+  "format": "declarative",
+  "id": "arcgis.512e55eb7cc1.l40",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Ontsgoi aimag bus",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "512e55eb7cc1423ba9c5c33f4f023aed",
+    "arcgisLayerId": 40,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=512e55eb7cc1423ba9c5c33f4f023aed",
+    "layerName": "2020_year_PGA_2500",
+    "license": "see upstream item/service terms",
+    "modified": 1737358493000,
+    "numViews": 4123,
+    "owner": "Tumenjargal_monmap",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/HJzgwvlNIXssnQar/arcgis/rest/services/Ontsgoi_aimag_bus/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

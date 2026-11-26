@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/0OTVzJS4K09zlixn/arcgis/rest/services/CMOR_USDM_2018/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CMOR_USDM_2018' from 'CMOR_USDM_2018'. U.S. Drought Monitor 2018 maps for Condition Monitoring Observer Reports (CMOR). For more information visit: go.unl.edu/cmor_drought.",
+  "format": "declarative",
+  "id": "arcgis.42c6b3a608cc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "CMOR USDM 2018",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "42c6b3a608cc46b79e18bb6c65c3a66a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=42c6b3a608cc46b79e18bb6c65c3a66a",
+    "layerName": "CMOR_USDM_2018",
+    "license": "see upstream item/service terms",
+    "modified": 1723771304000,
+    "numViews": 2985,
+    "owner": "SurveyPublisher-NDMC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/0OTVzJS4K09zlixn/arcgis/rest/services/CMOR_USDM_2018/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

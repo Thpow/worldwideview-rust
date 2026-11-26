@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/wrXMuRbr2WUut1G0/arcgis/rest/services/City_Projects_Public_20250506/FeatureServer/17/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Protests' from 'City Projects - Public'.",
+  "format": "declarative",
+  "id": "arcgis.3795ad440398.l17",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "City Projects - Public \u2014 Protests",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3795ad4403984a8d99d202a2615e73b9",
+    "arcgisLayerId": 17,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3795ad4403984a8d99d202a2615e73b9",
+    "layerName": "Protests",
+    "license": "see upstream item/service terms",
+    "modified": 1792183386000,
+    "numViews": 859,
+    "owner": "MandanGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/wrXMuRbr2WUut1G0/arcgis/rest/services/City_Projects_Public_20250506/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

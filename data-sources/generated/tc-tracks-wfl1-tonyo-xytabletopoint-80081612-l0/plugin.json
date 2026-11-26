@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/FzMcsajYbTzWpRi9/arcgis/rest/services/TC_Tracks_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tonyo_XYTableToPoint' from 'TC Tracks_WFL1'. Tracks of 4 TCs",
+  "format": "declarative",
+  "id": "arcgis.800816129ce0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "TC Tracks \u2014 Tonyo XY Table To Point",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "800816129ce04141924146a7925f7966",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=800816129ce04141924146a7925f7966",
+    "layerName": "Tonyo_XYTableToPoint",
+    "license": "see upstream item/service terms",
+    "modified": 1605768996000,
+    "numViews": 2143,
+    "owner": "adminpdrf",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/FzMcsajYbTzWpRi9/arcgis/rest/services/TC_Tracks_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

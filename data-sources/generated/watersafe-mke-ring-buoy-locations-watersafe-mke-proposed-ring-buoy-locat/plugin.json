@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/5ly0cVV70qsN8Soc/arcgis/rest/services/WaterSafe_MKE_Proposed_Ring_Buoy_Locations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WaterSafe_MKE_Proposed_Ring_Buoy_Locations' from 'WaterSAFE MKE - Ring Buoy Locations'. Ring Buoy Locations associated with the City of Milwaukee Fire Departments (MFDs) WaterSafe MKE initiative.",
+  "format": "declarative",
+  "id": "arcgis.81e06c7b2b95.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "WaterSAFE MKE - Ring Buoy Locations \u2014 WaterSafe MKE Proposed Ring Buoy Locations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "81e06c7b2b954ef7ad8e6acc45c6e21b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=81e06c7b2b954ef7ad8e6acc45c6e21b",
+    "layerName": "WaterSafe_MKE_Proposed_Ring_Buoy_Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1715717604000,
+    "numViews": 2494,
+    "owner": "scfedak@milwaukee.gov_mapMKEonline",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/5ly0cVV70qsN8Soc/arcgis/rest/services/WaterSafe_MKE_Proposed_Ring_Buoy_Locations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

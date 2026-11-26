@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/9NvE8jKNWWlDGsUJ/arcgis/rest/services/ACLED_Data_elyassmo/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ACLED_Data_elyassmo' from 'ACLED Data elyassmo'. ACLED Data depicts various forms of violence including pollitical violence, instability, battles, protests, assault of civillians and riots across African nations. This dataset includes specific information such as event type, location, people involved, context, and fatalities. ",
+  "format": "declarative",
+  "id": "arcgis.dd1edf5d2720.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "ACLED Data elyassmo",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dd1edf5d27204728bc71bc7817e5ceb5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dd1edf5d27204728bc71bc7817e5ceb5",
+    "layerName": "ACLED_Data_elyassmo",
+    "license": "see upstream item/service terms",
+    "modified": 1731363338000,
+    "numViews": 903,
+    "owner": "elyassmo_utoronto",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/9NvE8jKNWWlDGsUJ/arcgis/rest/services/ACLED_Data_elyassmo/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

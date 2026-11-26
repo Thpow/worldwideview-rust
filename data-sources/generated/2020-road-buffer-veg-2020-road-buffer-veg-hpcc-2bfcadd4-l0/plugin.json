@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Pat8LQYI0Udhgy4G/arcgis/rest/services/2020_Road_Buffer_Veg/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '2020_Road_Buffer_Veg_HPCC' from '2020_Road_Buffer_Veg'. Vegetation estimates for specific roads within the HPCC burn scar using eCognition software and 2020 NAIP Imagery",
+  "format": "declarative",
+  "id": "arcgis.2bfcadd449af.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "2020 Road Buffer Veg \u2014 2020 Road Buffer Veg HPCC",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2bfcadd449af4dd88dd18a51b296fb3e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2bfcadd449af4dd88dd18a51b296fb3e",
+    "layerName": "2020_Road_Buffer_Veg_HPCC",
+    "license": "see upstream item/service terms",
+    "modified": 1683923550000,
+    "numViews": 69,
+    "owner": "prdappen_NMHU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Pat8LQYI0Udhgy4G/arcgis/rest/services/2020_Road_Buffer_Veg/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

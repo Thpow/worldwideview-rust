@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/iQmrDAoJ9p9x6OMg/arcgis/rest/services/confined_acquifiers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'confined_acquifiers' from 'confined_acquifiers'. This layer provides the boundaries of the groundwater bodies in the study area. The user is able to click on a layer in a location of interest and have access to data relevant to groundwater resources and drilling planning. Attributes are a compilation of data following a remote desk study conducted by Groundwater Relief, a UK based charity providi",
+  "format": "declarative",
+  "id": "arcgis.a5c22dedd749.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "confined acquifiers",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a5c22dedd7494963b16d252e05f0cc78",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a5c22dedd7494963b16d252e05f0cc78",
+    "layerName": "confined_acquifiers",
+    "license": "see upstream item/service terms",
+    "modified": 1752230894000,
+    "numViews": 3365,
+    "owner": "snavarrete_immapusa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/iQmrDAoJ9p9x6OMg/arcgis/rest/services/confined_acquifiers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

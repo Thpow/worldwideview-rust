@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/CmINIEzurW7Tagtl/arcgis/rest/services/Terror_Incidents_1975_to_2014/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Number_Killed' from 'Terror_Incidents_1975_to_2014'. Terror Attack Incidents in Kenya since 1975 to 2014",
+  "format": "declarative",
+  "id": "arcgis.e548d673f024.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Number Killed",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e548d673f024449cbc559d7cd816a633",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e548d673f024449cbc559d7cd816a633",
+    "layerName": "Number_Killed",
+    "license": "see upstream item/service terms",
+    "modified": 1691846378000,
+    "numViews": 3828,
+    "owner": "snyongesa_Esri_EA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/CmINIEzurW7Tagtl/arcgis/rest/services/Terror_Incidents_1975_to_2014/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

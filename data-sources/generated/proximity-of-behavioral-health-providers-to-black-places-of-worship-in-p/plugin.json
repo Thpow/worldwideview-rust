@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/9nfxWATFamVUTTGb/arcgis/rest/services/Proximity_of_Behavioral_Health_Providers_to_Black_Places_of_Worship_in_Philadelphia_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BlackFaith' from 'Proximity of Behavioral Health Providers to Black Places of Worship in Philadelphia_WFL1'. Multiple ring buffers (600 and 1200 ft) indicating proximity of behavioral health providers to black faith sites (places of worship). Black faith sites were identified through the IRS publicly available Places of Worship national dataset, which uses 503(1) c licensing information to identify these sites, and which was last updated in 2020. ",
+  "format": "declarative",
+  "id": "arcgis.654ec1bda5b4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Proximity of Behavioral Health Providers to Black Places of Worship in Philadelphia \u2014 BlackFaith",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "654ec1bda5b44f91a5be04d9729ea59d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=654ec1bda5b44f91a5be04d9729ea59d",
+    "layerName": "BlackFaith",
+    "license": "see upstream item/service terms",
+    "modified": 1714507101000,
+    "numViews": 1393,
+    "owner": "Helena.Jeudin_UPenn",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/9nfxWATFamVUTTGb/arcgis/rest/services/Proximity_of_Behavioral_Health_Providers_to_Black_Places_of_Worship_in_Philadelphia_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

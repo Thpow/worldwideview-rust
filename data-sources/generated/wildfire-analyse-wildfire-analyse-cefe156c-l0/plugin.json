@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/avPnMsVZCi41V9RF/arcgis/rest/services/wildfire_analyse/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'wildfire_analyse' from 'wildfire_analyse'. \u00dcber \"Hot-Spots suchen\" erstellter Feature-Layer",
+  "format": "declarative",
+  "id": "arcgis.cefe156cc83a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "wildfire analyse",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cefe156cc83a4fac93dab1d5843a4b9e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cefe156cc83a4fac93dab1d5843a4b9e",
+    "layerName": "wildfire_analyse",
+    "license": "see upstream item/service terms",
+    "modified": 1626696115000,
+    "numViews": 129,
+    "owner": "Fnaber",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/avPnMsVZCi41V9RF/arcgis/rest/services/wildfire_analyse/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

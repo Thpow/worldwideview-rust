@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/EvacZones2017/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Evacuation_Zones_VB_2017_with_Counts' from 'EvacZones2020'. VDEM Evacuation Zones 2020 w/ Population and Structure Counts for EOC use and Severe Weather Dashboard",
+  "format": "declarative",
+  "id": "arcgis.13203050bc5f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Evac Zones2020 \u2014 Evacuation Zones VB 2017 with Counts",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "13203050bc5f4f86929bc38b8aa6259f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=13203050bc5f4f86929bc38b8aa6259f",
+    "layerName": "Evacuation_Zones_VB_2017_with_Counts",
+    "license": "see upstream item/service terms",
+    "modified": 1647947527000,
+    "numViews": 3137,
+    "owner": "markcave",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/CyVvlIiUfRBmMQuu/arcgis/rest/services/EvacZones2017/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

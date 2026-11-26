@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/XQfPLTVDElDOMEad/arcgis/rest/services/Cities_Pop_over_10k/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cities Pop over 10k' from 'Cities Pop over 10k'. This file is kept by DHSEM for emergency response purposes for events such as terrorism, natural or manmade disasters, etc..",
+  "format": "declarative",
+  "id": "arcgis.a9b93c743634.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Cities Pop over 10k",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a9b93c74363443c6b67295772d569d52",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a9b93c74363443c6b67295772d569d52",
+    "layerName": "Cities Pop over 10k",
+    "license": "see upstream item/service terms",
+    "modified": 1588194059000,
+    "numViews": 130,
+    "owner": "Nuvia.E.Villamizar_wvdhsem",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/XQfPLTVDElDOMEad/arcgis/rest/services/Cities_Pop_over_10k/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

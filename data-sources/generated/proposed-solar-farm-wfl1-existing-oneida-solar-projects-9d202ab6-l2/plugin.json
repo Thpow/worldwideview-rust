@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/Proposed_Solar_Farm_WFL1/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'existing oneida solar projects' from 'Proposed Solar Farm_WFL1'. This is a proposed location for a new solar farm. This farm is located on Old River Rd Ns Marcy, NY 13403. The land type is herbaceous. This parcel is 380 acres.",
+  "format": "declarative",
+  "id": "arcgis.9d202ab65792.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Proposed Solar Farm \u2014 existing oneida solar projects",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9d202ab657924bc9963ed0413d34d51d",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9d202ab657924bc9963ed0413d34d51d",
+    "layerName": "existing oneida solar projects",
+    "license": "see upstream item/service terms",
+    "modified": 1670093535000,
+    "numViews": 440,
+    "owner": "moejones_CU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/Proposed_Solar_Farm_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

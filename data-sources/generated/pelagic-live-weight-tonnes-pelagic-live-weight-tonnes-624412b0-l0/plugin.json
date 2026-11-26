@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Pelagic_Live_Weight_Tonnes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Pelagic - Live Weight (tonnes)' from 'Pelagic Live Weight Tonnes'. Pelagic Live Weight Tonnes UK Fleet",
+  "format": "declarative",
+  "id": "arcgis.624412b0ae7e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Pelagic - Live Weight (tonnes)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "624412b0ae7e4527a059ae9e388b1a3b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=624412b0ae7e4527a059ae9e388b1a3b",
+    "layerName": "Pelagic - Live Weight (tonnes)",
+    "license": "see upstream item/service terms",
+    "modified": 1702650870000,
+    "numViews": 1240,
+    "owner": "geography.mmo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Pelagic_Live_Weight_Tonnes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

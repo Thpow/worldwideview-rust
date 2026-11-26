@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/5Gtv38l8677OspKm/arcgis/rest/services/WS77_Instrumentation/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WS77_Instrumentation' from 'WS77 Instrumentation'. The purpose of the dataset is for easy identification of certain field instruments in the Santee Experimental Forest. As a research forest, locations of these instruments are vital for research efforts in the region. Also, temporal data collected from the instruments can be linked to each instrument to make for easy data viewing and analysis.",
+  "format": "declarative",
+  "id": "arcgis.206381c08038.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "WS77 Instrumentation",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "206381c08038473c90d5ff70db6baf21",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=206381c08038473c90d5ff70db6baf21",
+    "layerName": "WS77_Instrumentation",
+    "license": "see upstream item/service terms",
+    "modified": 1688586440000,
+    "numViews": 1552,
+    "owner": "cizlerew",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/5Gtv38l8677OspKm/arcgis/rest/services/WS77_Instrumentation/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

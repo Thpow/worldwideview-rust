@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/5I7u4SJE1vUr79JC/arcgis/rest/services/Potential_monitoring_station_selection/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MonitoringSelection' from 'Potential monitoring station selection'. Purpose: Identify public lands that would be ideal candidates for groundwater monitoring stations. Stations would have soil moisture and water level sensors.",
+  "format": "declarative",
+  "id": "arcgis.51909c9fd21b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Potential monitoring station selection \u2014 Monitoring Selection",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "51909c9fd21b4e2089a222508f6bfbf8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=51909c9fd21b4e2089a222508f6bfbf8",
+    "layerName": "MonitoringSelection",
+    "license": "see upstream item/service terms",
+    "modified": 1682622812000,
+    "numViews": 102,
+    "owner": "mmitchell@ducks.org_duinc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/5I7u4SJE1vUr79JC/arcgis/rest/services/Potential_monitoring_station_selection/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/hNKc1r3SBL6SVC6I/arcgis/rest/services/PrePlans/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hazard' from 'PrePlans'. Layer than include department PrePlans",
+  "format": "declarative",
+  "id": "arcgis.28711801272b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "PrePlans \u2014 Hazard",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "28711801272b49448b6f4bff7fddc8eb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=28711801272b49448b6f4bff7fddc8eb",
+    "layerName": "Hazard",
+    "license": "see upstream item/service terms",
+    "modified": 1573414428000,
+    "numViews": 4086,
+    "owner": "michael.stroud",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/hNKc1r3SBL6SVC6I/arcgis/rest/services/PrePlans/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/IFfZzsUkSirJaEqg/arcgis/rest/services/Solar_Farm_Footprints/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Solar Farm Footprints' from 'Solar Farm Footprints'.",
+  "format": "declarative",
+  "id": "arcgis.6553961d1560.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Solar Farm Footprints",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6553961d15604b5ba46190058b9cc2dc",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6553961d15604b5ba46190058b9cc2dc",
+    "layerName": "Solar Farm Footprints",
+    "license": "see upstream item/service terms",
+    "modified": 1720454974000,
+    "numViews": 552,
+    "owner": "hrpdcgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/IFfZzsUkSirJaEqg/arcgis/rest/services/Solar_Farm_Footprints/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

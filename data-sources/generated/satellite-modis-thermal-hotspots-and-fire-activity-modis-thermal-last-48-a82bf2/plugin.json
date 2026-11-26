@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/SaBe5HMtmnbqSWlu/arcgis/rest/services/Satellite_(MODIS)_Thermal_Hotspots_and_Fire_Activity___MODIS_Thermal_(Last_48_hours)_Density/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'resultLayer' from 'Satellite_(MODIS)_Thermal_Hotspots_and_Fire_Activity___MODIS_Thermal_(Last_48_hours)_Density'. Feature layer generated from Calculate Density",
+  "format": "declarative",
+  "id": "arcgis.f3e46b712fe6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Satellite (MODIS) Thermal Hotspots and Fire Activity MODIS Thermal (Last 48 hours) Density",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f3e46b712fe64965912298b7d0321326",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f3e46b712fe64965912298b7d0321326",
+    "layerName": "resultLayer",
+    "license": "see upstream item/service terms",
+    "modified": 1659965766000,
+    "numViews": 46,
+    "owner": "dmealie_understandingwar",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/SaBe5HMtmnbqSWlu/arcgis/rest/services/Satellite_(MODIS)_Thermal_Hotspots_and_Fire_Activity___MODIS_Thermal_(Last_48_hours)_Density/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

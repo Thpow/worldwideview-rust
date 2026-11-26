@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/M6FVSymJ2XsnL91N/arcgis/rest/services/Cell_Towers_State/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cell_Towers_State' from 'Cell Towers_State'.",
+  "format": "declarative",
+  "id": "arcgis.1e942c927d40.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Cell Towers State",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1e942c927d404dca8d9c1f03084610d4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1e942c927d404dca8d9c1f03084610d4",
+    "layerName": "Cell_Towers_State",
+    "license": "see upstream item/service terms",
+    "modified": 1763751621000,
+    "numViews": 3077,
+    "owner": "andrew.wuest@noanet.net_NoaNet",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/M6FVSymJ2XsnL91N/arcgis/rest/services/Cell_Towers_State/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

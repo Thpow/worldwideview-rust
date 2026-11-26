@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ZZ0KZXZVmgB1v555/arcgis/rest/services/2020_El_Dorado_Burn/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ElDoradoFire' from '2020 El Dorado Burn Scar'. Public Works Assets and Labor ",
+  "format": "declarative",
+  "id": "arcgis.6128f7ae945a.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "2020 El Dorado Burn Scar \u2014 El Dorado Fire",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6128f7ae945a4b0d85e19ec5f6f4b9e3",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6128f7ae945a4b0d85e19ec5f6f4b9e3",
+    "layerName": "ElDoradoFire",
+    "license": "see upstream item/service terms",
+    "modified": 1725932759000,
+    "numViews": 4110,
+    "owner": "SBCountyDPW",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ZZ0KZXZVmgB1v555/arcgis/rest/services/2020_El_Dorado_Burn/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

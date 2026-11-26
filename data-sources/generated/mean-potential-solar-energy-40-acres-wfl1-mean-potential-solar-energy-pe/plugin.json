@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Rb9MKKyDOX5VLHwq/arcgis/rest/services/Mean_Potential_Solar_Energy__40__acres_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Mean Potential Solar Energy per >~40 acres' from 'Mean Potential Solar Energy _40_ acres_WFL1'. Mean Potential Solar Energy (W/m2) for fields that are approx. equal or greater than 40 m. These fields could be considered as potential places for solar farms.",
+  "format": "declarative",
+  "id": "arcgis.a3828360292b.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Mean Potential Solar Energy 40 acres \u2014 Mean Potential Solar Energy per >~40 acres",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a3828360292b4a9cbadf26079420b9a6",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a3828360292b4a9cbadf26079420b9a6",
+    "layerName": "Mean Potential Solar Energy per >~40 acres",
+    "license": "see upstream item/service terms",
+    "modified": 1696500338000,
+    "numViews": 383,
+    "owner": "tijun001_WUR_GIRS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Rb9MKKyDOX5VLHwq/arcgis/rest/services/Mean_Potential_Solar_Energy__40__acres_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

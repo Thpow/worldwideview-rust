@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/XQb5TfenBnLwbfWV/arcgis/rest/services/Avalanche_susceptibility_release_area_/FeatureServer/25/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Avalanche_susceptibility(release_area)' from 'Avalanche susceptibility map_release areas'. Avalanche susceptibility map from NVE (release areas)",
+  "format": "declarative",
+  "id": "arcgis.6344decb9967.l25",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Avalanche susceptibility map release areas \u2014 Avalanche susceptibility(release area)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6344decb99674beb89481ff7a8f31f3d",
+    "arcgisLayerId": 25,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6344decb99674beb89481ff7a8f31f3d",
+    "layerName": "Avalanche_susceptibility(release_area)",
+    "license": "see upstream item/service terms",
+    "modified": 1596876945000,
+    "numViews": 1208,
+    "owner": "avsu_COWI",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/XQb5TfenBnLwbfWV/arcgis/rest/services/Avalanche_susceptibility_release_area_/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

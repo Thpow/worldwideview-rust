@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/YcXwI443i0NDRwgZ/arcgis/rest/services/Current_Weather_Report_Weather_Station/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Current_Weather_Report_Weather_Station_points' from 'Current Weather Report Weather Station'.",
+  "format": "declarative",
+  "id": "arcgis.000c02afce4f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Current Weather Report Weather Station \u2014 Current Weather Report Weather Station points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "000c02afce4f41d3b2b606c3614c26cc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=000c02afce4f41d3b2b606c3614c26cc",
+    "layerName": "Current_Weather_Report_Weather_Station_points",
+    "license": "see upstream item/service terms",
+    "modified": 1734065080000,
+    "numViews": 2869,
+    "owner": "thhui_agolhk",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/YcXwI443i0NDRwgZ/arcgis/rest/services/Current_Weather_Report_Weather_Station/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

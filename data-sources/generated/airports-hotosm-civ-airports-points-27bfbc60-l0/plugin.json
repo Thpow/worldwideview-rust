@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/C0HVLQJI37vYnazu/arcgis/rest/services/Airports/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'hotosm_civ_airports_points' from 'Airports'. HOTOSM C\u00f4te d'Ivoire Airports (OpenStreetMap Export) OpenStreetMap exports for use in GIS applications. Downloaded from HDX on 05/07/2021 This theme includes all OpenStreetMap features in this area matching: aeroway IS NOT NULL OR building = 'aerodrome' OR emergency:helipad IS NOT NULL OR emergency = 'landing_site' Features may have these attribute",
+  "format": "declarative",
+  "id": "arcgis.27bfbc6004a7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Airports \u2014 hotosm civ airports points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "27bfbc6004a74d2bb048b012b23c02bb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=27bfbc6004a74d2bb048b012b23c02bb",
+    "layerName": "hotosm_civ_airports_points",
+    "license": "see upstream item/service terms",
+    "modified": 1629118824000,
+    "numViews": 1266,
+    "owner": "sven.schmitz-leuffen_uneplive",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/C0HVLQJI37vYnazu/arcgis/rest/services/Airports/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

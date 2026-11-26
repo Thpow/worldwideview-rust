@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/Engineering_Erosion_Projects/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Engineering_Erosion_Projects' from 'Engineering_Erosion_Projects'. Engineering erosion projects from the TRCA iceberg database",
+  "format": "declarative",
+  "id": "arcgis.28b5cb9c609c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Engineering Erosion Projects",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "28b5cb9c609c44dd84b29878fc76081a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=28b5cb9c609c44dd84b29878fc76081a",
+    "layerName": "Engineering_Erosion_Projects",
+    "license": "see upstream item/service terms",
+    "modified": 1764185758000,
+    "numViews": 3857,
+    "owner": "trca_d.macleod",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/Engineering_Erosion_Projects/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/zC7pGkrIoR451W0i/arcgis/rest/services/Responder_Training_DEV/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hazards' from 'Outage Incidents Lightning Bolt'. RPU Electric Outages and Affected Customers - DEV",
+  "format": "declarative",
+  "id": "arcgis.a70c8d41761b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Outage Incidents Lightning Bolt \u2014 Hazards",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a70c8d41761b40d8bcaef4bc8268ee0d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a70c8d41761b40d8bcaef4bc8268ee0d",
+    "layerName": "Hazards",
+    "license": "see upstream item/service terms",
+    "modified": 1746823364000,
+    "numViews": 268,
+    "owner": "rdmoore",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/zC7pGkrIoR451W0i/arcgis/rest/services/Responder_Training_DEV/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

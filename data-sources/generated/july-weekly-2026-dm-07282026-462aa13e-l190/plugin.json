@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/SXbDpmb7xQkk44JV/arcgis/rest/services/July_Weekly_2026/FeatureServer/190/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DM_07282026' from 'July Weekly 2026'. Weekly Drought Monitor for July 2026",
+  "format": "declarative",
+  "id": "arcgis.462aa13e655e.l190",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "July Weekly 2026",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "462aa13e655e4201918ec878f21f8aba",
+    "arcgisLayerId": 190,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=462aa13e655e4201918ec878f21f8aba",
+    "layerName": "DM_07282026",
+    "license": "see upstream item/service terms",
+    "modified": 1786386627000,
+    "numViews": 217,
+    "owner": "daniel.jones4_nrcs",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/SXbDpmb7xQkk44JV/arcgis/rest/services/July_Weekly_2026/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

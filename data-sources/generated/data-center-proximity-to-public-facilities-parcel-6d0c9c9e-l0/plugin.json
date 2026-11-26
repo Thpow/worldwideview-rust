@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/6MUPhDX27Ne3DNOw/arcgis/rest/services/Data_Center_Proximity_to_Public_Facilities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Parcel' from 'Data Center Proximity to Public Facilities'. Data centers in Northern Virginia and their proximity to select public facilities. ",
+  "format": "declarative",
+  "id": "arcgis.6d0c9c9e6c0f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Data Center Proximity to Public Facilities \u2014 Parcel",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6d0c9c9e6c0f4035a1163324a9699269",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6d0c9c9e6c0f4035a1163324a9699269",
+    "layerName": "Parcel",
+    "license": "see upstream item/service terms",
+    "modified": 1730757134000,
+    "numViews": 2777,
+    "owner": "jkaneff_NVRC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/6MUPhDX27Ne3DNOw/arcgis/rest/services/Data_Center_Proximity_to_Public_Facilities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

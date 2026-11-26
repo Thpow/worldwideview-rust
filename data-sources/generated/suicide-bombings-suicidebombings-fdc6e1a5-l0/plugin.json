@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/aPXzI1wanSZRiYh1/arcgis/rest/services/Suicide_bombings/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Suicidebombings' from 'Suicide_bombings'. Suicide bombings in Lebanon, Israel, and Palestinian territories, 1981-2011. Size of dots indicates number of people killed. Blue indicates no casualties.",
+  "format": "declarative",
+  "id": "arcgis.fdc6e1a540cb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Suicide bombings",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fdc6e1a540cb41bf8d580668b4c688c8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fdc6e1a540cb41bf8d580668b4c688c8",
+    "layerName": "Suicidebombings",
+    "license": "see upstream item/service terms",
+    "modified": 1392085459000,
+    "numViews": 2736,
+    "owner": "dasil1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/aPXzI1wanSZRiYh1/arcgis/rest/services/Suicide_bombings/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

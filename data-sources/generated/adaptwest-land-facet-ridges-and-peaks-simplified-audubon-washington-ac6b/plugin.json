@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/lDFzr3JyGEn5Eymu/arcgis/rest/services/AdaptWest_Land_Facet_ridges_and_peaks_simplified/FeatureServer/26/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Audubon Washington' from 'AdaptWest Land Facet ridges and peaks simplified'. This dataset uses Slopes and Peaks (Value=4000) from the AdaptWest Land Facets 100 meter raster dataset. Cells extracted from the original data were converted to polygon and simplified in ArcGIS Pro using the Visvalingam-Whyatt algorithm and with a 180 meter simplification tolerance and 13,500 square meter minimum area. Following that, all polygons",
+  "format": "declarative",
+  "id": "arcgis.ac6b0ad7fce6.l26",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "AdaptWest Land Facet ridges and peaks simplified \u2014 Audubon Washington",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ac6b0ad7fce6407c9206e214724865b5",
+    "arcgisLayerId": 26,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ac6b0ad7fce6407c9206e214724865b5",
+    "layerName": "Audubon Washington",
+    "license": "see upstream item/service terms",
+    "modified": 1790713624000,
+    "numViews": 1450,
+    "owner": "jon.belak@audubon.org_audubon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/lDFzr3JyGEn5Eymu/arcgis/rest/services/AdaptWest_Land_Facet_ridges_and_peaks_simplified/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

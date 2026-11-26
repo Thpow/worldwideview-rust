@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/62o2qANhRqripAuB/arcgis/rest/services/Aviation_Incidents/FeatureServer/16/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'events_Point' from 'Aviation Incidents'. Aviation_Incidents ",
+  "format": "declarative",
+  "id": "arcgis.a5ed50fcb5ec.l16",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Aviation Incidents \u2014 events Point",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a5ed50fcb5ec4463b66f3a9659f2552c",
+    "arcgisLayerId": 16,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a5ed50fcb5ec4463b66f3a9659f2552c",
+    "layerName": "events_Point",
+    "license": "see upstream item/service terms",
+    "modified": 1649180687000,
+    "numViews": 3701,
+    "owner": "mseybert_aviation",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/62o2qANhRqripAuB/arcgis/rest/services/Aviation_Incidents/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

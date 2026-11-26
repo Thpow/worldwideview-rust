@@ -1,4 +1,4 @@
-# Nautgardsbrean — Nivation accumulation
+# Nautgardsbrean — Nivation accumulation (mth019@uib.no uib)
 
 WorldWideView Rust data-source package for `arcgis.5dde4da6e333.l3`.
 

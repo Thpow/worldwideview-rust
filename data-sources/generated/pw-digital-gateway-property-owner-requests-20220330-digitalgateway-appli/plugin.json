@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/0Q7l03Ls62VG0fy4/arcgis/rest/services/PW_Digital_Gateway_Property_Owner_Requests_20220330/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DigitalGateway_Applications' from 'PW Digital Gateway Property Owner Requests 20220330'. This layer shows the property owner interest level in the CPA area for the PW Digital Gateway area. Three levels of participation are included: Parcels included in the original CPA application; parcels/property owners that have submitted written requests to be part of the area, and parcels/property owners that have not responded to outreach or have",
+  "format": "declarative",
+  "id": "arcgis.a3bcf98f5344.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Digital Gateway Applications (jmccleary@pwcgov.org)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a3bcf98f534449caa3bbda688ffbf19a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a3bcf98f534449caa3bbda688ffbf19a",
+    "layerName": "DigitalGateway_Applications",
+    "license": "see upstream item/service terms",
+    "modified": 1648665118000,
+    "numViews": 2002,
+    "owner": "jmccleary@pwcgov.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/0Q7l03Ls62VG0fy4/arcgis/rest/services/PW_Digital_Gateway_Property_Owner_Requests_20220330/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

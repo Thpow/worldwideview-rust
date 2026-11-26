@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ycIuRaoIC4UuCDAS/arcgis/rest/services/Cape_Fear_Watershed/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CF_Maj_Hydro' from 'Cape Fear Watershed'. Cape Fear Watershed",
+  "format": "declarative",
+  "id": "arcgis.a119b1725c1b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "Cape Fear Watershed \u2014 CF Maj Hydro",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a119b1725c1b49d781291157fbacf96d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a119b1725c1b49d781291157fbacf96d",
+    "layerName": "CF_Maj_Hydro",
+    "license": "see upstream item/service terms",
+    "modified": 1638982997000,
+    "numViews": 2907,
+    "owner": "pegmull_UNC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ycIuRaoIC4UuCDAS/arcgis/rest/services/Cape_Fear_Watershed/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

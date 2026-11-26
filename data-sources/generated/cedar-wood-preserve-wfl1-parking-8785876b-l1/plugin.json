@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/ckL0163mGNFkcW1e/arcgis/rest/services/Cedar_Wood_Preserve_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Parking' from 'Cedar Wood Preserve_WFL1'. Map of Cedar Wood Preserve in Norwich Connecticut",
+  "format": "declarative",
+  "id": "arcgis.8785876b229b.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Cedar Wood Preserve \u2014 Parking",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8785876b229b43f0833409bc06ab0599",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8785876b229b43f0833409bc06ab0599",
+    "layerName": "Parking",
+    "license": "see upstream item/service terms",
+    "modified": 1674310236000,
+    "numViews": 3839,
+    "owner": "mikegoodwin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/ckL0163mGNFkcW1e/arcgis/rest/services/Cedar_Wood_Preserve_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

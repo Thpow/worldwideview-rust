@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/UnTXoPXBYERF0OH6/arcgis/rest/services/council_campaign_sar_plot/FeatureServer/10/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'council_campaign_sar_plot' from 'council_campaign_sar_plot'. This data provides spatial representation of corner vertices, and geographic coordinates (UTM and decimal degrees) for identifying the centroid of 100m x 100m SAR plots. Plots represent the area within which soil moisture measurements and soil samples were collected during the Synthetic Aperture Radar (SAR) campaign in collaboration with NASA's Arc",
+  "format": "declarative",
+  "id": "arcgis.01fe8fbc6658.l10",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "council campaign sar plot",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "01fe8fbc665840f4add3fd7f34741704",
+    "arcgisLayerId": 10,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=01fe8fbc665840f4add3fd7f34741704",
+    "layerName": "council_campaign_sar_plot",
+    "license": "see upstream item/service terms",
+    "modified": 1685470897000,
+    "numViews": 15,
+    "owner": "afaxon_IGTLab",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/UnTXoPXBYERF0OH6/arcgis/rest/services/council_campaign_sar_plot/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

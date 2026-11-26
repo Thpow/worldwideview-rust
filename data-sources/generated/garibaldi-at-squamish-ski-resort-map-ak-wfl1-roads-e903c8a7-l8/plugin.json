@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/NlsizNmbMFiinWw4/arcgis/rest/services/Garibaldi_at_Squamish_Ski_Resort_Map_AK_WFL1/FeatureServer/8/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Roads' from 'Garibaldi at Squamish Ski Resort Map AK_WFL1'. EIA",
+  "format": "declarative",
+  "id": "arcgis.e903c8a798ff.l8",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Garibaldi at Squamish Ski Resort Map AK \u2014 Roads",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e903c8a798ff49e3937400730300456d",
+    "arcgisLayerId": 8,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e903c8a798ff49e3937400730300456d",
+    "layerName": "Roads",
+    "license": "see upstream item/service terms",
+    "modified": 1774375468000,
+    "numViews": 1069,
+    "owner": "adakozak_ubc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/NlsizNmbMFiinWw4/arcgis/rest/services/Garibaldi_at_Squamish_Ski_Resort_Map_AK_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

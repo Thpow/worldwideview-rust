@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/xnOV358bj0tLwxji/arcgis/rest/services/Wildfires_in_Cali_and_Montana/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wildfires_in_Cali_and_Montana' from 'Wildfires_in_Cali_and_Montana'. Feature layer generated from Find Existing Locations",
+  "format": "declarative",
+  "id": "arcgis.afb10d0497a3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Wildfires in Cali and Montana",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "afb10d0497a34e24b7e50eaa72295fca",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=afb10d0497a34e24b7e50eaa72295fca",
+    "layerName": "Wildfires_in_Cali_and_Montana",
+    "license": "see upstream item/service terms",
+    "modified": 1639062654000,
+    "numViews": 255,
+    "owner": "AG954147@wcupa.edu_WCUPAGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/xnOV358bj0tLwxji/arcgis/rest/services/Wildfires_in_Cali_and_Montana/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

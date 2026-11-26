@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/HbzrdBZjOwNHp70P/arcgis/rest/services/SolarSites/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PPWD89' from 'SolarSites'. Solar Farm sites",
+  "format": "declarative",
+  "id": "arcgis.fe0366eb9a70.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "SolarSites \u2014 Ppwd89",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fe0366eb9a704f93affef68b6db5f7be",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fe0366eb9a704f93affef68b6db5f7be",
+    "layerName": "PPWD89",
+    "license": "see upstream item/service terms",
+    "modified": 1579634908000,
+    "numViews": 175,
+    "owner": "cgmcgove",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/HbzrdBZjOwNHp70P/arcgis/rest/services/SolarSites/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

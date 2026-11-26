@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/HRPe58bUyBqyyiCt/arcgis/rest/services/cleaned_extracted_survery_soil_points_NO_GlobalID/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'cleaned_extracted_survery_soil_points_NO_GlobalID' from 'Soil Moisture'.",
+  "format": "declarative",
+  "id": "arcgis.382588d3a173.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Soil Moisture \u2014 cleaned extracted survery soil points NO GlobalID",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "382588d3a1734a41b7296ed9029bcc5d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=382588d3a1734a41b7296ed9029bcc5d",
+    "layerName": "cleaned_extracted_survery_soil_points_NO_GlobalID",
+    "license": "see upstream item/service terms",
+    "modified": 1764814980000,
+    "numViews": 206,
+    "owner": "abeyers@wisc.edu_UW_Mad",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/HRPe58bUyBqyyiCt/arcgis/rest/services/cleaned_extracted_survery_soil_points_NO_GlobalID/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

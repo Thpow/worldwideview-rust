@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://utility.arcgis.com/usrsvcs/servers/d50d74d635d6467faf23dd8f048c7e3d/rest/services/R6HOU_ER1041/HOU_ER1041_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Roving Air Monitoring Location' from 'HOU_ER1041_Public'. On August 30, 2025, the EPA was notified by National Report Center(NRC) report number 1441361 of a tire fire at a Local Sanitation Facility located in Woodville, Texas. According to the initial report submitted by Tyler County Emergency Management Office, the fire started as a result from a lightning strike. The fire has continued to burn overnight",
+  "format": "declarative",
+  "id": "arcgis.d50d74d635d6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "HOU ER1041 Public \u2014 Roving Air Monitoring Location",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d50d74d635d6467faf23dd8f048c7e3d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d50d74d635d6467faf23dd8f048c7e3d",
+    "layerName": "Roving Air Monitoring Location",
+    "license": "see upstream item/service terms",
+    "modified": 1756912272000,
+    "numViews": 958,
+    "owner": "David.Cook_EPAEXT",
+    "packageVersion": 1,
+    "serviceUrl": "https://utility.arcgis.com/usrsvcs/servers/d50d74d635d6467faf23dd8f048c7e3d/rest/services/R6HOU_ER1041/HOU_ER1041_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

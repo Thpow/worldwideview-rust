@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/zAmy2uQQIuJsmD8h/arcgis/rest/services/Air_quality_sensor_density/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Max daily NO2 concentration (\u03bcm/m\u00b3) (24/07/2019)' from 'Air quality sensor density'. Density of Urban Observatory sensors measuring NO2 in Newcastle",
+  "format": "declarative",
+  "id": "arcgis.8c85663eca27.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Air quality sensor density",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8c85663eca274e5d85187413df514d80",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8c85663eca274e5d85187413df514d80",
+    "layerName": "Max daily NO2 concentration (\u03bcm/m\u00b3) (24/07/2019)",
+    "license": "see upstream item/service terms",
+    "modified": 1585561202000,
+    "numViews": 1201,
+    "owner": "A.Zaforemska2_ncluni",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/zAmy2uQQIuJsmD8h/arcgis/rest/services/Air_quality_sensor_density/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/9PtzeAadJyclx9t7/arcgis/rest/services/Collector_Miner_Tracker/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Illegal Gold Mines' from 'Collector_Miner_Tracker'. An Arc Collector map to track the activity and extent of illegal goldminning activities in Madre de Dios.",
+  "format": "declarative",
+  "id": "arcgis.1796adef50ef.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Collector Miner Tracker \u2014 Illegal Gold Mines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1796adef50ef4e26a57dc3c8f5db29b9",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1796adef50ef4e26a57dc3c8f5db29b9",
+    "layerName": "Illegal Gold Mines",
+    "license": "see upstream item/service terms",
+    "modified": 1494443239000,
+    "numViews": 3104,
+    "owner": "PatChampagneAGIS_AGOL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/9PtzeAadJyclx9t7/arcgis/rest/services/Collector_Miner_Tracker/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

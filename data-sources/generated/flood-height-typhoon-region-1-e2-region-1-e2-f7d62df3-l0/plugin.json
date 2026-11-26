@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/bL1WyMoaiBW4etad/arcgis/rest/services/REGION_1_E2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'REGION_1_E2' from 'Flood Height Typhoon REGION_1_E2'.",
+  "format": "declarative",
+  "id": "arcgis.f7d62df366c7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Flood Height Typhoon Region 1 E2",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f7d62df366c74e0fa5d7d56500969ac0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f7d62df366c74e0fa5d7d56500969ac0",
+    "layerName": "REGION_1_E2",
+    "license": "see upstream item/service terms",
+    "modified": 1684780954000,
+    "numViews": 1229,
+    "owner": "jschmidt_conservation",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/bL1WyMoaiBW4etad/arcgis/rest/services/REGION_1_E2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

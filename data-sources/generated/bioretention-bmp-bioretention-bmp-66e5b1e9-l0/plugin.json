@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/DLryYCwhA8W7Jq7Q/arcgis/rest/services/Bioretention_BMP_Final/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bioretention BMP' from 'Bioretention BMP'. Bioretention areas are generally engineered shallow landscape depressions with a designed soils mix and plants adapted to the local climate and soil moisture conditions that receive stormwater from a contributing area.",
+  "format": "declarative",
+  "id": "arcgis.66e5b1e94114.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Bioretention BMP",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "66e5b1e9411441da8768d3b4f2c27203",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=66e5b1e9411441da8768d3b4f2c27203",
+    "layerName": "Bioretention BMP",
+    "license": "see upstream item/service terms",
+    "modified": 1573659716000,
+    "numViews": 3835,
+    "owner": "gissupport_seatac",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/DLryYCwhA8W7Jq7Q/arcgis/rest/services/Bioretention_BMP_Final/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

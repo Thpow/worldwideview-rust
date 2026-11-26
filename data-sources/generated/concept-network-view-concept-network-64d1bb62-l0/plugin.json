@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/mx8i7VDZAW3B3HQ6/arcgis/rest/services/concept_network_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'concept network' from 'concept_network_view'. Working design for a buoy array in and around the Southern New England Wind Energy Area",
+  "format": "declarative",
+  "id": "arcgis.64d1bb62fd23.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "concept network view \u2014 concept network",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "64d1bb62fd234afea22e7ff0c494659b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=64d1bb62fd234afea22e7ff0c494659b",
+    "layerName": "concept network",
+    "license": "see upstream item/service terms",
+    "modified": 1674151307000,
+    "numViews": 2087,
+    "owner": "katybland",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/mx8i7VDZAW3B3HQ6/arcgis/rest/services/concept_network_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

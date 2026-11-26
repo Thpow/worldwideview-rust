@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/7DRakJXKPEhwv0fM/arcgis/rest/services/Drought_in_the_Hill_Country/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Drought_HC' from 'Drought in the Hill Country'. Drought of the HC using drought monitor data, last updated on June 24th 2024.",
+  "format": "declarative",
+  "id": "arcgis.9f6f766d565b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Drought in the Hill Country \u2014 Drought HC",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9f6f766d565b4c71b8fecabf617c26fa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9f6f766d565b4c71b8fecabf617c26fa",
+    "layerName": "Drought_HC",
+    "license": "see upstream item/service terms",
+    "modified": 1719945830000,
+    "numViews": 77,
+    "owner": "ae25722_ut_austin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/7DRakJXKPEhwv0fM/arcgis/rest/services/Drought_in_the_Hill_Country/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

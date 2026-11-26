@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/LWDF9ayDqmgAThOz/arcgis/rest/services/Typoon_MAWAR_Adv_16/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Typoon_MAWAR_Adv_16_polygons' from 'Typhoon MAWAR Advisory #16'.",
+  "format": "declarative",
+  "id": "arcgis.b382e31cc5d3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Typhoon MAWAR Advisory #16 \u2014 Typoon MAWAR Adv 16 polygons",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b382e31cc5d344cca26bf0b894085f01",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b382e31cc5d344cca26bf0b894085f01",
+    "layerName": "Typoon_MAWAR_Adv_16_polygons",
+    "license": "see upstream item/service terms",
+    "modified": 1684877502000,
+    "numViews": 1222,
+    "owner": "markinc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/LWDF9ayDqmgAThOz/arcgis/rest/services/Typoon_MAWAR_Adv_16/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

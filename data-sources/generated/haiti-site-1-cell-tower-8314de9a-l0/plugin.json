@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/hlhK8HVEWqc6g1qX/arcgis/rest/services/HAITI_SITE_1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'cell_tower' from 'HAITI SITE 1'. This analysis is tailored to the site specifically within the areas captured by the drone survey. The study focuses on determining critical watershed areas and the general topography, supporting both ecological functions and human activities. Effective stormwater and surface runoff management require a detailed understanding of the area's hydrologi",
+  "format": "declarative",
+  "id": "arcgis.8314de9ae8ee.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "HAITI SITE 1 \u2014 cell tower",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8314de9ae8ee4aa09f258509c2a9b2a9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8314de9ae8ee4aa09f258509c2a9b2a9",
+    "layerName": "cell_tower",
+    "license": "see upstream item/service terms",
+    "modified": 1721388548000,
+    "numViews": 3752,
+    "owner": "dennisplanate",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/hlhK8HVEWqc6g1qX/arcgis/rest/services/HAITI_SITE_1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

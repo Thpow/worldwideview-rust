@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ynrhvxkMnilzBRVg/arcgis/rest/services/AvalanchesEiger/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Avalanche_lines' from 'AvalanchesEiger'. Avalanches around the Eiger",
+  "format": "declarative",
+  "id": "arcgis.4913a4286fe4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Avalanches Eiger \u2014 Avalanche lines",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4913a4286fe446ea9e4047c3def83e7e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4913a4286fe446ea9e4047c3def83e7e",
+    "layerName": "Avalanche_lines",
+    "license": "see upstream item/service terms",
+    "modified": 1389892297000,
+    "numViews": 2631,
+    "owner": "CityEngine",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ynrhvxkMnilzBRVg/arcgis/rest/services/AvalanchesEiger/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

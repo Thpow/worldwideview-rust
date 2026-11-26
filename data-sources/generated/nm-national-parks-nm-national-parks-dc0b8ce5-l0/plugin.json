@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/XBhYkoXKJCRHbe7M/arcgis/rest/services/NMNationalParks_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NM_National_Parks' from 'NM National Parks'. Service wide boundary set for display and general analysis purposes.",
+  "format": "declarative",
+  "id": "arcgis.dc0b8ce5aa42.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NM National Parks",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dc0b8ce5aa424defb8d33e86283b133f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dc0b8ce5aa424defb8d33e86283b133f",
+    "layerName": "NM_National_Parks",
+    "license": "see upstream item/service terms",
+    "modified": 1764626340000,
+    "numViews": 3882,
+    "owner": "jav46_dukeuniv",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/XBhYkoXKJCRHbe7M/arcgis/rest/services/NMNationalParks_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

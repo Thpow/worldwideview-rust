@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/cuQhNeNcUrgLmYGD/arcgis/rest/services/Mali_Refugee_Camps/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Mali_Refugee_Camps' from 'Refugee Camps'.  This feature class depicts Refugees/IDPs in the Republic of Mali.",
+  "format": "declarative",
+  "id": "arcgis.43e6fe7b25ea.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Mali Refugee Camps",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "43e6fe7b25ea4c9083c12c6c5f7f3a8b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=43e6fe7b25ea4c9083c12c6c5f7f3a8b",
+    "layerName": "Mali_Refugee_Camps",
+    "license": "see upstream item/service terms",
+    "modified": 1741730733000,
+    "numViews": 3940,
+    "owner": "ian_wma",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/cuQhNeNcUrgLmYGD/arcgis/rest/services/Mali_Refugee_Camps/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

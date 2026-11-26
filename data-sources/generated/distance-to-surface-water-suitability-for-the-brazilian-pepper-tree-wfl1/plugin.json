@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/dDLFlG1wUG0M1opa/arcgis/rest/services/Distance_to_Surface_Water_suitability_for_the_Brazilian_Pepper_Tree_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BrizilianPepperTree Duval' from 'Distance to Surface Water suitability for the Brazilian Pepper Tree_WFL1'. The distance from surface water illustrates the spatial relationship between the Brazilian pepper tree occurrences and the proximity to rivers, creeks, and other surface water features in Duval County. Areas closer to the water bodies show a higher potential suitability, which reflects the species preference for moist environments. Observed Brazili",
+  "format": "declarative",
+  "id": "arcgis.70cc36ec88d0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Distance to Surface Water suitability for the Brazilian Pepper Tree \u2014 Brizilian Pepper Tree",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "70cc36ec88d04a1189681f3192eba52c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=70cc36ec88d04a1189681f3192eba52c",
+    "layerName": "BrizilianPepperTree Duval",
+    "license": "see upstream item/service terms",
+    "modified": 1775219182000,
+    "numViews": 102,
+    "owner": "vkorich_jugis1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/dDLFlG1wUG0M1opa/arcgis/rest/services/Distance_to_Surface_Water_suitability_for_the_Brazilian_Pepper_Tree_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

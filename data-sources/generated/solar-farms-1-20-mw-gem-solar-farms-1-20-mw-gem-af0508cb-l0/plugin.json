@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/KEJFEeCQ37QxbF3V/arcgis/rest/services/Solar_1_20_GEM_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Solar farms 1-20 MW GEM' from ' Solar farms 1-20 MW GEM'.",
+  "format": "declarative",
+  "id": "arcgis.af0508cb619f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Solar farms 1-20 MW GEM",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "af0508cb619f4c64ba5dbe90713b4e1e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=af0508cb619f4c64ba5dbe90713b4e1e",
+    "layerName": "Solar farms 1-20 MW GEM",
+    "license": "see upstream item/service terms",
+    "modified": 1744304190000,
+    "numViews": 330,
+    "owner": "GDCURE2",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/KEJFEeCQ37QxbF3V/arcgis/rest/services/Solar_1_20_GEM_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/943LBv9FP414WfDO/arcgis/rest/services/Wind_Farms_County_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wind_Farms_County_Data' from 'Wind Turbine Data per County'. This dataset is based on the United States Wind Turbine Database (USWTDB) data for Michigan.",
+  "format": "declarative",
+  "id": "arcgis.6fbf7cadd41e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Wind Turbine Data per County \u2014 Wind Farms County Data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6fbf7cadd41e42fc97ce03c38f052de7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6fbf7cadd41e42fc97ce03c38f052de7",
+    "layerName": "Wind_Farms_County_Data",
+    "license": "see upstream item/service terms",
+    "modified": 1738593347000,
+    "numViews": 3539,
+    "owner": "powellm14@michigan.gov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/943LBv9FP414WfDO/arcgis/rest/services/Wind_Farms_County_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

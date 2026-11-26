@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/6Miy5NqQWjMYTGFY/arcgis/rest/services/CWF_FireHistory_b5cf2e15/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Lightning Fires (acres)' from 'CWF_FireHistory_b5cf2e15'. Clackamas River, wildfire, Portland, watershed risk",
+  "format": "declarative",
+  "id": "arcgis.404215d5aadc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "CWF FireHistory b5cf2e15 \u2014 Lightning Fires (acres)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "404215d5aadc4c40a39f3ef1a3d35dae",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=404215d5aadc4c40a39f3ef1a3d35dae",
+    "layerName": "Lightning Fires (acres)",
+    "license": "see upstream item/service terms",
+    "modified": 1552688461000,
+    "numViews": 558,
+    "owner": "mcevoy2_pdxedu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/6Miy5NqQWjMYTGFY/arcgis/rest/services/CWF_FireHistory_b5cf2e15/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

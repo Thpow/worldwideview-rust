@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/q5DTBtIqgaEcBe1j/arcgis/rest/services/QA_WGS84_WebMercator_Wildfire_SystemHardening/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SH_POINT' from 'QA_WGS84_WebMercator_Wildfire_SystemHardening'. Includes strengthening the electric system with stronger poles, covered power lines and targeted undergrounding of electric lines to further reduce wildfire risks and better withstand severe weather.",
+  "format": "declarative",
+  "id": "arcgis.5d40396d00ec.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-multipoint"
+  ],
+  "name": "QA WGS84 WebMercator Wildfire System Hardening \u2014 SH POINT",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5d40396d00ec4a939c9778500dc1c420",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5d40396d00ec4a939c9778500dc1c420",
+    "layerName": "SH_POINT",
+    "license": "see upstream item/service terms",
+    "modified": 1790696757000,
+    "numViews": 943,
+    "owner": "PSPSVizMapPublisher_QA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/q5DTBtIqgaEcBe1j/arcgis/rest/services/QA_WGS84_WebMercator_Wildfire_SystemHardening/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

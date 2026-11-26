@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/cGI8zn9Oo7U9dF6z/arcgis/rest/services/VA_ConservationEasements_5mi_RF_20211101/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'VA_ConservationEasements_5mi_RF_20211101' from 'VA_ConservationEasements_5mi_RF_20211101'. This layer, Conservation Easements w/in 5 mi, displays the boundaries for lands placed under a state-recognized conservation easement program that lie within five miles of the Rocky Forge Wind project. This data was downloaded from the Department of Conservation and Recreation. website.",
+  "format": "declarative",
+  "id": "arcgis.123bdc80bc43.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "VA Conservation Easements 5mi RF 20211101",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "123bdc80bc434d3dae7fc01f2e4c7e44",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=123bdc80bc434d3dae7fc01f2e4c7e44",
+    "layerName": "VA_ConservationEasements_5mi_RF_20211101",
+    "license": "see upstream item/service terms",
+    "modified": 1695842661000,
+    "numViews": 3710,
+    "owner": "DPMC_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/cGI8zn9Oo7U9dF6z/arcgis/rest/services/VA_ConservationEasements_5mi_RF_20211101/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

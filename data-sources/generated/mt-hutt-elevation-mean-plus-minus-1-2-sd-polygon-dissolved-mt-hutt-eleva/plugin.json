@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/NIkwK16KnqB4PR1J/arcgis/rest/services/Mt_Hutt_Elevation_mean_plus_minus_1_2_SD_polygon_dissolved/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Mt Hutt Elevation mean plus minus 1/2 SD polygon dissolved' from 'Mt Hutt Elevation mean plus minus 1_2 SD polygon dissolved'. Elevation analysis v2. Here a range of elevation values representing the mean , +/- 1/2 standard deviation from distribution of incidents analyzed by MSC for each region.",
+  "format": "declarative",
+  "id": "arcgis.a2b0a086845e.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Mt Hutt Elevation mean plus minus 1 2 SD polygon dissolved",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a2b0a086845e4b008ae81acb9807bd57",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a2b0a086845e4b008ae81acb9807bd57",
+    "layerName": "Mt Hutt Elevation mean plus minus 1/2 SD polygon dissolved",
+    "license": "see upstream item/service terms",
+    "modified": 1597378118000,
+    "numViews": 1240,
+    "owner": "aubrey.miller_otago",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/NIkwK16KnqB4PR1J/arcgis/rest/services/Mt_Hutt_Elevation_mean_plus_minus_1_2_SD_polygon_dissolved/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

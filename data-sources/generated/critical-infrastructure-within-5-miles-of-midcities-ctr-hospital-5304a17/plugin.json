@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/7xji3LyqWBR1PC5j/arcgis/rest/services/App_Midcities_CII_5Mile/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hospital' from 'Critical Infrastructure within 5 miles of Midcities Ctr'. Critical Infrastructure within 5 miles of Midcities Ctr",
+  "format": "declarative",
+  "id": "arcgis.5304a179550f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Critical Infrastructure within 5 miles of Midcities Ctr \u2014 Hospital",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5304a179550f416da8e30e29d0316ab8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5304a179550f416da8e30e29d0316ab8",
+    "layerName": "Hospital",
+    "license": "see upstream item/service terms",
+    "modified": 1466456112000,
+    "numViews": 4117,
+    "owner": "focususa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/7xji3LyqWBR1PC5j/arcgis/rest/services/App_Midcities_CII_5Mile/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

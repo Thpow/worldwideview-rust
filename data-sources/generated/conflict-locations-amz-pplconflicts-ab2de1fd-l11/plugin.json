@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/sROlVM0rATIYgC6a/arcgis/rest/services/Conflict_Locations/FeatureServer/11/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AMZ_PPLCONFLICTS' from 'Conflict Locations'. Map of conflict and violence events recorded by ACLED, including protests, clashes, and attacks across different regions.",
+  "format": "declarative",
+  "id": "arcgis.ab2de1fd2518.l11",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Conflict Locations \u2014 AMZ Pplconflicts",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ab2de1fd2518438f9db477ed0ebd3570",
+    "arcgisLayerId": 11,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ab2de1fd2518438f9db477ed0ebd3570",
+    "layerName": "AMZ_PPLCONFLICTS",
+    "license": "see upstream item/service terms",
+    "modified": 1741251696000,
+    "numViews": 2796,
+    "owner": "JULIENC@iadb.org_IDB_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/sROlVM0rATIYgC6a/arcgis/rest/services/Conflict_Locations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

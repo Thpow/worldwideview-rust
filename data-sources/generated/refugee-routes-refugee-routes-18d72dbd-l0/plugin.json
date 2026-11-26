@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://servicesdev1.arcgis.com/4dUZrgeYblcQBSvX/arcgis/rest/services/Refugee_Routes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Refugee_Routes' from 'Refugee Routes'.",
+  "format": "declarative",
+  "id": "arcgis.18d72dbd1163.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Refugee Routes",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "18d72dbd11634c8687f453b9ba20592d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=18d72dbd11634c8687f453b9ba20592d",
+    "layerName": "Refugee_Routes",
+    "license": "see upstream item/service terms",
+    "modified": 1643124904000,
+    "numViews": 3250,
+    "owner": "nilaskhi_wma",
+    "packageVersion": 1,
+    "serviceUrl": "https://servicesdev1.arcgis.com/4dUZrgeYblcQBSvX/arcgis/rest/services/Refugee_Routes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

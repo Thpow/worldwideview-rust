@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/EgeowfyanQ4YSOYg/arcgis/rest/services/Active_TFRs_(Live)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TFRs_Source_polygons' from 'Active TFRs (Live)'.",
+  "format": "declarative",
+  "id": "arcgis.1474daf73421.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Active TFRs (Live) \u2014 TFRs Source polygons",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1474daf73421456f9858f4b89c29bc32",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1474daf73421456f9858f4b89c29bc32",
+    "layerName": "TFRs_Source_polygons",
+    "license": "see upstream item/service terms",
+    "modified": 1794759476000,
+    "numViews": 1263,
+    "owner": "mc_UrbanSky",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/EgeowfyanQ4YSOYg/arcgis/rest/services/Active_TFRs_(Live)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

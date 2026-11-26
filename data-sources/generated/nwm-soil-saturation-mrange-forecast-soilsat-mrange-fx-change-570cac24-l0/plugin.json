@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/TJruJkDTg7aeRw3Z/arcgis/rest/services/NWM_Soil_Saturation_mrange_forecast/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'soilsat_mrange_fx_change' from 'NWM Soil Saturation mrange forecast'. NWM forecast of soil saturation ",
+  "format": "declarative",
+  "id": "arcgis.570cac24d587.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NWM Soil Saturation mrange forecast \u2014 soilsat mrange fx change",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "570cac24d5874ba0ba64d0bc5a733bb4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=570cac24d5874ba0ba64d0bc5a733bb4",
+    "layerName": "soilsat_mrange_fx_change",
+    "license": "see upstream item/service terms",
+    "modified": 1550087961000,
+    "numViews": 44,
+    "owner": "rspies",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/TJruJkDTg7aeRw3Z/arcgis/rest/services/NWM_Soil_Saturation_mrange_forecast/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/44C95LOqZjbh8Row/arcgis/rest/services/Arizona_Lightning_Strikes___1993_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Lightning Strikes - 1993' from 'Arizona Lightning Strikes _ 1993_WFL1'. Lightning strikes recorded in Arizona for the year 1993.",
+  "format": "declarative",
+  "id": "arcgis.27944f510b5a.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Arizona Lightning Strikes 1993",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "27944f510b5a48ef9d187b9b7d80ac63",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=27944f510b5a48ef9d187b9b7d80ac63",
+    "layerName": "Lightning Strikes - 1993",
+    "license": "see upstream item/service terms",
+    "modified": 1714528768000,
+    "numViews": 436,
+    "owner": "Maura.Forde@du.edu_dugis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/44C95LOqZjbh8Row/arcgis/rest/services/Arizona_Lightning_Strikes___1993_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

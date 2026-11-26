@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/7Csm4eKNP8xsiEc1/arcgis/rest/services/SDOH/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Social Determinants of Health' from 'Clarkston Refugee SDOH Service Providers'. Feature layer showing service providers in the social determinants of health space whose services are focused on the Clarkston refugee community. ",
+  "format": "declarative",
+  "id": "arcgis.82719a393750.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Clarkston Refugee SDOH Service Providers \u2014 Social Determinants of Health",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "82719a393750413cbcb4b38fd5e33f90",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=82719a393750413cbcb4b38fd5e33f90",
+    "layerName": "Social Determinants of Health",
+    "license": "see upstream item/service terms",
+    "modified": 1690286755000,
+    "numViews": 3690,
+    "owner": "ddai_GSU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/7Csm4eKNP8xsiEc1/arcgis/rest/services/SDOH/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

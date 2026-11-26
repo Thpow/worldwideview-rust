@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Drought_Months_Nationwide_SSP585_2040_2059/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Drought_1_1_09_Quintiles' from 'Drought Months Nationwide SSP585 2040-2059'. This SEGS content item depicts the count of months within the assessment period having a Standardized Precipitation-Evapotranspiration Index (SPEI) within the drought range (as defined by the U.S. Drought Monitor as less than -0.8), where the SPEI are calculated at the 6-month (SPEI-6) time scale, for all Block Groups in the continental U.S. These ",
+  "format": "declarative",
+  "id": "arcgis.b9ce60adcc7c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Drought 1 1 09 Quintiles (2afc85)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b9ce60adcc7c4f198264305d60473671",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b9ce60adcc7c4f198264305d60473671",
+    "layerName": "Drought_1_1_09_Quintiles",
+    "license": "see upstream item/service terms",
+    "modified": 1772040020000,
+    "numViews": 1138,
+    "owner": "EPA_GEO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Drought_Months_Nationwide_SSP585_2040_2059/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

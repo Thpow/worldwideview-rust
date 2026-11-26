@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/89ur7pRPzrA8NWtj/arcgis/rest/services/GB_Offshore_Wind_Farm_Map_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GB_OffshoreWF_Planned2025' from 'GB Offshore Wind Farm Map_WFL1'. This map consists of offshore wind farms location for operational and planned projects for GB region",
+  "format": "declarative",
+  "id": "arcgis.d2b5580b8921.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "GB Offshore Wind Farm Map \u2014 GB OffshoreWF Planned2025",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d2b5580b89214dca86a05cb3c8392696",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d2b5580b89214dca86a05cb3c8392696",
+    "layerName": "GB_OffshoreWF_Planned2025",
+    "license": "see upstream item/service terms",
+    "modified": 1764334110000,
+    "numViews": 3901,
+    "owner": "Varun.Kumar1_NESO_UK",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/89ur7pRPzrA8NWtj/arcgis/rest/services/GB_Offshore_Wind_Farm_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

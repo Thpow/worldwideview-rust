@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/High_gauge_rivers_with_identifiable_flooding/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'JuneRivers_v3' from 'High gauge rivers with identifiable flooding'. This dataset uses the geometry from the EA's statutory main river dataset, with rivers chosen based on whether they recorded notably high river gauge levels during Storm Babet or Storm Henk. If there was a notably high gauge level in one of the counties chosen by policy teams, then that river is considered to have been notably high throughout that ",
+  "format": "declarative",
+  "id": "arcgis.3e51804a90b2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "High gauge rivers with identifiable flooding \u2014 JuneRivers",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3e51804a90b24baa99b7268559f039b1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3e51804a90b24baa99b7268559f039b1",
+    "layerName": "JuneRivers_v3",
+    "license": "see upstream item/service terms",
+    "modified": 1720436304000,
+    "numViews": 143,
+    "owner": "GI_Tech_RPA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/High_gauge_rivers_with_identifiable_flooding/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

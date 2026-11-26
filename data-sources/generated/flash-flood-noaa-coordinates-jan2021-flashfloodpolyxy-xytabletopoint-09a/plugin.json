@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/x7DNZL1YqNQVNykA/arcgis/rest/services/Flash_Flood_NOAA_Coordinates_Jan2021/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FlashFloodPolyXY_XYTableToPoint' from 'Flash Flood NOAA Coordinates Jan2021'. Approximate designated Flash Flood boundary based on rough XY data from NOAA",
+  "format": "declarative",
+  "id": "arcgis.09aa896c3737.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Flash Flood NOAA Coordinates Jan2021 \u2014 Flash Flood Poly XY XY Table To Point",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "09aa896c37374de2961c3e2cb0ebe023",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=09aa896c37374de2961c3e2cb0ebe023",
+    "layerName": "FlashFloodPolyXY_XYTableToPoint",
+    "license": "see upstream item/service terms",
+    "modified": 1610582917000,
+    "numViews": 210,
+    "owner": "waynec@co.multnomah.or.us_multco",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/x7DNZL1YqNQVNykA/arcgis/rest/services/Flash_Flood_NOAA_Coordinates_Jan2021/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

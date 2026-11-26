@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/rcyn3etcC76SBMuK/arcgis/rest/services/Prueba_de_Puntos/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Aggregated Polygons' from 'Prueba_de_Puntos'. Capa de entidades generada de Agregar puntos",
+  "format": "declarative",
+  "id": "arcgis.fee579ba4ba6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Prueba de Puntos \u2014 Aggregated Polygons",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fee579ba4ba645b9b40267aac4636e81",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fee579ba4ba645b9b40267aac4636e81",
+    "layerName": "Aggregated Polygons",
+    "license": "see upstream item/service terms",
+    "modified": 1713482044000,
+    "numViews": 94,
+    "owner": "gisacofop",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/rcyn3etcC76SBMuK/arcgis/rest/services/Prueba_de_Puntos/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

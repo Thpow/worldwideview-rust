@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/mSbxZmIPxdRw2Apc/arcgis/rest/services/Climbing_Leader_Lines_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Climbing_Leader_Lines_lines' from 'Climbing_Leader_Lines view'. Lines between climbing locations in the US and the nearest National Weather Service weather station",
+  "format": "declarative",
+  "id": "arcgis.a15f72201bb1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Climbing Leader Lines view \u2014 Climbing Leader Lines lines",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a15f72201bb144db8e8152888673c832",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a15f72201bb144db8e8152888673c832",
+    "layerName": "Climbing_Leader_Lines_lines",
+    "license": "see upstream item/service terms",
+    "modified": 1769566377000,
+    "numViews": 2985,
+    "owner": "jrsinton2016",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/mSbxZmIPxdRw2Apc/arcgis/rest/services/Climbing_Leader_Lines_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

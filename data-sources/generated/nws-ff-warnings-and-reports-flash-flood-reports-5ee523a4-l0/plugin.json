@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/2exN3kG1f2h7coIQ/arcgis/rest/services/NWS_FF_Warnings_and_Reports/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flash Flood Reports' from 'NWS FF Warnings and Reports'. National Weather Service flash flood warnings and reports for the monsoon months (June to September) from 2021 to 2025",
+  "format": "declarative",
+  "id": "arcgis.5ee523a4293b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "NWS FF Warnings and Reports \u2014 Flash Flood Reports",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5ee523a4293b4de796163d2007200021",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5ee523a4293b4de796163d2007200021",
+    "layerName": "Flash Flood Reports",
+    "license": "see upstream item/service terms",
+    "modified": 1786122996000,
+    "numViews": 259,
+    "owner": "u1427237@utah.edu_UofU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/2exN3kG1f2h7coIQ/arcgis/rest/services/NWS_FF_Warnings_and_Reports/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

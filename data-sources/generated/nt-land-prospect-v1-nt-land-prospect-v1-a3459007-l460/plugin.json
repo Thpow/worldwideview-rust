@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/s047i49VH0D2nqIM/arcgis/rest/services/NT_Land_Prospect_V1/FeatureServer/460/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NT_Land_Prospect_V1' from 'NT_Land_Prospect_V1'. These parcels are suitable for a solar farm and BESS project.",
+  "format": "declarative",
+  "id": "arcgis.a3459007bb0e.l460",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "NT Land Prospect",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a3459007bb0e41f8a89e4907de7528b3",
+    "arcgisLayerId": 460,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a3459007bb0e41f8a89e4907de7528b3",
+    "layerName": "NT_Land_Prospect_V1",
+    "license": "see upstream item/service terms",
+    "modified": 1722815953000,
+    "numViews": 400,
+    "owner": "mike@enhar.com.au",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/s047i49VH0D2nqIM/arcgis/rest/services/NT_Land_Prospect_V1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

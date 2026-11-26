@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/EgeowfyanQ4YSOYg/arcgis/rest/services/Airspace_Boundaries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Airspace_Boundary-polygon' from 'Airspace_Boundaries'.",
+  "format": "declarative",
+  "id": "arcgis.548480a8a345.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Airspace Boundaries \u2014 Airspace Boundary-polygon",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "548480a8a34545649e61d363bb0960f1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=548480a8a34545649e61d363bb0960f1",
+    "layerName": "Airspace_Boundary-polygon",
+    "license": "see upstream item/service terms",
+    "modified": 1783606758000,
+    "numViews": 3809,
+    "owner": "mc_UrbanSky",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/EgeowfyanQ4YSOYg/arcgis/rest/services/Airspace_Boundaries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

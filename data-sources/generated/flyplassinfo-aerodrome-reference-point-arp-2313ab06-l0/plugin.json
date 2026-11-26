@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/WCiVfG6duh6vR43N/arcgis/rest/services/FlyplassInfo/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Aerodrome Reference Point (ARP)' from 'FlyplassInfo'. Eksport og publisering av flyplassinfodata til ATOC-E applikasjon (20.09.2026 20:44)",
+  "format": "declarative",
+  "id": "arcgis.2313ab0656e1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Flyplass Info \u2014 Aerodrome Reference Point (ARP)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2313ab0656e14d148f2246402ad78726",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2313ab0656e14d148f2246402ad78726",
+    "layerName": "Aerodrome Reference Point (ARP)",
+    "license": "see upstream item/service terms",
+    "modified": 1789929938000,
+    "numViews": 423,
+    "owner": "ATOCE_rutiner_Avinor",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/WCiVfG6duh6vR43N/arcgis/rest/services/FlyplassInfo/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

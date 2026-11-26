@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/JOypWeOZPtHhJu3m/arcgis/rest/services/TropicalDemo/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ObservedPoints' from 'TropicalDemo'. This is a demo map service depicting WDT's aggregation of National Hurricane Center and Joint Typhoon Warning Center tropical storm forecasts.",
+  "format": "declarative",
+  "id": "arcgis.ef5bff2132c5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Tropical Demo \u2014 Observed Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ef5bff2132c54d09983f2b7475a69eb6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ef5bff2132c54d09983f2b7475a69eb6",
+    "layerName": "ObservedPoints",
+    "license": "see upstream item/service terms",
+    "modified": 1516659809000,
+    "numViews": 951,
+    "owner": "mgaffner_WDT",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/JOypWeOZPtHhJu3m/arcgis/rest/services/TropicalDemo/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

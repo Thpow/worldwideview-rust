@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/7CPYy0u5Z9IAJ2OG/arcgis/rest/services/Suitable_Locations_for_Solar_Farms/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Suitable_Locations_for_Solar_Farms' from 'Suitable Locations for Solar Farms '. Feature layer generated from Dissolve Boundaries",
+  "format": "declarative",
+  "id": "arcgis.2a96ae228b9b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Suitable Locations for Solar Farms",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2a96ae228b9b4da9a859778e871765cc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2a96ae228b9b4da9a859778e871765cc",
+    "layerName": "Suitable_Locations_for_Solar_Farms",
+    "license": "see upstream item/service terms",
+    "modified": 1589080859000,
+    "numViews": 1297,
+    "owner": "lcvo@wm.edu_wm_gis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/7CPYy0u5Z9IAJ2OG/arcgis/rest/services/Suitable_Locations_for_Solar_Farms/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

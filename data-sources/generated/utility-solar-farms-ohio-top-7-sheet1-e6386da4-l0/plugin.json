@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Kky1VmxJleu73HxO/arcgis/rest/services/_Utility_Solar_Farms_Ohio_Top_7/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sheet1' from ' Utility Solar Farms Ohio Top 7'. The 7 highest producing solar farms in Ohio are plotted on this feature layer.",
+  "format": "declarative",
+  "id": "arcgis.e6386da44bf3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Utility Solar Farms Ohio Top 7 \u2014 Sheet1",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e6386da44bf34a7781b02f3b2f2dcbe3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e6386da44bf34a7781b02f3b2f2dcbe3",
+    "layerName": "Sheet1",
+    "license": "see upstream item/service terms",
+    "modified": 1782169031000,
+    "numViews": 235,
+    "owner": "jboucek_ColumbusState",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Kky1VmxJleu73HxO/arcgis/rest/services/_Utility_Solar_Farms_Ohio_Top_7/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

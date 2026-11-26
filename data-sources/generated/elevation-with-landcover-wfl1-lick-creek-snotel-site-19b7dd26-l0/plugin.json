@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/9ecg2KpMLcsUv1Oh/arcgis/rest/services/elevation_with_landcover_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Lick Creek SNOTEL Site' from 'elevation_with_landcover_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.19b7dd2621e4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "elevation with landcover \u2014 Lick Creek Snotel Site",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "19b7dd2621e4414985c4c7fbfc06899c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=19b7dd2621e4414985c4c7fbfc06899c",
+    "layerName": "Lick Creek SNOTEL Site",
+    "license": "see upstream item/service terms",
+    "modified": 1777601400000,
+    "numViews": 1039,
+    "owner": "f45r241_sscmsu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/9ecg2KpMLcsUv1Oh/arcgis/rest/services/elevation_with_landcover_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

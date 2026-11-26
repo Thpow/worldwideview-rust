@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/UN4R3TyArTjDlnhb/arcgis/rest/services/ED_Data_Center_Zones20230913/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ED_Data_Center_Zones20230913' from 'ED_Data_Center_Zones20230913'. Created for the economic development department at LCRA.",
+  "format": "declarative",
+  "id": "arcgis.a655a87f8ea9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "ED Data Center Zones20230913",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a655a87f8ea943dc9f8e071c8b8ef83c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a655a87f8ea943dc9f8e071c8b8ef83c",
+    "layerName": "ED_Data_Center_Zones20230913",
+    "license": "see upstream item/service terms",
+    "modified": 1694633566000,
+    "numViews": 3653,
+    "owner": "ksimkins",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/UN4R3TyArTjDlnhb/arcgis/rest/services/ED_Data_Center_Zones20230913/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

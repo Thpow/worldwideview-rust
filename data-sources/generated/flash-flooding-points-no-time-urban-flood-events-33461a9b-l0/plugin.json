@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/hLJbHVT9ZrDIzK0I/arcgis/rest/services/Flash_Flooding_Points_No_time/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Urban_flood_events' from 'Flash_Flooding_Points_No_time'.",
+  "format": "declarative",
+  "id": "arcgis.33461a9bc2bc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Flash Flooding Points No time \u2014 Urban flood events",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "33461a9bc2bc4a11ac70b952f2ddb232",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=33461a9bc2bc4a11ac70b952f2ddb232",
+    "layerName": "Urban_flood_events",
+    "license": "see upstream item/service terms",
+    "modified": 1725920874000,
+    "numViews": 776,
+    "owner": "sren_ANGP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/hLJbHVT9ZrDIzK0I/arcgis/rest/services/Flash_Flooding_Points_No_time/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

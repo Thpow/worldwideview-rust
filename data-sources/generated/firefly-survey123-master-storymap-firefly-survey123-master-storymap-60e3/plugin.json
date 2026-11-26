@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/Firefly_Survey123_Master_StoryMap/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Firefly_Survey123_Master_StoryMap' from 'Firefly_Survey123_Master_StoryMap'. The West Virginia Division of Natural Resources conducted a citizen science project throughout 2019-2020 where they asked the public for submissions of firefly observations. This layer contains all of those submissions minus the ones with inaccurate locational information. This layer is for use in publc products as it has been stripped of sensitive",
+  "format": "declarative",
+  "id": "arcgis.60e3f5d13ea5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Firefly Survey123 Master StoryMap",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "60e3f5d13ea54306b49d06835a0a3d92",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=60e3f5d13ea54306b49d06835a0a3d92",
+    "layerName": "Firefly_Survey123_Master_StoryMap",
+    "license": "see upstream item/service terms",
+    "modified": 1622814989000,
+    "numViews": 1419,
+    "owner": "bbachman_WVDNR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/Firefly_Survey123_Master_StoryMap/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

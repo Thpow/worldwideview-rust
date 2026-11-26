@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/u11lSaIW3mPbwWsw/arcgis/rest/services/Teaching_Garden/FeatureServer/71/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Teaching Garden' from 'Teaching Garden'. The \"Teaching Garden\" is a test site and community teaching tool for native forest restoration efforts within the Kula Fire burn scar from the August 8m 2023 fire. The Kula Community Watershed Alliance (KCWA) hosts Kokua (volunteer) days to plant native species. The plants are monitored to understand how the land in this area responds. ",
+  "format": "declarative",
+  "id": "arcgis.235fe5012ba2.l71",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Teaching Garden",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "235fe5012ba24a68ad2909b4352334d0",
+    "arcgisLayerId": 71,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=235fe5012ba24a68ad2909b4352334d0",
+    "layerName": "Teaching Garden",
+    "license": "see upstream item/service terms",
+    "modified": 1762489586000,
+    "numViews": 248,
+    "owner": "kcwa_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/u11lSaIW3mPbwWsw/arcgis/rest/services/Teaching_Garden/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

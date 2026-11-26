@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/s047i49VH0D2nqIM/arcgis/rest/services/NSW_Vortex_Wind_Resource/FeatureServer/382/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NSW_Vortex_Wind_Resource_150m' from 'NSW_Vortex_Wind_Resource'. The Vortex wind resource assessment at 150 meters uses advanced modeling to provide accurate data on wind conditions, aiding in optimal site selection, energy yield estimation, and turbine placement for wind farms.",
+  "format": "declarative",
+  "id": "arcgis.5e19d8d62205.l382",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "NSW Vortex Wind Resource \u2014 NSW Vortex Wind Resource 150m",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5e19d8d622054721a736963c0cdcf35b",
+    "arcgisLayerId": 382,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5e19d8d622054721a736963c0cdcf35b",
+    "layerName": "NSW_Vortex_Wind_Resource_150m",
+    "license": "see upstream item/service terms",
+    "modified": 1721369568000,
+    "numViews": 2799,
+    "owner": "mike@enhar.com.au",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/s047i49VH0D2nqIM/arcgis/rest/services/NSW_Vortex_Wind_Resource/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

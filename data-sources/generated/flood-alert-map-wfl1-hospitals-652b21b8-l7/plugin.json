@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/M68M8H7oABBFs1Pf/arcgis/rest/services/Flood_Alert_Map_WFL1/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hospitals' from 'Flood Alert Map_WFL1'. This web map shows live stream gauges, emergency shelters and hospitals for flood. ",
+  "format": "declarative",
+  "id": "arcgis.652b21b847a1.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Flood Alert Map \u2014 Hospitals",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "652b21b847a14ab9b2218f4949d50fe9",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=652b21b847a14ab9b2218f4949d50fe9",
+    "layerName": "Hospitals",
+    "license": "see upstream item/service terms",
+    "modified": 1753381952000,
+    "numViews": 1108,
+    "owner": "rxf16_TxSt",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/M68M8H7oABBFs1Pf/arcgis/rest/services/Flood_Alert_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

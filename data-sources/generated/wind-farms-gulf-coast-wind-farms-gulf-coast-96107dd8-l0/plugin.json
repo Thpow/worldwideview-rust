@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/23ME0pBFkTCQepBT/arcgis/rest/services/Wind_Farms_Gulf_Coast/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wind_Farms_Gulf_Coast' from 'Wind_Farms_Gulf_Coast'.",
+  "format": "declarative",
+  "id": "arcgis.96107dd8b369.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Wind Farms Gulf Coast",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "96107dd8b36942dc85b04129e7b87ec4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=96107dd8b36942dc85b04129e7b87ec4",
+    "layerName": "Wind_Farms_Gulf_Coast",
+    "license": "see upstream item/service terms",
+    "modified": 1681415091000,
+    "numViews": 3853,
+    "owner": "jfarah_Schlumberger_PTS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/23ME0pBFkTCQepBT/arcgis/rest/services/Wind_Farms_Gulf_Coast/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/gHEKbPyUl4JoMXql/arcgis/rest/services/Western_River_Buoys/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Western River Buoys' from 'Western Rivers Buoys'. This layer represents Western River buoys. This is the source dataset from the ATONIS database that is shared with the USACE. These shared data are then used to populate and update the USACE Lateral Buoys layer.",
+  "format": "declarative",
+  "id": "arcgis.e56347ca1d28.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Western Rivers Buoys \u2014 Western River Buoys",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e56347ca1d284be498d81c6afaed789e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e56347ca1d284be498d81c6afaed789e",
+    "layerName": "Western River Buoys",
+    "license": "see upstream item/service terms",
+    "modified": 1741119086000,
+    "numViews": 2153,
+    "owner": "NNlee_SynergyGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/gHEKbPyUl4JoMXql/arcgis/rest/services/Western_River_Buoys/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

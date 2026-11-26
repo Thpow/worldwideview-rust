@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/bB9Y1bGKerz1PTl5/arcgis/rest/services/US_Electric_Grid___Solar_and_Wind_Potential_WFL1/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Power Plants (Density)' from 'US Electric Grid _ Solar and Wind Potential_WFL1'. A map of the US electric grid showing the location of power plants and transmission lines, solar irradiance in three timeframes (January, July, and annually) and wind speed at 100m height (annually).",
+  "format": "declarative",
+  "id": "arcgis.c0904bf6a682.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "US Electric Grid Solar and Wind Potential \u2014 Power Plants (Density) (MatthewD Slustl)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c0904bf6a682402cba1aef063e261b81",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c0904bf6a682402cba1aef063e261b81",
+    "layerName": "Power Plants (Density)",
+    "license": "see upstream item/service terms",
+    "modified": 1714348287000,
+    "numViews": 481,
+    "owner": "MatthewD_SLUSTL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/bB9Y1bGKerz1PTl5/arcgis/rest/services/US_Electric_Grid___Solar_and_Wind_Potential_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

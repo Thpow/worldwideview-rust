@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/CzWZ8m5FuciqBibe/arcgis/rest/services/Soil_Moisture/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Soil Moisture' from 'Soil Moisture'. Point feature class of WWTP Soil Moisture monitoring points.",
+  "format": "declarative",
+  "id": "arcgis.4fa70f9832e4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Soil Moisture (Anthony.MDC)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4fa70f9832e4422391672b48b957ed9b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4fa70f9832e4422391672b48b957ed9b",
+    "layerName": "Soil Moisture",
+    "license": "see upstream item/service terms",
+    "modified": 1712017643000,
+    "numViews": 236,
+    "owner": "Anthony.MDC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/CzWZ8m5FuciqBibe/arcgis/rest/services/Soil_Moisture/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

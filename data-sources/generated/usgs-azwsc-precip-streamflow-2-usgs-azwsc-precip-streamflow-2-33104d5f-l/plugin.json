@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/USGS_AZWSC_Precip_Streamflow_2/FeatureServer/94/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USGS_AZWSC_Precip_Streamflow_2' from 'USGS_AZWSC_Precip_Streamflow_2'. This layer represents streamflow and precipitation sensors that have been deployed specifically to help inform researchers and NPS managers on the conditions of the Bright Angel Creek watershed which was significantly impacted by the Dragon Bravo wildfire in July/August 2025.",
+  "format": "declarative",
+  "id": "arcgis.33104d5f582c.l94",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "USGS AZWSC Precip Streamflow 2",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "33104d5f582c4738b555a61d85749a61",
+    "arcgisLayerId": 94,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=33104d5f582c4738b555a61d85749a61",
+    "layerName": "USGS_AZWSC_Precip_Streamflow_2",
+    "license": "see upstream item/service terms",
+    "modified": 1768245596000,
+    "numViews": 1817,
+    "owner": "tgushue@usgs.gov_USGS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/USGS_AZWSC_Precip_Streamflow_2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

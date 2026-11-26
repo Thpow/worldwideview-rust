@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/OzJ0acGRKGkrXkJv/arcgis/rest/services/ECOP_Oak_Sample_Trees_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ECOP_Oak_Physiology' from 'ECOP Oak Sample Trees view'. As part of the Oaks on the Trailing Edge monitoring project, ECOP is monitoring 18 plots in-depth for oak physiological response to thinning treatments. At each plot, 12 oak trees are sampled including measurements of soil moisture, leaf tissue (for predawn and midday water potential and stomatal conductance), water stable isotope analysis, leaf ar",
+  "format": "declarative",
+  "id": "arcgis.b8fbb2370b9a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "ECOP Oak Sample Trees view \u2014 ECOP Oak Physiology",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b8fbb2370b9a4b3eb1432ca67ef78a20",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b8fbb2370b9a4b3eb1432ca67ef78a20",
+    "layerName": "ECOP_Oak_Physiology",
+    "license": "see upstream item/service terms",
+    "modified": 1779311611000,
+    "numViews": 32,
+    "owner": "CLT_ECOP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/OzJ0acGRKGkrXkJv/arcgis/rest/services/ECOP_Oak_Sample_Trees_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

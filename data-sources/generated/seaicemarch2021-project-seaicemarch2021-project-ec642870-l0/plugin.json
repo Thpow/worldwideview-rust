@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/EGheeB0VDT6EarZv/arcgis/rest/services/SeaIceMarch2021_Project/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SeaIceMarch2021_Project' from 'SeaIceMarch2021_Project'. Sea ice extent in March, 2021",
+  "format": "declarative",
+  "id": "arcgis.ec6428701005.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Sea Ice March2021 Project",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ec642870100540ba8c4a568ddf00de48",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ec642870100540ba8c4a568ddf00de48",
+    "layerName": "SeaIceMarch2021_Project",
+    "license": "see upstream item/service terms",
+    "modified": 1637949871000,
+    "numViews": 174,
+    "owner": "mjames21_UnityOnline",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/EGheeB0VDT6EarZv/arcgis/rest/services/SeaIceMarch2021_Project/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/MOvVToSDbOGFaHPk/arcgis/rest/services/UTILITY_INFRASTRUCTURE_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LINE DATA' from 'UTILITY INFRASTRUCTURE_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.5ca1a01acc49.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Utility Infrastructure \u2014 LINE DATA",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5ca1a01acc494061844b1a20c49fa7fa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5ca1a01acc494061844b1a20c49fa7fa",
+    "layerName": "LINE DATA",
+    "license": "see upstream item/service terms",
+    "modified": 1774472249000,
+    "numViews": 212,
+    "owner": "HertfordCountyGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/MOvVToSDbOGFaHPk/arcgis/rest/services/UTILITY_INFRASTRUCTURE_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

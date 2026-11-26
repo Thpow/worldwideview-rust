@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/vKplNKhiLfcg8PAY/arcgis/rest/services/TRW_Stakeholder_Station_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DHEC Monitoring Stations' from 'TRW_Stakeholder_Station_Map'. Service containing the location of water quality monitoring stations for Three Rivers Watershed stakeholders.",
+  "format": "declarative",
+  "id": "arcgis.1a6efebe4a2a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "TRW Stakeholder Station Map \u2014 DHEC Monitoring Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1a6efebe4a2a48cab64d412868bef2fc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1a6efebe4a2a48cab64d412868bef2fc",
+    "layerName": "DHEC Monitoring Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1515527793000,
+    "numViews": 2656,
+    "owner": "gespinosa236",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/vKplNKhiLfcg8PAY/arcgis/rest/services/TRW_Stakeholder_Station_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/iq8zYa0SRsvIFFKz/arcgis/rest/services/TNSAR_avalanche_response_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Proposed Huts' from 'TNSAR_avalanche_response_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.a340bce469c5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "TNSAR avalanche response \u2014 Proposed Huts",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a340bce469c5465bab3158b1469459fc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a340bce469c5465bab3158b1469459fc",
+    "layerName": "Proposed Huts",
+    "license": "see upstream item/service terms",
+    "modified": 1734376197000,
+    "numViews": 1646,
+    "owner": "1752138_CAL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/iq8zYa0SRsvIFFKz/arcgis/rest/services/TNSAR_avalanche_response_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

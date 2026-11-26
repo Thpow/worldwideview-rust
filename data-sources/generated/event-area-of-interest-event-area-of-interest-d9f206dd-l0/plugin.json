@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/DzCDf9ACTMZgB0Wd/arcgis/rest/services/Event_Area_of_Interest/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Event Area of Interest' from 'Event Area of Interest'. Feature layer for Seneca Technologies, AirHub Portal Stage.",
+  "format": "declarative",
+  "id": "arcgis.d9f206ddd57c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Event Area of Interest",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d9f206ddd57c4a2190d38f5eea8eb10c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d9f206ddd57c4a2190d38f5eea8eb10c",
+    "layerName": "Event Area of Interest",
+    "license": "see upstream item/service terms",
+    "modified": 1795616876000,
+    "numViews": 2210,
+    "owner": "jacob.hogue_ASL_PROD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/DzCDf9ACTMZgB0Wd/arcgis/rest/services/Event_Area_of_Interest/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

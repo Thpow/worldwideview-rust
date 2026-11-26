@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/H9DyU85EnErZGhsY/arcgis/rest/services/Snow_Plow_Routes_shp/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Snow_Plow_Routes_shp' from 'Snow Plow Routes_shp'. Developed to geocode specific address locations, build upon road classification, link to external databases within Transportation and Works Department and provide fire and safety address matching for emergency calls.",
+  "format": "declarative",
+  "id": "arcgis.34e8a21135e6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polyline"
+  ],
+  "name": "Snow Plow Routes shp",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "34e8a21135e64567a131d7afd9b005cf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=34e8a21135e64567a131d7afd9b005cf",
+    "layerName": "Snow_Plow_Routes_shp",
+    "license": "see upstream item/service terms",
+    "modified": 1635178435000,
+    "numViews": 556,
+    "owner": "mvos_Georgina",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/H9DyU85EnErZGhsY/arcgis/rest/services/Snow_Plow_Routes_shp/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

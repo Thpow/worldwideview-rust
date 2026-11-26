@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/3NvWZvRqANiCzqqd/arcgis/rest/services/Emergency_Call_Pathways/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Call_Pathway' from 'Emergency Call Pathways'. Visual representation of the pathway that an emergency call takes from the routing facility to the appropriate public safety answering point. ",
+  "format": "declarative",
+  "id": "arcgis.bd5c6fd37ab6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polyline"
+  ],
+  "name": "Emergency Call Pathways \u2014 Call Pathway",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bd5c6fd37ab6483e80dc57834807075a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bd5c6fd37ab6483e80dc57834807075a",
+    "layerName": "Call_Pathway",
+    "license": "see upstream item/service terms",
+    "modified": 1675800762000,
+    "numViews": 140,
+    "owner": "agio_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/3NvWZvRqANiCzqqd/arcgis/rest/services/Emergency_Call_Pathways/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

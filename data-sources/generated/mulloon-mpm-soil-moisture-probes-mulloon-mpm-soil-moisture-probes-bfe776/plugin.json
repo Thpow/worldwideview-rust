@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/CTvgYr8Ak23cGozH/arcgis/rest/services/Mulloon_MPM_Soil_Moisture_Probes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Mulloon_MPM_Soil_Moisture_Probes' from 'Mulloon MPM Soil Moisture Probes'. Mulloon Soil Moisture Probes - Loaded from Measurement Point Matrix",
+  "format": "declarative",
+  "id": "arcgis.bfe7769be697.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Mulloon MPM Soil Moisture Probes",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bfe7769be6974660b9f7d77977e6daa6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bfe7769be6974660b9f7d77977e6daa6",
+    "layerName": "Mulloon_MPM_Soil_Moisture_Probes",
+    "license": "see upstream item/service terms",
+    "modified": 1720363973000,
+    "numViews": 365,
+    "owner": "ChrisInskeepMI",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/CTvgYr8Ak23cGozH/arcgis/rest/services/Mulloon_MPM_Soil_Moisture_Probes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/lrXLHENgBJVACLgb/arcgis/rest/services/Neighborhood_Electric_Grid/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Electrical Structures' from 'Neighborhood_Electric_Grid'. A Set of ectricial infastructure made for a neighborhood.",
+  "format": "declarative",
+  "id": "arcgis.f970d07221a2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Neighborhood Electric Grid \u2014 Electrical Structures",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f970d07221a24b3bbe254bf1ca62f377",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f970d07221a24b3bbe254bf1ca62f377",
+    "layerName": "Electrical Structures",
+    "license": "see upstream item/service terms",
+    "modified": 1795361747000,
+    "numViews": 660,
+    "owner": "wilsok81_lcc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/lrXLHENgBJVACLgb/arcgis/rest/services/Neighborhood_Electric_Grid/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

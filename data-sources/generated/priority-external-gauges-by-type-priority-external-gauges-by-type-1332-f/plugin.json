@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/7DRakJXKPEhwv0fM/arcgis/rest/services/Priority_External_Gauges_by_Type/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Priority External Gauges by Type (1332)' from 'Priority External Gauges by Type'. External system stream gauges symbolized by gauge type (discharge, stage, lake level) for TxDOT 0-7095 Streamflow II project",
+  "format": "declarative",
+  "id": "arcgis.fd170be802f8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Priority External Gauges by Type \u2014 Priority External Gauges by Type (1332)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fd170be802f84484995e3bce41ef0cbc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fd170be802f84484995e3bce41ef0cbc",
+    "layerName": "Priority External Gauges by Type (1332)",
+    "license": "see upstream item/service terms",
+    "modified": 1623643731000,
+    "numViews": 993,
+    "owner": "dkarctur",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/7DRakJXKPEhwv0fM/arcgis/rest/services/Priority_External_Gauges_by_Type/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

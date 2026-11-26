@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/U7kxTIxKEKeXs30y/arcgis/rest/services/Radio_Astronomy_Research_Area/FeatureServer/15/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Radio Astronomy Research Area' from 'Radio Astronomy Research Area'. Identifies areas that may interfere with the dominion radio astrophysical observatory (DRAO)",
+  "format": "declarative",
+  "id": "arcgis.79f37aed4cbb.l15",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "Radio Astronomy Research Area",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "79f37aed4cbb467ea10317dc4630c332",
+    "arcgisLayerId": 15,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=79f37aed4cbb467ea10317dc4630c332",
+    "layerName": "Radio Astronomy Research Area",
+    "license": "see upstream item/service terms",
+    "modified": 1662762714000,
+    "numViews": 888,
+    "owner": "RDOS_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/U7kxTIxKEKeXs30y/arcgis/rest/services/Radio_Astronomy_Research_Area/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

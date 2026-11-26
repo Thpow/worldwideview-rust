@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/YiULsZbgRKmBtdZN/arcgis/rest/services/Thermal_Radiation_Map__WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Thermal_Hotspot_USA_C_Buffer' from 'Thermal Radiation Map _WFL1'. Interpolation and buffering of thermal hotspots in the US",
+  "format": "declarative",
+  "id": "arcgis.eaacd29c1c43.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Thermal Radiation Map \u2014 Thermal Hotspot USA C Buffer",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eaacd29c1c434bf880ea48281af2b5e6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eaacd29c1c434bf880ea48281af2b5e6",
+    "layerName": "Thermal_Hotspot_USA_C_Buffer",
+    "license": "see upstream item/service terms",
+    "modified": 1733324446000,
+    "numViews": 51,
+    "owner": "aacolwel@uvm.edu_UVM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/YiULsZbgRKmBtdZN/arcgis/rest/services/Thermal_Radiation_Map__WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

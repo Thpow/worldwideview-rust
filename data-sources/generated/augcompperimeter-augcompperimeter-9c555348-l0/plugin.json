@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/OZXihEZdJpb2sXw3/arcgis/rest/services/AugCompPerimeter/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AugCompPerimeter' from 'AugCompPerimeter'. Feature layer generated from Find Existing Locations",
+  "format": "declarative",
+  "id": "arcgis.9c555348870a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Aug Comp Perimeter",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9c555348870a4b8bb5713062195c8d05",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9c555348870a4b8bb5713062195c8d05",
+    "layerName": "AugCompPerimeter",
+    "license": "see upstream item/service terms",
+    "modified": 1601058187000,
+    "numViews": 53,
+    "owner": "CR20_skaufman",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/OZXihEZdJpb2sXw3/arcgis/rest/services/AugCompPerimeter/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

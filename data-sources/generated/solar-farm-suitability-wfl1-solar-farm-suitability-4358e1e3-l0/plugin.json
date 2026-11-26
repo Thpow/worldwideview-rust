@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Hq25QaB70BoKJFTa/arcgis/rest/services/Solar_Farm_Suitability_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Solar Farm Suitability' from 'Solar Farm Suitability_WFL1'. A map depicting the most suitable areas within Yuma County to build a solar farm.",
+  "format": "declarative",
+  "id": "arcgis.4358e1e31941.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Solar Farm Suitability",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4358e1e319414a068eeb059153a5a95b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4358e1e319414a068eeb059153a5a95b",
+    "layerName": "Solar Farm Suitability",
+    "license": "see upstream item/service terms",
+    "modified": 1733438273000,
+    "numViews": 236,
+    "owner": "msanavi@samford.edu_Samford",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Hq25QaB70BoKJFTa/arcgis/rest/services/Solar_Farm_Suitability_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

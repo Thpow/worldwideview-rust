@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/tPY1NaqA2ETpJ86A/arcgis/rest/services/Haiti__Hurricane_Matthew__composite_index_hurricane_impact_wind_rain/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Haiti__Hurricane_Matthew__composite_index_hurricane_impact_wind_rain' from 'Haiti - Hurricane Matthew - composite index hurricane impact (wind, rain)'. Includes the windspeed per adm3-area, and a combined 1-10 score for windspeed and accumulated rainfall.",
+  "format": "declarative",
+  "id": "arcgis.97af32d3e493.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Haiti - Hurricane Matthew - composite index hurricane impact (wind, rain) \u2014 Haiti Hurricane",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "97af32d3e49340d9a469057230c12375",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=97af32d3e49340d9a469057230c12375",
+    "layerName": "Haiti__Hurricane_Matthew__composite_index_hurricane_impact_wind_rain",
+    "license": "see upstream item/service terms",
+    "modified": 1740694761000,
+    "numViews": 3535,
+    "owner": "Caribbean_GeoPortal",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/tPY1NaqA2ETpJ86A/arcgis/rest/services/Haiti__Hurricane_Matthew__composite_index_hurricane_impact_wind_rain/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

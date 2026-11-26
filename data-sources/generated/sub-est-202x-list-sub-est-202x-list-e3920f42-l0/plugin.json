@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/HLC8bAygObK4fhPW/arcgis/rest/services/sub_est_202x_list1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'sub_est_202x_list' from 'sub_est_202x_list'. This features layer was created to populate the main navigation on the Tennessee State Data Center's Municipal and Subcounty Population Estimates dashboard. It contains feature for each incorporated area boundary and the balance of the unincorporated areas for each county. ",
+  "format": "declarative",
+  "id": "arcgis.e3920f4203ec.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "sub est 202x list",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e3920f4203ec465e8a0b18fb6274e30b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e3920f4203ec465e8a0b18fb6274e30b",
+    "layerName": "sub_est_202x_list",
+    "license": "see upstream item/service terms",
+    "modified": 1778767093000,
+    "numViews": 3844,
+    "owner": "tkuhn_myUTK",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/HLC8bAygObK4fhPW/arcgis/rest/services/sub_est_202x_list1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

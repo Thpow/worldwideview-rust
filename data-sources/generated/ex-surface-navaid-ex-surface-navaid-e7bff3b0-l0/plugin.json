@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/2BrkzBpKRRHMvYGz/arcgis/rest/services/EX_Surface_NAVAID/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EX_Surface_NAVAID' from 'EX Surface NAVAID'.",
+  "format": "declarative",
+  "id": "arcgis.e7bff3b04aec.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "EX Surface Navaid",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e7bff3b04aec48b7b70a7021e0fcaa4a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e7bff3b04aec48b7b70a7021e0fcaa4a",
+    "layerName": "EX_Surface_NAVAID",
+    "license": "see upstream item/service terms",
+    "modified": 1669821590000,
+    "numViews": 57,
+    "owner": "McFarlandJohnson",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/2BrkzBpKRRHMvYGz/arcgis/rest/services/EX_Surface_NAVAID/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

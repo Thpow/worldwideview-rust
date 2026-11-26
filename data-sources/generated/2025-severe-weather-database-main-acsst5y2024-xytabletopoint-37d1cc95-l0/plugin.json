@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/LcLOGTtPOHyTSbT6/arcgis/rest/services/2025_severe_weather_Database/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'main.ACSST5Y2024_XYTableToPoint' from '2025_severe_weather_Database'. This database is created to compile severe weather related storm reports from NOAA National Centers for Environmental Information (NCEI)'s storm events database, homeowners insurance data at the zip code area from the National Alliance of Insurance Companies (NAIC)/state insurance regulators/ Federal Insurance Office, demographic data from the ACS ",
+  "format": "declarative",
+  "id": "arcgis.37d1cc9532b6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "2025 severe weather Database \u2014 main.ACSST5 Y2024 XY Table To Point",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "37d1cc9532b646bdbcb0a7b24019acbf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=37d1cc9532b646bdbcb0a7b24019acbf",
+    "layerName": "main.ACSST5Y2024_XYTableToPoint",
+    "license": "see upstream item/service terms",
+    "modified": 1773902398000,
+    "numViews": 2850,
+    "owner": "oredmond_certificate_25w",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/LcLOGTtPOHyTSbT6/arcgis/rest/services/2025_severe_weather_Database/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

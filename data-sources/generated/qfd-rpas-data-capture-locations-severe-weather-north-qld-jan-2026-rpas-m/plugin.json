@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/vkTwD8kHw2woKBqV/arcgis/rest/services/QFD_RPAS_Data_Capture_Locations_Cyclone_Alfred/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RPAs Media Items' from 'QFD RPAS Data Capture Locations - Severe Weather North QLD Jan 2026'. This dataset provides real-time locations of Remote Piloted Aircraft System (RPAS) operations conducted by the Queensland Fire Department (QFD). The data is updated every 30 minutes through FME automation, ensuring that users have access to the most current information regarding RPAS deployment across Queensland. ",
+  "format": "declarative",
+  "id": "arcgis.c53aa5054053.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "QFD RPAS Data Capture Locations - Severe Weather North QLD Jan 2026 \u2014 RPAs Media Items",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c53aa505405341a88e9f1ff0b7fb3dee",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c53aa505405341a88e9f1ff0b7fb3dee",
+    "layerName": "RPAs Media Items",
+    "license": "see upstream item/service terms",
+    "modified": 1767991595000,
+    "numViews": 4095,
+    "owner": "CommSafety",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/vkTwD8kHw2woKBqV/arcgis/rest/services/QFD_RPAS_Data_Capture_Locations_Cyclone_Alfred/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

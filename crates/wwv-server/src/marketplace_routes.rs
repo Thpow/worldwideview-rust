@@ -2,9 +2,11 @@ use crate::auth_routes::authenticate_session;
 use crate::state::AppState;
 use aes_gcm::aead::Aead;
 use aes_gcm::{Aes256Gcm, KeyInit, Nonce};
+use axum::extract::Request;
 use axum::extract::{Query, State};
 use axum::http::HeaderValue;
-use axum::http::{HeaderMap, StatusCode};
+use axum::http::{header, HeaderMap, Method, StatusCode};
+use axum::middleware::{self, Next};
 use axum::response::{IntoResponse, Json, Response};
 use axum::routing::{get, post};
 use axum::Router;
@@ -1243,22 +1245,60 @@ async fn sideload(
     Ok(Json(json!({"status":"sideloaded","manifest":manifest})))
 }
 
+fn apply_marketplace_cors(response: &mut Response, origin: &HeaderValue) {
+    response
+        .headers_mut()
+        .insert(header::ACCESS_CONTROL_ALLOW_ORIGIN, origin.clone());
+    response.headers_mut().insert(
+        header::ACCESS_CONTROL_ALLOW_METHODS,
+        HeaderValue::from_static("GET, POST, OPTIONS"),
+    );
+    response.headers_mut().insert(
+        header::ACCESS_CONTROL_ALLOW_HEADERS,
+        HeaderValue::from_static("Content-Type, Authorization, x-marketplace-ping"),
+    );
+    response.headers_mut().insert(
+        "access-control-allow-private-network",
+        HeaderValue::from_static("true"),
+    );
+    response.headers_mut().insert(
+        header::ACCESS_CONTROL_MAX_AGE,
+        HeaderValue::from_static("86400"),
+    );
+}
+
+async fn marketplace_cors(request: Request, next: Next) -> Response {
+    let origin = request.headers().get(header::ORIGIN).cloned();
+    if request.method() == Method::OPTIONS {
+        let mut response = StatusCode::NO_CONTENT.into_response();
+        if let Some(origin) = origin {
+            apply_marketplace_cors(&mut response, &origin);
+        }
+        return response;
+    }
+    let mut response = next.run(request).await;
+    if let Some(origin) = origin {
+        apply_marketplace_cors(&mut response, &origin);
+    }
+    response
+}
+
 pub fn marketplace_router() -> Router<AppState> {
-    Router::new()
+    let bridge = Router::new()
         .route("/api/marketplace/install", post(install))
+        .route("/api/marketplace/uninstall", post(uninstall))
+        .route("/api/marketplace/load", get(load))
+        .route("/api/marketplace/enable", post(enable))
+        .route("/api/marketplace/disable", post(disable))
+        .route("/api/marketplace/disabled-builtins", get(disabled_builtins))
+        .layer(middleware::from_fn(marketplace_cors));
+    Router::new()
+        .merge(bridge)
         .route("/api/marketplace/connect", get(marketplace_connect))
         .route("/api/marketplace/callback", get(marketplace_callback))
         .route("/api/marketplace/grant-token", get(grant_token))
         .route("/api/marketplace/install-redirect", get(install_redirect))
-        .route("/api/marketplace/uninstall", post(uninstall))
-        .route("/api/marketplace/load", get(load))
         .route("/api/marketplace/status", get(status))
-        .route("/api/marketplace/enable", post(enable))
-        .route("/api/marketplace/disable", post(disable))
-        .route(
-            "/api/marketplace/disabled-builtins",
-            get(disabled_builtins).options(|| async { StatusCode::NO_CONTENT }),
-        )
         .route("/api/marketplace/check-updates", get(check_updates))
         .route("/api/marketplace/sideload", post(sideload))
 }
@@ -1266,6 +1306,24 @@ pub fn marketplace_router() -> Router<AppState> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn marketplace_cors_reflects_origin() {
+        let mut response = StatusCode::OK.into_response();
+        let origin = HeaderValue::from_static("http://marketplace.local");
+        apply_marketplace_cors(&mut response, &origin);
+        assert_eq!(
+            response.headers().get(header::ACCESS_CONTROL_ALLOW_ORIGIN),
+            Some(&origin)
+        );
+        assert_eq!(
+            response
+                .headers()
+                .get("access-control-allow-private-network")
+                .and_then(|value| value.to_str().ok()),
+            Some("true")
+        );
+    }
 
     #[test]
     fn registry_plugins_normalize_legacy_and_structured_entries() {

@@ -359,6 +359,19 @@ async fn camera_stream_proxy(
         .into_response())
 }
 
+async fn camera_stream_preflight() -> Response {
+    (
+        [
+            (header::ACCESS_CONTROL_ALLOW_ORIGIN, "*"),
+            (header::ACCESS_CONTROL_ALLOW_METHODS, "GET, OPTIONS"),
+            (header::ACCESS_CONTROL_ALLOW_HEADERS, "Content-Type"),
+            (header::ACCESS_CONTROL_MAX_AGE, "86400"),
+        ],
+        StatusCode::NO_CONTENT,
+    )
+        .into_response()
+}
+
 pub fn camera_proxy_router() -> Router<AppState> {
     Router::new()
         .route("/api/camera/proxy", get(camera_proxy))
@@ -367,6 +380,6 @@ pub fn camera_proxy_router() -> Router<AppState> {
         .route("/api/camera/proxy/iframe", get(camera_iframe_proxy))
         .route(
             "/api/camera/proxy/stream",
-            get(camera_stream_proxy).options(|| async { StatusCode::NO_CONTENT }),
+            get(camera_stream_proxy).options(camera_stream_preflight),
         )
 }

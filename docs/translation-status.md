@@ -58,6 +58,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Data-configuration behavior is tightened to upstream semantics: timeline data-highlight segments honor their experimental-feature toggle immediately, and editing an enabled dynamic layer polling interval reschedules subsequent plugin fetches.
 
+- Marketplace bridge and camera stream CORS behavior now follows upstream contracts: origin-reflecting marketplace preflights with private-network support plus exact stream preflight/cache headers.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

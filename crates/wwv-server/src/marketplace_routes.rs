@@ -20,7 +20,7 @@ use url::Url;
 use wwv_core::validate_manifest_value;
 use wwv_persistence::{
     list_installed_plugins, marketplace_enabled_plugins, marketplace_set_enabled,
-    marketplace_uninstall_plugin, marketplace_upsert_plugin,
+    marketplace_uninstall_plugin, marketplace_upsert_plugin, upsert_setting,
 };
 
 const REGISTRY_PUBLIC_KEY: &str = "MCowBQYDK2VwAyEAk7T+s8Us85H4pR9pJt78pG2H17bUYqLSGi6ngbDvGo8=";
@@ -668,6 +668,118 @@ async fn grant_token(
     Ok(found_redirect(&format!("{redirect_to}#token={token}")))
 }
 
+async fn mark_default_plugins_seeded(pool: &sqlx::PgPool) {
+    let _ = upsert_setting(pool, None, "defaults_seeded", "true").await;
+}
+
+async fn fetch_marketplace_manifest(state: &AppState, plugin_id: &str) -> Option<Value> {
+    let base = std::env::var("NEXT_PUBLIC_MARKETPLACE_URL")
+        .unwrap_or_else(|_| "https://marketplace.worldwideview.dev".into());
+    let response = state
+        .http_client
+        .get(format!("{base}/api/plugins/{plugin_id}"))
+        .send()
+        .await
+        .ok()?;
+    if !response.status().is_success() {
+        return None;
+    }
+    let mut manifest = response.json::<Value>().await.ok()?;
+    if manifest.get("id").is_none() {
+        manifest["id"] = plugin_id.into();
+    }
+    Some(manifest)
+}
+
+async fn seed_default_plugins(state: &AppState) {
+    if state.demo_mode {
+        return;
+    }
+    let Some(database) = state.database.as_ref() else {
+        return;
+    };
+    let pool = database.pool();
+    if std::env::var("WWV_SKIP_DEFAULT_PLUGINS").is_ok_and(|value| value == "true") {
+        mark_default_plugins_seeded(pool).await;
+        return;
+    }
+    let guard_exists = sqlx::query_scalar::<_, bool>(
+        r#"SELECT EXISTS(SELECT 1 FROM settings WHERE "tenantId" IS NULL AND key='defaults_seeded')"#,
+    )
+    .fetch_one(pool)
+    .await
+    .unwrap_or(false);
+    if guard_exists {
+        return;
+    }
+    let existing = sqlx::query_scalar::<_, i64>("SELECT count(*) FROM installed_plugins")
+        .fetch_one(pool)
+        .await
+        .unwrap_or(0);
+    if existing > 0 {
+        mark_default_plugins_seeded(pool).await;
+        return;
+    }
+    let all_auto_seed = registry_plugin_list()
+        .await
+        .into_iter()
+        .filter(|(_, auto_seed)| *auto_seed)
+        .collect::<Vec<_>>();
+    if all_auto_seed.is_empty() {
+        return;
+    }
+    let curated = std::env::var("DEFAULT_PLUGINS")
+        .ok()
+        .filter(|value| !value.is_empty());
+    let auto_seed_plugins = if let Some(curated) = curated.as_deref() {
+        let allowed = curated
+            .split(',')
+            .map(str::trim)
+            .filter(|value| !value.is_empty())
+            .collect::<HashSet<_>>();
+        all_auto_seed
+            .iter()
+            .filter(|(id, _)| allowed.contains(id.as_str()))
+            .cloned()
+            .collect::<Vec<_>>()
+    } else {
+        all_auto_seed.clone()
+    };
+    if auto_seed_plugins.is_empty() {
+        return;
+    }
+    for (plugin_id, _) in auto_seed_plugins {
+        let Some(mut manifest) = fetch_marketplace_manifest(state, &plugin_id).await else {
+            continue;
+        };
+        manifest["trust"] = "verified".into();
+        if let Some(package) = manifest
+            .get("npmPackage")
+            .and_then(Value::as_str)
+            .map(str::to_owned)
+        {
+            let version = manifest
+                .get("version")
+                .and_then(Value::as_str)
+                .unwrap_or("1.0.0")
+                .to_owned();
+            manifest["format"] = "bundle".into();
+            manifest["entry"] =
+                format!("https://cdn.jsdelivr.net/npm/{package}@{version}/+esm").into();
+        }
+        if !validate_manifest_value(&manifest).valid {
+            continue;
+        }
+        let version = manifest
+            .get("version")
+            .and_then(Value::as_str)
+            .unwrap_or("1.0.0");
+        let _ =
+            marketplace_upsert_plugin(pool, &plugin_id, version, Some(&manifest.to_string())).await;
+    }
+    mark_default_plugins_seeded(pool).await;
+}
+
 async fn install_redirect(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -876,15 +988,40 @@ async fn uninstall(
 }
 
 async fn load(State(state): State<AppState>, headers: HeaderMap) -> Json<Value> {
+    seed_default_plugins(&state).await;
     if !state.demo_mode && authenticate_session(&state, &headers).await.is_none() {
         return Json(json!({"manifests":[]}));
     }
     let Some(database) = state.database.as_ref() else {
         return Json(json!({"manifests":[]}));
     };
-    let records = marketplace_enabled_plugins(database.pool())
+    let mut records = marketplace_enabled_plugins(database.pool())
         .await
         .unwrap_or_default();
+    if cfg!(debug_assertions)
+        || std::env::var("WWV_PLUGIN_DEV").is_ok_and(|value| value == "true" || value == "1")
+    {
+        let local_root = std::path::PathBuf::from("web/plugins-local");
+        if let Ok(entries) = std::fs::read_dir(local_root) {
+            for entry in entries.flatten() {
+                let plugin_id = entry.file_name().to_string_lossy().to_string();
+                let manifest_path = entry.path().join("plugin.json");
+                let Ok(config) = std::fs::read_to_string(manifest_path) else {
+                    continue;
+                };
+                records.push(wwv_persistence::InstalledPlugin {
+                    id: format!("local-{plugin_id}"),
+                    tenant_id: None,
+                    plugin_id,
+                    version: "local".into(),
+                    config,
+                    enabled: true,
+                    installed_at: chrono::Utc::now(),
+                    updated_at: chrono::Utc::now(),
+                });
+            }
+        }
+    }
     let mut manifests = vec![];
     let verified = verified_plugin_ids().await;
     for record in records {

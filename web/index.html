@@ -166,6 +166,7 @@
           <div class="geojson-modal__footer"><button id="geojsonCancel" class="geojson-btn" type="button">Cancel</button><button id="geojsonConfirm" class="geojson-btn geojson-btn--primary" type="button" disabled>Import Layer</button></div>
         </div>
       </div>
+      <div id="entityHoverCard" class="entity-info-card hidden"></div>
       <div id="errorToast" class="error-toast hidden"><span class="error-toast__icon">⚠</span><span id="errorToastMessage"></span><button id="errorToastDismiss" type="button" aria-label="Dismiss Error">×</button></div><div id="alertToastStack" class="alert-toast-stack" aria-live="polite"></div>
       <div id="cameraStats" class="camera-stats" title="Click to hide HUD"><div class="camera-stats__group"><span class="camera-stats__label">LAT</span><span id="cameraLat" class="camera-stats__value">0.000000</span></div><div class="camera-stats__group"><span class="camera-stats__label">LON</span><span id="cameraLon" class="camera-stats__value">0.000000</span></div><div class="camera-stats__group"><span class="camera-stats__label">ALT</span><span id="cameraAlt" class="camera-stats__value">0 m</span></div><div class="camera-stats__divider"></div><div class="camera-stats__group"><span class="camera-stats__label">HDG</span><span id="cameraHeading" class="camera-stats__value">0.0°</span></div><div class="camera-stats__group"><span class="camera-stats__label">PTC</span><span id="cameraPitch" class="camera-stats__value">0.0°</span></div><div class="camera-stats__group"><span class="camera-stats__label">ROL</span><span id="cameraRoll" class="camera-stats__value">0.0°</span></div><div class="camera-stats__divider"></div><div class="camera-stats__group"><span class="camera-stats__label">FPS</span><span id="cameraFps" class="camera-stats__value">0</span></div><div class="camera-stats__collapsed-label">HUD</div></div>
       <footer class="hud attribution">
@@ -173,7 +174,7 @@
       </footer>
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
-    <script src="/cesium-bridge.js?v=0.73.0"></script>
-    <script type="module" src="/app.js?v=0.73.0"></script>
+    <script src="/cesium-bridge.js?v=0.74.0"></script>
+    <script type="module" src="/app.js?v=0.74.0"></script>
   </body>
 </html>

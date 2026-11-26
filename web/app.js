@@ -328,6 +328,7 @@ import init, {
   currentTimeMillis,
   globeReady,
   setMapFallback,
+  hoverEntity,
 } from "/wasm/wwv-web.js";
 
 init()
@@ -345,6 +346,7 @@ init()
         currentTimeMillis,
         globeReady,
         setMapFallback,
+        hoverEntity,
       };
   })
   .catch((error) => {

@@ -1351,6 +1351,7 @@ window.WwvCesiumBridge = {
         hoveredKey = key;
         refreshHighlights();
       }
+      window.WwvWasmBridge?.hoverEntity?.(key || "", movement.endPosition.x, movement.endPosition.y);
     }, Cesium.ScreenSpaceEventType.MOUSE_MOVE);
   },
   syncEntities(rows) {

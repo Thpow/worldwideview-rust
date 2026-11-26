@@ -2128,6 +2128,7 @@ fn render_ui(state: &FrontendState) {
     render_geojson_import(state);
     render_plugin_management(state);
     render_data_config(state);
+    render_hover_card(state);
     if let Some(stack) = document().get_element_by_id("alertToastStack") {
         stack.set_inner_html("");
         for toast in &state.alert_toasts {
@@ -2896,6 +2897,105 @@ fn set_hidden(id: &str, hidden: bool) {
             let _ = element.class_list().remove_1("hidden");
         }
     }
+}
+
+fn render_hover_card(state: &FrontendState) {
+    let Some(card) = document().get_element_by_id("entityHoverCard") else {
+        return;
+    };
+    let (Some(entity), Some(position)) = (
+        state.store.hovered_entity.as_ref(),
+        state.store.hovered_screen_position.as_ref(),
+    ) else {
+        card.class_list().add_1("hidden").ok();
+        return;
+    };
+    if state
+        .store
+        .selected_entity
+        .as_ref()
+        .is_some_and(|selected| selected.id == entity.id)
+    {
+        card.class_list().add_1("hidden").ok();
+        return;
+    }
+    let width = 260.0;
+    let height = 180.0;
+    let mut x = position.x + 16.0;
+    let mut y = position.y + 16.0;
+    if let Some(window) = web_sys::window() {
+        let vw = window
+            .inner_width()
+            .ok()
+            .and_then(|v| v.as_f64())
+            .unwrap_or(1024.0);
+        let vh = window
+            .inner_height()
+            .ok()
+            .and_then(|v| v.as_f64())
+            .unwrap_or(768.0);
+        if x + width > vw - 12.0 {
+            x = position.x - width - 16.0;
+        }
+        if y + height > vh - 12.0 {
+            y = position.y - height - 16.0;
+        }
+        x = x.max(12.0);
+        y = y.max(12.0);
+    }
+    if let Ok(element) = card.clone().dyn_into::<web_sys::HtmlElement>() {
+        element.style().set_property("left", &format!("{x}px")).ok();
+        element.style().set_property("top", &format!("{y}px")).ok();
+    }
+    let plugin_name = state
+        .layer_names
+        .get(&entity.plugin_id)
+        .map(String::as_str)
+        .unwrap_or(&entity.plugin_id);
+    let mut rows = format!(
+        r#"<div class="entity-info-card__prop"><span class="entity-info-card__prop-key">Position</span><span class="entity-info-card__prop-value">{:.3}°, {:.3}°</span></div>"#,
+        entity.latitude, entity.longitude
+    );
+    rows.push_str(&format!(
+        r#"<div class="entity-info-card__prop"><span class="entity-info-card__prop-key">Timestamp</span><span class="entity-info-card__prop-value">{}</span></div>"#,
+        entity.timestamp.format("%H:%M:%S UTC")
+    ));
+    for (label, value) in [
+        (
+            "Type",
+            entity
+                .properties
+                .get("type")
+                .and_then(Value::as_str)
+                .map(str::to_owned),
+        ),
+        ("Altitude", entity.altitude.map(|v| format!("{v:.0} m"))),
+        ("Speed", entity.speed.map(|v| format!("{v:.0} m/s"))),
+        ("Heading", entity.heading.map(|v| format!("{v:.0}°"))),
+        (
+            "Casualties",
+            entity.properties.get("casualties").map(|v| v.to_string()),
+        ),
+    ] {
+        if let Some(value) = value.filter(|v| !v.is_empty() && v != "null") {
+            let display = if value.len() > 30 {
+                format!("{}...", &value[..30])
+            } else {
+                value
+            };
+            rows.push_str(&format!(
+                r#"<div class="entity-info-card__prop"><span class="entity-info-card__prop-key">{}</span><span class="entity-info-card__prop-value">{}</span></div>"#,
+                label, escape_html(&display)
+            ));
+        }
+    }
+    card.set_inner_html(&format!(
+        r#"<div class="entity-info-card__header"><span class="entity-info-card__icon">◆</span><div><div class="entity-info-card__title">{}</div><div class="entity-info-card__badge">{}</div></div></div><div>{}</div>"#,
+        escape_html(entity.label.as_deref().unwrap_or(&entity.id)),
+        escape_html(plugin_name),
+        rows
+    ));
+    card.class_list().remove_1("hidden").ok();
 }
 
 fn set_config_tab(tab: &str) {
@@ -4193,6 +4293,50 @@ fn wire_imagery_panel(state: &Rc<RefCell<FrontendState>>) {
     }
 }
 
+#[wasm_bindgen(js_name = hoverEntity)]
+pub fn hover_entity(key: String, x: f64, y: f64) {
+    APP_STATE.with(|slot| {
+        if let Some(state) = slot.borrow().as_ref() {
+            {
+                let mut borrowed = state.borrow_mut();
+                if key.is_empty() {
+                    borrowed.store.hovered_entity = None;
+                    borrowed.store.hovered_screen_position = None;
+                } else {
+                    let entity = borrowed
+                        .store
+                        .entities_by_plugin
+                        .values()
+                        .flatten()
+                        .find(|entity| FrontendState::key(entity) == key)
+                        .cloned();
+                    borrowed.store.hovered_entity = entity;
+                    borrowed.store.hovered_screen_position = Some(state::ScreenPosition { x, y });
+                }
+            }
+            render_hover_card(&state.borrow());
+            let (selected_key, hovered_key) = {
+                let borrowed = state.borrow();
+                (
+                    borrowed
+                        .store
+                        .selected_entity
+                        .as_ref()
+                        .map(FrontendState::key)
+                        .unwrap_or_default(),
+                    borrowed
+                        .store
+                        .hovered_entity
+                        .as_ref()
+                        .map(FrontendState::key)
+                        .unwrap_or_default(),
+                )
+            };
+            set_highlight(&selected_key, &hovered_key);
+        }
+    });
+}
+
 #[wasm_bindgen(js_name = setMapFallback)]
 pub fn set_map_fallback(layer: String) {
     APP_STATE.with(|slot| {
@@ -5426,7 +5570,14 @@ pub fn select_entity(key: String) {
             .as_ref()
             .map(FrontendState::key)
             .unwrap_or_default();
-        set_highlight(&selected_key, "");
+        let hovered_key = state
+            .borrow()
+            .store
+            .hovered_entity
+            .as_ref()
+            .map(|entity| FrontendState::key(entity))
+            .unwrap_or_default();
+        set_highlight(&selected_key, &hovered_key);
         if let Some(entity) = selected {
             let entity_js = entity_to_js(&entity);
             let behavior = if state

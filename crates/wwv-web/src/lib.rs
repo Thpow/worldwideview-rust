@@ -97,6 +97,31 @@ struct AlertFieldDefinition {
     operators: Option<Vec<String>>,
 }
 
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct SearchResultItem {
+    id: String,
+    label: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    sub_label: Option<String>,
+    score: i32,
+    lat: f64,
+    lon: f64,
+    #[serde(rename = "type")]
+    result_type: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    plugin_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    entity: Option<GeoEntity>,
+}
+
+#[derive(Debug, Clone)]
+struct SearchSectionState {
+    title: String,
+    results: Vec<SearchResultItem>,
+    max_score: i32,
+}
+
 #[derive(Debug, Clone, Default)]
 struct AlertFormState {
     open: bool,
@@ -138,6 +163,12 @@ struct FrontendState {
     last_playback_fetch_ms: i64,
     timeline_availability: BTreeMap<String, Vec<(f64, f64)>>,
     filter_collapsed: BTreeMap<String, bool>,
+    search_query: String,
+    search_open: bool,
+    search_selected_index: usize,
+    search_sections: Vec<SearchSectionState>,
+    search_history: Vec<SearchResultItem>,
+    search_generation: u64,
 }
 
 impl FrontendState {
@@ -814,6 +845,637 @@ fn wire_timeline(state: &Rc<RefCell<FrontendState>>) {
         track.set_oninput(Some(oninput.as_ref().unchecked_ref()));
         oninput.forget();
     }
+}
+
+fn search_score(query: &str, text: Option<&str>) -> i32 {
+    let Some(text) = text.filter(|text| !text.is_empty()) else {
+        return 0;
+    };
+    let lower = text.to_lowercase();
+    let query = query.to_lowercase();
+    if lower == query {
+        100
+    } else if lower.starts_with(&query) {
+        50
+    } else if lower.contains(&query) {
+        10
+    } else {
+        0
+    }
+}
+
+fn search_entity_sections(state: &FrontendState, query: &str) -> Vec<SearchSectionState> {
+    let mut sections = Vec::new();
+    for (plugin_id, entities) in &state.store.entities_by_plugin {
+        if !state
+            .store
+            .layers
+            .get(plugin_id)
+            .is_some_and(|layer| layer.enabled)
+        {
+            continue;
+        }
+        let mut results = Vec::new();
+        for entity in entities {
+            let mut max_score = search_score(query, entity.label.as_deref().or(Some(&entity.id)));
+            for value in entity.properties.values() {
+                if let Some(text) = value.as_str() {
+                    max_score = max_score.max(search_score(query, Some(text)));
+                } else if let Some(number) = value.as_f64() {
+                    max_score = max_score.max(search_score(query, Some(&number.to_string())));
+                }
+            }
+            if max_score <= 0 {
+                continue;
+            }
+            let mut sub_label = entity
+                .properties
+                .get("description")
+                .and_then(Value::as_str)
+                .or_else(|| entity.properties.get("summary").and_then(Value::as_str))
+                .map(str::to_owned);
+            if let Some(text) = sub_label.clone() {
+                let lower = text.to_lowercase();
+                let q = query.to_lowercase();
+                if let Some(index) = lower.find(&q).filter(|_| !query.trim().is_empty()) {
+                    let start = index.saturating_sub(30);
+                    let end = (index + query.len() + 30).min(text.len());
+                    let mut snippet = text.get(start..end).unwrap_or(&text).to_owned();
+                    if start > 0 {
+                        snippet = format!("...{snippet}");
+                    }
+                    if end < text.len() {
+                        snippet.push_str("...");
+                    }
+                    sub_label = Some(snippet);
+                } else if text.len() > 60 {
+                    sub_label = Some(format!("{}...", &text[..60]));
+                }
+            }
+            results.push(SearchResultItem {
+                id: entity.id.clone(),
+                label: entity.label.clone().unwrap_or_else(|| entity.id.clone()),
+                sub_label,
+                score: max_score,
+                lat: entity.latitude,
+                lon: entity.longitude,
+                result_type: "entity".into(),
+                plugin_id: Some(plugin_id.clone()),
+                entity: Some(entity.clone()),
+            });
+        }
+        if !results.is_empty() {
+            results.sort_by_key(|result| -result.score);
+            let max_score = results[0].score;
+            results.truncate(5);
+            sections.push(SearchSectionState {
+                title: state
+                    .layer_names
+                    .get(plugin_id)
+                    .cloned()
+                    .unwrap_or_else(|| plugin_id.clone()),
+                results,
+                max_score,
+            });
+        }
+    }
+    sections
+}
+
+fn categorize_place(types: &[String]) -> &'static str {
+    for kind in types {
+        if matches!(
+            kind.as_str(),
+            "street_address"
+                | "route"
+                | "intersection"
+                | "premise"
+                | "subpremise"
+                | "street_number"
+        ) {
+            return "address";
+        }
+        if matches!(
+            kind.as_str(),
+            "point_of_interest"
+                | "natural_feature"
+                | "park"
+                | "tourist_attraction"
+                | "museum"
+                | "stadium"
+                | "amusement_park"
+                | "zoo"
+                | "aquarium"
+        ) {
+            return "landmark";
+        }
+        if matches!(
+            kind.as_str(),
+            "establishment"
+                | "school"
+                | "university"
+                | "hospital"
+                | "church"
+                | "airport"
+                | "train_station"
+                | "transit_station"
+                | "shopping_mall"
+                | "store"
+                | "restaurant"
+                | "lodging"
+                | "library"
+                | "bank"
+                | "local_government_office"
+                | "embassy"
+        ) {
+            return "establishment";
+        }
+    }
+    for kind in types {
+        if matches!(
+            kind.as_str(),
+            "locality"
+                | "sublocality"
+                | "administrative_area_level_1"
+                | "administrative_area_level_2"
+                | "country"
+                | "postal_code"
+                | "geocode"
+                | "political"
+        ) {
+            return "region";
+        }
+    }
+    "address"
+}
+
+fn haversine_meters(a_lat: f64, a_lon: f64, b_lat: f64, b_lon: f64) -> f64 {
+    let radius = 6_371_000.0_f64;
+    let d_lat = (b_lat - a_lat).to_radians();
+    let d_lon = (b_lon - a_lon).to_radians();
+    let h = (d_lat / 2.0).sin().powi(2)
+        + a_lat.to_radians().cos() * b_lat.to_radians().cos() * (d_lon / 2.0).sin().powi(2);
+    2.0 * radius * h.sqrt().asin()
+}
+
+fn zoom_for_types(types: &[String], viewport: Option<&Value>) -> (f64, f64) {
+    if let Some(viewport) = viewport {
+        let ne_lat = viewport.pointer("/northeast/lat").and_then(Value::as_f64);
+        let ne_lng = viewport.pointer("/northeast/lng").and_then(Value::as_f64);
+        let sw_lat = viewport.pointer("/southwest/lat").and_then(Value::as_f64);
+        let sw_lng = viewport.pointer("/southwest/lng").and_then(Value::as_f64);
+        if let (Some(ne_lat), Some(ne_lng), Some(sw_lat), Some(sw_lng)) =
+            (ne_lat, ne_lng, sw_lat, sw_lng)
+        {
+            let distance = (haversine_meters(sw_lat, sw_lng, ne_lat, ne_lng) * 1.8).max(500.0);
+            let pitch = match categorize_place(types) {
+                "address" => -40.0,
+                "establishment" | "landmark" => -45.0,
+                _ => -70.0,
+            };
+            return (distance, pitch);
+        }
+    }
+    if types.is_empty() {
+        return (5_000_000.0, -70.0);
+    }
+    if types.iter().any(|kind| kind == "locality") {
+        return (50_000.0, -50.0);
+    }
+    match categorize_place(types) {
+        "address" => (1_000.0, -40.0),
+        "establishment" | "landmark" => (5_000.0, -45.0),
+        _ => (5_000_000.0, -70.0),
+    }
+}
+
+fn highlighted_html(text: &str, query: &str) -> String {
+    let query = query.trim();
+    if query.is_empty() {
+        return escape_html(text);
+    }
+    let lower = text.to_lowercase();
+    let q = query.to_lowercase();
+    let mut output = String::new();
+    let mut cursor = 0;
+    while let Some(relative) = lower[cursor..].find(&q) {
+        let start = cursor + relative;
+        let end = start + query.len();
+        output.push_str(&escape_html(&text[cursor..start]));
+        output.push_str("<strong>");
+        output.push_str(&escape_html(&text[start..end]));
+        output.push_str("</strong>");
+        cursor = end;
+    }
+    output.push_str(&escape_html(&text[cursor..]));
+    output
+}
+
+fn flat_search_results(sections: &[SearchSectionState]) -> Vec<SearchResultItem> {
+    sections
+        .iter()
+        .flat_map(|section| section.results.iter().cloned())
+        .collect()
+}
+
+fn display_search_sections(state: &FrontendState) -> Vec<SearchSectionState> {
+    let query = state.search_query.trim().to_lowercase();
+    if query.is_empty() {
+        if state.search_history.is_empty() {
+            return vec![];
+        }
+        return vec![SearchSectionState {
+            title: "Recent".into(),
+            results: state.search_history.clone(),
+            max_score: 0,
+        }];
+    }
+    let matching = state
+        .search_history
+        .iter()
+        .filter(|result| {
+            result.label.to_lowercase().contains(&query)
+                || result
+                    .sub_label
+                    .as_deref()
+                    .is_some_and(|sub| sub.to_lowercase().contains(&query))
+        })
+        .cloned()
+        .collect::<Vec<_>>();
+    let mut sections = state.search_sections.clone();
+    if !matching.is_empty() {
+        sections.insert(
+            0,
+            SearchSectionState {
+                title: "Recent".into(),
+                results: matching,
+                max_score: 99,
+            },
+        );
+    }
+    sections
+}
+
+fn render_search(state: &FrontendState) {
+    let Some(dropdown) = document().get_element_by_id("searchDropdown") else {
+        return;
+    };
+    if let Some(input) = document()
+        .get_element_by_id("searchInput")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlInputElement>().ok())
+    {
+        if input.value() != state.search_query {
+            input.set_value(&state.search_query);
+        }
+    }
+    let sections = display_search_sections(state);
+    if !state.search_open {
+        let _ = dropdown.class_list().add_1("hidden");
+        return;
+    }
+    let _ = dropdown.class_list().remove_1("hidden");
+    if sections.is_empty() {
+        dropdown.set_inner_html(if state.search_query.trim().is_empty() {
+            ""
+        } else {
+            r#"<div class="search-empty">No results found.</div>"#
+        });
+        return;
+    }
+    let flat = flat_search_results(&sections);
+    let mut html = String::new();
+    let mut flat_index = 0;
+    for section in sections {
+        html.push_str(&format!(
+            r#"<div class="search-section-title">{}</div>"#,
+            escape_html(&section.title)
+        ));
+        for result in section.results {
+            let selected = flat
+                .get(state.search_selected_index)
+                .is_some_and(|selected| selected.id == result.id);
+            html.push_str(&format!(
+                r#"<button type="button" class="search-result" data-search-index="{}" data-selected="{}"><span>{}</span>"#,
+                flat_index,
+                selected,
+                highlighted_html(&result.label, &state.search_query)
+            ));
+            if let Some(sub_label) = &result.sub_label {
+                html.push_str(&format!(
+                    "<small>{}</small>",
+                    highlighted_html(sub_label, &state.search_query)
+                ));
+            }
+            html.push_str("</button>");
+            flat_index += 1;
+        }
+    }
+    dropdown.set_inner_html(&html);
+}
+
+fn persist_search_history(history: &[SearchResultItem]) {
+    if let Some(storage) =
+        web_sys::window().and_then(|window| window.local_storage().ok().flatten())
+    {
+        if let Ok(json) = serde_json::to_string(history) {
+            let _ = storage.set_item("wwv_search_history", &json);
+        }
+    }
+}
+
+fn read_search_history() -> Vec<SearchResultItem> {
+    web_sys::window()
+        .and_then(|window| window.local_storage().ok().flatten())
+        .and_then(|storage| storage.get_item("wwv_search_history").ok().flatten())
+        .and_then(|json| serde_json::from_str(&json).ok())
+        .unwrap_or_default()
+}
+
+fn select_search_result(state: Rc<RefCell<FrontendState>>, result: SearchResultItem) {
+    {
+        let mut borrowed = state.borrow_mut();
+        borrowed
+            .search_history
+            .retain(|existing| existing.id != result.id);
+        borrowed.search_history.insert(0, result.clone());
+        borrowed.search_history.truncate(10);
+        persist_search_history(&borrowed.search_history);
+        borrowed.search_open = false;
+        borrowed.search_query.clear();
+        borrowed.search_sections.clear();
+        borrowed.search_selected_index = 0;
+        render_search(&borrowed);
+    }
+    if result.result_type == "entity" {
+        let alt = result
+            .entity
+            .as_ref()
+            .and_then(|entity| entity.altitude)
+            .unwrap_or(0.0);
+        camera_go_to(result.lat, result.lon, alt, f64::NAN, f64::NAN, f64::NAN);
+        if let Some(entity) = &result.entity {
+            select_entity(FrontendState::key(entity));
+        }
+    } else {
+        spawn_local(async move {
+            if let Ok(details) = fetch_json(&format!(
+                "/api/places/details?place_id={}",
+                js_sys::encode_uri_component(&result.id)
+            ))
+            .await
+            {
+                let Some(lat) = details.get("lat").and_then(Value::as_f64) else {
+                    return;
+                };
+                let Some(lon) = details.get("lon").and_then(Value::as_f64) else {
+                    return;
+                };
+                let types = details
+                    .get("types")
+                    .and_then(Value::as_array)
+                    .cloned()
+                    .unwrap_or_default()
+                    .iter()
+                    .filter_map(Value::as_str)
+                    .map(str::to_owned)
+                    .collect::<Vec<_>>();
+                let (distance, pitch) = zoom_for_types(&types, details.get("viewport"));
+                camera_go_to(lat, lon, 0.0, distance, pitch, 0.0);
+            }
+        });
+    }
+}
+
+async fn perform_search(state: Rc<RefCell<FrontendState>>, query: String, generation: u64) {
+    let mut sections = {
+        let borrowed = state.borrow();
+        search_entity_sections(&borrowed, &query)
+    };
+    if let Ok(value) = fetch_json(&format!(
+        "/api/places/search?input={}",
+        js_sys::encode_uri_component(&query)
+    ))
+    .await
+    {
+        let predictions = value
+            .get("predictions")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
+        let mut results = Vec::new();
+        for (index, prediction) in predictions.iter().enumerate() {
+            let types = prediction
+                .get("types")
+                .and_then(Value::as_array)
+                .cloned()
+                .unwrap_or_default()
+                .iter()
+                .filter_map(Value::as_str)
+                .map(str::to_owned)
+                .collect::<Vec<_>>();
+            let category = categorize_place(&types);
+            let main_text = prediction
+                .get("mainText")
+                .and_then(Value::as_str)
+                .unwrap_or_else(|| {
+                    prediction
+                        .get("description")
+                        .and_then(Value::as_str)
+                        .unwrap_or("")
+                });
+            results.push(SearchResultItem {
+                id: prediction
+                    .get("placeId")
+                    .and_then(Value::as_str)
+                    .unwrap_or_default()
+                    .to_owned(),
+                label: main_text.to_owned(),
+                sub_label: prediction
+                    .get("secondaryText")
+                    .and_then(Value::as_str)
+                    .filter(|text| !text.is_empty())
+                    .map(str::to_owned),
+                score: 100 - index as i32,
+                lat: 0.0,
+                lon: 0.0,
+                result_type: if category == "region" {
+                    "country"
+                } else {
+                    "place"
+                }
+                .into(),
+                plugin_id: None,
+                entity: None,
+            });
+        }
+        results.retain(|result| !result.id.is_empty());
+        if !results.is_empty() {
+            let max_score = results[0].score;
+            results.truncate(5);
+            sections.push(SearchSectionState {
+                title: "Places".into(),
+                results,
+                max_score,
+            });
+        }
+    }
+    sections.sort_by_key(|section| -section.max_score);
+    let mut borrowed = state.borrow_mut();
+    if borrowed.search_generation == generation {
+        borrowed.search_sections = sections;
+        borrowed.search_selected_index = 0;
+        render_search(&borrowed);
+    }
+}
+
+fn schedule_search(state: Rc<RefCell<FrontendState>>, query: String) {
+    let generation = {
+        let mut borrowed = state.borrow_mut();
+        borrowed.search_generation = borrowed.search_generation.saturating_add(1);
+        borrowed.search_generation
+    };
+    if query.trim().is_empty() {
+        state.borrow_mut().search_sections.clear();
+        render_search(&state.borrow());
+        return;
+    }
+    let closure_state = state.clone();
+    let closure = Closure::<dyn FnMut()>::once(move || {
+        spawn_local(perform_search(closure_state, query, generation));
+    });
+    let _ = web_sys::window()
+        .expect("window")
+        .set_timeout_with_callback_and_timeout_and_arguments_0(
+            closure.as_ref().unchecked_ref(),
+            300,
+        );
+    closure.forget();
+}
+
+fn wire_search(state: &Rc<RefCell<FrontendState>>) {
+    if let Some(input) = document()
+        .get_element_by_id("searchInput")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlInputElement>().ok())
+    {
+        let input_state = state.clone();
+        let oninput = Closure::<dyn FnMut()>::new(move || {
+            let value = document()
+                .get_element_by_id("searchInput")
+                .and_then(|element| element.dyn_into::<web_sys::HtmlInputElement>().ok())
+                .map(|input| input.value())
+                .unwrap_or_default();
+            {
+                let mut borrowed = input_state.borrow_mut();
+                borrowed.search_query = value.clone();
+                borrowed.search_open = true;
+                borrowed.search_selected_index = 0;
+            }
+            render_search(&input_state.borrow());
+            schedule_search(input_state.clone(), value);
+        });
+        input.set_oninput(Some(oninput.as_ref().unchecked_ref()));
+        oninput.forget();
+        let focus_state = state.clone();
+        let onfocus = Closure::<dyn FnMut()>::new(move || {
+            focus_state.borrow_mut().search_open = true;
+            render_search(&focus_state.borrow());
+        });
+        input.set_onfocus(Some(onfocus.as_ref().unchecked_ref()));
+        onfocus.forget();
+        let key_state = state.clone();
+        let onkeydown = Closure::<dyn FnMut(web_sys::KeyboardEvent)>::new(
+            move |event: web_sys::KeyboardEvent| {
+                let key = event.key();
+                let sections = display_search_sections(&key_state.borrow());
+                let flat = flat_search_results(&sections);
+                if (key == "ArrowDown" || key == "ArrowUp")
+                    && !key_state.borrow().search_open
+                    && key_state.borrow().search_query.trim().is_empty()
+                {
+                    event.prevent_default();
+                    key_state.borrow_mut().search_open = true;
+                    render_search(&key_state.borrow());
+                    return;
+                }
+                if !key_state.borrow().search_open || flat.is_empty() {
+                    if key == "Escape" {
+                        key_state.borrow_mut().search_open = false;
+                        render_search(&key_state.borrow());
+                    }
+                    return;
+                }
+                if key == "ArrowDown" {
+                    event.prevent_default();
+                    let mut borrowed = key_state.borrow_mut();
+                    borrowed.search_selected_index =
+                        (borrowed.search_selected_index + 1) % flat.len();
+                    render_search(&borrowed);
+                } else if key == "ArrowUp" {
+                    event.prevent_default();
+                    let mut borrowed = key_state.borrow_mut();
+                    borrowed.search_selected_index =
+                        (borrowed.search_selected_index + flat.len() - 1) % flat.len();
+                    render_search(&borrowed);
+                } else if key == "Enter" {
+                    event.prevent_default();
+                    let index = key_state.borrow().search_selected_index;
+                    if let Some(result) = flat.get(index).cloned() {
+                        select_search_result(key_state.clone(), result);
+                    }
+                } else if key == "Escape" {
+                    key_state.borrow_mut().search_open = false;
+                    render_search(&key_state.borrow());
+                }
+            },
+        );
+        input.set_onkeydown(Some(onkeydown.as_ref().unchecked_ref()));
+        onkeydown.forget();
+    }
+    if let Some(dropdown) = document().get_element_by_id("searchDropdown") {
+        let click_state = state.clone();
+        let onclick =
+            Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+                let Some(target) = event
+                    .target()
+                    .and_then(|target| target.dyn_into::<web_sys::Element>().ok())
+                else {
+                    return;
+                };
+                let Ok(Some(button)) = target.closest("[data-search-index]") else {
+                    return;
+                };
+                let Some(index) = button
+                    .get_attribute("data-search-index")
+                    .and_then(|value| value.parse::<usize>().ok())
+                else {
+                    return;
+                };
+                let sections = display_search_sections(&click_state.borrow());
+                let flat = flat_search_results(&sections);
+                if let Some(result) = flat.get(index).cloned() {
+                    select_search_result(click_state.clone(), result);
+                }
+            });
+        let _ =
+            dropdown.add_event_listener_with_callback("click", onclick.as_ref().unchecked_ref());
+        onclick.forget();
+    }
+    let outside_state = state.clone();
+    let outside =
+        Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+            let inside = event
+                .target()
+                .and_then(|target| target.dyn_into::<web_sys::Element>().ok())
+                .and_then(|target| target.closest(".search-bar").ok().flatten())
+                .is_some();
+            if !inside {
+                outside_state.borrow_mut().search_open = false;
+                render_search(&outside_state.borrow());
+            }
+        });
+    let _ =
+        document().add_event_listener_with_callback("mousedown", outside.as_ref().unchecked_ref());
+    outside.forget();
 }
 
 fn render_details(state: &FrontendState) {
@@ -3386,6 +4048,7 @@ pub fn start() {
     }
     wire_region_presets();
     wire_theme(&state);
+    wire_search(&state);
     wire_timeline(&state);
     render_timeline(&state.borrow());
     schedule_timeline_tick(state.clone());

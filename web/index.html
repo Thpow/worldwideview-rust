@@ -15,6 +15,10 @@
           <p class="eyebrow">WorldWideView Rust</p>
           <h1>Global intelligence globe</h1>
         </div>
+        <div class="search-bar">
+          <input id="searchInput" type="text" autocomplete="off" placeholder="Search places, addresses, flights..." aria-label="Search" />
+          <div id="searchDropdown" class="search-dropdown hidden"></div>
+        </div>
         <nav class="region-presets" aria-label="Camera regions">
           <button id="region-global" type="button">Global</button><button id="region-americas" type="button">Americas</button><button id="region-europe" type="button">Europe</button><button id="region-mena" type="button">MENA</button><button id="region-asiaPacific" type="button">Asia</button><button id="region-africa" type="button">Africa</button><button id="region-oceania" type="button">Oceania</button><button id="region-arctic" type="button">Arctic</button>
         </nav>
@@ -91,6 +95,6 @@
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
     <script src="/cesium-bridge.js"></script>
-    <script type="module" src="/app.js?v=0.59.0"></script>
+    <script type="module" src="/app.js?v=0.60.0"></script>
   </body>
 </html>

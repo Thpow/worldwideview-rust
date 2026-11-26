@@ -35,11 +35,12 @@ export interface InitOutput {
     readonly start: () => void;
     readonly updateCamera: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
     readonly updateSeederHealth: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_1290: (a: number, b: number, c: number, d: any) => void;
-    readonly __wasm_bindgen_func_elem_281: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_281_12: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_281_13: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_285: (a: number, b: number) => void;
+    readonly __wasm_bindgen_func_elem_1374: (a: number, b: number, c: number, d: any) => void;
+    readonly __wasm_bindgen_func_elem_305: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_305_12: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_305_13: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_305_14: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_310: (a: number, b: number) => void;
     readonly __wbindgen_export: (a: number, b: number) => number;
     readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_export3: (a: number, b: number, c: number) => void;

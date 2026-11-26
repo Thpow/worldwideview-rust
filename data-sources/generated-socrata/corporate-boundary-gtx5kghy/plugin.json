@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/gtx5-kghy.json?$limit=5000"
+  },
+  "description": "This map is a representation of each depth layers in the Surface Ponding map from the 2014 Flood Mitigation Study.\r \r This map representation was created as a result of a 2013 to 2016 study done for the Edmonton area to determine the vulnerable areas of Edmonton in regards to a 1 in 100 year rainfall event.\r \r Due to the constant changing of subsurface infrastructure (adding, upgrading, etc.) combined with the constant changing definition of a 1 in 100 year rainfall event (based on historic rainfall amounts), this raster file reflects the results of a study done in 2016 and should neither suggest previous year\u2019s vulnerabilities nor future year\u2019s vulnerabilities.\r \r There are four different colours to show the depth of water that might pool on the ground during a large rainstorm.\r \r Those c",
+  "format": "declarative",
+  "id": "socrata.gtx5kghy.1eef8448",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "Corporate Boundary",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "flood",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/gtx5-kghy",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "gtx5-kghy",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

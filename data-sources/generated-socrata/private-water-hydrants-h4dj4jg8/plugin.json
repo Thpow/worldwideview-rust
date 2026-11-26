@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.calgary.ca/resource/h4dj-4jg8.json?$limit=5000"
+  },
+  "description": "This dataset shows true location of privately owned water hydrants in City of Calgary. The hydrant location is at the end of a hydrant lead connected to water pipe. *The City enters this data into the Water Utility linear network dataset, only when provided and are not responsible for owning, operating, and maintaining these hydrants.*",
+  "format": "declarative",
+  "id": "socrata.h4dj4jg8.eff46285",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Private Water Hydrants",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "water utility",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.calgary.ca/d/h4dj-4jg8",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "h4dj-4jg8",
+    "sourceDomain": "data.calgary.ca",
+    "updateStrategy": "poll"
+  }
+}

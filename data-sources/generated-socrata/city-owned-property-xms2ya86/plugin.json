@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://citydata.mesaaz.gov/resource/xms2-ya86.json?$limit=5000"
+  },
+  "description": "Properties by address and parcel number currently owned or sold by the City. Properties may or may not include buildings. Typically, addresses are included only if a building exists.",
+  "format": "declarative",
+  "id": "socrata.xms2ya86.e4ca1f09",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "City Owned Property",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "property",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://citydata.mesaaz.gov/d/xms2-ya86",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "xms2-ya86",
+    "sourceDomain": "citydata.mesaaz.gov",
+    "updateStrategy": "poll"
+  }
+}

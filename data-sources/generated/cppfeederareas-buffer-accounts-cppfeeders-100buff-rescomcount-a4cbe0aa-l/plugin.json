@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/dty2kHktVXHrqO8i/arcgis/rest/services/CPPFeederAreas_BufferXMBuff100v3/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CPPFeeders_100Buff_RESCOMcount' from 'CPPFeederAreas_Buffer_Accounts'. CPP feeder polygons buffered by 100ft and dissolved on Feeder/Substation attributes. Residential and Commercial account count aggregated to each poly for labeling. ",
+  "format": "declarative",
+  "id": "arcgis.a4cbe0aa83a9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "CPPFeederAreas_Buffer_Accounts: CPPFeeders_100Buff_RESCOMcount",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a4cbe0aa83a94644bd22f5b2e3ff4472",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a4cbe0aa83a94644bd22f5b2e3ff4472",
+    "layerName": "CPPFeeders_100Buff_RESCOMcount",
+    "license": "see upstream item/service terms",
+    "modified": 1752758396000,
+    "numViews": 919705,
+    "owner": "xander",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/dty2kHktVXHrqO8i/arcgis/rest/services/CPPFeederAreas_BufferXMBuff100v3/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

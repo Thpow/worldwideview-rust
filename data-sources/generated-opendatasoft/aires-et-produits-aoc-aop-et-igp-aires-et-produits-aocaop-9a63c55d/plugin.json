@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/aires-et-produits-aocaop-et-igp/exports/json?limit=5000"
+  },
+  "description": " Ce fichier liste les aires g\u00e9ographiques des appellations d'origine contr\u00f4l\u00e9e (AOC)/prot\u00e9g\u00e9e (AOP) et des indications g\u00e9ographiques prot\u00e9g\u00e9es (IGP) et, pour chaque aire g\u00e9ographique, les produits qui lui sont rattach\u00e9s. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_reg",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "aire_geographique": "aire_geographique",
+      "date_maj": "date_maj",
+      "ida": "ida",
+      "idproduit": "idproduit",
+      "produit": "produit",
+      "reference": "reference",
+      "signe_fr": "signe_fr",
+      "signe_ue": "signe_ue"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.airesetproduitsaocaopetigp.9a63c55d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Aires et produits AOC/AOP et IGP",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aires-et-produits-aocaop-et-igp",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/aires-et-produits-aocaop-et-igp/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

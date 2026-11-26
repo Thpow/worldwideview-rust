@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/paris-autrement-balades-dans-les-arrondissements-peripheriques-poi/exports/json?limit=5000"
+  },
+  "description": " Balades insolites au c\u0153ur des 12, 13 et 14\u00e8me arrondissements - Jeu de donn\u00e9es pr\u00e9sentant des parcours et des points d\u2019int\u00e9r\u00eats sur les tr\u00e9sors cach\u00e9s de ces arrondissements. Vous retrouverez le jeu de donn\u00e9es jumeau ici : Paris autrement - Balades dans les arrondissements p\u00e9riph\u00e9riques - Parcours Les 2 jeux de donn\u00e9es Parcours et POI sont li\u00e9s par leurs identifiants uniques renseign\u00e9s dans 2 attributs. - Pour les Parcours : POI associ\u00e9s - Pour les POI : Parcours associ\u00e9s Paris ne serait pas Paris sans la Tour Eiffel, les Champs-Elys\u00e9es, la Basilique de Sacr\u00e9-Coeur ou encore Notre Dame\u2026 Mais Paris ne serait pas Paris sans ses quartiers qui constituent son \u00e2me, plurielle. Que l\u2019on soit parisien, francilien, visiteur, pour sentir le vrai pouls de Paris, il faut savoir fl\u00e2ner dans ses ruelle",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_poi",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "categorie": "categorie",
+      "code_postal": "code_postal",
+      "copyright_image": "copyright_image",
+      "identifiant": "identifiant",
+      "legende": "legende",
+      "parcours": "parcours",
+      "url_image": "url_image"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.parisautrementbaladesdanslesarrondis.915628c1",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Paris autrement - Balades dans les arrondissements p\u00e9riph\u00e9riques - POI",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "paris-autrement-balades-dans-les-arrondissements-peripheriques-poi",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/paris-autrement-balades-dans-les-arrondissements-peripheriques-poi/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

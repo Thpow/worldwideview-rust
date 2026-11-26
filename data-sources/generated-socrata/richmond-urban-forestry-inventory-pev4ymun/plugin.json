@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.transparentrichmond.org/resource/pev4-ymun.json?$limit=5000"
+  },
+  "description": "Richmond Tree Cover by type of tree and location",
+  "format": "declarative",
+  "id": "socrata.pev4ymun.f713c623",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Richmond Urban Forestry Inventory",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "tree inventory",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://www.transparentrichmond.org/d/pev4-ymun",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "pev4-ymun",
+    "sourceDomain": "www.transparentrichmond.org",
+    "updateStrategy": "poll"
+  }
+}

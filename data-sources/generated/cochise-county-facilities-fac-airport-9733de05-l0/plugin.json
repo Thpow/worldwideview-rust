@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/Fac_Location/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fac_Airport' from 'Cochise County Facilities '. Facility locations within Cochise County. These layers are updated on an infrequent basis.",
+  "format": "declarative",
+  "id": "arcgis.9733de055d1d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Cochise County Facilities : Fac_Airport",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9733de055d1d4affb3fe6e037beb1ec5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9733de055d1d4affb3fe6e037beb1ec5",
+    "layerName": "Fac_Airport",
+    "license": "see upstream item/service terms",
+    "modified": 1727115429000,
+    "numViews": 1161984,
+    "owner": "TerryCouchenour",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/Fac_Location/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

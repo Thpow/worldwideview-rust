@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/XxHmL09eFqJWI0gE/arcgis/rest/services/Storm_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Valve' from 'Bismarck Stormwater Infrastructure View'. Detailed stormwater infrastructure layers for Bismarck, including pipes, manholes, inlets, valves, pump stations, and detention ponds for comprehensive urban water management.",
+  "format": "declarative",
+  "id": "arcgis.92a520ab9126.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Bismarck Stormwater Infrastructure View: Valve",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "92a520ab91264622b9332b0c50e1f9f9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=92a520ab91264622b9332b0c50e1f9f9",
+    "layerName": "Valve",
+    "license": "see upstream item/service terms",
+    "modified": 1784562676000,
+    "numViews": 994562,
+    "owner": "BismarckGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/XxHmL09eFqJWI0gE/arcgis/rest/services/Storm_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

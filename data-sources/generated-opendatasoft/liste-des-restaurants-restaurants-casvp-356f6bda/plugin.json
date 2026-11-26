@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/restaurants-casvp/exports/json?limit=5000"
+  },
+  "description": " Liste des restaurants du CASVP . Pour plus d'informations sur les horaires d'ouvertures notamment des restaurants Solidaires (S) https://www.paris.fr/services-et-infos-pratiques/social-et-solidarites/personnes-en-situation-de-precarite/distribution-de-repas-123#les-restaurants-solidaires_3 ou des restaurants Emeraude (E): https://www.paris.fr/services-et-infos-pratiques/social-et-solidarites/seniors-a-paris/seniors-a-paris-aides-droits-et-lieux-de-ressources-2458#les-services-aux-parisiens-agees_17 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_restaurant",
+    "latitude": "tt.lat",
+    "longitude": "tt.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code": "code",
+      "nom_restaurant": "nom_restaurant",
+      "type": "type",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.restaurantscasvp.356f6bda",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Liste des restaurants",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "restaurants-casvp",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "tt",
+    "homepage": "https://opendata.paris.fr/explore/dataset/restaurants-casvp/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

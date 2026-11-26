@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/arcgis/rest/services/Private_School_Locations_Current/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EDGE_GEOCODE_PRIVATESCH_CURRENT' from 'Private School Locations - Current'. Point locations of 2023-24 private schools created by the National Center for Education Statistics\u2019 (NCES) Education Demographic and Geographic Estimates (EDGE) program.",
+  "format": "declarative",
+  "id": "arcgis.1c004a108b18.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Private School Locations - Current: EDGE_GEOCODE_PRIVATESCH_CURRENT",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1c004a108b18460bba1ddb29ec1f7982",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1c004a108b18460bba1ddb29ec1f7982",
+    "layerName": "EDGE_GEOCODE_PRIVATESCH_CURRENT",
+    "license": "see upstream item/service terms",
+    "modified": 1794849694000,
+    "numViews": 1076561,
+    "owner": "OpenDataMgr_NCES",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/arcgis/rest/services/Private_School_Locations_Current/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

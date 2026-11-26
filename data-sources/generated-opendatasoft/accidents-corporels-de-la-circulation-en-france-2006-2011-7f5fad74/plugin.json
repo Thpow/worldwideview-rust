@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/accidents-corporels-de-la-circulation-en-france/exports/json?limit=5000"
+  },
+  "description": " Lors de l'OpenDataCamp organis\u00e9 par Etalab et Devoxx le 16 avril 2014. La base de donn\u00e9es des accidents du Minist\u00e8re de l'Int\u00e9rieur concernant la p\u00e9riode 2006-2011 a pu \u00eatre reformat\u00e9e (travail collectif) afin d'\u00eatre importable dans un SGBD classique et mis \u00e0 disposition en ressource du jeu de donn\u00e9es initial. Le jeu donn\u00e9es suivant en est une version enrichie avec les codes INSEE du Geofla de 2011. Une colonne \"geoflamatch\" indique soit \"O\", soit \"N\" pour signifier s'il correspond ou non. Soit \"C\" lorsqu'il a du \u00eatre corrig\u00e9 pour correspondre. L'outre-mer n'a pas \u00e9t\u00e9 trait\u00e9 en ce sens, il est not\u00e9 \"N\" par d\u00e9faut. Licence ODbL \u00a9 IdeesLibres.org 05/2014, Participants de l' OpenDataCamp 16/04/2014, Minist\u00e8re de l\u2019Int\u00e9rieur 04/2014 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libellevoie",
+    "latitude": "coord.lat",
+    "longitude": "coord.lon",
+    "properties": {
+      "agg": "agg",
+      "atm": "atm",
+      "catr": "catr",
+      "col": "col",
+      "dep": "dep",
+      "int": "int",
+      "lum": "lum",
+      "org": "org"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.accidentscorporelsdelacirculationenf.7f5fad74",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "opendatasoft"
+  ],
+  "name": "Accidents corporels de la circulation en France 2006-2011",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "accidents-corporels-de-la-circulation-en-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coord",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/accidents-corporels-de-la-circulation-en-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

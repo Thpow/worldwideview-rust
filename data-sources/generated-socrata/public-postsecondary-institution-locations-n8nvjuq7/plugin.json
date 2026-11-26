@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://educationtocareer.data.mass.gov/resource/n8nv-juq7.json?$limit=5000"
+  },
+  "description": "This dataset contains latitude and longitude coordinates for the main campuses of all public institutions of higher education in Massachusetts as of 2026. Branch and satellite campuses are not included.  To join this dataset with other E2C Hub datasets, use the INSTITUTION or <a href=\"https://blog.collegeboard.org/how-look-ceeb-codes/\">CEEB_CODE</a> columns where available.",
+  "format": "declarative",
+  "id": "socrata.n8nvjuq7.840a8619",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "socrata-open-data"
+  ],
+  "name": "Public Postsecondary Institution Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a855f7",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "satellite",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://educationtocareer.data.mass.gov/d/n8nv-juq7",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "n8nv-juq7",
+    "sourceDomain": "educationtocareer.data.mass.gov",
+    "updateStrategy": "poll"
+  }
+}

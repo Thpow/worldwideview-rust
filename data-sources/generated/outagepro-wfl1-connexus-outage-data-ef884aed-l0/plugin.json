@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/tLxmfwKZGo8Ff5TR/arcgis/rest/services/OutagePro_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Connexus Outage Data' from 'OutagePro_WFL1'. Connexus Energy Outage Map ",
+  "format": "declarative",
+  "id": "arcgis.ef884aed073c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "OutagePro_WFL1: Connexus Outage Data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ef884aed073c418ea1ebfa496879b73b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ef884aed073c418ea1ebfa496879b73b",
+    "layerName": "Connexus Outage Data",
+    "license": "see upstream item/service terms",
+    "modified": 1759865547000,
+    "numViews": 916225,
+    "owner": "Svc_UNSchedTask_Prod",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/tLxmfwKZGo8Ff5TR/arcgis/rest/services/OutagePro_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

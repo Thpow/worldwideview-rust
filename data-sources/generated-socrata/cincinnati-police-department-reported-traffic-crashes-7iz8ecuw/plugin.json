@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.cincinnati-oh.gov/resource/7iz8-ecuw.json?$limit=5000"
+  },
+  "description": "This dataset includes reported traffic crashes in Cincinnati, including crash details and people involved.  This dataset refreshes daily at 8:00 am.   Please view the attachment below for additional information on methodology, definitions, and frequently asked questions.",
+  "format": "declarative",
+  "id": "socrata.7iz8ecuw.d62034ad",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Cincinnati Police Department Reported Traffic Crashes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic collision",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cincinnati-oh.gov/d/7iz8-ecuw",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "7iz8-ecuw",
+    "sourceDomain": "data.cincinnati-oh.gov",
+    "updateStrategy": "poll"
+  }
+}

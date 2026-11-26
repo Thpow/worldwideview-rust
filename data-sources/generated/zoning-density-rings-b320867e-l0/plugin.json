@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/tslDSeWNuCpGNCV9/arcgis/rest/services/Zoning/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Density Rings' from 'Zoning'. Zoning and Overlay Districts",
+  "format": "declarative",
+  "id": "arcgis.b320867ecc7a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Zoning: Density Rings",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b320867ecc7a49fda4315cc670565c27",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b320867ecc7a49fda4315cc670565c27",
+    "layerName": "Density Rings",
+    "license": "see upstream item/service terms",
+    "modified": 1679582264000,
+    "numViews": 928243,
+    "owner": "RochesterNHGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/tslDSeWNuCpGNCV9/arcgis/rest/services/Zoning/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

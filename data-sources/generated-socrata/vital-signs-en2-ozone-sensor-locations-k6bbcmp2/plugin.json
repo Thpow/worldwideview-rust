@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.bayareametro.gov/resource/k6bb-cmp2.json?$limit=5000"
+  },
+  "description": "Data is collected at specific sensor sites operated by the Air District that capture the concentration of ozone in the air; sensor locations may change over the years and thus only minor relocations are shown as the same station in this analysis (e.g., sensor moved across the street from its prior location). Data are used to calculate the 8-hour peak concentration for ozone. The fourth-highest day of the year is identified and then reported as a three-year rolling average to minimize noise associated with any given year. These averaged are compared to the national air quality standard to determine compliance. The worst location site may shift from year to year depending on which sensor location had the highest levels of ozone over that particular time period.",
+  "format": "declarative",
+  "id": "socrata.k6bbcmp2.f801d132",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Vital Signs: EN2 - Ozone Sensor Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "noise sensor",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.bayareametro.gov/d/k6bb-cmp2",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "k6bb-cmp2",
+    "sourceDomain": "data.bayareametro.gov",
+    "updateStrategy": "poll"
+  }
+}

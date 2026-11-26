@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/logements-en-2015-maille-iris/exports/json?limit=5000"
+  },
+  "description": " La base INSEE \u00ab Logement \u00bb, dont est extraite ce jeu de donn\u00e9es, fournit des donn\u00e9es sur les caract\u00e9ristiques des r\u00e9sidences principales, la date d'emm\u00e9nagement, la possession d'une voiture ainsi que le parc de logements, maisons et appartements. Les informations sont disponibles \u00e0 la maille IRIS ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_epci",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune_ou_arm": "commune_ou_arm",
+      "departement": "departement",
+      "grand_quartier": "grand_quartier",
+      "iris": "iris",
+      "libelle_commune_ou_arm": "libelle_commune_ou_arm",
+      "libelle_de_l_iris": "libelle_de_l_iris",
+      "region": "region",
+      "unite_urbaine": "unite_urbaine"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.logementsen2015mailleiris.1760de96",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Logements en 2015 - Maille IRIS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "logements-en-2015-maille-iris",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/logements-en-2015-maille-iris/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

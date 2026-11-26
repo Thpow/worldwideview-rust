@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/kXGqZY4GIOcEYxoF/arcgis/rest/services/Schools_LISD_Data_Pipeline_Input/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Schools_LISD_Data_Pipeline_Input' from 'Schools_LISD_Data_Pipeline_Input'.",
+  "format": "declarative",
+  "id": "arcgis.dc1b01d682c2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Schools_LISD_Data_Pipeline_Input: Schools_LISD_Data_Pipeline_Input",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dc1b01d682c247d3895eed2baf3954ea",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dc1b01d682c247d3895eed2baf3954ea",
+    "layerName": "Schools_LISD_Data_Pipeline_Input",
+    "license": "see upstream item/service terms",
+    "modified": 1723813344000,
+    "numViews": 985258,
+    "owner": "jkirkland@cityoflewisville.com_Lewisville",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/kXGqZY4GIOcEYxoF/arcgis/rest/services/Schools_LISD_Data_Pipeline_Input/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/eGRID_Subregions_Percent_Change/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'eGRID_Subregions_Percent_Change' from 'eGRID_Subregions_Percent_Change'. Feature layer that shows the changes in emission rates and fuel mixes for eGRID between 2022 and 2023",
+  "format": "declarative",
+  "id": "arcgis.fe87bf2e1984.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "eGRID_Subregions_Percent_Change: eGRID_Subregions_Percent_Change",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fe87bf2e198448d09a3e2756c1b15d61",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fe87bf2e198448d09a3e2756c1b15d61",
+    "layerName": "eGRID_Subregions_Percent_Change",
+    "license": "see upstream item/service terms",
+    "modified": 1752770096000,
+    "numViews": 1198142,
+    "owner": "aseifert_EPA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/eGRID_Subregions_Percent_Change/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

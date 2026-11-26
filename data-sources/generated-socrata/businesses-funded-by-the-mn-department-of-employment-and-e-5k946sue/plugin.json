@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.ramseycountymn.gov/resource/5k94-6sue.json?$limit=5000"
+  },
+  "description": "Businesses that received funding from the Minnesota Department of Employment and Economic Development. Data is through March 31, 2021.  Learn more about the program at https://mn.gov/deed/government/financial-assistance/relief/.",
+  "format": "declarative",
+  "id": "socrata.5k946sue.3d11c62e",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Businesses funded by the MN Department of Employment and Economic Development",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "economic development",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.ramseycountymn.gov/d/5k94-6sue",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "5k94-6sue",
+    "sourceDomain": "data.ramseycountymn.gov",
+    "updateStrategy": "poll"
+  }
+}

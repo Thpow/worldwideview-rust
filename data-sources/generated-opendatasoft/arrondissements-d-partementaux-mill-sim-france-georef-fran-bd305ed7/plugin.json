@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-france-arrondissement-departemental-millesime/exports/json?limit=5000"
+  },
+  "description": " Contours officiels des arrondissements d\u00e9partementaux de France m\u00e9tropolitaine et des DROM, mill\u00e9sim\u00e9s depuis 2015, soit environ 330 arrondissements, subdivisions administratives des d\u00e9partements dont le chef-lieu est une sous-pr\u00e9fecture ou la pr\u00e9fecture. Ce jeu de donn\u00e9es fait partie du r\u00e9f\u00e9rentiel g\u00e9ographique Huwise (Georef) , utilis\u00e9 par les processeurs et outils de la plateforme pour les jointures spatiales, le g\u00e9ocodage et la cartographie. Enrichissements Rattachement au d\u00e9partement et \u00e0 la r\u00e9gion Codes ISO 3166-3 de la zone (m\u00e9tropole, DROM) Indicateur d'appartenance \u00e0 une collectivit\u00e9 territoriale unique G\u00e9om\u00e9tries simplifi\u00e9es pour un affichage rapide sur la plateforme Cas d'usage Jointures spatiales : rattacher des coordonn\u00e9es ou des codes INSEE \u00e0 leur arrondissement. Cartographi",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arrdep_code": "arrdep_code",
+      "arrdep_current_code": "arrdep_current_code",
+      "arrdep_name": "arrdep_name",
+      "dep_code": "dep_code",
+      "dep_name": "dep_name",
+      "reg_code": "reg_code",
+      "reg_name": "reg_name",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georeffrancearrondissementdepartemen.bd305ed7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Arrondissements d\u00e9partementaux - Mill\u00e9sim\u00e9 - France",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-france-arrondissement-departemental-millesime",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-france-arrondissement-departemental-millesime/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

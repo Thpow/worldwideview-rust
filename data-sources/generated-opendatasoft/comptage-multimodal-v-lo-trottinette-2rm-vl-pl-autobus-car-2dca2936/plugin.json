@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/comptage-multimodal-comptages/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es des comptages multimodaux horaires par mode de d\u00e9placement issus de capteurs thermiques. La Ville de Paris collecte des donn\u00e9es de comptages de v\u00e9hicules par : Modes de d\u00e9placements (Trottinettes, Trottinettes + V\u00e9los (lorsque la distinction entre ces 2 modes de d\u00e9placement n\u2019est pas impl\u00e9ment\u00e9 sur le capteur), V\u00e9los, 2 roues motoris\u00e9es, V\u00e9hicules l\u00e9gers &lt; 3,5 tonnes, V\u00e9hicules lourds &gt; 3,5 tonnes, Autobus &amp; autocars), Types de file de circulation (Corona-pistes, Pistes cyclables, Voies de circulation g\u00e9n\u00e9rales), Sens de circulation . Ces donn\u00e9es sont construites en exploitant un algorithme d\u2019intelligence artificielle qui analyse les images issues de cam\u00e9ras thermiques install\u00e9es sur l\u2019espace public. Les images issues de cam\u00e9ras thermiques ne permettent pas d\u2019iden",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "label",
+    "latitude": "coordonnees_geo.lat",
+    "longitude": "coordonnees_geo.lon",
+    "properties": {
+      "id_site": "id_site",
+      "id_trajectoire": "id_trajectoire",
+      "label": "label",
+      "mode": "mode",
+      "nb_usagers": "nb_usagers",
+      "sens": "sens",
+      "t": "t",
+      "voie": "voie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.comptagemultimodalcomptages.2dca2936",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Comptage multimodal (V\u00e9lo, Trottinette, 2RM, VL, PL, Autobus-car) - Comptages",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "comptage-multimodal-comptages",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geo",
+    "homepage": "https://opendata.paris.fr/explore/dataset/comptage-multimodal-comptages/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

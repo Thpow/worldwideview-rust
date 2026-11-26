@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://gnb.socrata.com/resource/jc8c-rvtw.json?$limit=5000"
+  },
+  "description": "This layer contains point features that represent the locations of exploration trenches in New Brunswick. Geological data collected in exploration trenches are useful for mineral exploration and bedrock mapping. These data were compiled using archived mineral assessment reports of work (1950s to present), mining lease documents, and other sources. Data accuracy is variable depending on the source. / Cette couche contient des \u00e9l\u00e9ments ponctuels qui repr\u00e9sentent les emplacements des tranch\u00e9es d\u2019exploration au Nouveau-Brunswick. Les donn\u00e9es g\u00e9ologiques recueillies dans les tranch\u00e9es d\u2019exploration sont utiles pour l\u2019exploration des min\u00e9raux de la cartographie des substrats. Ces donn\u00e9es ont \u00e9t\u00e9 compil\u00e9es \u00e0 l\u2019aide de rapports archiv\u00e9s sur les travaux d\u2019\u00e9valuation des min\u00e9raux (de 1950 \u00e0 aujourd\u2019",
+  "format": "declarative",
+  "id": "socrata.jc8crvtw.8991a508",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Exploration Trenches / Tranch\u00e9es d\u2019exploration",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "mining",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://gnb.socrata.com/d/jc8c-rvtw",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "jc8c-rvtw",
+    "sourceDomain": "gnb.socrata.com",
+    "updateStrategy": "poll"
+  }
+}

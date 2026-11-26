@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://www.data.act.gov.au/resource/brcf-dtw2.json?$limit=5000"
+  },
+  "description": "ACT ESA incidents, 2004 2007.  Incident locations have been generalised to the centroid of the suburb in which they fall. This is one of a suite of datasets showing ACT ESA incidents between 2004 and 2016. Note that due to difference in the data export and upload process, incident counts may differ from those shown in the ESA annual report.",
+  "format": "declarative",
+  "id": "socrata.brcfdtw2.4a3c23d2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "layer_0",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "emergency incidents",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://www.data.act.gov.au/d/brcf-dtw2",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "brcf-dtw2",
+    "sourceDomain": "www.data.act.gov.au",
+    "updateStrategy": "poll"
+  }
+}

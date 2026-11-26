@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/0jWpHMuhmHsukKE3/arcgis/rest/services/Evacuation_Notification_Areas__Public_VIEW_NEW/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Evacuation Notification Areas' from 'Evacuation Notification Areas - Public VIEW'. Evacuation Notification Areas for all hazards in Boulder County for the ODM public emergency map",
+  "format": "declarative",
+  "id": "arcgis.76ffaecca947.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Evacuation Notification Areas - Public VIEW: Evacuation Notification Areas",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "76ffaecca94745548a698023de5af89e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=76ffaecca94745548a698023de5af89e",
+    "layerName": "Evacuation Notification Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1748816335000,
+    "numViews": 943471,
+    "owner": "mwatson@bouldercounty.gov_bouldercounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/0jWpHMuhmHsukKE3/arcgis/rest/services/Evacuation_Notification_Areas__Public_VIEW_NEW/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

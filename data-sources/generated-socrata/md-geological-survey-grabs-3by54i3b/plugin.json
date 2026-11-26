@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://opendata.maryland.gov/resource/3by5-4i3b.json?$limit=5000"
+  },
+  "description": "Compiled data from MGS sediment grab samples from 1984-2012 (listed in order of  ascending FID #) 2007 - These samples were collected using a Van Veen grab sampler. Samples were collected on 3/12/2007 as part of the Ocean City, MD Sand Shoal Study conducted by the Alpine Ocean Seismic Survey. 2011 - These samples were collected as part of CZM Agreement 14-14-1846 CZM 151 (Chesapeake and Coastal Services) 2012 - These samples were collected as part of CZM Agreement 14-14-1846 CZM 151 (Chesapeake and Coastal Services) 1984 - 131 grab samples were collected during the summer of 1984. This work was associated with cooperative agreement 14-12-001-30316 between Maryland Geological Survey and the Bureau of Economic Geology University of Texas at Austin as agent for Branch of Geologic and Geophysi",
+  "format": "declarative",
+  "id": "socrata.3by54i3b.56ca3413",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "MD Geological Survey Grabs",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "environmental sensor",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://opendata.maryland.gov/d/3by5-4i3b",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "3by5-4i3b",
+    "sourceDomain": "opendata.maryland.gov",
+    "updateStrategy": "poll"
+  }
+}

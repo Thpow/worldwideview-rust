@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.everettwa.gov/resource/mivy-kmbm.json?$limit=5000"
+  },
+  "description": "Daily average bus stop utilization.  How to read our bus stop descriptions: most stops are located at intersections, on the street that is listed first in the description. The notations in the \"< >\" brackets show the direction of the bus and location of the stop relative to the intersection.   For example, the stop at \"SE EVERETT MALL WAY & 7TH AVE SE <EB, FS>\" is on SE Everett Mall Way, close to the intersection with 7th Ave SE. The bus will travel eastbound on SE Everett Mall Way, and it is far side of the intersection, so the bus will cross 7th Ave SE to reach the stop.   EB - eastbound; WB - westbound; SB -southbound; NB - northbound  ll FS - far side of the intersection, NS - nearside of the intersection, MB - midblock",
+  "format": "declarative",
+  "id": "socrata.mivykmbm.bc5d0220",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Everett Transit - Bus Stop Utilization",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "transit stop",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.everettwa.gov/d/mivy-kmbm",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "mivy-kmbm",
+    "sourceDomain": "data.everettwa.gov",
+    "updateStrategy": "poll"
+  }
+}

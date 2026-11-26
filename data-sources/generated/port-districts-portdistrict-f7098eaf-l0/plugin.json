@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/Port_Districts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PortDistrict' from 'Port_Districts'. Polygon geometry dataset showing the boundaries of port districts in Benton County, WA.",
+  "format": "declarative",
+  "id": "arcgis.f7098eaf9e35.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Port_Districts: PortDistrict",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f7098eaf9e354c23987f4858c6d37588",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f7098eaf9e354c23987f4858c6d37588",
+    "layerName": "PortDistrict",
+    "license": "see upstream item/service terms",
+    "modified": 1788898954000,
+    "numViews": 1099208,
+    "owner": "BC_014",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/Port_Districts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

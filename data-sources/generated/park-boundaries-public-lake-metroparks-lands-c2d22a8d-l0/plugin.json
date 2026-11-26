@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/rSEU73LH8rcqHJ12/arcgis/rest/services/ParkBoundaries_2_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Lake Metroparks Lands' from 'Park Boundaries Public'. Lake Metroparks Parks, Conservation Easements, and Program Lands",
+  "format": "declarative",
+  "id": "arcgis.c2d22a8d5528.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Park Boundaries Public: Lake Metroparks Lands",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c2d22a8d55284f9480458431ac1f6264",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c2d22a8d55284f9480458431ac1f6264",
+    "layerName": "Lake Metroparks Lands",
+    "license": "see upstream item/service terms",
+    "modified": 1752065925000,
+    "numViews": 1055028,
+    "owner": "lmpgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/rSEU73LH8rcqHJ12/arcgis/rest/services/ParkBoundaries_2_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

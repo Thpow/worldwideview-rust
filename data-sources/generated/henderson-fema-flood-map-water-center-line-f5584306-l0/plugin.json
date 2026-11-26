@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/4x7oelC9W8TNucjG/arcgis/rest/services/Henderson_FEMA_Flood_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Center Line' from 'Henderson FEMA Flood Map'. Henderson FEMA Flood Map",
+  "format": "declarative",
+  "id": "arcgis.f55843064245.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Henderson FEMA Flood Map: Water Center Line",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f558430642454661935a0fe85cd26918",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f558430642454661935a0fe85cd26918",
+    "layerName": "Water Center Line",
+    "license": "see upstream item/service terms",
+    "modified": 1762186109000,
+    "numViews": 952035,
+    "owner": "bis_HendersonCAD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/4x7oelC9W8TNucjG/arcgis/rest/services/Henderson_FEMA_Flood_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

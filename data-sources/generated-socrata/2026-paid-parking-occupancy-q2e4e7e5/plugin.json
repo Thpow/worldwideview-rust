@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://cos-data.seattle.gov/resource/q2e4-e7e5.json?$limit=5000"
+  },
+  "description": "The City of Seattle has created an on-street paid parking occupancy data set and is providing access to this data set for public use for research and entrepreneurial purposes under the City\u2019s Open Data Program. This data set contains all records for 2026.",
+  "format": "declarative",
+  "id": "socrata.q2e4e7e5.87a579bc",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "socrata-open-data"
+  ],
+  "name": "2026 Paid Parking Occupancy",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a855f7",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "research station",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://cos-data.seattle.gov/d/q2e4-e7e5",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "q2e4-e7e5",
+    "sourceDomain": "cos-data.seattle.gov",
+    "updateStrategy": "poll"
+  }
+}

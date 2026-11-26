@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://internal-sandiegocounty.data.socrata.com/resource/wb63-ng6i.json?$limit=5000"
+  },
+  "description": "Socrata open dataset wb63-ng6i.",
+  "format": "declarative",
+  "id": "socrata.wb63ng6i.ac0cd2f8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Air Pollution Control Active Board Petitions",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "air quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://internal-sandiegocounty.data.socrata.com/d/wb63-ng6i",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "wb63-ng6i",
+    "sourceDomain": "internal-sandiegocounty.data.socrata.com",
+    "updateStrategy": "poll"
+  }
+}

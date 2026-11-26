@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/FGr1D95XCGALKXqM/arcgis/rest/services/US_Census_Regions_Divisions/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'US_Census_Regions_Divisions' from 'US Census Regions Divisions'.",
+  "format": "declarative",
+  "id": "arcgis.7a47706f0f5a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "US Census Regions Divisions: US_Census_Regions_Divisions",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7a47706f0f5a4ebd82e4150e08c8c215",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7a47706f0f5a4ebd82e4150e08c8c215",
+    "layerName": "US_Census_Regions_Divisions",
+    "license": "see upstream item/service terms",
+    "modified": 1665755797000,
+    "numViews": 942765,
+    "owner": "EIA.gov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/FGr1D95XCGALKXqM/arcgis/rest/services/US_Census_Regions_Divisions/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

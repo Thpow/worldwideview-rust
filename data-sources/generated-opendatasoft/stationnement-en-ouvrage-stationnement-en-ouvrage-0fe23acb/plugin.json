@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/stationnement-en-ouvrage/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es liste les parcs de stationnements conc\u00e9d\u00e9s de la Ville de Paris, leurs entr\u00e9es, l'offre tarifaire ainsi que les types de v\u00e9hicules accueillis. Cette donn\u00e9e g\u00e9ographique g\u00e9olocalise l'ensemble des parcs de stationnement sur leur entr\u00e9e principale et d\u00e9crit l'offre de stationnement tel que d\u00e9finie par schema.data.gouv.fr reposant sur la loi d\u2019orientation des mobilit\u00e9s (LOM). La LOM d\u00e9signe les collectivit\u00e9s territoriales comme \u00e9tant responsables de la mise \u00e0 disposition des donn\u00e9es sur la plateforme transport.data.gouv.fr, qui constitue le Point d\u2019Acc\u00e8s National des donn\u00e9es de mobilit\u00e9 pour la France. En compl\u00e9ment, la Ville de Paris fournie des informations compl\u00e9mentaires sur la localisation des entr\u00e9es de parcs de stationnement et sur des sp\u00e9cificit\u00e9s tarifaires ou de s",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "gratuit": "gratuit",
+      "id": "id",
+      "insee": "insee",
+      "nb_places": "nb_places",
+      "nom": "nom",
+      "type_usagers": "type_usagers",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationnementenouvrage.0fe23acb",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stationnement en ouvrage",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stationnement-en-ouvrage",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/stationnement-en-ouvrage/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

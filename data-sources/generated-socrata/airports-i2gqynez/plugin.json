@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://opendata.maryland.gov/resource/i2gq-ynez.json?$limit=5000"
+  },
+  "description": "The Airports database is a geographic point database of aircraft landing facilities in the State of Maryland. Attribute data is provided on the physical and operational characteristics of the landing facility, current usage including enplanements and aircraft operations, congestion levels and usage categories. This geospatial data is derived from the FAA's National Airspace System Resource Aeronautical Data Product. This dataset only contains features located within the State of Maryland.",
+  "format": "declarative",
+  "id": "socrata.i2gqynez.0a5fa619",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "socrata-open-data"
+  ],
+  "name": "Airports",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#60a5fa",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "airport",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://opendata.maryland.gov/d/i2gq-ynez",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "i2gq-ynez",
+    "sourceDomain": "opendata.maryland.gov",
+    "updateStrategy": "poll"
+  }
+}

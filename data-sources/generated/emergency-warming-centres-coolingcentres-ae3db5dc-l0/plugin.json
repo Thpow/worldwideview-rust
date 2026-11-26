@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/UQRxibT91qYLnH5x/arcgis/rest/services/Data_-_Cooling_Centres_(view)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CoolingCentres' from 'Emergency Warming Centres'. Public - Spatial data service showing locations and status of emergency Warming Centres for use during temperature events.",
+  "format": "declarative",
+  "id": "arcgis.ae3db5dc085a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Emergency Warming Centres: CoolingCentres",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ae3db5dc085a41c3853061b87e410ff6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ae3db5dc085a41c3853061b87e410ff6",
+    "layerName": "CoolingCentres",
+    "license": "see upstream item/service terms",
+    "modified": 1776357954000,
+    "numViews": 1229796,
+    "owner": "RDCO_EOC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/UQRxibT91qYLnH5x/arcgis/rest/services/Data_-_Cooling_Centres_(view)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

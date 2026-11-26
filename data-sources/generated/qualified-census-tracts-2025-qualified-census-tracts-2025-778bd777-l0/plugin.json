@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/QUALIFIED_CENSUS_TRACTS/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'QUALIFIED_CENSUS_TRACTS_2025' from 'Qualified Census Tracts 2025'. This dataset provides data on Qualified Census Tracts for the Low-Income Housing Tax Credit Program for 2025. LIHTC Qualified Census Tracts, as defined under the section 42(d)(5)(B) of the of the Internal Revenue Code of 1986, include any census tract (or equivalent geographic area defined by the Bureau of the Census) in which at least 50 percent o",
+  "format": "declarative",
+  "id": "arcgis.778bd77740e3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Qualified Census Tracts 2025: QUALIFIED_CENSUS_TRACTS_2025",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "778bd77740e34b20a35e611232fa551f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=778bd77740e34b20a35e611232fa551f",
+    "layerName": "QUALIFIED_CENSUS_TRACTS_2025",
+    "license": "see upstream item/service terms",
+    "modified": 1758746697000,
+    "numViews": 1107287,
+    "owner": "HUD.Official.Content",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/QUALIFIED_CENSUS_TRACTS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

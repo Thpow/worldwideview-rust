@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/plub_sectpart/exports/json?limit=5000"
+  },
+  "description": " Plan Local d'Urbanisme Bioclimatique de Paris - Secteurs soumis \u00e0 des dispositions particuli\u00e8res Version du PLU mise en compatibilit\u00e9 le 17 octobre 2025. Documentation compl\u00e8te : cf. \"Secteur de dispositions particuli\u00e8res.pdf\" en pi\u00e8ce jointe. Donn\u00e9es disponibles pour information et sans valeur r\u00e9glementaire. Pour acc\u00e9der au PLU officiel, consulter le Portail des R\u00e8gles d'Urbanisme de Paris. Pour acc\u00e9der aux autres donn\u00e9es du PLU disponibles sur l'Opendata, consulter cette page . Les documents et donn\u00e9es du PLU sont \u00e9galement t\u00e9l\u00e9chargeables sur le G\u00e9oportail National de l'Urbanisme . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "type_sp",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "a01_dp": "a01_dp",
+      "a01_oap": "a01_oap",
+      "a01_ug141": "a01_ug141",
+      "n_sq_sp": "n_sq_sp",
+      "objectid": "objectid",
+      "st_area_shape": "st_area_shape",
+      "texte_sp": "texte_sp",
+      "type_sp": "type_sp"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.plubsectpart.926734fa",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "PLU bioclimatique - Secteurs soumis \u00e0 des dispositions particuli\u00e8res",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plub_sectpart",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/plub_sectpart/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

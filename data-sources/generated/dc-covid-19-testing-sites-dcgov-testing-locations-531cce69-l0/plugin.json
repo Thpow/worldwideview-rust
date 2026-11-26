@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/neT9SoYxizqTHZPH/arcgis/rest/services/COVID_19_Testing_Locations_DB_WFL1_vw/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DCGov_Testing_Locations' from 'DC COVID-19 Testing Sites'. COVID-19 testing sites in the District of Columbia. More information at https://coronavirus.dc.gov/testing.",
+  "format": "declarative",
+  "id": "arcgis.531cce69336a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "DC COVID-19 Testing Sites: DCGov_Testing_Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "531cce69336a4ba3ac0e67bfe419c16b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=531cce69336a4ba3ac0e67bfe419c16b",
+    "layerName": "DCGov_Testing_Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1673990486000,
+    "numViews": 1091188,
+    "owner": "Timothy.Hutchison@dc.gov_DCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/neT9SoYxizqTHZPH/arcgis/rest/services/COVID_19_Testing_Locations_DB_WFL1_vw/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

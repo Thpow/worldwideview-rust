@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://internal.open.piercecountywa.gov/resource/ki77-7tu6.json?$limit=5000"
+  },
+  "description": "2015 data source: https://data.wa.gov/Natural-Resources-Environment/Annual-2015-Water-Quality-Index-Data/u9d5-kb9m/data\r data source: https://data.wa.gov/Natural-Resources-Environment/Water-Quality-Index-Scores-1994-2013-from-The-WA-S/k5fe-2e4s/data",
+  "format": "declarative",
+  "id": "socrata.ki777tu6.cec688fb",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Annual Water Quality Index Score",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "water quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://internal.open.piercecountywa.gov/d/ki77-7tu6",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ki77-7tu6",
+    "sourceDomain": "internal.open.piercecountywa.gov",
+    "updateStrategy": "poll"
+  }
+}

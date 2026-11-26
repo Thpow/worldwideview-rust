@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-netherlands-postcode-pc4/exports/json?limit=5000"
+  },
+  "description": " This dataset is based on the data provided by the Central Bureau voor de Statistiek on different statistical metrics at the postcode level. Only the 4-digit postcodes (PC4) are available, the 5-digit and 6-digit are not freely available from the Dutch authorities. Enhancements - add administrative hierarchy: Gemeenten and Provincie. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "prov_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gem_code": "gem_code",
+      "gem_name": "gem_name",
+      "pc4_code": "pc4_code",
+      "prov_code": "prov_code",
+      "prov_name": "prov_name",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georefnetherlandspostcodepc4.c686f5d3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Postcodes - Netherlands",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-netherlands-postcode-pc4",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-netherlands-postcode-pc4/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

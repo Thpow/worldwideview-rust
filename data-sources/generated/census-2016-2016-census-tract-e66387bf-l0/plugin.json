@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/rl7ACuZkiFsmDA2g/arcgis/rest/services/Census2016/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer '2016 Census Tract' from 'Census 2016'. Statistics Canada Census Data from 2016. This dataset includes all tables provided by Statistics Canada joined with the census tracts. Each topic covered by the census is featured as a separate table in this dataset.",
+  "format": "declarative",
+  "id": "arcgis.e66387bfc43e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Census 2016: 2016 Census Tract",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e66387bfc43e4430903f07daf5c640dc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e66387bfc43e4430903f07daf5c640dc",
+    "layerName": "2016 Census Tract",
+    "license": "see upstream item/service terms",
+    "modified": 1655910981000,
+    "numViews": 1065174,
+    "owner": "BramptonMaps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/rl7ACuZkiFsmDA2g/arcgis/rest/services/Census2016/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

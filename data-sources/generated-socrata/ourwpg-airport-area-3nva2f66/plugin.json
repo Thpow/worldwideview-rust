@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.winnipeg.ca/resource/3nva-2f66.json?$limit=5000"
+  },
+  "description": "Airport Area policies, described in section F1 of Complete Communities 2.0, support the vital economic importance of Winnipeg JAR International Airport and surrounding lands.",
+  "format": "declarative",
+  "id": "socrata.3nva2f66.e39ffb4c",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "socrata-open-data"
+  ],
+  "name": "OurWPG Airport Area",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#60a5fa",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "airport",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.winnipeg.ca/d/3nva-2f66",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "3nva-2f66",
+    "sourceDomain": "data.winnipeg.ca",
+    "updateStrategy": "poll"
+  }
+}

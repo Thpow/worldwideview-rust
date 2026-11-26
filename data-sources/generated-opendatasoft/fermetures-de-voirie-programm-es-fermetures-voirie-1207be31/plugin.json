@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/fermetures-voirie/exports/json?limit=5000"
+  },
+  "description": " Fermetures de voirie programm\u00e9es Cette donn\u00e9e repr\u00e9sente les fermetures de voirie (bretelles du p\u00e9riph\u00e9rique, p\u00e9riph\u00e9rique, tunnels, voies sur berges) programm\u00e9es sur deux mois. La mise \u00e0 jour est quotidienne. Producteur : DVD \u2013 D\u00e9l\u00e9gation aux territoires \u2013 Section des tunnels, des berges et du p\u00e9riph\u00e9rique. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "type_fv",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_debut_bar_fv": "date_debut_bar_fv",
+      "date_fin_bar_fv": "date_fin_bar_fv",
+      "etat_avancement": "etat_avancement",
+      "identifiant_fv": "identifiant_fv",
+      "lieu_fv": "lieu_fv",
+      "periode_fv": "periode_fv",
+      "sens_fv": "sens_fv",
+      "type_fv": "type_fv"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fermeturesvoirie.1207be31",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Fermetures de voirie programm\u00e9es",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fermetures-voirie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/fermetures-voirie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

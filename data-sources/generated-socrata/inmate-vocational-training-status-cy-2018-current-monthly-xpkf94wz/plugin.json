@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.pa.gov/resource/xpkf-94wz.json?$limit=5000"
+  },
+  "description": "This data is the monthly number of inmates who are incarcerated and have a minimum sentence of 2 years or less by county who are participating in vocational training, the average number of hours in vocational training, and the number of inmates with vocational certifications",
+  "format": "declarative",
+  "id": "socrata.xpkf94wz.5f0884b2",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Inmate Vocational Training Status CY 2018 - Current Monthly County Corrections",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "workforce",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.pa.gov/d/xpkf-94wz",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "xpkf-94wz",
+    "sourceDomain": "data.pa.gov",
+    "updateStrategy": "poll"
+  }
+}

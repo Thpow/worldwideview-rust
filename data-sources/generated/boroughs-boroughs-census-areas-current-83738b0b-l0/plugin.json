@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/WzFsmainVTuD5KML/arcgis/rest/services/Boroughs/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Boroughs_Census_Areas_Current' from 'Boroughs'. Alaskan Boundaries by Borough ",
+  "format": "declarative",
+  "id": "arcgis.83738b0ba077.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Boroughs: Boroughs_Census_Areas_Current",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "83738b0ba077497db17f06b51b55ae81",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=83738b0ba077497db17f06b51b55ae81",
+    "layerName": "Boroughs_Census_Areas_Current",
+    "license": "see upstream item/service terms",
+    "modified": 1621465866000,
+    "numViews": 1116775,
+    "owner": "dhss.covid.admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/WzFsmainVTuD5KML/arcgis/rest/services/Boroughs/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

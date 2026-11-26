@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Dn40vzt2R38VJsSS/arcgis/rest/services/Gneralised_BRITICE/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cirques' from 'BRITICE Glacial landforms (small scale)'. Explore the landforms left behind by the last ice sheet that covered most of Britain and Ireland. Use this small scale layer if you want to look at city or county level. For less detail use the large scale layer. ",
+  "format": "declarative",
+  "id": "arcgis.b287bf5302e4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "BRITICE Glacial landforms (small scale): Cirques",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b287bf5302e44e4a9d753196c3ea5b06",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b287bf5302e44e4a9d753196c3ea5b06",
+    "layerName": "Cirques",
+    "license": "see upstream item/service terms",
+    "modified": 1776956720000,
+    "numViews": 1190316,
+    "owner": "Britice",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Dn40vzt2R38VJsSS/arcgis/rest/services/Gneralised_BRITICE/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

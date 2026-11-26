@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/Texas_Submerged_Land_Tracts/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tract Numbers' from 'Texas Submerged Land Tracts'. Original Texas Land Survey of Submerged Lands . State-owned tracts in bays and gulf waters - three marine leagues (about 10.3 miles) into the Gulf of Mexico.",
+  "format": "declarative",
+  "id": "arcgis.1da92b0d158a.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Texas Submerged Land Tracts: Tract Numbers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1da92b0d158a48cf81333ce60f0228d3",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1da92b0d158a48cf81333ce60f0228d3",
+    "layerName": "Tract Numbers",
+    "license": "see upstream item/service terms",
+    "modified": 1795386455000,
+    "numViews": 968845,
+    "owner": "TxGLOGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/Texas_Submerged_Land_Tracts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/m0cnLGKdhwao8WvM/arcgis/rest/services/WebDataStaticLayers/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Parks_and_Recreation_Locations' from 'WebDataStaticLayers'. This is a feature layer containing data layers for use on the web that do not normally change, meaning they are primarily static. Some of these layers are maintained by Colleton County and others are maintained and/or obtained from outside organizations.",
+  "format": "declarative",
+  "id": "arcgis.251de353f40e.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "WebDataStaticLayers: Parks_and_Recreation_Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "251de353f40e442ca5bfb16d5287f32e",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=251de353f40e442ca5bfb16d5287f32e",
+    "layerName": "Parks_and_Recreation_Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1764095261000,
+    "numViews": 1240816,
+    "owner": "bill.addison.ccg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/m0cnLGKdhwao8WvM/arcgis/rest/services/WebDataStaticLayers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

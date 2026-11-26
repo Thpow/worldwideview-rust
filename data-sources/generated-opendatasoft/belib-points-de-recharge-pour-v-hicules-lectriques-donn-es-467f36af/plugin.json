@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/belib-points-de-recharge-pour-vehicules-electriques-donnees-statiques/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9e g\u00e9olocalis\u00e9e des points de recharge [ B\u00e9lib' ] pour v\u00e9hicules \u00e9lectriques en service. Belib\u2019 est le r\u00e9seau public parisien de bornes de recharge pour v\u00e9hicules \u00e9lectriques, op\u00e9r\u00e9 par Total Marketing France depuis mars 2021. Il comprend environ 2000 points de charge r\u00e9partis sur 430 stations, dont une partie des anciennes stations Autolib\u2019. Des bornes de recharge rapide sont d\u00e9j\u00e0 d\u00e9ploy\u00e9es dans certains dans certains parcs conc\u00e9d\u00e9s. Ce jeu de donn\u00e9es est mis \u00e0 jour quotidiennement. Il est conforme aux sp\u00e9cifications Schema.data.gouv.fr du fichier d'\u00e9change relatives aux donn\u00e9es concernant la localisation g\u00e9ographique et les caract\u00e9ristiques techniques des stations et des points de recharge pour v\u00e9hicules \u00e9lectriques (IRVE statique). Le jeu de donn\u00e9es est enrichi de quelques champs s",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_station",
+    "latitude": "coordonneesxy.lat",
+    "longitude": "coordonneesxy.lon",
+    "properties": {
+      "arrondissement": "arrondissement",
+      "date_maj": "date_maj",
+      "id_pdc_local": "id_pdc_local",
+      "id_station_itinerance": "id_station_itinerance",
+      "id_station_local": "id_station_local",
+      "nbre_pdc": "nbre_pdc",
+      "nom_station": "nom_station",
+      "statut_pdc": "statut_pdc"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.belibpointsderechargepourvehiculesel.467f36af",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Belib' - Points de recharge pour v\u00e9hicules \u00e9lectriques - Donn\u00e9es statiques",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "belib-points-de-recharge-pour-vehicules-electriques-donnees-statiques",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonneesxy",
+    "homepage": "https://opendata.paris.fr/explore/dataset/belib-points-de-recharge-pour-vehicules-electriques-donnees-statiques/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

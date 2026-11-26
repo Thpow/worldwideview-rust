@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/buildingref-france-arcep-ffth-zapm-millesime/exports/json?limit=5000"
+  },
+  "description": " D\u00e9ploiement de la fibre par zone arri\u00e8re de point de mutualisation (ZAPM) : ce jeu de donn\u00e9es d\u00e9taille l'avanc\u00e9e du d\u00e9ploiement du haut et tr\u00e8s haut d\u00e9bit en France par point de mutualisation. Les ZAPM correspondent aux zones g\u00e9ographiques couvertes par un m\u00eame point de mutualisation. Les donn\u00e9es sont issues de la collecte trimestrielle 'Observatoire de gros HD/THD' au titre de la d\u00e9cision n\u00b02012-1503 et sont mises \u00e0 jour de mani\u00e8re trimestrielle. Certaines colonnes non document\u00e9es dans les jeux de donn\u00e9es originels ne sont pas reprises. Enrichissement ajout des hi\u00e9rarchies administratives ; ajout des labels sur les taux de couvertures et les types de zones. Source : data.gouv.fr ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "connect_housing_cat_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "building_op_code": "building_op_code",
+      "connect_housing_cat": "connect_housing_cat",
+      "connect_housing_number": "connect_housing_number",
+      "connect_housing_pt": "connect_housing_pt",
+      "density_zoning_type": "density_zoning_type",
+      "housing_number": "housing_number",
+      "period": "period",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.buildingreffrancearcepffthzapmmilles.790454c1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9ploiement du haut et tr\u00e8s haut d\u00e9bit fixe - Point de mutualisation - Mill\u00e9sim\u00e9 - France",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "buildingref-france-arcep-ffth-zapm-millesime",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/buildingref-france-arcep-ffth-zapm-millesime/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/shanghai-world-university-ranking/exports/json?limit=5000"
+  },
+  "description": " This dataset presents the 500 first universities of Academic Ranking of World Universities (ARWU), also known as Shanghai Ranking, between 2005 and 2018. It highlights universities scores to ranking indicators, which measure : - Quality of Education, with Alumni and Award indicators (10% and 20% of the final mark) - Quality of Faculty, with HiCi and N&amp;S indicators (20% and 20% of the final mark) - Research Output, with PUB indicator (20% of the final mark) - Per Capita Performance, with PCP indicator (10% of the final mark) More information about Shanghai ranking can be found here : http://www.shanghairanking.com/ARWU-Methodology-2018.html ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "university_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "alumni": "alumni",
+      "award": "award",
+      "hici": "hici",
+      "national_rank": "national_rank",
+      "ns": "ns",
+      "total_score": "total_score",
+      "university_name": "university_name",
+      "world_rank": "world_rank"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.shanghaiworlduniversityranking.4e2e2fd1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Shanghai World University Ranking",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "shanghai-world-university-ranking",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/shanghai-world-university-ranking/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

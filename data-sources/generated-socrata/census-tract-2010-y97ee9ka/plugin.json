@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://internal.open.piercecountywa.gov/resource/y97e-e9ka.json?$limit=5000"
+  },
+  "description": "This dataset contains geospatial data on 2010 census tracts.",
+  "format": "declarative",
+  "id": "socrata.y97ee9ka.8d70a2ef",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "census tract 2010",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "census",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://internal.open.piercecountywa.gov/d/y97e-e9ka",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "y97e-e9ka",
+    "sourceDomain": "internal.open.piercecountywa.gov",
+    "updateStrategy": "poll"
+  }
+}

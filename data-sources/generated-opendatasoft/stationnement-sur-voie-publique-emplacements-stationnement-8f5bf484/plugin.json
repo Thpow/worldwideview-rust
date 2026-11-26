@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/stationnement-voie-publique-emplacements/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es pr\u00e9sente les emplacements des zones de stationnement de diff\u00e9rents types (payant, rotatif, mixte, livraison, autocars, v\u00e9los, deux-roues motoris\u00e9s...) Ces donn\u00e9es \u00e9voluant rapidement, la Ville de Paris ne peut en garantir l'exhaustivit\u00e9. Les emplacements des zones de stationnement sont repr\u00e9sent\u00e9es par des points. Ce jeu de donn\u00e9es est associ\u00e9 aux jeux de donn\u00e9es Stationnement sur voie publique - emprises et Stationnement sur voie publique - Stationnement interdit ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomvoie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arrond": "arrond",
+      "locsta": "locsta",
+      "placal": "placal",
+      "plarel": "plarel",
+      "regpar": "regpar",
+      "regpri": "regpri",
+      "typsta": "typsta",
+      "zoneres": "zoneres"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationnementvoiepubliqueemplacement.8f5bf484",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stationnement sur voie publique - emplacements",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stationnement-voie-publique-emplacements",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/stationnement-voie-publique-emplacements/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/RPfJX2yEEVtopacQ/arcgis/rest/services/webmap_hosted_MDB/FeatureServer/9/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Points of Interests' from 'webmap_hosted_MDB'. webmap",
+  "format": "declarative",
+  "id": "arcgis.a7cd2187b06c.l9",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "webmap_hosted_MDB: Points of Interests",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a7cd2187b06c4a59b93604fad2ab26fa",
+    "arcgisLayerId": 9,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a7cd2187b06c4a59b93604fad2ab26fa",
+    "layerName": "Points of Interests",
+    "license": "see upstream item/service terms",
+    "modified": 1786546458000,
+    "numViews": 1072620,
+    "owner": "shouyi",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/RPfJX2yEEVtopacQ/arcgis/rest/services/webmap_hosted_MDB/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

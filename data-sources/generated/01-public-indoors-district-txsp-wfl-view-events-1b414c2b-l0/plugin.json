@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/QQEX0MNt4y7EMyKI/arcgis/rest/services/00_Root_Indoors_District_TxSP_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Events' from '01_Public_Indoors_District_TxSP_WFL view'. Indoors Dataset of ACC District in Texas Central State Plane (2277). Public view layer. Used in District Wayfinding Map",
+  "format": "declarative",
+  "id": "arcgis.1b414c2b5208.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "01_Public_Indoors_District_TxSP_WFL view: Events",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1b414c2b5208408f8ad0c591635878e1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1b414c2b5208408f8ad0c591635878e1",
+    "layerName": "Events",
+    "license": "see upstream item/service terms",
+    "modified": 1767888203000,
+    "numViews": 914338,
+    "owner": "ACC_ArcGIS_Indoors",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/QQEX0MNt4y7EMyKI/arcgis/rest/services/00_Root_Indoors_District_TxSP_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

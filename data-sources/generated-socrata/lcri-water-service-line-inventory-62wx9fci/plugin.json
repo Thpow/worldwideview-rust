@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.norfolk.gov/resource/62wx-9fci.json?$limit=5000"
+  },
+  "description": "The 2021 U.S. Environmental Protection Agency (EPA) Lead and Copper Rule Revisions require all water systems, including the City of Norfolk Department of Utilities, to prepare a service line inventory of both the City of Norfolk-owned and customer-owned materials. This inventory identifies the material of your service line, including if it contains lead or a galvanized that requires replacement.    The City of Norfolk is proactively completing the service line materials inventory to better protect customers by expediting the removal of lead service lines from the drinking water system. The city is employing a range of methods to investigate and verify service line materials, including historical record review, field visits, potholes, statistical analysis, and customer self-reporting.  The ",
+  "format": "declarative",
+  "id": "socrata.62wx9fci.a3109371",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "LCRI Water Service Line Inventory",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "water utility",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.norfolk.gov/d/62wx-9fci",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "62wx-9fci",
+    "sourceDomain": "data.norfolk.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.wa.gov/resource/7uih-j4nm.json?$limit=5000"
+  },
+  "description": "Flood Alert Gage User Sign-up numbers by Gage Location for the Chehalis River Basin Flood Authority - last updated 12/05/2022.",
+  "format": "declarative",
+  "id": "socrata.7uihj4nm.5ba6adab",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "Flood Alert Gage User Sign-up Data 12/22",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "flood",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.wa.gov/d/7uih-j4nm",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "7uih-j4nm",
+    "sourceDomain": "data.wa.gov",
+    "updateStrategy": "poll"
+  }
+}

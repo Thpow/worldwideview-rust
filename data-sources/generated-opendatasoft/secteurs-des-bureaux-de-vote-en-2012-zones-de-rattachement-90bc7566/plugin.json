@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/zones-de-rattachement-des-bureaux-de-vote-en-2012/exports/json?limit=5000"
+  },
+  "description": " Sectionnement des bureaux de vote en 2012 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "id_bv",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arrondisse": "arrondisse",
+      "id_bv": "id_bv",
+      "num_bv": "num_bv",
+      "shape_area": "shape_area",
+      "shape_leng": "shape_leng"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zonesderattachementdesbureauxdevotee.90bc7566",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Secteurs des bureaux de vote en 2012",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zones-de-rattachement-des-bureaux-de-vote-en-2012",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/zones-de-rattachement-des-bureaux-de-vote-en-2012/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

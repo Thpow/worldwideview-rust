@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Rh3p6jlaIKVa2VfP/arcgis/rest/services/Street_Networks/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Street Networks' from 'Street Network'. This map illustrates the street network layout of across Guyana. The roads are categorized using various ISO classifications, and the data has been compiled from multiple sources, including GuyNodes, governmental ministries, GIS systems, GPS data, and satellite imagery.",
+  "format": "declarative",
+  "id": "arcgis.09ee3f5b7ac2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polyline"
+  ],
+  "name": "Street Network: Street Networks",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a855f7",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "09ee3f5b7ac24b09b425b41e3315cd01",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=09ee3f5b7ac24b09b425b41e3315cd01",
+    "layerName": "Street Networks",
+    "license": "see upstream item/service terms",
+    "modified": 1787583822000,
+    "numViews": 1232613,
+    "owner": "lesam_GeoGuyana",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Rh3p6jlaIKVa2VfP/arcgis/rest/services/Street_Networks/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

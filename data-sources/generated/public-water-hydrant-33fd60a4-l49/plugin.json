@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/mViSwZiWRTlITuys/arcgis/rest/services/PUBLIC/FeatureServer/49/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Hydrant' from 'PUBLIC'. Public Works feature class layers that are available to the Public",
+  "format": "declarative",
+  "id": "arcgis.33fd60a49ae0.l49",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "PUBLIC: Water Hydrant",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "33fd60a49ae049a0a09b36de3d14cae0",
+    "arcgisLayerId": 49,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=33fd60a49ae049a0a09b36de3d14cae0",
+    "layerName": "Water Hydrant",
+    "license": "see upstream item/service terms",
+    "modified": 1795613771000,
+    "numViews": 1158715,
+    "owner": "GarrisonCA_pwd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/mViSwZiWRTlITuys/arcgis/rest/services/PUBLIC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/naissances-par-commune-departement-et-region-de-2003-a-2013/exports/json?limit=5000"
+  },
+  "description": " Les statistiques annuelles concernent les naissances domicili\u00e9es ainsi que les jugements d\u00e9claratifs de naissance. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "depcom",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "annee": "annee",
+      "dep": "dep",
+      "depcom": "depcom",
+      "libcom": "libcom",
+      "naissances": "naissances",
+      "reg": "reg"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.naissancesparcommunedepartementetreg.07bd3344",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Naissances par commune, d\u00e9partement et r\u00e9gion de 2003 \u00e0 2013",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "naissances-par-commune-departement-et-region-de-2003-a-2013",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/naissances-par-commune-departement-et-region-de-2003-a-2013/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

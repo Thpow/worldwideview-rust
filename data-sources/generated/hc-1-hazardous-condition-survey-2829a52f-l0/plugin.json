@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/9yy6msODkIBzkUXU/arcgis/rest/services/service_6e866fac22b84755b81ad941009775a3/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'HC-1: Hazardous Condition'.",
+  "format": "declarative",
+  "id": "arcgis.2829a52f7c9f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "HC-1: Hazardous Condition: survey",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2829a52f7c9f4ee6bcf1b49fad513472",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2829a52f7c9f4ee6bcf1b49fad513472",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1730920802000,
+    "numViews": 985171,
+    "owner": "RAFord",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/9yy6msODkIBzkUXU/arcgis/rest/services/service_6e866fac22b84755b81ad941009775a3/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

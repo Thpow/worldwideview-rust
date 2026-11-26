@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/plan-de-voirie-murs/exports/json?limit=5000"
+  },
+  "description": " Mur en dur - Mur en dur surplomb\u00e9 - Grille ou cl\u00f4ture - Grille ou cl\u00f4ture surplomb\u00e9e - Pilier de mur - Pilier de mur surplomb\u00e9 - Grillette parisienne ou cl\u00f4ture l\u00e9g\u00e8re - Grillette parisienne ou cl\u00f4ture l\u00e9g\u00e8re surplomb\u00e9e - Pied d'un sout\u00e8nement - Pied d'un sout\u00e8nement surplomb\u00e9. Le Plan de Voirie de Paris : Le Plan de Voirie de Paris (PVP) est destin\u00e9 \u00e0 l'instruction technique des projets sur la voie publique, conform\u00e9ment au r\u00e8glement de voirie en vigueur. Chaque objet de l'espace public est repr\u00e9sent\u00e9 par un symbole r\u00e9f\u00e9renc\u00e9 dans la charte graphique topographique. Le syst\u00e8me de cordonn\u00e9es planim\u00e9triques d\u2019origine du PVP est le Lambert I-54 (Ville de Paris), re- projet\u00e9 en RGF93.CC49 puis en RGF93 \u2013 Lambert 93 (WKID 2154) dans le syst\u00e8me d\u2019information de la Ville, puis dans le syst\u00e8me de",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "num_pave",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "igds_level": "igds_level",
+      "lib_classe": "lib_classe",
+      "lib_level": "lib_level",
+      "num_pave": "num_pave",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.plandevoiriemurs.ef7270b6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Plan de voirie - Murs",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plan-de-voirie-murs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/plan-de-voirie-murs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

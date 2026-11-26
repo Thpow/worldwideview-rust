@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/deoj2Y8l1tBr7P5X/arcgis/rest/services/JasperService/FeatureServer/14/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ROAD_SYMBOL_LN' from 'JasperService'. JasperService",
+  "format": "declarative",
+  "id": "arcgis.f0099e985f48.l14",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "JasperService: ROAD_SYMBOL_LN",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f0099e985f4844b69987e789fbda2922",
+    "arcgisLayerId": 14,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f0099e985f4844b69987e789fbda2922",
+    "layerName": "ROAD_SYMBOL_LN",
+    "license": "see upstream item/service terms",
+    "modified": 1795531369000,
+    "numViews": 924907,
+    "owner": "AHOS1977",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/deoj2Y8l1tBr7P5X/arcgis/rest/services/JasperService/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

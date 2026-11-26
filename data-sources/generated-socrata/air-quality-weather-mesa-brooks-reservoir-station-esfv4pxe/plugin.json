@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://citydata.mesaaz.gov/resource/esfv-4pxe.json?$limit=5000"
+  },
+  "description": "Hourly air quality and weather data is collected at Mesa - Brooks Reservoir (Weather Station). Data aggregated by Synoptic Data at <b><a href=\"https://synopticdata.com\">https://synopticdata.com</b></a> and is for use by residents and partners of the City of Mesa only. sourced from the Synoptic Weather Data API. The table contains various environmental metrics, including wind direction and speed, temperature, humidity, ozone concentration, particulate matter levels (PM2.5 and PM10), carbon monoxide concentration, and dew point. These measurements provide valuable insights into the local atmospheric conditions and air quality.  Mesa - Brooks Reservoir- 310 S Brooks, Mesa, AZ 85202 (https://maps.app.goo.gl/aFSbHTfhKZ5CAHZS9 )",
+  "format": "declarative",
+  "id": "socrata.esfv4pxe.69e705f4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Air Quality Weather: Mesa - Brooks Reservoir Station",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "weather station",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://citydata.mesaaz.gov/d/esfv-4pxe",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "esfv-4pxe",
+    "sourceDomain": "citydata.mesaaz.gov",
+    "updateStrategy": "poll"
+  }
+}

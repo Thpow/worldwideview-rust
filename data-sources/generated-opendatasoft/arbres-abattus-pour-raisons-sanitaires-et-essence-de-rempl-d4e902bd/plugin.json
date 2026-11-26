@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/arbres-abattus-pour-raison-sanitaires-et-essence-de-remplacement/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es g\u00e9ographique pr\u00e9sentant les arbres r\u00e9cemment abattus pour des raisons de s\u00e9curit\u00e9. Il est pr\u00e9cis\u00e9 pour chaque arbre la raison de cette d\u00e9cision (pathologie, d\u00e9faut m\u00e9canique, etc.) ainsi que l\u2019essence de l\u2019arbre pr\u00e9vu en remplacement. Ce jeu de donn\u00e9es ne prend en compte que les arbres abattus pour raison sanitaire jusqu'\u00e0 leur replantation ou jusqu'\u00e0 6 mois apr\u00e8s leur abattage. La donn\u00e9e a \u00e9t\u00e9 construite \u00e0 partir des tourn\u00e9es de surveillance r\u00e9alis\u00e9es depuis le printemps 2021. Un arbre doit \u00eatre abattu lorsqu\u2019il pr\u00e9sente un risque de chute ou de contamination d\u2019autres arbres. Avant son abattage, il b\u00e9n\u00e9ficie d\u2019un diagnostic complet de la part des agents sylvicoles. Ainsi moins de 1,5 % des arbres doivent \u00eatre abattus et renouvel\u00e9s chaque ann\u00e9e. Outre les causes d\u2019origine h",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libellefrancaisarbreprecedent",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "arrondissement": "arrondissement",
+      "complementadresse": "complementadresse",
+      "datedernierabattage": "datedernierabattage",
+      "domanialite": "domanialite",
+      "genrefutur": "genrefutur",
+      "idbase": "idbase",
+      "numero": "numero"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.arbresabattuspourraisonsanitairesete.d4e902bd",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Arbres abattus pour raisons sanitaires et essence de remplacement",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "arbres-abattus-pour-raison-sanitaires-et-essence-de-remplacement",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/arbres-abattus-pour-raison-sanitaires-et-essence-de-remplacement/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

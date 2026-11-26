@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/5iWzb1srkjPDXmpL/arcgis/rest/services/EvacuationZones_081414/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GlynnEvacZones' from 'EvacuationZones_081414'. Evacuation Zones",
+  "format": "declarative",
+  "id": "arcgis.2119c33d1e05.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "EvacuationZones_081414: GlynnEvacZones",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2119c33d1e054456ab4ff66ff016eb7c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2119c33d1e054456ab4ff66ff016eb7c",
+    "layerName": "GlynnEvacZones",
+    "license": "see upstream item/service terms",
+    "modified": 1522697025000,
+    "numViews": 980832,
+    "owner": "jcenteno",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/5iWzb1srkjPDXmpL/arcgis/rest/services/EvacuationZones_081414/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

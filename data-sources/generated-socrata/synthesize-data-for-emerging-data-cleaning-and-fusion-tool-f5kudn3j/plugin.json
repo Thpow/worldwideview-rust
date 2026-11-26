@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://datahub.transportation.gov/resource/f5ku-dn3j.json?$limit=5000"
+  },
+  "description": "The Synthesize Data for Emerging Data Cleaning and Fusion Tool dataset is a privacy-preserving synthetic dataset developed to support and demonstrate the functionalities of the Emerging Data Cleaning and Fusion Tool. It replicates the general structure and statistical characteristics of real-world multimodal traffic data while ensuring that no sensitive or identifiable information is included. The dataset integrates multiple data sources, including TMC data, sensor data, waypoint data, trip path data, and probe OD data. It is designed to facilitate testing, validation, and demonstration of data cleaning, fusion, and calibration processes without relying on proprietary datasets. All data elements have been anonymized and perturbed through controlled noise-injection mechanisms to preserve an",
+  "format": "declarative",
+  "id": "socrata.f5kudn3j.73768da6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Synthesize Data for Emerging Data Cleaning and Fusion Tool Waypoint",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "noise sensor",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.transportation.gov/d/f5ku-dn3j",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "f5ku-dn3j",
+    "sourceDomain": "datahub.transportation.gov",
+    "updateStrategy": "poll"
+  }
+}

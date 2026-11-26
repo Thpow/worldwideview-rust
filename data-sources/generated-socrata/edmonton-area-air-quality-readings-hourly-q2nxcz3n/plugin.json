@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/q2nx-cz3n.json?$limit=5000"
+  },
+  "description": "Ambient air quality and deposition data from the Alberta Air Data Warehouse.  The Alberta Air Data Warehouse currently has data collected from the core long-term air quality network, which is made up of continuous ambient air quality monitoring stations operated by Alberta Airsheds and the Government of Alberta.  The data included in the Warehouse has undergone quality control and quality assurance in accordance with the Alberta Air Monitoring Directive. Therefore, depending on the type of data, there is a time lag of one month to one year between collection and posting of the data.",
+  "format": "declarative",
+  "id": "socrata.q2nxcz3n.ee06894d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Edmonton Area Air Quality Readings -  Hourly",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "air quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/q2nx-cz3n",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "q2nx-cz3n",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

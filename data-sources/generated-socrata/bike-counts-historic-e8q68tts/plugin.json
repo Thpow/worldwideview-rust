@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/e8q6-8tts.json?$limit=5000"
+  },
+  "description": "This dataset contains 2-way bike count data, on the dates indicated and also by the hours indicated.  These bike count locations are set up for the City to gather bicycle volume data for analysis purposes.  Note:  These Bike Counts are historic counts at various locations and should in now way be related to the Bike Counts (Eco-Counter) dataset - which is the monitoring locations and updated daily.",
+  "format": "declarative",
+  "id": "socrata.e8q68tts.2956c3cc",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Bike Counts - Historic",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "bike share",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/e8q6-8tts",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "e8q6-8tts",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

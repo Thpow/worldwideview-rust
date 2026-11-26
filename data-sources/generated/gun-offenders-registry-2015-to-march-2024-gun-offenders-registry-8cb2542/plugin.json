@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/Gun_Offenders_Registry/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Gun Offenders Registry' from 'Gun Offenders Registry 2015 to March 2024'. This dataset represents the Gun Offender Registry for persons convicted of at least one gun-related offense and are required to register their name and address with police; also required to check-in with police every 6 months for three years. Note: data only current up to March 2024.",
+  "format": "declarative",
+  "id": "arcgis.8cb254205085.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Gun Offenders Registry 2015 to March 2024: Gun Offenders Registry",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8cb25420508541b1ac6d9489b8ad0864",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8cb25420508541b1ac6d9489b8ad0864",
+    "layerName": "Gun Offenders Registry",
+    "license": "see upstream item/service terms",
+    "modified": 1760624575000,
+    "numViews": 905614,
+    "owner": "baltimore_city",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/Gun_Offenders_Registry/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

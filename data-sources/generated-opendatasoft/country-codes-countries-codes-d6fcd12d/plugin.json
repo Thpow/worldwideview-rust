@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/countries-codes/exports/json?limit=5000"
+  },
+  "description": " Reference list of the countries and territories used by the International Labour Organization (ILO), with their ISO 3166 alpha-2 and alpha-3 codes, UN M49 numeric code, names in English, French and Spanish, and country boundaries. For each entity, the dataset also indicates whether it is an ILO Member State, whether it receives the annual ILOSTAT questionnaire, and the ILO official language (English, French or Spanish) used for correspondence with the ILO. The list includes historical entities (e.g. USSR, Czechoslovakia, Germany before reunification) and ILO-specific sub-national areas, identified by non-ISO codes. October 2026 update ISO2, ISO3 and UN codes are unchanged: joins on codes are not affected. New entities: Cura\u00e7ao (CUW) and Micronesia, Federated States of (FSM). Names updated",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "label_en",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "is_ilomember": "is_ilomember",
+      "is_receiving_quest": "is_receiving_quest",
+      "iso2_code": "iso2_code",
+      "iso3_code": "iso3_code",
+      "label_en": "label_en",
+      "label_fr": "label_fr",
+      "official_lang_code": "official_lang_code",
+      "onu_code": "onu_code"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.countriescodes.d6fcd12d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Country Codes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "countries-codes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/countries-codes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

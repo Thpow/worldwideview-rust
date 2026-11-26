@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/pkzvt2xlZJnPgk1Z/arcgis/rest/services/Ward_Boundaries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ward_Boundaries' from 'Ward Boundaries'. New Edmonton Civic Wards effective Oct 18, 2021",
+  "format": "declarative",
+  "id": "arcgis.e73f94d39df2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Ward Boundaries: Ward_Boundaries",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e73f94d39df24b32bea13a447094e2f4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e73f94d39df24b32bea13a447094e2f4",
+    "layerName": "Ward_Boundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1711646585000,
+    "numViews": 953259,
+    "owner": "agolepsa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/pkzvt2xlZJnPgk1Z/arcgis/rest/services/Ward_Boundaries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

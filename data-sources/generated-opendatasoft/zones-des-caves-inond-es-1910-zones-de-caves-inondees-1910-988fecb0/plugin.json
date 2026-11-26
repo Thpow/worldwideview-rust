@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/zones-de-caves-inondees-1910/exports/json?limit=5000"
+  },
+  "description": " Secteurs de caves inond\u00e9es, dans l'hypoth\u00e8se d'une crue type 1910. Les enregistrements de la colonne CDEP \u00e9gales \u00e0 0 correspondent \u00e0 des zones situ\u00e9es au-del\u00e0 des territoires de Paris et des 3 d\u00e9partements de la petite couronne. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "intramuros",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdep": "cdep",
+      "created_date": "created_date",
+      "created_user": "created_user",
+      "id": "id",
+      "intramuros": "intramuros",
+      "longueur": "longueur",
+      "objectid": "objectid",
+      "surface": "surface"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zonesdecavesinondees1910.988fecb0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "opendatasoft"
+  ],
+  "name": "Zones des caves inond\u00e9es - 1910",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zones-de-caves-inondees-1910",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/zones-de-caves-inondees-1910/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

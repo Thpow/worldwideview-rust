@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/parissetransforme/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es des projets de transformation de la Ville de Paris Chaque enregistrement d\u00e9signe une r\u00e9alisation. D\u00e9couvrez gr\u00e2ce \u00e0 ce jeu de donn\u00e9e comment Paris se transforme, ce qui change dans votre arrondissement et dans votre quartier. Ce jeu de donn\u00e9es contient : Les R\u00e9alisations de la Ville de Paris Il comprend des indications sur les adresses et les cat\u00e9gories des r\u00e9alisations. Sur Paris.fr retrouvez La carte des r\u00e9alisations ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "categorie": "categorie",
+      "code_postal": "code_postal",
+      "corps_descriptif": "corps_descriptif",
+      "date_liv": "date_liv",
+      "sous_categorie": "sous_categorie",
+      "titre_descriptif": "titre_descriptif",
+      "url_parisfr": "url_parisfr"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.parissetransforme.2a2b45dc",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Paris se transforme",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "parissetransforme",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/parissetransforme/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

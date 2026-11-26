@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/plaques_commemoratives_1939-1945/exports/json?limit=5000"
+  },
+  "description": " La liste des plaques comm\u00e9moratives des personnes et des organisations qui se sont illustr\u00e9es durant la p\u00e9riode 1939-1945 par arrondissement. Exemples de r\u00e9utilisations: - A l'aide du site www.plaques-paris.fr, conform\u00e9ment \u00e0 la licence ODbl, le fichier web service tabulaire (Google Feuille de calcul) a re\u00e7u une am\u00e9lioration. (Ajout des coordonn\u00e9es g\u00e9ographiques) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_complete",
+    "latitude": "xy.lat",
+    "longitude": "xy.lon",
+    "properties": {
+      "adresse_complete": "adresse_complete",
+      "commemore": "commemore",
+      "empty": "empty",
+      "identifiant": "identifiant",
+      "precision_adresse": "precision_adresse"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.plaquescommemoratives19391945.888f4823",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Plaques comm\u00e9moratives 1939-1945",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plaques_commemoratives_1939-1945",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "xy",
+    "homepage": "https://opendata.paris.fr/explore/dataset/plaques_commemoratives_1939-1945/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

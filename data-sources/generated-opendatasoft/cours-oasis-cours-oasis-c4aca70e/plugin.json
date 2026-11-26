@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/cours-oasis/exports/json?limit=5000"
+  },
+  "description": " Cours Oasis Les cours de r\u00e9cr\u00e9ation des \u00e9coles et coll\u00e8ges parisiens sont progressivement transform\u00e9es en \u00ab oasis \u00bb. L'objectif est de cr\u00e9er des espaces rafra\u00eechis, plus agr\u00e9ables \u00e0 vivre au quotidien et mieux partag\u00e9s par tous. Les cours Oasis constituent une nouvelle m\u00e9thode de r\u00e9novation des cours des \u00e9tablissements scolaires et permettent d\u2019envisager de nouveaux usages pour celles-ci. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse_dasco": "adresse_dasco",
+      "annee": "annee",
+      "arrdt": "arrdt",
+      "nom": "nom",
+      "type": "type",
+      "web": "web"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.coursoasis.c4aca70e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cours Oasis",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cours-oasis",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/cours-oasis/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

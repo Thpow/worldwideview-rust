@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.bayareametro.gov/resource/cpe6-giqr.json?$limit=5000"
+  },
+  "description": "Data is collected at specific sensor sites operated by the Air District that capture the concentration of fine particulate matter (PM2.5) in the air; sensor locations may change over the years and thus only minor relocations are shown as the same station in this analysis (e.g., sensor moved across the street from its prior location). Data either reflect the annual average or the 98th percentile day (worst-case conditions); some data are reported as three-year rolling averages to minimize noise associated with any given year. The worst location site may shift from year to year depending on which sensor location had the highest levels of fine particulate matter over that particular time period. The regional trend reflects the average of eight sensors that were available throughout the analys",
+  "format": "declarative",
+  "id": "socrata.cpe6giqr.b059515a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Vital Signs: EN1 - Air Quality Sensor Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "air quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.bayareametro.gov/d/cpe6-giqr",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "cpe6-giqr",
+    "sourceDomain": "data.bayareametro.gov",
+    "updateStrategy": "poll"
+  }
+}

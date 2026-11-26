@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/BRAVA_Level_3_Catchments/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '10_Green_Infrastructure_2020' from 'BRAVA_Level_3_Catchments'.",
+  "format": "declarative",
+  "id": "arcgis.f9587ed1d6d8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "BRAVA_Level_3_Catchments: 10_Green_Infrastructure_2020",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f9587ed1d6d84269a43706def162ecc3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f9587ed1d6d84269a43706def162ecc3",
+    "layerName": "10_Green_Infrastructure_2020",
+    "license": "see upstream item/service terms",
+    "modified": 1649327049000,
+    "numViews": 1078381,
+    "owner": "dWood_ANG",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/VCOY1atHWVcDlvlJ/arcgis/rest/services/BRAVA_Level_3_Catchments/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

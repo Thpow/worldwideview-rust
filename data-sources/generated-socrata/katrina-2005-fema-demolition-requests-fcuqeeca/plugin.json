@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.nola.gov/resource/fcuq-eeca.json?$limit=5000"
+  },
+  "description": "Properties submitted for demolition following Hurricane Katrina as part of the requirements of Section 106 of the Historic Preservation Act.",
+  "format": "declarative",
+  "id": "socrata.fcuqeeca.868f1c17",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "Katrina 2005 FEMA Demolition Requests",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "hurricane",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.nola.gov/d/fcuq-eeca",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "fcuq-eeca",
+    "sourceDomain": "data.nola.gov",
+    "updateStrategy": "poll"
+  }
+}

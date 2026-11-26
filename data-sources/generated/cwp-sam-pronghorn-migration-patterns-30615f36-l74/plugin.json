@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/9S0NzBY0OgpnbvyP/arcgis/rest/services/CWP_SAM/FeatureServer/74/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Pronghorn Migration Patterns' from 'CWP_SAM'. CPW Eagle County Species Activity Mapping Data",
+  "format": "declarative",
+  "id": "arcgis.30615f3664df.l74",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "CWP_SAM: Pronghorn Migration Patterns",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "30615f3664df490cb40e4a36cecc66e2",
+    "arcgisLayerId": 74,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=30615f3664df490cb40e4a36cecc66e2",
+    "layerName": "Pronghorn Migration Patterns",
+    "license": "see upstream item/service terms",
+    "modified": 1694657713000,
+    "numViews": 1050280,
+    "owner": "allpointsgis_EVLT",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/9S0NzBY0OgpnbvyP/arcgis/rest/services/CWP_SAM/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

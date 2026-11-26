@@ -18,7 +18,7 @@ impl EntityStore {
     pub fn upsert(&self, entity: GeoEntity) {
         let mut guard = self.inner.write().expect("entity store poisoned");
         guard
-            .entry(entity.layer_id.clone())
+            .entry(entity.plugin_id.clone())
             .or_default()
             .insert(entity.id.clone(), entity);
     }
@@ -87,7 +87,7 @@ impl EntityStore {
             .iter()
             .filter(|(layer, _)| layer_id.is_none_or(|wanted| *layer == wanted))
             .flat_map(|(_, entities)| entities.values())
-            .filter(|entity| bbox.contains(&entity.position))
+            .filter(|entity| bbox.contains(&entity.position()))
             .cloned()
             .collect()
     }
@@ -104,11 +104,10 @@ impl EntityStore {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::GeoPosition;
     use chrono::Utc;
 
     fn entity(id: &str, layer: &str, lon: f64) -> GeoEntity {
-        GeoEntity::new(id, layer, GeoPosition::new(0.0, lon).unwrap(), Utc::now())
+        GeoEntity::new(id, layer, 0.0, lon, Utc::now())
     }
 
     #[test]

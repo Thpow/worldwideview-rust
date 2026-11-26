@@ -28,6 +28,7 @@ pub struct AppState {
     pub manifests: Arc<Vec<PluginManifest>>,
     pub commands: Arc<RwLock<Vec<GlobeCommand>>>,
     pub started_at: Instant,
+    pub http_client: reqwest::Client,
 }
 
 impl AppState {
@@ -38,6 +39,7 @@ impl AppState {
             manifests: Arc::new(manifests),
             commands: Arc::new(RwLock::new(vec![])),
             started_at: Instant::now(),
+            http_client: reqwest::Client::new(),
         }
     }
 

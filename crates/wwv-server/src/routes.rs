@@ -1,3 +1,4 @@
+use crate::proxy::{earthquake_feed, iss_position, iss_positions, iss_tle};
 use crate::state::{AppState, GlobeCommand};
 use crate::ws::stream_events;
 use axum::extract::{Query, State};
@@ -21,9 +22,10 @@ pub fn router(state: AppState) -> Router {
         .route("/api/entities/summary", get(entity_summary))
         .route("/api/v1/entities/search", get(search_entities))
         .route("/api/v1/entities/region", get(region_entities))
-        .route("/api/earthquake", get(earthquakes))
-        .route("/api/iss", get(iss))
-        .route("/api/iss/positions", get(iss))
+        .route("/api/earthquake", get(earthquake_feed))
+        .route("/api/iss", get(iss_position))
+        .route("/api/iss/positions", get(iss_positions))
+        .route("/api/iss/tle", get(iss_tle))
         .route("/api/globe/state", get(globe_state))
         .route("/api/globe/commands", post(submit_command))
         .route("/api/mcp/catalog", get(mcp_catalog))
@@ -103,14 +105,6 @@ async fn region_entities(
         max_longitude: query.max_lon,
     };
     Json(state.store.region(bbox, query.layer.as_deref()))
-}
-
-async fn earthquakes(State(state): State<AppState>) -> Json<Vec<GeoEntity>> {
-    Json(state.store.layer_entities("core.earthquakes"))
-}
-
-async fn iss(State(state): State<AppState>) -> Json<Vec<GeoEntity>> {
-    Json(state.store.layer_entities("core.iss"))
 }
 
 async fn globe_state(State(state): State<AppState>) -> Json<Value> {

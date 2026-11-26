@@ -4,6 +4,8 @@
 //! plugins. Declarative plugins can run with no custom code; executable plugins
 //! implement [`DataPlugin`] and are hosted behind capability checks.
 
+pub mod loaders;
+
 use async_trait::async_trait;
 use wwv_core::{GeoEntity, PluginManifest};
 

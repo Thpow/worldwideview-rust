@@ -3,8 +3,8 @@ use async_trait::async_trait;
 use chrono::DateTime;
 use serde_json::Value;
 use wwv_core::{
-    DataSourceConfig, EntityKind, GeoEntity, GeoPosition, PluginCategory, PluginFormat,
-    PluginManifest, PluginType, RenderingConfig, TrustTier,
+    DataSourceConfig, GeoEntity, PluginCategory, PluginFormat, PluginManifest, PluginType,
+    RenderingConfig, TrustTier,
 };
 
 pub const DEFAULT_ISS_URL: &str = "http://api.open-notify.org/iss-now.json";
@@ -77,11 +77,13 @@ impl IssPositionSource {
             .ok_or_else(|| IngestError::Malformed("ISS timestamp missing".into()))?;
         let timestamp = DateTime::from_timestamp(unix, 0)
             .ok_or_else(|| IngestError::Malformed("ISS timestamp out of range".into()))?;
-        let position = GeoPosition::new(latitude, longitude)
-            .map_err(|err| IngestError::Malformed(err.to_string()))?
-            .with_altitude(420_000.0);
-        let mut entity = GeoEntity::new("iss", "core.iss", position, timestamp);
-        entity.kind = EntityKind::Satellite;
+        if !(-90.0..=90.0).contains(&latitude) || !(-180.0..=180.0).contains(&longitude) {
+            return Err(IngestError::Malformed(
+                "ISS coordinates out of range".into(),
+            ));
+        }
+        let mut entity = GeoEntity::new("iss", "core.iss", latitude, longitude, timestamp);
+        entity.altitude = Some(420_000.0);
         entity.label = Some("International Space Station".into());
         entity
             .properties
@@ -124,6 +126,6 @@ mod tests {
         let entities = IssPositionSource::parse_payload(&payload).unwrap();
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].id, "iss");
-        assert_eq!(entities[0].position.altitude_meters, Some(420_000.0));
+        assert_eq!(entities[0].altitude, Some(420_000.0));
     }
 }

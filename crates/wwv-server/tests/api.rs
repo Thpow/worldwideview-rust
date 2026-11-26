@@ -2,9 +2,7 @@ use axum::body::{to_bytes, Body};
 use axum::http::{Request, StatusCode};
 use chrono::Utc;
 use tower::ServiceExt;
-use wwv_core::{
-    GeoEntity, GeoPosition, PluginCategory, PluginFormat, PluginManifest, PluginType, TrustTier,
-};
+use wwv_core::{GeoEntity, PluginCategory, PluginFormat, PluginManifest, PluginType, TrustTier};
 use wwv_server::{router, AppState};
 
 fn test_state() -> AppState {
@@ -52,12 +50,7 @@ async fn health_endpoint_reports_ok() {
 #[tokio::test]
 async fn entity_search_returns_inserted_entities() {
     let state = test_state();
-    let mut entity = GeoEntity::new(
-        "eq-1",
-        "core.earthquakes",
-        GeoPosition::new(35.0, -78.0).unwrap(),
-        Utc::now(),
-    );
+    let mut entity = GeoEntity::new("eq-1", "core.earthquakes", 35.0, -78.0, Utc::now());
     entity.label = Some("Test quake".into());
     state.store.upsert(entity);
 

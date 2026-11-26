@@ -40,7 +40,7 @@ function layerColor(layerId) {
 }
 
 function keyFor(entity) {
-  return `${entity.layerId}/${entity.id}`;
+  return `${entity.pluginId}/${entity.id}`;
 }
 
 function removeMissing(layerId, entities) {
@@ -57,15 +57,15 @@ function removeMissing(layerId, entities) {
 function upsertEntity(entity) {
   const key = keyFor(entity);
   entityData.set(key, entity);
-  const altitude = entity.position.altitude_meters ?? 0;
+  const altitude = entity.altitude ?? 0;
   const position = Cesium.Cartesian3.fromDegrees(
-    entity.position.longitude,
-    entity.position.latitude,
+    entity.longitude,
+    entity.latitude,
     Math.max(0, altitude),
   );
   const label = entity.label || entity.id;
   const magnitude = Number(entity.properties?.magnitude ?? entity.properties?.mag ?? 0);
-  const pixelSize = entity.layerId.includes("earthquake") ? Math.min(18, 5 + magnitude * 1.7) : 10;
+  const pixelSize = entity.pluginId.includes("earthquake") ? Math.min(18, 5 + magnitude * 1.7) : 10;
   const existing = rendered.get(key);
   if (existing) {
     existing.position = position;
@@ -77,7 +77,7 @@ function upsertEntity(entity) {
     position,
     point: {
       pixelSize,
-      color: layerColor(entity.layerId),
+      color: layerColor(entity.pluginId),
       outlineColor: Cesium.Color.BLACK.withAlpha(0.65),
       outlineWidth: 1,
       disableDepthTestDistance: Number.POSITIVE_INFINITY,
@@ -100,7 +100,7 @@ function upsertEntity(entity) {
 function syncCounts() {
   layerCounts.clear();
   for (const entity of entityData.values()) {
-    layerCounts.set(entity.layerId, (layerCounts.get(entity.layerId) || 0) + 1);
+    layerCounts.set(entity.pluginId, (layerCounts.get(entity.pluginId) || 0) + 1);
   }
   entityCount.textContent = String(entityData.size);
   renderLayers();

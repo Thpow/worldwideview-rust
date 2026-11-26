@@ -1,3 +1,4 @@
+pub mod proxy;
 pub mod routes;
 pub mod state;
 mod ws;

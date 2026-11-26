@@ -5,7 +5,7 @@ pub mod spatial;
 pub mod store;
 
 pub use bus::{DataBus, LayerEvent};
-pub use entity::{EntityKind, GeoEntity, GeoPosition};
+pub use entity::{GeoEntity, GeoPosition};
 pub use manifest::{
     DataSourceConfig, FieldMapping, LocalDataSourceDeclaration, McpToolDeclaration, PluginCategory,
     PluginFormat, PluginManifest, PluginType, RenderingConfig, TrustTier,

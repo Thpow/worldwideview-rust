@@ -3,8 +3,8 @@ use async_trait::async_trait;
 use chrono::DateTime;
 use serde_json::Value;
 use wwv_core::{
-    DataSourceConfig, EntityKind, GeoEntity, GeoPosition, PluginCategory, PluginFormat,
-    PluginManifest, PluginType, RenderingConfig, TrustTier,
+    DataSourceConfig, GeoEntity, PluginCategory, PluginFormat, PluginManifest, PluginType,
+    RenderingConfig, TrustTier,
 };
 
 pub const DEFAULT_USGS_URL: &str =
@@ -103,11 +103,13 @@ impl UsgsEarthquakeSource {
                 .unwrap_or("Earthquake");
             let magnitude = properties.get("mag").and_then(Value::as_f64);
 
-            let position = GeoPosition::new(latitude, longitude)
-                .map_err(|err| IngestError::Malformed(err.to_string()))?
-                .with_altitude(-depth_meters);
-            let mut entity = GeoEntity::new(id, "core.earthquakes", position, timestamp);
-            entity.kind = EntityKind::Earthquake;
+            if !(-90.0..=90.0).contains(&latitude) || !(-180.0..=180.0).contains(&longitude) {
+                return Err(IngestError::Malformed(
+                    "earthquake coordinates out of range".into(),
+                ));
+            }
+            let mut entity = GeoEntity::new(id, "core.earthquakes", latitude, longitude, timestamp);
+            entity.altitude = Some(depth_meters);
             entity.label = Some(place.to_owned());
             if let Value::Object(map) = properties {
                 entity.properties = map;
@@ -160,7 +162,7 @@ mod tests {
         let entities = UsgsEarthquakeSource::parse_geojson(&payload).unwrap();
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].id, "us7000test");
-        assert_eq!(entities[0].kind, EntityKind::Earthquake);
-        assert_eq!(entities[0].position.altitude_meters, Some(-9_500.0));
+        assert_eq!(entities[0].plugin_id, "core.earthquakes");
+        assert_eq!(entities[0].altitude, Some(9_500.0));
     }
 }

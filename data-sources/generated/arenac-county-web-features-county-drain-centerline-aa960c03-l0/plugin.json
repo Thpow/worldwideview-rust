@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/SWvtgOskziun2bFF/arcgis/rest/services/Arenac_County_Web_Features/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'County_Drain_Centerline' from 'Arenac County Web Features'.",
+  "format": "declarative",
+  "id": "arcgis.aa960c039bd8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Arenac County Web Features: County_Drain_Centerline",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aa960c039bd84a5684b46d935b95c754",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aa960c039bd84a5684b46d935b95c754",
+    "layerName": "County_Drain_Centerline",
+    "license": "see upstream item/service terms",
+    "modified": 1776797783000,
+    "numViews": 789172,
+    "owner": "arenac",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/SWvtgOskziun2bFF/arcgis/rest/services/Arenac_County_Web_Features/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

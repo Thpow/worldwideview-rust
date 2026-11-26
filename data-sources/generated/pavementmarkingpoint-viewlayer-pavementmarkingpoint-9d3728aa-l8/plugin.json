@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/AK42VSd2ESNY4Vkp/arcgis/rest/services/PavementMarkingPoint_(ViewLayer)/FeatureServer/8/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PavementMarkingPoint' from 'PavementMarkingPoint_(ViewLayer)'. Pavement marking points on the Pullman campus",
+  "format": "declarative",
+  "id": "arcgis.9d3728aa2120.l8",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "PavementMarkingPoint_(ViewLayer): PavementMarkingPoint",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9d3728aa21204ce29764ea29174cece9",
+    "arcgisLayerId": 8,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9d3728aa21204ce29764ea29174cece9",
+    "layerName": "PavementMarkingPoint",
+    "license": "see upstream item/service terms",
+    "modified": 1675187834000,
+    "numViews": 537507,
+    "owner": "gis@wsu.edu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/AK42VSd2ESNY4Vkp/arcgis/rest/services/PavementMarkingPoint_(ViewLayer)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

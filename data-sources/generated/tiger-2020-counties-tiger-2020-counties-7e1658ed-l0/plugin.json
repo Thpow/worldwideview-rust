@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/q2CglofYX6ACNEeu/arcgis/rest/services/Tiger_2020_Counties/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tiger_2020_Counties' from 'Tiger 2020 Counties'. The Census county shapefiles and related database files (.dbf) are an extract of selected geographic and cartographic information from the U.S. Census Bureau's Master Address File / Topologically Integrated Geographic Encoding and Referencing (MAF/TIGER) Database (MTDB). In order for others to use the information in the Census MAF/TIGER database in",
+  "format": "declarative",
+  "id": "arcgis.7e1658edde4a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Tiger 2020 Counties: Tiger_2020_Counties",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7e1658edde4a4880b30e103f289667ba",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7e1658edde4a4880b30e103f289667ba",
+    "layerName": "Tiger_2020_Counties",
+    "license": "see upstream item/service terms",
+    "modified": 1780329257000,
+    "numViews": 587735,
+    "owner": "KansasGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/q2CglofYX6ACNEeu/arcgis/rest/services/Tiger_2020_Counties/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

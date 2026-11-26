@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/5GRYvurYYUwAecLQ/arcgis/rest/services/UtilityServiceAreas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Gas Service Area' from 'Public - Utilities Kingston Service Areas'. This service contains the Utilities Kingston service areas for water, wastewater, gas, and electric. ",
+  "format": "declarative",
+  "id": "arcgis.5cb74bd63434.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Public - Utilities Kingston Service Areas: Gas Service Area",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5cb74bd634344a93b38cb6e9c1d1ed88",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5cb74bd634344a93b38cb6e9c1d1ed88",
+    "layerName": "Gas Service Area",
+    "license": "see upstream item/service terms",
+    "modified": 1724860501000,
+    "numViews": 764485,
+    "owner": "utilities_gis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/5GRYvurYYUwAecLQ/arcgis/rest/services/UtilityServiceAreas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

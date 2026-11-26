@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/pWmBUdSlVpXStHU6/arcgis/rest/services/CAP_CoolCenters_0719_PublicView/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cool Centers' from 'Riverside County Cool Centers'. Public locations for Cool Centers in Riverside County, California, including facility details, hours, contact information, and current status.",
+  "format": "declarative",
+  "id": "arcgis.2c516d7cba33.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Riverside County Cool Centers: Cool Centers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2c516d7cba3343f1b719f84531179cbc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2c516d7cba3343f1b719f84531179cbc",
+    "layerName": "Cool Centers",
+    "license": "see upstream item/service terms",
+    "modified": 1787869083000,
+    "numViews": 751326,
+    "owner": "Nathan.Cheung",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/pWmBUdSlVpXStHU6/arcgis/rest/services/CAP_CoolCenters_0719_PublicView/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

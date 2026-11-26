@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/EmergencyPhones/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EmergencyPhone' from 'Emergency Phones'. In the event of an emergency, students, faculty and staff can reach the campus Public Safety Dispatch Center either by calling 9-1-1 from any landline or cell phone or by using one of the blue light emergency phones which are installed in high traffic areas of campus. These emergency phones connect callers directly to the Dispatch Center, which wil",
+  "format": "declarative",
+  "id": "arcgis.c67599ead669.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Emergency Phones: EmergencyPhone",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c67599ead669443dbbb3a5eaa0e376de",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c67599ead669443dbbb3a5eaa0e376de",
+    "layerName": "EmergencyPhone",
+    "license": "see upstream item/service terms",
+    "modified": 1578686023000,
+    "numViews": 618679,
+    "owner": "welchparker",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/21H3muniXm83m5hZ/arcgis/rest/services/EmergencyPhones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

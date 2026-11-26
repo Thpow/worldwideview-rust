@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Marine_Conservation_Zones_England/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=100"
+  },
+  "description": "ArcGIS FeatureServer layer 'Marine Conservation Zones \u00a9 Natural England and JNCC' from 'Marine Conservation Zones (England)'. Boundaries for Marine Conservation Zones, proposed Marine Conservation Zones and recommended Marine Conservation Zones.",
+  "format": "declarative",
+  "id": "arcgis.82bf81100548.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Marine Conservation Zones (England): Marine Conservation Zones \u00a9 Natural England and JNCC",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "82bf811005484412a75c438738d51f82",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=82bf811005484412a75c438738d51f82",
+    "layerName": "Marine Conservation Zones \u00a9 Natural England and JNCC",
+    "license": "see upstream item/service terms",
+    "modified": 1690989666000,
+    "numViews": 813023,
+    "owner": "Opendata_NE",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Marine_Conservation_Zones_England/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

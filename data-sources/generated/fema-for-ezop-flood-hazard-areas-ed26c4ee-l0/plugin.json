@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/aA3snZwJfFkVyDuP/arcgis/rest/services/FEMAforEZOP/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flood Hazard Areas' from 'FEMA for EZOP'. FEMA Flood Hazard Data",
+  "format": "declarative",
+  "id": "arcgis.ed26c4ee17a9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "FEMA for EZOP: Flood Hazard Areas",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ed26c4ee17a945ff8896efaf00984e41",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ed26c4ee17a945ff8896efaf00984e41",
+    "layerName": "Flood Hazard Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1789493295000,
+    "numViews": 572362,
+    "owner": "County_Of_San_Bernardino",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/aA3snZwJfFkVyDuP/arcgis/rest/services/FEMAforEZOP/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

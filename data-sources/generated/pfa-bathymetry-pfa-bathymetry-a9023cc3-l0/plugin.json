@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/9QlSLDqa0P1cHLhu/arcgis/rest/services/PFA_Bathymetry/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PFA_Bathymetry' from 'PFA_Bathymetry'. This is bathymetry depth data for several state Public Fishing Areas in Georgia.",
+  "format": "declarative",
+  "id": "arcgis.a9023cc3bcfa.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "PFA_Bathymetry: PFA_Bathymetry",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a9023cc3bcfa4c589bb16660e363ec5d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a9023cc3bcfa4c589bb16660e363ec5d",
+    "layerName": "PFA_Bathymetry",
+    "license": "see upstream item/service terms",
+    "modified": 1742328351000,
+    "numViews": 888924,
+    "owner": "dylan.severens_GADNRWRD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/9QlSLDqa0P1cHLhu/arcgis/rest/services/PFA_Bathymetry/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

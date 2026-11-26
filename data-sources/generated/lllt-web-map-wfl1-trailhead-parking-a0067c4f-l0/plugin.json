@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Rf1oxfEdjEqPSdxo/arcgis/rest/services/LLLT_Web_Map_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TRAILHEAD_PARKING' from 'LLLT Web Map_WFL1'. LLLT Lands and Trails ",
+  "format": "declarative",
+  "id": "arcgis.a0067c4f88f7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "LLLT Web Map_WFL1: TRAILHEAD_PARKING",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a0067c4f88f7437a8fff99c0ec4faa53",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a0067c4f88f7437a8fff99c0ec4faa53",
+    "layerName": "TRAILHEAD_PARKING",
+    "license": "see upstream item/service terms",
+    "modified": 1721145439000,
+    "numViews": 604080,
+    "owner": "pkelly@lulalake.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Rf1oxfEdjEqPSdxo/arcgis/rest/services/LLLT_Web_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

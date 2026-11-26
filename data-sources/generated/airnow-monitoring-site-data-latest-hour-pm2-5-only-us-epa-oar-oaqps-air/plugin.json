@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Air_Now_Current_Monitors_PM25/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Air_Now_Current_Site_Data' from 'AirNow Monitoring Site Data (Latest hour \u2013 PM2.5 only), US EPA, OAR, OAQPS'. This US EPA feature layer is updated hourly and reflects the latest hour of air quality data received from each monitoring site that reports to AirNow. The concentration and AQI values are for Particulate Matter 2.5 (PM2.5) only.",
+  "format": "declarative",
+  "id": "arcgis.3dc67b5c7e9f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "AirNow Monitoring Site Data (Latest hour \u2013 PM2.5 only), US EPA, OAR, OAQPS: Air_Now_Current_Site_Data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3dc67b5c7e9f4365841e6ce0e77599e5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3dc67b5c7e9f4365841e6ce0e77599e5",
+    "layerName": "Air_Now_Current_Site_Data",
+    "license": "see upstream item/service terms",
+    "modified": 1789164586000,
+    "numViews": 846511,
+    "owner": "OAR_OSAP_EPA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Air_Now_Current_Monitors_PM25/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

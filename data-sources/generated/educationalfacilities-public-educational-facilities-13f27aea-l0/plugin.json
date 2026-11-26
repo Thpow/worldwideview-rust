@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/J2feNVZf8bqxrw4t/arcgis/rest/services/EducationalFacilities_public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Educational Facilities' from 'EducationalFacilities_public'. A feature layer view used by the public to view information about school districts and educational facilities.",
+  "format": "declarative",
+  "id": "arcgis.13f27aeaae20.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "EducationalFacilities_public: Educational Facilities",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "13f27aeaae204a0a9e8ed825207aa338",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=13f27aeaae204a0a9e8ed825207aa338",
+    "layerName": "Educational Facilities",
+    "license": "see upstream item/service terms",
+    "modified": 1584658186000,
+    "numViews": 727605,
+    "owner": "hopgis2",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/J2feNVZf8bqxrw4t/arcgis/rest/services/EducationalFacilities_public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

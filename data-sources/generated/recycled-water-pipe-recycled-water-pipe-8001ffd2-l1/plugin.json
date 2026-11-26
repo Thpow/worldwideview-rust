@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/3vStCH7NDoBOZ5zn/arcgis/rest/services/Recycled_Water_Pipe/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Recycled Water Pipe' from 'Recycled_Water_Pipe'. The layer shows the approximate location of recycled water pipes on the Gold Coast.",
+  "format": "declarative",
+  "id": "arcgis.8001ffd22151.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Recycled_Water_Pipe: Recycled Water Pipe",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8001ffd2215143789ce67c3aa0d3e97a",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8001ffd2215143789ce67c3aa0d3e97a",
+    "layerName": "Recycled Water Pipe",
+    "license": "see upstream item/service terms",
+    "modified": 1632268650000,
+    "numViews": 831883,
+    "owner": "opendata_goldcoast",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/3vStCH7NDoBOZ5zn/arcgis/rest/services/Recycled_Water_Pipe/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

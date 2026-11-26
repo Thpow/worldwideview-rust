@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/PLOR6Lqgjdua9pO5/arcgis/rest/services/DECATURTX_V_GISDATA_VIEWONLY/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PW_RW_VALVE' from 'DECATURTX_V_GISDATA_VIEWONLY'. Vector source layers for Decatur TX. This dataset is NOT to be accessed by any online maps. Only use the VIEWONLY or EDITONLY dataset views for online maps.",
+  "format": "declarative",
+  "id": "arcgis.90eb91c72da2.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "DECATURTX_V_GISDATA_VIEWONLY: PW_RW_VALVE",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "90eb91c72da240799ca9654eff26d0cf",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=90eb91c72da240799ca9654eff26d0cf",
+    "layerName": "PW_RW_VALVE",
+    "license": "see upstream item/service terms",
+    "modified": 1764692545000,
+    "numViews": 549995,
+    "owner": "padministrator_decaturtx",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/PLOR6Lqgjdua9pO5/arcgis/rest/services/DECATURTX_V_GISDATA_VIEWONLY/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

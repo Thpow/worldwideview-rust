@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/FxGqwVH8IzS7QaUY/arcgis/rest/services/LAP2017_Flood_Zone_A/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flood_Zone_A' from 'LAP2017_dCDP2021_Flood_Zone_A'. Local Area Plan 2017/ Draft County Development Plan 2021 \u2013 Flood Zone A",
+  "format": "declarative",
+  "id": "arcgis.e4428f43f4e1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "LAP2017_dCDP2021_Flood_Zone_A: Flood_Zone_A",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e4428f43f4e1458aa232499be0e56a17",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e4428f43f4e1458aa232499be0e56a17",
+    "layerName": "Flood_Zone_A",
+    "license": "see upstream item/service terms",
+    "modified": 1687961550000,
+    "numViews": 820312,
+    "owner": "CorkCoAdminEur",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/FxGqwVH8IzS7QaUY/arcgis/rest/services/LAP2017_Flood_Zone_A/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

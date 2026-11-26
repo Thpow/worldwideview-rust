@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/BL_FirePerimeter/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer '20210809_2150_Bootleg_HeatPerimeter' from 'BL_FirePerimeter'. Bootleg Fire Perimeter",
+  "format": "declarative",
+  "id": "arcgis.bbe8574a43bc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "BL_FirePerimeter: 20210809_2150_Bootleg_HeatPerimeter",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bbe8574a43bc4c25adc8d60d1e408865",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bbe8574a43bc4c25adc8d60d1e408865",
+    "layerName": "20210809_2150_Bootleg_HeatPerimeter",
+    "license": "see upstream item/service terms",
+    "modified": 1706656727000,
+    "numViews": 580691,
+    "owner": "ewilde",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/BL_FirePerimeter/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/SqbRuGmmUbhRpdi1/arcgis/rest/services/SEPP_Resilience_and_Hazards_2021_Layers/FeatureServer/1152/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Coastal Environment Area' from 'SEPP Resilience and Hazards 2021 Layers'.",
+  "format": "declarative",
+  "id": "arcgis.a01529e11197.l1152",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "SEPP Resilience and Hazards 2021 Layers: Coastal Environment Area",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a01529e1119748388e28b1ee8d91c67b",
+    "arcgisLayerId": 1152,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a01529e1119748388e28b1ee8d91c67b",
+    "layerName": "Coastal Environment Area",
+    "license": "see upstream item/service terms",
+    "modified": 1693188205000,
+    "numViews": 563204,
+    "owner": "ras_byron",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/SqbRuGmmUbhRpdi1/arcgis/rest/services/SEPP_Resilience_and_Hazards_2021_Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

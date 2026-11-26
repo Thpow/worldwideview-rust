@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/q2nSlChj7QgGTANO/arcgis/rest/services/Poultry_Farm_Buildings/FeatureServer/99/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Poultry Farm Buildings' from 'Poultry Farm Buildings'. Shows the location of poultry farm building in Wayne County, NC",
+  "format": "declarative",
+  "id": "arcgis.460be4c32e9c.l99",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Poultry Farm Buildings: Poultry Farm Buildings",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "460be4c32e9c49c08c408766365b3b2c",
+    "arcgisLayerId": 99,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=460be4c32e9c49c08c408766365b3b2c",
+    "layerName": "Poultry Farm Buildings",
+    "license": "see upstream item/service terms",
+    "modified": 1669126215000,
+    "numViews": 676747,
+    "owner": "WayneCountyNC-GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/q2nSlChj7QgGTANO/arcgis/rest/services/Poultry_Farm_Buildings/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

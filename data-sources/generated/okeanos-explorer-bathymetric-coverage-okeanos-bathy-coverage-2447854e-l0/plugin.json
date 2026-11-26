@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/okeanos_explorer_coverage/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'okeanos_bathy_coverage' from 'Okeanos Explorer Bathymetric Coverage'. This feature layer contains polygons of where multibeam bathymetry data were collected. This layer is currently limited to NOAA Ship Okeanos Explorer expeditions. ",
+  "format": "declarative",
+  "id": "arcgis.2447854ecfc0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Okeanos Explorer Bathymetric Coverage: okeanos_bathy_coverage",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2447854ecfc04773a339a8ab32a98e02",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2447854ecfc04773a339a8ab32a98e02",
+    "layerName": "okeanos_bathy_coverage",
+    "license": "see upstream item/service terms",
+    "modified": 1783802386000,
+    "numViews": 677673,
+    "owner": "ncei_oer_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/okeanos_explorer_coverage/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

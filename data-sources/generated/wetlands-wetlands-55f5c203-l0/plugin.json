@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/RGltUbqpl4h9E3Qh/arcgis/rest/services/Wetlands/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wetlands' from 'Wetlands'. Wetland Areas within Kalamazoo County",
+  "format": "declarative",
+  "id": "arcgis.55f5c203d865.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Wetlands: Wetlands",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "55f5c203d8654c41a3b7b6a9f202244b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=55f5c203d8654c41a3b7b6a9f202244b",
+    "layerName": "Wetlands",
+    "license": "see upstream item/service terms",
+    "modified": 1710338929000,
+    "numViews": 888526,
+    "owner": "awfran_kalcounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/RGltUbqpl4h9E3Qh/arcgis/rest/services/Wetlands/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

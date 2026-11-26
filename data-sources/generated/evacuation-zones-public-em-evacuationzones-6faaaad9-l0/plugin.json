@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/PBz5hDp35DPCX9Xs/arcgis/rest/services/Evacuation_Zones_public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EM_EvacuationZones' from 'Evacuation Zones public'. This is the evacuation zone layer that is used for the evacuation zone web map which is the base for most of the web applications. This layer has a relationship class with centroids in order to utilize the zone look up tool. ",
+  "format": "declarative",
+  "id": "arcgis.6faaaad98338.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Evacuation Zones public: EM_EvacuationZones",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6faaaad98338467f943aff2cd2268b03",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6faaaad98338467f943aff2cd2268b03",
+    "layerName": "EM_EvacuationZones",
+    "license": "see upstream item/service terms",
+    "modified": 1795111690000,
+    "numViews": 612392,
+    "owner": "GoodmanM@stlouiscountymn.gov_slcgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/PBz5hDp35DPCX9Xs/arcgis/rest/services/Evacuation_Zones_public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/YBWrN5qiESVpqi92/arcgis/rest/services/ncgs_state_county_boundary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NC_State_County_Boundary_NAD832011' from 'North Carolina State and County Boundary Polygons'. Vector polygon dataset defining the official boundaries of the counties within North Carolina as well as the boundaries between North Carolina and the states which border North Carolina.",
+  "format": "declarative",
+  "id": "arcgis.972828599480.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "North Carolina State and County Boundary Polygons: NC_State_County_Boundary_NAD832011",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9728285994804c8b9f20ce58bae45899",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9728285994804c8b9f20ce58bae45899",
+    "layerName": "NC_State_County_Boundary_NAD832011",
+    "license": "see upstream item/service terms",
+    "modified": 1772130778000,
+    "numViews": 868036,
+    "owner": "watson.ross_NCEM_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/YBWrN5qiESVpqi92/arcgis/rest/services/ncgs_state_county_boundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

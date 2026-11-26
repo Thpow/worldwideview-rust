@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/HurricaneEvac_Zones/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HurricaneEvac_Zones' from 'Hurricane Evac Zones'. Texas coastal hurricane evacuation zones from Matagorda to Galveston Bays. Dataset includes Galveston and portions of Houston metro areas.",
+  "format": "declarative",
+  "id": "arcgis.9972e0bd2ab1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Hurricane Evac Zones: HurricaneEvac_Zones",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9972e0bd2ab14d6a86c139cf1bc4910e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9972e0bd2ab14d6a86c139cf1bc4910e",
+    "layerName": "HurricaneEvac_Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1666648261000,
+    "numViews": 621824,
+    "owner": "HarrisCountyGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/HurricaneEvac_Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

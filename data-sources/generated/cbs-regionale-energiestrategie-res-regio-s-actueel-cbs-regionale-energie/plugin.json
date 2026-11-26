@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/nSZVuSZjHpEZZbRo/arcgis/rest/services/CBS_Regionale_energiestrategie_actueel/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CBS_Regionale_energiestrategie' from 'CBS Regionale energiestrategie (RES) regio's actueel'. Deze kaartlaag toont de actuele Regionale Energiestrategie (RES) regio's in Nederland. Deze worden jaarlijks geupdatet. De bronhouder is het Centraal Bureau voor de Statistiek (CBS).",
+  "format": "declarative",
+  "id": "arcgis.231f11b1f300.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "CBS Regionale energiestrategie (RES) regio's actueel: CBS_Regionale_energiestrategie",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "231f11b1f30045269d3104802d0842ce",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=231f11b1f30045269d3104802d0842ce",
+    "layerName": "CBS_Regionale_energiestrategie",
+    "license": "see upstream item/service terms",
+    "modified": 1794294463000,
+    "numViews": 759739,
+    "owner": "Esri_NL_Content",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/nSZVuSZjHpEZZbRo/arcgis/rest/services/CBS_Regionale_energiestrategie_actueel/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

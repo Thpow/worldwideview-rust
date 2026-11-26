@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/iFGeGXTAJXnjq0YN/arcgis/rest/services/Smithsonian_Global_Volcanism_Program_Holocene_Volcano_List_/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sheet1' from 'Volcanoes Around the World'. This global layer shows volcanoes recorded by the Smithsonian Institution's Volcanoes of the World database (2024). These are volcanoes that have erupted during the Holocene or Pleistocene epochs, which span roughly the last 2.6 million years.",
+  "format": "declarative",
+  "id": "arcgis.bab2ae2ce18f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Volcanoes Around the World: Sheet1",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bab2ae2ce18f47e5a41a3522bf1e1399",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bab2ae2ce18f47e5a41a3522bf1e1399",
+    "layerName": "Sheet1",
+    "license": "see upstream item/service terms",
+    "modified": 1777921843000,
+    "numViews": 600419,
+    "owner": "mm.atlas",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/iFGeGXTAJXnjq0YN/arcgis/rest/services/Smithsonian_Global_Volcanism_Program_Holocene_Volcano_List_/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

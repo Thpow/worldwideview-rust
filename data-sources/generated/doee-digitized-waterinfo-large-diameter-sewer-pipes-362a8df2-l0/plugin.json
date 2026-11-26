@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/IykcWNZf84dIyVV3/arcgis/rest/services/DOEE_Digitized_WaterInfo/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Large_Diameter_Sewer_Pipes' from 'DOEE_Digitized_WaterInfo'. DOEE GIS waterbodies",
+  "format": "declarative",
+  "id": "arcgis.362a8df248dc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "DOEE_Digitized_WaterInfo: Large_Diameter_Sewer_Pipes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "362a8df248dc4449bd06728d18d72ff0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=362a8df248dc4449bd06728d18d72ff0",
+    "layerName": "Large_Diameter_Sewer_Pipes",
+    "license": "see upstream item/service terms",
+    "modified": 1698844266000,
+    "numViews": 771446,
+    "owner": "jspangler_Straughan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/IykcWNZf84dIyVV3/arcgis/rest/services/DOEE_Digitized_WaterInfo/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

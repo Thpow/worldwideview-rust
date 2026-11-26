@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/DMP_National_IA_Frequency_Zones_Federal_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'National_Initial_Attack_Frequency_Zone_Federal' from 'National IA Frequency Zones Federal Public'. Polygons delineate initial attack federal frequency zones in which FAA (Federal Aviation Administration) specified Air-to-Air and Air-to-Ground frequencies are used by aircraft during incidents. Data is coordinated by the Communications Duty Officer at the National Interagency Fire Center (NIFC) in Boise, ID. The data contains no actual frequencies",
+  "format": "declarative",
+  "id": "arcgis.45bd8a9c16b9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "National IA Frequency Zones Federal Public: National_Initial_Attack_Frequency_Zone_Federal",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#60a5fa",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "45bd8a9c16b94a6a8e837c82b9a05226",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=45bd8a9c16b94a6a8e837c82b9a05226",
+    "layerName": "National_Initial_Attack_Frequency_Zone_Federal",
+    "license": "see upstream item/service terms",
+    "modified": 1793627693000,
+    "numViews": 552350,
+    "owner": "DMP_Authoritative",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/DMP_National_IA_Frequency_Zones_Federal_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/C2LPusZs5OXNGFDn/arcgis/rest/services/Road_Closures_(HCCDA)_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Road Closures' from 'Road Closures (HCCDA) - Public'. Hazard Impact Map - Road Closures Layer (Public View).",
+  "format": "declarative",
+  "id": "arcgis.f242f2155642.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Road Closures (HCCDA) - Public: Road Closures",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f242f21556424ec2942d6ea0cc89a238",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f242f21556424ec2942d6ea0cc89a238",
+    "layerName": "Road Closures",
+    "license": "see upstream item/service terms",
+    "modified": 1763070394000,
+    "numViews": 571345,
+    "owner": "GIS.HCCDA.Admin@hawaiicounty.gov_hawaiicountygis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/C2LPusZs5OXNGFDn/arcgis/rest/services/Road_Closures_(HCCDA)_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

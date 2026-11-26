@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/cWzdqIyxbijuhPLw/arcgis/rest/services/CuttslamRivers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NativeCutthroatStreamPopulations' from 'CuttSlamRivers'. Cuttslam Rivers",
+  "format": "declarative",
+  "id": "arcgis.d7f002aefc83.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "CuttSlamRivers: NativeCutthroatStreamPopulations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d7f002aefc834e428c7c6dfcde196fa5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d7f002aefc834e428c7c6dfcde196fa5",
+    "layerName": "NativeCutthroatStreamPopulations",
+    "license": "see upstream item/service terms",
+    "modified": 1534261942000,
+    "numViews": 643570,
+    "owner": "DJensen@wgfd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/cWzdqIyxbijuhPLw/arcgis/rest/services/CuttslamRivers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

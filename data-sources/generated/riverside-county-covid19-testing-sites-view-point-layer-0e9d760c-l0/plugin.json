@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/pWmBUdSlVpXStHU6/arcgis/rest/services/Riverside_County_COVID19_Testing_Sites_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Point layer' from 'Riverside County COVID19 Testing Sites_View'. Locations of testing sites in Riverside County during COVID19",
+  "format": "declarative",
+  "id": "arcgis.0e9d760cff82.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Riverside County COVID19 Testing Sites_View: Point layer",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0e9d760cff82459e8d70000aaeb35e68",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0e9d760cff82459e8d70000aaeb35e68",
+    "layerName": "Point layer",
+    "license": "see upstream item/service terms",
+    "modified": 1604512113289,
+    "numViews": 605185,
+    "owner": "Rivco.PublicHealth",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/pWmBUdSlVpXStHU6/arcgis/rest/services/Riverside_County_COVID19_Testing_Sites_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

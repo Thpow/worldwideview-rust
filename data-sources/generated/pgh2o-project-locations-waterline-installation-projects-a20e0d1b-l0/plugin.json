@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/jAsbh6V9IpseXByp/arcgis/rest/services/PWSA_Project_Locations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Waterline Installation Projects' from 'Pgh2o_Project_Locations'. Pittsburgh Water Project Location Layers",
+  "format": "declarative",
+  "id": "arcgis.a20e0d1bbc73.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Pgh2o_Project_Locations: Waterline Installation Projects",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a20e0d1bbc73485fbf0613d47dca5052",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a20e0d1bbc73485fbf0613d47dca5052",
+    "layerName": "Waterline Installation Projects",
+    "license": "see upstream item/service terms",
+    "modified": 1792791483000,
+    "numViews": 557088,
+    "owner": "JacksonStoss",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/jAsbh6V9IpseXByp/arcgis/rest/services/PWSA_Project_Locations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

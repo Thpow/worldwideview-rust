@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/OeCRCKr7XFYQNdyJ/arcgis/rest/services/Domestic_Terrorism_Tracker/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'KineticActivityTracker' from 'Kinetic Activity Tracker'. This dataset is a master list of all high-profile terror attacks that have been conducted around the United States. Incidents will be added to this tracker if they meet the FBI's guidelines for the definition of a terror attack, which are incidents that are \"Violent, criminal acts committed by individuals and/or groups to further ideological goals ",
+  "format": "declarative",
+  "id": "arcgis.38ef25548b9a.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Kinetic Activity Tracker: KineticActivityTracker",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "38ef25548b9a49b19c5a23ba77e06a22",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=38ef25548b9a49b19c5a23ba77e06a22",
+    "layerName": "KineticActivityTracker",
+    "license": "see upstream item/service terms",
+    "modified": 1794506908000,
+    "numViews": 581049,
+    "owner": "s2underground_2",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/OeCRCKr7XFYQNdyJ/arcgis/rest/services/Domestic_Terrorism_Tracker/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

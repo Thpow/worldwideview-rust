@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/XqaKEQIgV03geG0E/arcgis/rest/services/World_Major_Rivers_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'World Major Rivers' from 'World Major Rivers'. World major rivers",
+  "format": "declarative",
+  "id": "arcgis.2cd2599a66d8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "World Major Rivers: World Major Rivers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2cd2599a66d8442dbdc246cb3e6166b7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2cd2599a66d8442dbdc246cb3e6166b7",
+    "layerName": "World Major Rivers",
+    "license": "see upstream item/service terms",
+    "modified": 1537411410000,
+    "numViews": 650211,
+    "owner": "MdFirdaus7",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/XqaKEQIgV03geG0E/arcgis/rest/services/World_Major_Rivers_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

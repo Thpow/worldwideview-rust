@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/rSEU73LH8rcqHJ12/arcgis/rest/services/Portable_Restroom_Public_2024/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Portable Restroom' from 'Portable Restroom Public'. Portable Restroom Enclosures",
+  "format": "declarative",
+  "id": "arcgis.77999fe58bac.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Portable Restroom Public: Portable Restroom",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "77999fe58bac48dcbb469397a259b87d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=77999fe58bac48dcbb469397a259b87d",
+    "layerName": "Portable Restroom",
+    "license": "see upstream item/service terms",
+    "modified": 1712341939000,
+    "numViews": 826725,
+    "owner": "lmpgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/rSEU73LH8rcqHJ12/arcgis/rest/services/Portable_Restroom_Public_2024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

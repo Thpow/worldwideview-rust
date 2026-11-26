@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/Manitoba_Influenza_Surveillance_Report_Data_2019_2020/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Influenza_Outbreak_Locations_in_Manitoba' from 'Data - Manitoba Influenza Surveillance Report 2019-2020'. Seasonal influenza surveillance data are collected weekly from various sources and then summarized for reporting using figures and maps. This data are presented in the online report \"Manitoba Weekly Influenza Surveillance Report 2019-2020\".",
+  "format": "declarative",
+  "id": "arcgis.6c7c20bafbd6.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Data - Manitoba Influenza Surveillance Report 2019-2020: Influenza_Outbreak_Locations_in_Manitoba",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6c7c20bafbd64fb0904d2121694c6a5f",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6c7c20bafbd64fb0904d2121694c6a5f",
+    "layerName": "Influenza_Outbreak_Locations_in_Manitoba",
+    "license": "see upstream item/service terms",
+    "modified": 1666799907000,
+    "numViews": 623086,
+    "owner": "Manitoba_Government",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/Manitoba_Influenza_Surveillance_Report_Data_2019_2020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

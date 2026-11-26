@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/Vff0sq4QMCvTK4mY/arcgis/rest/services/SchoolDistricts_public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Educational Facilities' from 'SchoolDistricts_public'. A public view of the geographic extent of a school district or attendance zone and educational facilities.",
+  "format": "declarative",
+  "id": "arcgis.0bda41b9ccc1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "SchoolDistricts_public: Educational Facilities",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0bda41b9ccc14c47a9fb8f706385e066",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0bda41b9ccc14c47a9fb8f706385e066",
+    "layerName": "Educational Facilities",
+    "license": "see upstream item/service terms",
+    "modified": 1752066526000,
+    "numViews": 608101,
+    "owner": "Etienne_Paquet",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/Vff0sq4QMCvTK4mY/arcgis/rest/services/SchoolDistricts_public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

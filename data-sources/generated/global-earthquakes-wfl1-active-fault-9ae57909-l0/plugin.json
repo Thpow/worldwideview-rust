@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ue9rwulIoeLEI9bj/arcgis/rest/services/Global_Earthquakes_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Active fault' from 'Global Earthquakes_WFL1'. Feature Layer for Section 1, Exercise 1 of the Make an Impact with Modern Geo-Apps MOOC.",
+  "format": "declarative",
+  "id": "arcgis.9ae579097216.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Global Earthquakes_WFL1: Active fault",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9ae579097216418e8c983ddf0cadcaaa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9ae579097216418e8c983ddf0cadcaaa",
+    "layerName": "Active fault",
+    "license": "see upstream item/service terms",
+    "modified": 1716313163000,
+    "numViews": 717374,
+    "owner": "EsriTrainingSvc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ue9rwulIoeLEI9bj/arcgis/rest/services/Global_Earthquakes_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

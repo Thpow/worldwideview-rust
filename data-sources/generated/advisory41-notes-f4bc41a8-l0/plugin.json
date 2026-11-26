@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/qzztv6kfISWsKKW4/arcgis/rest/services/Advisory41/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Notes' from 'Advisory41'. ECUA Public Advisories",
+  "format": "declarative",
+  "id": "arcgis.f4bc41a836a5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Advisory41: Notes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f4bc41a836a5483aa42547cddcbea283",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f4bc41a836a5483aa42547cddcbea283",
+    "layerName": "Notes",
+    "license": "see upstream item/service terms",
+    "modified": 1649861084000,
+    "numViews": 525022,
+    "owner": "efluegge",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/qzztv6kfISWsKKW4/arcgis/rest/services/Advisory41/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/cmcEK45KcVMmaCd7/arcgis/rest/services/PlanningandZoningWebLayers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Inland Wetland Points' from 'Planning and Zoning Conservancy/Wetland Layers'.",
+  "format": "declarative",
+  "id": "arcgis.59c274c6d318.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Planning and Zoning Conservancy/Wetland Layers: Inland Wetland Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "59c274c6d3184d94bcc101a8ae95e550",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=59c274c6d3184d94bcc101a8ae95e550",
+    "layerName": "Inland Wetland Points",
+    "license": "see upstream item/service terms",
+    "modified": 1648844089000,
+    "numViews": 714986,
+    "owner": "gis@co.adams.wi.us",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/cmcEK45KcVMmaCd7/arcgis/rest/services/PlanningandZoningWebLayers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/0mhlGDIUKwQF6tnJ/arcgis/rest/services/Police_Precincts_Jan2017/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Police_Precincts_Jan2017' from 'Police_Precincts_Jan2017'. NYC police precinct house locations (including police service areas).",
+  "format": "declarative",
+  "id": "arcgis.ee33ea786144.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Police_Precincts_Jan2017: Police_Precincts_Jan2017",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ee33ea78614447fe809693bcdcd18a0d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ee33ea78614447fe809693bcdcd18a0d",
+    "layerName": "Police_Precincts_Jan2017",
+    "license": "see upstream item/service terms",
+    "modified": 1484670748000,
+    "numViews": 575183,
+    "owner": "cheungy",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/0mhlGDIUKwQF6tnJ/arcgis/rest/services/Police_Precincts_Jan2017/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

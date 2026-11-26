@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/rSEU73LH8rcqHJ12/arcgis/rest/services/Pavement_Public_2024/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Pavement' from 'Pavement Public'. Lake Metroparks Pavement",
+  "format": "declarative",
+  "id": "arcgis.ce466da7c416.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Pavement Public: Pavement",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ce466da7c4164db8b4e4cfee7d7ad268",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ce466da7c4164db8b4e4cfee7d7ad268",
+    "layerName": "Pavement",
+    "license": "see upstream item/service terms",
+    "modified": 1712341681000,
+    "numViews": 828222,
+    "owner": "lmpgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/rSEU73LH8rcqHJ12/arcgis/rest/services/Pavement_Public_2024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://maps.vilascountywi.gov/vilasgis/rest/services/V4/DistrictTaxParcels/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Special District Tax Parcels' from 'District Parcels'. Special district tax parcel polygons with ownership in Vilas County, Wisconsin.",
+  "format": "declarative",
+  "id": "arcgis.e5ede6f2523c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "District Parcels: Special District Tax Parcels",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e5ede6f2523c4b698e78eaec149f43d2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e5ede6f2523c4b698e78eaec149f43d2",
+    "layerName": "Special District Tax Parcels",
+    "license": "see upstream item/service terms",
+    "modified": 1737658235000,
+    "numViews": 594134,
+    "owner": "adamg.vilas",
+    "packageVersion": 1,
+    "serviceUrl": "https://maps.vilascountywi.gov/vilasgis/rest/services/V4/DistrictTaxParcels/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

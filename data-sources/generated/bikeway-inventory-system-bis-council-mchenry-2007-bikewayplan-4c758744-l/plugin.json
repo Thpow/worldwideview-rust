@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/LcMXE3TFhi1BSaCY/arcgis/rest/services/Bikeway_Inventory_System/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Council_McHenry_2007_BikewayPlan' from 'Bikeway Inventory System (BIS)'. This feature layer presents existing, programmed, planned, and future bike facilities in northeastern Illinois.",
+  "format": "declarative",
+  "id": "arcgis.4c75874452ab.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Bikeway Inventory System (BIS): Council_McHenry_2007_BikewayPlan",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4c75874452ab408092eab69ffca4948a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4c75874452ab408092eab69ffca4948a",
+    "layerName": "Council_McHenry_2007_BikewayPlan",
+    "license": "see upstream item/service terms",
+    "modified": 1753975604000,
+    "numViews": 609007,
+    "owner": "gispublisher_CMAPGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/LcMXE3TFhi1BSaCY/arcgis/rest/services/Bikeway_Inventory_System/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

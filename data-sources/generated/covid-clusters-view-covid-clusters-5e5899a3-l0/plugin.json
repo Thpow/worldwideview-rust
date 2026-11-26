@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/CgOSc11uky3egK6O/arcgis/rest/services/COVID_clusters_VIEW/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'COVID_clusters' from 'COVID_clusters_VIEW'. Dataset originally created by TIGER Census, attributes added and updated by Erie County Office of GIS",
+  "format": "declarative",
+  "id": "arcgis.5e5899a328e9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "COVID_clusters_VIEW: COVID_clusters",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5e5899a328e940dfb21263e1f445dd67",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5e5899a328e940dfb21263e1f445dd67",
+    "layerName": "COVID_clusters",
+    "license": "see upstream item/service terms",
+    "modified": 1605797889000,
+    "numViews": 583924,
+    "owner": "michaelgangemi",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/CgOSc11uky3egK6O/arcgis/rest/services/COVID_clusters_VIEW/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

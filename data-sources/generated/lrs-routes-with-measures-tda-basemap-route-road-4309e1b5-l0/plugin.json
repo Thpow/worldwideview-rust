@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/O1JpcwDW8sjYuddV/arcgis/rest/services/LRS_Routes_with_Measures_TDA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'basemap_route_road' from 'LRS_Routes_with_Measures_TDA'. The LRS Routes with Measures feature class feature is a weekly snapshot of the FDOT linear referencing system (LRS). It is a geometric representation of the roadways in RCI. It contains measure values (polyline-M) that are used to support event mapping of features and characteristics from FDOT's Roadway Characteristics Inventory (RCI) and Traffic C",
+  "format": "declarative",
+  "id": "arcgis.4309e1b55bcd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "LRS_Routes_with_Measures_TDA: basemap_route_road",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4309e1b55bcd4cc39c4bad8a9bd5a9a3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4309e1b55bcd4cc39c4bad8a9bd5a9a3",
+    "layerName": "basemap_route_road",
+    "license": "see upstream item/service terms",
+    "modified": 1795459964000,
+    "numViews": 669380,
+    "owner": "mark.welsh_fdot9",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/O1JpcwDW8sjYuddV/arcgis/rest/services/LRS_Routes_with_Measures_TDA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

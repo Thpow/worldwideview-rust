@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/Truck_Routes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Truck Routes' from 'Truck Routes'. Single line representation of truck routes within the Halifax Regional Municipality, derived from the Street Centrelines dataset and segmentation.",
+  "format": "declarative",
+  "id": "arcgis.4f705f309788.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Truck Routes: Truck Routes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4f705f3097884e70a685a8d07463abcc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4f705f3097884e70a685a8d07463abcc",
+    "layerName": "Truck Routes",
+    "license": "see upstream item/service terms",
+    "modified": 1795335616000,
+    "numViews": 543347,
+    "owner": "opendata_HRM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/Truck_Routes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

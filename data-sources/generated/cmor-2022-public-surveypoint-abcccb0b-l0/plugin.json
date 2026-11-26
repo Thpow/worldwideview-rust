@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/0OTVzJS4K09zlixn/arcgis/rest/services/CMOR_2022_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'surveyPoint' from 'CMOR 2022_Public'. National Drought Mitigation Center (NDMC) drought impact tool: Condition Monitoring Observer Reports (CMOR). For more information visit: go.unl.edu/cmor_drought.",
+  "format": "declarative",
+  "id": "arcgis.abcccb0b8325.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "CMOR 2022_Public: surveyPoint",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "abcccb0b83254ca28f647c73034a2e96",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=abcccb0b83254ca28f647c73034a2e96",
+    "layerName": "surveyPoint",
+    "license": "see upstream item/service terms",
+    "modified": 1739882075000,
+    "numViews": 523755,
+    "owner": "SurveyPublisher-NDMC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/0OTVzJS4K09zlixn/arcgis/rest/services/CMOR_2022_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

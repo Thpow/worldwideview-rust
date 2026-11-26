@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/077PZZsPIOhJKfvk/arcgis/rest/services/Streets_(VIEW)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Streets_WorkingLayer' from 'Streets_VIEW'. Lake County Streets",
+  "format": "declarative",
+  "id": "arcgis.cf644210422d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Streets_VIEW: Streets_WorkingLayer",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cf644210422d4577b7e014b84aa5a0ef",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cf644210422d4577b7e014b84aa5a0ef",
+    "layerName": "Streets_WorkingLayer",
+    "license": "see upstream item/service terms",
+    "modified": 1784830219000,
+    "numViews": 579820,
+    "owner": "ggates_lakecounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/077PZZsPIOhJKfvk/arcgis/rest/services/Streets_(VIEW)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

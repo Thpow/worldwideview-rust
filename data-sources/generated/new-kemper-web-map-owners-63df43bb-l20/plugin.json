@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/4C6bpFAz4fV1m5BK/arcgis/rest/services/NEW_Kemper_Web_Map/FeatureServer/20/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Owners' from 'NEW_Kemper_Web_Map'.",
+  "format": "declarative",
+  "id": "arcgis.63df43bb3513.l20",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "NEW_Kemper_Web_Map: Owners",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "63df43bb35134371b223ecc5d58d43af",
+    "arcgisLayerId": 20,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=63df43bb35134371b223ecc5d58d43af",
+    "layerName": "Owners",
+    "license": "see upstream item/service terms",
+    "modified": 1788542377000,
+    "numViews": 799522,
+    "owner": "kemperms",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/4C6bpFAz4fV1m5BK/arcgis/rest/services/NEW_Kemper_Web_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

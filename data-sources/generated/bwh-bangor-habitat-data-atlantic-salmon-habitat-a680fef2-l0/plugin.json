@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/yIxdYDwtUG29jfAN/arcgis/rest/services/BwH_Bangor/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Atlantic_Salmon_Habitat' from 'BwH Bangor - Habitat Data'. Maine Beginning with Habitat data clipped to Bangor https://www.maine.gov/ifw/fish-wildlife/wildlife/beginning-with-habitat/index.html",
+  "format": "declarative",
+  "id": "arcgis.a680fef260f6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "BwH Bangor - Habitat Data: Atlantic_Salmon_Habitat",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a680fef260f6436f84bb7d791bb4ae55",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a680fef260f6436f84bb7d791bb4ae55",
+    "layerName": "Atlantic_Salmon_Habitat",
+    "license": "see upstream item/service terms",
+    "modified": 1738351977000,
+    "numViews": 761949,
+    "owner": "BangorGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/yIxdYDwtUG29jfAN/arcgis/rest/services/BwH_Bangor/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

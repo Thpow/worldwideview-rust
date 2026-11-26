@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/YKu9KTHe0ln1JUmf/arcgis/rest/services/ONT_Fiber_Outages_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ONT Fiber Status' from 'ONT Fiber Outages Public'. ONTs for showing fiber statuses",
+  "format": "declarative",
+  "id": "arcgis.6ac60b3b92ce.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "ONT Fiber Outages Public: ONT Fiber Status",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6ac60b3b92ce4f4ba75e54f9a928f2f9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6ac60b3b92ce4f4ba75e54f9a928f2f9",
+    "layerName": "ONT Fiber Status",
+    "license": "see upstream item/service terms",
+    "modified": 1771947796000,
+    "numViews": 531565,
+    "owner": "MAGICAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/YKu9KTHe0ln1JUmf/arcgis/rest/services/ONT_Fiber_Outages_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/VofPZYDe2pLxSP5G/arcgis/rest/services/Zone_1_CAL_FIRE_High_Hazard_Zones_Tier1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HighHazardZones21_2_Tier1' from 'CPUC HFTD - Zone 1 (CAL FIRE High Hazard Zones Tier1)'. CPUC Commission adopted as HFTD Zone 1 the Tier 1 of High-Hazard Zones (HHZs) from the United States Forest Service (USFS) and California Department of Forestry and Fire Protection (CAL FIRE) joint map of Tree Mortality HHZs. ",
+  "format": "declarative",
+  "id": "arcgis.7fe1fdfcaf3c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "CPUC HFTD - Zone 1 (CAL FIRE High Hazard Zones Tier1): HighHazardZones21_2_Tier1",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7fe1fdfcaf3c4fdb8138e20dad77fac5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7fe1fdfcaf3c4fdb8138e20dad77fac5",
+    "layerName": "HighHazardZones21_2_Tier1",
+    "license": "see upstream item/service terms",
+    "modified": 1681328235000,
+    "numViews": 803429,
+    "owner": "mabel.wu_CaPUC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/VofPZYDe2pLxSP5G/arcgis/rest/services/Zone_1_CAL_FIRE_High_Hazard_Zones_Tier1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

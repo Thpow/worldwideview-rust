@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/CWv1abTnC3urn4bV/arcgis/rest/services/Comp_Plan_Corridors_adopted2017/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Premium Transit Station Areas 660ft' from 'Comp_Plan_Corridors_adopted2017'. Comp Plan Corridors adopted2017",
+  "format": "declarative",
+  "id": "arcgis.3b6d9d038cf3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Comp_Plan_Corridors_adopted2017: Premium Transit Station Areas 660ft",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3b6d9d038cf34683a14ddd5db8383c71",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3b6d9d038cf34683a14ddd5db8383c71",
+    "layerName": "Premium Transit Station Areas 660ft",
+    "license": "see upstream item/service terms",
+    "modified": 1792534125000,
+    "numViews": 834525,
+    "owner": "agis_CABQ",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/CWv1abTnC3urn4bV/arcgis/rest/services/Comp_Plan_Corridors_adopted2017/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

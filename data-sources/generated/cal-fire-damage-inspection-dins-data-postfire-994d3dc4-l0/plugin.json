@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/POSTFIRE_MASTER_DATA_SHARE/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'POSTFIRE' from 'CAL FIRE Damage Inspection (DINS) Data'. CAL FIRE Damage Inspection Program (DINS) database of structures damaged and destroyed by wildland fire in California since 2013 as documented by CAL FIRE and partnering agencies. Structures damaged by fire prior to 2013 do not have a digital record. Fires in LRA or FRA responsibility areas may or may not be included. Beginning in 2018 the DINS Pro",
+  "format": "declarative",
+  "id": "arcgis.994d3dc45696.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "CAL FIRE Damage Inspection (DINS) Data: POSTFIRE",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "994d3dc4569640caadbbc3198d5a3da1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=994d3dc4569640caadbbc3198d5a3da1",
+    "layerName": "POSTFIRE",
+    "license": "see upstream item/service terms",
+    "modified": 1792431429000,
+    "numViews": 801214,
+    "owner": "dins.CALFIRE",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/POSTFIRE_MASTER_DATA_SHARE/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

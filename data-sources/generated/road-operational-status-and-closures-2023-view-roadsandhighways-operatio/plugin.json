@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/afQpMaliVrwHS7Ud/arcgis/rest/services/Road_Operational_Status_and_Closures_2023_VIEW/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RoadsAndHighways_OperationalStatusLines' from 'Road_Operational_Status_and_Closures_2023_VIEW'. Road closures and detour routes in Tuolumne County, California",
+  "format": "declarative",
+  "id": "arcgis.5c807160f16e.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Road_Operational_Status_and_Closures_2023_VIEW: RoadsAndHighways_OperationalStatusLines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5c807160f16e4b6ca84545bbb8a3b743",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5c807160f16e4b6ca84545bbb8a3b743",
+    "layerName": "RoadsAndHighways_OperationalStatusLines",
+    "license": "see upstream item/service terms",
+    "modified": 1704232624000,
+    "numViews": 624290,
+    "owner": "TuolumneCountyGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/afQpMaliVrwHS7Ud/arcgis/rest/services/Road_Operational_Status_and_Closures_2023_VIEW/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

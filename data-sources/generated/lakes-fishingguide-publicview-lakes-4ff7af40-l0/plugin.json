@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/cWzdqIyxbijuhPLw/arcgis/rest/services/Lakes_FishingGuide_PublicView/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Lakes' from 'Lakes_FishingGuide_PublicView'. Lakes",
+  "format": "declarative",
+  "id": "arcgis.4ff7af402780.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Lakes_FishingGuide_PublicView: Lakes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4ff7af40278046d5aa019a251898b9dd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4ff7af40278046d5aa019a251898b9dd",
+    "layerName": "Lakes",
+    "license": "see upstream item/service terms",
+    "modified": 1775589338000,
+    "numViews": 595176,
+    "owner": "DJensen@wgfd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/cWzdqIyxbijuhPLw/arcgis/rest/services/Lakes_FishingGuide_PublicView/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

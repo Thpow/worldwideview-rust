@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/qQ6tqy9VSUry3ySt/arcgis/rest/services/9_1_2020_Lake_Parcels/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Lake County Parcels: Updated Monthly (id=0)' from 'Lake County Parcels: Updated Monthly'. Land ownership information that is tied to the Montana Department of Revenue's ORION database and available for a variety of mapping and query purposes.",
+  "format": "declarative",
+  "id": "arcgis.39683e960346.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Lake County Parcels: Updated Monthly: Lake County Parcels: Updated Monthly (id=0)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "39683e960346442ea8e324fbb8fa3374",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=39683e960346442ea8e324fbb8fa3374",
+    "layerName": "Lake County Parcels: Updated Monthly (id=0)",
+    "license": "see upstream item/service terms",
+    "modified": 1786376115000,
+    "numViews": 577258,
+    "owner": "dwallace_Lake_County_MT",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/qQ6tqy9VSUry3ySt/arcgis/rest/services/9_1_2020_Lake_Parcels/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

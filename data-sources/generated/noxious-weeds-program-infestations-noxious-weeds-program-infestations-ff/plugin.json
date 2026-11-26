@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/NOXIOUS_WEED_INFESTATION_POINT_3032/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Noxious Weeds Program Infestations' from 'Noxious Weeds Program Infestations'. This dataset shows both active and non-active noxious weed infestations in King County, Washington. It includes locations where invasive plant species regulated by the County have been found, regardless of whether the infestation is currently present, under control, or eradicated.",
+  "format": "declarative",
+  "id": "arcgis.ffa4f8bd65f4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Noxious Weeds Program Infestations: Noxious Weeds Program Infestations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ffa4f8bd65f444fd9ea4c53a205f52a9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ffa4f8bd65f444fd9ea4c53a205f52a9",
+    "layerName": "Noxious Weeds Program Infestations",
+    "license": "see upstream item/service terms",
+    "modified": 1795628609000,
+    "numViews": 788457,
+    "owner": "KingCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/NOXIOUS_WEED_INFESTATION_POINT_3032/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

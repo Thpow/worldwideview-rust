@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/Petroleum_Contaminated_Soil_Remediation_Permits/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SOILPERM' from 'Petroleum Contaminated Soil Remediation Permits'. The purpose of this data set is to provide a geographic representation of the location of sites that have received a permit or Certificate of Approval from the UST Section, under the Petroleum Contaminated Soil Remediation Permit Program.",
+  "format": "declarative",
+  "id": "arcgis.52df0acc287d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Petroleum Contaminated Soil Remediation Permits: SOILPERM",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "52df0acc287d4021a801ab7458629195",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=52df0acc287d4021a801ab7458629195",
+    "layerName": "SOILPERM",
+    "license": "see upstream item/service terms",
+    "modified": 1660857339000,
+    "numViews": 552424,
+    "owner": "BNByers1_ncdenr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/Petroleum_Contaminated_Soil_Remediation_Permits/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

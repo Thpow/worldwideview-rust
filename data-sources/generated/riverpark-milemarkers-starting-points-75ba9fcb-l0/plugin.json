@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/UTBp78iglGpbqp1B/arcgis/rest/services/RiverPark_MileMarkers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Starting Points' from 'RiverPark_MileMarkers'. Mile / Half Mile / Quarter Mile Markers for RiverPaths (Loop)",
+  "format": "declarative",
+  "id": "arcgis.75ba9fcb1d89.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "RiverPark_MileMarkers: Starting Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "75ba9fcb1d8945d69ecabaaa291acb50",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=75ba9fcb1d8945d69ecabaaa291acb50",
+    "layerName": "Starting Points",
+    "license": "see upstream item/service terms",
+    "modified": 1533059618000,
+    "numViews": 707116,
+    "owner": "AGONRPRpblsh",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/UTBp78iglGpbqp1B/arcgis/rest/services/RiverPark_MileMarkers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

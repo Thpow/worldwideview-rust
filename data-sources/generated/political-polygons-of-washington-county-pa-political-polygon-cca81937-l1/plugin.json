@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/LgK9DpUhNjdU0HLy/arcgis/rest/services/Political_Polygon/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Political_Polygon' from 'Political Polygons of Washington County PA'. Municipal borders",
+  "format": "declarative",
+  "id": "arcgis.cca81937ad13.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Political Polygons of Washington County PA: Political_Polygon",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cca81937ad13404483f0aaed3eab57f9",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cca81937ad13404483f0aaed3eab57f9",
+    "layerName": "Political_Polygon",
+    "license": "see upstream item/service terms",
+    "modified": 1786475839000,
+    "numViews": 668807,
+    "owner": "jursachr_washco",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/LgK9DpUhNjdU0HLy/arcgis/rest/services/Political_Polygon/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

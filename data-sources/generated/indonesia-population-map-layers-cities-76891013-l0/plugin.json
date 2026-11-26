@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/j80Jz20at6Bi0thr/arcgis/rest/services/Indonesia_Population_map_layers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cities' from 'Indonesia Population map layers'. Provinces, cities, and roads in Indonesia",
+  "format": "declarative",
+  "id": "arcgis.76891013f4b9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Indonesia Population map layers: Cities",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "76891013f4b94bdf94b590226f867200",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=76891013f4b94bdf94b590226f867200",
+    "layerName": "Cities",
+    "license": "see upstream item/service terms",
+    "modified": 1795017565000,
+    "numViews": 892663,
+    "owner": "ArcGIS_Tutorials",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/j80Jz20at6Bi0thr/arcgis/rest/services/Indonesia_Population_map_layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

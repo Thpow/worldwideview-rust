@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Uq9r85Potqm3MfRV/arcgis/rest/services/calw_poly_wm/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'calw_poly_wm' from 'California Interagency Watershed Map of 1999 (Calwater)'. The purpose of Calwater 2.2.1 is to standardize the boundary delineation, coding, and naming of California watersheds by government agencies. Calwater also cross-references watershed codes implemented by the California Department of Water Resources (DWR), the California State Water Resources Control Board (SWRCB) and Regional Water Quality Control ",
+  "format": "declarative",
+  "id": "arcgis.9d1f9043a360.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "California Interagency Watershed Map of 1999 (Calwater): calw_poly_wm",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9d1f9043a3604f6798c83e8ee149eddf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9d1f9043a3604f6798c83e8ee149eddf",
+    "layerName": "calw_poly_wm",
+    "license": "see upstream item/service terms",
+    "modified": 1709759493000,
+    "numViews": 528510,
+    "owner": "cdfwgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Uq9r85Potqm3MfRV/arcgis/rest/services/calw_poly_wm/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

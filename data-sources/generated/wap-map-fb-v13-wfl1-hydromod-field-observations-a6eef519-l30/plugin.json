@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ZZ0KZXZVmgB1v555/arcgis/rest/services/WAP_MAP_FB_v13_WFL1/FeatureServer/30/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hydromod Field Observations' from 'WAP_MAP_FB_v13_WFL1'. CGW dev",
+  "format": "declarative",
+  "id": "arcgis.a6eef519edbc.l30",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "WAP_MAP_FB_v13_WFL1: Hydromod Field Observations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a6eef519edbc4495a69b3545507d7061",
+    "arcgisLayerId": 30,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a6eef519edbc4495a69b3545507d7061",
+    "layerName": "Hydromod Field Observations",
+    "license": "see upstream item/service terms",
+    "modified": 1671471704000,
+    "numViews": 892854,
+    "owner": "SBCO-NPDES",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ZZ0KZXZVmgB1v555/arcgis/rest/services/WAP_MAP_FB_v13_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

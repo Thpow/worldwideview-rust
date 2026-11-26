@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/wjH30HL7rqC55zVw/arcgis/rest/services/Property_Assessments/FeatureServer/53/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Gross Value Change' from 'Property Assessments'. BC Assessment data for the CSRD",
+  "format": "declarative",
+  "id": "arcgis.e05e5b511847.l53",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Property Assessments: Gross Value Change",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e05e5b511847401f9c0d89a33bf6b3f5",
+    "arcgisLayerId": 53,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e05e5b511847401f9c0d89a33bf6b3f5",
+    "layerName": "Gross Value Change",
+    "license": "see upstream item/service terms",
+    "modified": 1767826887000,
+    "numViews": 723881,
+    "owner": "ColumbiaShuswap_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/wjH30HL7rqC55zVw/arcgis/rest/services/Property_Assessments/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

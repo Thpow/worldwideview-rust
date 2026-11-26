@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://utility.arcgis.com/usrsvcs/servers/6ca66aacc0844d96a314f48680882ab3/rest/services/AGOL/FeatureAccess_Transport_Hubs/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SPT Bus Stops' from 'FeatureAccess_Transport_Hubs'. Transport Hubs including Railway Stations, Underground Stations and Bus Stops",
+  "format": "declarative",
+  "id": "arcgis.6ca66aacc084.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "FeatureAccess_Transport_Hubs: SPT Bus Stops",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6ca66aacc0844d96a314f48680882ab3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6ca66aacc0844d96a314f48680882ab3",
+    "layerName": "SPT Bus Stops",
+    "license": "see upstream item/service terms",
+    "modified": 1534498558000,
+    "numViews": 550442,
+    "owner": "GlasgowGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://utility.arcgis.com/usrsvcs/servers/6ca66aacc0844d96a314f48680882ab3/rest/services/AGOL/FeatureAccess_Transport_Hubs/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

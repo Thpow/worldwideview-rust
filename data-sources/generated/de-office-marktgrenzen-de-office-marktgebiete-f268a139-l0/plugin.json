@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/cGUu4IVTSN4USSSj/arcgis/rest/services/Germany_Office_Markt/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DE_Office_Marktgebiete' from 'DE - Office - Marktgrenzen'. Germany Office Markets Stand: Jan 2021",
+  "format": "declarative",
+  "id": "arcgis.f268a1398d91.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "DE - Office - Marktgrenzen: DE_Office_Marktgebiete",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f268a1398d9142eba3f5b2a11f0818ac",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f268a1398d9142eba3f5b2a11f0818ac",
+    "layerName": "DE_Office_Marktgebiete",
+    "license": "see upstream item/service terms",
+    "modified": 1788270341000,
+    "numViews": 617632,
+    "owner": "Holger.Wohrle@eu.jll.com_JLL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/cGUu4IVTSN4USSSj/arcgis/rest/services/Germany_Office_Markt/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/I6MwRSmdA9fof9PW/arcgis/rest/services/Drinking_Water_Advisory/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Drinking Water Advisory' from 'Drinking Water Advisory'. Enables water utilities to communicate with the public about drinking water alerts and advisories.",
+  "format": "declarative",
+  "id": "arcgis.cccda28f4bff.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Drinking Water Advisory: Drinking Water Advisory",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cccda28f4bff49e8ac5852d158dcf7e8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cccda28f4bff49e8ac5852d158dcf7e8",
+    "layerName": "Drinking Water Advisory",
+    "license": "see upstream item/service terms",
+    "modified": 1510341358000,
+    "numViews": 592887,
+    "owner": "office10",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/I6MwRSmdA9fof9PW/arcgis/rest/services/Drinking_Water_Advisory/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

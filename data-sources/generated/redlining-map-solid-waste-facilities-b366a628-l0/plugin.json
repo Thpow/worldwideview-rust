@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/wGk3PjkPTnjqQsw4/arcgis/rest/services/Redlining_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Solid Waste Facilities' from 'Redlining Map'. Redlining",
+  "format": "declarative",
+  "id": "arcgis.b366a628a588.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Redlining Map: Solid Waste Facilities",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b366a628a5884b87869910d3199e5a18",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b366a628a5884b87869910d3199e5a18",
+    "layerName": "Solid Waste Facilities",
+    "license": "see upstream item/service terms",
+    "modified": 1666635938000,
+    "numViews": 851456,
+    "owner": "brandon.duong_calrecycle",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/wGk3PjkPTnjqQsw4/arcgis/rest/services/Redlining_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/33FPYaVQYNa7sFJ5/arcgis/rest/services/NWI_Wetlands/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NWI Wetlands' from 'NWI_Wetlands'. National Wetlands Inventory for Clinton County New York, Clipped and reprojected to match County data",
+  "format": "declarative",
+  "id": "arcgis.171365985746.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NWI_Wetlands: NWI Wetlands",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1713659857464a908d0bf26fd378b339",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1713659857464a908d0bf26fd378b339",
+    "layerName": "NWI Wetlands",
+    "license": "see upstream item/service terms",
+    "modified": 1736444810000,
+    "numViews": 607280,
+    "owner": "CutterL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/33FPYaVQYNa7sFJ5/arcgis/rest/services/NWI_Wetlands/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

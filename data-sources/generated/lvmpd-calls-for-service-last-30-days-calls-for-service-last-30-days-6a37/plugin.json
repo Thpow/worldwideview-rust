@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/jjSk6t82vIntwDbs/arcgis/rest/services/LVMPD_Calls_For_Service_30_Days/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Calls For Service - Last 30 Days' from 'LVMPD Calls For Service - Last 30 Days'. This is an interactive dataset to provide the public of the last 30 days of calls for service data. Users may filter, select, map and download the information. Data is maintained by the Las Vegas Metropolitan Police Department and is updated daily. Accessibility: Information is presented through interactive maps, charts, and tables. Some map-based ",
+  "format": "declarative",
+  "id": "arcgis.6a371d1a491a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "LVMPD Calls For Service - Last 30 Days: Calls For Service - Last 30 Days",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6a371d1a491a4a0794578b031859c768",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6a371d1a491a4a0794578b031859c768",
+    "layerName": "Calls For Service - Last 30 Days",
+    "license": "see upstream item/service terms",
+    "modified": 1789512767000,
+    "numViews": 553671,
+    "owner": "jmitchell_lvmpd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/jjSk6t82vIntwDbs/arcgis/rest/services/LVMPD_Calls_For_Service_30_Days/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

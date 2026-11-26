@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/kIA6yS9KDGqZL7U3/arcgis/rest/services/OtherlayersforWatershed/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hwy22_fullextent' from 'OtherlayersforWatershed'. Features within the North Santiam Watershed boundary or within Marion County. Inlcudes the main highway, secondary streets, the ASR boundary, the watershed boundary, and city boundaries. ",
+  "format": "declarative",
+  "id": "arcgis.280f74b172ea.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "OtherlayersforWatershed: Hwy22_fullextent",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "280f74b172ea4f8caab3cc0ce66452d8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=280f74b172ea4f8caab3cc0ce66452d8",
+    "layerName": "Hwy22_fullextent",
+    "license": "see upstream item/service terms",
+    "modified": 1769204165000,
+    "numViews": 577735,
+    "owner": "SalemGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/kIA6yS9KDGqZL7U3/arcgis/rest/services/OtherlayersforWatershed/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/BhTdzxiJkq4oXsPh/arcgis/rest/services/City_of_Santa_Rosa_Evacuation_Zones_Zonehaven_EOC_Status_Working_View_Layer/FeatureServer/46/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Evacuation Zones (Zonehaven)' from 'City of Santa Rosa Evacuation Zones Zonehaven EOC Status Working (View Layer)'. Evacuation zones for the City of Santa Rosa, CA that will be used with the public evacuation zone status app. This is a view layer (view-only).",
+  "format": "declarative",
+  "id": "arcgis.dcc6ac0805d5.l46",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "City of Santa Rosa Evacuation Zones Zonehaven EOC Status Working (View Layer): Evacuation Zones (Zonehaven)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dcc6ac0805d545938ea16c1ed48ae909",
+    "arcgisLayerId": 46,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dcc6ac0805d545938ea16c1ed48ae909",
+    "layerName": "Evacuation Zones (Zonehaven)",
+    "license": "see upstream item/service terms",
+    "modified": 1741307391000,
+    "numViews": 859165,
+    "owner": "EOC_GIS_Analyst",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/BhTdzxiJkq4oXsPh/arcgis/rest/services/City_of_Santa_Rosa_Evacuation_Zones_Zonehaven_EOC_Status_Working_View_Layer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

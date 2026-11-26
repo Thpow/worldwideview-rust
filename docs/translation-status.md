@@ -11,7 +11,7 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - PostgreSQL DDL mirroring the upstream Prisma tables, Better-Auth-compatible credential/session foundations, HMAC API-key generation/authentication, favorites/settings/installed-plugin/alert persistence helpers.
 - Better-Auth-compatible sign-up/sign-in/session endpoints, API-key management, user favorites, alert rules/events, marketplace install/load/status/enable/disable/uninstall foundations.
 - Earthquake and ISS public proxies, Google Places proxy, OpenWeather layer/tile proxy, OSM search proxy, unpacked-plugin development route, build/service health routes.
-- Repo-ready external data-source package loading with GeoJSON, JSON, CSV, ArcGIS FeatureServer, GDACS RSS, NDBC XML, and UNESCO XML normalization; curated core source packages plus generated ArcGIS/Socrata catalogs (1531 total packages) are discoverable as plugin manifests and optionally polled.
+- Repo-ready external data-source package loading with GeoJSON, JSON, CSV, ArcGIS FeatureServer, GDACS RSS, NDBC XML, and UNESCO XML normalization; curated core source packages plus generated ArcGIS/Socrata catalogs (1699 total packages) are discoverable as plugin manifests and optionally polled.
 - Camera adapter registry with caching plus Caltrans, GDOT, TfL, 511NY, WSDOT, NCDOT, and OSM surveillance adapters.
 - Stateless JSON-RPC MCP foundation with initialize/ping/tools-list/resources and server-side entity query tools.
 - Initial maximum-Rust browser shell: entity state, websocket reconciliation, layer counts/status UI, rendering decisions, and Cesium entity update orchestration now run in Rust/WASM; JavaScript is limited to Cesium viewer construction and primitive interop.

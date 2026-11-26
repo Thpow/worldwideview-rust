@@ -17,7 +17,10 @@ def main():
     parser.add_argument("--skip-socrata", action="store_true")
     args = parser.parse_args()
 
-    commands = [[sys.executable, str(ROOT / "tools" / "generate_core_sources.py")]]
+    commands = [
+        [sys.executable, str(ROOT / "tools" / "generate_core_sources.py")],
+        [sys.executable, str(ROOT / "tools" / "generate_usgs_water_sources.py")],
+    ]
     if not args.skip_generated:
         commands.append([
             sys.executable,

@@ -52,6 +52,11 @@ fn field_mapping(
         altitude: mapping.altitude.clone().map(Into::into),
         heading: mapping.heading.clone().map(Into::into),
         speed: mapping.speed.clone().map(Into::into),
+        properties: mapping
+            .properties
+            .iter()
+            .map(|(output_name, path)| (output_name.clone().into(), path.clone().into()))
+            .collect(),
         limit: 5_000,
     }
 }
@@ -379,5 +384,29 @@ mod tests {
             "expected generated Socrata catalog to remain at 500+ packages, got {}",
             loaded.len()
         );
+    }
+    #[test]
+    fn generated_usgs_water_packages_have_unique_valid_manifests() {
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../data-sources/generated-usgs-water");
+        if !root.exists() {
+            return;
+        }
+        let loaded = load_external_sources(&root);
+        let mut ids = std::collections::HashSet::new();
+        for source in &loaded {
+            assert!(ids.insert(source.source.manifest().id.clone()));
+            assert_eq!(
+                source
+                    .source
+                    .manifest()
+                    .data_source
+                    .as_ref()
+                    .unwrap()
+                    .format,
+                "json-mapped"
+            );
+        }
+        assert_eq!(loaded.len(), 168);
     }
 }

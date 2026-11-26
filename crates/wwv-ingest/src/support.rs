@@ -204,6 +204,7 @@ pub struct JsonRecordMapping {
     pub altitude: Option<Cow<'static, str>>,
     pub heading: Option<Cow<'static, str>>,
     pub speed: Option<Cow<'static, str>>,
+    pub properties: Vec<(Cow<'static, str>, Cow<'static, str>)>,
     pub limit: usize,
 }
 
@@ -271,7 +272,17 @@ pub fn parse_json_records(
                 .label
                 .as_ref()
                 .and_then(|path| as_string(get_nested_value(item, path.as_ref())));
-            entity.properties = copy_properties(Some(item));
+            entity.properties = if mapping.properties.is_empty() {
+                copy_properties(Some(item))
+            } else {
+                let mut properties = serde_json::Map::new();
+                for (output_name, path) in &mapping.properties {
+                    if let Some(value) = get_nested_value(item, path.as_ref()) {
+                        properties.insert(output_name.to_string(), value.clone());
+                    }
+                }
+                properties
+            };
             Some(entity)
         })
         .collect()

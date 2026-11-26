@@ -111,42 +111,47 @@ SOURCES = [
  manifest("earth.openaq-locations", "OpenAQ Air Quality Locations", "Global air-quality monitoring locations. Requires a free OpenAQ API key.", "intelligence", "https://api.openaq.org/v3/locations?limit=1000", "json", 3600000, "#84cc16", 1000, auth={"type":"header","key":"X-API-Key","envVar":"WWV_OPENAQ_API_KEY"}, requires=["WWV_OPENAQ_API_KEY"], homepage="https://docs.openaq.org/"),
 ]
 
-OUT.mkdir(parents=True, exist_ok=True)
-for source in SOURCES:
-    slug = slugify(source["id"].split(".", 1)[1])
-    directory = OUT / slug
-    directory.mkdir(parents=True, exist_ok=True)
-    (directory / "plugin.json").write_text(json.dumps(source, indent=2, sort_keys=True) + "\n")
-    readme = f"""# {source['name']}
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    for source in SOURCES:
+        slug = slugify(source["id"].split(".", 1)[1])
+        directory = OUT / slug
+        directory.mkdir(parents=True, exist_ok=True)
+        (directory / "plugin.json").write_text(json.dumps(source, indent=2, sort_keys=True) + "\n")
+        readme = f"""# {source['name']}
 
-WorldWideView Rust data-source package for `{source['id']}`.
+    WorldWideView Rust data-source package for `{source['id']}`.
 
-{source['description']}
+    {source['description']}
 
-- Upstream: {source['x-wwv-source']['homepage']}
-- Runtime contract: `plugin.json`
-- Format adapter: `{source['dataSource']['format']}`
-- Poll interval: {source['dataSource']['pollInterval']} ms
+    - Upstream: {source['x-wwv-source']['homepage']}
+    - Runtime contract: `plugin.json`
+    - Format adapter: `{source['dataSource']['format']}`
+    - Poll interval: {source['dataSource']['pollInterval']} ms
 
-This directory is deliberately repo-ready. To use it as a standalone private repository, copy or split this directory into a repository, clone that repository under a WorldWideView Rust `data-sources/` directory (or another directory listed in `WWV_DATA_SOURCE_DIRS`), and restart `wwv-server`. The Rust ingestion runtime validates the manifest, applies the format adapter, polls the upstream source, normalizes entities into the upstream `GeoEntity` contract, indexes them, and streams them to the globe.
+    This directory is deliberately repo-ready. To use it as a standalone private repository, copy or split this directory into a repository, clone that repository under a WorldWideView Rust `data-sources/` directory (or another directory listed in `WWV_DATA_SOURCE_DIRS`), and restart `wwv-server`. The Rust ingestion runtime validates the manifest, applies the format adapter, polls the upstream source, normalizes entities into the upstream `GeoEntity` contract, indexes them, and streams them to the globe.
 
-No credentials are committed here. Keyed sources declare required environment variables in `plugin.json`.
-"""
-    (directory / "README.md").write_text(readme)
+    No credentials are committed here. Keyed sources declare required environment variables in `plugin.json`.
+    """
+        (directory / "README.md").write_text(readme)
 
-index = {
-    "schema": "wwv-data-source-index/v1",
-    "count": len(SOURCES),
-    "packages": [
-        {
-            "id": source["id"],
-            "path": f"data-sources/core/{slugify(source['id'].split('.', 1)[1])}",
-            "name": source["name"],
-            "category": source["category"],
-            "format": source["dataSource"]["format"],
-        }
-        for source in SOURCES
-    ],
-}
-(OUT / "index.json").write_text(json.dumps(index, indent=2, sort_keys=True) + "\n")
-print(f"wrote {len(SOURCES)} core data-source packages")
+    index = {
+        "schema": "wwv-data-source-index/v1",
+        "count": len(SOURCES),
+        "packages": [
+            {
+                "id": source["id"],
+                "path": f"data-sources/core/{slugify(source['id'].split('.', 1)[1])}",
+                "name": source["name"],
+                "category": source["category"],
+                "format": source["dataSource"]["format"],
+            }
+            for source in SOURCES
+        ],
+    }
+    (OUT / "index.json").write_text(json.dumps(index, indent=2, sort_keys=True) + "\n")
+    print(f"wrote {len(SOURCES)} core data-source packages")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,4 +1,4 @@
-# WV_EFire_InFORM_view: Origins
+# WV EFire InFORM view — Origins
 
 WorldWideView Rust data-source package for `arcgis.5bb2df29ea6d.l0`.
 

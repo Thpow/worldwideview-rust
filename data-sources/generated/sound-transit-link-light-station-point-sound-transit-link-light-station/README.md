@@ -1,4 +1,4 @@
-# Sound Transit Link Light Station Point: Sound Transit Link Light Station Point
+# Sound Transit Link Light Station Point
 
 WorldWideView Rust data-source package for `arcgis.1a047b18afc8.l0`.
 

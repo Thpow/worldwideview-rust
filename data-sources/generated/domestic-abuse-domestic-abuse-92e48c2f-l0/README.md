@@ -1,4 +1,4 @@
-# Domestic Abuse: Domestic Abuse
+# Domestic Abuse
 
 WorldWideView Rust data-source package for `arcgis.92e48c2fed07.l0`.
 

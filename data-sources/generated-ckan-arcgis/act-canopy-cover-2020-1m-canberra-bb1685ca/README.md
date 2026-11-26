@@ -1,4 +1,4 @@
-# ACT Canopy Cover 2020 1m CANBERRA: ACT Canopy Cover 2020 1m CANBERRA
+# ACT Canopy Cover 2020 1m Canberra
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

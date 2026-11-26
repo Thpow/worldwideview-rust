@@ -1,4 +1,4 @@
-# Solar_LitTrail: Solar-Lit Trail
+# Solar-Lit Trail
 
 WorldWideView Rust data-source package for `arcgis.569f3e25f50e.l0`.
 

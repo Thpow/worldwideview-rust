@@ -1,4 +1,4 @@
-# EXTERNAL CDPW Wildlife Species Data: Bighorn Migration Patterns
+# External CDPW Wildlife Species Data — Bighorn Migration Patterns
 
 WorldWideView Rust data-source package for `arcgis.488584f0c130.l8`.
 

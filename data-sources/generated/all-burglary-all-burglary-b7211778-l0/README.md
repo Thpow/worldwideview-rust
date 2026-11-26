@@ -1,4 +1,4 @@
-# All Burglary: All Burglary
+# All Burglary
 
 WorldWideView Rust data-source package for `arcgis.b7211778303c.l0`.
 

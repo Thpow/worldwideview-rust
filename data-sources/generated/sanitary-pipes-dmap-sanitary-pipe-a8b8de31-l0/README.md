@@ -1,4 +1,4 @@
-# Sanitary pipes DMAP: SANITARY_PIPE
+# Sanitary pipes DMAP — Sanitary PIPE
 
 WorldWideView Rust data-source package for `arcgis.a8b8de31f287.l0`.
 

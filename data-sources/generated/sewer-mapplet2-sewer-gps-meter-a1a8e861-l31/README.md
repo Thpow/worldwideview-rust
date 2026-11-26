@@ -1,4 +1,4 @@
-# Sewer Mapplet2: Sewer GPS Meter
+# Sewer Mapplet2 — Sewer GPS Meter
 
 WorldWideView Rust data-source package for `arcgis.a1a8e8616d7d.l31`.
 

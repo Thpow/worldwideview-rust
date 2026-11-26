@@ -1,4 +1,4 @@
-# GTM_Travel_to_Hospitals_ICU_(60_120_Minutes): GTM_Travel_to_Hospitals_ICU_(60_120_Minutes)
+# GTM Travel to Hospitals ICU (60 120 Minutes)
 
 WorldWideView Rust data-source package for `arcgis.5db46e571c0e.l0`.
 

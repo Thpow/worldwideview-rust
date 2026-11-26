@@ -1,4 +1,4 @@
-# TideTablesAuto: TideTablesAuto_points
+# Tide Tables Auto — Tide Tables Auto points
 
 WorldWideView Rust data-source package for `arcgis.65fc0c19d4c2.l0`.
 

@@ -1,4 +1,4 @@
-# PLU bioclimatique - Sites de protection des incubateurs, pépinières d'entreprises et hôtels d'activités
+# PLU bioclimatique - Sites de protection des incubateurs, pépinières d'entreprises et hôtels
 
 WorldWideView data-source package generated from an OpenDataSoft portal.
 

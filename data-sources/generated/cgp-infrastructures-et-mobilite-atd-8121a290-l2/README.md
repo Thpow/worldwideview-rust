@@ -1,4 +1,4 @@
-# CGP_INFRASTRUCTURES_ET_MOBILITE: ATD
+# CGP Infrastructures ET Mobilite — ATD
 
 WorldWideView Rust data-source package for `arcgis.8121a290c49f.l2`.
 

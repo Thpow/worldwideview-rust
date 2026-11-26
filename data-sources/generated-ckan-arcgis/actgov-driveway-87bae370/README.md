@@ -1,4 +1,4 @@
-# ACTGOV DRIVEWAY: ACTGOV DRIVEWAY
+# ACTGOV Driveway
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

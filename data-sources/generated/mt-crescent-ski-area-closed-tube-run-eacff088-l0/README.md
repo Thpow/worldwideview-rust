@@ -1,4 +1,4 @@
-# Mt Crescent Ski Area: Closed Tube Run
+# Mt Crescent Ski Area — Closed Tube Run
 
 WorldWideView Rust data-source package for `arcgis.eacff088b191.l0`.
 

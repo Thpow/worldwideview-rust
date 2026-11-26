@@ -1,4 +1,4 @@
-# Western_StoryMapBase_WFL1: CIP_Stormwater
+# Western Story Map Base — CIP Stormwater
 
 WorldWideView Rust data-source package for `arcgis.89bcdfa6b3f6.l1`.
 

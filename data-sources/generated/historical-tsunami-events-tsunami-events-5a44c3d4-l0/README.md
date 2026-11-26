@@ -1,4 +1,4 @@
-# Historical Tsunami Events: tsunami_events
+# Historical Tsunami Events
 
 WorldWideView Rust data-source package for `arcgis.5a44c3d4d465.l0`.
 

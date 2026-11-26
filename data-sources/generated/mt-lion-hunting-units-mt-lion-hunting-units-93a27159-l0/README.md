@@ -1,4 +1,4 @@
-# MT Lion Hunting Units: MT_Lion_Hunting_Units
+# MT Lion Hunting Units
 
 WorldWideView Rust data-source package for `arcgis.93a2715921c6.l0`.
 

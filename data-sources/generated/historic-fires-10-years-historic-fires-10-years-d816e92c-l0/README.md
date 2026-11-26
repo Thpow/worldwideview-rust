@@ -1,4 +1,4 @@
-# Historic Fires (10 Years): Historic Fires (10 years)
+# Historic Fires (10 Years)
 
 WorldWideView Rust data-source package for `arcgis.d816e92c10bd.l0`.
 

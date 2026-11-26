@@ -1,4 +1,4 @@
-# CO: Carbon Monoxide Maintenance Areas
+# Carbon Monoxide Maintenance Areas
 
 WorldWideView Rust data-source package for `arcgis.8093a950bdc9.l0`.
 

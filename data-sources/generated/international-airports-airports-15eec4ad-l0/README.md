@@ -1,4 +1,4 @@
-# International Airports: Airports
+# International Airports
 
 WorldWideView Rust data-source package for `arcgis.15eec4adc266.l0`.
 

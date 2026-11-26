@@ -1,4 +1,4 @@
-# Prominent World Longitudes And Latitudes: Major Parallels and Meridians
+# Prominent World Longitudes And Latitudes — Major Parallels and Meridians
 
 WorldWideView Rust data-source package for `arcgis.6d4229b2d9f3.l0`.
 

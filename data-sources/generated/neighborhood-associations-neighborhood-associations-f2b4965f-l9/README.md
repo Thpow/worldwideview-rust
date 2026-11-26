@@ -1,4 +1,4 @@
-# Neighborhood Associations: Neighborhood_Associations
+# Neighborhood Associations
 
 WorldWideView Rust data-source package for `arcgis.f2b4965f14ab.l9`.
 

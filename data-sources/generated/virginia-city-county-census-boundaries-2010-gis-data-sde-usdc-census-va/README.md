@@ -1,4 +1,4 @@
-# Virginia City/County Census Boundaries 2010: GIS_DATA.SDE_USDC_CENSUS_VA_COUNTY
+# Virginia City/County Census Boundaries 2010 — GIS DATA. USDC CENSUS VA County
 
 WorldWideView Rust data-source package for `arcgis.e3c8822a4adc.l0`.
 

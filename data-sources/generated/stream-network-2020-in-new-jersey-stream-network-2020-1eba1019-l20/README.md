@@ -1,4 +1,4 @@
-# Stream Network 2020 in New Jersey: Stream Network 2020
+# Stream Network 2020 in New Jersey — Stream Network 2020
 
 WorldWideView Rust data-source package for `arcgis.1eba10191715.l20`.
 

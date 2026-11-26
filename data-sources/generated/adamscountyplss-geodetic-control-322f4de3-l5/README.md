@@ -1,4 +1,4 @@
-# AdamsCountyPLSS: Geodetic Control
+# Adams County PLSS — Geodetic Control
 
 WorldWideView Rust data-source package for `arcgis.322f4de3998e.l5`.
 

@@ -1,4 +1,4 @@
-# USA Structures: USA_Structures_A
+# USA Structures — USA Structures A
 
 WorldWideView Rust data-source package for `arcgis.0ec8512ad21e.l0`.
 

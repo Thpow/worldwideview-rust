@@ -1,4 +1,4 @@
-# AirNow National Air Quality Index (AQI) Forecast for Today and Tomorrow: Today's AQI Forecast
+# AirNow National Air Quality Index (AQI) Forecast for Today and Tomorrow — Today's AQI Forecast
 
 WorldWideView Rust data-source package for `arcgis.ec63f6f7f7b4.l0`.
 

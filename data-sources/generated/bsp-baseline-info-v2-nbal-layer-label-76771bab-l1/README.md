@@ -1,4 +1,4 @@
-# BSP Baseline info v2: nBal layer- label
+# nBal layer- label
 
 WorldWideView Rust data-source package for `arcgis.76771bab0410.l1`.
 

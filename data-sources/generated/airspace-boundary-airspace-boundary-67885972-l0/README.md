@@ -1,4 +1,4 @@
-# Airspace_Boundary: Airspace_Boundary
+# Airspace Boundary
 
 WorldWideView Rust data-source package for `arcgis.67885972e4e9.l0`.
 

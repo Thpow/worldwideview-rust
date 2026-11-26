@@ -1,4 +1,4 @@
-# Opportunity Zones: Opportunity_Zones
+# Opportunity Zones
 
 WorldWideView Rust data-source package for `arcgis.ef1432998458.l13`.
 

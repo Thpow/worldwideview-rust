@@ -1,4 +1,4 @@
-# ACT Canopy Cover 2020 1m STROMLO: ACT Canopy Cover 2020 1m STROMLO
+# ACT Canopy Cover 2020 1m Stromlo
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

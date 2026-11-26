@@ -1,4 +1,4 @@
-# Parcel: parcel_labels
+# Parcel — parcel labels
 
 WorldWideView Rust data-source package for `arcgis.c0eeee697cd7.l1`.
 

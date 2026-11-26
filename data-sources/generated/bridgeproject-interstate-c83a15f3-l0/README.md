@@ -1,4 +1,4 @@
-# BridgeProject: Interstate
+# Bridge Project — Interstate
 
 WorldWideView Rust data-source package for `arcgis.c83a15f35227.l0`.
 

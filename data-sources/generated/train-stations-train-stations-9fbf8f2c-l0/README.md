@@ -1,4 +1,4 @@
-# Train Stations: Train Stations
+# Train Stations
 
 WorldWideView Rust data-source package for `arcgis.9fbf8f2c2f5a.l0`.
 

@@ -1,4 +1,4 @@
-# Serious Violent Crime: Serious Violent Crime
+# Serious Violent Crime
 
 WorldWideView Rust data-source package for `arcgis.9a49dc316779.l0`.
 

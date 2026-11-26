@@ -1,4 +1,4 @@
-# Dams: Dams
+# Dams
 
 WorldWideView Rust data-source package for `arcgis.2c4240090d4c.l0`.
 

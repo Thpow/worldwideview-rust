@@ -1,4 +1,4 @@
-# NH_Freshwater_Fishing_Guide: NH_FreshwaterFishing_Guide
+# NH Freshwater Fishing Guide
 
 WorldWideView Rust data-source package for `arcgis.6d00343e1ef7.l0`.
 

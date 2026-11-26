@@ -1,4 +1,4 @@
-# Supervisor Districts: Supervisor_Districts
+# Supervisor Districts
 
 WorldWideView Rust data-source package for `arcgis.258df0cde2db.l0`.
 

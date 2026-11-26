@@ -1,4 +1,4 @@
-# Post Wildfire Geohazard Risk Assessment BGC 2024: DS Recommendations for P-26 June 28, 2024
+# Post Wildfire Geohazard Risk Assessment BGC 2024
 
 WorldWideView Rust data-source package for `arcgis.4122e21dd3aa.l5`.
 

@@ -1,4 +1,4 @@
-# Thames Water Storm Overflow Activity: Thames Water Storm Overflow Activity
+# Thames Water Storm Overflow Activity
 
 WorldWideView Rust data-source package for `arcgis.216f455c4435.l0`.
 

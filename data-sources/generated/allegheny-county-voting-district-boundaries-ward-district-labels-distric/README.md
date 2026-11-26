@@ -1,4 +1,4 @@
-# Allegheny County Voting District Boundaries Ward District Labels: Districts_2020
+# Allegheny County Voting District Boundaries Ward District Labels — Districts 2020
 
 WorldWideView Rust data-source package for `arcgis.f8adb7fb28be.l0`.
 

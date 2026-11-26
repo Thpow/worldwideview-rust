@@ -1,4 +1,4 @@
-# Incident Shapes View (PUBLIC): Incident Points
+# Incident Shapes View (Public) — Incident Points
 
 WorldWideView Rust data-source package for `arcgis.3f4b6b8346da.l0`.
 

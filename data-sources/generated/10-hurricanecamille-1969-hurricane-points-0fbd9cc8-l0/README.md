@@ -1,4 +1,4 @@
-# 10_HurricaneCamille_1969: Hurricane Points
+# 10 Hurricane Camille 1969 — Hurricane Points
 
 WorldWideView Rust data-source package for `arcgis.0fbd9cc8151f.l0`.
 

@@ -1,4 +1,4 @@
-# IRAN UAV: IRANUAV
+# IRAN UAV
 
 WorldWideView Rust data-source package for `arcgis.41f7019e8be3.l0`.
 

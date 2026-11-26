@@ -1,4 +1,4 @@
-# Cities and Towns in San Bernardino County (Incorporated Areas): CityComm
+# Cities and Towns in San Bernardino County (Incorporated Areas) — CityComm
 
 WorldWideView Rust data-source package for `arcgis.163c5ea6187f.l0`.
 

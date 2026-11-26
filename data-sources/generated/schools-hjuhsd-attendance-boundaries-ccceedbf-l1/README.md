@@ -1,4 +1,4 @@
-# Schools: HJUHSD Attendance Boundaries
+# Schools — Hjuhsd Attendance Boundaries
 
 WorldWideView Rust data-source package for `arcgis.ccceedbfca39.l1`.
 

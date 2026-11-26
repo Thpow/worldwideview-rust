@@ -1,4 +1,4 @@
-# TIGER_Counties: TIGER_Cnty_2020
+# TIGER Counties — TIGER Cnty 2020
 
 WorldWideView Rust data-source package for `arcgis.af52bc1e3138.l2`.
 

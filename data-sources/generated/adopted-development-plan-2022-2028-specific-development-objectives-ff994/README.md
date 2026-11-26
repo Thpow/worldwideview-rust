@@ -1,4 +1,4 @@
-# Adopted Development Plan 2022 - 2028: Specific Development Objectives
+# Specific Development Objectives
 
 WorldWideView Rust data-source package for `arcgis.ff9942a3b0e3.l0`.
 

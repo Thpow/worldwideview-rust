@@ -1,4 +1,4 @@
-# ACT Hydrogeological Landscapes (HGL): ACT Hydrogeological Landscapes (HGL)
+# ACT Hydrogeological Landscapes (HGL)
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

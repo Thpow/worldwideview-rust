@@ -1,4 +1,4 @@
-# 06_TheGreatNewEnglandHurricane_1938: Hurricane Points
+# 06 The Great New England Hurricane 1938 — Hurricane Points
 
 WorldWideView Rust data-source package for `arcgis.fb30807da2c5.l0`.
 

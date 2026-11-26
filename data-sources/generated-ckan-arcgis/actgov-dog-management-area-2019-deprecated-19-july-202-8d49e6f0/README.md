@@ -1,4 +1,4 @@
-# ACTGOV Dog Management Area 2019 - Deprecated 19 July 2024: ACTGOV Dog Management Area
+# ACTGOV Dog Management Area
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

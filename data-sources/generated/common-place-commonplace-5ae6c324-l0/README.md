@@ -1,4 +1,4 @@
-# Common Place: CommonPlace
+# Common Place
 
 WorldWideView Rust data-source package for `arcgis.5ae6c324eb09.l0`.
 

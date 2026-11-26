@@ -1,4 +1,4 @@
-# School Immunization Survey: From School Year 2012-2013 Through School Year 2018-2019
+# School Immunization Survey
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

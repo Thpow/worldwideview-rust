@@ -1,4 +1,4 @@
-# MRMS_RR00: MRMS_RR00
+# MRMS RR00
 
 WorldWideView Rust data-source package for `arcgis.43bee044953d.l0`.
 

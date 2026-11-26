@@ -1,4 +1,4 @@
-# BLM CO State Indemnity Selections Surface and Mineral: BLM CO State Indemnity Selections Surface and Mineral
+# BLM CO State Indemnity Selections Surface and Mineral
 
 WorldWideView Rust data-source package for `arcgis.64b9d07331d8.l0`.
 

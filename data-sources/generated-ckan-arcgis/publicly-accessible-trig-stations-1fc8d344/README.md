@@ -1,4 +1,4 @@
-# Publicly Accessible Trig Stations: Publicly Accessible Trig Stations
+# Publicly Accessible Trig Stations
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

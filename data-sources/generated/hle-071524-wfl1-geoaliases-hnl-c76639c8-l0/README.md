@@ -1,4 +1,4 @@
-# HLE_071524_WFL1: GeoAliases_HNL
+# HLE 071524 — GeoAliases HNL
 
 WorldWideView Rust data-source package for `arcgis.c76639c8563b.l0`.
 

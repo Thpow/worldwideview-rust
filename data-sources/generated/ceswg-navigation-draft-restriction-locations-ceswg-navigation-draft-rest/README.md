@@ -1,4 +1,4 @@
-# CESWG Navigation Draft Restriction Locations: CESWG Navigation Draft_Restrictions
+# CESWG Navigation Restriction Locations — CESWG Navigation Restrictions
 
 WorldWideView Rust data-source package for `arcgis.a20fbe294725.l0`.
 

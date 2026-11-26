@@ -1,4 +1,4 @@
-# Board of Education Districts: Board of Education
+# Board of Education Districts — Board of Education
 
 WorldWideView Rust data-source package for `arcgis.8de0bd5253af.l0`.
 

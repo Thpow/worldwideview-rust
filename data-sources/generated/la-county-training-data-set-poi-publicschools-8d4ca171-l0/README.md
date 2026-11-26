@@ -1,4 +1,4 @@
-# LA_County_Training_Data_Set: POI_PublicSchools
+# LA County Training Data Set — POI Public Schools
 
 WorldWideView Rust data-source package for `arcgis.8d4ca171b8f0.l0`.
 

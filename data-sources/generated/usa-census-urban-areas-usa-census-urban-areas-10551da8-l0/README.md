@@ -1,4 +1,4 @@
-# USA Census Urban Areas: USA Census Urban Areas
+# USA Census Urban Areas
 
 WorldWideView Rust data-source package for `arcgis.10551da8fcd2.l0`.
 

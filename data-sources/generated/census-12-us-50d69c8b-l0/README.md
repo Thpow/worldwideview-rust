@@ -1,4 +1,4 @@
-# CENSUS_12: US
+# CENSUS 12
 
 WorldWideView Rust data-source package for `arcgis.50d69c8be032.l0`.
 

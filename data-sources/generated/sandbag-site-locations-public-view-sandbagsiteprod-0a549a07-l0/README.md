@@ -1,4 +1,4 @@
-# Sandbag Site Locations Public view: SandbagSiteProd
+# Sandbag Site Locations Public view — Sandbag Site Prod
 
 WorldWideView Rust data-source package for `arcgis.0a549a07bf57.l0`.
 

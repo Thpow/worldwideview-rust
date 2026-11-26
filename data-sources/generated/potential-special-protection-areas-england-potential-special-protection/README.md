@@ -1,4 +1,4 @@
-# Potential Special Protection Areas (England): Potential Special Protection Areas (pSPA) (England) © Natural England
+# Potential Special Protection Areas (England) — Potential Special Protection Areas (pSPA)
 
 WorldWideView Rust data-source package for `arcgis.6c8aa0f76590.l0`.
 

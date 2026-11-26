@@ -1,4 +1,4 @@
-# Special Protection Areas: Special Protection Areas
+# Special Protection Areas
 
 WorldWideView Rust data-source package for `arcgis.fa7a9665f8f7.l0`.
 

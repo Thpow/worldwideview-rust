@@ -1,4 +1,4 @@
-# Recent Hurricanes, Cyclones and Typhoons: Observed Position
+# Recent Hurricanes, Cyclones and Typhoons — Observed Position
 
 WorldWideView Rust data-source package for `arcgis.adfe292a67f8.l0`.
 

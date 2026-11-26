@@ -1,4 +1,4 @@
-# WAYEO_WebMap_WFL1: Senate Districts
+# WAYEO WebMap — Senate Districts
 
 WorldWideView Rust data-source package for `arcgis.92242dc49492.l0`.
 

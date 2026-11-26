@@ -1,4 +1,4 @@
-# AirQuality Monitors and Data (public view): Air Quality Sites
+# AirQuality Monitors and Data (public view) — Air Quality Sites
 
 WorldWideView Rust data-source package for `arcgis.60521ad0e2aa.l0`.
 

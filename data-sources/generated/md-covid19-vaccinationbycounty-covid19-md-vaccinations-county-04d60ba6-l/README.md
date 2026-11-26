@@ -1,4 +1,4 @@
-# MD_COVID19_VaccinationByCounty: COVID19_MD_Vaccinations_County
+# MD COVID19 Vaccination By County — COVID19 MD Vaccinations County
 
 WorldWideView Rust data-source package for `arcgis.04d60ba645b3.l0`.
 

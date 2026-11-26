@@ -1,4 +1,4 @@
-# Justice40 Tracts November 2022 Version 1.0 (Archive): usa_november_2022
+# usa november 2022
 
 WorldWideView Rust data-source package for `arcgis.f95344889cab.l0`.
 

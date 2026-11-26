@@ -1,4 +1,4 @@
-# CoronavirusCases_current: Current Cases
+# Coronavirus Cases current — Current Cases
 
 WorldWideView Rust data-source package for `arcgis.979a7cb417de.l0`.
 

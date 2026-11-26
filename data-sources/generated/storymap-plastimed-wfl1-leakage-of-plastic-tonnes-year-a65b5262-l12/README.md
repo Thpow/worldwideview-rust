@@ -1,4 +1,4 @@
-# StoryMap PlastiMed_WFL1: Leakage of plastic (tonnes/year)
+# StoryMap PlastiMed — Leakage of plastic (tonnes/year)
 
 WorldWideView Rust data-source package for `arcgis.a65b526245f4.l12`.
 

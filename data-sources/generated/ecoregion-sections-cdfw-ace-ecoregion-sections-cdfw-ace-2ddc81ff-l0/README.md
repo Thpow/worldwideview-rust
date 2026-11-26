@@ -1,4 +1,4 @@
-# Ecoregion Sections (CDFW ACE) : Ecoregion Sections (CDFW ACE) 
+# Ecoregion Sections (CDFW ACE)
 
 WorldWideView Rust data-source package for `arcgis.2ddc81ffd159.l0`.
 

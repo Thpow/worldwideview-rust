@@ -1,4 +1,4 @@
-# USA Particulate Matter (PM) 2.5 between 1998-2016: States
+# States
 
 WorldWideView Rust data-source package for `arcgis.6f250198d8e4.l0`.
 

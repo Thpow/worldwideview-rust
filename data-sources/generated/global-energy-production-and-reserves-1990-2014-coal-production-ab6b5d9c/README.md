@@ -1,4 +1,4 @@
-# Global Energy Production and Reserves, 1990 - 2014: Coal_Production
+# Coal Production
 
 WorldWideView Rust data-source package for `arcgis.ab6b5d9c1113.l0`.
 

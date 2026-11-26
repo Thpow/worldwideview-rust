@@ -1,4 +1,4 @@
-# United States State Boundaries 2022: USA_Country
+# United States State Boundaries 2022 — USA Country
 
 WorldWideView Rust data-source package for `arcgis.310994642439.l0`.
 

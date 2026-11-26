@@ -1,4 +1,4 @@
-# CENTCOM_INCIDENTS_2026: CENTCOM_INCIDENTS_2026
+# Centcom Incidents 2026
 
 WorldWideView Rust data-source package for `arcgis.4628492a7702.l0`.
 

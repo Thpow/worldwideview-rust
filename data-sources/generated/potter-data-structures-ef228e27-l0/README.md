@@ -1,4 +1,4 @@
-# Potter_Data: Structures
+# Potter Data — Structures
 
 WorldWideView Rust data-source package for `arcgis.ef228e27a0ac.l0`.
 

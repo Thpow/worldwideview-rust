@@ -1,4 +1,4 @@
-# PUBLIC_PSPS 10_29_19 A_01_BaseLine_1027_0642: PUBLIC_PSPS 10-29-19 A-01_BaseLine_1027_0642
+# Public PSPS 10 29 19 A 01 BaseLine 1027 0642
 
 WorldWideView Rust data-source package for `arcgis.883b32732011.l0`.
 

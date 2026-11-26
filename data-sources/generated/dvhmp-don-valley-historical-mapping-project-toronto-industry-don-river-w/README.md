@@ -1,4 +1,4 @@
-# DVHMP - Don Valley Historical Mapping Project: Toronto Industry (Don River Watershed)
+# DVHMP - Don Valley Historical Mapping Project — Toronto Industry (Don River Watershed)
 
 WorldWideView Rust data-source package for `arcgis.ad71cfef86a5.l0`.
 

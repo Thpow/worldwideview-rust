@@ -1,4 +1,4 @@
-# Environmental Education Centers: EE Centers for story maps
+# Environmental Education Centers — EE Centers for story maps
 
 WorldWideView Rust data-source package for `arcgis.c2079a1c9d8f.l0`.
 

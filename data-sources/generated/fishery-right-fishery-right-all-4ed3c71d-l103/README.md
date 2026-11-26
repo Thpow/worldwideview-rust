@@ -1,4 +1,4 @@
-# 漁業権(Fishery Right): fishery_right_all
+# 漁業権(Fishery Right) — fishery right all
 
 WorldWideView Rust data-source package for `arcgis.4ed3c71dfdb8.l103`.
 

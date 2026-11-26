@@ -1,4 +1,4 @@
-# Stormwater Open Conveyance Ditch and Natural Drainage: Stormwater: Ditch and Natural Drainage
+# Stormwater Open Conveyance Ditch and Natural Drainage
 
 WorldWideView Rust data-source package for `arcgis.d3a94ee3b288.l0`.
 

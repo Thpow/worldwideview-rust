@@ -1,4 +1,4 @@
-# Hydrology: Henry Streams
+# Hydrology — Henry Streams
 
 WorldWideView Rust data-source package for `arcgis.a91f91aa58e4.l0`.
 

@@ -1,4 +1,4 @@
-# Hot_Spots_Travel_Time: HotSpotsOutput
+# Hot Spots Travel Time — Hot Spots Output
 
 WorldWideView Rust data-source package for `arcgis.3f484510828e.l0`.
 

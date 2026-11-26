@@ -1,4 +1,4 @@
-# DISPUTED_AREAS_AND_BOUNDARIES: DISPUTED_BORDERS
+# Disputed AREAS AND Boundaries — Disputed Borders
 
 WorldWideView Rust data-source package for `arcgis.ee3c9ba5f3a3.l1`.
 

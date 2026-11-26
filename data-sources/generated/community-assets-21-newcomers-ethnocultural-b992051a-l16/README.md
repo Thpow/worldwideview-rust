@@ -1,4 +1,4 @@
-# Community Assets 21: Newcomers & Ethnocultural
+# Community Assets 21 — Newcomers & Ethnocultural
 
 WorldWideView Rust data-source package for `arcgis.b992051a539e.l16`.
 

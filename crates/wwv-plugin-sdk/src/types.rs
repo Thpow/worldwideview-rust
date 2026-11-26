@@ -150,6 +150,8 @@ pub struct CesiumEntityOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub disable_depth_test_distance: Option<f64>,
+    #[serde(rename = "iconColor", default, skip_serializing_if = "Option::is_none")]
+    pub icon_color: Option<String>,
     #[serde(rename = "iconScale", default, skip_serializing_if = "Option::is_none")]
     pub icon_scale: Option<f64>,
     #[serde(rename = "depthBias", default, skip_serializing_if = "Option::is_none")]

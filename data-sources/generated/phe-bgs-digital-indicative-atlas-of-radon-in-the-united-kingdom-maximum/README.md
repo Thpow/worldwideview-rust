@@ -1,4 +1,4 @@
-# PHE-BGS digital Indicative Atlas of Radon in the United Kingdom: Maximum radon potential
+# PHE-BGS digital Indicative Atlas of Radon in the United Kingdom — Maximum radon potential
 
 WorldWideView Rust data-source package for `arcgis.855186f0d0a9.l0`.
 

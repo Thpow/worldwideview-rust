@@ -1,4 +1,4 @@
-# South Australia Police Stations - readonly: SAPOL_Stations
+# South Australia Police Stations - readonly — SAPOL Stations
 
 WorldWideView Rust data-source package for `arcgis.95b3ee5e5a7a.l0`.
 

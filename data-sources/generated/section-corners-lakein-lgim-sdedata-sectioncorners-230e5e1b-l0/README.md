@@ -1,4 +1,4 @@
-# Section Corners: LakeIN_LGIM.SDEDATA.SectionCorners
+# LakeIN LGIM.Sdedata.Section Corners
 
 WorldWideView Rust data-source package for `arcgis.230e5e1b9ba2.l0`.
 

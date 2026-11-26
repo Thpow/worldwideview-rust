@@ -1,4 +1,4 @@
-# Equipub: Équipements Publics : Équipement
+# Equipub — Équipement
 
 WorldWideView Rust data-source package for `arcgis.1101ced7d406.l4`.
 

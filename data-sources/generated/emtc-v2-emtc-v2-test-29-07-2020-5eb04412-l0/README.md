@@ -1,4 +1,4 @@
-# EMTC_V2: EMTC_v2_test_29_07_2020
+# EMTC
 
 WorldWideView Rust data-source package for `arcgis.5eb04412d68d.l0`.
 

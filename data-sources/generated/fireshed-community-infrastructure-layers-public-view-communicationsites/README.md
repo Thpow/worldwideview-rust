@@ -1,4 +1,4 @@
-# Fireshed Community Infrastructure Layers Public View: CommunicationSites
+# Fireshed Community Infrastructure Layers Public View — Communication Sites
 
 WorldWideView Rust data-source package for `arcgis.81b90ca87b54.l0`.
 

@@ -1,4 +1,4 @@
-# 06_arcgis_online_Land_Use: Zoning County
+# 06 arcgis online Land Use — Zoning County
 
 WorldWideView Rust data-source package for `arcgis.10bfdd61a98f.l3`.
 

@@ -1,4 +1,4 @@
-# SurficialGeology (MRD128REV): PitsQuarry
+# Surficial Geology (MRD128REV) — PitsQuarry
 
 WorldWideView Rust data-source package for `arcgis.4cb9a34cacc0.l0`.
 

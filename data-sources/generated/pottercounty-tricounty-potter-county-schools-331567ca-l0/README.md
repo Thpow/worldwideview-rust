@@ -1,4 +1,4 @@
-# PotterCounty_TriCounty: Potter County Schools
+# Potter County TriCounty — Potter County Schools
 
 WorldWideView Rust data-source package for `arcgis.331567ca47bc.l0`.
 

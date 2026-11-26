@@ -1,4 +1,4 @@
-# Volcanoes - Global: Volcanoes
+# Volcanoes - Global — Volcanoes
 
 WorldWideView Rust data-source package for `arcgis.40708331b6c6.l0`.
 

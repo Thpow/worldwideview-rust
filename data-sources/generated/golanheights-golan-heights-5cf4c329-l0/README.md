@@ -1,4 +1,4 @@
-# GolanHeights: Golan Heights
+# Golan Heights
 
 WorldWideView Rust data-source package for `arcgis.5cf4c3293812.l0`.
 

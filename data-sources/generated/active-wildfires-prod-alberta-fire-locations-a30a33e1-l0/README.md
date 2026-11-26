@@ -1,4 +1,4 @@
-# Active_Wildfires_(PROD): Alberta Fire Locations
+# Active Wildfires (PROD) — Alberta Fire Locations
 
 WorldWideView Rust data-source package for `arcgis.a30a33e16ce5.l0`.
 

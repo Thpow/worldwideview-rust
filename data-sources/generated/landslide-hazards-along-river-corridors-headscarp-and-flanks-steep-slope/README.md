@@ -1,4 +1,4 @@
-# Landslide Hazards along River Corridors - Headscarp and flanks (steep slopes on top and side of a slide): Landslide Haza
+# Landslide Hazards along River Corridors - Headscarp and flanks (steep slopes on top and side of
 
 WorldWideView Rust data-source package for `arcgis.23a0011263bd.l0`.
 

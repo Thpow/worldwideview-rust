@@ -1,4 +1,4 @@
-# Vital Signs: EN1 - Air Quality Sensor Locations
+# Vital Signs — EN1 - Air Quality Sensor Locations
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

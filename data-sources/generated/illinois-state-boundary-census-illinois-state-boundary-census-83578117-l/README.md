@@ -1,4 +1,4 @@
-# Illinois State Boundary (Census): Illinois_State_Boundary_(Census)
+# Illinois State Boundary (Census)
 
 WorldWideView Rust data-source package for `arcgis.835781171e56.l0`.
 

@@ -1,4 +1,4 @@
-# Dog Areas Public: Public Dog Areas
+# Dog Areas Public — Public Dog Areas
 
 WorldWideView Rust data-source package for `arcgis.b94e49b61d90.l0`.
 

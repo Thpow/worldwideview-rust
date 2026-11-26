@@ -1,4 +1,4 @@
-# SwissCitiesOfInterest: SwissCitiesOfInterest
+# Swiss Cities Of Interest
 
 WorldWideView Rust data-source package for `arcgis.d3dab41524de.l0`.
 

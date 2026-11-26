@@ -1,4 +1,4 @@
-# Sandbox v10 Internal View - 757147: Waypoints
+# Waypoints
 
 WorldWideView Rust data-source package for `arcgis.84c29d7c5e2e.l0`.
 

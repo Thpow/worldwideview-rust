@@ -1,4 +1,4 @@
-# SIRENE V3 consolidée - France
+# Sirene consolidée - France
 
 WorldWideView data-source package generated from an OpenDataSoft portal.
 

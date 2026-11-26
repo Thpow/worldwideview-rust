@@ -1,4 +1,4 @@
-# Police Precincts: Police Precincts
+# Police Precincts
 
 WorldWideView Rust data-source package for `arcgis.bfcb3565a1d7.l0`.
 

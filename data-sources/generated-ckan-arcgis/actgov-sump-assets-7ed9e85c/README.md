@@ -1,4 +1,4 @@
-# ACTGOV Sump Assets: ACTGOV Sump Assets
+# ACTGOV Sump Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

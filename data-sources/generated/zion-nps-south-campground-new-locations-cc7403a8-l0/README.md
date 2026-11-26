@@ -1,4 +1,4 @@
-# ZION NPS: South Campground New Locations
+# ZION NPS — South Campground New Locations
 
 WorldWideView Rust data-source package for `arcgis.cc7403a8b9f8.l0`.
 

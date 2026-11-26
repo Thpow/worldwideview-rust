@@ -1,4 +1,4 @@
-# RE_Powering Mapper Sites 2022: RE-Powering Mapper Sites 2022
+# RE Powering Mapper Sites 2022
 
 WorldWideView Rust data-source package for `arcgis.886b2d1e82cb.l0`.
 

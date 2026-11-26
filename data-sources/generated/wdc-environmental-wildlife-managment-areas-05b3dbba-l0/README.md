@@ -1,4 +1,4 @@
-# WDC_Environmental: Wildlife Managment Areas
+# WDC Environmental — Wildlife Managment Areas
 
 WorldWideView Rust data-source package for `arcgis.05b3dbba6b8d.l0`.
 

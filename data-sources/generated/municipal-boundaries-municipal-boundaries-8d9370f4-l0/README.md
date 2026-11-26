@@ -1,4 +1,4 @@
-# Municipal Boundaries: Municipal Boundaries
+# Municipal Boundaries
 
 WorldWideView Rust data-source package for `arcgis.8d9370f4b3b5.l0`.
 

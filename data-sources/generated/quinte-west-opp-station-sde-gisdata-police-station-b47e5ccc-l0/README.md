@@ -1,4 +1,4 @@
-# Quinte West OPP Station: sde.gisdata.police_station
+# Quinte West OPP Station
 
 WorldWideView Rust data-source package for `arcgis.b47e5ccc777d.l0`.
 

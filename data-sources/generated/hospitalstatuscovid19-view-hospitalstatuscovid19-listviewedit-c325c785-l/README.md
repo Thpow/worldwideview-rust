@@ -1,4 +1,4 @@
-# HospitalStatusCovid19_View: HospitalStatusCovid19_ListViewEdit
+# Hospital Status Covid19 View — Hospital Status Covid19 List View Edit
 
 WorldWideView Rust data-source package for `arcgis.c325c785acb7.l0`.
 

@@ -1,4 +1,4 @@
-# Business Improvement District: BusinessImprovementDistrict
+# Business Improvement District
 
 WorldWideView Rust data-source package for `arcgis.423ffb8f85e6.l0`.
 

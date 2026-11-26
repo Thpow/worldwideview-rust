@@ -1,4 +1,4 @@
-# Ancient Woodland - Revised (England) - Completed Counties: Ancient Woodland - Revised (England) © Natural England
+# Ancient Woodland - Revised (England) - Completed Counties — Ancient Woodland - Revised
 
 WorldWideView Rust data-source package for `arcgis.0555bacf10d4.l0`.
 

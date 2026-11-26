@@ -1,4 +1,4 @@
-# CalTrans QuickMap Data  (TO BE DEPRECATED): CalTrans Lane Closure Points
+# CalTrans QuickMap Data (TO BE ) — CalTrans Lane Closure Points
 
 WorldWideView Rust data-source package for `arcgis.e1f7de44ba5d.l0`.
 

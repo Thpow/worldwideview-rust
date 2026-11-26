@@ -1,4 +1,4 @@
-# UpdatedTime: UpdatedTime
+# UpdatedTime
 
 WorldWideView Rust data-source package for `arcgis.18938541fca5.l0`.
 

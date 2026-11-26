@@ -1,4 +1,4 @@
-# Peer_Education_Uganda: Peer_Education_Uganda
+# Peer Education Uganda
 
 WorldWideView Rust data-source package for `arcgis.cf951e3dde16.l0`.
 

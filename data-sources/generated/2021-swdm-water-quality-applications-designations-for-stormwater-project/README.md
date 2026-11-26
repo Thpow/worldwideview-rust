@@ -1,4 +1,4 @@
-# 2021 SWDM Water Quality Applications Designations for stormwater projects: 2005 SWDM Water Quality Applications Designat
+# 2021 SWDM Water Quality Applications Designations for stormwater projects — 2005 SWDM Water
 
 WorldWideView Rust data-source package for `arcgis.42b31272dc17.l0`.
 

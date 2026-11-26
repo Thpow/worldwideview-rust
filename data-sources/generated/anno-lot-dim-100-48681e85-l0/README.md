@@ -1,4 +1,4 @@
-# Anno: Lot_Dim_100
+# Anno — Lot Dim 100
 
 WorldWideView Rust data-source package for `arcgis.48681e85032c.l0`.
 

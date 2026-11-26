@@ -1,4 +1,4 @@
-# Public_WMA_Boundaries: Public_WMA_Boundaries_11172026
+# Public WMA Boundaries
 
 WorldWideView Rust data-source package for `arcgis.25e889952822.l1`.
 

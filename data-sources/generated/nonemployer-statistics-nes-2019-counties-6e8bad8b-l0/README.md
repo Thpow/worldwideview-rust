@@ -1,4 +1,4 @@
-# Nonemployer Statistics (NES) 2019: COUNTIES
+# Nonemployer Statistics (NES) 2019 — Counties
 
 WorldWideView Rust data-source package for `arcgis.6e8bad8b592d.l0`.
 

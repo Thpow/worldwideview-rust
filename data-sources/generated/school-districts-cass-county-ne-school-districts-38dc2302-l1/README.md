@@ -1,4 +1,4 @@
-# School Districts (Cass County, NE): School Districts
+# School Districts (Cass County, NE) — School Districts
 
 WorldWideView Rust data-source package for `arcgis.38dc2302cca5.l1`.
 

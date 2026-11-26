@@ -1,4 +1,4 @@
-# School Board Districts (Current): 2022 School Board Districts
+# School Board Districts (Current) — 2022 School Board Districts
 
 WorldWideView Rust data-source package for `arcgis.d949ae68529f.l0`.
 

@@ -1,4 +1,4 @@
-# Paleozoic Geology of Southern Ontario (MRD219): Photos
+# Paleozoic Geology of Southern Ontario (MRD219) — Photos
 
 WorldWideView Rust data-source package for `arcgis.4b1bbee3cd6f.l0`.
 

@@ -1,4 +1,4 @@
-# ACTGOV Jetty Assets: ACTGOV Jetty Assets
+# ACTGOV Jetty Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

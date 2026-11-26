@@ -1,4 +1,4 @@
-# Current Wildfire Incidents (IRWIN) 24 hrs: Current_Incidents
+# Current Wildfire Incidents (IRWIN) 24 hrs — Current Incidents
 
 WorldWideView Rust data-source package for `arcgis.c3d5a6ae1c16.l0`.
 

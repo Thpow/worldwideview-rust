@@ -1,4 +1,4 @@
-# National Weather Service 72 Hour Temperature Forecast: Apparent
+# National Weather Service 72 Hour Temperature Forecast — Apparent
 
 WorldWideView Rust data-source package for `arcgis.1c8e963bc94c.l0`.
 

@@ -1,4 +1,4 @@
-# Utah PLSS Sections GCDB: PLSSSections_GCDB
+# Utah PLSS Sections GCDB
 
 WorldWideView Rust data-source package for `arcgis.471c7281c528.l0`.
 

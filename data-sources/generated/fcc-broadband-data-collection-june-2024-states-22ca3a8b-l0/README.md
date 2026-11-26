@@ -1,4 +1,4 @@
-# FCC Broadband Data Collection June 2024: States
+# FCC Broadband Data Collection June 2024 — States
 
 WorldWideView Rust data-source package for `arcgis.22ca3a8bb2ff.l0`.
 

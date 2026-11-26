@@ -1,4 +1,4 @@
-# RV Shelter Locations View: Point layer
+# RV Shelter Locations View — Point layer
 
 WorldWideView Rust data-source package for `arcgis.c388318b3988.l0`.
 

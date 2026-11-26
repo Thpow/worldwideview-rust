@@ -1,4 +1,4 @@
-# Earthquakes (Major): Major_Earthquakes
+# Earthquakes (Major) — Major Earthquakes
 
 WorldWideView Rust data-source package for `arcgis.1b080ffea0cf.l0`.
 

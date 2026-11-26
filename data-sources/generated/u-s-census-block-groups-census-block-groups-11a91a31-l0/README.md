@@ -1,4 +1,4 @@
-# U.S. Census Block Groups: Census Block Groups
+# U.S. Census Block Groups
 
 WorldWideView Rust data-source package for `arcgis.11a91a31e9fd.l0`.
 

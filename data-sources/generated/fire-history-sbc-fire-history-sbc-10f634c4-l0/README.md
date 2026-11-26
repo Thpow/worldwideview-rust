@@ -1,4 +1,4 @@
-# Fire History SBC: Fire_History_SBC
+# Fire History SBC
 
 WorldWideView Rust data-source package for `arcgis.10f634c479b5.l0`.
 

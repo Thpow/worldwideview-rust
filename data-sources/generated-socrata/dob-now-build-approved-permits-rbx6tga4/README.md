@@ -1,4 +1,4 @@
-# DOB NOW: Build – Approved Permits
+# DOB NOW — Build – Approved Permits
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

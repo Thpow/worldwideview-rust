@@ -1,4 +1,4 @@
-# Dearborn_ MI_ RC L0412_WFL1:  Fire Stations
+# Dearborn MI RC L0412 — Fire Stations
 
 WorldWideView Rust data-source package for `arcgis.bf73e9e53640.l0`.
 

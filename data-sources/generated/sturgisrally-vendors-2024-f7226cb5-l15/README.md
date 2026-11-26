@@ -1,4 +1,4 @@
-# SturgisRally: Vendors 2024
+# Sturgis Rally — Vendors 2024
 
 WorldWideView Rust data-source package for `arcgis.f7226cb5c8d3.l15`.
 

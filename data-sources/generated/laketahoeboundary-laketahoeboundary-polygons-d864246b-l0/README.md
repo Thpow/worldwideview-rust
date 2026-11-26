@@ -1,4 +1,4 @@
-# LakeTahoeBoundary: LakeTahoeBoundary_polygons
+# Lake Tahoe Boundary — Lake Tahoe Boundary polygons
 
 WorldWideView Rust data-source package for `arcgis.d864246b4feb.l0`.
 

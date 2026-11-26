@@ -1,4 +1,4 @@
-# Australian Tree Crop Map (Point Feature Service) - HOST: atcm_20261112_points
+# Australian Tree Crop Map (Point Feature Service) - HOST
 
 WorldWideView Rust data-source package for `arcgis.942d52abe910.l0`.
 

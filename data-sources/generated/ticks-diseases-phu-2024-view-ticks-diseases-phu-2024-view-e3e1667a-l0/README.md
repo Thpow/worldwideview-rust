@@ -1,4 +1,4 @@
-# Ticks_Diseases_PHU_2024_View: Ticks_Diseases_PHU_2024_View
+# Ticks Diseases PHU 2024 View
 
 WorldWideView Rust data-source package for `arcgis.e3e1667ab149.l0`.
 

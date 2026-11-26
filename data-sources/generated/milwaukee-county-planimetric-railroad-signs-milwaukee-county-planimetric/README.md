@@ -1,4 +1,4 @@
-# Milwaukee County Planimetric Railroad Signs: Milwaukee County Planimetric Railroad Signs
+# Milwaukee County Planimetric Railroad Signs
 
 WorldWideView Rust data-source package for `arcgis.c783d3f036ed.l8`.
 

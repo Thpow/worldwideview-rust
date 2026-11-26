@@ -1,4 +1,4 @@
-# LA City Boundary: LA City Boundary
+# LA City Boundary
 
 WorldWideView Rust data-source package for `arcgis.f509a9facf0a.l0`.
 

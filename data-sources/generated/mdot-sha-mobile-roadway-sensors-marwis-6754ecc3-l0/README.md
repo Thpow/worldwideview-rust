@@ -1,4 +1,4 @@
-# MDOT SHA Mobile Roadway Sensors: marwis
+# MDOT SHA Mobile Roadway Sensors — marwis
 
 WorldWideView Rust data-source package for `arcgis.6754ecc318d2.l0`.
 

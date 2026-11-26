@@ -1,4 +1,4 @@
-# Global Shipping Routes: global_shipping_routes
+# Global Shipping Routes
 
 WorldWideView Rust data-source package for `arcgis.39c85f61086c.l15`.
 

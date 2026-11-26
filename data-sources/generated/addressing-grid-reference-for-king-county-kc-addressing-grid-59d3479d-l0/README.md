@@ -1,4 +1,4 @@
-# Addressing Grid Reference for King County: KC Addressing Grid
+# Addressing Grid Reference for King County — KC Addressing Grid
 
 WorldWideView Rust data-source package for `arcgis.59d3479d5ae6.l0`.
 

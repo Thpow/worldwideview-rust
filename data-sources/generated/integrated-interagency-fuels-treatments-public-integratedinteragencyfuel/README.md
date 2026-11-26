@@ -1,4 +1,4 @@
-# Integrated Interagency Fuels Treatments - Public: IntegratedInteragencyFuelsTreatments
+# Integrated Interagency Fuels Treatments - Public — Integrated Interagency Fuels Treatments
 
 WorldWideView Rust data-source package for `arcgis.a75be03f31ea.l0`.
 

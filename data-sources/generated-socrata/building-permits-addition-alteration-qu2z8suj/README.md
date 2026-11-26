@@ -1,4 +1,4 @@
-# Building Permits: Addition/Alteration
+# Building Permits — Addition/Alteration
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

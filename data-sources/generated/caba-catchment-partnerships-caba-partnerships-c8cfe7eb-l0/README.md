@@ -1,4 +1,4 @@
-# CaBA Catchment Partnerships: CaBA_Partnerships
+# CaBA Catchment Partnerships — CaBA Partnerships
 
 WorldWideView Rust data-source package for `arcgis.c8cfe7ebf194.l0`.
 

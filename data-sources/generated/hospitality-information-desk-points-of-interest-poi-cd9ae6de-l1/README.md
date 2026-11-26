@@ -1,4 +1,4 @@
-# Hospitality Information Desk: Points Of Interest (POI)
+# Hospitality Information Desk — Points Of Interest (POI)
 
 WorldWideView Rust data-source package for `arcgis.cd9ae6de79da.l1`.
 

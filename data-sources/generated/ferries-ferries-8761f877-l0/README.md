@@ -1,4 +1,4 @@
-# Ferries: Ferries
+# Ferries
 
 WorldWideView Rust data-source package for `arcgis.8761f8776ce1.l0`.
 

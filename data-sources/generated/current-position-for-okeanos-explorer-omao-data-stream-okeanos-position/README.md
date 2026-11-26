@@ -1,4 +1,4 @@
-# Current Position for Okeanos Explorer (OMAO data stream): Okeanos Position
+# Current Position for Okeanos Explorer (OMAO data stream) — Okeanos Position
 
 WorldWideView Rust data-source package for `arcgis.4bcb226ce9c4.l0`.
 

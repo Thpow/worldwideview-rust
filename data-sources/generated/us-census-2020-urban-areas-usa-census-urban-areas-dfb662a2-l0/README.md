@@ -1,4 +1,4 @@
-# US Census 2020 Urban Areas: USA Census Urban Areas
+# US Census 2020 Urban Areas — USA Census Urban Areas
 
 WorldWideView Rust data-source package for `arcgis.dfb662a265d1.l0`.
 

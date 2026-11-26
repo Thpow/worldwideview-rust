@@ -1,4 +1,4 @@
-# Assessment Unit Level Temperature Parameter for New Jersey: Assessment Unit Level Temperature Parameter
+# Assessment Unit Level Temperature Parameter for New Jersey — Assessment Unit Level Temperature
 
 WorldWideView Rust data-source package for `arcgis.47a07e531456.l100`.
 

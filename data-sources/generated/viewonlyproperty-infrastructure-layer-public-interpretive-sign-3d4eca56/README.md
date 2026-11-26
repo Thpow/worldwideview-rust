@@ -1,4 +1,4 @@
-# VIEWONLYProperty_Infrastructure_LAYER: Public: Interpretive Sign
+# Viewonly Property Infrastructure LAYER — Interpretive Sign
 
 WorldWideView Rust data-source package for `arcgis.3d4eca5681d0.l3`.
 

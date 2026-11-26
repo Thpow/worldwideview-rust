@@ -1,4 +1,4 @@
-# Katrina: Katrina points
+# Katrina — Katrina points
 
 WorldWideView Rust data-source package for `arcgis.8427127f0978.l0`.
 

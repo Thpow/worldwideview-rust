@@ -1,4 +1,4 @@
-# Current Position for Okeanos Explorer (OECI data stream - under development): EX_udp_position
+# Current Position for Okeanos Explorer (OECI data stream - under development) — EX udp position
 
 WorldWideView Rust data-source package for `arcgis.5e1dd88c5fe9.l0`.
 

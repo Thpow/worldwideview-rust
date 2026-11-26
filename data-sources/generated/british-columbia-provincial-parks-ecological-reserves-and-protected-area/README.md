@@ -1,4 +1,4 @@
-# British Columbia Provincial Parks Ecological Reserves and Protected Areas - View: British Columbia Provincial Parks, Eco
+# British Columbia Provincial Parks Ecological Reserves and Protected Areas - View — British
 
 WorldWideView Rust data-source package for `arcgis.bd852a2c4292.l10`.
 

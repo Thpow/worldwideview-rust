@@ -1,4 +1,4 @@
-# Growth Node Areas: Growth Node Areas
+# Growth Node Areas
 
 WorldWideView Rust data-source package for `arcgis.9ccfd8aa140c.l2`.
 

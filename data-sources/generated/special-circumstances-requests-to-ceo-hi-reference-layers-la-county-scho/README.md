@@ -1,4 +1,4 @@
-# Special Circumstances Requests to CEO-HI Reference Layers: LA County Schools (CA Department of Education)
+# Special Circumstances Requests to CEO-HI Reference Layers — LA County Schools (CA Department of
 
 WorldWideView Rust data-source package for `arcgis.2eac83563818.l11`.
 

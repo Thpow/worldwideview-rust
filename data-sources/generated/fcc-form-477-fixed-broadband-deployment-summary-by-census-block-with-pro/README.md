@@ -1,4 +1,4 @@
-# FCC Form 477 Fixed Broadband Deployment Summary by Census Block with Provider Data, June 2021: States
+# FCC Form 477 Fixed Broadband Deployment Summary by Census Block with Provider Data, June 2021
 
 WorldWideView Rust data-source package for `arcgis.e2a5949e3ca1.l0`.
 

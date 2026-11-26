@@ -1,4 +1,4 @@
-# Climate Zones: Climate zones
+# Climate Zones
 
 WorldWideView Rust data-source package for `arcgis.3200c05b1947.l123`.
 

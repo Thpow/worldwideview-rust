@@ -1,4 +1,4 @@
-# NZ Railway Network: NZ_Rail_Network
+# NZ Railway Network — NZ Rail Network
 
 WorldWideView Rust data-source package for `arcgis.0b38bbe20d3f.l0`.
 

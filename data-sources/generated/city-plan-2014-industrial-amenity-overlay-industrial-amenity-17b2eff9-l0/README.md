@@ -1,4 +1,4 @@
-# City Plan 2014 — Industrial amenity overlay: Industrial amenity
+# City Plan 2014 — Industrial amenity overlay — Industrial amenity
 
 WorldWideView Rust data-source package for `arcgis.17b2eff91761.l0`.
 

@@ -1,4 +1,4 @@
-# mastersitemap_POI_shp: mastersitemap_POI_shp
+# mastersitemap POI shp
 
 WorldWideView Rust data-source package for `arcgis.b0b591a1e413.l0`.
 

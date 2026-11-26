@@ -1,4 +1,4 @@
-# Ergon Energy Electrical Network: Zone Substations
+# Ergon Energy Electrical Network — Zone Substations
 
 WorldWideView Rust data-source package for `arcgis.4fa913ad8812.l0`.
 

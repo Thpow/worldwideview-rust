@@ -1,4 +1,4 @@
-# Landslide Hazards along River Corridors - Landslide body (where debris from a slide has been deposited): Landslide Hazar
+# Landslide Hazards along River Corridors - Landslide body (where debris from a slide has been
 
 WorldWideView Rust data-source package for `arcgis.fa9b80e753e8.l0`.
 

@@ -1,4 +1,4 @@
-# Flood study locations: Flood study locations
+# Flood study locations
 
 WorldWideView Rust data-source package for `arcgis.625a28497f9e.l0`.
 

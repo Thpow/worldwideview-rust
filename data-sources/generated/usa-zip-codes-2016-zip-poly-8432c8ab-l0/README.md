@@ -1,4 +1,4 @@
-# USA ZIP Codes (2016): zip_poly
+# USA ZIP Codes (2016) — zip poly
 
 WorldWideView Rust data-source package for `arcgis.8432c8ab4cea.l0`.
 

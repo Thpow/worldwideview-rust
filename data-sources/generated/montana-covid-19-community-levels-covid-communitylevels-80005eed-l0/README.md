@@ -1,4 +1,4 @@
-# Montana COVID-19 Community Levels: COVID_CommunityLevels
+# Montana COVID-19 Community Levels — COVID Community Levels
 
 WorldWideView Rust data-source package for `arcgis.80005eedcc03.l0`.
 

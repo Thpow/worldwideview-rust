@@ -1,4 +1,4 @@
-# TC COVID SJH Data_dashboard: survey
+# TC COVID SJH Data dashboard — survey
 
 WorldWideView Rust data-source package for `arcgis.8dd28c572f73.l0`.
 

@@ -1,4 +1,4 @@
-# SOTB_GDB: Culturally_Sig_Areas
+# SOTB — Culturally Sig Areas
 
 WorldWideView Rust data-source package for `arcgis.d5e8de879a91.l74`.
 

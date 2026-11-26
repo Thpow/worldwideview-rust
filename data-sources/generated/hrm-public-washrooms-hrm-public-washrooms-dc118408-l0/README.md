@@ -1,4 +1,4 @@
-# HRM Public Washrooms: HRM Public Washrooms
+# HRM Public Washrooms
 
 WorldWideView Rust data-source package for `arcgis.dc118408bdd9.l0`.
 

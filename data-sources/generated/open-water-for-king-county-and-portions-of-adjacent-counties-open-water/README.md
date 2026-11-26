@@ -1,4 +1,4 @@
-# Open Water for King County and Portions of Adjacent Counties: Open water for King County and portions of adjacent counti
+# Open Water for King County and Portions of Adjacent Counties — Open water for King County and
 
 WorldWideView Rust data-source package for `arcgis.2a4c88087139.l0`.
 

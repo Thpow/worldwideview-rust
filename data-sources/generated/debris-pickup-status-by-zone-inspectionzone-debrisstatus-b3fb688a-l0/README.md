@@ -1,4 +1,4 @@
-# Debris Pickup Status By Zone: InspectionZone_DebrisStatus
+# Debris Pickup Status By Zone — Inspection Zone Debris Status
 
 WorldWideView Rust data-source package for `arcgis.b3fb688a60cf.l0`.
 

@@ -1,4 +1,4 @@
-# Norfolk Southern Railway: Norfolk_Southern_Railway
+# Norfolk Southern Railway
 
 WorldWideView Rust data-source package for `arcgis.703d11e042ff.l0`.
 

@@ -1,4 +1,4 @@
-# Assembly District: AssemblyDistrict
+# Assembly District
 
 WorldWideView Rust data-source package for `arcgis.47459a7c8760.l0`.
 

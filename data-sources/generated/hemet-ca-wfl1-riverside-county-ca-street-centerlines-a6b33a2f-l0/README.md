@@ -1,4 +1,4 @@
-# Hemet_CA_WFL1: riverside-county-ca-street-centerlines
+# Hemet CA — riverside-county-ca-street-centerlines
 
 WorldWideView Rust data-source package for `arcgis.a6b33a2f2d69.l0`.
 

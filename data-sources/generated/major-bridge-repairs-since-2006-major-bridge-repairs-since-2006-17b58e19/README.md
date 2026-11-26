@@ -1,4 +1,4 @@
-# Major Bridge Repairs Since 2006: Major Bridge Repairs Since 2006
+# Major Bridge Repairs Since 2006
 
 WorldWideView Rust data-source package for `arcgis.17b58e19dfd5.l0`.
 

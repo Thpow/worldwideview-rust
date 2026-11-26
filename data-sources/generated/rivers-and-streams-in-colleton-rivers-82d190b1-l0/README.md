@@ -1,4 +1,4 @@
-# Rivers and Streams in Colleton: Rivers
+# Rivers and Streams in Colleton — Rivers
 
 WorldWideView Rust data-source package for `arcgis.82d190b10bd4.l0`.
 

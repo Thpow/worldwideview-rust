@@ -1,4 +1,4 @@
-# Riverside County COVID19 Cases_Public: COVID_CDP_CASES_PUBLIC_MAP
+# Riverside County COVID19 Cases Public — COVID CDP CASES Public MAP
 
 WorldWideView Rust data-source package for `arcgis.ed4bd8f1954a.l0`.
 

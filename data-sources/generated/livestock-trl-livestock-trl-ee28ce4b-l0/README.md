@@ -1,4 +1,4 @@
-# livestock_trl: livestock_trl
+# livestock trl
 
 WorldWideView Rust data-source package for `arcgis.ee28ce4bf34a.l0`.
 

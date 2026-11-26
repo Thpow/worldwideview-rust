@@ -1,4 +1,4 @@
-# Community Safety Indicators Open Data: CSI_OPEN_DATA
+# Community Safety Indicators Open Data — CSI OPEN DATA
 
 WorldWideView Rust data-source package for `arcgis.0a239a5563a3.l0`.
 

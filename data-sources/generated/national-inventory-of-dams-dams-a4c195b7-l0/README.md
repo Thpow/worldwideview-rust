@@ -1,4 +1,4 @@
-# National Inventory of Dams: Dams
+# National Inventory of Dams
 
 WorldWideView Rust data-source package for `arcgis.a4c195b7a6b7.l0`.
 

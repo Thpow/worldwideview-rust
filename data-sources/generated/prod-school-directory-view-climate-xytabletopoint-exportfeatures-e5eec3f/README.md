@@ -1,4 +1,4 @@
-# PROD - School Directory View: Climate_XYTableToPoint_ExportFeatures
+# PROD - School Directory View — Climate XY Table To Point Export Features
 
 WorldWideView Rust data-source package for `arcgis.e5eec3fde8ab.l0`.
 

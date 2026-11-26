@@ -1,4 +1,4 @@
-# Atlas_Web_Application_PublicAccess_View: Boat Ramps
+# Atlas Web Application Public Access View — Boat Ramps
 
 WorldWideView Rust data-source package for `arcgis.a39cc7a1b183.l0`.
 

@@ -1,4 +1,4 @@
-# Seattle Streets: Seattle Streets
+# Seattle Streets
 
 WorldWideView Rust data-source package for `arcgis.f91318f1cc43.l0`.
 

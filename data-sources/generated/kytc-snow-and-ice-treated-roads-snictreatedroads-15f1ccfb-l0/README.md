@@ -1,4 +1,4 @@
-# KYTC - Snow and Ice Treated Roads: SNICTreatedRoads
+# KYTC - Snow and Ice Treated Roads — SNIC Treated Roads
 
 WorldWideView Rust data-source package for `arcgis.15f1ccfb1cb8.l0`.
 

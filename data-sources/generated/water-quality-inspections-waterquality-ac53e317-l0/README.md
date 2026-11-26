@@ -1,4 +1,4 @@
-# Water Quality Inspections: WaterQuality
+# Water Quality Inspections — Water Quality
 
 WorldWideView Rust data-source package for `arcgis.ac53e31738bf.l0`.
 

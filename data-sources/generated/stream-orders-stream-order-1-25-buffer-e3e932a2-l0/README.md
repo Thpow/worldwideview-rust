@@ -1,4 +1,4 @@
-# Stream Orders: Stream Order 1 (25' Buffer)
+# Stream Orders — Stream Order 1 (25' Buffer)
 
 WorldWideView Rust data-source package for `arcgis.e3e932a2f175.l0`.
 

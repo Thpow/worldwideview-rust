@@ -1,4 +1,4 @@
-# NRSS ARD Air Conditions and Trends Feature Layers: Sulfate Trends
+# NRSS ARD Air Conditions and Trends Feature Layers — Sulfate Trends
 
 WorldWideView Rust data-source package for `arcgis.3afdb36fb03b.l26`.
 

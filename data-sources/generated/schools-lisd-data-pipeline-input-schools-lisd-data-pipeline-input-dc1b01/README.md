@@ -1,4 +1,4 @@
-# Schools_LISD_Data_Pipeline_Input: Schools_LISD_Data_Pipeline_Input
+# Schools LISD Data Pipeline Input
 
 WorldWideView Rust data-source package for `arcgis.dc1b01d682c2.l0`.
 

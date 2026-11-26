@@ -1,4 +1,4 @@
-# South Glengarry Zoning Final_PublicView (Not Working - Delete): Buffer_Layer_Combined
+# South Glengarry Zoning Final PublicView (Not Working - Delete) — Buffer Layer Combined
 
 WorldWideView Rust data-source package for `arcgis.69ab45f14039.l1`.
 

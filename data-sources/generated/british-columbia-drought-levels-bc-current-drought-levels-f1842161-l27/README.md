@@ -1,4 +1,4 @@
-# British Columbia Drought Levels: BC_Current_Drought_Levels
+# British Columbia Drought Levels — BC Current Drought Levels
 
 WorldWideView Rust data-source package for `arcgis.f1842161d9c2.l27`.
 

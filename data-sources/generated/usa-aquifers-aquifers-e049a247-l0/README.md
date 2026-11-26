@@ -1,4 +1,4 @@
-# USA Aquifers: Aquifers
+# USA Aquifers
 
 WorldWideView Rust data-source package for `arcgis.e049a24713bf.l0`.
 

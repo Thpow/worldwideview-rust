@@ -1,4 +1,4 @@
-# ACS Internet Connectivity Variables - Centroids: State
+# ACS Internet Connectivity Variables - Centroids — State
 
 WorldWideView Rust data-source package for `arcgis.1d80622cea9a.l0`.
 

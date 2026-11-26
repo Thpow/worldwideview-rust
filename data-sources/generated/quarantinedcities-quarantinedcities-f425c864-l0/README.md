@@ -1,4 +1,4 @@
-# QuarantinedCities: QuarantinedCities
+# Quarantined Cities
 
 WorldWideView Rust data-source package for `arcgis.f425c864b7d1.l0`.
 

@@ -1,4 +1,4 @@
-# MBS Visitor Information Centers: Visitor Information Centers
+# MBS Visitor Information Centers
 
 WorldWideView Rust data-source package for `arcgis.0bf67a0ee199.l0`.
 

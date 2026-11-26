@@ -1,4 +1,4 @@
-# Fisheries: Fisheries
+# Fisheries
 
 WorldWideView Rust data-source package for `arcgis.8385ff1debbb.l0`.
 

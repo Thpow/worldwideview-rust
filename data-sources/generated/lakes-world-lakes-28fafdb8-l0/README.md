@@ -1,4 +1,4 @@
-# Lakes_World: lakes
+# Lakes World — lakes
 
 WorldWideView Rust data-source package for `arcgis.28fafdb8ee5b.l0`.
 

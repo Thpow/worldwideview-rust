@@ -1,4 +1,4 @@
-# Mineral Safeguarding Areas: Mineral Safeguarding Areas
+# Mineral Safeguarding Areas
 
 WorldWideView Rust data-source package for `arcgis.4ee45ba28eec.l0`.
 

@@ -1,4 +1,4 @@
-# Dublin Airport Noise Zones: Dublin Airport Noise Zones
+# Dublin Airport Noise Zones
 
 WorldWideView Rust data-source package for `arcgis.dd370e6aa724.l0`.
 

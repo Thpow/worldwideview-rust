@@ -1,4 +1,4 @@
-# CoastalRegulatoryLine: CoastalRegulatoryLine
+# Coastal Regulatory Line
 
 WorldWideView Rust data-source package for `arcgis.c90b89b1ea05.l0`.
 

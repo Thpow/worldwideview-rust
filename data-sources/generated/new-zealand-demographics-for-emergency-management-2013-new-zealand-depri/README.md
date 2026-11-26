@@ -1,4 +1,4 @@
-# New Zealand Demographics for Emergency Management  (2013): New Zealand Deprivation Index
+# New Zealand Demographics for Emergency Management (2013) — New Zealand Deprivation Index
 
 WorldWideView Rust data-source package for `arcgis.19a09e514568.l0`.
 

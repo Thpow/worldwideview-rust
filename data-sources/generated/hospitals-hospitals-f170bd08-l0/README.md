@@ -1,4 +1,4 @@
-# Hospitals: Hospitals
+# Hospitals (layermanager)
 
 WorldWideView Rust data-source package for `arcgis.f170bd08bfae.l0`.
 

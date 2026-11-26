@@ -1,4 +1,4 @@
-# Designated Wilderness: Designated Wilderness
+# Designated Wilderness
 
 WorldWideView Rust data-source package for `arcgis.debf1be3877f.l0`.
 

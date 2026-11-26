@@ -1,4 +1,4 @@
-# Pipelines: Pipelines
+# Pipelines
 
 WorldWideView Rust data-source package for `arcgis.055fe79a034d.l0`.
 

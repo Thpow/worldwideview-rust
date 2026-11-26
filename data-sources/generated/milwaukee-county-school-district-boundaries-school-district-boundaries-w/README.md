@@ -1,4 +1,4 @@
-# Milwaukee County School District Boundaries: School District Boundaries with School Information
+# Milwaukee County School District Boundaries — School District Boundaries with School Information
 
 WorldWideView Rust data-source package for `arcgis.16786bca9c92.l52`.
 

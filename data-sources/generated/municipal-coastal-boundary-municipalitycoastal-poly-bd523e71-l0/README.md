@@ -1,4 +1,4 @@
-# Municipal Coastal Boundary: MunicipalityCoastal_poly
+# Municipal Coastal Boundary — Municipality Coastal poly
 
 WorldWideView Rust data-source package for `arcgis.bd523e718617.l0`.
 

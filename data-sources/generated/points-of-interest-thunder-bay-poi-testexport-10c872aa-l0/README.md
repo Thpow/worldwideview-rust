@@ -1,4 +1,4 @@
-# Points of Interest Thunder Bay: POI_testexport
+# Points of Interest Thunder Bay — POI testexport
 
 WorldWideView Rust data-source package for `arcgis.10c872aa81d5.l0`.
 

@@ -1,4 +1,4 @@
-# NSWpovertyrate_Every: NSW poverty rate
+# NS Wpovertyrate Every — NSW poverty rate
 
 WorldWideView Rust data-source package for `arcgis.ee291cb9b06b.l0`.
 

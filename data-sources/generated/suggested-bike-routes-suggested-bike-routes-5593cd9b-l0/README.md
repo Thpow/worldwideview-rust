@@ -1,4 +1,4 @@
-# Suggested Bike Routes: Suggested Bike Routes
+# Suggested Bike Routes
 
 WorldWideView Rust data-source package for `arcgis.5593cd9ba317.l0`.
 

@@ -1,4 +1,4 @@
-# Conflict_Locations_View_Layer: ConflictLocations
+# Conflict Locations View Layer — Conflict Locations
 
 WorldWideView Rust data-source package for `arcgis.549276950d33.l0`.
 

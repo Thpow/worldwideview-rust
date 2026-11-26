@@ -1,4 +1,4 @@
-# OLHAP 2 Landowner SignUp: OLHAP_2_Landowner_SignUp
+# OLHAP 2 Landowner SignUp
 
 WorldWideView Rust data-source package for `arcgis.b9010feb622a.l0`.
 

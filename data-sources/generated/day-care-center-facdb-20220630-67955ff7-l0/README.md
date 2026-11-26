@@ -1,4 +1,4 @@
-# Day Care Center: FacDB_20220630
+# Day Care Center
 
 WorldWideView Rust data-source package for `arcgis.67955ff73298.l0`.
 

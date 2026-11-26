@@ -1,4 +1,4 @@
-# Park Pass Park Entry Points: Park Pass Park Entry Points
+# Park Pass Park Entry Points
 
 WorldWideView Rust data-source package for `arcgis.000f796614c0.l1`.
 

@@ -1,4 +1,4 @@
-# KhersonFloodExtent_LiveTracker: KhersonFloodExtent_LiveTracker
+# Kherson Flood Extent LiveTracker
 
 WorldWideView Rust data-source package for `arcgis.c21e916cddcc.l30`.
 

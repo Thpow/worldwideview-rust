@@ -1,4 +1,4 @@
-# Flower Garden Banks National Marine Sanctuary Alternative 3: Alt3_NAD83
+# Flower Garden Banks National Marine Sanctuary Alternative 3 — Alt3 NAD83
 
 WorldWideView Rust data-source package for `arcgis.8633efe21c54.l0`.
 

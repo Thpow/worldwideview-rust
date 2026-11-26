@@ -1,4 +1,4 @@
-# USCB County Boundary: County Boundary
+# USCB County Boundary
 
 WorldWideView Rust data-source package for `arcgis.cb1405409e40.l0`.
 

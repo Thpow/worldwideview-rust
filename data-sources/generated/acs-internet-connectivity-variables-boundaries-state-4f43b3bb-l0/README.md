@@ -1,4 +1,4 @@
-# ACS Internet Connectivity Variables - Boundaries: State
+# ACS Internet Connectivity Variables - Boundaries — State
 
 WorldWideView Rust data-source package for `arcgis.4f43b3bb1e27.l0`.
 

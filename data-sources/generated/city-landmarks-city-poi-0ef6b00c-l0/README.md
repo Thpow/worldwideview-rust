@@ -1,4 +1,4 @@
-# City Landmarks: CITY_POI
+# City Landmarks — CITY POI
 
 WorldWideView Rust data-source package for `arcgis.0ef6b00cb095.l0`.
 

@@ -1,4 +1,4 @@
-# WAZE Incidents for Display: WAZE_INCIDENTS
+# WAZE Incidents for Display — WAZE Incidents
 
 WorldWideView Rust data-source package for `arcgis.d12dcb3fffa6.l0`.
 

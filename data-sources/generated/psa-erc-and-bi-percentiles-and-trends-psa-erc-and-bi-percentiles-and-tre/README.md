@@ -1,4 +1,4 @@
-# PSA ERC and BI Percentiles and Trends: PSA_ERC_and_BI_Percentiles_and_Trends
+# PSA ERC and BI Percentiles and Trends
 
 WorldWideView Rust data-source package for `arcgis.032339e83d79.l0`.
 

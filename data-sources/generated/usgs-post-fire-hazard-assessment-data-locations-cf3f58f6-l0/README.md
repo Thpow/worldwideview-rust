@@ -1,4 +1,4 @@
-# USGS_Post_Fire_Hazard_Assessment_Data: locations
+# USGS Post Fire Hazard Assessment Data — locations
 
 WorldWideView Rust data-source package for `arcgis.cf3f58f60f77.l0`.
 

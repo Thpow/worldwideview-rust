@@ -1,4 +1,4 @@
-# Region 2 Routes New: Region_2_Routes_New
+# Region 2 Routes New
 
 WorldWideView Rust data-source package for `arcgis.74cdb8704a8b.l0`.
 

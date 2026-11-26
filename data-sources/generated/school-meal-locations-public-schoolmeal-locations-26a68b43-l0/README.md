@@ -1,4 +1,4 @@
-# School Meal Locations_Public: SchoolMeal_Locations
+# School Meal Locations Public — SchoolMeal Locations
 
 WorldWideView Rust data-source package for `arcgis.26a68b43608e.l0`.
 

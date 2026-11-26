@@ -1,4 +1,4 @@
-# COVID19Hospitalizations_View: Hospitalization
+# COVID19 Hospitalizations View — Hospitalization
 
 WorldWideView Rust data-source package for `arcgis.2bf4c3e64b0d.l0`.
 

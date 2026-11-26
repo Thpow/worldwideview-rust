@@ -1,4 +1,4 @@
-# Bridges Vertical Clearances: Bridges_Vertical_Clearances
+# Bridges Vertical Clearances
 
 WorldWideView Rust data-source package for `arcgis.691ea0ec5eae.l0`.
 

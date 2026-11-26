@@ -1,4 +1,4 @@
-# Wake Forest Zoning: Zoning
+# Wake Forest Zoning
 
 WorldWideView Rust data-source package for `arcgis.68140038aedf.l0`.
 

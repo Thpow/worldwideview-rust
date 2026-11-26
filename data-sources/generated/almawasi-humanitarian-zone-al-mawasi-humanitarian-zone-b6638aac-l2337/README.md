@@ -1,4 +1,4 @@
-# AlMawasi Humanitarian Zone: Al-Mawasi Humanitarian Zone
+# Al-Mawasi Humanitarian Zone
 
 WorldWideView Rust data-source package for `arcgis.b6638aac9804.l2337`.
 

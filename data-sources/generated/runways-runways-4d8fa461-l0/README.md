@@ -1,4 +1,4 @@
-# Runways: Runways
+# Runways
 
 WorldWideView Rust data-source package for `arcgis.4d8fa46181aa.l0`.
 

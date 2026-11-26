@@ -1,4 +1,4 @@
-# NM Soil Water Conservation Districts: NM Soil Water Conservation Districts
+# NM Soil Water Conservation Districts
 
 WorldWideView Rust data-source package for `arcgis.539e3e464689.l0`.
 

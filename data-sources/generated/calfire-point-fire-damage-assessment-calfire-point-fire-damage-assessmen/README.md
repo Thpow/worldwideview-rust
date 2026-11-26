@@ -1,4 +1,4 @@
-# CalFire Point Fire Damage Assessment: CalFire Point Fire Damage Assessment
+# CalFire Point Fire Damage Assessment
 
 WorldWideView Rust data-source package for `arcgis.66e4fb53cd64.l0`.
 

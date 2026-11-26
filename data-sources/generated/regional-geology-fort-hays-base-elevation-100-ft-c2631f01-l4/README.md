@@ -1,4 +1,4 @@
-# Regional Geology: Fort Hays Base Elevation 100 Ft
+# Regional Geology — Fort Hays Base Elevation 100 Ft
 
 WorldWideView Rust data-source package for `arcgis.c2631f0194ac.l4`.
 

@@ -1,4 +1,4 @@
-# All MBRFC Frost Depth Sites: All_MBRFC_Frost_Depth_Sites
+# All MBRFC Frost Depth Sites
 
 WorldWideView Rust data-source package for `arcgis.4cd44e4aa20e.l0`.
 

@@ -1,4 +1,4 @@
-# Small Area Plans: Saint Paul City Boundary
+# Small Area Plans — Saint Paul City Boundary
 
 WorldWideView Rust data-source package for `arcgis.6aa7780262b8.l0`.
 

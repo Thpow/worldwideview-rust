@@ -1,4 +1,4 @@
-# NYC_State_Assembly_Districts: NYC_State_Assembly_Districts
+# NYC State Assembly Districts
 
 WorldWideView Rust data-source package for `arcgis.8fe5ce2dff1c.l0`.
 

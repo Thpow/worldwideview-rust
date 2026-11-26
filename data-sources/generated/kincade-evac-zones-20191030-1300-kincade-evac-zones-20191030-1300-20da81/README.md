@@ -1,4 +1,4 @@
-# Kincade_Evac_Zones_20191030_1300: Kincade_Evac_Zones_20191030_1300
+# Kincade Evac Zones 20191030 1300
 
 WorldWideView Rust data-source package for `arcgis.20da81f42ef4.l0`.
 

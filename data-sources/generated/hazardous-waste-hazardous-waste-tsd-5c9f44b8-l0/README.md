@@ -1,4 +1,4 @@
-# Hazardous Waste: Hazardous Waste TSD
+# Hazardous Waste — Hazardous Waste TSD
 
 WorldWideView Rust data-source package for `arcgis.5c9f44b88c0a.l0`.
 

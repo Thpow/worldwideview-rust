@@ -1,4 +1,4 @@
-# ACTGOV Grasslands: ACT Grasslands
+# ACTGOV Grasslands — ACT Grasslands
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

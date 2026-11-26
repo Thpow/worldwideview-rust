@@ -1,4 +1,4 @@
-# Wildfire Perimeter Active (PROD): FIRE_PERIMETER_STATUS_WEBPUB_WMAS
+# Wildfire Perimeter Active (PROD) — FIRE Perimeter Status Webpub WMAS
 
 WorldWideView Rust data-source package for `arcgis.d89a8e6921f2.l3`.
 

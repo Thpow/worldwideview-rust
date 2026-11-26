@@ -1,4 +1,4 @@
-# Special Protection Areas (England): Special Protection Areas (England) © Natural England
+# Special Protection Areas (England) — Special Protection Areas (England) © Natural England
 
 WorldWideView Rust data-source package for `arcgis.e6ee43be1455.l0`.
 

@@ -1,4 +1,4 @@
-# AncientCivilizations: Ancient Cities
+# Ancient Civilizations — Ancient Cities
 
 WorldWideView Rust data-source package for `arcgis.a0d70bc26552.l0`.
 

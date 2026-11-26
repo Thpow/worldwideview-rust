@@ -1,4 +1,4 @@
-# Summit County Routes (Offset): SummitTravelTimes
+# Summit County Routes (Offset) — Summit Travel Times
 
 WorldWideView Rust data-source package for `arcgis.a0b620105ab7.l0`.
 

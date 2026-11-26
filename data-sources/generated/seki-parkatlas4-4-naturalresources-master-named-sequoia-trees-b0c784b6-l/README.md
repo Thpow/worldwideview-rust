@@ -1,4 +1,4 @@
-# SEKI_ParkAtlas4_4_NaturalResources_MASTER: Named Sequoia Trees
+# SEKI ParkAtlas4 4 Natural Resources Master — Named Sequoia Trees
 
 WorldWideView Rust data-source package for `arcgis.b0c784b604ba.l0`.
 

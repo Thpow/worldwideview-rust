@@ -1,4 +1,4 @@
-# Potential landslide hazard areas 50-foot buffer 2016: Landslide Risk - Buffer Area
+# Potential landslide hazard areas 50-foot buffer 2016 — Landslide Risk - Buffer Area
 
 WorldWideView Rust data-source package for `arcgis.27b690919fee.l0`.
 

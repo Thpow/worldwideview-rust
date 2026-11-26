@@ -1,4 +1,4 @@
-# Evacuation Support Data Spokane County Map View: Evacuation POI
+# Evacuation Support Data Spokane County Map View — Evacuation POI
 
 WorldWideView Rust data-source package for `arcgis.c09813bf9d1a.l2`.
 

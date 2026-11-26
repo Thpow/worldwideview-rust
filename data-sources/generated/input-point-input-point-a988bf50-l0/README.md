@@ -1,4 +1,4 @@
-# Input Point: Input_Point
+# Input Point
 
 WorldWideView Rust data-source package for `arcgis.a988bf50ec3e.l0`.
 

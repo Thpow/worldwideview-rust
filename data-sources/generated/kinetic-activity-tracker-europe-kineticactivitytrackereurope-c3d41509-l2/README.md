@@ -1,4 +1,4 @@
-# Kinetic Activity Tracker Europe: KineticActivityTrackerEurope
+# Kinetic Activity Tracker Europe
 
 WorldWideView Rust data-source package for `arcgis.c3d415097ee1.l22`.
 

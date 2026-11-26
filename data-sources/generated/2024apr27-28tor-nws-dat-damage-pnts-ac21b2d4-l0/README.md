@@ -1,4 +1,4 @@
-# 2024Apr27_28tor: nws_dat_damage_pnts
+# nws dat damage pnts
 
 WorldWideView Rust data-source package for `arcgis.ac21b2d4d009.l0`.
 

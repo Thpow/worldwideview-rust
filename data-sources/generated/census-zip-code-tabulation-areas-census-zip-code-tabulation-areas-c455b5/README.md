@@ -1,4 +1,4 @@
-# Census ZIP Code Tabulation Areas: Census_ZIP_Code_Tabulation_Areas
+# Census ZIP Code Tabulation Areas
 
 WorldWideView Rust data-source package for `arcgis.c455b5fdb90f.l0`.
 

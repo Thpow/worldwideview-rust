@@ -1,4 +1,4 @@
-# Gun Offenders Registry 2015 to March 2024: Gun Offenders Registry
+# Gun Offenders Registry
 
 WorldWideView Rust data-source package for `arcgis.8cb254205085.l0`.
 

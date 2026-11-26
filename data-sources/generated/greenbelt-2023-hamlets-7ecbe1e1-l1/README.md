@@ -1,4 +1,4 @@
-# Greenbelt_2023: Hamlets
+# Greenbelt 2023 — Hamlets
 
 WorldWideView Rust data-source package for `arcgis.7ecbe1e14e67.l1`.
 

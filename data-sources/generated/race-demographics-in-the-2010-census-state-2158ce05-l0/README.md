@@ -1,4 +1,4 @@
-# Race Demographics in the 2010 Census: State
+# Race Demographics in the 2010 Census — State
 
 WorldWideView Rust data-source package for `arcgis.2158ce05955d.l0`.
 

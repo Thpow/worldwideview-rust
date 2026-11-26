@@ -1,4 +1,4 @@
-# ACTGOV Connectivity Habitat Patches: ACT Connectivity Habitat Patches
+# ACTGOV Connectivity Habitat Patches — ACT Connectivity Habitat Patches
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

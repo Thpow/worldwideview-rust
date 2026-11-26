@@ -1,4 +1,4 @@
-# NOAA Marine Protected Areas Inventory (v2020) : MPAI2020_GCS
+# NOAA Marine Protected Areas Inventory ( ) — Mpai2020 GCS
 
 WorldWideView Rust data-source package for `arcgis.ac6ce941087a.l0`.
 

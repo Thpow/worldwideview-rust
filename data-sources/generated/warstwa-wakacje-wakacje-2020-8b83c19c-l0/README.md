@@ -1,4 +1,4 @@
-# Warstwa Wakacje: Wakacje 2020
+# Warstwa Wakacje — Wakacje 2020
 
 WorldWideView Rust data-source package for `arcgis.8b83c19c5ef5.l0`.
 

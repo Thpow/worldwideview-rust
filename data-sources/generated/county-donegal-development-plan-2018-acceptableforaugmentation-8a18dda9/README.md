@@ -1,4 +1,4 @@
-# County Donegal Development Plan 2018: AcceptableForAugmentation
+# County Donegal Development Plan 2018 — Acceptable For Augmentation
 
 WorldWideView Rust data-source package for `arcgis.8a18dda94597.l0`.
 

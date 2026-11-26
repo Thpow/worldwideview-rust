@@ -1,4 +1,4 @@
-# Sewage discharges in Wales: Treated sewage discharges
+# Sewage discharges in Wales — Treated sewage discharges
 
 WorldWideView Rust data-source package for `arcgis.61ea135c6334.l0`.
 

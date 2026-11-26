@@ -1,4 +1,4 @@
-# RECENT_COVID19_Cases_by_ZIP_Total_Pop: COVID19_Cases_by_Zip_Code_Total_Population2
+# Recent COVID19 Cases by ZIP Total Pop — COVID19 Cases by Zip Code Total Population2
 
 WorldWideView Rust data-source package for `arcgis.df2925dcd91b.l0`.
 

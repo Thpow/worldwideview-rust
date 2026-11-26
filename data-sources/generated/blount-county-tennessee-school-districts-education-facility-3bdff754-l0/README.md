@@ -1,4 +1,4 @@
-# Blount County Tennessee School Districts: Education Facility
+# Blount County Tennessee School Districts — Education Facility
 
 WorldWideView Rust data-source package for `arcgis.3bdff754a309.l0`.
 

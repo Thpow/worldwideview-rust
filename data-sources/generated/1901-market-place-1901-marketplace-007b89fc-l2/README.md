@@ -1,4 +1,4 @@
-# 1901 Market Place: 1901_Marketplace
+# 1901 Market Place
 
 WorldWideView Rust data-source package for `arcgis.007b89fc3e7e.l2`.
 

@@ -1,4 +1,4 @@
-# NEW LP 2021 _ 2041 Layers: Local Geological Sites
+# Local Geological Sites
 
 WorldWideView Rust data-source package for `arcgis.215c111b1511.l0`.
 

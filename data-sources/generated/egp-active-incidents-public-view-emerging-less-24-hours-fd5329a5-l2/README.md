@@ -1,4 +1,4 @@
-# EGP_Active_Incidents_Public view: Emerging_Less_24_Hours
+# EGP Active Incidents Public view — Emerging Less 24 Hours
 
 WorldWideView Rust data-source package for `arcgis.fd5329a5e922.l2`.
 

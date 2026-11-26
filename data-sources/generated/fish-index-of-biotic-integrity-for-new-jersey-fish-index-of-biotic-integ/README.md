@@ -1,4 +1,4 @@
-# Fish Index of Biotic Integrity for New Jersey: Fish Index of Biotic Integrity
+# Fish Index of Biotic Integrity for New Jersey — Fish Index of Biotic Integrity
 
 WorldWideView Rust data-source package for `arcgis.a23e47280431.l103`.
 

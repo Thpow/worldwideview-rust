@@ -1,4 +1,4 @@
-# 3 NM State Waters Boundary: ATL_SLA
+# 3 NM State Waters Boundary — ATL SLA
 
 WorldWideView Rust data-source package for `arcgis.57cb30edef3b.l0`.
 

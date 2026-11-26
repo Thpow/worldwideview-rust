@@ -1,4 +1,4 @@
-# Big Game Hunting District Restricted Areas (2026 and 2027 Seasons): Big Game Hunting District Restricted Areas (2026 and
+# Big Game Hunting District Restricted Areas (2026 and
 
 WorldWideView Rust data-source package for `arcgis.1825a4b1b066.l0`.
 

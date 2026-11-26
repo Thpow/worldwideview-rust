@@ -1,4 +1,4 @@
-# Evacuation Areas: Evac_Area_20191026_2030
+# Evacuation Areas
 
 WorldWideView Rust data-source package for `arcgis.2de5f288e5da.l0`.
 

@@ -1,4 +1,4 @@
-# _1224120_ExplodedUtilities_20250106: ACS Prepass
+# ACS Prepass
 
 WorldWideView Rust data-source package for `arcgis.996eb289b47e.l0`.
 

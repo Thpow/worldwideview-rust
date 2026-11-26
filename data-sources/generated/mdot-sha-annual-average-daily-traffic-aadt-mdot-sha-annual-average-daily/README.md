@@ -1,4 +1,4 @@
-# MDOT SHA Annual Average Daily Traffic (AADT): MDOT SHA Annual Average Daily Traffic (AADT) Locations
+# MDOT SHA Annual Average Daily Traffic (AADT) — MDOT SHA Annual Average Daily Traffic (AADT)
 
 WorldWideView Rust data-source package for `arcgis.77010abe7558.l0`.
 

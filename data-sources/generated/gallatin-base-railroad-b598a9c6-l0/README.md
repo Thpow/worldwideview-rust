@@ -1,4 +1,4 @@
-# Gallatin Base: Railroad
+# Gallatin Base — Railroad
 
 WorldWideView Rust data-source package for `arcgis.b598a9c6a17c.l0`.
 

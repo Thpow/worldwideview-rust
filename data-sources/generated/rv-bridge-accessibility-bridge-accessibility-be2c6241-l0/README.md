@@ -1,4 +1,4 @@
-# RV - Bridge Accessibility: Bridge Accessibility
+# RV - Bridge Accessibility
 
 WorldWideView Rust data-source package for `arcgis.be2c624114d1.l0`.
 

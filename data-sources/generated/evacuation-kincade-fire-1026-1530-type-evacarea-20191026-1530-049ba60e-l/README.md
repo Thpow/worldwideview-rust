@@ -1,4 +1,4 @@
-# Evacuation_Kincade_fire_1026_1530_Type: EvacArea_20191026_1530
+# Evacuation Kincade fire 1026 1530 Type — EvacArea 20191026 1530
 
 WorldWideView Rust data-source package for `arcgis.049ba60e087a.l0`.
 

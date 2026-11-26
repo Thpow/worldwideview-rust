@@ -1,4 +1,4 @@
-# Road Weather Information System (RWIS) - Surface Data: Surface Data
+# Road Weather Information System (RWIS) - Surface Data
 
 WorldWideView Rust data-source package for `arcgis.f9b238416264.l0`.
 

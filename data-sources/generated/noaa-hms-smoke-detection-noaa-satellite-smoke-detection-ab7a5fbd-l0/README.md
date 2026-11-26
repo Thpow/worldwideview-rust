@@ -1,4 +1,4 @@
-# NOAA HMS Smoke Detection: NOAA_Satellite_Smoke_Detection
+# NOAA HMS Smoke Detection — NOAA Satellite Smoke Detection
 
 WorldWideView Rust data-source package for `arcgis.ab7a5fbd76e3.l0`.
 

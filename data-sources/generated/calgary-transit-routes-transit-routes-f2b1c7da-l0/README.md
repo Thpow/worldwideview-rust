@@ -1,4 +1,4 @@
-# Calgary Transit Routes: TRANSIT_ROUTES
+# Calgary Transit Routes
 
 WorldWideView Rust data-source package for `arcgis.f2b1c7dab9c9.l0`.
 

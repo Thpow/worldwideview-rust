@@ -1,4 +1,4 @@
-# ACTGOV TRANSPORT PEDESTRIAN POLY: ACTGOV TRANSPORT PEDESTRIAN POLY
+# ACTGOV Transport Pedestrian POLY
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

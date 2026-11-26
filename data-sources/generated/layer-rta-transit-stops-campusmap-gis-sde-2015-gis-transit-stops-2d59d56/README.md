@@ -1,4 +1,4 @@
-# Layer - RTA_Transit_Stops_CampusMap: gis_sde_2015.GIS.Transit_Stops
+# Layer - RTA Transit Stops CampusMap — gis 2015.GIS.Transit Stops
 
 WorldWideView Rust data-source package for `arcgis.2d59d56cca62.l0`.
 

@@ -1,4 +1,4 @@
-# King County Lake Monitoring Buoys: Lake Buoys for Meteorological Monitoring
+# King County Lake Monitoring Buoys — Lake Buoys for Meteorological Monitoring
 
 WorldWideView Rust data-source package for `arcgis.0d32d0c5c3f3.l0`.
 

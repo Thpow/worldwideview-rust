@@ -1,4 +1,4 @@
-# Merced_County_COVID_19_Case_Data_Bndy: Merced_County_COVID_19_Case_Data_Bndy
+# Merced County COVID 19 Case Data Bndy
 
 WorldWideView Rust data-source package for `arcgis.10a2d43a8bb5.l0`.
 

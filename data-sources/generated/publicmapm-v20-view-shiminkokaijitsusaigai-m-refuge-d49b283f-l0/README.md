@@ -1,4 +1,4 @@
-# PublicMapM_v20_View_ShiminKokaiJitsusaigai: M_Refuge
+# PublicMapM View Shimin Kokai Jitsusaigai — M Refuge (3440f4)
 
 WorldWideView Rust data-source package for `arcgis.d49b283f0316.l0`.
 

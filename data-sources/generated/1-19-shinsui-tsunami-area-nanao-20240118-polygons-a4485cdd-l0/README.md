@@ -1,4 +1,4 @@
-# 浸水域 空中写真判読による津波浸水域推定 [七尾] (国土地理院, 1/19更新): shinsui_tsunami_area_nanao_20240118_polygons
+# 浸水域 空中写真判読による津波浸水域推定 [七尾] (国土地理院, 1/19更新)
 
 WorldWideView Rust data-source package for `arcgis.a4485cdd26bc.l0`.
 

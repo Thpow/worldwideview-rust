@@ -1,4 +1,4 @@
-# ACS Health Insurance Coverage Variables - Boundaries: State
+# ACS Health Insurance Coverage Variables - Boundaries — State
 
 WorldWideView Rust data-source package for `arcgis.a1574f4bb84f.l0`.
 

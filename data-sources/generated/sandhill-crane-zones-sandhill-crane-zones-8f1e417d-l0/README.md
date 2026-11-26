@@ -1,4 +1,4 @@
-# Sandhill Crane Zones: Sandhill_Crane_Zones
+# Sandhill Crane Zones
 
 WorldWideView Rust data-source package for `arcgis.8f1e417d9f58.l0`.
 

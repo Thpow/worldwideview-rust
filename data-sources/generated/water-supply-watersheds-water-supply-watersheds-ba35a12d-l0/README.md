@@ -1,4 +1,4 @@
-# Water Supply Watersheds: Water Supply Watersheds
+# Water Supply Watersheds
 
 WorldWideView Rust data-source package for `arcgis.ba35a12d5b64.l0`.
 

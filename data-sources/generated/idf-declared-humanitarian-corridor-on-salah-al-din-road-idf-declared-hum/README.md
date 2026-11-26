@@ -1,4 +1,4 @@
-# IDF_Declared Humanitarian Corridor on Salah al Din Road: IDF-Declared Humanitarian Corridor on Salah al Din Road
+# IDF Declared Humanitarian Corridor on Salah al Din Road
 
 WorldWideView Rust data-source package for `arcgis.7d03b67908ec.l0`.
 

@@ -1,4 +1,4 @@
-# PublicAccess: Public Access
+# Public Access
 
 WorldWideView Rust data-source package for `arcgis.c119476243ec.l0`.
 

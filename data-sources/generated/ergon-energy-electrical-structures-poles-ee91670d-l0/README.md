@@ -1,4 +1,4 @@
-# Ergon Energy Electrical Structures: Poles
+# Ergon Energy Electrical Structures — Poles
 
 WorldWideView Rust data-source package for `arcgis.ee91670ddcc0.l0`.
 

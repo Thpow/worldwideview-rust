@@ -1,4 +1,4 @@
-# Map Update Round 2: Border Town No 3
+# Map Update Round 2 — Border Town No 3
 
 WorldWideView Rust data-source package for `arcgis.11dcb26a12da.l0`.
 

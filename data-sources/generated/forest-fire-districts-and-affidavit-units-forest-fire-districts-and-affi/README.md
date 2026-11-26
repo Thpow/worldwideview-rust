@@ -1,4 +1,4 @@
-# Forest Fire Districts and Affidavit Units: Forest Fire Districts and Affidavit Units
+# Forest Fire Districts and Affidavit Units
 
 WorldWideView Rust data-source package for `arcgis.0fcb8ecfc889.l0`.
 

@@ -1,4 +1,4 @@
-# Metra Stations 2017: MetraStations_2017
+# Metra Stations 2017
 
 WorldWideView Rust data-source package for `arcgis.da600e831c3a.l0`.
 

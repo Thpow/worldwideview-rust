@@ -1,4 +1,4 @@
-# USA Drought Intensity 2000 - Present: US_Drought
+# USA Drought Intensity 2000 - Present — US Drought
 
 WorldWideView Rust data-source package for `arcgis.9731f9062afd.l2`.
 

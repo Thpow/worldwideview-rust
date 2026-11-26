@@ -1,4 +1,4 @@
-# RESTRICT_20220718_USFS_FishlakeNF: FireRestrictions_ownership
+# Fire Restrictions ownership
 
 WorldWideView Rust data-source package for `arcgis.c66f0c67535f.l36`.
 

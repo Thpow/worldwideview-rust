@@ -1,4 +1,4 @@
-# BID_ContactInfo: BID_ContactInfo
+# BID ContactInfo
 
 WorldWideView Rust data-source package for `arcgis.1c414c4c927a.l0`.
 

@@ -1,4 +1,4 @@
-# InspectionTravailNOR: sites
+# Inspection Travail NOR — sites
 
 WorldWideView Rust data-source package for `arcgis.231dc30d1ec7.l3`.
 

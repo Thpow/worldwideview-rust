@@ -1,4 +1,4 @@
-# Resources_dashboard: Distribution Sites
+# Resources dashboard — Distribution Sites
 
 WorldWideView Rust data-source package for `arcgis.a5906fd6b2c5.l0`.
 

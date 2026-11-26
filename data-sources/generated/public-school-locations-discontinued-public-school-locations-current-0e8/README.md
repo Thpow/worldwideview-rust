@@ -1,4 +1,4 @@
-# Public School Locations - DISCONTINUED: Public School Locations - Current
+# Public School Locations - Discontinued — Public School Locations - Current
 
 WorldWideView Rust data-source package for `arcgis.0e8df2dcbbc5.l0`.
 

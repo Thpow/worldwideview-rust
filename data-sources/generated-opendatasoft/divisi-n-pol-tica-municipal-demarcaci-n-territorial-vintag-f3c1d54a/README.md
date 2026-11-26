@@ -1,4 +1,4 @@
-# División política municipal/Demarcación territorial - Vintage/Millésimé - Mexico 
+# División política municipal/Demarcación territorial - Vintage/Millésimé - Mexico
 
 WorldWideView data-source package generated from an OpenDataSoft portal.
 

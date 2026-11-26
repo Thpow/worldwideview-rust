@@ -1,4 +1,4 @@
-# I45_v11: Hardy Extension
+# I45 — Hardy Extension
 
 WorldWideView Rust data-source package for `arcgis.018cbfaa301b.l0`.
 

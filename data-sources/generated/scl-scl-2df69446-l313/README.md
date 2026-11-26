@@ -1,4 +1,4 @@
-# SCL: SCL
+# SCL
 
 WorldWideView Rust data-source package for `arcgis.2df694468950.l313`.
 

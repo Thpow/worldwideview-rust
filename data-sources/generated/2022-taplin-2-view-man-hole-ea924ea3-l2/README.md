@@ -1,4 +1,4 @@
-# 2022_Taplin_2_view: Man Hole
+# 2022 Taplin 2 view — Man Hole
 
 WorldWideView Rust data-source package for `arcgis.ea924ea34b4a.l2`.
 

@@ -1,4 +1,4 @@
-# Hospitalizados: Hospitalizados
+# Hospitalizados
 
 WorldWideView Rust data-source package for `arcgis.e2b570e6a079.l0`.
 

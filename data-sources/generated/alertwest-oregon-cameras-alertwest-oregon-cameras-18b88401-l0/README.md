@@ -1,4 +1,4 @@
-# AlertWest Oregon Cameras: AlertWest_Oregon_Cameras
+# AlertWest Oregon Cameras
 
 WorldWideView Rust data-source package for `arcgis.18b884017d1b.l0`.
 

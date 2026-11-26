@@ -1,4 +1,4 @@
-# MarionMS_Service: LandmarkSymbols
+# MarionMS Service — Landmark Symbols
 
 WorldWideView Rust data-source package for `arcgis.9b506af2179d.l0`.
 

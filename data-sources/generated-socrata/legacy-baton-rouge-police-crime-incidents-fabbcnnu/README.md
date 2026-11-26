@@ -1,4 +1,4 @@
-# Legacy Baton Rouge Police Crime Incidents
+# Baton Rouge Police Crime Incidents (data.brla.gov)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

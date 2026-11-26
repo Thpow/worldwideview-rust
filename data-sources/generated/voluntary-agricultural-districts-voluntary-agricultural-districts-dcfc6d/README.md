@@ -1,4 +1,4 @@
-# Voluntary Agricultural Districts: Voluntary Agricultural Districts
+# Voluntary Agricultural Districts
 
 WorldWideView Rust data-source package for `arcgis.dcfc6d11544c.l0`.
 

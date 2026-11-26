@@ -1,4 +1,4 @@
-# Resource Protection Areas RPA: RPA
+# Resource Protection Areas RPA
 
 WorldWideView Rust data-source package for `arcgis.ee56fb4d74a7.l0`.
 

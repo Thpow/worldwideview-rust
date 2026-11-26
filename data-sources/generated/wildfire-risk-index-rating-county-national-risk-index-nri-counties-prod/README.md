@@ -1,4 +1,4 @@
-# Wildfire Risk Index Rating, County, National Risk Index: NRI_Counties_Prod
+# Wildfire Risk Index Rating, County, National Risk Index — NRI Counties Prod
 
 WorldWideView Rust data-source package for `arcgis.e44d04fd9d03.l0`.
 

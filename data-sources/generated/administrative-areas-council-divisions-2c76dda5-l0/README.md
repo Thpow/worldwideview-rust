@@ -1,4 +1,4 @@
-# Administrative Areas: Council Divisions
+# Administrative Areas — Council Divisions
 
 WorldWideView Rust data-source package for `arcgis.2c76dda5670a.l0`.
 

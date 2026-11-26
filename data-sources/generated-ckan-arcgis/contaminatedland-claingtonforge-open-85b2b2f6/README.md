@@ -1,4 +1,4 @@
-# ContaminatedLand_ClaingtonForge_Open: Contaminated Land Clarington Forge
+# Contaminated Land Claington Forge Open — Contaminated Land Clarington Forge
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

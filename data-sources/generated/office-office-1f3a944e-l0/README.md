@@ -1,4 +1,4 @@
-# Office: Office
+# Office
 
 WorldWideView Rust data-source package for `arcgis.1f3a944e4110.l0`.
 

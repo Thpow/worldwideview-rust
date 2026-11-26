@@ -1,4 +1,4 @@
-# Middle_School_Attendance_Boundary: Middle_School_Attendance_Boundary
+# Middle School Attendance Boundary
 
 WorldWideView Rust data-source package for `arcgis.22aaa59425e9.l0`.
 

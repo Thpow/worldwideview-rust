@@ -1,4 +1,4 @@
-# 2022 General Aquatic Life Use Unit Assessment for New Jersey: 2022 General Aquatic Life Use Unit Assessment
+# 2022 General Aquatic Life Use Unit Assessment for New Jersey — 2022 General Aquatic Life Use
 
 WorldWideView Rust data-source package for `arcgis.5cf33bebbc9b.l72`.
 

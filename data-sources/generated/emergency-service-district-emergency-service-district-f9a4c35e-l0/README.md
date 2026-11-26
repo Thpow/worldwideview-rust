@@ -1,4 +1,4 @@
-# Emergency Service District: Emergency_Service_District
+# Emergency Service District
 
 WorldWideView Rust data-source package for `arcgis.f9a4c35ed7f8.l0`.
 

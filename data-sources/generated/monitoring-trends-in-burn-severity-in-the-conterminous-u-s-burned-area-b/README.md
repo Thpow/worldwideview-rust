@@ -1,4 +1,4 @@
-# Monitoring Trends in Burn Severity in the Conterminous U.S.: Burned Area Boundaries (All Years)
+# Monitoring Trends in Burn Severity in the Conterminous U.S. — Burned Area Boundaries (All Years)
 
 WorldWideView Rust data-source package for `arcgis.d81cf377558c.l0`.
 

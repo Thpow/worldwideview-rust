@@ -1,4 +1,4 @@
-# City of Albany Building Permits Issued:  2009-2013
+# City of Albany Building Permits Issued
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

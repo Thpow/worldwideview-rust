@@ -1,4 +1,4 @@
-# Title V Emissions Inventory: Beginning 2010
+# Title V Emissions Inventory — Beginning 2010
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

@@ -1,4 +1,4 @@
-# IRAN: Israeli Operations in Iran in 2024
+# IRAN — Israeli Operations in Iran in 2024
 
 WorldWideView Rust data-source package for `arcgis.12e297a0778a.l0`.
 

@@ -1,4 +1,4 @@
-# Consented Discharges - Sewage - Final/treated effluent (England): Consented Discharges to Controlled Waters
+# Consented Discharges - Sewage - Final/treated effluent (England) — Consented Discharges to
 
 WorldWideView Rust data-source package for `arcgis.5780673804f1.l0`.
 

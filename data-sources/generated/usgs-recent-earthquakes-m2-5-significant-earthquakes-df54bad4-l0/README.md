@@ -1,4 +1,4 @@
-# USGS Recent Earthquakes (M2.5): Significant Earthquakes
+# USGS Recent Earthquakes (M2.5) — Significant Earthquakes
 
 WorldWideView Rust data-source package for `arcgis.df54bad4a4d8.l0`.
 

@@ -1,4 +1,4 @@
-# Historic Districts: Historic Districts
+# Historic Districts
 
 WorldWideView Rust data-source package for `arcgis.053d7c86c88c.l0`.
 

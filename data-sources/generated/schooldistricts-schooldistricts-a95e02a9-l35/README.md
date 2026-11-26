@@ -1,4 +1,4 @@
-# SchoolDistricts: SchoolDistricts
+# School Districts (jparthemore logancounty)
 
 WorldWideView Rust data-source package for `arcgis.a95e02a9a306.l35`.
 

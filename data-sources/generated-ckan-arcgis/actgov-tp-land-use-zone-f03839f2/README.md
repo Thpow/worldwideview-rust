@@ -1,4 +1,4 @@
-# ACTGOV TP LAND USE ZONE: Territory Plan Land Use Zones
+# ACTGOV TP LAND USE ZONE — Territory Plan Land Use Zones
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

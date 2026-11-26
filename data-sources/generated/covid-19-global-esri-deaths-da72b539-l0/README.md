@@ -1,4 +1,4 @@
-# COVID-19 Global (Esri): Deaths
+# COVID-19 Global (Esri) — Deaths
 
 WorldWideView Rust data-source package for `arcgis.da72b539360a.l0`.
 

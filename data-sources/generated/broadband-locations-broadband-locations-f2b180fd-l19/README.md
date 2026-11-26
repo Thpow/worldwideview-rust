@@ -1,4 +1,4 @@
-# Broadband Locations: Broadband Locations
+# Broadband Locations
 
 WorldWideView Rust data-source package for `arcgis.f2b180fde834.l19`.
 

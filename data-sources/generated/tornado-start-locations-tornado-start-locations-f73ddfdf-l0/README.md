@@ -1,4 +1,4 @@
-# Tornado Start Locations: Tornado_Start_Locations
+# Tornado Start Locations
 
 WorldWideView Rust data-source package for `arcgis.f73ddfdfe825.l0`.
 

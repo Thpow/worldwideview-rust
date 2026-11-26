@@ -1,4 +1,4 @@
-# County Health Rankings 2022: Country
+# County Health Rankings 2022 — Country
 
 WorldWideView Rust data-source package for `arcgis.3a684a0851e7.l0`.
 

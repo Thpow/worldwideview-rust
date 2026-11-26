@@ -1,4 +1,4 @@
-# Hydrologic Conditions 2013: Stream or lake gage data
+# Hydrologic Conditions 2013 — Stream or lake gage data
 
 WorldWideView Rust data-source package for `arcgis.78b739834426.l2`.
 

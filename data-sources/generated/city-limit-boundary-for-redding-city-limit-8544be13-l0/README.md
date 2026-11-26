@@ -1,4 +1,4 @@
-# City Limit Boundary for Redding: City Limit
+# City Limit Boundary for Redding — City Limit
 
 WorldWideView Rust data-source package for `arcgis.8544be13e962.l0`.
 

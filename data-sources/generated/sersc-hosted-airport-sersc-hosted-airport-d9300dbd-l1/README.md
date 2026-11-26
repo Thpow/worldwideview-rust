@@ -1,4 +1,4 @@
-# SERSC_hosted_airport: SERSC_hosted_airport
+# SERSC hosted airport
 
 WorldWideView Rust data-source package for `arcgis.d9300dbd3125.l1`.
 

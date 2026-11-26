@@ -1,4 +1,4 @@
-# Palisades and Eaton Dissolved Fire Perimeters (2025): Eaton_Perimeter_20250121
+# Palisades and Eaton Dissolved Fire Perimeters (2025)
 
 WorldWideView Rust data-source package for `arcgis.ad51845ea5fb.l0`.
 

@@ -1,4 +1,4 @@
-# Hospitality Service Venues: Points Of Interest (POI)
+# Hospitality Service Venues — Points Of Interest (POI)
 
 WorldWideView Rust data-source package for `arcgis.7918213d0b80.l1`.
 

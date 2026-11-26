@@ -1,4 +1,4 @@
-# Georgia DPH PUBLIC Vaccination Dashboard V5_VIEW: VAX_SHIPMENT
+# Georgia DPH Public Vaccination Dashboard VIEW — VAX Shipment
 
 WorldWideView Rust data-source package for `arcgis.efbb819cf5c4.l0`.
 

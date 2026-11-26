@@ -1,4 +1,4 @@
-# GIS_School: GIS_LOCAL.DBO.School
+# GIS School
 
 WorldWideView Rust data-source package for `arcgis.fc7c0f6990fe.l0`.
 

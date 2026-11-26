@@ -1,4 +1,4 @@
-# WeGo Transit Stops and Routes: Stops
+# WeGo Transit Stops and Routes — Stops
 
 WorldWideView Rust data-source package for `arcgis.34748a9173c8.l0`.
 

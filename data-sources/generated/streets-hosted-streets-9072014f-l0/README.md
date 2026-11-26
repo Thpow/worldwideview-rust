@@ -1,4 +1,4 @@
-# Streets_Hosted: Streets
+# Streets Hosted — Streets
 
 WorldWideView Rust data-source package for `arcgis.9072014f7406.l0`.
 

@@ -1,4 +1,4 @@
-# New Zealand Index of Deprivation 2023: Statistical Area 1 (SA1)
+# New Zealand Index of Deprivation 2023 — Statistical Area 1 (SA1)
 
 WorldWideView Rust data-source package for `arcgis.d0caefba5f8f.l0`.
 

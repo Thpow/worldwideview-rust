@@ -1,4 +1,4 @@
-# Streetlights_: Streetlights
+# Streetlights
 
 WorldWideView Rust data-source package for `arcgis.63a100a18f97.l1`.
 

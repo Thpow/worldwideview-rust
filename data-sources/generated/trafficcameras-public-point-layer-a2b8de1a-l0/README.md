@@ -1,4 +1,4 @@
-# TrafficCameras_Public: Point layer
+# Traffic Cameras Public — Point layer
 
 WorldWideView Rust data-source package for `arcgis.a2b8de1a3675.l0`.
 

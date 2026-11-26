@@ -1,4 +1,4 @@
-# Salluit _CEN_data: Stations de suivi
+# Salluit CEN data — Stations de suivi
 
 WorldWideView Rust data-source package for `arcgis.239a11f54197.l0`.
 

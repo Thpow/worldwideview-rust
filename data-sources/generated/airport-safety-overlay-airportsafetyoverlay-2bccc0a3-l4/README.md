@@ -1,4 +1,4 @@
-# Airport Safety Overlay: AirportSafetyOverlay
+# Airport Safety Overlay
 
 WorldWideView Rust data-source package for `arcgis.2bccc0a39f01.l4`.
 

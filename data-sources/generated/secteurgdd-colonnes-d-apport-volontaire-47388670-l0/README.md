@@ -1,4 +1,4 @@
-# SecteurGDD: Colonnes d'apport volontaire
+# SecteurGDD — Colonnes d'apport volontaire
 
 WorldWideView Rust data-source package for `arcgis.473886705b98.l0`.
 

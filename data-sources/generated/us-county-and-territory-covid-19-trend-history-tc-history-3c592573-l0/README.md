@@ -1,4 +1,4 @@
-# US County and Territory COVID-19 Trend History: TC_History
+# US County and Territory COVID-19 Trend History — TC History
 
 WorldWideView Rust data-source package for `arcgis.3c5925734a9f.l0`.
 

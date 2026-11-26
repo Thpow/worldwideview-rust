@@ -1,4 +1,4 @@
-# Mammals Remnant Patches: Mammals Remnant Patches
+# Mammals Remnant Patches
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

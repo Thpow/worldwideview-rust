@@ -1,4 +1,4 @@
-# Maine Healthy Beaches: MHB_BMA
+# Maine Healthy Beaches — MHB BMA
 
 WorldWideView Rust data-source package for `arcgis.d0b9ed976369.l2`.
 

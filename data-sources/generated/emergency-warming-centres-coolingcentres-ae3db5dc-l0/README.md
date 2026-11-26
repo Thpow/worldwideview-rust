@@ -1,4 +1,4 @@
-# Emergency Warming Centres: CoolingCentres
+# Emergency Warming Centres — Cooling Centres
 
 WorldWideView Rust data-source package for `arcgis.ae3db5dc085a.l0`.
 

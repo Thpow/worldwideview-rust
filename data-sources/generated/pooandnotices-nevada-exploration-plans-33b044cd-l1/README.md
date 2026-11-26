@@ -1,4 +1,4 @@
-# POOAndNotices: Nevada Exploration Plans
+# POO And Notices — Nevada Exploration Plans
 
 WorldWideView Rust data-source package for `arcgis.33b044cd6a3d.l1`.
 

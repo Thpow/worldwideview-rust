@@ -1,4 +1,4 @@
-# HS2 Route Detailed: HS2 line (Phase One)
+# HS2 Route Detailed — HS2 line (Phase One)
 
 WorldWideView Rust data-source package for `arcgis.b2441e1c41ab.l0`.
 

@@ -1,4 +1,4 @@
-# Folly Beach Groins: Folly_Beach_Groins_20180309
+# Folly Beach Groins
 
 WorldWideView Rust data-source package for `arcgis.c6d63b7966c3.l0`.
 

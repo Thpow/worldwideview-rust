@@ -1,4 +1,4 @@
-# School Profiles_WFL1: Schools
+# School Profiles — Schools
 
 WorldWideView Rust data-source package for `arcgis.d0d376462e2a.l1`.
 

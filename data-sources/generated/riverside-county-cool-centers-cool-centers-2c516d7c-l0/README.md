@@ -1,4 +1,4 @@
-# Riverside County Cool Centers: Cool Centers
+# Riverside County Cool Centers
 
 WorldWideView Rust data-source package for `arcgis.2c516d7cba33.l0`.
 

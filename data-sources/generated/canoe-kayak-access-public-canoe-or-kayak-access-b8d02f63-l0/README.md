@@ -1,4 +1,4 @@
-# Canoe/Kayak Access Public: Canoe or Kayak Access
+# Canoe/Kayak Access Public — Canoe or Kayak Access
 
 WorldWideView Rust data-source package for `arcgis.b8d02f63965a.l0`.
 

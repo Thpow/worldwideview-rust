@@ -1,4 +1,4 @@
-# WardProfiles2016: Ward15Map
+# Ward Profiles2016 — Ward15Map
 
 WorldWideView Rust data-source package for `arcgis.1e148957383c.l0`.
 

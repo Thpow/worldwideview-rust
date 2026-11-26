@@ -1,4 +1,4 @@
-# COMMON_FEATURE_SERVICE: Weather Stations
+# Common Feature Service — Weather Stations
 
 WorldWideView Rust data-source package for `arcgis.2fb14903c5f0.l0`.
 

@@ -1,4 +1,4 @@
-# GIM 1 Irish Geological Heritage Sites: GIM 1  Irish Geological Heritage Sites
+# GIM 1 Irish Geological Heritage Sites
 
 WorldWideView Rust data-source package for `arcgis.5065a39aa31b.l0`.
 

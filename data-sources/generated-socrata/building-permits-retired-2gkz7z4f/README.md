@@ -1,4 +1,4 @@
-# Building Permits (RETIRED)
+# Building Permits (Retired)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

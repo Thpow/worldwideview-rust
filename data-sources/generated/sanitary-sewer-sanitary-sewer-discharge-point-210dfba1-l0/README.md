@@ -1,4 +1,4 @@
-# Sanitary Sewer: Sanitary Sewer Discharge Point
+# Sanitary Sewer — Sanitary Sewer Discharge Point
 
 WorldWideView Rust data-source package for `arcgis.210dfba146f6.l0`.
 

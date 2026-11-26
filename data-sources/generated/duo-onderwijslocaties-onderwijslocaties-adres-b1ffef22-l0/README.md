@@ -1,4 +1,4 @@
-# DUO Onderwijslocaties: Onderwijslocaties_adres
+# DUO Onderwijslocaties — Onderwijslocaties adres
 
 WorldWideView Rust data-source package for `arcgis.b1ffef22b3d8.l0`.
 

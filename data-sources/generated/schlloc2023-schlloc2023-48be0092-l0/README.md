@@ -1,4 +1,4 @@
-# SchlLoc2023: SchlLoc2023
+# SchlLoc2023
 
 WorldWideView Rust data-source package for `arcgis.48be0092b744.l0`.
 

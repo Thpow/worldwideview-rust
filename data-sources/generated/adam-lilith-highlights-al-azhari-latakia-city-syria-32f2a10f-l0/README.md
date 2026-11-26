@@ -1,4 +1,4 @@
-# Adam_Lilith_Highlights: Al_Azhari__Latakia_City__Syria
+# Adam Lilith Highlights — Al Azhari Latakia City Syria
 
 WorldWideView Rust data-source package for `arcgis.32f2a10f59e2.l0`.
 

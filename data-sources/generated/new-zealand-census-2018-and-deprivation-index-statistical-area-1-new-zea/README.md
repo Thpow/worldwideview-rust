@@ -1,4 +1,4 @@
-# New Zealand Census 2018 and deprivation index Statistical Area 1: New Zealand Census 2018 and deprivation index Statisti
+# New Zealand Census 2018 and deprivation index Statistical Area 1 — New Zealand Census 2018 and
 
 WorldWideView Rust data-source package for `arcgis.a357b7fb650d.l0`.
 

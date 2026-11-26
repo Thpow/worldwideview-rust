@@ -1,4 +1,4 @@
-# Adopted Policies Map_WFL1: TC1 - Retail Hierarchy for Lancaster District
+# Adopted Policies Map — TC1 - Retail Hierarchy for Lancaster District
 
 WorldWideView Rust data-source package for `arcgis.e85b1c656325.l1`.
 

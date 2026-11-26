@@ -1,4 +1,4 @@
-# ACTGOV Vegetation Map 2023: ACT Vegetation Map 2023
+# ACTGOV Vegetation Map 2023 — ACT Vegetation Map 2023
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

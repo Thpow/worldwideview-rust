@@ -1,4 +1,4 @@
-# LINZ NZ River Name Polygons - Pilot: LINZ NZ River Name Polygons - Pilot
+# LINZ NZ River Name Polygons - Pilot
 
 WorldWideView Rust data-source package for `arcgis.23752bcc628c.l0`.
 

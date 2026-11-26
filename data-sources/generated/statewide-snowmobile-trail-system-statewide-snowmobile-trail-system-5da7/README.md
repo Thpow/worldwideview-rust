@@ -1,4 +1,4 @@
-# Statewide Snowmobile Trail System: Statewide_Snowmobile_Trail_System
+# Statewide Snowmobile Trail System
 
 WorldWideView Rust data-source package for `arcgis.5da707ca1402.l0`.
 

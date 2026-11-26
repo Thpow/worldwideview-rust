@@ -1,4 +1,4 @@
-# Sea Level Rise Risk Area: Sea Level Rise Risk Area
+# Sea Level Rise Risk Area
 
 WorldWideView Rust data-source package for `arcgis.da6bd3502199.l0`.
 

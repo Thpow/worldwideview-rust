@@ -1,4 +1,4 @@
-# Seattle Police Department Precinct & MCPP Boundaries: MCPP
+# Seattle Police Department Precinct & MCPP Boundaries — MCPP
 
 WorldWideView Rust data-source package for `arcgis.60fc4fd0836c.l0`.
 

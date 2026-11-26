@@ -1,4 +1,4 @@
-# SAD_Shoreline_Management_Web_Viewer: Shoreline Use Permits
+# SAD Shoreline Management Web Viewer — Shoreline Use Permits
 
 WorldWideView Rust data-source package for `arcgis.1859bf9ef817.l0`.
 

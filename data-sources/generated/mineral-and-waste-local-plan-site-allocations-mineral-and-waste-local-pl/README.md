@@ -1,4 +1,4 @@
-# Mineral and Waste Local Plan Site Allocations: Mineral and Waste Local Plan Site Allocations
+# Mineral and Waste Local Plan Site Allocations
 
 WorldWideView Rust data-source package for `arcgis.6f12bb18e7b6.l0`.
 

@@ -1,4 +1,4 @@
-# ScenicViews Public: Scenic Views
+# ScenicViews Public — Scenic Views
 
 WorldWideView Rust data-source package for `arcgis.8255d9db7d01.l0`.
 

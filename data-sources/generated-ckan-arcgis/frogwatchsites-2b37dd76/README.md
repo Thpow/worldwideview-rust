@@ -1,4 +1,4 @@
-# FrogWatchSites: FrogWatchSites
+# Frog Watch Sites
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

@@ -1,4 +1,4 @@
-# E-Rate Request for Discount on Services: Basic Information (FCC Form 471 and Related Information)
+# E-Rate Request for Discount on Services — Basic Information (FCC Form 471 and Related
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

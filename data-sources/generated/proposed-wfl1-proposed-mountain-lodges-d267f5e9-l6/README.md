@@ -1,4 +1,4 @@
-# Proposed_WFL1: Proposed Mountain Lodges
+# Proposed — Proposed Mountain Lodges
 
 WorldWideView Rust data-source package for `arcgis.d267f5e98afa.l6`.
 

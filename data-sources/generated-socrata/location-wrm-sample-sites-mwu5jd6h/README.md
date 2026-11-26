@@ -1,4 +1,4 @@
-# LOCATION.WRM_sample_sites
+# Location.WRM sample sites
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

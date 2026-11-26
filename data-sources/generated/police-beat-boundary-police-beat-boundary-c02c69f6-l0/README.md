@@ -1,4 +1,4 @@
-# Police Beat Boundary: Police_Beat_Boundary
+# Police Beat Boundary
 
 WorldWideView Rust data-source package for `arcgis.c02c69f62952.l0`.
 

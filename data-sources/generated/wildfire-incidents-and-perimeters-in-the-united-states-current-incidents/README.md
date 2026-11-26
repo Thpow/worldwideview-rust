@@ -1,4 +1,4 @@
-# Wildfire Incidents and Perimeters in the United States: Current_Incidents
+# Wildfire Incidents and Perimeters in the United States — Current Incidents
 
 WorldWideView Rust data-source package for `arcgis.7e5bd1bf0546.l0`.
 

@@ -1,4 +1,4 @@
-# Sewer Valves: Sewer Valves
+# Sewer Valves
 
 WorldWideView Rust data-source package for `arcgis.84c9c3dbb388.l0`.
 

@@ -1,4 +1,4 @@
-# Hazards (HCCDA) - Public: Hazards
+# Hazards (HCCDA) - Public — Hazards
 
 WorldWideView Rust data-source package for `arcgis.2ce477466ed2.l0`.
 

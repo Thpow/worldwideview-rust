@@ -1,4 +1,4 @@
-# CC Snowmobile Trails: Snowmobile_Trails
+# CC Snowmobile Trails
 
 WorldWideView Rust data-source package for `arcgis.7ed840d08d7f.l0`.
 

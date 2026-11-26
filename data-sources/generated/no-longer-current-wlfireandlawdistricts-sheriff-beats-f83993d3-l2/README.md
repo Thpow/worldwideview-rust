@@ -1,4 +1,4 @@
-# *NO LONGER CURRENT* WLFireAndLawDistricts: Sheriff Beats
+# *NO Longer Current* WL Fire And Law Districts — Sheriff Beats
 
 WorldWideView Rust data-source package for `arcgis.f83993d3a559.l2`.
 

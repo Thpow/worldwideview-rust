@@ -1,4 +1,4 @@
-# VEC: VEC Stations
+# VEC — VEC Stations
 
 WorldWideView Rust data-source package for `arcgis.f9998d86314f.l0`.
 

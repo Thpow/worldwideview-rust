@@ -1,4 +1,4 @@
-# Section 38: Section 38
+# Section 38
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

@@ -1,4 +1,4 @@
-# Active Wildfires in Canada: Active_Fires_Csv
+# Active Wildfires in Canada — Active Fires Csv
 
 WorldWideView Rust data-source package for `arcgis.21638fcd54d1.l0`.
 

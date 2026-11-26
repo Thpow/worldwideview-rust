@@ -1,4 +1,4 @@
-# MDOT SHA Project Portal (Completed Current Year): MDOT SHA Projects
+# MDOT SHA Project Portal (Completed Current Year) — MDOT SHA Projects
 
 WorldWideView Rust data-source package for `arcgis.d5d1f9b8e143.l0`.
 

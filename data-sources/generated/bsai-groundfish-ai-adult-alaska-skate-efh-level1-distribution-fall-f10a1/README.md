@@ -1,4 +1,4 @@
-# BSAI_Groundfish: AI_adult_Alaska_skate_efh_level1_distribution_fall
+# BSAI Groundfish — AI adult Alaska skate efh level1 distribution fall
 
 WorldWideView Rust data-source package for `arcgis.f10a1ad97d7a.l0`.
 

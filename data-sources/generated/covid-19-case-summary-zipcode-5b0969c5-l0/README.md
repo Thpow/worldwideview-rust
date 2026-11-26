@@ -1,4 +1,4 @@
-# COVID-19 Case Summary: ZipCode
+# COVID-19 Case Summary — ZipCode
 
 WorldWideView Rust data-source package for `arcgis.5b0969c5d64a.l0`.
 

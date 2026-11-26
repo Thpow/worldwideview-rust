@@ -1,4 +1,4 @@
-# OutbreakCongregat: OutbreakCongregat
+# Outbreak Congregat
 
 WorldWideView Rust data-source package for `arcgis.b40fdf6c210b.l0`.
 

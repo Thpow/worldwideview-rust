@@ -1,4 +1,4 @@
-# Agricultural Land Classification (ALC) Grades - Post 1988 (England): ALC Grades (Post 1988) © ADAS & Defra
+# Agricultural Land Classification (ALC) Grades - Post 1988 (England) — ALC Grades (Post 1988) ©
 
 WorldWideView Rust data-source package for `arcgis.26d1ef630b9f.l0`.
 

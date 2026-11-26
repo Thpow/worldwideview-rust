@@ -1,4 +1,4 @@
-# Adopted General Plan GIS Data: Transit Transfer Points
+# Adopted General Plan GIS Data — Transit Transfer Points
 
 WorldWideView Rust data-source package for `arcgis.bad34c568235.l1`.
 

@@ -1,4 +1,4 @@
-# Transit Districts: Transit Districts
+# Transit Districts
 
 WorldWideView Rust data-source package for `arcgis.3baaad01b6c6.l0`.
 

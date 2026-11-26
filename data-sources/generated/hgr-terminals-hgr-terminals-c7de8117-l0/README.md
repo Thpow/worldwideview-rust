@@ -1,4 +1,4 @@
-# HGR_Terminals: HGR_Terminals
+# HGR Terminals
 
 WorldWideView Rust data-source package for `arcgis.c7de811795c9.l0`.
 

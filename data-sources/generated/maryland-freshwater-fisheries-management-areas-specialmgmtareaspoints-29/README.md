@@ -1,4 +1,4 @@
-# Maryland Freshwater Fisheries Management Areas: SpecialMgmtAreasPoints
+# Maryland Freshwater Fisheries Management Areas — Special Mgmt Areas Points
 
 WorldWideView Rust data-source package for `arcgis.29732433eeba.l1`.
 

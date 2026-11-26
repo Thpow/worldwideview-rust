@@ -1,4 +1,4 @@
-# MnDOT 2021 Construction Projects District Feature Layers: District 1 Projects
+# MnDOT 2021 Construction Projects District Feature Layers — District 1 Projects
 
 WorldWideView Rust data-source package for `arcgis.d96702095511.l0`.
 

@@ -1,4 +1,4 @@
-# Smoke Alarm Installs: Smoke_Alarm_Installs
+# Smoke Alarm Installs
 
 WorldWideView Rust data-source package for `arcgis.dff827b91921.l0`.
 

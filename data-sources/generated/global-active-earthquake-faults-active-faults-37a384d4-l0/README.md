@@ -1,4 +1,4 @@
-# Global Active Earthquake Faults: Active Faults
+# Global Active Earthquake Faults — Active Faults
 
 WorldWideView Rust data-source package for `arcgis.37a384d4c1ef.l0`.
 

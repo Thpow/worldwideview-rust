@@ -1,4 +1,4 @@
-# Whistler Blackcomb Terrain Status Map_WFL1: Patrol_Permanent_Posts
+# Whistler Blackcomb Terrain Status Map — Patrol Permanent Posts
 
 WorldWideView Rust data-source package for `arcgis.dbd2d4084bb1.l4`.
 

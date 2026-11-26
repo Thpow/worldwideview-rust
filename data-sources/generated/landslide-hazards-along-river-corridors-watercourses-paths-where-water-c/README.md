@@ -1,4 +1,4 @@
-# Landslide Hazards along River Corridors - Watercourses (paths where water can travel downslope): Landslide Hazards along
+# Landslide Hazards along River Corridors - Watercourses (paths where water can travel downslope)
 
 WorldWideView Rust data-source package for `arcgis.3f336751bab3.l0`.
 

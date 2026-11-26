@@ -1,4 +1,4 @@
-# FPS_20_Smoke_Alarm_Installs: FPS_20_Smoke_Alarm_Installs
+# FPS 20 Smoke Alarm Installs
 
 WorldWideView Rust data-source package for `arcgis.5648ae79b4f6.l0`.
 

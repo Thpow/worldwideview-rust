@@ -1,4 +1,4 @@
-# Myrtle Beach Construction Status: MyrtleBeachConstructionStatus
+# Myrtle Beach Construction Status
 
 WorldWideView Rust data-source package for `arcgis.b9d802612282.l0`.
 

@@ -1,4 +1,4 @@
-# 全国 道路・河川ライブカメラ情報: roads_ccd_camera
+# 全国 道路・河川ライブカメラ情報 — roads ccd camera
 
 WorldWideView Rust data-source package for `arcgis.f713b6e18286.l1`.
 

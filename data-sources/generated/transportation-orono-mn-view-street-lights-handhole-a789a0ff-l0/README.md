@@ -1,4 +1,4 @@
-# Transportation - Orono, MN View: Street Lights Handhole
+# Transportation - Orono, MN View — Street Lights Handhole
 
 WorldWideView Rust data-source package for `arcgis.a789a0ff8a36.l0`.
 

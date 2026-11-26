@@ -1,4 +1,4 @@
-# COL_Travel_to_Hospitals_ICU_(60_120_Minutes): COL_Travel_to_Hospitals_ICU_(60_120_Minutes)
+# COL Travel to Hospitals ICU (60 120 Minutes)
 
 WorldWideView Rust data-source package for `arcgis.00d8f6cc9205.l0`.
 

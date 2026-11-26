@@ -1,4 +1,4 @@
-# YNP Entrances: YNP_Entrances
+# YNP Entrances
 
 WorldWideView Rust data-source package for `arcgis.e308a75dfae3.l0`.
 

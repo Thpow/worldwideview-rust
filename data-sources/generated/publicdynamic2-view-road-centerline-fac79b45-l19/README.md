@@ -1,4 +1,4 @@
-# PublicDynamic2 view: Road Centerline
+# Public Dynamic2 view — Road Centerline
 
 WorldWideView Rust data-source package for `arcgis.fac79b45ab54.l19`.
 

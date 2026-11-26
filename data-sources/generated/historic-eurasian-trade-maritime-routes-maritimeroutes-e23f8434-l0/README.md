@@ -1,4 +1,4 @@
-# Historic_Eurasian_Trade_Maritime_Routes: MaritimeRoutes
+# Historic Eurasian Trade Maritime Routes
 
 WorldWideView Rust data-source package for `arcgis.e23f8434a173.l0`.
 

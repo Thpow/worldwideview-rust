@@ -1,4 +1,4 @@
-# webmap_hosted_MDB: Points of Interests
+# webmap hosted MDB — Points of Interests
 
 WorldWideView Rust data-source package for `arcgis.a7cd2187b06c.l9`.
 

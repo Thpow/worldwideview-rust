@@ -1,4 +1,4 @@
-# Middle School Locations: wayne.DBO.MIDDLE_SCHOOLS
+# Middle School Locations
 
 WorldWideView Rust data-source package for `arcgis.cec53dd085eb.l123`.
 

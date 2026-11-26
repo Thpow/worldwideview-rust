@@ -1,4 +1,4 @@
-# Overview_Diseases_View: Overview_Diseases_View
+# Overview Diseases View
 
 WorldWideView Rust data-source package for `arcgis.88eaab5007af.l0`.
 

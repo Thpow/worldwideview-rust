@@ -1,4 +1,4 @@
-# RIV_Riparian_Buffers: RIV_Riparian_Buffer
+# RIV Riparian Buffers — RIV Riparian Buffer
 
 WorldWideView Rust data-source package for `arcgis.c64ce321fc38.l0`.
 

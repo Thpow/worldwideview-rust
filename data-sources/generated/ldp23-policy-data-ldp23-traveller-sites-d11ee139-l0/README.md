@@ -1,4 +1,4 @@
-# LDP23: Policy Data: LDP23: Traveller Sites
+# LDP23 — Traveller Sites
 
 WorldWideView Rust data-source package for `arcgis.d11ee1392d5d.l0`.
 

@@ -1,4 +1,4 @@
-# HCPHCovidDashboard: InvestigationForPublicDashboard_ALL
+# HCPH Covid Dashboard — Investigation For Public Dashboard ALL
 
 WorldWideView Rust data-source package for `arcgis.1a73507a34b6.l0`.
 

@@ -1,4 +1,4 @@
-# Road_Closures_Public_Lines_Points_view: Point layer
+# Road Closures Public Lines Points view — Point layer
 
 WorldWideView Rust data-source package for `arcgis.25ebca3ebac5.l0`.
 

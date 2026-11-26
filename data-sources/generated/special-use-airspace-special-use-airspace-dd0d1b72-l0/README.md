@@ -1,4 +1,4 @@
-# Special_Use_Airspace: Special_Use_Airspace
+# Special Use Airspace
 
 WorldWideView Rust data-source package for `arcgis.dd0d1b726e50.l0`.
 

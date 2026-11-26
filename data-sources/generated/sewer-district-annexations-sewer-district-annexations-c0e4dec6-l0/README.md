@@ -1,4 +1,4 @@
-# Sewer District Annexations: Sewer District Annexations
+# Sewer District Annexations
 
 WorldWideView Rust data-source package for `arcgis.c0e4dec6f590.l0`.
 

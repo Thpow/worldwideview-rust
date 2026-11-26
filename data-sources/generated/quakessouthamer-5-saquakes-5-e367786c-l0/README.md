@@ -1,4 +1,4 @@
-# QuakesSouthAmer_5: SAQuakes_5
+# Quakes South Amer 5 — SAQuakes 5
 
 WorldWideView Rust data-source package for `arcgis.e367786cd8e5.l0`.
 

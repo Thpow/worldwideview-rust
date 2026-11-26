@@ -1,4 +1,4 @@
-# Winter Street Parking Day Plow View: Snow Emergency Parking
+# Winter Street Parking Day Plow View — Snow Emergency Parking
 
 WorldWideView Rust data-source package for `arcgis.def8e09caae8.l0`.
 

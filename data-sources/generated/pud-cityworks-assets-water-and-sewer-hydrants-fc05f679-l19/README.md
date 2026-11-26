@@ -1,4 +1,4 @@
-# PUD Cityworks Assets Water and Sewer: Hydrants
+# PUD Cityworks Assets Water and Sewer — Hydrants
 
 WorldWideView Rust data-source package for `arcgis.fc05f679ed5d.l19`.
 

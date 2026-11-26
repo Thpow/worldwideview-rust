@@ -1,4 +1,4 @@
-# Snow Emergency Parking: SnowParking
+# Snow Emergency Parking — SnowParking
 
 WorldWideView Rust data-source package for `arcgis.53ebc23fcc65.l0`.
 

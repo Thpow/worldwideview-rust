@@ -1,4 +1,4 @@
-# Stormwater Facility Features Access Road: Facility Features Access Road
+# Stormwater Facility Features Access Road
 
 WorldWideView Rust data-source package for `arcgis.28e717fcdaf5.l0`.
 

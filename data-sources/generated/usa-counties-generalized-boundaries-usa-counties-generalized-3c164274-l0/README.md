@@ -1,4 +1,4 @@
-# USA Counties Generalized Boundaries: USA Counties - Generalized
+# USA Counties Generalized Boundaries — USA Counties - Generalized
 
 WorldWideView Rust data-source package for `arcgis.3c164274a807.l0`.
 

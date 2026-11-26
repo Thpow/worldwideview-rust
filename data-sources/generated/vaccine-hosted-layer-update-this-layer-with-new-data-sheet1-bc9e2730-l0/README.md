@@ -1,4 +1,4 @@
-# Vaccine Hosted Layer update this layer with new data: Sheet1
+# Vaccine Hosted Layer update this layer with new data — Sheet1
 
 WorldWideView Rust data-source package for `arcgis.bc9e2730c8ff.l0`.
 

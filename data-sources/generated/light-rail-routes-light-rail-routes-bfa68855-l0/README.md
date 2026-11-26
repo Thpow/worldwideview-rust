@@ -1,4 +1,4 @@
-# Light Rail Routes: Light_Rail_Routes
+# Light Rail Routes
 
 WorldWideView Rust data-source package for `arcgis.bfa688552e9d.l0`.
 

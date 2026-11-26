@@ -137,7 +137,15 @@ function hiResIconSync(srcUrl) {
   return hiResIconCache.get(`${srcUrl}::${HIRES_DEFAULT_BG}::${iconBaseSize()}`);
 }
 
+function isPrecomposedIcon(srcUrl) {
+  return typeof srcUrl === "string" && srcUrl.startsWith("/icons/semantic/");
+}
+
 function applyHiResIcon(primitive, srcUrl) {
+  if (isPrecomposedIcon(srcUrl)) {
+    if (primitive.image !== srcUrl) primitive.image = srcUrl;
+    return;
+  }
   const resolved = hiResIconSync(srcUrl) ?? srcUrl;
   if (primitive.image !== resolved) primitive.image = resolved;
   if (resolved === srcUrl) {
@@ -226,7 +234,7 @@ function applyPrimitiveHighlight(item, key) {
       ? Cesium.Color.fromCssColorString("#00fff7")
       : hovered
         ? Cesium.Color.YELLOW
-        : item.baseColor;
+        : item.baseIconTint || item.baseColor;
   } else {
     item.primitive.pixelSize = selected ? item.baseSize * 2.0 : hovered ? item.baseSize * 1.5 : item.baseSize;
     item.primitive.outlineWidth = selected ? 3 : hovered ? 2 : item.baseOutlineWidth;
@@ -797,6 +805,7 @@ function upsertPrimitive(row) {
   const key = row.key || keyFor(entity);
   const options = effectiveOptions(row.render);
   const color = cachedColor(options.color);
+  const iconTint = options.iconColor ? cachedColor(options.iconColor) : color;
   const outline = cachedColor(options.outlineColor, Cesium.Color.BLACK);
   const altitude = entity.altitude || 0;
   const position = Cesium.Cartesian3.fromDegrees(entity.longitude, entity.latitude, altitude);
@@ -828,14 +837,14 @@ function upsertPrimitive(row) {
     const primitive = useBillboard
       ? billboards.add({
           ...common,
-          image: hiResIconSync(options.iconUrl) ?? options.iconUrl,
+          image: isPrecomposedIcon(options.iconUrl) ? options.iconUrl : (hiResIconSync(options.iconUrl) ?? options.iconUrl),
           width: iconBaseSize(),
           height: iconBaseSize(),
           scale: options.iconScale ?? DEFAULT_BILLBOARD_SCALE,
           verticalOrigin: Cesium.VerticalOrigin.CENTER,
           horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
           rotation: options.rotation ? -Cesium.Math.toRadians(options.rotation) : 0,
-          color: options._isAutoSVG ? Cesium.Color.WHITE : color,
+          color: options._isAutoSVG ? Cesium.Color.WHITE : iconTint,
         })
       : points.add({
           ...common,
@@ -848,6 +857,7 @@ function upsertPrimitive(row) {
       primitive,
       kind,
       baseColor: options._isAutoSVG ? Cesium.Color.WHITE : color,
+      baseIconTint: options._isAutoSVG ? Cesium.Color.WHITE : iconTint,
       baseOutlineColor: outline,
       baseScale: options.iconScale ?? DEFAULT_BILLBOARD_SCALE,
       baseSize: options.size || defaultPointSize(),
@@ -871,7 +881,7 @@ function upsertPrimitive(row) {
       applyHiResIcon(primitive, options.iconUrl);
       primitive.rotation = options.rotation ? -Cesium.Math.toRadians(options.rotation) : 0;
       primitive.scale = options.iconScale ?? DEFAULT_BILLBOARD_SCALE;
-      primitive.color = options._isAutoSVG ? Cesium.Color.WHITE : color;
+      primitive.color = options._isAutoSVG ? Cesium.Color.WHITE : iconTint;
     } else {
       primitive.pixelSize = options.size || defaultPointSize();
       primitive.color = color;

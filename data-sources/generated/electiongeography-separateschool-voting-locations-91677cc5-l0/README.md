@@ -1,4 +1,4 @@
-# ElectionGeography_SeparateSchool: Voting Locations
+# Election Geography Separate School — Voting Locations
 
 WorldWideView Rust data-source package for `arcgis.91677cc506b1.l0`.
 

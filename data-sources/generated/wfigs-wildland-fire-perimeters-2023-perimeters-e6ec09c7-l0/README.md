@@ -1,4 +1,4 @@
-# WFIGS - Wildland Fire Perimeters 2023: Perimeters
+# WFIGS - Wildland Fire Perimeters 2023 — Perimeters
 
 WorldWideView Rust data-source package for `arcgis.e6ec09c7457b.l0`.
 

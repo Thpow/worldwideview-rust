@@ -1,4 +1,4 @@
-# Air Quality Management Areas: Air Quality Management Areas
+# Air Quality Management Areas
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

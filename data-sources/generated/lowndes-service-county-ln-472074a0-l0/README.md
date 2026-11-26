@@ -1,4 +1,4 @@
-# Lowndes_Service: COUNTY_LN
+# Lowndes Service — County LN
 
 WorldWideView Rust data-source package for `arcgis.472074a0402f.l0`.
 

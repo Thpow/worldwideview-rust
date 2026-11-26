@@ -1,4 +1,4 @@
-# New_US_Mask: New US Mask
+# New US Mask
 
 WorldWideView Rust data-source package for `arcgis.f81b19ea188f.l0`.
 

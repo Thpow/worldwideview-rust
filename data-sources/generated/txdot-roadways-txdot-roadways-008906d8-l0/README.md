@@ -1,4 +1,4 @@
-# TxDOT Roadways: TxDOT Roadways
+# TxDOT Roadways
 
 WorldWideView Rust data-source package for `arcgis.008906d83772.l0`.
 

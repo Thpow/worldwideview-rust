@@ -1,4 +1,4 @@
-# NOAA Marine Protected Areas Inventory 2024: NOAA_MPA_Inventory
+# NOAA Marine Protected Areas Inventory 2024 — NOAA MPA Inventory
 
 WorldWideView Rust data-source package for `arcgis.eb2b36aecb00.l0`.
 

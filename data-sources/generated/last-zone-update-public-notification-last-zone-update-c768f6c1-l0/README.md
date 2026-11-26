@@ -1,4 +1,4 @@
-# Last Zone Update - Public Notification.: Last Zone Update
+# Last Zone Update - Public Notification. — Last Zone Update
 
 WorldWideView Rust data-source package for `arcgis.c768f6c12014.l0`.
 

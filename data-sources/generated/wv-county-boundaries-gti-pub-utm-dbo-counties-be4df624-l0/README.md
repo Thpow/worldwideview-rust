@@ -1,4 +1,4 @@
-# WV County Boundaries: GTI_PUB_UTM.DBO.Counties
+# WV County Boundaries
 
 WorldWideView Rust data-source package for `arcgis.be4df6243bf6.l0`.
 

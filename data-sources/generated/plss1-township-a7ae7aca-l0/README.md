@@ -1,4 +1,4 @@
-# PLSS1: Township
+# PLSS1 — Township
 
 WorldWideView Rust data-source package for `arcgis.a7ae7acabfe6.l0`.
 

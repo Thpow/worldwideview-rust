@@ -1,4 +1,4 @@
-# ACT Canopy Cover 2020 1m GUNGAHLIN: ACT Canopy Cover 2020 1m GUNGAHLIN
+# ACT Canopy Cover 2020 1m Gungahlin
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

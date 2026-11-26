@@ -1,4 +1,4 @@
-# localinformation: Halls for hire
+# localinformation — Halls for hire
 
 WorldWideView Rust data-source package for `arcgis.ea45e20ecc96.l0`.
 

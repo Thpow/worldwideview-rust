@@ -1,4 +1,4 @@
-# NYCityMap - Census Data: MAPPLUTO
+# NYCityMap - Census Data — Mappluto
 
 WorldWideView Rust data-source package for `arcgis.119772d6369a.l0`.
 

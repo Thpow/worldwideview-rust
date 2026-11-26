@@ -1,4 +1,4 @@
-# EGP Active Incidents (Public): Incidents
+# EGP Active Incidents (Public) — Incidents
 
 WorldWideView Rust data-source package for `arcgis.c194f3839509.l0`.
 

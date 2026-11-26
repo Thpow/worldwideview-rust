@@ -1,4 +1,4 @@
-# Sewer: Sewer Device
+# Sewer — Sewer Device
 
 WorldWideView Rust data-source package for `arcgis.0e2e93a319b1.l0`.
 

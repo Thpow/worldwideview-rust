@@ -1,4 +1,4 @@
-# Drought: US Drought Monitor - 2015-01-27
+# Drought
 
 WorldWideView Rust data-source package for `arcgis.f53bad7690a5.l0`.
 

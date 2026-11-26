@@ -1,4 +1,4 @@
-# ACT Potential Erosion Hazard (Consensus): ACT Potential Erosion Hazard (Consensus)
+# ACT Potential Erosion Hazard (Consensus)
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

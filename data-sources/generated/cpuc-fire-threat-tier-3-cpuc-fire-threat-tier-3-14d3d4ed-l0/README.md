@@ -1,4 +1,4 @@
-# CPUC Fire Threat Tier 3: CPUC Fire Threat Tier 3
+# CPUC Fire Threat Tier 3
 
 WorldWideView Rust data-source package for `arcgis.14d3d4ed8414.l0`.
 

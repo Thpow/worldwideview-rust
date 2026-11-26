@@ -1,4 +1,4 @@
-# WFTIIC California Initial Attack Incident Locations: WFTIIC_IA_INCIDENTS_V1
+# Wftiic California Initial Attack Incident Locations — Wftiic IA Incidents
 
 WorldWideView Rust data-source package for `arcgis.dfebf11773d0.l0`.
 

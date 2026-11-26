@@ -1,4 +1,4 @@
-# Nurtrient Storyline FEATURE: N_Load_MajorStatus_AvgConcentrations_EXPORT
+# Nurtrient Storyline Feature — N Load MajorStatus Avg Concentrations Export
 
 WorldWideView Rust data-source package for `arcgis.23dd0b46cbda.l6`.
 

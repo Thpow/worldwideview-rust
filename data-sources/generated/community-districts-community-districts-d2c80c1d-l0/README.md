@@ -1,4 +1,4 @@
-# Community Districts: Community Districts
+# Community Districts
 
 WorldWideView Rust data-source package for `arcgis.d2c80c1d2de2.l0`.
 

@@ -1,4 +1,4 @@
-# 2025 Zones 06032025: 2025 Zones
+# 2025 Zones
 
 WorldWideView Rust data-source package for `arcgis.36da6abe4d38.l0`.
 

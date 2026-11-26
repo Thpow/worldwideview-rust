@@ -1,4 +1,4 @@
-# NJ Ambient Groundwater Quality Monitoring Network, Major Ions, 2020-2022: Ambient Groundwater Major Ions
+# Ambient Groundwater Major Ions
 
 WorldWideView Rust data-source package for `arcgis.addcb8b7fb2b.l11`.
 

@@ -1,4 +1,4 @@
-# LVMPD Reported NIBRS Stolen Property: Stolen Property
+# LVMPD Reported NIBRS Stolen Property
 
 WorldWideView Rust data-source package for `arcgis.885665e50bb7.l0`.
 

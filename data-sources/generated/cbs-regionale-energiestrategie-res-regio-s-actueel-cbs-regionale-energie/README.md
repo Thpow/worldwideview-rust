@@ -1,4 +1,4 @@
-# CBS Regionale energiestrategie (RES) regio's actueel: CBS_Regionale_energiestrategie
+# CBS Regionale energiestrategie (RES) regio's actueel — CBS Regionale energiestrategie
 
 WorldWideView Rust data-source package for `arcgis.231f11b1f300.l0`.
 

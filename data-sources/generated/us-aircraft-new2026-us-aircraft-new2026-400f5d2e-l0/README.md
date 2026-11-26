@@ -1,4 +1,4 @@
-# US_Aircraft_NEW2026: US_Aircraft_NEW2026
+# US Aircraft NEW2026
 
 WorldWideView Rust data-source package for `arcgis.400f5d2e990d.l0`.
 

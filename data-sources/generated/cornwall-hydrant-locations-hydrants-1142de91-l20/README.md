@@ -1,4 +1,4 @@
-# Cornwall Hydrant Locations: Hydrants
+# Cornwall Hydrant Locations — Hydrants
 
 WorldWideView Rust data-source package for `arcgis.1142de91ddb3.l20`.
 

@@ -1,4 +1,4 @@
-# SCC_DEH_Food_Data_BUSINESS
+# SCC DEH Food Data Business
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

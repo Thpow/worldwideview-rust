@@ -1,4 +1,4 @@
-# ACTGOV Water Fitting Assets: ACTGOV Water Fitting Assets
+# ACTGOV Water Fitting Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

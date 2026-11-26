@@ -1,4 +1,4 @@
-# Mineral Resource MR: PUBLISH_PRMD_ZONE_PLA_MINERAL_RSRC
+# Mineral Resource MR — Publish PRMD ZONE PLA Mineral RSRC
 
 WorldWideView Rust data-source package for `arcgis.87a08f4c90f9.l0`.
 

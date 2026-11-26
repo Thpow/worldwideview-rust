@@ -1,4 +1,4 @@
-# ACTGOV Table Assets: ACTGOV Table Assets
+# ACTGOV Table Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

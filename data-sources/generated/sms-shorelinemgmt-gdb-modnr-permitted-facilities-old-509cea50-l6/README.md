@@ -1,4 +1,4 @@
-# SMS_ShorelineMgmt_gdb: MODNR_Permitted_Facilities_OLD
+# SMS Shoreline Mgmt — MODNR Permitted Facilities
 
 WorldWideView Rust data-source package for `arcgis.509cea50b6c1.l6`.
 

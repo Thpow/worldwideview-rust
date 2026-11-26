@@ -1,4 +1,4 @@
-# National Water Model Maximum Flow (Hourly Forecast): National Water Model Maximum Flow (Hourly Forecast)
+# National Water Model Maximum Flow (Hourly Forecast)
 
 WorldWideView Rust data-source package for `arcgis.28dbd58ad90e.l0`.
 

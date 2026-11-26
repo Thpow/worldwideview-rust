@@ -1,4 +1,4 @@
-# NWCC Fire History: NWCCFireHistory
+# NWCC Fire History
 
 WorldWideView Rust data-source package for `arcgis.9bfdf4448da7.l0`.
 

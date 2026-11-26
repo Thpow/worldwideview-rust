@@ -1,4 +1,4 @@
-# STRU Structure Assets: Bridges
+# STRU Structure Assets — Bridges
 
 WorldWideView Rust data-source package for `arcgis.cbeed9bff3b3.l1`.
 

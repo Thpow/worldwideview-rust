@@ -1,4 +1,4 @@
-# City of Homestead EPL Integration GIS Feature Layer: City of Homestead Site Address Points
+# City of Homestead EPL Integration GIS — City of Homestead Site Address Points
 
 WorldWideView Rust data-source package for `arcgis.27bbaf7418fd.l1`.
 

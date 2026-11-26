@@ -1,4 +1,4 @@
-# ACTGOV WATER BODY POLY: ACTGOV WATER BODY POLY
+# ACTGOV WATER BODY POLY (au-gov)
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

@@ -1,4 +1,4 @@
-# 20Q1 _ Foundation Environmental Consideration Layers: Veteran & Ancient Trees (Ancient Tree Inventory)
+# 20Q1 Foundation Environmental Consideration Layers — Veteran & Ancient Trees (Ancient Tree
 
 WorldWideView Rust data-source package for `arcgis.f012d50d64ba.l1`.
 

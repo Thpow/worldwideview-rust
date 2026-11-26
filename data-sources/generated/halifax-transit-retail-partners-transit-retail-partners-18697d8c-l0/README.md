@@ -1,4 +1,4 @@
-# Halifax Transit Retail Partners: Transit_Retail_Partners
+# Halifax Transit Retail Partners
 
 WorldWideView Rust data-source package for `arcgis.18697d8c8fbb.l0`.
 

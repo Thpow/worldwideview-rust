@@ -1,4 +1,4 @@
-# Okeanos Explorer Bathymetric Coverage: okeanos_bathy_coverage
+# Okeanos Explorer Bathymetric Coverage — okeanos bathy coverage
 
 WorldWideView Rust data-source package for `arcgis.2447854ecfc0.l0`.
 

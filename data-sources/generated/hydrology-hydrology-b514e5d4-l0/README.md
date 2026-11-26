@@ -1,4 +1,4 @@
-# Hydrology: Hydrology 
+# Hydrology
 
 WorldWideView Rust data-source package for `arcgis.b514e5d465ea.l0`.
 

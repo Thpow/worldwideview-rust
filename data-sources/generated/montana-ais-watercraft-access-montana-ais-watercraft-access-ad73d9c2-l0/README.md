@@ -1,4 +1,4 @@
-# Montana AIS Watercraft Access : Montana AIS Watercraft Access 
+# Montana AIS Watercraft Access
 
 WorldWideView Rust data-source package for `arcgis.ad73d9c2eb8b.l0`.
 

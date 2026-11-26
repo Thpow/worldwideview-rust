@@ -1,4 +1,4 @@
-# Sedimentary Basins: Lower 48 Sedimentary Basins
+# Lower 48 Sedimentary Basins
 
 WorldWideView Rust data-source package for `arcgis.6542690951ca.l109`.
 

@@ -1,4 +1,4 @@
-# Alectra Service Areas: Alectra Service Area
+# Alectra Service Areas — Alectra Service Area
 
 WorldWideView Rust data-source package for `arcgis.8eba357e1b12.l0`.
 

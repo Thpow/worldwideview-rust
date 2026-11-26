@@ -1,4 +1,4 @@
-# NeighborLink: NeighborLink
+# Neighbor Link
 
 WorldWideView Rust data-source package for `arcgis.dce9a7db0c16.l0`.
 

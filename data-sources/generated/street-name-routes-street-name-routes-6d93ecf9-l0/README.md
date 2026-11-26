@@ -1,4 +1,4 @@
-# Street Name Routes: Street Name Routes
+# Street Name Routes
 
 WorldWideView Rust data-source package for `arcgis.6d93ecf9e2a3.l0`.
 

@@ -1,4 +1,4 @@
-# LSOA_CensusIMDSummary_10Feb2020: LSOA_CensusIMDSummary_10Feb2020
+# LSOA Census IMD Summary 10Feb2020
 
 WorldWideView Rust data-source package for `arcgis.913c88639e48.l0`.
 

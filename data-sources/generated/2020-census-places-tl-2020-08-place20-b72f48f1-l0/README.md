@@ -1,4 +1,4 @@
-# 2020_Census_Places: tl_2020_08_place20
+# 2020 Census Places
 
 WorldWideView Rust data-source package for `arcgis.b72f48f1ca65.l0`.
 

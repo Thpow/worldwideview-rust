@@ -1,4 +1,4 @@
-# Protected and Recreational Open Space (Feature Service): Protected and Recreational OpenSpace (Polygons)
+# Protected and Recreational Open Space (Feature Service) — Protected and Recreational OpenSpace
 
 WorldWideView Rust data-source package for `arcgis.1d0b7b69d7e7.l0`.
 

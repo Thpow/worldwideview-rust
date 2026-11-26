@@ -1,4 +1,4 @@
-# Land Divisions: Twp & Range
+# Land Divisions — Twp & Range
 
 WorldWideView Rust data-source package for `arcgis.bc706ebbc6f6.l0`.
 

@@ -1,4 +1,4 @@
-# Environmentally Critical Areas ECA: ECA Known Slide Events
+# Environmentally Critical Areas ECA — ECA Known Slide Events
 
 WorldWideView Rust data-source package for `arcgis.627473890555.l2`.
 

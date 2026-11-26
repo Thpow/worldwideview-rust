@@ -1,4 +1,4 @@
-# Sewer Fitting: Sewer Fitting
+# Sewer Fitting
 
 WorldWideView Rust data-source package for `arcgis.998b1d3d629a.l0`.
 

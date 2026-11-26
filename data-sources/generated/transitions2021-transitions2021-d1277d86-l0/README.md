@@ -1,4 +1,4 @@
-# Transitions2021: Transitions2021
+# Transitions2021
 
 WorldWideView Rust data-source package for `arcgis.d1277d8655b9.l0`.
 

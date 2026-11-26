@@ -1,4 +1,4 @@
-# ACS Median Household Income (Latest): State
+# ACS Median Household Income (Latest) — State
 
 WorldWideView Rust data-source package for `arcgis.c9faa265b828.l0`.
 

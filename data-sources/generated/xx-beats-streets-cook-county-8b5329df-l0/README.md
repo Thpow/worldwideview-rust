@@ -1,4 +1,4 @@
-# XX_Beats: Streets - Cook County
+# XX Beats — Streets - Cook County
 
 WorldWideView Rust data-source package for `arcgis.8b5329df5f8f.l0`.
 

@@ -1,4 +1,4 @@
-# EducationVersusIncarceration: State Outline
+# Education Versus Incarceration — State Outline
 
 WorldWideView Rust data-source package for `arcgis.b01723554cf8.l0`.
 

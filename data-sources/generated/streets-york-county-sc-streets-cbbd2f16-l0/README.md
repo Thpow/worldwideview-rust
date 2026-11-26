@@ -1,4 +1,4 @@
-# Streets (York County, SC): Streets
+# Streets (York County, SC) — Streets
 
 WorldWideView Rust data-source package for `arcgis.cbbd2f167d4f.l0`.
 

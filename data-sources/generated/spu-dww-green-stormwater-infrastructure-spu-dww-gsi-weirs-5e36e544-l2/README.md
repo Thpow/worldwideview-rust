@@ -1,4 +1,4 @@
-# SPU DWW Green Stormwater Infrastructure: SPU DWW GSI Weirs
+# SPU DWW Green Stormwater Infrastructure — SPU DWW GSI Weirs
 
 WorldWideView Rust data-source package for `arcgis.5e36e5442b18.l2`.
 

@@ -1,4 +1,4 @@
-# Assault with Less Serious Injury: Assault with Less Serious Injury
+# Assault with Less Serious Injury
 
 WorldWideView Rust data-source package for `arcgis.83c5742d2f30.l0`.
 

@@ -1,4 +1,4 @@
-# NOAA Continuously Operating Reference Stations (CORS) Network: NOAA CORS Network (small)
+# NOAA Continuously Operating Reference Stations (CORS) Network — NOAA CORS Network (small)
 
 WorldWideView Rust data-source package for `arcgis.99dc0ccc01f6.l0`.
 

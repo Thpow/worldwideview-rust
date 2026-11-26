@@ -1,4 +1,4 @@
-# Deviated Wells: Deviated Wells
+# Deviated Wells
 
 WorldWideView Rust data-source package for `arcgis.bbb55dd8be98.l0`.
 

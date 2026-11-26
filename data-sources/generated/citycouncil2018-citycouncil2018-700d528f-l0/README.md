@@ -1,4 +1,4 @@
-# CityCouncil2018: CityCouncil2018
+# City Council2018
 
 WorldWideView Rust data-source package for `arcgis.700d528f289f.l0`.
 

@@ -1,4 +1,4 @@
-# PUNTOS DE ATENCION (2): PUNTOS_DE_ATENCION_(2)
+# Puntos DE Atencion (2)
 
 WorldWideView Rust data-source package for `arcgis.0a91c4b904cb.l0`.
 

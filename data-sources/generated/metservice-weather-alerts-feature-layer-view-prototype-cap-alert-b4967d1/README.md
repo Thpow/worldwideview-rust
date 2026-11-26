@@ -1,4 +1,4 @@
-# MetService Weather Alerts Feature Layer View (Prototype): CAP_Alert
+# MetService Weather Alerts View (Prototype) — CAP Alert
 
 WorldWideView Rust data-source package for `arcgis.b4967d1b25c3.l0`.
 

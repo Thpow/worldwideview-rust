@@ -1,4 +1,4 @@
-# Food Banks, 2019: foodbanks_2019
+# Food Banks, 2019
 
 WorldWideView Rust data-source package for `arcgis.2c1a278f2a12.l0`.
 

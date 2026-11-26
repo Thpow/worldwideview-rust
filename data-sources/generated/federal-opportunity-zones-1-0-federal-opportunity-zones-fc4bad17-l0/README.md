@@ -1,4 +1,4 @@
-# Federal Opportunity Zones 1.0: Federal Opportunity Zones
+# Federal Opportunity Zones 1.0 — Federal Opportunity Zones
 
 WorldWideView Rust data-source package for `arcgis.fc4bad175bce.l0`.
 

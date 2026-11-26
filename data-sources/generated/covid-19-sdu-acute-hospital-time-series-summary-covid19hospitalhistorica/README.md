@@ -1,4 +1,4 @@
-# COVID-19 SDU Acute Hospital Time Series Summary: Covid19HospitalHistoricalSummary
+# COVID-19 SDU Acute Hospital Time Series Summary — Covid19 Hospital Historical Summary
 
 WorldWideView Rust data-source package for `arcgis.fe9bb23592ec.l0`.
 

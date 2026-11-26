@@ -1,4 +1,4 @@
-# CoastalBarrierResourceZone: CoastalBarrierResourceZone
+# Coastal Barrier Resource Zone
 
 WorldWideView Rust data-source package for `arcgis.d32093b62f87.l0`.
 

@@ -1,4 +1,4 @@
-# Hanover Fire EMS Apparatus (Public View): Hanover_Fire_EMS_API_Apparatus_240104
+# Hanover Fire EMS Apparatus (Public View) — Hanover Fire EMS API Apparatus 240104
 
 WorldWideView Rust data-source package for `arcgis.a06808fd676f.l0`.
 

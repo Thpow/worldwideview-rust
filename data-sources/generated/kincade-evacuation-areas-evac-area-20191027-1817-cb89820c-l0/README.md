@@ -1,4 +1,4 @@
-# Kincade_Evacuation_Areas: Evac_Area_20191027_1817
+# Kincade Evacuation Areas
 
 WorldWideView Rust data-source package for `arcgis.cb89820c4a81.l0`.
 

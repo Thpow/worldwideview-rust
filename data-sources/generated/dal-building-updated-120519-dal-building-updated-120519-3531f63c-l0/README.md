@@ -1,4 +1,4 @@
-# DAL_Building_Updated_120519: DAL_Building_Updated_120519
+# DAL Building Updated 120519
 
 WorldWideView Rust data-source package for `arcgis.3531f63c3e83.l0`.
 

@@ -1,4 +1,4 @@
-# Rio Grande Features: Rio Grande Stream Gauges
+# Rio Grande Features — Rio Grande Stream Gauges
 
 WorldWideView Rust data-source package for `arcgis.ae3dd3e7f38c.l12`.
 

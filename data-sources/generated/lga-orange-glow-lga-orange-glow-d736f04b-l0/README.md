@@ -1,4 +1,4 @@
-# LGA orange glow: LGA orange glow
+# LGA orange glow
 
 WorldWideView Rust data-source package for `arcgis.d736f04ba5ee.l0`.
 

@@ -1,4 +1,4 @@
-# Wards: Wards
+# Wards (phubbard@randolphco.org)
 
 WorldWideView Rust data-source package for `arcgis.6e866ba2664b.l0`.
 

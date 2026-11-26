@@ -1,4 +1,4 @@
-# TippahService: COUNTY_LN
+# Tippah Service — County LN
 
 WorldWideView Rust data-source package for `arcgis.96ba0f07ae37.l0`.
 

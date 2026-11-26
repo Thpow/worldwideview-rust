@@ -1,4 +1,4 @@
-# NorthamptonStatic2: NGSMonuments
+# Northampton Static2 — NGS Monuments
 
 WorldWideView Rust data-source package for `arcgis.899cd5c15b7b.l0`.
 

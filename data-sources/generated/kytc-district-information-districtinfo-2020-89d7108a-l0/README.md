@@ -1,4 +1,4 @@
-# KYTC - District Information: districtInfo_2020
+# KYTC - District Information — district Info 2020
 
 WorldWideView Rust data-source package for `arcgis.89d7108a7bda.l0`.
 

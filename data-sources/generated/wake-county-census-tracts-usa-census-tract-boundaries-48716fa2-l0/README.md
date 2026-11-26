@@ -1,4 +1,4 @@
-# Wake County Census Tracts: USA Census Tract Boundaries
+# Wake County Census Tracts — USA Census Tract Boundaries
 
 WorldWideView Rust data-source package for `arcgis.48716fa24f5b.l0`.
 

@@ -1,4 +1,4 @@
-# Telegraph Fire 2008 (Public): TelegraphFire
+# Telegraph Fire 2008 (Public) — Telegraph Fire
 
 WorldWideView Rust data-source package for `arcgis.ad6150236911.l0`.
 

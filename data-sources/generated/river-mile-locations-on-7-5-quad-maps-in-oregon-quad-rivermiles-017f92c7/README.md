@@ -1,4 +1,4 @@
-# River mile locations on 7.5' quad maps in Oregon: quad_rivermiles
+# River mile locations on 7.5' quad maps in Oregon — quad rivermiles
 
 WorldWideView Rust data-source package for `arcgis.017f92c77a23.l0`.
 

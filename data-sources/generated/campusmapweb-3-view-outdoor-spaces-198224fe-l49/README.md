@@ -1,4 +1,4 @@
-# CampusMapWeb 3 view: Outdoor Spaces
+# Campus Map Web 3 view — Outdoor Spaces
 
 WorldWideView Rust data-source package for `arcgis.198224fe4bc3.l49`.
 

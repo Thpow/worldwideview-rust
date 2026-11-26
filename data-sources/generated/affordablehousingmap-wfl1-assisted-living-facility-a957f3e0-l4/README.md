@@ -1,4 +1,4 @@
-# AffordableHousingMap_WFL1: Assisted Living Facility
+# Affordable Housing Map — Assisted Living Facility
 
 WorldWideView Rust data-source package for `arcgis.a957f3e01632.l4`.
 

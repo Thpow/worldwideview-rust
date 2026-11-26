@@ -1,4 +1,4 @@
-# DP GBR LON TP Analytical Package: Place type (ONS)
+# DP GBR LON TP Analytical Package — Place type (ONS)
 
 WorldWideView Rust data-source package for `arcgis.c35f5431d176.l1`.
 

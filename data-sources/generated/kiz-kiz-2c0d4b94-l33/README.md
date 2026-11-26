@@ -1,4 +1,4 @@
-# KIZ: KIZ
+# KIZ
 
 WorldWideView Rust data-source package for `arcgis.2c0d4b9412e8.l33`.
 

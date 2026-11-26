@@ -1,4 +1,4 @@
-# TourismWebPage: ScenicSpots
+# Tourism Web Page — ScenicSpots
 
 WorldWideView Rust data-source package for `arcgis.ca63612120b3.l0`.
 

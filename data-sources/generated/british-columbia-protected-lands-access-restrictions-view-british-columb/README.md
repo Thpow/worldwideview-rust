@@ -1,4 +1,4 @@
-# British Columbia Protected Lands Access Restrictions - View: British Columbia Protected Lands Access Restrictions
+# British Columbia Protected Lands Access Restrictions - View — British Columbia Protected Lands
 
 WorldWideView Rust data-source package for `arcgis.19a786e9e6da.l2`.
 

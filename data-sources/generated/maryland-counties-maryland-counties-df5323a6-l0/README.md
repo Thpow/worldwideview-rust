@@ -1,4 +1,4 @@
-# Maryland_Counties: Maryland_Counties
+# Maryland Counties
 
 WorldWideView Rust data-source package for `arcgis.df5323a6a466.l0`.
 

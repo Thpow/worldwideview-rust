@@ -1,4 +1,4 @@
-# IL_Boundary: IL_Boundary
+# IL Boundary
 
 WorldWideView Rust data-source package for `arcgis.4d62fbf9a9be.l0`.
 

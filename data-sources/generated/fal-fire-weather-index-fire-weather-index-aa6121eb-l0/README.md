@@ -1,4 +1,4 @@
-# FAL - Fire Weather Index: Fire Weather Index
+# FAL - Fire Weather Index
 
 WorldWideView Rust data-source package for `arcgis.aa6121eb19eb.l0`.
 

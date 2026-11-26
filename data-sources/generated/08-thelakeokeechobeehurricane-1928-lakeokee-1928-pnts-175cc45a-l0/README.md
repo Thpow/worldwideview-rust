@@ -1,4 +1,4 @@
-# 08_TheLakeOkeechobeeHurricane_1928: LakeOkee_1928_Pnts
+# 08 The Lake Okeechobee Hurricane 1928 — LakeOkee 1928 Pnts
 
 WorldWideView Rust data-source package for `arcgis.175cc45a393a.l0`.
 

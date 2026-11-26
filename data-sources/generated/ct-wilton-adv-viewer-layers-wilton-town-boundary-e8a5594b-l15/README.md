@@ -1,4 +1,4 @@
-# CT_Wilton_Adv_Viewer_Layers: Wilton Town Boundary
+# CT Wilton Adv Viewer Layers — Wilton Town Boundary
 
 WorldWideView Rust data-source package for `arcgis.e8a5594bf33a.l15`.
 

@@ -1,4 +1,4 @@
-# District Strategic Plans: GIS_district_strategic_plan_2026_FC
+# District Strategic Plans — GIS district strategic plan 2026 FC
 
 WorldWideView Rust data-source package for `arcgis.fee4a1fe7dba.l1`.
 

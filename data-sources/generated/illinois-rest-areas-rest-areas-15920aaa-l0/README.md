@@ -1,4 +1,4 @@
-# Illinois Rest Areas: REST AREAS
+# Illinois Rest Areas
 
 WorldWideView Rust data-source package for `arcgis.15920aaafc34.l0`.
 

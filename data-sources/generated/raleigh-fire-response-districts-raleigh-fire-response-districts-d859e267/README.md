@@ -1,4 +1,4 @@
-# Raleigh Fire Response Districts: Raleigh Fire Response Districts
+# Raleigh Fire Response Districts
 
 WorldWideView Rust data-source package for `arcgis.d859e267aba2.l0`.
 

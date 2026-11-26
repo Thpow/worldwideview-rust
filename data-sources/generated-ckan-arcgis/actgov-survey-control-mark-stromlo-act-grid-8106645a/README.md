@@ -1,4 +1,4 @@
-# ACTGOV SURVEY CONTROL MARK STROMLO ACT GRID: ACTGOV SURVEY CONTROL MARK STROMLO ACT GRID
+# ACTGOV Survey Control MARK Stromlo ACT GRID
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

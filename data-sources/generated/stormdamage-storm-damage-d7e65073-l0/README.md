@@ -1,4 +1,4 @@
-# StormDamage: Storm Damage
+# Storm Damage
 
 WorldWideView Rust data-source package for `arcgis.d7e65073f723.l0`.
 

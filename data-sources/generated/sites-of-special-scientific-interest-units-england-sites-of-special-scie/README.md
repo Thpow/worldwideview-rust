@@ -1,4 +1,4 @@
-# Sites of Special Scientific Interest Units (England): Sites of Special Scientific Interest Condition Units (SSSI) © Natu
+# Sites of Special Scientific Interest Units (England) — Sites of Special Scientific Interest
 
 WorldWideView Rust data-source package for `arcgis.03fd7a2f8e4e.l1`.
 

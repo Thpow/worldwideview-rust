@@ -1,4 +1,4 @@
-# ACTGOV Urban ACT Ecological Network: ACT Urban Ecological Network
+# ACTGOV Urban ACT Ecological Network — ACT Urban Ecological Network
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

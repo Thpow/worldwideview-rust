@@ -1,4 +1,4 @@
-# Parks
+# Parks (data.edmonton.ca)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

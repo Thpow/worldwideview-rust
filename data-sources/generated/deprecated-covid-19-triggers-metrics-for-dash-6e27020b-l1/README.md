@@ -1,4 +1,4 @@
-# [DEPRECATED] COVID-19 Triggers: Metrics for dash
+# [ ] COVID-19 Triggers — Metrics for dash
 
 WorldWideView Rust data-source package for `arcgis.6e27020b4d06.l1`.
 

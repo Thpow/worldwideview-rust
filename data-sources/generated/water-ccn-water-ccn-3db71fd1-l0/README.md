@@ -1,4 +1,4 @@
-# Water CCN: Water_CCN
+# Water CCN
 
 WorldWideView Rust data-source package for `arcgis.3db71fd11cb6.l0`.
 

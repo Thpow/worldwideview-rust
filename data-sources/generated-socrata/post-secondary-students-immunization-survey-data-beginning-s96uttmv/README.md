@@ -1,4 +1,4 @@
-# Post-Secondary Students Immunization Survey Data: Beginning 2012-2013
+# Post-Secondary Students Immunization Survey Data
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

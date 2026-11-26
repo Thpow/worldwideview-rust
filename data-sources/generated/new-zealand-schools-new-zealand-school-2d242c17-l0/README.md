@@ -1,4 +1,4 @@
-# New Zealand Schools  : New_Zealand_School
+# New Zealand Schools — New Zealand School
 
 WorldWideView Rust data-source package for `arcgis.2d242c178c8b.l0`.
 

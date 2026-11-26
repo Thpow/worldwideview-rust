@@ -1,4 +1,4 @@
-# Bus Routes: BusRoute_Schedule
+# Bus Routes — BusRoute Schedule
 
 WorldWideView Rust data-source package for `arcgis.00b861d4412c.l0`.
 

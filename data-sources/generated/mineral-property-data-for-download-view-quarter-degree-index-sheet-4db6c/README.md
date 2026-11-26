@@ -1,4 +1,4 @@
-# Mineral_Property_Data_For_Download_view: Quarter degree index sheet
+# Mineral Property Data For Download view — Quarter degree index sheet
 
 WorldWideView Rust data-source package for `arcgis.4db6c0d5e85b.l13`.
 

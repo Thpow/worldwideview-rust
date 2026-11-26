@@ -1,4 +1,4 @@
-# FIRM Panels: FIRMPanels
+# FIRM Panels
 
 WorldWideView Rust data-source package for `arcgis.52f6c2bbd4c7.l0`.
 

@@ -1,4 +1,4 @@
-# University Hospitality (View): universityhospitality
+# University Hospitality (View) — universityhospitality
 
 WorldWideView Rust data-source package for `arcgis.6cff4e3315db.l0`.
 

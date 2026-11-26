@@ -1,4 +1,4 @@
-# CA Counties and Offshore Areas of Interest: CA_Counties_and_Offshore_AOI
+# CA Counties and Offshore Areas of Interest — CA Counties and Offshore AOI
 
 WorldWideView Rust data-source package for `arcgis.698b4fbb446c.l2`.
 

@@ -1,4 +1,4 @@
-# California Lakes: California Lakes
+# California Lakes
 
 WorldWideView Rust data-source package for `arcgis.e3714760314c.l0`.
 

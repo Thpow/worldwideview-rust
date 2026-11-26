@@ -1,4 +1,4 @@
-# Viewability: eclipse2024_3hrClimatology
+# Viewability — eclipse2024 3hr Climatology
 
 WorldWideView Rust data-source package for `arcgis.6d330031bc7d.l0`.
 

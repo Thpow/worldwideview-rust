@@ -1,4 +1,4 @@
-# Solar Siting Analysis in New Jersey: Solar Siting Analysis
+# Solar Siting Analysis in New Jersey — Solar Siting Analysis
 
 WorldWideView Rust data-source package for `arcgis.35c5bd0daa70.l16`.
 

@@ -1,4 +1,4 @@
-# Temporary Evacuation Points (TEP) : Shelters
+# Temporary Evacuation Points (TEP) — Shelters
 
 WorldWideView Rust data-source package for `arcgis.b1079223c0bf.l0`.
 

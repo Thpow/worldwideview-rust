@@ -1,4 +1,4 @@
-# Class I: Federal Class I Areas
+# Class I — Federal Class I Areas
 
 WorldWideView Rust data-source package for `arcgis.92e5aa95c1cc.l0`.
 

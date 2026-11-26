@@ -1,4 +1,4 @@
-# Robbery: Robbery
+# Robbery
 
 WorldWideView Rust data-source package for `arcgis.538053980e14.l0`.
 

@@ -1,4 +1,4 @@
-# LVMPD Reported NIBRS Larceny: Larceny
+# LVMPD Reported NIBRS Larceny
 
 WorldWideView Rust data-source package for `arcgis.24fe87bf4491.l0`.
 

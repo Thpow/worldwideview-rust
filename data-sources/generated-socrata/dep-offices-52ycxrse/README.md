@@ -1,4 +1,4 @@
-# DEP_OFFICES
+# DEP Offices
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

@@ -1,4 +1,4 @@
-# Water Quality Sampling Locations (deprecated)
+# Water Quality Sampling Locations ( )
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

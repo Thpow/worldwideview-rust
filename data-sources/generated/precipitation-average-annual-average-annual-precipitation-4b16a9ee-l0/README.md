@@ -1,4 +1,4 @@
-# Precipitation (Average Annual): Average Annual Precipitation
+# Precipitation (Average Annual) — Average Annual Precipitation
 
 WorldWideView Rust data-source package for `arcgis.4b16a9ee8fcc.l0`.
 

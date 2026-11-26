@@ -1,4 +1,4 @@
-# Collisions: Collisions
+# Collisions
 
 WorldWideView Rust data-source package for `arcgis.fb0a496e1789.l0`.
 

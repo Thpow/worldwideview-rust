@@ -1,4 +1,4 @@
-# Flood: Flood
+# Flood
 
 WorldWideView Rust data-source package for `arcgis.d68395e47fa2.l0`.
 

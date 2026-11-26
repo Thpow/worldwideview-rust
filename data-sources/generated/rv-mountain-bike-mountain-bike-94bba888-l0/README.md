@@ -1,4 +1,4 @@
-# RV - Mountain Bike: Mountain Bike
+# RV - Mountain Bike
 
 WorldWideView Rust data-source package for `arcgis.94bba888d09b.l0`.
 

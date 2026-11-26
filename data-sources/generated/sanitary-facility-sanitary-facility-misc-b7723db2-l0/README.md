@@ -1,4 +1,4 @@
-# Sanitary Facility: SANITARY_FACILITY_MISC
+# Sanitary Facility — Sanitary Facility MISC
 
 WorldWideView Rust data-source package for `arcgis.b7723db23204.l0`.
 

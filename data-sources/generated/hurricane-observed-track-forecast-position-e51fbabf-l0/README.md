@@ -1,4 +1,4 @@
-# Hurricane Observed Track: Forecast Position
+# Hurricane Observed Track — Forecast Position
 
 WorldWideView Rust data-source package for `arcgis.e51fbabf5765.l0`.
 

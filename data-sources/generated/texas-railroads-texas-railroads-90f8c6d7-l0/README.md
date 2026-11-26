@@ -1,4 +1,4 @@
-# Texas Railroads: Texas Railroads
+# Texas Railroads
 
 WorldWideView Rust data-source package for `arcgis.90f8c6d73327.l0`.
 

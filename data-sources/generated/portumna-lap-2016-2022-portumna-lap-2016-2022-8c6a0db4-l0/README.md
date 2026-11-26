@@ -1,4 +1,4 @@
-# Portumna LAP 2016 2022: Portumna LAP 2016 2022
+# Portumna LAP 2016 2022
 
 WorldWideView Rust data-source package for `arcgis.8c6a0db4c36f.l0`.
 

@@ -1,4 +1,4 @@
-# Snoqualmie Valley Watershed Improvement District: Snoqualmie Valley Watershed Improvement District
+# Snoqualmie Valley Watershed Improvement District
 
 WorldWideView Rust data-source package for `arcgis.63f81695d906.l0`.
 

@@ -1,4 +1,4 @@
-# Ferguson Fire 2018 (Public): August19
+# Ferguson Fire 2018 (Public) — August19
 
 WorldWideView Rust data-source package for `arcgis.b224880c7463.l0`.
 

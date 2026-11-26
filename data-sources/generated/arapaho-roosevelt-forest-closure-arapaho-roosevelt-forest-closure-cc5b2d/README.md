@@ -1,4 +1,4 @@
-# Arapaho Roosevelt Forest Closure: Arapaho_Roosevelt_Forest_Closure
+# Arapaho Roosevelt Forest Closure
 
 WorldWideView Rust data-source package for `arcgis.cc5b2d4bad9e.l0`.
 

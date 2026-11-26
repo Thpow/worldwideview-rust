@@ -1,4 +1,4 @@
-# Virginia Federally Recognized Tribes: Virginia Federally Recognized Tribes
+# Virginia Federally Recognized Tribes
 
 WorldWideView Rust data-source package for `arcgis.9df16bb660ed.l0`.
 

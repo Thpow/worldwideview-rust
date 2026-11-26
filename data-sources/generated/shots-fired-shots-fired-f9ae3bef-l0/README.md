@@ -1,4 +1,4 @@
-# Shots_Fired: Shots_Fired
+# Shots Fired
 
 WorldWideView Rust data-source package for `arcgis.f9ae3bef2ccd.l0`.
 

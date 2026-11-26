@@ -1,4 +1,4 @@
-# Truck Routes: Truck Routes
+# Truck Routes
 
 WorldWideView Rust data-source package for `arcgis.4f705f309788.l0`.
 

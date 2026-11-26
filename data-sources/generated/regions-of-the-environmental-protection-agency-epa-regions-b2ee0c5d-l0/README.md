@@ -1,4 +1,4 @@
-# Regions of the Environmental Protection Agency: EPA_Regions
+# Regions of the Environmental Protection Agency — EPA Regions
 
 WorldWideView Rust data-source package for `arcgis.b2ee0c5d62db.l0`.
 

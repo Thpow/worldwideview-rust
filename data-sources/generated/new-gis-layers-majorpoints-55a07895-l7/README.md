@@ -1,4 +1,4 @@
-# New_GIS_Layers: MajorPoints
+# New GIS Layers — MajorPoints
 
 WorldWideView Rust data-source package for `arcgis.55a07895881a.l7`.
 

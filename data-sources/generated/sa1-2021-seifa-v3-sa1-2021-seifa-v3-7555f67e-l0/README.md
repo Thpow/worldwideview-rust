@@ -1,4 +1,4 @@
-# SA1_2021_SEIFA_v3: SA1_2021_SEIFA_v3
+# SA1 2021 SEIFA
 
 WorldWideView Rust data-source package for `arcgis.7555f67e5112.l0`.
 

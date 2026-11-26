@@ -1,4 +1,4 @@
-# NC_PublicWifi_pts_2020: NC_PublicWifi_Pts_Schools
+# NC PublicWifi pts 2020 — NC PublicWifi Pts Schools
 
 WorldWideView Rust data-source package for `arcgis.89485adf7eb2.l0`.
 

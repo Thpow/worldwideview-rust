@@ -1,4 +1,4 @@
-# BBRC2024_gdb - Layer: Benthic_Annual_Fixed_Stations
+# BBRC2024 - Layer — Benthic Annual Fixed Stations
 
 WorldWideView Rust data-source package for `arcgis.10b30072e474.l16`.
 

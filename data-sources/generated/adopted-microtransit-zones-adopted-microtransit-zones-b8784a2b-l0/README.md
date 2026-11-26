@@ -1,4 +1,4 @@
-# Adopted Microtransit Zones: Adopted_Microtransit_Zones
+# Adopted Microtransit Zones
 
 WorldWideView Rust data-source package for `arcgis.b8784a2b80c8.l0`.
 

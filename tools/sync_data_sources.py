@@ -55,6 +55,11 @@ def main():
             "--target",
             str(args.ckan_arcgis_target),
         ])
+    commands.append([
+        sys.executable,
+        str(ROOT / "tools" / "enrich_source_presentation.py"),
+        str(ROOT / "data-sources"),
+    ])
     for command in commands:
         print("+", " ".join(command), flush=True)
         subprocess.run(command, cwd=ROOT, check=True)

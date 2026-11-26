@@ -1,4 +1,4 @@
-# VaccineLocations: VaccineLocations
+# Vaccine Locations
 
 WorldWideView Rust data-source package for `arcgis.9e93823b7c18.l0`.
 

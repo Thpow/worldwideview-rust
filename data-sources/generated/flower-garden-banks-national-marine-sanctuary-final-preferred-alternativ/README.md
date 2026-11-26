@@ -1,4 +1,4 @@
-# Flower Garden Banks National Marine Sanctuary Final Preferred Alternative: 201810_Proposed_Action_NAD83
+# Flower Garden Banks National Marine Sanctuary Final Preferred Alternative
 
 WorldWideView Rust data-source package for `arcgis.00b361b2dfe9.l0`.
 

@@ -1,4 +1,4 @@
-# County of Nevada Boundary with CDN: county_boundary
+# County of Nevada Boundary with CDN — county boundary
 
 WorldWideView Rust data-source package for `arcgis.5a3f46beae1f.l0`.
 

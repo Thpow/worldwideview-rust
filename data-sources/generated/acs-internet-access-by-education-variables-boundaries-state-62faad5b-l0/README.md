@@ -1,4 +1,4 @@
-# ACS Internet Access by Education Variables - Boundaries: State
+# ACS Internet Access by Education Variables - Boundaries — State
 
 WorldWideView Rust data-source package for `arcgis.62faad5b76b0.l0`.
 

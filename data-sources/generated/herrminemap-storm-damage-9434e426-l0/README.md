@@ -1,4 +1,4 @@
-# HerrmineMap: Storm Damage
+# HerrmineMap — Storm Damage
 
 WorldWideView Rust data-source package for `arcgis.9434e426ee4b.l0`.
 

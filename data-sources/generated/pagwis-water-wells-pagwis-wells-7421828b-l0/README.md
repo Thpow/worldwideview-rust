@@ -1,4 +1,4 @@
-# PAGWIS Water Wells: PAGWIS Wells
+# Pagwis Water Wells — Pagwis Wells
 
 WorldWideView Rust data-source package for `arcgis.7421828ba6c4.l0`.
 

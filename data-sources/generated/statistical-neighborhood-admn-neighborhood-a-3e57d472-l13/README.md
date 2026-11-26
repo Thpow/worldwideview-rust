@@ -1,4 +1,4 @@
-# Statistical Neighborhood: ADMN_NEIGHBORHOOD_A
+# Statistical Neighborhood — ADMN Neighborhood A
 
 WorldWideView Rust data-source package for `arcgis.3e57d472afbf.l13`.
 

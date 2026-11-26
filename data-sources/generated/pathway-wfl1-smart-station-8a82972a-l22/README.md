@@ -1,4 +1,4 @@
-# Pathway_WFL1: SMART Station
+# Pathway — SMART Station
 
 WorldWideView Rust data-source package for `arcgis.8a82972a2723.l22`.
 

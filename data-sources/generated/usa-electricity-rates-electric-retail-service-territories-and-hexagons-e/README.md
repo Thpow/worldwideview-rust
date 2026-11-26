@@ -1,4 +1,4 @@
-# USA Electricity Rates - Electric Retail Service Territories and Hexagons: Electricity Rates (Median) Resolution 5
+# USA Electricity Rates - Electric Retail Service Territories and Hexagons — Electricity Rates
 
 WorldWideView Rust data-source package for `arcgis.3f717719a01b.l2`.
 

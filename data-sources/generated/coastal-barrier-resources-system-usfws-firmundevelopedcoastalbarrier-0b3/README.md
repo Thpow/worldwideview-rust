@@ -1,4 +1,4 @@
-# Coastal Barrier Resources System (USFWS): FIRMUndevelopedCoastalBarrier
+# Coastal Barrier Resources System (USFWS) — FIRM Undeveloped Coastal Barrier
 
 WorldWideView Rust data-source package for `arcgis.0b3b4f6a58fb.l0`.
 

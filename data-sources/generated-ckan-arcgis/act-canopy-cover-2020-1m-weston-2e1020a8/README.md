@@ -1,4 +1,4 @@
-# ACT Canopy Cover 2020 1m WESTON: ACT Canopy Cover 2020 1m WESTON
+# ACT Canopy Cover 2020 1m Weston
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

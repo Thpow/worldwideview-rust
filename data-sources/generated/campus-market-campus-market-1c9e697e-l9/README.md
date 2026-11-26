@@ -1,4 +1,4 @@
-# Campus_Market: Campus_Market
+# Campus Market
 
 WorldWideView Rust data-source package for `arcgis.1c9e697ec36d.l9`.
 

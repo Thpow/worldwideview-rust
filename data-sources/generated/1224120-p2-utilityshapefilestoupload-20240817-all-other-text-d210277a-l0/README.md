@@ -1,4 +1,4 @@
-# _1224120_P2_UtilityShapeFilesToUpload_20240817: All Other Text
+# All Other Text
 
 WorldWideView Rust data-source package for `arcgis.d210277a55aa.l0`.
 

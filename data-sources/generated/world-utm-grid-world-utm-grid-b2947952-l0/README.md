@@ -1,4 +1,4 @@
-# World UTM Grid: World_UTM_Grid
+# World UTM Grid
 
 WorldWideView Rust data-source package for `arcgis.b294795270aa.l0`.
 

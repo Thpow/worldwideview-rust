@@ -1,4 +1,4 @@
-# ACTGOV Shelter Assets: ACTGOV Shelter Assets
+# ACTGOV Shelter Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

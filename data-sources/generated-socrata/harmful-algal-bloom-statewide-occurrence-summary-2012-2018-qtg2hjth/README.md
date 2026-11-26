@@ -1,4 +1,4 @@
-# Harmful Algal Bloom Statewide Occurrence Summary: 2012-2018
+# Harmful Algal Bloom Statewide Occurrence Summary
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

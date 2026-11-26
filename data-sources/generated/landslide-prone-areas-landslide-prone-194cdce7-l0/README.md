@@ -1,4 +1,4 @@
-# Landslide Prone Areas: Landslide Prone
+# Landslide Prone Areas — Landslide Prone
 
 WorldWideView Rust data-source package for `arcgis.194cdce70d08.l0`.
 

@@ -1,4 +1,4 @@
-# EvacuationCenter: EvacuationCenter
+# Evacuation Center
 
 WorldWideView Rust data-source package for `arcgis.be7d5d7124f0.l0`.
 

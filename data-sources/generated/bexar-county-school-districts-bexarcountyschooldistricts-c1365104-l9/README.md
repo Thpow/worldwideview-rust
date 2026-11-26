@@ -1,4 +1,4 @@
-# Bexar County School Districts: BexarCountySchoolDistricts
+# Bexar County School Districts
 
 WorldWideView Rust data-source package for `arcgis.c13651043e83.l9`.
 

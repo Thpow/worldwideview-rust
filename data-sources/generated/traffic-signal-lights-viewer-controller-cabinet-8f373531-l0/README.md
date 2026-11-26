@@ -1,4 +1,4 @@
-# Traffic Signal Lights Viewer: Controller Cabinet
+# Traffic Signal Lights Viewer — Controller Cabinet
 
 WorldWideView Rust data-source package for `arcgis.8f373531b938.l0`.
 

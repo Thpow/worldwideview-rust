@@ -1,4 +1,4 @@
-# EducationalFacilities_public: Educational Facilities
+# Educational Facilities public — Educational Facilities (pittsfieldgis)
 
 WorldWideView Rust data-source package for `arcgis.75d62d42a9c5.l0`.
 

@@ -1,4 +1,4 @@
-# Stormwater Control Proprietary Device: Stormwater: Proprietary Device Component
+# Stormwater Control Proprietary Device — Proprietary Device Component
 
 WorldWideView Rust data-source package for `arcgis.d5db64c60d2b.l0`.
 

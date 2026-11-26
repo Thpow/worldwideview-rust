@@ -1,4 +1,4 @@
-# BLM Surface Ownership: Surface Ownership
+# BLM Surface Ownership
 
 WorldWideView Rust data-source package for `arcgis.5c87dc501a4b.l0`.
 

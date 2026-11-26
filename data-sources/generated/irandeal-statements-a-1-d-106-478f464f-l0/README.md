@@ -1,4 +1,4 @@
-# IranDeal_Statements: $A$1:$D$106
+# IranDeal Statements — $d$106
 
 WorldWideView Rust data-source package for `arcgis.478f464f34b3.l0`.
 

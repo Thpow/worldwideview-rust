@@ -1,4 +1,4 @@
-# Low to Moderate Income: Census Tracts
+# Low to Moderate Income — Census Tracts
 
 WorldWideView Rust data-source package for `arcgis.1695336be90b.l0`.
 

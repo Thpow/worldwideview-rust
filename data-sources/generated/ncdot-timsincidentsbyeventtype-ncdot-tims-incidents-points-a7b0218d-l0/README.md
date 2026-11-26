@@ -1,4 +1,4 @@
-# NCDOT_TIMSIncidentsByEventType: NCDOT TIMS Incidents Points
+# NCDOT TIMS Incidents By Event Type — NCDOT TIMS Incidents Points
 
 WorldWideView Rust data-source package for `arcgis.a7b0218d339a.l0`.
 

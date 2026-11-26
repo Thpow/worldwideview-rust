@@ -1,4 +1,4 @@
-# Standardized Precipitation Index (SPI) 1981 - Present: 1-month SPI
+# Standardized Precipitation Index (SPI) 1981 - Present — 1-month SPI
 
 WorldWideView Rust data-source package for `arcgis.8aec7dfe18d2.l0`.
 

@@ -1,4 +1,4 @@
-# PNRUN_13062023: drone
+# drone
 
 WorldWideView Rust data-source package for `arcgis.63a770c549af.l0`.
 

@@ -1,4 +1,4 @@
-# Hospital: FacDB_20220630
+# Hospital
 
 WorldWideView Rust data-source package for `arcgis.947b2864b76d.l0`.
 

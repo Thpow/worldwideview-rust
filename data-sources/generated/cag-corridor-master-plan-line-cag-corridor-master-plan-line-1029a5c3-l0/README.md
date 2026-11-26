@@ -1,4 +1,4 @@
-# CAG Corridor Master Plan (Line): CAG Corridor Master Plan Line
+# CAG Corridor Master Plan (Line)
 
 WorldWideView Rust data-source package for `arcgis.1029a5c358a0.l0`.
 

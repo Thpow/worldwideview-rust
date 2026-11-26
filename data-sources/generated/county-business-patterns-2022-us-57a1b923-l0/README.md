@@ -1,4 +1,4 @@
-# County Business Patterns 2022: US
+# County Business Patterns 2022
 
 WorldWideView Rust data-source package for `arcgis.57a1b9237308.l0`.
 

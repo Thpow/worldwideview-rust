@@ -1,4 +1,4 @@
-# FS_Service_Territory_2020_LABELS_ONLY: SECO_Label_Grid05_edge
+# FS Service Territory 2020 Labels ONLY — SECO Label Grid05 edge
 
 WorldWideView Rust data-source package for `arcgis.055bec2697d0.l0`.
 

@@ -1,4 +1,4 @@
-# LINZ NZ Suburbs and Localities: NZ Suburbs and Localities
+# LINZ NZ Suburbs and Localities
 
 WorldWideView Rust data-source package for `arcgis.cfe52bdf2a76.l0`.
 

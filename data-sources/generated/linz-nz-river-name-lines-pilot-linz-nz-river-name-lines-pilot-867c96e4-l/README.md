@@ -1,4 +1,4 @@
-# LINZ NZ River Name Lines - Pilot: LINZ NZ River Name Lines - Pilot
+# LINZ NZ River Name Lines - Pilot
 
 WorldWideView Rust data-source package for `arcgis.867c96e4c20c.l0`.
 

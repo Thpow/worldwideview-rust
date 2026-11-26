@@ -1,4 +1,4 @@
-# Airspace Notification Buffers: AirspaceNotificationBuffers
+# Airspace Notification Buffers
 
 WorldWideView Rust data-source package for `arcgis.6817b5a79ba7.l0`.
 

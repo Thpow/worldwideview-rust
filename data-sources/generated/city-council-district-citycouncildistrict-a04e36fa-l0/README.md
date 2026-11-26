@@ -1,4 +1,4 @@
-# City Council District: CityCouncilDistrict
+# City Council District
 
 WorldWideView Rust data-source package for `arcgis.a04e36fabf2a.l0`.
 

@@ -1,4 +1,4 @@
-# LVMPD Reported NIBRS Bribery: Bribery
+# LVMPD Reported NIBRS Bribery
 
 WorldWideView Rust data-source package for `arcgis.6bfc4ff964bf.l0`.
 

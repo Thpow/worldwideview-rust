@@ -1,4 +1,4 @@
-# Wastewater Treatment Plants: Wastewater Treatment Plants
+# Wastewater Treatment Plants
 
 WorldWideView Rust data-source package for `arcgis.c3573466383d.l0`.
 

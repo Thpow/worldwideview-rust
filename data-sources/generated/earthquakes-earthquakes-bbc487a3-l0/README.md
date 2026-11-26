@@ -1,4 +1,4 @@
-# Earthquakes: Earthquakes
+# Earthquakes
 
 WorldWideView Rust data-source package for `arcgis.bbc487a31935.l0`.
 

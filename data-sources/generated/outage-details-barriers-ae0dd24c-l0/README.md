@@ -1,4 +1,4 @@
-# Outage Details: Barriers
+# Outage Details — Barriers
 
 WorldWideView Rust data-source package for `arcgis.ae0dd24c77d8.l0`.
 

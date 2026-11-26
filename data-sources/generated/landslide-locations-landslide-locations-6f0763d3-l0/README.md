@@ -1,4 +1,4 @@
-# Landslide Locations: Landslide Locations
+# Landslide Locations
 
 WorldWideView Rust data-source package for `arcgis.6f0763d30202.l0`.
 

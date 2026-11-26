@@ -1,4 +1,4 @@
-# GDOT 511 Events Public View: GDOT_511_Events_v2
+# GDOT 511 Events Public View — GDOT 511 Events
 
 WorldWideView Rust data-source package for `arcgis.24c16968306b.l0`.
 

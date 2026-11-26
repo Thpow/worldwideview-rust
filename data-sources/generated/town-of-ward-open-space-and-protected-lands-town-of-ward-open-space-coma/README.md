@@ -1,4 +1,4 @@
-# Town of Ward Open Space and Protected Lands: Town of Ward Open Space (COMaP)
+# Town of Ward Open Space and Protected Lands — Town of Ward Open Space (COMaP)
 
 WorldWideView Rust data-source package for `arcgis.ea8c8f815793.l9`.
 

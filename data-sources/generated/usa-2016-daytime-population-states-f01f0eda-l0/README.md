@@ -1,4 +1,4 @@
-# USA 2016 Daytime Population: States
+# USA 2016 Daytime Population — States
 
 WorldWideView Rust data-source package for `arcgis.f01f0eda7663.l0`.
 

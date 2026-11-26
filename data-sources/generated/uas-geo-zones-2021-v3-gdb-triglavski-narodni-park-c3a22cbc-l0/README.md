@@ -1,4 +1,4 @@
-# UAS_geo_zones_2021_V3_gdb: Triglavski narodni park
+# UAS geo zones 2021 — Triglavski narodni park
 
 WorldWideView Rust data-source package for `arcgis.c3a22cbcc54e.l0`.
 

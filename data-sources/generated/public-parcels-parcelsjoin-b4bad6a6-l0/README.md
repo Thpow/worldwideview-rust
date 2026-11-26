@@ -1,4 +1,4 @@
-# Public Parcels: ParcelsJoin
+# Public Parcels — ParcelsJoin
 
 WorldWideView Rust data-source package for `arcgis.b4bad6a66ee5.l0`.
 

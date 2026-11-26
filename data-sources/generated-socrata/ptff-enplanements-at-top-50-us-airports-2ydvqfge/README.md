@@ -1,4 +1,4 @@
-# PTFF_Enplanements at Top 50 US Airports
+# PTFF Enplanements at Top 50 US Airports
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

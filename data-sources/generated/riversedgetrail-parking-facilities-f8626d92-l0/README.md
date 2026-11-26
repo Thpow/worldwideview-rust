@@ -1,4 +1,4 @@
-# RiversEdgeTrail: Parking Facilities
+# Rivers Edge Trail — Parking Facilities
 
 WorldWideView Rust data-source package for `arcgis.f8626d923573.l0`.
 

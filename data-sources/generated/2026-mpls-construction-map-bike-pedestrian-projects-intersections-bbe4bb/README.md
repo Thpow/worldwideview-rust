@@ -1,4 +1,4 @@
-# 2026_Mpls_Construction_Map: Bike/Pedestrian Projects (Intersections)
+# 2026 Mpls Construction Map — Bike/Pedestrian Projects (Intersections)
 
 WorldWideView Rust data-source package for `arcgis.bbe4bbf81616.l1`.
 

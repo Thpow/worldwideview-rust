@@ -1,4 +1,4 @@
-# BLM MT SMA Surface Ownership Polygon: BLM MT SMA Surface Ownership Polygon
+# BLM MT SMA Surface Ownership Polygon
 
 WorldWideView Rust data-source package for `arcgis.138e109140ea.l3`.
 

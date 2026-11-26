@@ -50,6 +50,8 @@ impl IssPositionSource {
                     entity_type: "model".into(),
                     color: Some("#22d3ee".into()),
                     icon: None,
+                    icon_color: None,
+                    icon_scale: None,
                     size_field: None,
                     label_field: None,
                     model_url: None,

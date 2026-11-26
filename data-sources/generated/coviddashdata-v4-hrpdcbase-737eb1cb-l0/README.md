@@ -1,4 +1,4 @@
-# COVIDDashData_v4: HRPDCbase
+# COVID Dash Data — HRPDCbase
 
 WorldWideView Rust data-source package for `arcgis.737eb1cbcffb.l0`.
 

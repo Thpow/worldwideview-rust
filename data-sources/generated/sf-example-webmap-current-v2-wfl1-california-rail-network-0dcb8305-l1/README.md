@@ -1,4 +1,4 @@
-# SF Example Webmap _ Current_v2_WFL1: California Rail Network
+# SF Example Webmap Current — California Rail Network
 
 WorldWideView Rust data-source package for `arcgis.0dcb83054045.l1`.
 

@@ -1,4 +1,4 @@
-# IMSR_Incident_Locations View: Current: IMSR_Incident_Locations
+# IMSR Incident Locations View — IMSR Incident Locations
 
 WorldWideView Rust data-source package for `arcgis.20c1f27e9db9.l0`.
 

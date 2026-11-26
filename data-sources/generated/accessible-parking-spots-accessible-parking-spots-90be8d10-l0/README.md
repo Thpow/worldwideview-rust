@@ -1,4 +1,4 @@
-# Accessible Parking Spots: Accessible Parking Spots
+# Accessible Parking Spots
 
 WorldWideView Rust data-source package for `arcgis.90be8d1040e5.l0`.
 

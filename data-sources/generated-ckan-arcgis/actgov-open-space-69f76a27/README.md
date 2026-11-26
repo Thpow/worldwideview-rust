@@ -1,4 +1,4 @@
-# ACTGOV OPEN SPACE: ACTGOV OPEN SPACE
+# ACTGOV OPEN SPACE
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

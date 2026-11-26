@@ -1,4 +1,4 @@
-# USA_Wildfires_v1: Current_Incidents
+# USA Wildfires — Current Incidents
 
 WorldWideView Rust data-source package for `arcgis.be956e58e9dc.l0`.
 

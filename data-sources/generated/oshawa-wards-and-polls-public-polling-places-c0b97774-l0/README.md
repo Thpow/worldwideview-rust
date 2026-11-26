@@ -1,4 +1,4 @@
-# Oshawa Wards and Polls (Public): Polling Places
+# Oshawa Wards and Polls (Public) — Polling Places
 
 WorldWideView Rust data-source package for `arcgis.c0b97774dbe2.l0`.
 

@@ -1,4 +1,4 @@
-# SDSO_CAD_MAP_WGS84_021226_WFL1: Intersections 110525
+# Intersections 110525
 
 WorldWideView Rust data-source package for `arcgis.cc44b5dfc6cb.l2`.
 

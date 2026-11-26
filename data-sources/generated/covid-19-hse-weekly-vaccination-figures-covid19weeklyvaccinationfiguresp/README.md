@@ -1,4 +1,4 @@
-# COVID-19 HSE Weekly Vaccination Figures: COVID19WeeklyVaccinationFiguresProduction
+# COVID-19 HSE Weekly Vaccination Figures — COVID19 Weekly Vaccination Figures Production
 
 WorldWideView Rust data-source package for `arcgis.0101ed10351e.l0`.
 

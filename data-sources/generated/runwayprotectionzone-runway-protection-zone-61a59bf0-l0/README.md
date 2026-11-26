@@ -1,4 +1,4 @@
-# RunwayProtectionZone: Runway Protection Zone
+# Runway Protection Zone
 
 WorldWideView Rust data-source package for `arcgis.61a59bf007ed.l0`.
 

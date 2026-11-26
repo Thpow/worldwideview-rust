@@ -1,4 +1,4 @@
-# USA Parks: USA Parks
+# USA Parks
 
 WorldWideView Rust data-source package for `arcgis.e49e181ac82c.l0`.
 

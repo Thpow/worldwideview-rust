@@ -1,4 +1,4 @@
-# Current Air Quality Feature: Hourly AQI
+# Current Air Quality Feature — Hourly AQI
 
 WorldWideView Rust data-source package for `arcgis.d50c7062e902.l0`.
 

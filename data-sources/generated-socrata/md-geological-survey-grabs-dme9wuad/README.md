@@ -1,4 +1,4 @@
-# MD Geological Survey Grabs
+# MD Geological Survey Grabs (opendata.maryland.gov)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

@@ -1,4 +1,4 @@
-# Mammals Connected Habitat: Mammals Connected Habitat
+# Mammals Connected Habitat
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

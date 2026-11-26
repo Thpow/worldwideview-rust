@@ -1,4 +1,4 @@
-# KenoraOfficialPlan: Closed_Cemetery
+# Kenora Official Plan — Closed Cemetery
 
 WorldWideView Rust data-source package for `arcgis.488650e37f0e.l0`.
 

@@ -1,4 +1,4 @@
-# VPC Base: UtilityPole
+# VPC Base — UtilityPole
 
 WorldWideView Rust data-source package for `arcgis.5b7c4486ba77.l5`.
 

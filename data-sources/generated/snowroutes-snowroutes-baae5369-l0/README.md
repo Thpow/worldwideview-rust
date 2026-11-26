@@ -1,4 +1,4 @@
-# SnowRoutes: SnowRoutes
+# SnowRoutes
 
 WorldWideView Rust data-source package for `arcgis.baae53691cc6.l0`.
 

@@ -485,4 +485,70 @@ mod tests {
             loaded.len()
         );
     }
+
+    #[test]
+    fn all_source_packages_have_proper_names_and_semantic_visualizations() {
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data-sources");
+        if !root.exists() {
+            return;
+        }
+        let mut files = Vec::new();
+        visit_manifest_files(&root, 0, &mut files);
+        assert!(
+            files.len() >= 6_600,
+            "expected the integrated catalog to remain present, got {} packages",
+            files.len()
+        );
+        let mut names = std::collections::HashSet::new();
+        for file in files {
+            let text = fs::read_to_string(&file).expect("manifest should be readable");
+            let raw: Value = serde_json::from_str(&text).expect("manifest should be valid JSON");
+            let manifest: PluginManifest =
+                serde_json::from_value(raw).expect("manifest should match the schema");
+            let normalized_name: String = manifest
+                .name
+                .chars()
+                .filter(|character| character.is_alphanumeric())
+                .flat_map(char::to_lowercase)
+                .collect();
+            assert!(
+                normalized_name.len() >= 3,
+                "{} has an incomplete display name",
+                file.display()
+            );
+            assert!(
+                names.insert(normalized_name),
+                "{} duplicates a human-facing source name",
+                file.display()
+            );
+            let rendering = manifest
+                .rendering
+                .as_ref()
+                .expect("every source package must declare rendering");
+            assert_eq!(rendering.entity_type, "billboard");
+            let icon = rendering
+                .icon
+                .as_ref()
+                .expect("every source package must use a semantic icon");
+            assert!(icon.starts_with("/icons/semantic/"));
+            assert!(icon.ends_with(".png"));
+            let icon_path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+                .join("../../web")
+                .join(icon.trim_start_matches('/'));
+            assert!(
+                icon_path.is_file(),
+                "{} references missing icon {}",
+                file.display(),
+                icon
+            );
+            let scale = rendering
+                .icon_scale
+                .expect("semantic icons need explicit scale");
+            assert!((0.3..=1.5).contains(&scale));
+            assert!(rendering
+                .color
+                .as_deref()
+                .is_some_and(|color| color.starts_with('#') && color.len() == 7));
+        }
+    }
 }

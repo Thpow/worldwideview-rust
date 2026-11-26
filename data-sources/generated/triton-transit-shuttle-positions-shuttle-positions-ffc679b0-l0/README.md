@@ -1,4 +1,4 @@
-# Triton Transit Shuttle Positions: shuttle_positions
+# Triton Transit Shuttle Positions
 
 WorldWideView Rust data-source package for `arcgis.ffc679b0037d.l0`.
 

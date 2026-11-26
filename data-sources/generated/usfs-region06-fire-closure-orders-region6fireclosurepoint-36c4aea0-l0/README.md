@@ -1,4 +1,4 @@
-# USFS Region06 - Fire Closure Orders: Region6FireClosurePoint
+# USFS Region06 - Fire Closure Orders — Region6 Fire Closure Point
 
 WorldWideView Rust data-source package for `arcgis.36c4aea0ce70.l0`.
 

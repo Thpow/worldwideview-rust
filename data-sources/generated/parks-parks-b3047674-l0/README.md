@@ -1,4 +1,4 @@
-# Parks: Parks
+# Parks
 
 WorldWideView Rust data-source package for `arcgis.b3047674f3f0.l0`.
 

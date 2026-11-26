@@ -1,4 +1,4 @@
-# GIM 3 SFRA Flood Zone A: GIM 3 - SFRA Flood Zone A
+# GIM 3 - SFRA Flood Zone A
 
 WorldWideView Rust data-source package for `arcgis.980bf333f9b2.l0`.
 

@@ -1,4 +1,4 @@
-# Oklahoma Tribal Statistical Areas: Oklahoma Tribal Statistical Areas
+# Oklahoma Tribal Statistical Areas
 
 WorldWideView Rust data-source package for `arcgis.417d202e8213.l0`.
 

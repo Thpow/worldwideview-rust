@@ -1,4 +1,4 @@
-# Geologic Map of North America: Cities
+# Geologic Map of North America — Cities
 
 WorldWideView Rust data-source package for `arcgis.299659d7e6cf.l3`.
 

@@ -1,4 +1,4 @@
-# Yosemite National Park Boundary_3 part: Yosemite_NationalPark_Projec1
+# Yosemite National Park Boundary 3 part — Yosemite National Park Projec1
 
 WorldWideView Rust data-source package for `arcgis.a9dcbc46e7d8.l0`.
 

@@ -1,4 +1,4 @@
-# LATEST_CORE_SITE_READINGS: LATEST_CORE_SITE_READINGS
+# Latest CORE SITE Readings
 
 WorldWideView Rust data-source package for `arcgis.3899a0655777.l0`.
 

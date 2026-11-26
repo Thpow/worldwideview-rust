@@ -1,4 +1,4 @@
-# Historical National Boundaries: Year_2000
+# Historical National Boundaries — Year 2000
 
 WorldWideView Rust data-source package for `arcgis.85e35d64d67f.l0`.
 

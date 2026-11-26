@@ -1,4 +1,4 @@
-# USA Major Cities: USA Major Cities
+# USA Major Cities
 
 WorldWideView Rust data-source package for `arcgis.9df5e769bfe8.l0`.
 

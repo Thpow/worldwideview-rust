@@ -1,4 +1,4 @@
-# TEO_DOC_Layers: ECC
+# TEO DOC Layers — ECC
 
 WorldWideView Rust data-source package for `arcgis.fdfa5587862a.l1`.
 

@@ -1,4 +1,4 @@
-# Lutsen Mountains Spatial Data: Proposed Snowmobile Trail Realignment
+# Lutsen Mountains Spatial Data — Proposed Snowmobile Trail Realignment
 
 WorldWideView Rust data-source package for `arcgis.5d73c9e36c90.l5`.
 

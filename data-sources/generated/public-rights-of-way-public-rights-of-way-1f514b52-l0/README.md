@@ -1,4 +1,4 @@
-# Public Rights of Way: Public Rights of Way
+# Public Rights of Way
 
 WorldWideView Rust data-source package for `arcgis.1f514b522aa9.l0`.
 

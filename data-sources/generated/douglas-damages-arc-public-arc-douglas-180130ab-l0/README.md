@@ -1,4 +1,4 @@
-# Douglas Damages ARC Public: ARC_Douglas
+# Douglas Damages ARC Public — ARC Douglas
 
 WorldWideView Rust data-source package for `arcgis.180130ab9d5e.l0`.
 

@@ -1,4 +1,4 @@
-# Amtrak Routes: Amtrak Routes
+# Amtrak Routes
 
 WorldWideView Rust data-source package for `arcgis.8f534a0c7468.l0`.
 

@@ -1,4 +1,4 @@
-# SLCPD_Patrol_Areas: SLCPD Patrol Areas
+# SLCPD Patrol Areas
 
 WorldWideView Rust data-source package for `arcgis.541e375cec12.l0`.
 

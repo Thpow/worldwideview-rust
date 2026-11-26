@@ -1,4 +1,4 @@
-# Tuscaloosa Administrative Areas: Tuscaloosa City Council Districts
+# Tuscaloosa Administrative Areas — Tuscaloosa City Council Districts
 
 WorldWideView Rust data-source package for `arcgis.0c14f6ca55cc.l0`.
 

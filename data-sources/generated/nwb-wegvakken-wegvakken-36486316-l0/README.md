@@ -1,4 +1,4 @@
-# NWB - Wegvakken: Wegvakken
+# NWB - Wegvakken
 
 WorldWideView Rust data-source package for `arcgis.36486316f867.l0`.
 

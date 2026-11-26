@@ -1,4 +1,4 @@
-# Last Spring Freeze Station Dates: stn_last_freeze_mod
+# Last Spring Freeze Station Dates — stn last freeze mod
 
 WorldWideView Rust data-source package for `arcgis.1dc33e93209d.l0`.
 

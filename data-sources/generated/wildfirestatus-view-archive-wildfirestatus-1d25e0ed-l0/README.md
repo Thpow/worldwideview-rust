@@ -1,4 +1,4 @@
-# WildfireStatus_view_archive: WildfireStatus
+# Wildfire Status view archive — Wildfire Status
 
 WorldWideView Rust data-source package for `arcgis.1d25e0ed27d5.l0`.
 

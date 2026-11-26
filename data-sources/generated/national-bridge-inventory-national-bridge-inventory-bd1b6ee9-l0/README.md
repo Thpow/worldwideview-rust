@@ -1,4 +1,4 @@
-# National Bridge Inventory: National Bridge Inventory
+# National Bridge Inventory
 
 WorldWideView Rust data-source package for `arcgis.bd1b6ee96713.l0`.
 

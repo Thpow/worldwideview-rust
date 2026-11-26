@@ -1,4 +1,4 @@
-# Orange County School Districts: UnifiedSchoolDistricts
+# Orange County School Districts — Unified School Districts
 
 WorldWideView Rust data-source package for `arcgis.2c13e224db10.l0`.
 

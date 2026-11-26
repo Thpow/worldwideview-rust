@@ -1,4 +1,4 @@
-# State-Maintained Roadway 10th Milepoints in Kentucky: State Road Milepoints 10th
+# State-Maintained Roadway 10th Milepoints in Kentucky — State Road Milepoints 10th
 
 WorldWideView Rust data-source package for `arcgis.943b03146603.l0`.
 

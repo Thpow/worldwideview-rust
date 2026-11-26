@@ -1,4 +1,4 @@
-# Sites_of_Special_Scientific_Interest: Sites of Special Scientific Interest
+# Sites of Special Scientific Interest
 
 WorldWideView Rust data-source package for `arcgis.b243da0bc216.l0`.
 

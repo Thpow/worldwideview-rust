@@ -1,4 +1,4 @@
-# Lake Tahoe Water Trail and Access Points: Campgrounds
+# Lake Tahoe Water Trail and Access Points — Campgrounds
 
 WorldWideView Rust data-source package for `arcgis.04d837b8f8f3.l1`.
 

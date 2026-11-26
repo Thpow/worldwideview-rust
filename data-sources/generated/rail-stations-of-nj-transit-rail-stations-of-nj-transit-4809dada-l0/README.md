@@ -1,4 +1,4 @@
-# Rail Stations of NJ Transit: Rail Stations of NJ Transit
+# Rail Stations of NJ Transit
 
 WorldWideView Rust data-source package for `arcgis.4809dada94c5.l0`.
 

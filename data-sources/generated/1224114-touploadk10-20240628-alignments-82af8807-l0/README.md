@@ -1,4 +1,4 @@
-# _1224114_ToUploadK10_20240628: Alignments
+# Alignments
 
 WorldWideView Rust data-source package for `arcgis.82af8807198c.l0`.
 

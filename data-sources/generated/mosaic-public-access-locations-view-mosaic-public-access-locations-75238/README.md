@@ -1,4 +1,4 @@
-# Mosaic_Public_Access_Locations_View: Mosaic_Public_Access_Locations
+# Mosaic Public Access Locations View — Mosaic Public Access Locations
 
 WorldWideView Rust data-source package for `arcgis.752387fb398f.l0`.
 

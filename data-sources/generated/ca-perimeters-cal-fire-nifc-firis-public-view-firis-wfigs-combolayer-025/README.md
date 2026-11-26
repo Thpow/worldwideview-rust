@@ -1,4 +1,4 @@
-# CA Perimeters CAL FIRE NIFC FIRIS public view: FIRIS WFIGS ComboLayer
+# CA Perimeters CAL FIRE NIFC FIRIS public view — FIRIS WFIGS ComboLayer
 
 WorldWideView Rust data-source package for `arcgis.025fb2ea05f1.l0`.
 

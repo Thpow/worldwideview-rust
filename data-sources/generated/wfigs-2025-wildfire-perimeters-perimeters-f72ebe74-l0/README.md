@@ -1,4 +1,4 @@
-# WFIGS 2025 Wildfire Perimeters: Perimeters
+# WFIGS 2025 Wildfire Perimeters
 
 WorldWideView Rust data-source package for `arcgis.f72ebe741e3b.l0`.
 

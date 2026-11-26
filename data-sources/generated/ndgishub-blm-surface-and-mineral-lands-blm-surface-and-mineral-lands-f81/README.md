@@ -1,4 +1,4 @@
-# NDGISHUB BLM Surface and Mineral Lands: BLM Surface and Mineral Lands
+# Ndgishub BLM Surface and Mineral Lands
 
 WorldWideView Rust data-source package for `arcgis.f813fb0f5500.l0`.
 

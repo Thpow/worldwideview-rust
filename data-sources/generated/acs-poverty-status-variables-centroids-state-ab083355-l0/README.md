@@ -1,4 +1,4 @@
-# ACS Poverty Status Variables - Centroids: State
+# ACS Poverty Status Variables - Centroids — State
 
 WorldWideView Rust data-source package for `arcgis.ab0833551488.l0`.
 

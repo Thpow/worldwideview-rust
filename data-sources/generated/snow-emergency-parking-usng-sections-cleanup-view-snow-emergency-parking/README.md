@@ -1,4 +1,4 @@
-# Snow Emergency Parking USNG Sections Cleanup View: Snow Emergency Parking
+# Snow Emergency Parking USNG Sections Cleanup View — Snow Emergency Parking
 
 WorldWideView Rust data-source package for `arcgis.1306d88124ea.l0`.
 

@@ -1,4 +1,4 @@
-# Sandbox v10 Mobile Edit View - 0d8f9d: Waypoints
+# Sandbox Mobile Edit View - 0d8f9d — Waypoints
 
 WorldWideView Rust data-source package for `arcgis.48e96d1c8f9f.l0`.
 

@@ -1,4 +1,4 @@
-# Public Emergency Map Citywide Message Area View: Citywide Message Area
+# Public Emergency Map Citywide Message Area View — Citywide Message Area
 
 WorldWideView Rust data-source package for `arcgis.e11fd1b6d0c5.l0`.
 

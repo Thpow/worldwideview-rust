@@ -1,4 +1,4 @@
-# Legacy Baton Rouge Traffic Incidents (2021 - 2022)
+# Baton Rouge Traffic Incidents (2021 - 2022)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

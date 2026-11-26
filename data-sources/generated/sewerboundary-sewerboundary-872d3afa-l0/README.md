@@ -1,4 +1,4 @@
-# SewerBoundary: SewerBoundary
+# Sewer Boundary
 
 WorldWideView Rust data-source package for `arcgis.872d3afa633a.l0`.
 

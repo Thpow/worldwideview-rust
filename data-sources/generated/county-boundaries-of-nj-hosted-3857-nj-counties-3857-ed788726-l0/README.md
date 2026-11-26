@@ -1,4 +1,4 @@
-# County Boundaries of NJ, Hosted, 3857: NJ Counties 3857
+# County Boundaries of NJ, Hosted, 3857 — NJ Counties 3857
 
 WorldWideView Rust data-source package for `arcgis.ed7887264b05.l0`.
 

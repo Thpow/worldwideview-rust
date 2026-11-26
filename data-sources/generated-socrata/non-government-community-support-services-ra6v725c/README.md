@@ -1,4 +1,4 @@
-# Non-Government Community Support Services
+# Non-Government Community Support Services (opendata.maryland.gov)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

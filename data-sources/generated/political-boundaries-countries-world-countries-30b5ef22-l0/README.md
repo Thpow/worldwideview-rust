@@ -1,4 +1,4 @@
-# Political Boundaries - Countries: World_Countries
+# Political Boundaries - Countries — World Countries
 
 WorldWideView Rust data-source package for `arcgis.30b5ef2245cb.l0`.
 

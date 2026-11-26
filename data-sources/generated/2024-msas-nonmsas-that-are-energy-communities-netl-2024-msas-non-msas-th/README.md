@@ -1,4 +1,4 @@
-# 2024_MSAs_NonMSAs_that_are_Energy_Communities (NETL): 2024 MSAs/Non-MSAs that are Energy Communities
+# 2024 MSAs NonMSAs that are Energy Communities (NETL) — 2024 MSAs/Non-MSAs that are Energy
 
 WorldWideView Rust data-source package for `arcgis.29402669978c.l0`.
 

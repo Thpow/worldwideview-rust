@@ -1,4 +1,4 @@
-# InclusionaryHousingOverlayDistrict: Inclusionary Housing Overlay District
+# Inclusionary Housing Overlay District
 
 WorldWideView Rust data-source package for `arcgis.61111e906e76.l0`.
 

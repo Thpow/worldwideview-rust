@@ -1,4 +1,4 @@
-# Commission2020: Commission Districts 2020
+# Commission2020 — Commission Districts 2020
 
 WorldWideView Rust data-source package for `arcgis.22fe2d604674.l0`.
 

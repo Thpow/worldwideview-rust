@@ -1,4 +1,4 @@
-# Extinguished Mutual Aid Wildfires: Alberta Fire Locations
+# Extinguished Mutual Aid Wildfires — Alberta Fire Locations
 
 WorldWideView Rust data-source package for `arcgis.c62de97745ee.l0`.
 

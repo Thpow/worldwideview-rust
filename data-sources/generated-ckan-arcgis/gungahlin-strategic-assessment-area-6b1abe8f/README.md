@@ -1,4 +1,4 @@
-# Gungahlin Strategic Assessment Area: Gungahlin_Strategic_Assessment_Area
+# Gungahlin Strategic Assessment Area
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

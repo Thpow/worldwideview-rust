@@ -1,4 +1,4 @@
-# Quarantine_ThousandCankersDisease: Quarantine_ThousandCankersDisease
+# Quarantine Thousand Cankers Disease
 
 WorldWideView Rust data-source package for `arcgis.e5d4f6d158c2.l0`.
 

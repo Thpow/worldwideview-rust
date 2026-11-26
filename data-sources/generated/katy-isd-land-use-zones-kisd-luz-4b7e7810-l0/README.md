@@ -1,4 +1,4 @@
-# Katy ISD Land Use Zones: KISD_LUZ
+# Katy ISD Land Use Zones — KISD LUZ
 
 WorldWideView Rust data-source package for `arcgis.4b7e7810f97d.l0`.
 

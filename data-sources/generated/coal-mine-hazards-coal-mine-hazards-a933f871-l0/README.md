@@ -1,4 +1,4 @@
-# Coal Mine Hazards: Coal mine hazards
+# Coal Mine Hazards
 
 WorldWideView Rust data-source package for `arcgis.a933f871974d.l0`.
 

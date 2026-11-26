@@ -1,4 +1,4 @@
-# Sea Level Rise_ArcGIS Lab_WFL1: Flooded Streets (2040)
+# Sea Level Rise ArcGIS Lab — Flooded Streets (2040)
 
 WorldWideView Rust data-source package for `arcgis.e1374346e24b.l1`.
 

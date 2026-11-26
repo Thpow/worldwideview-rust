@@ -1,4 +1,4 @@
-# U.S. Census Blocks: Census_Blocks
+# U.S. Census Blocks
 
 WorldWideView Rust data-source package for `arcgis.b1670f611913.l0`.
 

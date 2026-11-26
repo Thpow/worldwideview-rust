@@ -1,4 +1,4 @@
-# Victoria Geology (Geology_1_250_1_50): GeolUnit_50k_py
+# Victoria Geology (Geology 1 250 1 50) — GeolUnit 50k py
 
 WorldWideView Rust data-source package for `arcgis.7eec39e79956.l0`.
 

@@ -1,4 +1,4 @@
-# COVID-19 HSE Daily Vaccination Figures: COVID19DailyVaccinationFiguresProduction
+# COVID-19 HSE Daily Vaccination Figures — COVID19 Daily Vaccination Figures Production
 
 WorldWideView Rust data-source package for `arcgis.a0e3a1c53ad8.l0`.
 

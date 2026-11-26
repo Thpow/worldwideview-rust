@@ -1,4 +1,4 @@
-# USA Census 2020 Redistricting Tracts: Tracts
+# USA Census 2020 Redistricting Tracts
 
 WorldWideView Rust data-source package for `arcgis.e3a7d2d3e583.l0`.
 

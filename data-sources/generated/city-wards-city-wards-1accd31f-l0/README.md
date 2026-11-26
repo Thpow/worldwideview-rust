@@ -1,4 +1,4 @@
-# City Wards: City_Wards
+# City Wards
 
 WorldWideView Rust data-source package for `arcgis.1accd31fd5f3.l0`.
 

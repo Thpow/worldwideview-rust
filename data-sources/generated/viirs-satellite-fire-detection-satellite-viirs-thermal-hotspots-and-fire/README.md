@@ -1,4 +1,4 @@
-# VIIRs Satellite Fire Detection: Satellite (VIIRS) Thermal Hotspots and Fire Activity
+# VIIRs Satellite Fire Detection — Satellite (VIIRS) Thermal Hotspots and Fire Activity
 
 WorldWideView Rust data-source package for `arcgis.f37c47533ec1.l0`.
 

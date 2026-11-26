@@ -1,4 +1,4 @@
-# Water Hydrant: Water Hydrant
+# Water Hydrant (opendata goldcoast)
 
 WorldWideView Rust data-source package for `arcgis.e7e858fce717.l0`.
 

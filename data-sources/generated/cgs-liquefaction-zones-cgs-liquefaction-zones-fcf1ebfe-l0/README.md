@@ -1,4 +1,4 @@
-# CGS Liquefaction Zones: CGS Liquefaction Zones
+# CGS Liquefaction Zones
 
 WorldWideView Rust data-source package for `arcgis.fcf1ebfe19be.l0`.
 

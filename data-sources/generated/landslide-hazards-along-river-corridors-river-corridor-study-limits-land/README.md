@@ -1,4 +1,4 @@
-# Landslide Hazards along River Corridors - River Corridor Study Limits: Landslide Hazards along River Corridors-River Cor
+# Landslide Hazards along River Corridors - River Corridor Study Limits — Landslide Hazards along
 
 WorldWideView Rust data-source package for `arcgis.cff255b1cd8e.l0`.
 

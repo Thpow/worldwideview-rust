@@ -1,4 +1,4 @@
-# Airport_Zone 1: Airport_Zone 1
+# Airport Zone 1
 
 WorldWideView Rust data-source package for `arcgis.1eae55fe5d17.l0`.
 

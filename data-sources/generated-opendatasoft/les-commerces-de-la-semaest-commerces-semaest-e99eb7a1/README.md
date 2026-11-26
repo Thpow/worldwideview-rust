@@ -1,4 +1,4 @@
-# Les commerces de la SEMAEST
+# Les commerces de la Semaest
 
 WorldWideView data-source package generated from an OpenDataSoft portal.
 

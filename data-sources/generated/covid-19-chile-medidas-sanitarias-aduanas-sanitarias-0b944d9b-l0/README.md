@@ -1,4 +1,4 @@
-# COVID-19 Chile: Medidas Sanitarias: Aduanas Sanitarias
+# COVID-19 Chile — Aduanas Sanitarias
 
 WorldWideView Rust data-source package for `arcgis.0b944d9bf195.l0`.
 

@@ -1,4 +1,4 @@
-# Raleigh Parks: Parks
+# Raleigh Parks
 
 WorldWideView Rust data-source package for `arcgis.43b5d6bf9d6e.l0`.
 

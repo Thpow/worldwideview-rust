@@ -1,4 +1,4 @@
-# Higher Risk Areas: Higher_Risk_Areas
+# Higher Risk Areas
 
 WorldWideView Rust data-source package for `arcgis.35c972cb16fc.l0`.
 

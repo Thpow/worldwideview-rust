@@ -1,4 +1,4 @@
-# TCDC Three Waters Assets: Asset Plants
+# TCDC Three Waters Assets — Asset Plants
 
 WorldWideView Rust data-source package for `arcgis.650f277b6c10.l0`.
 

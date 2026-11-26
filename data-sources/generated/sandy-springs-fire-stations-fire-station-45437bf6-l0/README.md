@@ -1,4 +1,4 @@
-# Sandy Springs Fire Stations: Fire Station
+# Sandy Springs Fire Stations — Fire Station
 
 WorldWideView Rust data-source package for `arcgis.45437bf6dfc8.l0`.
 

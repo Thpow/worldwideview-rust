@@ -1,4 +1,4 @@
-# Historical Hurricane Tracks: Hurricane_Tracks_A
+# Historical Hurricane Tracks — Hurricane Tracks A
 
 WorldWideView Rust data-source package for `arcgis.d053e72aabfd.l0`.
 

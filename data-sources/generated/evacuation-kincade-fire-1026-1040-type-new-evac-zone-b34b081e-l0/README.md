@@ -1,4 +1,4 @@
-# Evacuation_Kincade_Fire_1026_1040_Type: New_Evac_Zone
+# New Evac Zone
 
 WorldWideView Rust data-source package for `arcgis.b34b081e9419.l0`.
 

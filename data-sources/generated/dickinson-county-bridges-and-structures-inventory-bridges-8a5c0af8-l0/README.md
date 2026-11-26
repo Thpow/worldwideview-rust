@@ -1,4 +1,4 @@
-# Dickinson County Bridges and Structures Inventory: Bridges
+# Dickinson County Bridges and Structures Inventory — Bridges
 
 WorldWideView Rust data-source package for `arcgis.8a5c0af8226c.l0`.
 

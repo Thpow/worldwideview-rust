@@ -1,4 +1,4 @@
-# VIEW_LAYER_citylayer_covid19_update070620: citylayer_Ross_TC_RMV_Silverado
+# citylayer Ross TC RMV Silverado
 
 WorldWideView Rust data-source package for `arcgis.c632614bcfe4.l0`.
 

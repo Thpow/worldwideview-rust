@@ -1,4 +1,4 @@
-# 2024_Coal_Closure_Energy_Communities (NETL): 2024 Coal Closure Energy Communities
+# 2024 Coal Closure Energy Communities (NETL) — 2024 Coal Closure Energy Communities
 
 WorldWideView Rust data-source package for `arcgis.ffa4405a145b.l0`.
 

@@ -1,4 +1,4 @@
-# Recent Earthquakes - Shake Intensity Last Week: Events by Magnitude
+# Recent Earthquakes - Shake Intensity Last Week — Events by Magnitude
 
 WorldWideView Rust data-source package for `arcgis.9c5c228b7e80.l0`.
 

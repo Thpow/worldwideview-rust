@@ -1,4 +1,4 @@
-# Portland Boundary Mask: PDX_mask
+# Portland Boundary Mask — PDX mask
 
 WorldWideView Rust data-source package for `arcgis.14fc6abdac8a.l0`.
 

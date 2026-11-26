@@ -1,4 +1,4 @@
-# GDOT Live Traffic Cameras: GDOT_Live_Traffic_Cameras_0
+# GDOT Live Traffic Cameras — GDOT Live Traffic Cameras 0
 
 WorldWideView Rust data-source package for `arcgis.98f20bb967e4.l0`.
 

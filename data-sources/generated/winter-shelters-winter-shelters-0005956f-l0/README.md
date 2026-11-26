@@ -1,4 +1,4 @@
-# Winter Shelters: Winter Shelters
+# Winter Shelters
 
 WorldWideView Rust data-source package for `arcgis.0005956fdd62.l0`.
 

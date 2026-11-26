@@ -1,4 +1,4 @@
-# UDOT Backcountry Closure Zones: Provo North Fork Closure
+# UDOT Backcountry Closure Zones — Provo North Fork Closure
 
 WorldWideView Rust data-source package for `arcgis.eb06b876e50e.l0`.
 

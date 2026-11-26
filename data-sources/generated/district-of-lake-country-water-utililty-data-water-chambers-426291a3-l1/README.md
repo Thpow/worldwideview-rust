@@ -1,4 +1,4 @@
-# District of Lake Country Water Utililty Data: Water Chambers
+# District of Lake Country Water Utililty Data — Water Chambers
 
 WorldWideView Rust data-source package for `arcgis.426291a3950b.l1`.
 

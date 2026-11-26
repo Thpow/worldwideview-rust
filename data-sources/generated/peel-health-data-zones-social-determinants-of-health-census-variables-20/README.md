@@ -1,4 +1,4 @@
-# Peel Health Data Zones - Social Determinants of Health - Census Variables (2021): PHDZ_Dashboard_v2
+# Peel Health Data Zones - Social Determinants of Health - Census Variables (2021) — PHDZ
 
 WorldWideView Rust data-source package for `arcgis.971575ea39f8.l0`.
 

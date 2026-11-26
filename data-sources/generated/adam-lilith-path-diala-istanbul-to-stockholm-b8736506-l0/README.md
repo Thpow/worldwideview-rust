@@ -1,4 +1,4 @@
-# Adam_Lilith_Path: Diala Istanbul to Stockholm
+# Adam Lilith Path — Diala Istanbul to Stockholm
 
 WorldWideView Rust data-source package for `arcgis.b87365068033.l0`.
 

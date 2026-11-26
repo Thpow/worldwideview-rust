@@ -1,4 +1,4 @@
-# British Columbia Area Restrictions - View: British Columbia Area Restrictions
+# British Columbia Area Restrictions - View — British Columbia Area Restrictions
 
 WorldWideView Rust data-source package for `arcgis.41c35bf5532b.l13`.
 

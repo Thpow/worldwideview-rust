@@ -1,4 +1,4 @@
-# ACT Salinity Hazard: ACT Salinity Hazard
+# ACT Salinity Hazard
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

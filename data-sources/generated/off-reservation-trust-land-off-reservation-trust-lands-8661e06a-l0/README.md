@@ -1,4 +1,4 @@
-# Off-reservation Trust Land: Off-reservation Trust Lands
+# Off-reservation Trust Land — Off-reservation Trust Lands
 
 WorldWideView Rust data-source package for `arcgis.8661e06adc4c.l0`.
 

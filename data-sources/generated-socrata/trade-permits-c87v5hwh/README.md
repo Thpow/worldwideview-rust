@@ -1,4 +1,4 @@
-# Trade Permits
+# Trade Permits (cos-data.seattle.gov)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

@@ -1,4 +1,4 @@
-# Boat Facilities: Boat Facilities
+# Boat Facilities
 
 WorldWideView Rust data-source package for `arcgis.47fe59959754.l0`.
 

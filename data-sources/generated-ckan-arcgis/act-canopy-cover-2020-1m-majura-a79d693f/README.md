@@ -1,4 +1,4 @@
-# ACT Canopy Cover 2020 1m MAJURA: ACT Canopy Cover 2020 1m MAJURA
+# ACT Canopy Cover 2020 1m Majura
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

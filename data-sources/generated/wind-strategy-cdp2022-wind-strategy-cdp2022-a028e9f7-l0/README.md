@@ -1,4 +1,4 @@
-# Wind_Strategy_CDP2022: Wind_Strategy_CDP2022
+# Wind Strategy CDP2022
 
 WorldWideView Rust data-source package for `arcgis.a028e9f7cdc9.l0`.
 

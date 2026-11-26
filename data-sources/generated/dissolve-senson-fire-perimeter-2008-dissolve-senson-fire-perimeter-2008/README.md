@@ -1,4 +1,4 @@
-# Dissolve_Senson_Fire_Perimeter_(2008): Dissolve_Senson_Fire_Perimeter_(2008)
+# Dissolve Senson Fire Perimeter (2008)
 
 WorldWideView Rust data-source package for `arcgis.14142ca7a5cf.l0`.
 

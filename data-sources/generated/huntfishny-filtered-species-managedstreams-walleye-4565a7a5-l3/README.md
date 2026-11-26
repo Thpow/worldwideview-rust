@@ -1,4 +1,4 @@
-# HuntFishNY_Filtered_Species: ManagedStreams Walleye
+# HuntFishNY Filtered Species — Managed Streams Walleye
 
 WorldWideView Rust data-source package for `arcgis.4565a7a53c8c.l3`.
 

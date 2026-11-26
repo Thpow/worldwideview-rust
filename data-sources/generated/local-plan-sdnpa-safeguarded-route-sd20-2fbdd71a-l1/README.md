@@ -1,4 +1,4 @@
-# Local Plan: SDNPA Safeguarded Route SD20
+# Local Plan — SDNPA Safeguarded Route SD20
 
 WorldWideView Rust data-source package for `arcgis.2fbdd71aed45.l1`.
 

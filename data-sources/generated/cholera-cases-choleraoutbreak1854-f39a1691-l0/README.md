@@ -1,4 +1,4 @@
-# Cholera Cases: CholeraOutbreak1854
+# Cholera Cases — Cholera Outbreak1854
 
 WorldWideView Rust data-source package for `arcgis.f39a169103da.l0`.
 

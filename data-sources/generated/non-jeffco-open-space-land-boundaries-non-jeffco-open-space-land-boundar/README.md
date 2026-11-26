@@ -1,4 +1,4 @@
-# Non Jeffco Open Space Land Boundaries: Non Jeffco Open Space Land Boundaries
+# Non Jeffco Open Space Land Boundaries
 
 WorldWideView Rust data-source package for `arcgis.7f6463a975c1.l0`.
 

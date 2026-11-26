@@ -1,4 +1,4 @@
-# Wilderness Areas in the United States: Non-Federal Lands within Wilderness
+# Wilderness Areas in the United States — Non-Federal Lands within Wilderness
 
 WorldWideView Rust data-source package for `arcgis.52c7896cdfab.l1`.
 

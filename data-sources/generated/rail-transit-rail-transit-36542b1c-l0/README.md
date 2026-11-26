@@ -1,4 +1,4 @@
-# Rail Transit: Rail Transit
+# Rail Transit
 
 WorldWideView Rust data-source package for `arcgis.36542b1c7e9d.l0`.
 

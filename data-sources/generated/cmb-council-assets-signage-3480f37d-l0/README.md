@@ -1,4 +1,4 @@
-# CMB Council Assets: Signage
+# CMB Council Assets — Signage
 
 WorldWideView Rust data-source package for `arcgis.3480f37df39d.l0`.
 

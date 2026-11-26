@@ -1,4 +1,4 @@
-# 1988 Yellowstone Wildfire Perimeters: yellowstone_fire_1988
+# 1988 Yellowstone Wildfire Perimeters — yellowstone fire 1988
 
 WorldWideView Rust data-source package for `arcgis.3c83d7f73df6.l0`.
 

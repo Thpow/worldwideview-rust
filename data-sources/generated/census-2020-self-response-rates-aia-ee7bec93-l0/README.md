@@ -1,4 +1,4 @@
-# Census 2020 Self-Response Rates: AIA
+# Census 2020 Self-Response Rates — AIA
 
 WorldWideView Rust data-source package for `arcgis.ee7bec934d92.l0`.
 

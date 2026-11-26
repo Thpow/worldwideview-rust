@@ -1,4 +1,4 @@
-# Airport Impact Area: Airport Impact Area
+# Airport Impact Area
 
 WorldWideView Rust data-source package for `arcgis.b3ce8f833f86.l0`.
 

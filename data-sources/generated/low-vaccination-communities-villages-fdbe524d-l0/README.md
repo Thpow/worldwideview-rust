@@ -1,4 +1,4 @@
-# Low_Vaccination_Communities: Villages
+# Low Vaccination Communities — Villages
 
 WorldWideView Rust data-source package for `arcgis.fdbe524d8566.l0`.
 

@@ -1,4 +1,4 @@
-# USA Wetlands: USA_Wetlands
+# USA Wetlands (esri landscapes)
 
 WorldWideView Rust data-source package for `arcgis.9afd2367671f.l0`.
 

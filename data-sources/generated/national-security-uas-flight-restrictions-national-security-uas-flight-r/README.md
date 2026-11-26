@@ -1,4 +1,4 @@
-# National Security UAS Flight Restrictions: National_Security_UAS_Flight_Restrictions
+# National Security UAS Flight Restrictions
 
 WorldWideView Rust data-source package for `arcgis.0270b9d8a5d3.l0`.
 

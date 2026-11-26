@@ -1,4 +1,4 @@
-# West Belconnen Development Area: West_Belconnen_Development_Area
+# West Belconnen Development Area
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

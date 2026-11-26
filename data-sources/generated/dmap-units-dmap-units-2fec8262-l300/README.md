@@ -1,4 +1,4 @@
-# DMAP Units: DMAP Units
+# DMAP Units
 
 WorldWideView Rust data-source package for `arcgis.2fec82620085.l300`.
 

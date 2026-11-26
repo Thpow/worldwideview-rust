@@ -1,4 +1,4 @@
-# Fish Advisory: Fish Consumption Advisory
+# Fish Advisory — Fish Consumption Advisory
 
 WorldWideView Rust data-source package for `arcgis.3b59fc8f9dad.l0`.
 

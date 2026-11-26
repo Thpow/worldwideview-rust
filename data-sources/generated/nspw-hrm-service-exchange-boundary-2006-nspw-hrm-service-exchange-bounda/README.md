@@ -1,4 +1,4 @@
-# NSPW HRM Service Exchange Boundary 2006 : NSPW HRM Service Exchange Boundary 2006 
+# NSPW HRM Service Exchange Boundary 2006
 
 WorldWideView Rust data-source package for `arcgis.ceba1569d394.l0`.
 

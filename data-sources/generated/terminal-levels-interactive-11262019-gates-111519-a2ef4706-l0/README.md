@@ -1,4 +1,4 @@
-# Terminal_Levels_Interactive_11262019: Gates_111519
+# Gates 111519
 
 WorldWideView Rust data-source package for `arcgis.a2ef47065dc5.l0`.
 

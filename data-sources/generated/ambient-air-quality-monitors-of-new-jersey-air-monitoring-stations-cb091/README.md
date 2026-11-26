@@ -1,4 +1,4 @@
-# Ambient Air Quality Monitors of New Jersey: Air Monitoring Stations
+# Ambient Air Quality Monitors of New Jersey — Air Monitoring Stations
 
 WorldWideView Rust data-source package for `arcgis.cb09180fc5af.l18`.
 

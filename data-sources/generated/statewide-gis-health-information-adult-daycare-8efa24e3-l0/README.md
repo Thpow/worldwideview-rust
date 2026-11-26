@@ -1,4 +1,4 @@
-# Statewide GIS Health Information: Adult_Daycare
+# Statewide GIS Health Information — Adult Daycare
 
 WorldWideView Rust data-source package for `arcgis.8efa24e3b5d8.l0`.
 

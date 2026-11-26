@@ -1,4 +1,4 @@
-# Kommuneplan_UA: KpPaskriftPunkt
+# Kommuneplan UA — Kp Paskrift Punkt (origo admin.nordrefollo)
 
 WorldWideView Rust data-source package for `arcgis.f9e7d2c50df9.l13`.
 

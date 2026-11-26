@@ -1,4 +1,4 @@
-# Middle School Districts: wayne.DBO.M_SCHOOLS
+# Middle School Districts
 
 WorldWideView Rust data-source package for `arcgis.c60407c0e450.l127`.
 

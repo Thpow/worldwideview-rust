@@ -1,4 +1,4 @@
-# StormtoShadeProjects: StormtoShadeProjects
+# Stormto Shade Projects
 
 WorldWideView Rust data-source package for `arcgis.70088bfa3aef.l0`.
 

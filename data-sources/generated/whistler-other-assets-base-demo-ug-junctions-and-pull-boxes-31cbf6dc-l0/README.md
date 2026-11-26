@@ -1,4 +1,4 @@
-# Whistler Other Assets (Base Demo): UG Junctions and Pull Boxes
+# Whistler Other Assets (Base Demo) — UG Junctions and Pull Boxes
 
 WorldWideView Rust data-source package for `arcgis.31cbf6dc4e57.l0`.
 

@@ -1,4 +1,4 @@
-# Middle School Zones: Middle School Zones
+# Middle School Zones
 
 WorldWideView Rust data-source package for `arcgis.02566ef38ad8.l6`.
 

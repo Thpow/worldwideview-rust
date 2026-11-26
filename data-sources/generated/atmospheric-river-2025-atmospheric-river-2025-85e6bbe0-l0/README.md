@@ -1,4 +1,4 @@
-# Atmospheric River 2025: Atmospheric River 2025
+# Atmospheric River 2025
 
 WorldWideView Rust data-source package for `arcgis.85e6bbe062ed.l0`.
 

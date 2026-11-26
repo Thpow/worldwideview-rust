@@ -1,4 +1,4 @@
-# City Limits: PUBLISH_PRMD_BASE_BND_CTY_LIMITS
+# City Limits — Publish PRMD BASE BND CTY Limits
 
 WorldWideView Rust data-source package for `arcgis.c50efa02b1ca.l0`.
 

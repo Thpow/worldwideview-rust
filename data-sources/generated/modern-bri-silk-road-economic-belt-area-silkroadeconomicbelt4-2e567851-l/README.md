@@ -1,4 +1,4 @@
-# Modern_BRI_Silk_Road_Economic_Belt_Area: SilkRoadEconomicBelt4
+# Modern BRI Silk Road Economic Belt Area — Silk Road Economic Belt4
 
 WorldWideView Rust data-source package for `arcgis.2e567851c363.l1`.
 

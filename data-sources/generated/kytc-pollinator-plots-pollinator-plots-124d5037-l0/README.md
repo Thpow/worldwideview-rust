@@ -1,4 +1,4 @@
-# KYTC - Pollinator Plots: Pollinator Plots
+# KYTC - Pollinator Plots
 
 WorldWideView Rust data-source package for `arcgis.124d5037c628.l0`.
 

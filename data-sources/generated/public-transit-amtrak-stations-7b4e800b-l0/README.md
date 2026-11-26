@@ -1,4 +1,4 @@
-# Public_Transit: Amtrak Stations
+# Public Transit — Amtrak Stations
 
 WorldWideView Rust data-source package for `arcgis.7b4e800b05e5.l0`.
 

@@ -1,4 +1,4 @@
-# CCT_TT_2024: Lakes
+# CCT TT 2024 — Lakes
 
 WorldWideView Rust data-source package for `arcgis.ec3cc6590659.l0`.
 

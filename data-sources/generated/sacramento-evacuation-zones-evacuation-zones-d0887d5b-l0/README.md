@@ -1,4 +1,4 @@
-# Sacramento Evacuation Zones: Evacuation_Zones
+# Sacramento Evacuation Zones
 
 WorldWideView Rust data-source package for `arcgis.d0887d5b562f.l0`.
 

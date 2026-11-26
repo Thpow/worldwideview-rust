@@ -1,4 +1,4 @@
-# California Mask Layer: CalOES_Mask_Layer
+# California Mask Layer — CalOES Mask Layer
 
 WorldWideView Rust data-source package for `arcgis.0a548659dcb1.l0`.
 

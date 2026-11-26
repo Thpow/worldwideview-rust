@@ -1,4 +1,4 @@
-# Substation_Tokyo_div: 変電所
+# Substation Tokyo div — 変電所
 
 WorldWideView Rust data-source package for `arcgis.3cd7fe0390a6.l21`.
 

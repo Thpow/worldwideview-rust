@@ -1,4 +1,4 @@
-# ACS Poverty Status Variables - Boundaries: State
+# ACS Poverty Status Variables - Boundaries — State
 
 WorldWideView Rust data-source package for `arcgis.0e468b75bca5.l0`.
 

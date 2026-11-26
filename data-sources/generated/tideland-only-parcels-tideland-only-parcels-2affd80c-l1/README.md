@@ -1,4 +1,4 @@
-# Tideland_only_Parcels: Tideland Only Parcels
+# Tideland only Parcels
 
 WorldWideView Rust data-source package for `arcgis.2affd80caba3.l1`.
 

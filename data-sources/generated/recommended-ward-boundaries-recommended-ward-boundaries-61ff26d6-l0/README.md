@@ -1,4 +1,4 @@
-# Recommended Ward Boundaries: Recommended Ward Boundaries
+# Recommended Ward Boundaries
 
 WorldWideView Rust data-source package for `arcgis.61ff26d6c6bf.l0`.
 

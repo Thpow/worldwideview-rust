@@ -1,4 +1,4 @@
-# Programa Farmácia Segura: Programa Farmácia Segura
+# Programa Farmácia Segura
 
 WorldWideView Rust data-source package for `arcgis.2d1e918dad9f.l0`.
 

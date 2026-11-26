@@ -1,4 +1,4 @@
-# ACTGOV Bluetooth Detector Assets: ACTGOV Bluetooth Detector Assets
+# ACTGOV Bluetooth Detector Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

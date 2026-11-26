@@ -1,4 +1,4 @@
-# Nuclear_detonations_global: Nuclear_Data_ReFormat_WGS_Web
+# Nuclear detonations global — Nuclear Data ReFormat WGS Web
 
 WorldWideView Rust data-source package for `arcgis.4b2bd72108e0.l0`.
 

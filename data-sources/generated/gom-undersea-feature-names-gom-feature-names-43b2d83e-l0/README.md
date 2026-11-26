@@ -1,4 +1,4 @@
-# GoM Undersea Feature Names: GoM_Feature_Names
+# GoM Undersea Feature Names — GoM Feature Names
 
 WorldWideView Rust data-source package for `arcgis.43b2d83efe95.l0`.
 

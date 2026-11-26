@@ -1,4 +1,4 @@
-# Gungahlin Development Area: Gungahlin_Development_Area
+# Gungahlin Development Area
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

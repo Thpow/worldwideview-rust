@@ -1,4 +1,4 @@
-# GIM 2 Parks Biodiversity Fingal Flora Buffers: GIM 2  Parks Biodiversity Fingal Flora Buffers
+# GIM 2 Parks Biodiversity Fingal Flora Buffers
 
 WorldWideView Rust data-source package for `arcgis.615dad06f9d3.l0`.
 

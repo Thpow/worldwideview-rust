@@ -1,4 +1,4 @@
-# Selected Chronic Conditions by U.S. County, 2018: Chronic condition county 2018
+# Selected Chronic Conditions by U.S. County, 2018 — Chronic condition county 2018
 
 WorldWideView Rust data-source package for `arcgis.6592efaf3f8a.l0`.
 

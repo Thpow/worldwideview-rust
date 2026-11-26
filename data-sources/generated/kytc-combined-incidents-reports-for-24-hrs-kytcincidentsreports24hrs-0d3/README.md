@@ -1,4 +1,4 @@
-# KYTC - Combined Incidents Reports for 24 hrs: kytcIncidentsReports24hrs
+# KYTC - Combined Incidents Reports for 24 hrs — kytc Incidents Reports24hrs
 
 WorldWideView Rust data-source package for `arcgis.0d38ac2ee097.l0`.
 

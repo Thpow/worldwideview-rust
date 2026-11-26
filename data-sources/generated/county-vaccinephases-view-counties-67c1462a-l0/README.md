@@ -1,4 +1,4 @@
-# County_VaccinePhases_view: Counties
+# County Vaccine Phases view — Counties
 
 WorldWideView Rust data-source package for `arcgis.67c1462ad1f2.l0`.
 

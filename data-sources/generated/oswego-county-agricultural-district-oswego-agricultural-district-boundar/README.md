@@ -1,4 +1,4 @@
-# Oswego County Agricultural District: Oswego Agricultural District Boundary
+# Oswego County Agricultural District — Oswego Agricultural District Boundary
 
 WorldWideView Rust data-source package for `arcgis.fbd4d27f2991.l0`.
 

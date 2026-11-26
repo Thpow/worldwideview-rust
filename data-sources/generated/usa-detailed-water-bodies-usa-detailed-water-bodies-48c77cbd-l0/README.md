@@ -1,4 +1,4 @@
-# USA Detailed Water Bodies: USA Detailed Water Bodies
+# USA Detailed Water Bodies
 
 WorldWideView Rust data-source package for `arcgis.48c77cbde9a0.l0`.
 

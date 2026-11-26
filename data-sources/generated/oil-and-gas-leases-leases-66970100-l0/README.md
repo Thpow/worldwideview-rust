@@ -1,4 +1,4 @@
-# Oil and Gas Leases: Leases
+# Oil and Gas Leases
 
 WorldWideView Rust data-source package for `arcgis.66970100423e.l0`.
 

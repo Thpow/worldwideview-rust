@@ -1,4 +1,4 @@
-# Alabama_Hospitals: FindExistingLocationsOutput
+# Alabama Hospitals — Find Existing Locations Output
 
 WorldWideView Rust data-source package for `arcgis.f0ce43b9e743.l0`.
 

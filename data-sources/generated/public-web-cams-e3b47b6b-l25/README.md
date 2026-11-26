@@ -1,4 +1,4 @@
-# Public: Web Cams
+# Web Cams
 
 WorldWideView Rust data-source package for `arcgis.e3b47b6b40fb.l25`.
 

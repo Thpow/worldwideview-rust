@@ -1,4 +1,4 @@
-# County-based COVID-19 Infographic Links: County_Infographic_Links
+# County-based COVID-19 Infographic Links — County Infographic Links
 
 WorldWideView Rust data-source package for `arcgis.24d1191709a8.l0`.
 

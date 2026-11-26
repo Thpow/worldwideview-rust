@@ -1,4 +1,4 @@
-# LowerBris_Hydro: watercourselines
+# LowerBris Hydro — watercourselines
 
 WorldWideView Rust data-source package for `arcgis.8b57f3f13dc0.l0`.
 

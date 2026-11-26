@@ -1,4 +1,4 @@
-# Industrial Sites: Industrial Sites
+# Industrial Sites
 
 WorldWideView Rust data-source package for `arcgis.adaac2af4a6e.l3`.
 

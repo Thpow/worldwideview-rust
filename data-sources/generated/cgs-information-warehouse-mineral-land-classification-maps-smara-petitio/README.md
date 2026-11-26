@@ -1,4 +1,4 @@
-# CGS Information Warehouse: Mineral Land Classification Maps: SMARA Petitions
+# CGS Information Warehouse — SMARA Petitions
 
 WorldWideView Rust data-source package for `arcgis.58f2971975cd.l0`.
 

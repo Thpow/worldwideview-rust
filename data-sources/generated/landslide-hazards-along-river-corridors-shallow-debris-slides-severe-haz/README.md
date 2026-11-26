@@ -1,4 +1,4 @@
-# Landslide Hazards along River Corridors - Shallow Debris Slides Severe Hazard Potential: Landslide Hazards along River C
+# Landslide Hazards along River Corridors - Shallow Debris Slides Severe Hazard Potential
 
 WorldWideView Rust data-source package for `arcgis.f08892b73ab5.l0`.
 

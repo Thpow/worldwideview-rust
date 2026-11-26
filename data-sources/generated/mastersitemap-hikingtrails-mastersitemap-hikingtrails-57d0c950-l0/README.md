@@ -1,4 +1,4 @@
-# mastersitemap_hikingtrails: mastersitemap_hikingtrails
+# mastersitemap hikingtrails
 
 WorldWideView Rust data-source package for `arcgis.57d0c95078e3.l0`.
 

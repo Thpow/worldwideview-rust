@@ -1,4 +1,4 @@
-# MDOT SHA Project Portal Updated - Last 7 Days: MDOT SHA Projects
+# MDOT SHA Project Portal Updated - Last 7 Days — MDOT SHA Projects
 
 WorldWideView Rust data-source package for `arcgis.feb0944fad4a.l0`.
 

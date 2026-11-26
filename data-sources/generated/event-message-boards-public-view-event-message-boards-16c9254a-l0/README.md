@@ -1,4 +1,4 @@
-# Event Message Boards Public View: Event Message Boards
+# Event Message Boards Public View — Event Message Boards
 
 WorldWideView Rust data-source package for `arcgis.16c9254ac5ef.l0`.
 

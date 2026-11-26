@@ -1,4 +1,4 @@
-# NCCovid19: NC_Counties
+# NCCovid19 — NC Counties
 
 WorldWideView Rust data-source package for `arcgis.969678bce431.l0`.
 

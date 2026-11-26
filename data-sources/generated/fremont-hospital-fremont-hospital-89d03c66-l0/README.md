@@ -1,4 +1,4 @@
-# Fremont Hospital: Fremont_Hospital
+# Fremont Hospital
 
 WorldWideView Rust data-source package for `arcgis.89d03c66865b.l0`.
 

@@ -1,4 +1,4 @@
-# Road230Evac: Road230Evac
+# Road230Evac
 
 WorldWideView Rust data-source package for `arcgis.299e84ff84ad.l0`.
 

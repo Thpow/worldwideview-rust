@@ -1,4 +1,4 @@
-# Water Features: Streams, Rivers and other Water Features
+# Streams, Rivers and other Water Features
 
 WorldWideView Rust data-source package for `arcgis.4e67518746bf.l0`.
 

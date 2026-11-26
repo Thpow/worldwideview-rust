@@ -1,4 +1,4 @@
-# Municipal Boundary: MunicipalBoundary_Peel
+# Municipal Boundary — Municipal Boundary Peel
 
 WorldWideView Rust data-source package for `arcgis.298ac053a250.l0`.
 

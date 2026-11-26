@@ -1,4 +1,4 @@
-# Municipal Wards: Municipal Wards
+# Municipal Wards
 
 WorldWideView Rust data-source package for `arcgis.19ba9fff9f15.l0`.
 

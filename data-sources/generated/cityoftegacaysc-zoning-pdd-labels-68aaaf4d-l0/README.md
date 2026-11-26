@@ -1,4 +1,4 @@
-# CityofTegaCaySC_Zoning: PDD_labels
+# Cityof Tega Cay SC Zoning — PDD labels
 
 WorldWideView Rust data-source package for `arcgis.68aaaf4d0d03.l0`.
 

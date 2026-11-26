@@ -1,4 +1,4 @@
-# ISGS  ILMINES Viewer Geodatabase: Coal Mine Entries
+# ISGS Ilmines Viewer Geodatabase — Coal Mine Entries
 
 WorldWideView Rust data-source package for `arcgis.bc73dbb5361f.l0`.
 

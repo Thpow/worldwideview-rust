@@ -1,4 +1,4 @@
-# US Wind Turbine Database: Wind Turbines
+# US Wind Turbine Database — Wind Turbines
 
 WorldWideView Rust data-source package for `arcgis.cb89c230f4d4.l0`.
 

@@ -1,4 +1,4 @@
-# Building Permits: Short Form
+# Building Permits — Short Form
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

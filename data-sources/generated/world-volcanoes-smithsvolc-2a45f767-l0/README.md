@@ -1,4 +1,4 @@
-# World_Volcanoes: SmithsVolc
+# World Volcanoes — SmithsVolc
 
 WorldWideView Rust data-source package for `arcgis.2a45f767a6e5.l0`.
 

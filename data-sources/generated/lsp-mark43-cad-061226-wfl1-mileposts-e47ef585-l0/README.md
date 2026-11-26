@@ -1,4 +1,4 @@
-# LSP_Mark43_CAD_061226_WFL1: Mileposts
+# Mileposts
 
 WorldWideView Rust data-source package for `arcgis.e47ef5856848.l0`.
 

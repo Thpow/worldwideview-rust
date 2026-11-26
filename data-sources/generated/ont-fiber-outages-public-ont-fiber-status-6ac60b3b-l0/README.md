@@ -1,4 +1,4 @@
-# ONT Fiber Outages Public: ONT Fiber Status
+# ONT Fiber Outages Public — ONT Fiber Status
 
 WorldWideView Rust data-source package for `arcgis.6ac60b3b92ce.l0`.
 

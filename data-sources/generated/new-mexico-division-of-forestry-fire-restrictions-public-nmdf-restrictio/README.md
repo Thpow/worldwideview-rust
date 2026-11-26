@@ -1,4 +1,4 @@
-# New Mexico Division of Forestry Fire Restrictions _ Public: NMDF_Restrictions
+# New Mexico Division of Forestry Fire Restrictions Public — NMDF Restrictions
 
 WorldWideView Rust data-source package for `arcgis.7f3205fefe3b.l0`.
 

@@ -1,4 +1,4 @@
-# Land Use/Land Cover of New Jersey 2020: Land Use 2020
+# Land Use/Land Cover of New Jersey 2020 — Land Use 2020
 
 WorldWideView Rust data-source package for `arcgis.2deaaa3cadd9.l5`.
 

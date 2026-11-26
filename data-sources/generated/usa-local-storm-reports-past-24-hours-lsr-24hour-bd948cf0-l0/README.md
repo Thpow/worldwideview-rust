@@ -1,4 +1,4 @@
-# USA Local Storm Reports – Past 24 Hours: lsr_24hour
+# USA Local Storm Reports – Past 24 Hours — lsr 24hour
 
 WorldWideView Rust data-source package for `arcgis.bd948cf072ff.l0`.
 

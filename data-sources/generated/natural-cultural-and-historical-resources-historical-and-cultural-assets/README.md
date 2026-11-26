@@ -1,4 +1,4 @@
-# Natural, Cultural, and Historical Resources: Historical and Cultural Assets - PT
+# Natural, Cultural, and Historical Resources — Historical and Cultural Assets - PT
 
 WorldWideView Rust data-source package for `arcgis.eced1debc5d5.l39`.
 

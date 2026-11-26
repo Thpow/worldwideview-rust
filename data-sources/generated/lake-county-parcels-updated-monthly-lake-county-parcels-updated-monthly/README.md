@@ -1,4 +1,4 @@
-# Lake County Parcels: Updated Monthly: Lake County Parcels: Updated Monthly (id=0)
+# Lake County Parcels — Updated Monthly (id=0)
 
 WorldWideView Rust data-source package for `arcgis.39683e960346.l0`.
 

@@ -1,4 +1,4 @@
-# USA Census Counties: dtl_cnty
+# USA Census Counties — dtl cnty
 
 WorldWideView Rust data-source package for `arcgis.14c5450526a8.l0`.
 

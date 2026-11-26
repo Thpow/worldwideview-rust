@@ -1,4 +1,4 @@
-# IDOX_Public_Monthly_2: LBREC_POINT
+# IDOX Public Monthly 2 — LBREC POINT
 
 WorldWideView Rust data-source package for `arcgis.9369f21d231e.l15`.
 

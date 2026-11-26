@@ -1,4 +1,4 @@
-# Web_Outage_Map_V5_WFL1_view: NFTC_Networks_V3_Alma_July_2
+# Web Outage Map view — NFTC Networks Alma July 2
 
 WorldWideView Rust data-source package for `arcgis.7ace363e1ea1.l1`.
 

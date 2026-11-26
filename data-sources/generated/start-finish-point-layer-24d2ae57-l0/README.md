@@ -1,4 +1,4 @@
-# Start_Finish: Point layer
+# Start Finish — Point layer
 
 WorldWideView Rust data-source package for `arcgis.24d2ae57c085.l0`.
 

@@ -1,4 +1,4 @@
-# IDF_EvacZones: IDF_EvacZones
+# IDF EvacZones
 
 WorldWideView Rust data-source package for `arcgis.7de0d2b8589c.l0`.
 

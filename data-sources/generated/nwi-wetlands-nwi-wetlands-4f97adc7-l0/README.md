@@ -1,4 +1,4 @@
-# NWI Wetlands: NWI_Wetlands
+# NWI Wetlands (KingGeorge)
 
 WorldWideView Rust data-source package for `arcgis.4f97adc79d1a.l0`.
 

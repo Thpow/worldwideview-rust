@@ -1,4 +1,4 @@
-# Fayette County Ohio GIS Virginia Military Survey (VMS), Virginia Military District (VMD): VMS
+# Fayette County Ohio GIS Virginia Military Survey (VMS), Virginia Military District (VMD) — VMS
 
 WorldWideView Rust data-source package for `arcgis.a127f353f657.l0`.
 

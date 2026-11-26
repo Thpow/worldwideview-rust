@@ -1,4 +1,4 @@
-# ACT Canopy Cover 2020 1m TUGGERANONG: ACT Canopy Cover 2020 1m TUGGERANONG
+# ACT Canopy Cover 2020 1m Tuggeranong
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

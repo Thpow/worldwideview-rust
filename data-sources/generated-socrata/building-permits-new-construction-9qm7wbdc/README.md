@@ -1,4 +1,4 @@
-# Building Permits: New Construction
+# Building Permits — New Construction
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

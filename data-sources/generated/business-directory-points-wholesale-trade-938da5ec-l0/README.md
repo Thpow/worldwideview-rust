@@ -1,4 +1,4 @@
-# Business Directory Points: Wholesale Trade
+# Business Directory Points — Wholesale Trade
 
 WorldWideView Rust data-source package for `arcgis.938da5ecb621.l0`.
 

@@ -1,4 +1,4 @@
-# ACS Educational Attainment Variables - Boundaries: State
+# ACS Educational Attainment Variables - Boundaries — State
 
 WorldWideView Rust data-source package for `arcgis.84e3022a376e.l0`.
 

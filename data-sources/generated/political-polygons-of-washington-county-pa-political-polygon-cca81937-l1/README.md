@@ -1,4 +1,4 @@
-# Political Polygons of Washington County PA: Political_Polygon
+# Political Polygons of Washington County PA — Political Polygon
 
 WorldWideView Rust data-source package for `arcgis.cca81937ad13.l1`.
 

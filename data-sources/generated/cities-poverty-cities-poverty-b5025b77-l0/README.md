@@ -1,4 +1,4 @@
-# Cities_Poverty: Cities_Poverty
+# Cities Poverty
 
 WorldWideView Rust data-source package for `arcgis.b5025b7720c6.l0`.
 

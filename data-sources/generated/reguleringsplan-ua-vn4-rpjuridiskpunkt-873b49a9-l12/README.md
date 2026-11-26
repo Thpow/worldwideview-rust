@@ -1,4 +1,4 @@
-# Reguleringsplan_UA_VN4: RpJuridiskPunkt
+# Reguleringsplan UA VN4 — Rp Juridisk Punkt
 
 WorldWideView Rust data-source package for `arcgis.873b49a97eef.l12`.
 

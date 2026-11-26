@@ -1,4 +1,4 @@
-# COVID-19 Vaccine Distribution_stakeholder: survey
+# COVID-19 Vaccine Distribution stakeholder — survey
 
 WorldWideView Rust data-source package for `arcgis.577fffc88881.l0`.
 

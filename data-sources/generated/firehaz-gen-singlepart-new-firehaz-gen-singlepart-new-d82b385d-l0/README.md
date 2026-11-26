@@ -1,4 +1,4 @@
-# FireHaz_Gen_SinglePart_New: FireHaz_Gen_SinglePart_New
+# FireHaz Gen SinglePart New
 
 WorldWideView Rust data-source package for `arcgis.d82b385dea9c.l0`.
 

@@ -1,4 +1,4 @@
-# National Weather Service Smoke Forecast: Smoke Forecast
+# National Weather Service Smoke Forecast
 
 WorldWideView Rust data-source package for `arcgis.a98fd08751a5.l0`.
 

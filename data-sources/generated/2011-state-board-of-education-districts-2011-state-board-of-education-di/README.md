@@ -1,4 +1,4 @@
-# 2011 State Board of Education Districts: 2011_State_Board_of_Education_Districts
+# 2011 State Board of Education Districts
 
 WorldWideView Rust data-source package for `arcgis.1a31eda59c68.l0`.
 

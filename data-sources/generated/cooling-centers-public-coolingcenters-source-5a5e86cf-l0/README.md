@@ -1,4 +1,4 @@
-# Cooling Centers Public: CoolingCenters_Source
+# Cooling Centers Public — Cooling Centers Source
 
 WorldWideView Rust data-source package for `arcgis.5a5e86cf75f2.l0`.
 

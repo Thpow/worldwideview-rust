@@ -1,4 +1,4 @@
-# Wards Authoritative: Wards
+# Wards Authoritative — Wards
 
 WorldWideView Rust data-source package for `arcgis.124d3ff54445.l0`.
 

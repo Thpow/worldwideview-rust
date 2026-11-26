@@ -1,4 +1,4 @@
-# SDOH Climate Environmental Factors June2025: Healthcare Facilities in Nueces County
+# SDOH Climate Environmental Factors June2025 — Healthcare Facilities in Nueces County
 
 WorldWideView Rust data-source package for `arcgis.05e9dddb2ffe.l20`.
 

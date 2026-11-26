@@ -1,4 +1,4 @@
-# ACTGOV Grandstand Assets: ACTGOV Grandstand Assets
+# ACTGOV Grandstand Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

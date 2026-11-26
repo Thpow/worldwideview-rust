@@ -1,4 +1,4 @@
-# World Countries: World_Countries
+# World Countries
 
 WorldWideView Rust data-source package for `arcgis.ac80670eb213.l0`.
 

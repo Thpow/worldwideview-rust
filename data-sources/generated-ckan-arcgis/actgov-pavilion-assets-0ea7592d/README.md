@@ -1,4 +1,4 @@
-# ACTGOV Pavilion Assets: ACTGOV Pavilion Assets
+# ACTGOV Pavilion Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

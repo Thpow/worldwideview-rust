@@ -1,4 +1,4 @@
-# Restrict_20000620_USFS_Davis_Co_East_Bench_ongoing: East_Bench_USFS_restrictions
+# East Bench USFS restrictions
 
 WorldWideView Rust data-source package for `arcgis.a02f56237b8f.l0`.
 

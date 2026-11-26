@@ -1,4 +1,4 @@
-# Street Addresses: Addresses
+# Street Addresses
 
 WorldWideView Rust data-source package for `arcgis.79e22456f75c.l0`.
 

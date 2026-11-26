@@ -1,4 +1,4 @@
-# Lifeline - All Lifelines - Static - Package - 2019 / Critical Infrastructure (HIFLD/R9): National Shelter System Facilit
+# Lifeline - All Lifelines - Static - Package - 2019 / Critical Infrastructure (HIFLD/R9)
 
 WorldWideView Rust data-source package for `arcgis.4a7415682171.l0`.
 

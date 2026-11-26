@@ -1,4 +1,4 @@
-# Landslide Hazards along River Corridors - Ponded water: Landslide Hazards along River Corridors-Ponded water
+# Landslide Hazards along River Corridors - Ponded water
 
 WorldWideView Rust data-source package for `arcgis.228e0adc89b0.l0`.
 

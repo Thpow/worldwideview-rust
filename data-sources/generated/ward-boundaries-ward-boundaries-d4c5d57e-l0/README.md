@@ -1,4 +1,4 @@
-# Ward Boundaries: Ward Boundaries
+# Ward Boundaries (calgary.ca)
 
 WorldWideView Rust data-source package for `arcgis.d4c5d57e4327.l0`.
 

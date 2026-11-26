@@ -1,4 +1,4 @@
-# DC COVID-19 Testing Sites: DCGov_Testing_Locations
+# DC COVID-19 Testing Sites — DCGov Testing Locations
 
 WorldWideView Rust data-source package for `arcgis.531cce69336a.l0`.
 

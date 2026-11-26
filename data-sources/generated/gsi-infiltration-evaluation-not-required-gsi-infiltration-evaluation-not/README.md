@@ -1,4 +1,4 @@
-# GSI Infiltration Evaluation Not Required: GSI Infiltration Evaluation Not Required
+# GSI Infiltration Evaluation Not Required
 
 WorldWideView Rust data-source package for `arcgis.576dd343c4a6.l0`.
 

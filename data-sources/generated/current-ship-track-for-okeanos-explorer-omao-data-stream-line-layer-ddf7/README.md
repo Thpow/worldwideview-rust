@@ -1,4 +1,4 @@
-# Current Ship Track for Okeanos Explorer (OMAO data stream): Line layer
+# Current Ship Track for Okeanos Explorer (OMAO data stream) — Line layer
 
 WorldWideView Rust data-source package for `arcgis.ddf7263ea761.l0`.
 

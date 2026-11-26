@@ -1,4 +1,4 @@
-# Living England Habitat Map (Phase 4): Living England Habitat Map Phase 4 © Natural England
+# Living England Habitat Map (Phase 4) — Living England Habitat Map Phase 4 © Natural England
 
 WorldWideView Rust data-source package for `arcgis.b3069e7cb308.l0`.
 

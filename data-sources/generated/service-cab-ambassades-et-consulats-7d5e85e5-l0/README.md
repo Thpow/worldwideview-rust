@@ -1,4 +1,4 @@
-# Service cab: Ambassades et Consulats
+# Service cab — Ambassades et Consulats
 
 WorldWideView Rust data-source package for `arcgis.7d5e85e505fc.l0`.
 

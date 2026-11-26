@@ -1,4 +1,4 @@
-# Burn Ban Status: Burn Ban County Status
+# Burn Ban Status — Burn Ban County Status
 
 WorldWideView Rust data-source package for `arcgis.3fd7873fa742.l0`.
 

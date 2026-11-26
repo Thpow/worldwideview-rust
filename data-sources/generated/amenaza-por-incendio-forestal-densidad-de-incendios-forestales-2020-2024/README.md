@@ -1,4 +1,4 @@
-# Amenaza_por_Incendio_Forestal: Densidad de Incendios Forestales 2020 -2024 (Inc. / Km2)
+# Amenaza por Incendio Forestal
 
 WorldWideView Rust data-source package for `arcgis.19268f2baaaf.l0`.
 

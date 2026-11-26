@@ -1,4 +1,4 @@
-# Half-Mile Walkshed of High Capacity & Frequent Transit Stops: Half-Mile Walkshed of High Capacity and Frequent Transit S
+# Half-Mile Walkshed of High Capacity & Frequent Transit Stops — Half-Mile Walkshed of High
 
 WorldWideView Rust data-source package for `arcgis.f9f85865c85c.l0`.
 

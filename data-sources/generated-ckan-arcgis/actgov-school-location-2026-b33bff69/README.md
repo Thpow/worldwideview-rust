@@ -1,4 +1,4 @@
-# ACTGOV School Location 2026: ACTGOV School Location 2026
+# ACTGOV School Location 2026
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

@@ -1,4 +1,4 @@
-# Stormwater Water Quality Swale: Stormwater: Water Quality Swale
+# Stormwater Water Quality Swale
 
 WorldWideView Rust data-source package for `arcgis.2fbc1bc459e7.l0`.
 

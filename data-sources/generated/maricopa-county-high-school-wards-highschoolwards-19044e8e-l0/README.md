@@ -1,4 +1,4 @@
-# Maricopa County High School Wards: HighSchoolWards
+# Maricopa County High School Wards
 
 WorldWideView Rust data-source package for `arcgis.19044e8e3ff0.l0`.
 

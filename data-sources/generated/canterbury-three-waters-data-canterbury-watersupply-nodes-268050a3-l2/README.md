@@ -1,4 +1,4 @@
-# Canterbury Three Waters Data: Canterbury WaterSupply Nodes
+# Canterbury Three Waters Data — Canterbury WaterSupply Nodes
 
 WorldWideView Rust data-source package for `arcgis.268050a3ebee.l2`.
 

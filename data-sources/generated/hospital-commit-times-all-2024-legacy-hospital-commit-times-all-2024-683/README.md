@@ -1,4 +1,4 @@
-# Hospital_Commit_Times_All_2024_LEGACY: Hospital_Commit_Times_All_2024
+# Hospital Commit Times All 2024
 
 WorldWideView Rust data-source package for `arcgis.683b34ec8c25.l0`.
 

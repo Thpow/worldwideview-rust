@@ -1,4 +1,4 @@
-# ACTGOV WATER BODY LINE: ACTGOV WATER BODY LINE
+# ACTGOV WATER BODY LINE
 
 WorldWideView Rust data-source package for `arcgis.ca0814bf35ee.l0`.
 

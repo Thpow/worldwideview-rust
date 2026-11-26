@@ -1,4 +1,4 @@
-# Vaccine kommunalt data: vacc_kom_map
+# Vaccine kommunalt data — vacc kom map
 
 WorldWideView Rust data-source package for `arcgis.95f420798b6e.l0`.
 

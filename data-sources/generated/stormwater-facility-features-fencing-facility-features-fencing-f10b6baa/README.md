@@ -1,4 +1,4 @@
-# Stormwater Facility Features Fencing: Facility Features Fencing
+# Stormwater Facility Features Fencing
 
 WorldWideView Rust data-source package for `arcgis.f10b6baab814.l0`.
 

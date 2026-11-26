@@ -1,4 +1,4 @@
-# BC Emergency Social Services Facilities: Emergency Social Services Facilities
+# BC Emergency Social Services Facilities
 
 WorldWideView Rust data-source package for `arcgis.a64bbbb3af59.l0`.
 

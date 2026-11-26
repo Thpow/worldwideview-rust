@@ -1,4 +1,4 @@
-# Earthquake Risk Index Rating, County, National Risk Index: NRI_Counties_Prod
+# Earthquake Risk Index Rating, County, National Risk Index — NRI Counties Prod
 
 WorldWideView Rust data-source package for `arcgis.8bed9097af67.l0`.
 

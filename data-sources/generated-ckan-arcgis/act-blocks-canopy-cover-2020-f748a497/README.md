@@ -1,4 +1,4 @@
-# ACT BLOCKS CANOPY COVER 2020: ACT_BLOCKS_CANOPY_COVER_2020
+# ACT Blocks Canopy COVER 2020
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

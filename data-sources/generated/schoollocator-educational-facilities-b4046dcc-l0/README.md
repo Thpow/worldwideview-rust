@@ -1,4 +1,4 @@
-# SchoolLocator: Educational Facilities
+# School Locator — Educational Facilities
 
 WorldWideView Rust data-source package for `arcgis.b4046dcc0e7a.l0`.
 

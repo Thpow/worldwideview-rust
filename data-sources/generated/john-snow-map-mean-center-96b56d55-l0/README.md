@@ -1,4 +1,4 @@
-# John_Snow_Map: Mean Center
+# John Snow Map — Mean Center
 
 WorldWideView Rust data-source package for `arcgis.96b56d55d213.l0`.
 

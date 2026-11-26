@@ -1,4 +1,4 @@
-# CriticalAreas: Stream Type  -  2013 CAO
+# Critical Areas — Stream Type - 2013 CAO
 
 WorldWideView Rust data-source package for `arcgis.4b62754dbc68.l3`.
 

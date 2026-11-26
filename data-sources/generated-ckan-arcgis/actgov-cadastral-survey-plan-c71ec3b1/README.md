@@ -1,4 +1,4 @@
-# ACTGOV CADASTRAL SURVEY PLAN: ACTGOV CADASTRAL SURVEY PLAN
+# ACTGOV Cadastral Survey PLAN
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

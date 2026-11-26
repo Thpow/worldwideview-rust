@@ -1,4 +1,4 @@
-# Pierce Transit Bus Routes: 101 Gig Harbor Trolley
+# Pierce Transit Bus Routes — 101 Gig Harbor Trolley
 
 WorldWideView Rust data-source package for `arcgis.e9996e030798.l0`.
 

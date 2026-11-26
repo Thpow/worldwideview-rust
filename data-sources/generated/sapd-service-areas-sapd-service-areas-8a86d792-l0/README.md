@@ -1,4 +1,4 @@
-# SAPD Service Areas: SAPD_Service_Areas
+# SAPD Service Areas
 
 WorldWideView Rust data-source package for `arcgis.8a86d7923b0b.l0`.
 

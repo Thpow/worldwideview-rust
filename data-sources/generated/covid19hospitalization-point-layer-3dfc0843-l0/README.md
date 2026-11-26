@@ -1,4 +1,4 @@
-# COVID19Hospitalization: Point layer
+# COVID19 Hospitalization — Point layer
 
 WorldWideView Rust data-source package for `arcgis.3dfc08432340.l0`.
 

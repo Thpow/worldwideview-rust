@@ -1,4 +1,4 @@
-# Illinois County Boundaries (Census): Illinois_County_Boundaries_(Census)
+# Illinois County Boundaries (Census)
 
 WorldWideView Rust data-source package for `arcgis.1c26e9abd10d.l0`.
 

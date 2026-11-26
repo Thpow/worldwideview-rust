@@ -1,4 +1,4 @@
-# USA Major Cities (100k): Enriched_USA_Major_Cities
+# USA Major Cities (100k) — Enriched USA Major Cities
 
 WorldWideView Rust data-source package for `arcgis.662747c89e86.l0`.
 

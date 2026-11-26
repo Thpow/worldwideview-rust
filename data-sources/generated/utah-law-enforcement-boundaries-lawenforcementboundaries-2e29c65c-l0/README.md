@@ -1,4 +1,4 @@
-# Utah Law Enforcement Boundaries: LawEnforcementBoundaries
+# Utah Law Enforcement Boundaries
 
 WorldWideView Rust data-source package for `arcgis.2e29c65cc23c.l0`.
 

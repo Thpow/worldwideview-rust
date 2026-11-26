@@ -1,4 +1,4 @@
-# LVMPD Reported NIBRS Motor Vehicle Theft: Motor Vehicle Theft
+# LVMPD Reported NIBRS Motor Vehicle Theft
 
 WorldWideView Rust data-source package for `arcgis.f304f32d7e64.l0`.
 

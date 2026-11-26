@@ -1,4 +1,4 @@
-# Hospitalizations_All_View: Jittered_Hosp_Pts
+# Hospitalizations All View — Jittered Hosp Pts
 
 WorldWideView Rust data-source package for `arcgis.6caefb9396b0.l0`.
 

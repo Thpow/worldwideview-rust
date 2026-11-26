@@ -1,4 +1,4 @@
-# Federal ridings / electoral districts  - Canada
+# Federal ridings / electoral districts - Canada
 
 WorldWideView data-source package generated from an OpenDataSoft portal.
 

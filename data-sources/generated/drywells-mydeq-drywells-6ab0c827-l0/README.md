@@ -1,4 +1,4 @@
-# Drywells: myDEQ Drywells
+# myDEQ Drywells
 
 WorldWideView Rust data-source package for `arcgis.6ab0c827a75d.l0`.
 

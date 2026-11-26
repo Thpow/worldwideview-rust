@@ -1,4 +1,4 @@
-# PAD-US Boundary Layers: 2015_LCC_WMAS
+# PAD-US Boundary Layers — 2015 LCC WMAS
 
 WorldWideView Rust data-source package for `arcgis.cd3da68f951f.l0`.
 

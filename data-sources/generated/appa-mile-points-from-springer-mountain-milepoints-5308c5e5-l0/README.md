@@ -1,4 +1,4 @@
-# APPA Mile Points From Springer Mountain: MilePoints
+# APPA Mile Points From Springer Mountain — MilePoints
 
 WorldWideView Rust data-source package for `arcgis.5308c5e56966.l0`.
 

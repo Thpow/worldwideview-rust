@@ -1,4 +1,4 @@
-# RiverPark_App: Barbeque Grill
+# RiverPark App — Barbeque Grill
 
 WorldWideView Rust data-source package for `arcgis.6846e2625238.l1`.
 

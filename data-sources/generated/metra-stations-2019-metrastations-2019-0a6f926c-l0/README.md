@@ -1,4 +1,4 @@
-# Metra Stations (2019): MetraStations_2019
+# Metra Stations (2019)
 
 WorldWideView Rust data-source package for `arcgis.0a6f926c43f4.l0`.
 

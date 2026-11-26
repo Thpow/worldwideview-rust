@@ -1,4 +1,4 @@
-# All Vehicle Crime: All Vehicle Crime
+# All Vehicle Crime
 
 WorldWideView Rust data-source package for `arcgis.58e1756ea416.l0`.
 

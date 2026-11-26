@@ -1,4 +1,4 @@
-# Municipal Runways: Municipal Runways
+# Municipal Runways
 
 WorldWideView Rust data-source package for `arcgis.bb9cc7c0df13.l19`.
 

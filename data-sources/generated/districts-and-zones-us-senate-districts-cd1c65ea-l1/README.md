@@ -1,4 +1,4 @@
-# Districts and Zones: US Senate Districts
+# Districts and Zones — US Senate Districts
 
 WorldWideView Rust data-source package for `arcgis.cd1c65ea3c7c.l1`.
 

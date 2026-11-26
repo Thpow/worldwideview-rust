@@ -1,4 +1,4 @@
-# Bureau of Economic Analysis - Gross Domestic Product (GDP), 2019: Nation
+# Bureau of Economic Analysis - Gross Domestic Product (GDP), 2019 — Nation
 
 WorldWideView Rust data-source package for `arcgis.e091ee8a53bb.l0`.
 

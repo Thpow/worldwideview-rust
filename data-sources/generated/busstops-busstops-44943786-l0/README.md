@@ -1,4 +1,4 @@
-# BusStops: BusStops
+# BusStops (jonathan.thornton Fredericton)
 
 WorldWideView Rust data-source package for `arcgis.44943786a01b.l0`.
 

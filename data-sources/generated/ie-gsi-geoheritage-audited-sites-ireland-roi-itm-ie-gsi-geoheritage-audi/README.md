@@ -1,4 +1,4 @@
-# IE GSI Geoheritage Audited Sites Ireland (ROI) ITM: IE_GSI_Geoheritage_Audited_Sites_IE26_ITM
+# IE GSI Geoheritage Audited Sites Ireland (ROI) ITM — IE GSI Geoheritage Audited Sites IE26 ITM
 
 WorldWideView Rust data-source package for `arcgis.35bb2b4ba2ca.l0`.
 

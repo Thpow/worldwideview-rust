@@ -1,4 +1,4 @@
-# Upshur_Web_Static: SITES
+# Upshur Web Static — SITES
 
 WorldWideView Rust data-source package for `arcgis.cd60a5500135.l0`.
 

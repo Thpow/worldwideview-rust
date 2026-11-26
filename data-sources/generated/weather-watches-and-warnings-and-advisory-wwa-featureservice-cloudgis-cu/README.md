@@ -1,4 +1,4 @@
-# Weather Watches and Warnings and Advisory (WWA) - FeatureService (CloudGIS): CurrentWarnings
+# Weather Watches and Warnings and Advisory (WWA) - Feature Service (CloudGIS) — Current Warnings
 
 WorldWideView Rust data-source package for `arcgis.3c05f4fe9858.l0`.
 

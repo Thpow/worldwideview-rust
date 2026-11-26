@@ -1,4 +1,4 @@
-# Saint Brieuc - Public Web Map 20210928: Éoliennes (AMS, 2021)
+# Éoliennes (AMS, 2021)
 
 WorldWideView Rust data-source package for `arcgis.6d3e4890af23.l0`.
 

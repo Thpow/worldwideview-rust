@@ -1,4 +1,4 @@
-# Wilmington Airpark Runways: Runways
+# Wilmington Airpark Runways
 
 WorldWideView Rust data-source package for `arcgis.44febb3d216e.l0`.
 

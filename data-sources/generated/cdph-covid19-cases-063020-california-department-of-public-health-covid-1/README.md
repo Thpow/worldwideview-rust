@@ -1,4 +1,4 @@
-# CDPH_Covid19_Cases_063020 - California Department of Public Health Covid-19 Cases_v1: California Department of Public He
+# California Department of Public He
 
 WorldWideView Rust data-source package for `arcgis.9133d5b5149c.l0`.
 

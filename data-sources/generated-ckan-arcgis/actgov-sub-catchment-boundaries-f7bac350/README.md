@@ -1,4 +1,4 @@
-# ACTGOV Sub-catchment Boundaries: ACT_SUBCATCHMENT_BOUNDARY
+# ACTGOV Sub-catchment Boundaries — ACT Subcatchment Boundary
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

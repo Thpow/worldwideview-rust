@@ -1,4 +1,4 @@
-# HIFLD_US_Natural_Gas_Liquid_Pipelines: HIFLD_US_Natural_Gas_Liquid_Pipelines
+# HIFLD US Natural Gas Liquid Pipelines
 
 WorldWideView Rust data-source package for `arcgis.1d888dfb131d.l0`.
 

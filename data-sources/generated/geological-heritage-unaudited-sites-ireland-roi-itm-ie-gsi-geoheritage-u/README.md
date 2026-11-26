@@ -1,4 +1,4 @@
-# Geological Heritage Unaudited Sites Ireland (ROI) ITM: IE_GSI_Geoheritage_Unaudited_Sites_IE26_ITM
+# Geological Heritage Unaudited Sites Ireland (ROI) ITM — IE GSI Geoheritage Unaudited Sites IE26
 
 WorldWideView Rust data-source package for `arcgis.5203261e602d.l0`.
 

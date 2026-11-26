@@ -1,4 +1,4 @@
-# Public Emergency Map GENASYS Alert and Warning Notification Area: GENASYS_Alert_Warning_Area
+# Public Emergency Map Genasys Alert and Warning Notification Area — Genasys Alert Warning Area
 
 WorldWideView Rust data-source package for `arcgis.e8285c6509ec.l0`.
 

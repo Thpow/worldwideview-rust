@@ -1,4 +1,4 @@
-# ACTGOV Smart Parking Sensor Assets: ACTGOV Smart Parking Sensor Assets
+# ACTGOV Smart Parking Sensor Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

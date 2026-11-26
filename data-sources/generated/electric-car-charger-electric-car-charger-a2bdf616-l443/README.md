@@ -1,4 +1,4 @@
-# Electric Car Charger: Electric Car Charger
+# Electric Car Charger
 
 WorldWideView Rust data-source package for `arcgis.a2bdf616dbb8.l443`.
 

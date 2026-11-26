@@ -1,4 +1,4 @@
-# Part 303 State Wetland Inventory: Part303StateWetlandInventory
+# Part 303 State Wetland Inventory
 
 WorldWideView Rust data-source package for `arcgis.5a2ccd86e757.l0`.
 

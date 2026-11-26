@@ -1,4 +1,4 @@
-# Zensus 2022 - Gitterzellen: Zensus2022_100mGitter
+# Zensus 2022 - Gitterzellen — Zensus2022 100mGitter
 
 WorldWideView Rust data-source package for `arcgis.87285c05ac3b.l0`.
 

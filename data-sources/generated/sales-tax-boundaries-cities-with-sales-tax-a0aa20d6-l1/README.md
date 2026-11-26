@@ -1,4 +1,4 @@
-# Sales Tax Boundaries: Cities with Sales Tax
+# Sales Tax Boundaries — Cities with Sales Tax
 
 WorldWideView Rust data-source package for `arcgis.a0aa20d63ce4.l1`.
 

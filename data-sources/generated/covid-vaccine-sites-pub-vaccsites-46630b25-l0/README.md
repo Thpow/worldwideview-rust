@@ -1,4 +1,4 @@
-# COVID_Vaccine_Sites_Pub: VaccSites
+# COVID Vaccine Sites Pub — VaccSites
 
 WorldWideView Rust data-source package for `arcgis.46630b2520ce.l0`.
 

@@ -1,4 +1,4 @@
-# Utah Local Health Departments: Utah_Local_Health_Department
+# Utah Local Health Departments — Utah Local Health Department
 
 WorldWideView Rust data-source package for `arcgis.fa5337446fc3.l0`.
 

@@ -1,4 +1,4 @@
-# ACTGOV Boat Ramp Assets: ACTGOV Boat Ramp Assets
+# ACTGOV Boat Ramp Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

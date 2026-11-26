@@ -1,4 +1,4 @@
-# Fire Company: FireCompany
+# Fire Company
 
 WorldWideView Rust data-source package for `arcgis.fd51d61e2958.l0`.
 

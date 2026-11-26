@@ -1,4 +1,4 @@
-# Great Fishing Close to Home in New Jersey (Hosted): Great Fishing Close to Home in NJ
+# Great Fishing Close to Home in New Jersey (Hosted) — Great Fishing Close to Home in NJ
 
 WorldWideView Rust data-source package for `arcgis.94fec4495ad1.l3`.
 

@@ -1,4 +1,4 @@
-# SLCSD Schools Web Map all layers_WFL1: West_HS
+# SLCSD Schools all layers — West HS
 
 WorldWideView Rust data-source package for `arcgis.a2b84dc36069.l1`.
 

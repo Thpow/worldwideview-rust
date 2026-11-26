@@ -1,4 +1,4 @@
-# Median Income and AMI (census tract): Median Income and AMI (census tract)
+# Median Income and AMI (census tract)
 
 WorldWideView Rust data-source package for `arcgis.5455a5c50406.l0`.
 

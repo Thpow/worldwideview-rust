@@ -1,4 +1,4 @@
-# Substation_Chubu_div: 変電所
+# Substation Chubu div — 変電所
 
 WorldWideView Rust data-source package for `arcgis.ecea5ae1c56b.l46`.
 

@@ -1,4 +1,4 @@
-# Streetlighting: Streetlighting
+# Streetlighting
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

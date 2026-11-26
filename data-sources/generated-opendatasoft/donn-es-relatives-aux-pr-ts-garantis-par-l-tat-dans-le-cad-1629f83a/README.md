@@ -1,4 +1,4 @@
-# Données  relatives aux prêts garantis par l’État dans le cadre de l’épidémie de COVID-19 - France
+# Données relatives aux prêts garantis par l’État dans le cadre de l’épidémie de COVID-19 - France
 
 WorldWideView data-source package generated from an OpenDataSoft portal.
 

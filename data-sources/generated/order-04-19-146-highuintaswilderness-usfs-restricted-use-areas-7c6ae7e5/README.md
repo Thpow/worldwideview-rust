@@ -1,4 +1,4 @@
-# Order_04_19_146_HighUintasWilderness: USFS_Restricted_Use_Areas
+# Order 04 19 146 High Uintas Wilderness — USFS Restricted Use Areas
 
 WorldWideView Rust data-source package for `arcgis.7c6ae7e5f5f1.l0`.
 

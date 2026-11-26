@@ -1,4 +1,4 @@
-# Westland_Garbage_Route_Map_Outline: Garbage Outline
+# Westland Garbage Route Map Outline — Garbage Outline
 
 WorldWideView Rust data-source package for `arcgis.17ee668850a9.l0`.
 

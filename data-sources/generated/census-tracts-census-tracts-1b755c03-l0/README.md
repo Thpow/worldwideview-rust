@@ -1,4 +1,4 @@
-# Census Tracts: Census Tracts
+# Census Tracts
 
 WorldWideView Rust data-source package for `arcgis.1b755c03ef94.l0`.
 

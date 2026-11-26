@@ -1,4 +1,4 @@
-# ACT Land and Soil Capability: ACT Land and Soil Capability
+# ACT Land and Soil Capability
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

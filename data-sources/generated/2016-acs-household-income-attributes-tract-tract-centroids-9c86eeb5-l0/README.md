@@ -1,4 +1,4 @@
-# 2016 ACS Household Income Attributes - Tract: Tract Centroids 
+# 2016 ACS Household Income Attributes - Tract — Tract Centroids
 
 WorldWideView Rust data-source package for `arcgis.9c86eeb5ddac.l0`.
 

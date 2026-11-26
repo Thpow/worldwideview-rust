@@ -1,4 +1,4 @@
-# USISRStrikes_Mach_28FEB2026: USISRStrikes_Mach_28FEB2026
+# USISR Strikes Mach 28FEB2026
 
 WorldWideView Rust data-source package for `arcgis.da90cbc13aab.l0`.
 

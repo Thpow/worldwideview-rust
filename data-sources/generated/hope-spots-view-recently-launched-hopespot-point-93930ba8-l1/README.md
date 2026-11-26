@@ -1,4 +1,4 @@
-# Hope Spots View - Recently Launched: hopespot_Point
+# Hope Spots View - Recently Launched — hopespot Point
 
 WorldWideView Rust data-source package for `arcgis.93930ba86f0a.l1`.
 

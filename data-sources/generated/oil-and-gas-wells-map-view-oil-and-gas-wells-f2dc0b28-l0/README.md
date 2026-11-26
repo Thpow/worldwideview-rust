@@ -1,4 +1,4 @@
-# Oil and Gas Wells Map View: Oil and Gas Wells
+# Oil and Gas Wells Map View — Oil and Gas Wells
 
 WorldWideView Rust data-source package for `arcgis.f2dc0b2868d3.l0`.
 

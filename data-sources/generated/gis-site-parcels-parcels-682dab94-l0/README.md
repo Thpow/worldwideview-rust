@@ -1,4 +1,4 @@
-# GIS Site Parcels: Parcels
+# GIS Site Parcels
 
 WorldWideView Rust data-source package for `arcgis.682dab943f0e.l0`.
 

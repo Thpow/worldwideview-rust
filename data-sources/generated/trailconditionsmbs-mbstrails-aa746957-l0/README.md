@@ -1,4 +1,4 @@
-# TrailConditionsMBS: MBSTrails
+# Trail Conditions MBS — MBSTrails
 
 WorldWideView Rust data-source package for `arcgis.aa7469573d1c.l0`.
 

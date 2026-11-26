@@ -1,4 +1,4 @@
-# Evacuation Orders and Alerts - View: Evacuation Orders and Alerts - View
+# Evacuation Orders and Alerts - View
 
 WorldWideView Rust data-source package for `arcgis.acf47697c837.l0`.
 

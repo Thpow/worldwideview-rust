@@ -1,4 +1,4 @@
-# Pamlico_Static: Cemeteries
+# Pamlico Static — Cemeteries
 
 WorldWideView Rust data-source package for `arcgis.55a76ee5ecf1.l2`.
 

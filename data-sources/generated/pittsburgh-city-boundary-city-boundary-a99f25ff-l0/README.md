@@ -1,4 +1,4 @@
-# Pittsburgh City Boundary: City_Boundary
+# Pittsburgh City Boundary
 
 WorldWideView Rust data-source package for `arcgis.a99f25fffb7b.l0`.
 

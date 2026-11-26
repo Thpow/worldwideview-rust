@@ -1,4 +1,4 @@
-# AL_Counties: AL_Counties
+# AL Counties
 
 WorldWideView Rust data-source package for `arcgis.0140662bc33e.l0`.
 

@@ -1,4 +1,4 @@
-# ADAM Earthquake And Tropical Storm Events: adam_eq_events
+# ADAM Earthquake And Tropical Storm Events — adam eq events
 
 WorldWideView Rust data-source package for `arcgis.cc13f1d8fc80.l1`.
 

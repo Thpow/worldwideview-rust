@@ -1,4 +1,4 @@
-# CMOR 2022_Public: surveyPoint
+# CMOR 2022 Public — surveyPoint
 
 WorldWideView Rust data-source package for `arcgis.abcccb0b8325.l0`.
 

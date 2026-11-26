@@ -1,4 +1,4 @@
-# Waze_Live_Traffic: waze_alerts
+# Waze Live Traffic — waze alerts
 
 WorldWideView Rust data-source package for `arcgis.b38b9da7a3d9.l0`.
 

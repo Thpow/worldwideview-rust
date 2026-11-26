@@ -1,4 +1,4 @@
-# SDG_SettlementBoundary_PublicView: SDG_SettlementBoundary
+# SDG Settlement Boundary PublicView — SDG Settlement Boundary
 
 WorldWideView Rust data-source package for `arcgis.a1019532faf7.l0`.
 

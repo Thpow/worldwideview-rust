@@ -1,4 +1,4 @@
-# Strategic_Freight_Planning_Map_Viewer: Truck Crash Data  2012-2023
+# Strategic Freight Planning Map Viewer
 
 WorldWideView Rust data-source package for `arcgis.d3474ed7112b.l42`.
 

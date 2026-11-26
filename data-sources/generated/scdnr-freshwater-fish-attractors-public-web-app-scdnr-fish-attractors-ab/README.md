@@ -1,4 +1,4 @@
-# SCDNR Freshwater Fish Attractors Public Web App: SCDNR Fish Attractors
+# SCDNR Freshwater Fish Attractors Public Web App — SCDNR Fish Attractors
 
 WorldWideView Rust data-source package for `arcgis.abc04ddd2ff2.l0`.
 

@@ -1,4 +1,4 @@
-# AgDist7C: AgDist7C_web
+# AgDist7C — AgDist7C web
 
 WorldWideView Rust data-source package for `arcgis.4fd4ad3531f6.l0`.
 

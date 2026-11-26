@@ -1,4 +1,4 @@
-# Kincade_Fire_Perimeter_20191106: CALFIRE_WILDFIRE_DAILY_PERIMETER_20191106_Download
+# Kincade Fire Perimeter 20191106 — Calfire Wildfire DAILY Perimeter 20191106 Download
 
 WorldWideView Rust data-source package for `arcgis.d0721e2f9e47.l0`.
 

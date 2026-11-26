@@ -1,4 +1,4 @@
-# Total Recorded Crime: Total Recorded Crime
+# Total Recorded Crime
 
 WorldWideView Rust data-source package for `arcgis.a0ca8e6b202e.l0`.
 

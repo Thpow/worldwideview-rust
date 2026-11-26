@@ -1,4 +1,4 @@
-# Recreation Trails: Recreation Trails
+# Recreation Trails
 
 WorldWideView Rust data-source package for `arcgis.66a48bd24eee.l7`.
 

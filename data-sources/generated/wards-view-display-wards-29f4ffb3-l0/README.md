@@ -1,4 +1,4 @@
-# Wards View Display: Wards
+# Wards View Display — Wards
 
 WorldWideView Rust data-source package for `arcgis.29f4ffb3f0ae.l0`.
 

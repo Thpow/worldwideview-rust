@@ -1,4 +1,4 @@
-# COVID-19 HPSC Detailed Statistics Profile: CovidDailyStatisticsProfile
+# COVID-19 HPSC Detailed Statistics Profile — Covid Daily Statistics Profile
 
 WorldWideView Rust data-source package for `arcgis.d8eb52d56273.l0`.
 

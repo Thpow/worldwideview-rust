@@ -1,4 +1,4 @@
-# Medical Emergency Response Structures: Hospitals_Medical_Centers
+# Medical Emergency Response Structures — Hospitals Medical Centers
 
 WorldWideView Rust data-source package for `arcgis.2c36dbb00884.l0`.
 

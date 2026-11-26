@@ -1,4 +1,4 @@
-# State of Georgia Storm Based Warnings Past Week: sbw_past_day
+# State of Georgia Storm Based Warnings Past Week — sbw past day
 
 WorldWideView Rust data-source package for `arcgis.3c4f1bb021ff.l0`.
 

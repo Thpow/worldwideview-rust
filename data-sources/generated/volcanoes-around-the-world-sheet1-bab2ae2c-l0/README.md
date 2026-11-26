@@ -1,4 +1,4 @@
-# Volcanoes Around the World: Sheet1
+# Volcanoes Around the World — Sheet1
 
 WorldWideView Rust data-source package for `arcgis.bab2ae2ce18f.l0`.
 

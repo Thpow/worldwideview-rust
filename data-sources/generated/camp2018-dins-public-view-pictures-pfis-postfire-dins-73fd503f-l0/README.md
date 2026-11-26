@@ -1,4 +1,4 @@
-# Camp2018_DINS_Public_View_Pictures: PFIS.POSTFIRE_DINS
+# Camp2018 DINS Public View Pictures — PFIS.Postfire DINS
 
 WorldWideView Rust data-source package for `arcgis.73fd503fada3.l0`.
 

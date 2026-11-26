@@ -1,4 +1,4 @@
-# PRT Fixed Guideway Stations: prt_fixed_guideway_stations
+# PRT Fixed Guideway Stations
 
 WorldWideView Rust data-source package for `arcgis.ed1cda3a785b.l0`.
 

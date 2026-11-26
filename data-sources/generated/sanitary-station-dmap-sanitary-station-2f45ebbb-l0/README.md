@@ -1,4 +1,4 @@
-# Sanitary station DMAP: SANITARY_STATION
+# Sanitary station DMAP — Sanitary Station
 
 WorldWideView Rust data-source package for `arcgis.2f45ebbb333d.l0`.
 

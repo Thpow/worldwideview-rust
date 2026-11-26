@@ -1,4 +1,4 @@
-# MobilizeU Campus Climate Project: survey
+# MobilizeU Campus Climate Project — survey
 
 WorldWideView Rust data-source package for `arcgis.4f87ca5bda9e.l0`.
 

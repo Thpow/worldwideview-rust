@@ -1,4 +1,4 @@
-# Texas Outline Feature: Texas_Generalized
+# Texas Outline Feature — Texas Generalized
 
 WorldWideView Rust data-source package for `arcgis.a925322c737f.l0`.
 

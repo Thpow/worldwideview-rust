@@ -1,4 +1,4 @@
-# Satellite (VIIRS) Thermal Hotspots and Fire Activity: Satellite (VIIRS) Thermal Hotspots and Fire Activity
+# Satellite (VIIRS) Thermal Hotspots and Fire Activity
 
 WorldWideView Rust data-source package for `arcgis.dece90af1a02.l0`.
 

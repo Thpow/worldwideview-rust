@@ -1,4 +1,4 @@
-# Crisis Communication Catalog - California: crisis_communication_catalog
+# Crisis Communication Catalog - California — crisis communication catalog
 
 WorldWideView Rust data-source package for `arcgis.70447b47a3ee.l0`.
 

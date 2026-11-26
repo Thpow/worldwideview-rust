@@ -1,4 +1,4 @@
-# Common Land Register: Common Land Register
+# Common Land Register
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

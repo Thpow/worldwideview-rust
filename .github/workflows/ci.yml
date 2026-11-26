@@ -30,4 +30,5 @@ jobs:
       - name: Core source packages are generator-current
         run: |
           python3 tools/generate_core_sources.py
+          python3 tools/enrich_source_presentation.py data-sources/core
           git diff --exit-code -- data-sources/core tools/generate_core_sources.py

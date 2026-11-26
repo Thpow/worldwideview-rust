@@ -1,4 +1,4 @@
-# Police Data: Crashes
+# Police Data — Crashes
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

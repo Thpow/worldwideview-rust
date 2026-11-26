@@ -1,4 +1,4 @@
-# Mine Site Layout: RecreationSites_ClipToMAs_v3_UTM
+# Mine Site Layout — Recreation Sites ClipToMAs UTM
 
 WorldWideView Rust data-source package for `arcgis.a97a370cb533.l484`.
 

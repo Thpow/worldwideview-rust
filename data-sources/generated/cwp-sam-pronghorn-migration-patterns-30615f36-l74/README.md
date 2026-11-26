@@ -1,4 +1,4 @@
-# CWP_SAM: Pronghorn Migration Patterns
+# CWP SAM — Pronghorn Migration Patterns
 
 WorldWideView Rust data-source package for `arcgis.30615f3664df.l74`.
 

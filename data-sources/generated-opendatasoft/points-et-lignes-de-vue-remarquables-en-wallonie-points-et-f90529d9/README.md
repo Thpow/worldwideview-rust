@@ -1,4 +1,4 @@
-# Points et Lignes de Vue Remarquables  en Wallonie
+# Points et Lignes de Vue Remarquables en Wallonie
 
 WorldWideView data-source package generated from an OpenDataSoft portal.
 

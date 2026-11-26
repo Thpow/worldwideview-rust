@@ -1,4 +1,4 @@
-# Map2_WFL1: Hydrogen Energy Capacity
+# Map2 — Hydrogen Energy Capacity
 
 WorldWideView Rust data-source package for `arcgis.6297a9ff3224.l0`.
 

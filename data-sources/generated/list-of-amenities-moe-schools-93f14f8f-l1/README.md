@@ -1,4 +1,4 @@
-# List of Amenities: MOE Schools
+# List of Amenities — MOE Schools
 
 WorldWideView Rust data-source package for `arcgis.93f14f8f1b52.l1`.
 

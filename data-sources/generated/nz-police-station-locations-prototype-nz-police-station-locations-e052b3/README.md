@@ -1,4 +1,4 @@
-# NZ Police Station Locations (Prototype): NZ Police Station Locations
+# NZ Police Station Locations (Prototype) — NZ Police Station Locations
 
 WorldWideView Rust data-source package for `arcgis.e052b3d8b49e.l0`.
 

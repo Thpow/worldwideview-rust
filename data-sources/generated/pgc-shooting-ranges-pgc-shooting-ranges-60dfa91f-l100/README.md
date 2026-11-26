@@ -1,4 +1,4 @@
-# PGC Shooting Ranges: PGC Shooting Ranges
+# PGC Shooting Ranges
 
 WorldWideView Rust data-source package for `arcgis.60dfa91f4b7d.l100`.
 

@@ -1,4 +1,4 @@
-# Impaired: Impaired Streams 2024
+# Impaired — Impaired Streams 2024
 
 WorldWideView Rust data-source package for `arcgis.de03f573b171.l6`.
 

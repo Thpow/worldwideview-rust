@@ -1,4 +1,4 @@
-# AK Fire Management Options: Fire_Management_Options
+# AK Fire Management Options
 
 WorldWideView Rust data-source package for `arcgis.40bac1917306.l0`.
 

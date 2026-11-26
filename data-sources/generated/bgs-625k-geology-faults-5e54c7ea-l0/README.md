@@ -1,4 +1,4 @@
-# BGS 625k Geology: Faults
+# BGS 625k Geology — Faults
 
 WorldWideView Rust data-source package for `arcgis.5e54c7ead72e.l0`.
 

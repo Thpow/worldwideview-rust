@@ -1,4 +1,4 @@
-# Cadastral: CemeteryPoints
+# Cadastral — Cemetery Points
 
 WorldWideView Rust data-source package for `arcgis.e3b496b04392.l1`.
 

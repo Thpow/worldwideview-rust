@@ -1,4 +1,4 @@
-# School Immunization Survey:  Beginning 2019-20 School Year
+# School Immunization Survey — Beginning 2019-20 School Year
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

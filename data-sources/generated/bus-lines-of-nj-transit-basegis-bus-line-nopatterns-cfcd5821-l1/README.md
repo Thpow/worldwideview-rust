@@ -1,4 +1,4 @@
-# Bus Lines of NJ Transit: BASEGIS.BUS_LINE_NOPATTERNS
+# Bus Lines of NJ Transit — Basegis.BUS LINE Nopatterns
 
 WorldWideView Rust data-source package for `arcgis.cfcd58218565.l1`.
 

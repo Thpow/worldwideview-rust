@@ -1,4 +1,4 @@
-# Natural Increase Rate (1960-2019): NIR
+# NIR
 
 WorldWideView Rust data-source package for `arcgis.30fe316a3318.l0`.
 

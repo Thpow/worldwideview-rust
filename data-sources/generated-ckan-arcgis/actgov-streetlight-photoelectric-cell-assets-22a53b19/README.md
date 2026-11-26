@@ -1,4 +1,4 @@
-# ACTGOV Streetlight Photoelectric Cell Assets: ACTGOV Streetlight Photoelectric Cell Assets
+# ACTGOV Streetlight Photoelectric Cell Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

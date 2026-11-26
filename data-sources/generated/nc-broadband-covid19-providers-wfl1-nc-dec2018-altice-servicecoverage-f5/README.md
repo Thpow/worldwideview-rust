@@ -1,4 +1,4 @@
-# NC_Broadband_COVID19_Providers_WFL1: NC_Dec2018_Altice_ServiceCoverage
+# NC Broadband COVID19 Providers — NC Dec2018 Altice Service Coverage
 
 WorldWideView Rust data-source package for `arcgis.f591446b4c07.l1`.
 

@@ -1,4 +1,4 @@
-# Dublin Airport Public Safety Zones: Dublin Airport Public Safety Zones
+# Dublin Airport Public Safety Zones
 
 WorldWideView Rust data-source package for `arcgis.07d312772c69.l0`.
 

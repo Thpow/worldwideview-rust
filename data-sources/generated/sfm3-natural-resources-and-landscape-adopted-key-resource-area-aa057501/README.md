@@ -1,4 +1,4 @@
-# SFM3_Natural_Resources_and_Landscape_Adopted: Key Resource Area
+# SFM3 Natural Resources and Landscape Adopted — Key Resource Area
 
 WorldWideView Rust data-source package for `arcgis.aa05750124c4.l0`.
 

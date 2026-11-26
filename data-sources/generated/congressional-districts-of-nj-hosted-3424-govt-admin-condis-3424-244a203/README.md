@@ -1,4 +1,4 @@
-# Congressional Districts of NJ, Hosted, 3424: Govt_admin_condis_3424
+# Congressional Districts of NJ, Hosted, 3424 — Govt admin condis 3424
 
 WorldWideView Rust data-source package for `arcgis.244a20398128.l1`.
 

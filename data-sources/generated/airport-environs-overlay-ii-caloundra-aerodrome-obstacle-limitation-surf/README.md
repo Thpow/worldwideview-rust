@@ -1,4 +1,4 @@
-# Airport Environs Overlay ii Caloundra Aerodrome : Obstacle Limitation Surface Contour (OLS-C) - Caloundra Aerodrome
+# Airport Environs Overlay ii Caloundra Aerodrome — Obstacle Limitation Surface Contour (OLS-C)
 
 WorldWideView Rust data-source package for `arcgis.d6f666b3fbcf.l0`.
 

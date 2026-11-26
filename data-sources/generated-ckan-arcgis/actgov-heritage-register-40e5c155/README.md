@@ -1,4 +1,4 @@
-# ACTGOV Heritage Register: ACTGOV Heritage Register
+# ACTGOV Heritage Register
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

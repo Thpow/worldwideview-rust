@@ -1,4 +1,4 @@
-# EGP - WildFireSA - VIIRS Satellite IR Detects: VIIRS_Centroids
+# EGP - WildFireSA - VIIRS Satellite IR Detects — VIIRS Centroids
 
 WorldWideView Rust data-source package for `arcgis.146d9c4bdd90.l0`.
 

@@ -1,4 +1,4 @@
-# Index of Multiple Deprivation 2015 - England: IMD_2015_7Domains
+# Index of Multiple Deprivation 2015 - England — IMD 2015 7Domains
 
 WorldWideView Rust data-source package for `arcgis.ef8c3344e9f7.l0`.
 

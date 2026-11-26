@@ -1,4 +1,4 @@
-# Nevada Counties (polygon): Nevada Counties (polygon)
+# Nevada Counties (polygon)
 
 WorldWideView Rust data-source package for `arcgis.63ddb5c81799.l0`.
 

@@ -1,4 +1,4 @@
-# National Railway Network / Réseau ferroviaire national: NRWN_CA_2_0_JUNCTION
+# National Railway Network / Réseau ferroviaire national — NRWN CA 2 0 Junction
 
 WorldWideView Rust data-source package for `arcgis.61942721d452.l0`.
 

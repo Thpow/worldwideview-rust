@@ -1,4 +1,4 @@
-# National Weather Service Snowfall Forecast: Amount by Time
+# National Weather Service Snowfall Forecast — Amount by Time
 
 WorldWideView Rust data-source package for `arcgis.be1bb766bf1c.l0`.
 

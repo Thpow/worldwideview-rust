@@ -1,4 +1,4 @@
-# MD_COVID19_Vaccine_County_SixtyFivePlus: MD_COVID19_Vaccine_County_SixtyFivePlus
+# MD COVID19 Vaccine County Sixty Five Plus
 
 WorldWideView Rust data-source package for `arcgis.61cfa9267db9.l0`.
 

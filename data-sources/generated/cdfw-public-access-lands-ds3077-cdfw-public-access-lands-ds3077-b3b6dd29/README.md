@@ -1,4 +1,4 @@
-# CDFW Public Access Lands [ds3077]: CDFW Public Access Lands _ ds3077
+# CDFW Public Access Lands [ds3077]
 
 WorldWideView Rust data-source package for `arcgis.b3b6dd29b342.l0`.
 

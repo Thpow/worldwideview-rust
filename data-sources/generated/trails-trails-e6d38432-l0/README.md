@@ -1,4 +1,4 @@
-# Trails: Trails
+# Trails
 
 WorldWideView Rust data-source package for `arcgis.e6d38432d9b4.l0`.
 

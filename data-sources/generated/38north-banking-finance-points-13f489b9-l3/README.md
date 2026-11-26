@@ -1,4 +1,4 @@
-# 38North: Banking_Finance_Points
+# 38North — Banking Finance Points
 
 WorldWideView Rust data-source package for `arcgis.13f489b908b3.l3`.
 

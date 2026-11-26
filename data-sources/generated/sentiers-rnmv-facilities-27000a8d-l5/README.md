@@ -1,4 +1,4 @@
-# Sentiers_RNMV: Facilities
+# Sentiers RNMV — Facilities
 
 WorldWideView Rust data-source package for `arcgis.27000a8d7eab.l5`.
 

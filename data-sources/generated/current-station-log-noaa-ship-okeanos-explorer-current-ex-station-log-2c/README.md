@@ -1,4 +1,4 @@
-# Current Station Log - NOAA Ship Okeanos Explorer: Current_EX_Station_Log
+# Current Station Log - NOAA Ship Okeanos Explorer — Current EX Station Log
 
 WorldWideView Rust data-source package for `arcgis.2c0ad64c659e.l0`.
 

@@ -1,4 +1,4 @@
-# All Wildfires_FireYear: All Wildfires_FireYear
+# All Wildfires FireYear
 
 WorldWideView Rust data-source package for `arcgis.f501b3fde5a6.l0`.
 

@@ -1,4 +1,4 @@
-# Bridges Maintained by King County: Bridges maintained by King County
+# Bridges Maintained by King County
 
 WorldWideView Rust data-source package for `arcgis.1e8e93353d49.l0`.
 

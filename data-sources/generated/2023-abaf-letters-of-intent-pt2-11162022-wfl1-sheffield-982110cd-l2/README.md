@@ -1,4 +1,4 @@
-# 2023_ABAF_Letters_of_Intent_pt2_11162022_WFL1: Sheffield
+# Sheffield
 
 WorldWideView Rust data-source package for `arcgis.982110cd73f0.l2`.
 

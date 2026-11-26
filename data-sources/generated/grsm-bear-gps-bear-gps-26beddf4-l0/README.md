@@ -1,4 +1,4 @@
-# GRSM_BEAR_GPS: BEAR_GPS
+# GRSM BEAR GPS
 
 WorldWideView Rust data-source package for `arcgis.26beddf4bb80.l0`.
 

@@ -1,4 +1,4 @@
-# North_Santiam_Tour_POI: POI
+# North Santiam Tour POI
 
 WorldWideView Rust data-source package for `arcgis.6fd756871a0e.l0`.
 

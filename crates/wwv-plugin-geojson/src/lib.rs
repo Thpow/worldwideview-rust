@@ -521,6 +521,7 @@ impl GeoJsonImporterPlugin {
             label_font: None,
             distance_display_condition: None,
             disable_depth_test_distance: None,
+            icon_color: None,
             icon_scale: None,
             depth_bias: None,
             model_url: None,

@@ -1,4 +1,4 @@
-# CCOG_TPOData_200616: City LYNX Gold Line Stations
+# CCOG TPOData 200616 — City LYNX Gold Line Stations
 
 WorldWideView Rust data-source package for `arcgis.a199e3dcfbfb.l1`.
 

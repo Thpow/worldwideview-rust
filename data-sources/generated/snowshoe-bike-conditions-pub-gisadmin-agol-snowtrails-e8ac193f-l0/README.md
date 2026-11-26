@@ -1,4 +1,4 @@
-# Snowshoe_Bike_Conditions_Pub: GISADMIN.AGOL_SnowTrails
+# Snowshoe Bike Conditions Pub — Gisadmin.AGOL SnowTrails
 
 WorldWideView Rust data-source package for `arcgis.e8ac193ffb30.l0`.
 

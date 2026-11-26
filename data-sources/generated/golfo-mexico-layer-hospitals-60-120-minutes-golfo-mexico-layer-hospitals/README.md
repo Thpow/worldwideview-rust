@@ -1,4 +1,4 @@
-# Golfo_Mexico_LAYER_Hospitals_(60_120_Minutes): Golfo_Mexico_LAYER_Hospitals_(60_120_Minutes)
+# Golfo Mexico LAYER Hospitals (60 120 Minutes)
 
 WorldWideView Rust data-source package for `arcgis.2b6a4b503d1d.l0`.
 

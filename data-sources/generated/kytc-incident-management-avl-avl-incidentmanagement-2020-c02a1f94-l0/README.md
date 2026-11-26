@@ -1,4 +1,4 @@
-# KYTC - Incident Management AVL: avl_incidentmanagement_2020
+# KYTC - Incident Management AVL — avl incidentmanagement 2020
 
 WorldWideView Rust data-source package for `arcgis.c02a1f943803.l0`.
 

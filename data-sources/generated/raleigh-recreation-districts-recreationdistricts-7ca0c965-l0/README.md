@@ -1,4 +1,4 @@
-# Raleigh Recreation Districts: RecreationDistricts
+# Raleigh Recreation Districts
 
 WorldWideView Rust data-source package for `arcgis.7ca0c965fafd.l0`.
 

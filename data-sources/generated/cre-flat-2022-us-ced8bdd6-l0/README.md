@@ -1,4 +1,4 @@
-# CRE Flat 2022: US
+# CRE Flat 2022
 
 WorldWideView Rust data-source package for `arcgis.ced8bdd6d912.l0`.
 

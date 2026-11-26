@@ -1,4 +1,4 @@
-# Wildlife Management Area Access Points: WMA Access Points
+# Wildlife Management Area Access Points — WMA Access Points
 
 WorldWideView Rust data-source package for `arcgis.4885d9da3289.l0`.
 

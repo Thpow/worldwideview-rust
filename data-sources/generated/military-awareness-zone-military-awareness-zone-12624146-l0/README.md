@@ -1,4 +1,4 @@
-# Military Awareness Zone: Military_Awareness_Zone
+# Military Awareness Zone
 
 WorldWideView Rust data-source package for `arcgis.12624146bd03.l0`.
 

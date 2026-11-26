@@ -1,4 +1,4 @@
-# United States ZIP Code Boundaries: USA_Country
+# United States ZIP Code Boundaries — USA Country
 
 WorldWideView Rust data-source package for `arcgis.5f31109b46d5.l0`.
 

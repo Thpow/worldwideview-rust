@@ -1,4 +1,4 @@
-# NM_StatePolice_NEW: NM STATE POLICE
+# NM StatePolice NEW — NM STATE Police
 
 WorldWideView Rust data-source package for `arcgis.2ca1d54bf823.l0`.
 

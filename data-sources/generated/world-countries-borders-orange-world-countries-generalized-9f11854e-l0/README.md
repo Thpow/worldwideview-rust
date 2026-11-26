@@ -1,4 +1,4 @@
-# World Countries Borders (Orange): World_Countries_Generalized
+# World Countries Borders (Orange) — World Countries Generalized
 
 WorldWideView Rust data-source package for `arcgis.9f11854e80fa.l0`.
 

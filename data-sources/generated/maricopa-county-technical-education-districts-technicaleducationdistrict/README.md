@@ -1,4 +1,4 @@
-# Maricopa County Technical Education Districts: TechnicalEducationDistricts
+# Maricopa County Technical Education Districts
 
 WorldWideView Rust data-source package for `arcgis.f94d774fff47.l0`.
 

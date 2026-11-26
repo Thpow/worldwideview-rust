@@ -1,4 +1,4 @@
-# Annual Relative Fishing Intensity (2010 to 2020): ALLFSY_rfi_2020
+# Allfsy rfi 2020
 
 WorldWideView Rust data-source package for `arcgis.c8329876f07a.l1`.
 

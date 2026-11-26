@@ -1,4 +1,4 @@
-# Alternative Fuel Stations: Stations
+# Alternative Fuel Stations
 
 WorldWideView Rust data-source package for `arcgis.4a8305b53ed7.l0`.
 

@@ -1,4 +1,4 @@
-# Sewer System Collection Lines: Sewer System Collection Lines
+# Sewer System Collection Lines
 
 WorldWideView Rust data-source package for `arcgis.5618514bbd0a.l1`.
 

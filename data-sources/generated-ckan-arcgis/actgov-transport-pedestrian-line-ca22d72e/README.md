@@ -1,4 +1,4 @@
-# ACTGOV TRANSPORT PEDESTRIAN LINE: ACTGOV TRANSPORT PEDESTRIAN LINE
+# ACTGOV Transport Pedestrian LINE
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

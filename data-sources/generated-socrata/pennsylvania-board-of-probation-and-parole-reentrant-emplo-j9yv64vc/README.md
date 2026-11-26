@@ -1,4 +1,4 @@
-# Pennsylvania Board of Probation and Parole Reentrant Employment Status CY 2018 - Current Monthly County Corrections
+# Pennsylvania Board of Probation and Parole Reentrant Employment Status CY 2018 - Current
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

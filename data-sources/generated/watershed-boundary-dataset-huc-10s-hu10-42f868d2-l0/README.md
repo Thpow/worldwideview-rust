@@ -1,4 +1,4 @@
-# Watershed Boundary Dataset HUC 10s: HU10
+# Watershed Boundary Dataset HUC 10s — HU10
 
 WorldWideView Rust data-source package for `arcgis.42f868d26978.l0`.
 

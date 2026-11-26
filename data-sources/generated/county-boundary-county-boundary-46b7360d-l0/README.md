@@ -1,4 +1,4 @@
-# County Boundary: County Boundary
+# County Boundary (Napa County GIS)
 
 WorldWideView Rust data-source package for `arcgis.46b7360daecc.l0`.
 

@@ -1,4 +1,4 @@
-# Galway County Development Plan Datasets 2015 2021: Focal Points  and Views
+# Focal Points and Views
 
 WorldWideView Rust data-source package for `arcgis.4c6b0f477fc0.l0`.
 

@@ -1,4 +1,4 @@
-# Standardized Precipitation-Evapotranspiration Index (SPEI) Recent Conditions: 1-month SPEI
+# Standardized Precipitation-Evapotranspiration Index (SPEI) Recent Conditions — 1-month SPEI
 
 WorldWideView Rust data-source package for `arcgis.fcca7d135a12.l0`.
 

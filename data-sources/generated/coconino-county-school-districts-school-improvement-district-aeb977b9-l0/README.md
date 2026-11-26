@@ -1,4 +1,4 @@
-# Coconino County School Districts: School Improvement District
+# Coconino County School Districts — School Improvement District
 
 WorldWideView Rust data-source package for `arcgis.aeb977b98508.l0`.
 

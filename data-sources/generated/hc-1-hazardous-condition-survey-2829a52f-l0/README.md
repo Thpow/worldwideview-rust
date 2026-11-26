@@ -1,4 +1,4 @@
-# HC-1: Hazardous Condition: survey
+# HC-1 — survey
 
 WorldWideView Rust data-source package for `arcgis.2829a52f7c9f.l0`.
 

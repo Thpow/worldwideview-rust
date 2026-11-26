@@ -1,4 +1,4 @@
-# Pedestrian Infrastructure: Pedestrian_Bridge_Tunnel
+# Pedestrian Infrastructure — Pedestrian Bridge Tunnel
 
 WorldWideView Rust data-source package for `arcgis.4f43fb5448bc.l0`.
 

@@ -1,4 +1,4 @@
-# Nickle Copper Sulfide Mining: Locations
+# Nickle Copper Sulfide Mining — Locations
 
 WorldWideView Rust data-source package for `arcgis.96dbd72ce565.l4`.
 

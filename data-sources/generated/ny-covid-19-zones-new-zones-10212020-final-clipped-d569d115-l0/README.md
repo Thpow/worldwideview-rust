@@ -1,4 +1,4 @@
-# NY COVID-19 Zones: new_zones_10212020_final_clipped
+# NY COVID-19 Zones
 
 WorldWideView Rust data-source package for `arcgis.d569d1157f4c.l0`.
 

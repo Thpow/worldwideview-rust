@@ -1,4 +1,4 @@
-# Watershed Basins: Watershed Basins
+# Watershed Basins
 
 WorldWideView Rust data-source package for `arcgis.9adb5a94476e.l0`.
 

@@ -1,4 +1,4 @@
-# Smitte og vaccine data: kommuner_immunitet
+# Smitte og vaccine data — kommuner immunitet
 
 WorldWideView Rust data-source package for `arcgis.ab43b4b1e62a.l0`.
 

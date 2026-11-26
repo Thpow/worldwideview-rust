@@ -1,4 +1,4 @@
-# Newark Transportation: Airport
+# Newark Transportation — Airport
 
 WorldWideView Rust data-source package for `arcgis.a96cd823c7f2.l0`.
 

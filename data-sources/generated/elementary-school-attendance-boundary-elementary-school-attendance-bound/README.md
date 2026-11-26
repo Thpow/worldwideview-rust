@@ -1,4 +1,4 @@
-# Elementary_School_Attendance_Boundary: Elementary_School_Attendance_Boundary
+# Elementary School Attendance Boundary
 
 WorldWideView Rust data-source package for `arcgis.5b5a6b696e74.l0`.
 

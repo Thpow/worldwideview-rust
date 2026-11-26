@@ -4,7 +4,7 @@ window.WwvPluginStreamClient = {
   engine(pluginUrl) {
     const key = pluginUrl;
     if (!this.engines.has(key)) {
-      this.engines.set(key, { ws: null, subscriptions: new Set(), reconnectAttempts: 0, reconnectTimer: null });
+      this.engines.set(key, { ws: null, subscriptions: new Set(), reconnectAttempts: 0, reconnectTimer: null, cleanupTimer: null, stableTimer: null, frozen: false });
     }
     return this.engines.get(key);
   },
@@ -14,7 +14,8 @@ window.WwvPluginStreamClient = {
     const ws = new WebSocket(url);
     engine.ws = ws;
     ws.onopen = () => {
-      engine.reconnectAttempts = 0;
+      clearTimeout(engine.stableTimer);
+      engine.stableTimer = setTimeout(() => { engine.reconnectAttempts = 0; }, 5000);
       for (const pluginId of engine.subscriptions) this.send(engine, { action: "subscribe", pluginId });
     };
     ws.onmessage = (event) => {
@@ -22,7 +23,7 @@ window.WwvPluginStreamClient = {
     };
     ws.onclose = () => {
       if (engine.ws === ws) engine.ws = null;
-      if (!engine.subscriptions.size) return;
+      if (!engine.subscriptions.size || engine.frozen) return;
       const delay = Math.min(5000 * Math.pow(2, engine.reconnectAttempts++), 60000) + Math.random() * 4000;
       clearTimeout(engine.reconnectTimer);
       engine.reconnectTimer = setTimeout(() => this.connect(url), delay);
@@ -35,6 +36,8 @@ window.WwvPluginStreamClient = {
   subscribe(pluginId, url) {
     if (!url) return;
     const engine = this.engine(url);
+    clearTimeout(engine.cleanupTimer);
+    engine.cleanupTimer = null;
     engine.subscriptions.add(pluginId);
     this.connect(url);
     this.send(engine, { action: "subscribe", pluginId });
@@ -44,10 +47,12 @@ window.WwvPluginStreamClient = {
     if (!engine) return;
     engine.subscriptions.delete(pluginId);
     this.send(engine, { action: "unsubscribe", pluginId });
-    if (!engine.subscriptions.size) {
-      clearTimeout(engine.reconnectTimer);
-      engine.ws?.close();
-      this.engines.delete(url);
+    if (!engine.subscriptions.size && !engine.cleanupTimer) {
+      engine.cleanupTimer = setTimeout(() => {
+        clearTimeout(engine.reconnectTimer);
+        engine.ws?.close();
+        this.engines.delete(url);
+      }, 30000);
     }
   },
   handleFrame(frame) {
@@ -70,6 +75,22 @@ window.WwvPluginStreamClient = {
     window.WwvWasmBridge?.pluginDataUpdate?.(pluginId, entities);
   },
 };
+
+window.addEventListener("pagehide", (event) => {
+  if (!event.persisted) return;
+  for (const engine of window.WwvPluginStreamClient.engines.values()) {
+    engine.frozen = true;
+    clearTimeout(engine.reconnectTimer);
+    engine.ws?.close();
+  }
+});
+window.addEventListener("pageshow", (event) => {
+  if (!event.persisted) return;
+  for (const [url, engine] of window.WwvPluginStreamClient.engines.entries()) {
+    engine.frozen = false;
+    if (engine.subscriptions.size) window.WwvPluginStreamClient.connect(url);
+  }
+});
 
 window.WwvPluginRuntime = {
   plugins: new Map(),
@@ -120,9 +141,11 @@ window.WwvPluginRuntime = {
       || manifest?.streamUrl;
     const fallback = `${window.location.protocol === "https:" ? "wss:" : "ws:"}//${window.location.host}/api/stream`;
     const raw = explicit || fallback;
-    if (/^https:\/\//.test(raw)) return raw.replace(/^https:\/\//, "wss://");
-    if (/^http:\/\//.test(raw)) return raw.replace(/^http:\/\//, "ws://");
-    return raw;
+    let normalized = raw;
+    if (/^https:\/\//.test(normalized)) normalized = normalized.replace(/^https:\/\//, "wss://");
+    if (/^http:\/\//.test(normalized)) normalized = normalized.replace(/^http:\/\//, "ws://");
+    if (!normalized.endsWith("/stream")) normalized = `${normalized.replace(/\/+$/, "")}/stream`;
+    return normalized;
   },
 
   _context(plugin, manifest) {

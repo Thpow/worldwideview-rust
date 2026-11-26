@@ -2,6 +2,7 @@ pub mod alert_routes;
 pub mod auth_routes;
 pub mod camera_routes;
 pub mod marketplace_routes;
+pub mod mcp_routes;
 pub mod proxy;
 pub mod public_data_routes;
 pub mod routes;

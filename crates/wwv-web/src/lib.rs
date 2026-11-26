@@ -43,11 +43,19 @@ extern "C" {
     fn fly_to(lat: f64, lng: f64, alt: f64, heading: f64, pitch: f64, duration: f64);
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = invokePluginTool)]
     fn invoke_plugin_tool(plugin_id: &str, raw_tool_name: &str, args: JsValue) -> js_sys::Promise;
+    #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = loadPlugin)]
+    fn load_plugin(manifest: JsValue) -> js_sys::Promise;
+    #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = fetchPlugin)]
+    fn fetch_plugin(plugin_id: &str, time_range: JsValue) -> js_sys::Promise;
+    #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = renderEntity)]
+    fn render_plugin_entity(plugin_id: &str, entity: JsValue) -> JsValue;
+    #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = getFilterDefinitions)]
+    fn plugin_filter_definitions(plugin_id: &str) -> JsValue;
     #[wasm_bindgen(js_namespace = console)]
     fn warn(value: &str);
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Clone, Deserialize)]
 struct ManifestSummary {
     id: String,
     name: String,
@@ -59,12 +67,19 @@ struct ManifestSummary {
     mcp_capabilities: Vec<String>,
 }
 
+#[derive(Debug, Clone, Default)]
+struct DynamicPluginMeta {
+    polling_interval_ms: u32,
+}
+
 #[derive(Default)]
 struct FrontendState {
     store: AppStore,
     layer_names: BTreeMap<String, String>,
     layer_renderings: BTreeMap<String, RenderingConfig>,
     filter_definitions: BTreeMap<String, Vec<FilterDefinition>>,
+    catalog_manifests: BTreeMap<String, ManifestSummary>,
+    dynamic_plugins: BTreeMap<String, DynamicPluginMeta>,
 }
 
 impl FrontendState {
@@ -205,7 +220,18 @@ fn set_connection(online: bool) {
     );
 }
 
-fn render_options(entity: &GeoEntity, rendering: Option<&RenderingConfig>) -> Value {
+fn js_to_json(value: JsValue) -> Option<Value> {
+    serde_wasm_bindgen::from_value::<Value>(value).ok()
+}
+
+fn entity_to_js(entity: &GeoEntity) -> JsValue {
+    serde_json::to_value(entity)
+        .unwrap_or(Value::Null)
+        .serialize(&serde_wasm_bindgen::Serializer::json_compatible())
+        .unwrap_or(JsValue::NULL)
+}
+
+fn fallback_render_options(entity: &GeoEntity, rendering: Option<&RenderingConfig>) -> Value {
     let color = rendering
         .and_then(|config| config.color.clone())
         .unwrap_or_else(|| "#3b82f6".into());
@@ -231,6 +257,20 @@ fn render_options(entity: &GeoEntity, rendering: Option<&RenderingConfig>) -> Va
     })
 }
 
+fn render_options(entity: &GeoEntity, state: &FrontendState) -> Value {
+    if state.dynamic_plugins.contains_key(&entity.plugin_id) {
+        let rendered = render_plugin_entity(&entity.plugin_id, entity_to_js(entity));
+        if !rendered.is_null() && !rendered.is_undefined() {
+            if let Some(value) = js_to_json(rendered) {
+                if value.is_object() {
+                    return value;
+                }
+            }
+        }
+    }
+    fallback_render_options(entity, state.layer_renderings.get(&entity.plugin_id))
+}
+
 fn render_entities(state: &FrontendState) {
     let mut entities = state.entities();
     entities.sort_by(|a, b| FrontendState::key(a).cmp(&FrontendState::key(b)));
@@ -240,7 +280,7 @@ fn render_entities(state: &FrontendState) {
             serde_json::json!({
                 "key": FrontendState::key(&entity),
                 "entity": entity.clone(),
-                "render": render_options(&entity, state.layer_renderings.get(&entity.plugin_id)),
+                "render": render_options(&entity, state),
             })
         })
         .collect::<Vec<_>>();
@@ -700,6 +740,182 @@ async fn publish_mcp_catalog(manifests: &[ManifestSummary]) {
     let _ = post_json("/api/mcp/catalog", payload).await;
 }
 
+async fn publish_state_catalog(state: Rc<RefCell<FrontendState>>) {
+    let manifests = state
+        .borrow()
+        .catalog_manifests
+        .values()
+        .cloned()
+        .collect::<Vec<_>>();
+    publish_mcp_catalog(&manifests).await;
+}
+
+fn time_range_js(state: &FrontendState) -> JsValue {
+    serde_json::json!({
+        "start": state.store.time_range.start.to_rfc3339(),
+        "end": state.store.time_range.end.to_rfc3339(),
+    })
+    .serialize(&serde_wasm_bindgen::Serializer::json_compatible())
+    .unwrap_or(JsValue::NULL)
+}
+
+fn trigger_dynamic_plugin_fetch(state: Rc<RefCell<FrontendState>>, plugin_id: String) {
+    if !state.borrow().dynamic_plugins.contains_key(&plugin_id) {
+        return;
+    }
+    spawn_local(async move {
+        let time_range = {
+            let borrowed = state.borrow();
+            time_range_js(&borrowed)
+        };
+        let promise = fetch_plugin(&plugin_id, time_range);
+        match wasm_bindgen_futures::JsFuture::from(promise).await {
+            Ok(value) => {
+                let entities =
+                    serde_wasm_bindgen::from_value::<Vec<GeoEntity>>(value).unwrap_or_default();
+                state.borrow_mut().replace_layer(&plugin_id, entities);
+                sync(&state);
+            }
+            Err(error) => warn(&format!(
+                "plugin {plugin_id} fetch failed: {}",
+                js_error_message(error)
+            )),
+        }
+    });
+}
+
+fn schedule_dynamic_plugin_fetch(
+    state: Rc<RefCell<FrontendState>>,
+    plugin_id: String,
+    interval_ms: u32,
+) {
+    let tick_state = state.clone();
+    let tick_plugin = plugin_id.clone();
+    let closure = Closure::<dyn FnMut()>::once(move || {
+        let next_state = tick_state.clone();
+        let next_plugin = tick_plugin.clone();
+        spawn_local(async move {
+            let (enabled, time_range) = {
+                let borrowed = next_state.borrow();
+                (
+                    borrowed
+                        .store
+                        .layers
+                        .get(&next_plugin)
+                        .is_some_and(|layer| layer.enabled),
+                    time_range_js(&borrowed),
+                )
+            };
+            if enabled {
+                let promise = fetch_plugin(&next_plugin, time_range);
+                match wasm_bindgen_futures::JsFuture::from(promise).await {
+                    Ok(value) => {
+                        let entities = serde_wasm_bindgen::from_value::<Vec<GeoEntity>>(value)
+                            .unwrap_or_default();
+                        next_state
+                            .borrow_mut()
+                            .replace_layer(&next_plugin, entities);
+                        sync(&next_state);
+                    }
+                    Err(error) => warn(&format!(
+                        "plugin {next_plugin} fetch failed: {}",
+                        js_error_message(error)
+                    )),
+                }
+            }
+            schedule_dynamic_plugin_fetch(next_state, next_plugin, interval_ms);
+        });
+    });
+    let _ = web_sys::window()
+        .expect("window")
+        .set_timeout_with_callback_and_timeout_and_arguments_0(
+            closure.as_ref().unchecked_ref(),
+            interval_ms as i32,
+        );
+    closure.forget();
+}
+
+async fn sync_marketplace_plugins(state: Rc<RefCell<FrontendState>>) {
+    let Ok(value) = fetch_json("/api/marketplace/load").await else {
+        return;
+    };
+    let manifests = value
+        .get("manifests")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default();
+    let mut loaded_any = false;
+    for manifest_value in manifests {
+        let Ok(summary) = serde_json::from_value::<ManifestSummary>(manifest_value.clone()) else {
+            continue;
+        };
+        if state.borrow().dynamic_plugins.contains_key(&summary.id) {
+            continue;
+        }
+        let manifest_js = manifest_value
+            .serialize(&serde_wasm_bindgen::Serializer::json_compatible())
+            .unwrap_or(JsValue::NULL);
+        let promise = load_plugin(manifest_js);
+        let meta = match wasm_bindgen_futures::JsFuture::from(promise).await {
+            Ok(value) => js_to_json(value).unwrap_or(Value::Null),
+            Err(error) => {
+                warn(&format!(
+                    "marketplace plugin {} failed to load: {}",
+                    summary.id,
+                    js_error_message(error)
+                ));
+                continue;
+            }
+        };
+        let plugin_id = meta
+            .get("id")
+            .and_then(Value::as_str)
+            .unwrap_or(&summary.id)
+            .to_owned();
+        let interval_ms = meta
+            .get("pollingInterval")
+            .and_then(Value::as_u64)
+            .unwrap_or(30_000)
+            .clamp(1_000, 3_600_000) as u32;
+        let definitions = serde_wasm_bindgen::from_value::<Vec<FilterDefinition>>(
+            plugin_filter_definitions(&plugin_id),
+        )
+        .unwrap_or_default();
+        {
+            let mut borrowed = state.borrow_mut();
+            borrowed.dynamic_plugins.insert(
+                plugin_id.clone(),
+                DynamicPluginMeta {
+                    polling_interval_ms: interval_ms,
+                },
+            );
+            borrowed.store.init_layer(&plugin_id, false);
+            borrowed
+                .layer_names
+                .insert(plugin_id.clone(), summary.name.clone());
+            if let Some(rendering) = summary.rendering.clone() {
+                borrowed
+                    .layer_renderings
+                    .insert(plugin_id.clone(), rendering);
+            }
+            if !definitions.is_empty() {
+                borrowed
+                    .filter_definitions
+                    .insert(plugin_id.clone(), definitions);
+            }
+            borrowed
+                .catalog_manifests
+                .insert(plugin_id.clone(), summary.clone());
+        }
+        schedule_dynamic_plugin_fetch(state.clone(), plugin_id, interval_ms);
+        loaded_any = true;
+    }
+    if loaded_any {
+        publish_state_catalog(state.clone()).await;
+        sync(&state);
+    }
+}
+
 async fn refresh_layers(state: Rc<RefCell<FrontendState>>) {
     match fetch_json("/api/layers").await {
         Ok(Value::Array(rows)) => {
@@ -718,8 +934,11 @@ async fn refresh_layers(state: Rc<RefCell<FrontendState>>) {
                 borrowed
                     .layer_names
                     .insert(manifest.id.clone(), manifest.name.clone());
+                borrowed
+                    .catalog_manifests
+                    .insert(manifest.id.clone(), manifest.clone());
             }
-            publish_mcp_catalog(&manifests).await;
+            publish_state_catalog(state.clone()).await;
             sync(&state);
         }
         Ok(_) => {}
@@ -891,6 +1110,9 @@ fn apply_globe_command(state: Rc<RefCell<FrontendState>>, command: &Value) {
                             .is_some_and(|layer| layer.enabled)
                     });
                 state.borrow_mut().store.set_layer_active(layer, enabled);
+                if enabled {
+                    trigger_dynamic_plugin_fetch(state.clone(), layer.to_owned());
+                }
                 sync(&state);
             }
         }
@@ -1199,6 +1421,42 @@ pub fn update_camera(lat: f64, lon: f64, altitude: f64, heading: f64, pitch: f64
     });
 }
 
+#[wasm_bindgen(js_name = pluginDataUpdate)]
+pub fn plugin_data_update(plugin_id: String, entities: JsValue) {
+    APP_STATE.with(|slot| {
+        let Some(state) = slot.borrow().as_ref().cloned() else {
+            return;
+        };
+        let parsed = serde_wasm_bindgen::from_value::<Vec<GeoEntity>>(entities).unwrap_or_default();
+        state.borrow_mut().replace_layer(&plugin_id, parsed);
+        sync(&state);
+    });
+}
+
+#[wasm_bindgen(js_name = pluginError)]
+pub fn plugin_error(plugin_id: String, message: String) {
+    warn(&format!("plugin {plugin_id} error: {message}"));
+}
+
+#[wasm_bindgen(js_name = isPlaybackMode)]
+pub fn is_playback_mode() -> bool {
+    APP_STATE.with(|slot| {
+        slot.borrow()
+            .as_ref()
+            .is_some_and(|state| state.borrow().store.is_playback_mode)
+    })
+}
+
+#[wasm_bindgen(js_name = currentTimeMillis)]
+pub fn current_time_millis() -> f64 {
+    APP_STATE.with(|slot| {
+        slot.borrow()
+            .as_ref()
+            .map(|state| state.borrow().store.current_time.timestamp_millis() as f64)
+            .unwrap_or_else(|| js_sys::Date::now())
+    })
+}
+
 #[wasm_bindgen(js_name = selectEntity)]
 pub fn select_entity(key: String) {
     APP_STATE.with(|slot| {
@@ -1236,6 +1494,8 @@ pub fn start() {
     APP_STATE.with(|slot| *slot.borrow_mut() = Some(state.clone()));
     let refresh_state = state.clone();
     spawn_local(async move { refresh_layers(refresh_state).await });
+    let marketplace_state = state.clone();
+    spawn_local(async move { sync_marketplace_plugins(marketplace_state).await });
     if let Some(button) = document().get_element_by_id("refreshButton") {
         let click_state = state.clone();
         let onclick = Closure::<dyn FnMut()>::new(move || {
@@ -1277,6 +1537,9 @@ pub fn start() {
                     .borrow_mut()
                     .store
                     .set_layer_active(&plugin_id, !enabled);
+                if !enabled {
+                    trigger_dynamic_plugin_fetch(click_state.clone(), plugin_id.clone());
+                }
                 sync(&click_state);
             });
         if let Some(element) = list.dyn_ref::<web_sys::HtmlElement>() {

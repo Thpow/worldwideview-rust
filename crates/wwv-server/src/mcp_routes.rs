@@ -127,6 +127,60 @@ fn search_result(entity: &wwv_core::GeoEntity) -> Value {
     })
 }
 
+fn json_type_valid(value: &Value, expected: &str) -> bool {
+    match expected {
+        "string" => value.is_string(),
+        "number" => value.is_number(),
+        "integer" => value.as_f64().is_some_and(|number| number.fract() == 0.0),
+        "boolean" => value.is_boolean(),
+        "array" => value.is_array(),
+        "object" => value.is_object(),
+        "null" => value.is_null(),
+        _ => true,
+    }
+}
+
+fn validate_tool_args(args: &Value, schema: &Value) -> Result<(), String> {
+    let mut errors = Vec::new();
+    let empty = serde_json::Map::new();
+    let properties = schema
+        .get("properties")
+        .and_then(Value::as_object)
+        .unwrap_or(&empty);
+    if let Some(required) = schema.get("required").and_then(Value::as_array) {
+        for key in required.iter().filter_map(Value::as_str) {
+            if args.get(key).is_none() {
+                errors.push(format!("Missing required property: {key}"));
+            }
+        }
+    }
+    if let Some(object) = args.as_object() {
+        for (key, value) in object {
+            let Some(property) = properties.get(key) else {
+                continue;
+            };
+            if let Some(expected) = property.get("type").and_then(Value::as_str) {
+                if !json_type_valid(value, expected) {
+                    errors.push(format!("Property {key} must be of type {expected}"));
+                    continue;
+                }
+            }
+            if let Some(enum_values) = property.get("enum").and_then(Value::as_array) {
+                if !enum_values.iter().any(|allowed| allowed == value) {
+                    errors.push(format!(
+                        "Property {key} must be one of the allowed enum values"
+                    ));
+                }
+            }
+        }
+    }
+    if errors.is_empty() {
+        Ok(())
+    } else {
+        Err(errors.join("; "))
+    }
+}
+
 fn active_catalog(state: &AppState, user_id: &str) -> Option<(String, Value)> {
     let session_id = state.resolve_active_session_id(user_id)?;
     let catalog = state.read_session_catalog(user_id, &session_id)?;
@@ -138,7 +192,14 @@ fn append_catalog_tools(tools: &mut Vec<Value>, catalog: Option<&Value>) {
         .and_then(|catalog| catalog.get("tools"))
         .and_then(Value::as_array)
     {
-        tools.extend(entries.iter().cloned());
+        tools.extend(entries.iter().filter_map(|entry| {
+            let name = entry.get("namespacedName").and_then(Value::as_str)?;
+            Some(json!({
+                "name": name,
+                "description": entry.get("description").and_then(Value::as_str).unwrap_or_default(),
+                "inputSchema": entry.get("inputSchema").cloned().unwrap_or_else(|| json!({"type":"object"})),
+            }))
+        }));
     }
 }
 
@@ -536,6 +597,24 @@ async fn mcp_post(
                             });
                     if !declared {
                         return Ok(rpc_error(id, -32601, "Tool not found"));
+                    }
+                    if let Some(tool_entry) = catalog
+                        .get("tools")
+                        .and_then(Value::as_array)
+                        .and_then(|tools| {
+                            tools.iter().find(|entry| {
+                                entry.get("namespacedName").and_then(Value::as_str) == Some(name)
+                                    || entry.get("name").and_then(Value::as_str) == Some(name)
+                            })
+                        })
+                    {
+                        let schema = tool_entry
+                            .get("inputSchema")
+                            .cloned()
+                            .unwrap_or_else(|| json!({"type":"object"}));
+                        if let Err(error) = validate_tool_args(&args, &schema) {
+                            return Ok(text_result(id, json!({"success":false,"error":error})));
+                        }
                     }
                     let invocation = json!({
                         "requestId": uuid::Uuid::new_v4().to_string(),

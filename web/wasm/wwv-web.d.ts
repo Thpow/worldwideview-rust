@@ -1,6 +1,14 @@
 /* tslint:disable */
 /* eslint-disable */
 
+export function currentTimeMillis(): number;
+
+export function isPlaybackMode(): boolean;
+
+export function pluginDataUpdate(plugin_id: string, entities: any): void;
+
+export function pluginError(plugin_id: string, message: string): void;
+
 export function selectEntity(key: string): void;
 
 export function start(): void;
@@ -11,13 +19,17 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
+    readonly currentTimeMillis: () => number;
+    readonly isPlaybackMode: () => number;
+    readonly pluginDataUpdate: (a: number, b: number, c: any) => void;
+    readonly pluginError: (a: number, b: number, c: number, d: number) => void;
     readonly selectEntity: (a: number, b: number) => void;
     readonly start: () => void;
     readonly updateCamera: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
-    readonly __wasm_bindgen_func_elem_1040: (a: number, b: number, c: number, d: any) => void;
-    readonly __wasm_bindgen_func_elem_221: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_221_5: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_224: (a: number, b: number) => void;
+    readonly __wasm_bindgen_func_elem_1119: (a: number, b: number, c: number, d: any) => void;
+    readonly __wasm_bindgen_func_elem_236: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_236_9: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_239: (a: number, b: number) => void;
     readonly __wbindgen_export: (a: number, b: number) => number;
     readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_export3: (a: number, b: number, c: number) => void;

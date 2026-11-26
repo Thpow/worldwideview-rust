@@ -4046,6 +4046,7 @@ pub fn start() {
             apply_theme(&state, state::Theme::Black);
         }
     }
+    state.borrow_mut().search_history = read_search_history();
     wire_region_presets();
     wire_theme(&state);
     wire_search(&state);

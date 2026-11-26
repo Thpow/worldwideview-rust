@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.bafu.admin.ch/download/water/groundwater/v2026-03-17/regions/water_groundwater_regions.geojson"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.switzerland.e914e8ae97",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Geographical regions - National groundwater monitoring NAQUA \u2014 Data Platform (GeoJSON)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "geographische-regionen-nationale-grundwasserbeobachtung-naqua",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.bafu.admin.ch/download/water/groundwater/v2026-03-17/regions/water_groundwater_regions_additional.zip",
+    "license": "see upstream terms",
+    "modified": "2026-03-18T00:23:35.872688",
+    "packageVersion": 1,
+    "portal": "switzerland",
+    "resourceId": "67931c48-24dc-4f0a-840b-9ab3f3df374c",
+    "resourceName": "Data Platform (GeoJSON)",
+    "resourceUrl": "https://data.bafu.admin.ch/download/water/groundwater/v2026-03-17/regions/water_groundwater_regions.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

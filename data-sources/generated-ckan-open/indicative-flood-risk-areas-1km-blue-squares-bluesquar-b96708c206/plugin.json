@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/blue-square-grid/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-f84a2729-c674-47b7-af7e-978ba42610fa%3ABlue_Square_Grid&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "PLEASE NOTE: this dataset has been retired. It has been superseded by data for Flood Risk Areas: https://environment.data.gov.uk/dataset/f3d63ec5-a21a-49fb-803a-0fa0fb7238b6 The Indicative Flood Risk Areas are primarily based on an aggregated 1km square grid Updated Flood Map for Surface Water (1 in 100 and 1000 annual probability rainfall), informally referred to as the \u201cblue square map\u201d. This dataset is a component of Indicative Flood Risk Areas (shapefiles) A bundle download of all Indicative Flood Risk Areas spatial datasets is also available from this record. Please see individual records for full details and metadata on each product. Attribution statement: \u00a9 Environment Agency copyright and/or database right 2016. All rights reserved.",
+  "format": "declarative",
+  "id": "ckan-open.uk.b96708c206",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Indicative Flood Risk Areas - 1km Blue Squares \u2014 Blue Square Grid WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "indicative-flood-risk-areas-1km-blue-squares",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://environment.data.gov.uk/spatialdata/blue-square-grid/wfs",
+    "license": "see upstream terms",
+    "modified": "2026-09-18T14:41:19.783454",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "17191e77-3b97-4072-aeb7-d9676026c891",
+    "resourceName": "BlueSquareGrid_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/blue-square-grid/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

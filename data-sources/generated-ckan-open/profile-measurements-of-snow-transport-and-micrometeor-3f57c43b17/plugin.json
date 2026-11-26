@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://zhc-c.s3.cloud.switch.ch/envidat-doi/10.16904_envidat.540/data/j_Spike_percentage.csv"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Y",
+    "longitude": "X"
+  },
+  "format": "declarative",
+  "id": "ckan-open.switzerland.3f57c43b17",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Profile measurements of snow transport and micrometeorology at Mizuho Station in Antarctica",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "profile-measurements-of-snow-transport-and-micrometeorology-at-mizuho-station-in-antarctica",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://doi.org/10.16904/ENVIDAT.540",
+    "license": "see upstream terms",
+    "modified": "2026-11-14T02:34:28.592682",
+    "packageVersion": 1,
+    "portal": "switzerland",
+    "resourceId": "55c9225b-f83e-4620-8737-4eb44d4ab056",
+    "resourceName": "Profile measurements of snow transport and micrometeorology at Mizuho Station in Antarctica",
+    "resourceUrl": "https://zhc-c.s3.cloud.switch.ch/envidat-doi/10.16904_envidat.540/data/j_Spike_percentage.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

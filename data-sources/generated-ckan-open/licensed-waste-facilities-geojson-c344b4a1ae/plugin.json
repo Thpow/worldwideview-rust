@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=EPA%3ALEMA_Facilities_Waste&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "This is a points dataset of the location of current Waste facilities (including licensed, applied, surrendered, rejected etc.) In 1996 the Environmental Protection Agency (EPA) began licensing certain activities in the waste sector. These include landfills, transfer stations, hazardous waste disposal and other significant waste disposal and recovery activities. Further information about each license can be found on the EPA website.",
+  "format": "declarative",
+  "id": "ckan-open.ireland.c344b4a1ae",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Licensed Waste Facilities \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "licensed-waste-facilities",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gis.epa.ie/GetData/Download",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T11:50:52.780976",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "5c73c6c0-2bcf-496a-96db-8d46d1499edc",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA:LEMA_Facilities_Waste&maxFeatures=50&outputFormat=application%2Fjson&srsName=EPSG:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

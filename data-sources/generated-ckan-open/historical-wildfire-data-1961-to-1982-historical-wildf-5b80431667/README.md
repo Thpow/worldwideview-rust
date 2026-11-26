@@ -1,4 +1,4 @@
-# Historical wildfire data
+# Historical wildfire data (canada)
 
 WorldWideView data-source package generated from a CKAN open-data resource.
 

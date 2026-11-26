@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.transport.nsw.gov.au/data/dataset/3ae8cbe3-c474-4aca-b2cb-191fe45bc5de/resource/dd974950-e759-4a1a-9345-847e85d77785/download/maritime_speed_zone_aug25.geojson"
+  },
+  "description": "Areas of speed restrictions (in knots) as designated by signs along the NSW waterway. Maritime NSW Speed Zone data is available in the following formats: - csv - geoJSON - JSON - kml - shapefile The dataset also includes an interactive map, which enables simple data querying and provides a visual representation of the locations. Data is refreshed every week. ",
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.97098729aa",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Maritime NSW Speed Zone \u2014 Maritime NSW Speed Zone - GeoJSON Format",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "2-maritime-speed-zone",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.transport.nsw.gov.au/data/dataset/3ae8cbe3-c474-4aca-b2cb-191fe45bc5de/resource/dd974950-e759-4a1a-9345-847e85d77785/download/maritime_speed_zone_aug25.geojson",
+    "license": "Creative Commons Attribution",
+    "modified": "2025-08-22T04:40:39",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "255b3612-78ac-414f-92ea-b253a8bc852b",
+    "resourceName": "Maritime NSW Speed Zone - GeoJSON Format",
+    "resourceUrl": "https://opendata.transport.nsw.gov.au/data/dataset/3ae8cbe3-c474-4aca-b2cb-191fe45bc5de/resource/dd974950-e759-4a1a-9345-847e85d77785/download/maritime_speed_zone_aug25.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

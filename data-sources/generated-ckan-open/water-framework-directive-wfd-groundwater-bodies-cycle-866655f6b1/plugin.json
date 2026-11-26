@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/simplified-wfd-groundwater-bodies-cycle-3-classification-2019/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-7f162d80-38a3-492c-a144-4d1e6b31cc9c%3ASimplified_WFD_Groundwater_Bodies_Cycle_3_Classification_2019&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This is a polygon dataset showing Water Framework Directive (WFD) Groundwater Bodies. It shows major groundwater bodies (aquifers). This dataset provides attribution relating to the 2019 classification results, as well as other relevant information and data about each groundwater body. Article 2, clause 2 of the WFD defines groundwater bodies as '\u2026all water which is below the surface of the ground in the saturation zone and in direct contact with the ground or subsoil'. For the purposes of reporting under the WFD, a groundwater body represents a distinct body of groundwater flow with a coherent flow unit including recharge and discharge areas with little flow across the boundaries. These reflect hydrogeological characteristics containing information on flow and stage properties, recharge a",
+  "format": "declarative",
+  "id": "ckan-open.uk.866655f6b1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Water Framework Directive (WFD) Groundwater Bodies Cycle 3 Classification 2019 (Simplified)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "water-framework-directive-wfd-groundwater-bodies-cycle-3-classification-2019-simplified",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://environment.data.gov.uk/spatialdata/simplified-wfd-groundwater-bodies-cycle-3-classification-2019/wfs",
+    "license": "see upstream terms",
+    "modified": "2026-09-18T14:50:30.920157",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "2cc9b535-4934-4a05-9f9b-1a529e55d30e",
+    "resourceName": "SimplifiedWFDGroundwaterBodiesCycle3Classification2019_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/simplified-wfd-groundwater-bodies-cycle-3-classification-2019/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

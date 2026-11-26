@@ -1,4 +1,4 @@
-# Queensland Fire Department current bushfire incidents — Bushfire incidents (JSON)
+# Queensland Fire Department current bushfire incidents — Bushfire incidents (JSON) (australia)
 
 WorldWideView data-source package generated from a CKAN open-data resource.
 

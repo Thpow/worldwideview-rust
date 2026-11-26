@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/TRA15/JSON-stat/1.0/en"
+  },
+  "description": "Respondents comfort levels with asking a neighbour to keep a set of keys to their home for emergencies",
+  "format": "declarative",
+  "id": "ckan-open.ireland.f6fa951a8d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "TRA15 - Respondents comfort levels with asking a neighbour to keep a set of keys to their home",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "tra15-fort-levels-with-asking-a-neighbour-to-keep-a-set-of-keys-to-their-home-for-emergencies-f509",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/TRA15/JSON-stat/2.0/en",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2024-05-15T08:18:47.843128",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "0cdb0670-dda3-421d-9970-704643d942ce",
+    "resourceName": "Respondents comfort levels with asking a neighbour to keep a set of keys to their home for emergencies",
+    "resourceUrl": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/TRA15/JSON-stat/1.0/en",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

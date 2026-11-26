@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.alberta.ca/dataset/c14225ba-9af5-40ad-aefa-cfbb85b12214/resource/b066cac1-4af7-4acd-b95b-fa936685717c/download/farmersmarkets.csv"
+  },
+  "description": "Includes information about Alberta approved farmers' markets across Alberta, including their name, location, schedule and contact information.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.alberta.b32182d12a",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Alberta approved farmers' markets (alberta)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "alberta-approved-farmers-markets",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://open.alberta.ca/dataset/c14225ba-9af5-40ad-aefa-cfbb85b12214/resource/b066cac1-4af7-4acd-b95b-fa936685717c/download/farmersmarkets.csv",
+    "license": "Open Government Licence - Alberta",
+    "modified": "2015-05-13T13:25:47.241056",
+    "packageVersion": 1,
+    "portal": "alberta",
+    "resourceId": "b066cac1-4af7-4acd-b95b-fa936685717c",
+    "resourceName": "Alberta approved farmers' markets",
+    "resourceUrl": "https://open.alberta.ca/dataset/c14225ba-9af5-40ad-aefa-cfbb85b12214/resource/b066cac1-4af7-4acd-b95b-fa936685717c/download/farmersmarkets.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data-midulster.opendata.arcgis.com/api/download/v1/items/fb8d1852d1da4fdbb18c50b75428eada/geojson?layers=0"
+  },
+  "description": "Mid Ulster Council Emergency Support Centres maintained by the Council and the Community",
+  "format": "declarative",
+  "id": "ckan-open.uk.5e13de90a6",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Mid Ulster Council Emergency Support Centres \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "mid-ulster-council-emergency-support-centres1",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data-midulster.opendata.arcgis.com/maps/midulster::mid-ulster-council-emergency-support-centres",
+    "license": "UK Open Government Licence (OGL)",
+    "modified": "2024-07-23T08:43:00.790836",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "a73fa6f0-9916-4755-9580-bdbeb63ae6f2",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://data-midulster.opendata.arcgis.com/api/download/v1/items/fb8d1852d1da4fdbb18c50b75428eada/geojson?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "http://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=EPA%3AIllegalWasteRiskMap&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This map shows the probability of illegal waste in an area based on seven risk factors. The map is considered under development and is released for review by authorities involved in waste crime so that the methodology used may be improved if necessary. Feedback from enforcement authorities on the map content and any possible refinement to the risk factors used is welcomed to analyticsstaff@epa.ie .",
+  "format": "declarative",
+  "id": "ckan-open.ireland.a16cb19c4a",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Illegal Waste Risk Map (beta) \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "illegal-waste-risk-map-beta",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA%3AIllegalWasteRiskMap&maxFeatures=50&outputFormat=application%2Fjson",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T11:54:00.229114",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "4bf1daeb-f1b2-48ed-a53b-c522db95b6ce",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "http://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA%3AIllegalWasteRiskMap&maxFeatures=50&outputFormat=application%2Fjson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://erddap.marine.ie/erddap/tabledap/imipublicunderway.csv?midgid%2Csdn_local_cdi_id%2Csdn_edmed_global%2Csdn_csrref_global%2Cplatform_name%2Cices_platform_code%2Ccruise%2Cexpocode%2Cyear%2Cmonth%2Ctime%2Cdepth%2Clatitude%2Clongitude%2Cspeed%2Cpitch%2Croll%2Cheave%2Ctrue_heading%2Cbathymetric_depth%2Cconductivity%2Csalinity%2Ctemperature%2Cfluoresence_raw%2Catmospheric_pressure%2Cair_temperature%2Crelative_humidity%2Crelative_wind_speed%2Crelative_wind_direction%2Ctrue_wind_speed%2Ctrue_wind_direction%2Cspeed_qc%2Cpitch_qc%2Croll_qc%2Cheave_qc%2Ctrue_heading_qc%2Cbathymetric_depth_qc%2Cconductivity_qc%2Csalinity_qc%2Ctemperature_qc%2Cfluoresence_raw_qc%2Catmospheric_pressure_qc%2Cair_temperature_qc%2Crelative_humidity_qc%2Crelative_wind_speed_qc%2Crelative_wind_direction_qc%2Ctrue_wind_speed_qc%2Ctrue_wind_direction_qc&cruise=%22CE15002%22"
+  },
+  "description": "A 10 day sea window was identified in February 2015 to do the formal Ship Acceptance Tests for the EM302 as well as continue to assess the EM2040 performance on board the Marine Institute&#039;s R.V. Celtic Explorer. The tests were designed to be conducted on the Irish continental margin at depths of up to 4500m. A forecast storm however, required that the deep water testing be shifted down into the Bay of Biscay. Complete acceptance testing for new EM302, EM2040, Echoes 3500t7 systems and get training on the EM302 and the Echoes systems.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "timestamp": "time"
+  },
+  "format": "declarative",
+  "id": "ckan-open.ireland.b669f2f9c7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "CSV Underway Data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "ce15002-em302-acceptance-trial-survey",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://erddap.marine.ie/erddap/tabledap/imipublicunderway.csv?midgid%2Csdn_local_cdi_id%2Csdn_edmed_global%2Csdn_csrref_global%2Cplatform_name%2Cices_platform_code%2Ccruise%2Cexpocode%2Cyear%2Cmonth%2Ctime%2Cdepth%2Clatitude%2Clongitude%2Cspeed%2Cpitch%2Croll%2Cheave%2Ctrue_heading%2Cbathymetric_depth%2Cconductivity%2Csalinity%2Ctemperature%2Cfluoresence_raw%2Catmospheric_pressure%2Cair_temperature%2Crelative_humidity%2Crelative_wind_speed%2Crelative_wind_direction%2Ctrue_wind_speed%2Ctrue_wind_direction%2Cspeed_qc%2Cpitch_qc%2Croll_qc%2Cheave_qc%2Ctrue_heading_qc%2Cbathymetric_depth_qc%2Cconductivity_qc%2Csalinity_qc%2Ctemperature_qc%2Cfluoresence_raw_qc%2Catmospheric_pressure_qc%2Cair_temperature_qc%2Crelative_humidity_qc%2Crelative_wind_speed_qc%2Crelative_wind_direction_qc%2Ctrue_wind_speed_qc%2Ctrue_wind_direction_qc&cruise=%22CE15002%22",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T11:58:19.245097",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "4a643c80-a5c5-4187-9743-8ef8b868903e",
+    "resourceName": "CSV  Underway Data",
+    "resourceUrl": "https://erddap.marine.ie/erddap/tabledap/imipublicunderway.csv?midgid%2Csdn_local_cdi_id%2Csdn_edmed_global%2Csdn_csrref_global%2Cplatform_name%2Cices_platform_code%2Ccruise%2Cexpocode%2Cyear%2Cmonth%2Ctime%2Cdepth%2Clatitude%2Clongitude%2Cspeed%2Cpitch%2Croll%2Cheave%2Ctrue_heading%2Cbathymetric_depth%2Cconductivity%2Csalinity%2Ctemperature%2Cfluoresence_raw%2Catmospheric_pressure%2Cair_temperature%2Crelative_humidity%2Crelative_wind_speed%2Crelative_wind_direction%2Ctrue_wind_speed%2Ctrue_wind_direction%2Cspeed_qc%2Cpitch_qc%2Croll_qc%2Cheave_qc%2Ctrue_heading_qc%2Cbathymetric_depth_qc%2Cconductivity_qc%2Csalinity_qc%2Ctemperature_qc%2Cfluoresence_raw_qc%2Catmospheric_pressure_qc%2Cair_temperature_qc%2Crelative_humidity_qc%2Crelative_wind_speed_qc%2Crelative_wind_direction_qc%2Ctrue_wind_speed_qc%2Ctrue_wind_direction_qc&cruise=%22CE15002%22",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

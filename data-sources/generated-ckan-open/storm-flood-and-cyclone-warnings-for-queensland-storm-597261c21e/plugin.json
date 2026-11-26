@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "kmz",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://publiccontent-gis-psba-qld-gov-au.s3.ap-southeast-2.amazonaws.com/content/Feeds/StormFloodCycloneWarnings/StormWarnings.kmz"
+  },
+  "description": "Mapping data for the locations of Australian Warning System Storm, Flood and Cyclone Warnings by Queensland Fire and Emergency Services (QFES). The information is updated every 30 minutes. Points represent the general area of the warning. The CAPAU (XML) format file also include areas of the warning. (QFES was renamed QFD 01/07/2024)",
+  "format": "declarative",
+  "id": "ckan-open.australia.597261c21e",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-kmz"
+  ],
+  "name": "Storm Flood and Cyclone Warnings for Queensland \u2014 storm-flood-and-cyclone-warnings-kmz",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "storm-flood-and-cyclone-warnings-capau-xml",
+    "formatKind": "kmz",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://publiccontent-gis-psba-qld-gov-au.s3.ap-southeast-2.amazonaws.com/content/Feeds/StormFloodCycloneWarnings/StormWarnings_capau.xml",
+    "license": "cc-by-4",
+    "modified": "2024-02-06T04:13:28.858771",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "004e1ccb-a025-4f2a-a145-2a3f3e98da00",
+    "resourceName": "storm-flood-and-cyclone-warnings-kmz",
+    "resourceUrl": "https://publiccontent-gis-psba-qld-gov-au.s3.ap-southeast-2.amazonaws.com/content/Feeds/StormFloodCycloneWarnings/StormWarnings.kmz",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalogue.data.gov.bc.ca/api/3/action/datastore_search?resource_id=5ff82cf4-0448-4063-804a-7321f0f2b4c6&limit=5000"
+  },
+  "description": "Medical institutions in BC that provide diagnostic and treatment services for people whose illnesses or injuries require that they occupy a bed for at least one night. Hospitals can be distinguished by the level of care they offer (general acute, subacute, extended acute care) and the medical conditions in which they may specialize (specialty hospitals). Definition is protected by Copyright by Information and Referral Federal of Los Angeles County, Inc. See link: (https://211taxonomy.org/subscriptions/#agreement)",
+  "format": "declarative",
+  "id": "ckan-open.britishcolumbia.63f585bf11",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Hospitals in BC \u2014 hlbc Hospitals",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "hospitals-in-bc",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/383eaf98-afd7-436a-9556-67ecf14f64a7/resource/5ff82cf4-0448-4063-804a-7321f0f2b4c6/download/hlbc_hospitals.csv",
+    "license": "Open Government Licence - British Columbia",
+    "modified": "2025-11-26T21:28:45.156738",
+    "packageVersion": 1,
+    "portal": "british-columbia",
+    "resourceId": "5ff82cf4-0448-4063-804a-7321f0f2b4c6",
+    "resourceName": "hlbc_Hospitals",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/383eaf98-afd7-436a-9556-67ecf14f64a7/resource/5ff82cf4-0448-4063-804a-7321f0f2b4c6/download/hlbc_hospitals.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

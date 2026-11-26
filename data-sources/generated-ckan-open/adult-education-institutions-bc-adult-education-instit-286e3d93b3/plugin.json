@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalogue.data.gov.bc.ca/api/3/action/datastore_search?resource_id=df9f563d-5242-4589-8c87-3ebc54cf1eab&limit=5000"
+  },
+  "description": "This out-of-date dataset lists adult education programs offered at public post-secondary institutions and school district education centres in 2018. The data is accurate as of February 2018, and is not maintained or updated. Adult education programs are offered tuition-free for domestic students at public post-secondary institutions and school district education centres in British Columbia (BC). Adult education programs and courses can help with various educational paths, including improving literacy and numeracy skills, working towards high school graduation, and upgrading for employment or for entrance into a post-secondary program. Refer to Related Links below for current information about adult education programs in BC. ",
+  "format": "declarative",
+  "id": "ckan-open.britishcolumbia.286e3d93b3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Adult Education Institutions \u2014 BC Adult Education Institutions Data Sheet Jul 2020",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "adult-education-institutions",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/29af9a16-17a0-499d-a927-1fec62d18a20/resource/df9f563d-5242-4589-8c87-3ebc54cf1eab/download/bc-adult-education-institutions-data-sheet-july2020.csv",
+    "license": "Access Only",
+    "modified": "2020-08-10T17:21:28.421000",
+    "packageVersion": 1,
+    "portal": "british-columbia",
+    "resourceId": "df9f563d-5242-4589-8c87-3ebc54cf1eab",
+    "resourceName": "BC_Adult_Education_Institutions_Data_Sheet_Jul_2020",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/29af9a16-17a0-499d-a927-1fec62d18a20/resource/df9f563d-5242-4589-8c87-3ebc54cf1eab/download/bc-adult-education-institutions-data-sheet-july2020.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

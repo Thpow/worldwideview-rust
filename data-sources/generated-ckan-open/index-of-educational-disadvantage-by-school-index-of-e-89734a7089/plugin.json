@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sa.gov.au/data/api/3/action/datastore_search?resource_id=e6fa4f4a-3ef9-47c6-ae7b-520575230e09&limit=5000"
+  },
+  "description": "The Index of Educational Disadvantage for SA Government schools, each year from 2017 (not 2019). The Index of Educational Disadvantage is a socio-economic index, used by the Department for Education to allocate resources to schools to address educational disadvantage related to socio-economic status. The most disadvantaged schools have an index of 1, the least disadvantaged have an index of 7. More information on the Index of Educational Disadvantage is available at https://www.education.sa.gov.au/sites/g/files/net691/f/educational_disadvantage_index_explanation.pdf",
+  "format": "declarative",
+  "id": "ckan-open.southaustralia.89734a7089",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Index of Educational Disadvantage by school \u2014 Index of Educational Disadvantage by school 2023",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "index-of-disadvantage-by-school",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.sa.gov.au/data/dataset/4ab8a539-eab5-48e2-8d88-a599d6114126/resource/e6fa4f4a-3ef9-47c6-ae7b-520575230e09/download/index-of-disadvantage-by-school.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2022-11-16T23:46:19.063459",
+    "packageVersion": 1,
+    "portal": "south-australia",
+    "resourceId": "e6fa4f4a-3ef9-47c6-ae7b-520575230e09",
+    "resourceName": "Index of Educational Disadvantage by school 2023",
+    "resourceUrl": "https://data.sa.gov.au/data/dataset/4ab8a539-eab5-48e2-8d88-a599d6114126/resource/e6fa4f4a-3ef9-47c6-ae7b-520575230e09/download/index-of-disadvantage-by-school.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

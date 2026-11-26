@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalogue.data.gov.bc.ca/dataset/ad95a5c1-5e3e-4571-99a8-1090282a9757/resource/231afe68-3aaa-4552-b396-649de1a55bef/download/bcseasurfacetemptrends1935-2014.csv"
+  },
+  "description": "This tabular dataset is the result of an analysis supporting the indicator 'Change in Sea Surface Temperature in BC (1935-2014)' published in [Indicators of Climate Change for British Columbia (2015-16 Update)](http://www2.gov.bc.ca/assets/download/216DBDF5B9504E6B9B29D8E6C0CD2849) and on [Environmental Reporting BC](http://www.env.gov.bc.ca/soe/indicators/climate-change/sea-surface-temperature.html). The analysis used sea surface monitoring data for B.C. available from [Fisheries and Oceans Canada](http://www.pac.dfo-mpo.gc.ca/science/oceans/data-donnees/lightstations-phares/index-eng.html). The data set includes station name, location coordinates, an estimate of long-term change in sea surface temperature from 1935 to 2014 (degrees Celsius per century) and statistical significance of est",
+  "fieldMapping": {
+    "id": "id",
+    "label": "Station_Name",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.britishcolumbia.15efd4ff33",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Indicator Summary Data \u2014 Sea Surface Temperature Trends in",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "indicator-summary-data-change-in-sea-surface-temperature-in-bc-1935-2014-",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/ad95a5c1-5e3e-4571-99a8-1090282a9757/resource/231afe68-3aaa-4552-b396-649de1a55bef/download/bcseasurfacetemptrends1935-2014.csv",
+    "license": "Open Government Licence - British Columbia",
+    "modified": "2017-01-04T19:29:35.906000",
+    "packageVersion": 1,
+    "portal": "british-columbia",
+    "resourceId": "231afe68-3aaa-4552-b396-649de1a55bef",
+    "resourceName": "Summary: Sea Surface Temperature Trends in B.C.",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/ad95a5c1-5e3e-4571-99a8-1090282a9757/resource/231afe68-3aaa-4552-b396-649de1a55bef/download/bcseasurfacetemptrends1935-2014.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

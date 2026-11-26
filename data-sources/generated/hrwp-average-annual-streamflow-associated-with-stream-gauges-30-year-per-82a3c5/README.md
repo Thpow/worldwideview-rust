@@ -1,4 +1,4 @@
-# HRWP Average Annual Streamflow Associated with Stream Gauges (30-year period) and Gauge (trca d.macleod)
+# HRWP Average Annual Streamflow Associated with Stream Gauges (30-year period) and Gauge (trca
 
 WorldWideView Rust data-source package for `arcgis.0c7face49687.l0`.
 

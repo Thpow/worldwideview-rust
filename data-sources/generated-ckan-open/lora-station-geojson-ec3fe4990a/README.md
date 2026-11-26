@@ -1,0 +1,13 @@
+# LoRa@Station — geojson
+
+WorldWideView data-source package generated from a CKAN open-data resource.
+
+- Plugin ID: `ckan-open.switzerland.ec3fe4990a`
+- Portal: `switzerland`
+- CKAN package: `lorastation1`
+- Resource: `geojson`
+- Source: https://sbb.opendatasoft.com/explore/dataset/lorastation/
+- Adapter: `geojson` (geojson)
+- License/terms: see upstream terms
+
+This package is repo-ready: copy it into a private repository and mount or vendor it beneath a directory listed in `WWV_DATA_SOURCE_DIRS`.

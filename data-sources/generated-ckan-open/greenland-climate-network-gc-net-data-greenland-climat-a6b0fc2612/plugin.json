@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://zhc-c.s3.cloud.switch.ch/frontend-static/gcnet/stationsconfig.json"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.switzerland.a6b0fc2612",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Greenland Climate Network (GC-Net) Data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "greenland-climate-network-gc-net-data",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://doi.org/10.16904/ENVIDAT.1",
+    "license": "see upstream terms",
+    "modified": "2026-11-14T02:41:32.541258",
+    "packageVersion": 1,
+    "portal": "switzerland",
+    "resourceId": "203aa437-1f60-4e5d-b284-75c80436d0f9",
+    "resourceName": "Greenland Climate Network (GC-Net) Data",
+    "resourceUrl": "https://zhc-c.s3.cloud.switch.ch/frontend-static/gcnet/stationsconfig.json",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

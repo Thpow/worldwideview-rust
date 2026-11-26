@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.envidat.ch/dataset/040d25dd-71c0-40e6-99a8-849427250f5d/resource/dc1bf94c-e651-4193-9a42-de3c9f3b11e9/download/kangerluarsunnguaq.csv"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "lat",
+    "longitude": "long",
+    "timestamp": "date"
+  },
+  "format": "declarative",
+  "id": "ckan-open.switzerland.f440000427",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Greenland shrubs and microclimate (switzerland)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "greenland-shrubs-and-microclimate",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://doi.org/10.16904/ENVIDAT.286",
+    "license": "see upstream terms",
+    "modified": "2026-04-23T14:31:33.667345",
+    "packageVersion": 1,
+    "portal": "switzerland",
+    "resourceId": "0f8ed921-d96c-4c1f-a386-846111354d0d",
+    "resourceName": "Greenland shrubs and microclimate",
+    "resourceUrl": "https://www.envidat.ch/dataset/040d25dd-71c0-40e6-99a8-849427250f5d/resource/dc1bf94c-e651-4193-9a42-de3c9f3b11e9/download/kangerluarsunnguaq.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

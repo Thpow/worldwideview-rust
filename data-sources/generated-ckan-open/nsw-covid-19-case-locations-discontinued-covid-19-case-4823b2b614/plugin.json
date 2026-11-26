@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nsw.gov.au/data/api/3/action/datastore_search?resource_id=5200e552-0afb-4bde-b20f-f8dd4feff3d7&limit=5000"
+  },
+  "description": "From 20 October 2023, COVID-19 datasets will no longer be updated. Detailed information is available in the fortnightly NSW Respiratory Surveillance Report: https://www.health.nsw.gov.au/Infectious/covid-19/Pages/reports.aspx. Latest national COVID-19 spread, vaccination and treatment metrics are available on the Australian Government Health website: https://www.health.gov.au/topics/covid-19/reporting?language=und The data is for locations associated with confirmed COVID-19 cases that have been classified by NSW Health for action. Refer to the latest COVID-19 news and updates for information on action advice provided by NSW Health. From Monday 15 November 2021, NSW Health will no longer list case locations that a COVID-19 positive person has attended. This is due to a number of reasons, in",
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.4823b2b614",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "NSW COVID-19 case locations (discontinued)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "nsw-covid-19-case-locations",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.nsw.gov.au/data/dataset/0a52e6c1-bc0b-48af-8b45-d791a6d8e289/resource/5200e552-0afb-4bde-b20f-f8dd4feff3d7/download/c19_location_09.24.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2021-07-28T06:29:50.400780",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "5200e552-0afb-4bde-b20f-f8dd4feff3d7",
+    "resourceName": "COVID-19 case locations (discontinued)",
+    "resourceUrl": "https://data.nsw.gov.au/data/dataset/0a52e6c1-bc0b-48af-8b45-d791a6d8e289/resource/5200e552-0afb-4bde-b20f-f8dd4feff3d7/download/c19_location_09.24.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

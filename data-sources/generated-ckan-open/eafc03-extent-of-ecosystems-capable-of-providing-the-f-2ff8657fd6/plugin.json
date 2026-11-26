@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/EAFC03/JSON-stat/1.0/en"
+  },
+  "description": "Extent of ecosystems capable of providing the flood control ecosystem service - 2025 Model",
+  "format": "declarative",
+  "id": "ckan-open.ireland.2ff8657fd6",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "EAFC03 - Extent of ecosystems capable of providing the flood control ecosystem service - 2025",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "eafc03-extent-of-ecosystems-capable-of-providing-the-flood-control-ecosystem-service-2025-model",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/EAFC03/JSON-stat/2.0/en",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2025-11-17T01:30:56.343710",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "19dcdee3-0448-42a8-9d08-1afe6e6f3fa0",
+    "resourceName": "Extent of ecosystems capable of providing the flood control ecosystem service - 2025 Model",
+    "resourceUrl": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/EAFC03/JSON-stat/1.0/en",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

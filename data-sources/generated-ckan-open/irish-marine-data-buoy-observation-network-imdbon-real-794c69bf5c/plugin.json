@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://erddap.marine.ie/erddap/tabledap/IWBNetwork.csv"
+  },
+  "description": "The Irish Marine Data Buoy Observation Network is managed by the Marine Institute in collaboration with Met \u00c9ireann. IMDBON is designed to improve weather forecasts and safety at sea around Ireland. The buoy network provides vital data for weather forecasts, shipping bulletins, gale and swell warnings as well as data for general public information and research. Buoy data is also helpful for validating our operational models. Note: The buoy previously stationed at M1 was relocated to M6 at the request of the Met Services. At the M1 station data collection was discontinued in 2007. Please note the platforms maybe intermittently inoperative during periods of servicing, or due to severe weather damage, vessel strikes or component failure. Any periods of in operation may result in gaps in the d",
+  "fieldMapping": {
+    "id": "station_id",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "timestamp": "time"
+  },
+  "format": "declarative",
+  "id": "ckan-open.ireland.794c69bf5c",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Irish Marine Data Buoy Observation Network (Imdbon) Real Time Data 2002 - Present \u2014 CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "irish-marine-data-buoy-observation-network-imdbon-real-time-data-2002-present",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://erddap.marine.ie/erddap/tabledap/IWBNetwork.csv",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T12:00:44.106526",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "dcd2bd02-1064-4e16-869e-2698e73ce0e7",
+    "resourceName": "CSV",
+    "resourceUrl": "https://erddap.marine.ie/erddap/tabledap/IWBNetwork.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

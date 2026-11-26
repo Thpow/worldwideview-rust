@@ -11,13 +11,16 @@ import concurrent.futures
 import csv
 import functools
 import hashlib
+import html
 import io
 import json
 import re
 import time
+import threading
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +41,9 @@ PORTALS = {
     "latvia": "https://data.gov.lv/api/3/action/package_search",
     "uruguay": "https://catalogodatos.gub.uy/api/3/action/package_search",
     "chile": "https://datos.gob.cl/api/3/action/package_search",
+    "hdx": "https://data.humdata.org/api/3/action/package_search",
+    "openafrica": "https://open.africa/api/3/action/package_search",
+    "energydata": "https://energydata.info/api/3/action/package_search",
 }
 
 TERMS = {
@@ -144,8 +150,16 @@ def resource_kind(resource):
     url = str(resource.get("url") or "")
     path = urllib.parse.urlsplit(url).path.lower()
     combined = f"{fmt} {path}"
-    if not url or any(word in combined for word in ("arcgis", "wms", "wmts", "kml", "kmz", "zip", "shapefile", "shp")):
+    is_kml = fmt in ("kml", "application/vnd.google-earth.kml+xml") or path.endswith(".kml")
+    is_kmz = fmt in ("kmz", "application/vnd.google-earth.kmz") or path.endswith(".kmz")
+    if not url or any(word in combined for word in ("arcgis", "wms", "wmts", "shapefile", "shp")):
         return None
+    if "zip" in combined and not is_kmz:
+        return None
+    if is_kml:
+        return "kml"
+    if is_kmz:
+        return "kmz"
     if "geojson" in combined or path.endswith(".geojson"):
         return "geojson"
     if "wfs" in combined or "service=wfs" in url.lower() or path.endswith("/wfs") or path.endswith("/wfsserver"):
@@ -165,7 +179,7 @@ def package_candidates(portal, endpoint, term, rows=100):
             "q": term,
             "rows": rows,
             "sort": "score desc, metadata_modified desc",
-        }, timeout=25)
+        }, timeout=10)
     except Exception:
         return []
     output = []
@@ -176,7 +190,7 @@ def package_candidates(portal, endpoint, term, rows=100):
             kind = resource_kind(resource)
             if not kind:
                 continue
-            priority = {"csv-datastore": 0, "geojson": 1, "wfs": 2, "csv": 3, "json": 4}[kind]
+            priority = {"csv-datastore": 0, "geojson": 1, "wfs": 2, "csv": 3, "json": 4, "kml": 5, "kmz": 6}[kind]
             ranked.append((priority, resource, kind))
         if not ranked:
             continue
@@ -462,6 +476,61 @@ def validate_csv(candidate):
     return candidate
 
 
+def extract_kml_text(raw):
+    if raw.startswith(b"PK\x03\x04"):
+        try:
+            with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                for name in archive.namelist():
+                    if name.lower().endswith(".kml"):
+                        raw = archive.read(name)
+                        break
+                else:
+                    return None
+        except Exception:
+            return None
+    try:
+        return raw.decode("utf-8-sig", "ignore")
+    except Exception:
+        return None
+
+
+def validate_kml(candidate, depth=0):
+    try:
+        limit = 12 * 1024 * 1024 if candidate["formatKind"] == "kmz" else 512 * 1024
+        raw = fetch_bytes(candidate["resourceUrl"], limit=limit, timeout=25)
+    except Exception:
+        return None
+    text = extract_kml_text(raw)
+    if not text:
+        return None
+    normalized = text.replace("<kml:", "<").replace("</kml:", "</")
+    if "<Placemark" not in normalized or "<coordinates" not in normalized:
+        href_match = re.search(r"<href[^>]*>\s*([^<\s]+)", normalized, flags=re.I)
+        if href_match and "<NetworkLink" in normalized and depth < 2:
+            nested = dict(candidate)
+            nested["resourceUrl"] = urllib.parse.urljoin(
+                candidate["resourceUrl"],
+                html.unescape(href_match.group(1)),
+            )
+            nested["formatKind"] = "kmz" if nested["resourceUrl"].lower().endswith(".kmz") else "kml"
+            return validate_kml(nested, depth + 1)
+        return None
+    coordinate_match = re.search(
+        r"<coordinates[^>]*>\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)",
+        normalized,
+        flags=re.I,
+    )
+    if not coordinate_match:
+        return None
+    lon, lat = float(coordinate_match.group(1)), float(coordinate_match.group(2))
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        return None
+    candidate = dict(candidate)
+    candidate["adapter"] = candidate["formatKind"]
+    candidate["sourceUrl"] = candidate["resourceUrl"]
+    return candidate
+
+
 def validate_json(candidate):
     try:
         payload = json.loads(fetch_bytes(candidate["resourceUrl"], timeout=20).decode("utf-8", "ignore"))
@@ -484,6 +553,8 @@ def validate(candidate):
         return validate_wfs(candidate)
     if candidate["formatKind"] == "csv":
         return validate_csv(candidate)
+    if candidate["formatKind"] in ("kml", "kmz"):
+        return validate_kml(candidate)
     return validate_json(candidate)
 
 
@@ -569,20 +640,32 @@ This package is repo-ready: copy it into a private repository and mount or vendo
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--target", type=int, default=1000)
-    parser.add_argument("--workers", type=int, default=14)
+    parser.add_argument("--workers", type=int, default=32)
+    parser.add_argument("--prune-stale", action="store_true")
     args = parser.parse_args()
 
-    candidates = []
+    flat_terms = [term for terms in TERMS.values() for term in terms]
     queries = [
-        (portal, endpoint, term)
+        (portal, endpoint, flat_terms[index])
+        for index in range(len(flat_terms))
         for portal, endpoint in PORTALS.items()
-        for terms in TERMS.values()
-        for term in terms
     ]
+
+    hdx_slot = threading.BoundedSemaphore(1)
+
+    def discovery_candidates(portal, endpoint, term):
+        if portal != "hdx":
+            return package_candidates(portal, endpoint, term)
+        with hdx_slot:
+            rows = package_candidates(portal, endpoint, term)
+            time.sleep(0.15)
+            return rows
+
+    candidates = []
     portal_counts = {portal: 0 for portal in PORTALS}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=min(14, len(queries))) as executor:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(64, len(queries))) as executor:
         futures = {
-            executor.submit(package_candidates, portal, endpoint, term): portal
+            executor.submit(discovery_candidates, portal, endpoint, term): portal
             for portal, endpoint, term in queries
         }
         for future in concurrent.futures.as_completed(futures):
@@ -605,8 +688,19 @@ def main():
             deduped.append(row)
     print(f"discovered {len(deduped)} unique resource candidates", flush=True)
 
+    by_portal = {portal: [] for portal in PORTALS}
+    for row in deduped:
+        by_portal.setdefault(row["portal"], []).append(row)
+    pool = []
+    pool_limit = max(args.target * 5, args.target + 50)
+    while len(pool) < pool_limit and any(by_portal.values()):
+        for portal in sorted(by_portal):
+            if by_portal[portal]:
+                pool.append(by_portal[portal].pop(0))
+                if len(pool) >= pool_limit:
+                    break
+
     valid = []
-    pool = deduped[: max(args.target * 5, args.target + 50)]
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as executor:
         futures = {executor.submit(validate, row): row for row in pool}
         for future in concurrent.futures.as_completed(futures):
@@ -628,11 +722,27 @@ def main():
         entry, dirname = write_package(row)
         entries.append(entry)
         dirs.add(dirname)
-    for child in OUT.iterdir() if OUT.exists() else []:
-        if child.is_dir() and child.name not in dirs:
-            for file in child.iterdir():
-                file.unlink()
-            child.rmdir()
+    if args.prune_stale:
+        for child in OUT.iterdir() if OUT.exists() else []:
+            if child.is_dir() and child.name not in dirs:
+                for file in child.iterdir():
+                    file.unlink()
+                child.rmdir()
+
+    entries = []
+    for path in sorted(OUT.glob("*/plugin.json")):
+        try:
+            manifest = json.loads(path.read_text())
+        except Exception:
+            continue
+        meta = manifest.get("x-wwv-source", {})
+        entries.append({
+            "id": manifest["id"], "name": manifest["name"], "category": manifest["category"],
+            "path": str(path.parent.relative_to(ROOT)), "portal": meta.get("portal"),
+            "package": meta.get("ckanPackage"), "resourceId": meta.get("resourceId"),
+            "adapter": manifest.get("dataSource", {}).get("format"),
+            "formatKind": meta.get("formatKind"),
+        })
 
     index = {
         "schema": "wwv-data-source-index/v1",
@@ -646,9 +756,9 @@ def main():
         "validatedResources": len(valid),
         "packages": len(entries),
         "target": args.target,
-        "portals": {portal: sum(1 for entry in entries if entry["portal"] == portal) for portal in PORTALS},
-        "adapters": {adapter: sum(1 for entry in entries if entry["adapter"] == adapter) for adapter in ("json", "geojson", "csv")},
-        "formatKinds": {kind: sum(1 for entry in entries if entry["formatKind"] == kind) for kind in ("csv-datastore", "geojson", "wfs", "csv", "json")},
+        "portals": {portal: sum(1 for entry in entries if entry.get("portal") == portal) for portal in PORTALS},
+        "adapters": {adapter: sum(1 for entry in entries if entry.get("adapter") == adapter) for adapter in ("json", "geojson", "csv", "kml", "kmz")},
+        "formatKinds": {kind: sum(1 for entry in entries if entry.get("formatKind") == kind) for kind in ("csv-datastore", "geojson", "wfs", "csv", "json", "kml", "kmz")},
         "generatedAtUnix": int(time.time()),
     }
     (OUT / "harvest-stats.json").write_text(json.dumps(stats, indent=2, sort_keys=True) + "\n")

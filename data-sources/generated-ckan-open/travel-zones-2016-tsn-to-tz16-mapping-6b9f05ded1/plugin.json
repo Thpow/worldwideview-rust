@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.transport.nsw.gov.au/data/dataset/87b70218-4f49-4229-aac7-eb0241c5ddd6/resource/54409857-f097-4ec5-9e45-1daeb7d60efa/download/tsn-to-tz-mapping.csv"
+  },
+  "description": "Travel Zones (TZs) are the spatial unit of geography defined by Transport Performance and Analytics (TPA), a business unit within Transport for NSW (TfNSW). The TZ spatial layer is applied to data sources used by TfNSW for transport modelling and analysis, including the Household Travel Survey and the Census 2016 Journey to Work data. The Australian Bureau of Statistics (ABS) Statistical Area boundaries form the foundation of the TZ. Generally, a TZ is larger than a Statistical Area Level 1 or Mesh Block, both ABS geography definitions. The ABS Statistical Areas are based on population counts whereas TZ boundaries are defined using population, employment, housing and transport infrastructure. TZs are designed to have standardised trip generation levels across all zones. This causes zones t",
+  "fieldMapping": {
+    "id": "id",
+    "label": "NAME",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.6b9f05ded1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Travel Zones 2016 \u2014 TSN to TZ16 mapping (new-south-wales)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "2-travel-zones-2016",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.transport.nsw.gov.au/data/dataset/87b70218-4f49-4229-aac7-eb0241c5ddd6/resource/54409857-f097-4ec5-9e45-1daeb7d60efa/download/tsn-to-tz-mapping.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2020-11-25T14:39:00",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "6fe8c3be-01ad-4453-8064-24c2aafd3e1a",
+    "resourceName": "TSN to TZ16 mapping",
+    "resourceUrl": "https://opendata.transport.nsw.gov.au/data/dataset/87b70218-4f49-4229-aac7-eb0241c5ddd6/resource/54409857-f097-4ec5-9e45-1daeb7d60efa/download/tsn-to-tz-mapping.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

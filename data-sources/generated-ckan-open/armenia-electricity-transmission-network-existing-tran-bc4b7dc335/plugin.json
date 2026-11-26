@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://datacatalogfiles.worldbank.org/ddh-published/0039829/DR0049540/substations-wgs84.geojson"
+  },
+  "description": "Data collected and prepared for a project of the World Bank Group ELECTRICITY SUPPLY RELIABILITY PROJECT in Armenia. This data is based on a digitized PDF map, and so is intended as a schematic of rough locations of the power network. It is not suitable for applications requiring high accuracy. The PDF map can be viewed on the last page of report attached. To learn more about the project, please visit http://projects.worldbank.org/P116748/electricity-supply-reliability-pro... ",
+  "format": "declarative",
+  "id": "ckan-open.energydata.bc4b7dc335",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Armenia - Electricity Transmission Network \u2014 Existing Transmission Substations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "armenia-electricity-transmission-network-2011",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://documents.worldbank.org/curated/en/998561468003051911/pdf/612640PAD0P1161e0only1910BOX358351B.pdf",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2018-11-14T12:19:00",
+    "packageVersion": 1,
+    "portal": "energydata",
+    "resourceId": "fdc3b7cd-4e26-498d-8dac-c2fe68e5f273",
+    "resourceName": "Existing Transmission Substations",
+    "resourceUrl": "https://datacatalogfiles.worldbank.org/ddh-published/0039829/DR0049540/substations-wgs84.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

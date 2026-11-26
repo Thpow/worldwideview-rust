@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nsw.gov.au/data/api/3/action/datastore_search?resource_id=d43a6289-4bc8-40d8-8a3d-2ba4fdbbf9ed&limit=5000"
+  },
+  "description": "Lake Macquarie City Council through its Smart Cities program of works collects environmental monitoring data using sensors on Council\u2019s Community IoT Network. Data collected includes temperature, humidity, air quality (PM10, PM2.5, PM1, Carbon monoxide, Ozone, Nitrogen Dioxide), wind speed, wind direction, precipitation and solar radiation. This historical dataset comes from Netvox R712 sensors that measure temperature and humidity. Data from these sensors was collected via Council's Community IoT Network - The Things Network.",
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.ea2480342e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Council Netvox (Historical to 31 July 2020)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "council-netvox-historical-to-31-july-2020",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.nsw.gov.au/data/dataset/d7ccd56f-8d96-4dbe-b372-d9f7b7cc41bc/resource/d43a6289-4bc8-40d8-8a3d-2ba4fdbbf9ed/download/council-netvox-historical-to-31-july-2020.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2021-05-07T04:41:04.183573",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "d43a6289-4bc8-40d8-8a3d-2ba4fdbbf9ed",
+    "resourceName": "Council Netvox (Historical to 31 July 2020)",
+    "resourceUrl": "https://data.nsw.gov.au/data/dataset/d7ccd56f-8d96-4dbe-b372-d9f7b7cc41bc/resource/d43a6289-4bc8-40d8-8a3d-2ba4fdbbf9ed/download/council-netvox-historical-to-31-july-2020.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

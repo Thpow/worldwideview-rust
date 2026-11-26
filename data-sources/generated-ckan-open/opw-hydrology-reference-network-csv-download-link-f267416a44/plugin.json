@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.ie/api/3/action/datastore_search?resource_id=d712391f-2bdf-4a57-8c3a-9953fe7916db&limit=5000"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.ireland.f267416a44",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "OPW Hydrology Reference Network \u2014 CSV download link",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "opw-hydrology-reference-network",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://waterlevel.ie/data/hydrology_reference_network.csv",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2024-05-16T14:01:13.183582",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "d712391f-2bdf-4a57-8c3a-9953fe7916db",
+    "resourceName": "CSV download link",
+    "resourceUrl": "https://waterlevel.ie/data/hydrology_reference_network.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

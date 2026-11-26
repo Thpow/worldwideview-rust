@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "kmz",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://s3.ap-southeast-2.amazonaws.com/dmzweb.adelaidecitycouncil.com/OpenData/Bike_Routes/Bike_Routes.kmz"
+  },
+  "description": "Displays the bicycle routes located in the Adelaide City Council area. Information provided includes the primary bicycle network, important secondary roads and secondary (alternate) routes. Co-ordinate System: Geographic Coordinate System: GCS_WGS_1984. Datum: D_WGS_1984. Prime Meridian: Greenwich. Angular Unit: Degree. ",
+  "format": "declarative",
+  "id": "ckan-open.southaustralia.50ce764359",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-kmz"
+  ],
+  "name": "Bike Routes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bike-routes",
+    "formatKind": "kmz",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://s3.ap-southeast-2.amazonaws.com/dmzweb.adelaidecitycouncil.com/OpenData/Bike_Routes/Bike_Routes.kmz",
+    "license": "Creative Commons Attribution",
+    "modified": "2025-11-09T23:44:37",
+    "packageVersion": 1,
+    "portal": "south-australia",
+    "resourceId": "e8a75003-f3a3-4db6-94fc-b8a9dcd5e8cd",
+    "resourceName": "Bike Routes",
+    "resourceUrl": "https://s3.ap-southeast-2.amazonaws.com/dmzweb.adelaidecitycouncil.com/OpenData/Bike_Routes/Bike_Routes.kmz",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

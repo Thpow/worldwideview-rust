@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalogue.data.gov.bc.ca/dataset/86526746-40dd-41d2-82c0-fbee3a2e93a2/resource/f1c6257b-6596-483e-82ac-59ccdc8df898/download/bcsnowdepthswetrendsbystation1950-2014.csv"
+  },
+  "description": "This tabular dataset is the result of an analysis supporting the indicator 'Change in Snow Depth and Snow Water Content in BC (1950-2014)' published in [Indicators of Climate Change for British Columbia (2015-16 Update)](http://www2.gov.bc.ca/assets/download/216DBDF5B9504E6B9B29D8E6C0CD2849) and on [Environmental Reporting BC](http://www.env.gov.bc.ca/soe/indicators/climate-change/snow.html). The analysis used snow monitoring data from the [B.C. Data Catalogue](https://catalogue.data.gov.bc.ca/dataset/705df46f-e9d6-4124-bc4a-66f54c07b228). The results data set includes station ID, location coordinates, station elevation (m), an estimate of long-term change in snow depth (depth) and snow water equivalent (swe) from 1950 to 2014 in percent per year and statistical significance of estimates. ",
+  "fieldMapping": {
+    "id": "station_id",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.britishcolumbia.36a1b18e9c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Indicator Summary Data \u2014 BC Trends in Snow Depth & SWE by",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "indicator-summary-data-change-in-snow-depth-and-snow-water-content-in-bc-1950-2014-",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/86526746-40dd-41d2-82c0-fbee3a2e93a2/resource/f1c6257b-6596-483e-82ac-59ccdc8df898/download/bcsnowdepthswetrendsbystation1950-2014.csv",
+    "license": "Open Government Licence - British Columbia",
+    "modified": "2016-12-08T23:30:19.021000",
+    "packageVersion": 1,
+    "portal": "british-columbia",
+    "resourceId": "f1c6257b-6596-483e-82ac-59ccdc8df898",
+    "resourceName": "BC Trends in Snow Depth & SWE by Station 1950-2014",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/86526746-40dd-41d2-82c0-fbee3a2e93a2/resource/f1c6257b-6596-483e-82ac-59ccdc8df898/download/bcsnowdepthswetrendsbystation1950-2014.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

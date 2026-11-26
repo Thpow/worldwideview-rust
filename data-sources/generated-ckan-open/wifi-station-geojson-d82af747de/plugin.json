@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://sbb.opendatasoft.com/api/v2/catalog/datasets/wifistation/exports/geojson"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.switzerland.d82af747de",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Wifi@Station \u2014 geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "wifistation1",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://sbb.opendatasoft.com/explore/dataset/wifistation/",
+    "license": "see upstream terms",
+    "modified": "2026-07-31T08:48:52.133599",
+    "packageVersion": 1,
+    "portal": "switzerland",
+    "resourceId": "6cc4edf2-ac4e-4a86-8482-2a67acab057a",
+    "resourceName": "geojson",
+    "resourceUrl": "https://sbb.opendatasoft.com/api/v2/catalog/datasets/wifistation/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

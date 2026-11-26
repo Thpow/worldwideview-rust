@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sa.gov.au/data/dataset/a8332257-a1db-47f6-a138-930b715f57d4/resource/3de7a0d7-c6c8-45c3-8f1d-97746b181854/download/datasa-sa-npi-2014-15-data.csv"
+  },
+  "description": "The NPI is a national program which consists of an internet-based database that provides free information to the community, government and industry on the emissions and transfers of 93 substances that have been identified as important due to their possible effect on human health and the environment. The NPI database (http://www.npi.gov.au/) is searchable by many options such as dataset, form and map which is unique as it shows on a geographical basis, where substances are being emitted and in what amounts. The NPI team based within the SA EPA collect and validate industry reported data (similar to all other state NPI teams). Prior to the publication of the entire NPI dataset in 2017 (https://data.gov.au/dataset/npi) the annual emissions of NPI substances reported in South Australia from in",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.southaustralia.cf7590e7a3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "South Australian subset of National Pollutant Inventory (NPI) Data (south-australia)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "south-australian-subset-of-national-pollutant-inventory-data",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.sa.gov.au/data/dataset/a8332257-a1db-47f6-a138-930b715f57d4/resource/3de7a0d7-c6c8-45c3-8f1d-97746b181854/download/datasa-sa-npi-2014-15-data.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2017-12-18T02:18:50.694598",
+    "packageVersion": 1,
+    "portal": "south-australia",
+    "resourceId": "3de7a0d7-c6c8-45c3-8f1d-97746b181854",
+    "resourceName": "2014-2015 South Australian NPI Data",
+    "resourceUrl": "https://data.sa.gov.au/data/dataset/a8332257-a1db-47f6-a138-930b715f57d4/resource/3de7a0d7-c6c8-45c3-8f1d-97746b181854/download/datasa-sa-npi-2014-15-data.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

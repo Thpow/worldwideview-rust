@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata-galwaycoco.hub.arcgis.com/api/download/v1/items/13f12e0d0fc44828bcaa87ef29cf19b7/geojson?layers=17"
+  },
+  "description": "Strategic Flood Risk assessments relating to the settlements contained in the 2022 to 2028 County Development Plan. See Volume 2 and www.galway.ie for further details. Zone A: Where the probability of flooding from rivers and the sea is highest (greater than 1% or 1 in 100 for river flooding or 0.5% or 1 in 200 for coastal flooding)Zone B: Where the probability of flooding from rivers and the sea is moderate (between 0.1% or 1 in 1000 and 1% or 1 in 100 for river flooding and between 0.1% or 1 in 1000 year and 0.5% or 1 in 200 for coastal flooding) Galway County Council provides this information with the understanding that it is not guaranteed to be accurate, correct, or complete. Galway County Council accepts no liability for any loss or damage suffered by those using this data for any pu",
+  "format": "declarative",
+  "id": "ckan-open.ireland.8fcf09b517",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "GeoJSON (d25421)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "county-galway-flood-zone-b-cdp-2022_2028",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata-galwaycoco.hub.arcgis.com/datasets/13f12e0d0fc44828bcaa87ef29cf19b7_17",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-25T11:58:50.568789",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "a810fd72-f334-400c-9ce6-97b5bd1e49d4",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://opendata-galwaycoco.hub.arcgis.com/api/download/v1/items/13f12e0d0fc44828bcaa87ef29cf19b7/geojson?layers=17",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

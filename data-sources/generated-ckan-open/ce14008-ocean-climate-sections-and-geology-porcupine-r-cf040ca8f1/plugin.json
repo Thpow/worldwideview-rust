@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://erddap.marine.ie/erddap/tabledap/IMI_CTD.csv?midgid%2Cctd_filename%2Csdn_local_cdi_id%2Csdn_csrref_global%2CSeaVox_SeaArea%2CSeaVox_SeaArea_urn%2CICES_ecoregion%2CICES_area%2CICES_statistical_rectangle%2CMSFD_region%2CMSFD_subregion%2CWFD_waterbody_type%2CWFD_waterbody_name%2CSWD_shellfish_waterbody%2Ccomp4_assessment_area_name%2Ctransect%2Cstation_id%2Csite_bathy_depth%2Cplatform_name%2Cices_platform_code%2Ccruise%2Cexpocode%2Cctd_model_name%2Cctd_model_urn%2Cyear%2Cmonth%2Ctime%2Cdepth%2Clatitude%2Clongitude%2Cpressure%2Ctemperature%2Csalinity%2Csigmat%2Caverage_sound_velocity%2Coxygen_mll%2Coxygen_umolkg%2Coxygen_sat%2Cdepth_qc%2Cpressure_qc%2Ctemperature_qc%2Csalinity_qc%2Csigmat_qc%2Caverage_sound_velocity_qc%2Coxygen_mll_qc%2Coxygen_umolkg_qc%2Coxygen_sat_qc&cruise=%22CE14008%22"
+  },
+  "description": "Conduct the standard oceanographic stations across the Porcupine Bank, Rockall Trough to Rockall and Hatton Banks intersecting with OVIDE line at 54N 25W. Work includes 24 hour CTD operations. Cetacean monitoring is also planned. Nutrient station sampling will also take place on the cruise subject to weather conditions permitting but will not outside standard sections. Some anchor dredging on the Edoras Bank for EPI fauna is planned as weather and time allows. Standard oceanographic research data collection to ascertain the condition of the ocean. MSFD characteristics. MSP scientific research. ICES oceanographic data reporting.",
+  "fieldMapping": {
+    "id": "station_id",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "timestamp": "time"
+  },
+  "format": "declarative",
+  "id": "ckan-open.ireland.cf040ca8f1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "CE14008 Ocean climate sections and geology \u2014 CSV CTD Data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "ce14008-ocean-climate-sections-and-geology-porcupinerockall-hatton-area-survey",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://erddap.marine.ie/erddap/tabledap/IMI_CTD.csv?midgid%2Cctd_filename%2Csdn_local_cdi_id%2Csdn_csrref_global%2CSeaVox_SeaArea%2CSeaVox_SeaArea_urn%2CICES_ecoregion%2CICES_area%2CICES_statistical_rectangle%2CMSFD_region%2CMSFD_subregion%2CWFD_waterbody_type%2CWFD_waterbody_name%2CSWD_shellfish_waterbody%2Ccomp4_assessment_area_name%2Ctransect%2Cstation_id%2Csite_bathy_depth%2Cplatform_name%2Cices_platform_code%2Ccruise%2Cexpocode%2Cctd_model_name%2Cctd_model_urn%2Cyear%2Cmonth%2Ctime%2Cdepth%2Clatitude%2Clongitude%2Cpressure%2Ctemperature%2Csalinity%2Csigmat%2Caverage_sound_velocity%2Coxygen_mll%2Coxygen_umolkg%2Coxygen_sat%2Cdepth_qc%2Cpressure_qc%2Ctemperature_qc%2Csalinity_qc%2Csigmat_qc%2Caverage_sound_velocity_qc%2Coxygen_mll_qc%2Coxygen_umolkg_qc%2Coxygen_sat_qc&cruise=%22CE14008%22",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T11:57:41.402879",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "1ad0a949-1668-45a2-8a03-20846453d7a0",
+    "resourceName": "CSV  CTD Data",
+    "resourceUrl": "https://erddap.marine.ie/erddap/tabledap/IMI_CTD.csv?midgid%2Cctd_filename%2Csdn_local_cdi_id%2Csdn_csrref_global%2CSeaVox_SeaArea%2CSeaVox_SeaArea_urn%2CICES_ecoregion%2CICES_area%2CICES_statistical_rectangle%2CMSFD_region%2CMSFD_subregion%2CWFD_waterbody_type%2CWFD_waterbody_name%2CSWD_shellfish_waterbody%2Ccomp4_assessment_area_name%2Ctransect%2Cstation_id%2Csite_bathy_depth%2Cplatform_name%2Cices_platform_code%2Ccruise%2Cexpocode%2Cctd_model_name%2Cctd_model_urn%2Cyear%2Cmonth%2Ctime%2Cdepth%2Clatitude%2Clongitude%2Cpressure%2Ctemperature%2Csalinity%2Csigmat%2Caverage_sound_velocity%2Coxygen_mll%2Coxygen_umolkg%2Coxygen_sat%2Cdepth_qc%2Cpressure_qc%2Ctemperature_qc%2Csalinity_qc%2Csigmat_qc%2Caverage_sound_velocity_qc%2Coxygen_mll_qc%2Coxygen_umolkg_qc%2Coxygen_sat_qc&cruise=%22CE14008%22",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

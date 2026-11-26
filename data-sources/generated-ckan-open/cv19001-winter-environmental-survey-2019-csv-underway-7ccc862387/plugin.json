@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://erddap.marine.ie/erddap/tabledap/imipublicunderway.csv?midgid%2Csdn_local_cdi_id%2Csdn_edmed_global%2Csdn_csrref_global%2Cplatform_name%2Cices_platform_code%2Ccruise%2Cexpocode%2Cyear%2Cmonth%2Ctime%2Cdepth%2Clatitude%2Clongitude%2Cspeed%2Cpitch%2Croll%2Cheave%2Ctrue_heading%2Cbathymetric_depth%2Cconductivity%2Csalinity%2Ctemperature%2Cfluoresence_raw%2Catmospheric_pressure%2Cair_temperature%2Crelative_humidity%2Crelative_wind_speed%2Crelative_wind_direction%2Ctrue_wind_speed%2Ctrue_wind_direction%2Cspeed_qc%2Cpitch_qc%2Croll_qc%2Cheave_qc%2Ctrue_heading_qc%2Cbathymetric_depth_qc%2Cconductivity_qc%2Csalinity_qc%2Ctemperature_qc%2Cfluoresence_raw_qc%2Catmospheric_pressure_qc%2Cair_temperature_qc%2Crelative_humidity_qc%2Crelative_wind_speed_qc%2Crelative_wind_direction_qc%2Ctrue_wind_speed_qc%2Ctrue_wind_direction_qc&cruise=%22CV19001%22"
+  },
+  "description": "The 2019 survey continues the Marine Institute\u2019s Winter Nutrients monitoring that commenced in 1990/91. The survey has evolved and expanded during this time period with respect to target areas, parameters and sampling strategy. In 2011 this survey was reestablished as a winter environmental survey with a broader remit to provide supporting information for OSPAR and Water Framework Directive (WFD Directive 2000/60/EC) assessments and also to maintain the winter time series on key biogeochemical parameters in Irish waters in response to pressures such as land based inputs of nutrients and climate change. Since 2011 the survey circumnavigates the Island of Ireland every two years, alternating southabout and northabout, starting in the Irish Sea and ending in Galway. This provides a complete c",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "timestamp": "time"
+  },
+  "format": "declarative",
+  "id": "ckan-open.ireland.7ccc862387",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "CSV Underway Data (ireland)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "cv19001-winter-environmental-survey-2019",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://erddap.marine.ie/erddap/tabledap/imipublicunderway.csv?midgid%2Csdn_local_cdi_id%2Csdn_edmed_global%2Csdn_csrref_global%2Cplatform_name%2Cices_platform_code%2Ccruise%2Cexpocode%2Cyear%2Cmonth%2Ctime%2Cdepth%2Clatitude%2Clongitude%2Cspeed%2Cpitch%2Croll%2Cheave%2Ctrue_heading%2Cbathymetric_depth%2Cconductivity%2Csalinity%2Ctemperature%2Cfluoresence_raw%2Catmospheric_pressure%2Cair_temperature%2Crelative_humidity%2Crelative_wind_speed%2Crelative_wind_direction%2Ctrue_wind_speed%2Ctrue_wind_direction%2Cspeed_qc%2Cpitch_qc%2Croll_qc%2Cheave_qc%2Ctrue_heading_qc%2Cbathymetric_depth_qc%2Cconductivity_qc%2Csalinity_qc%2Ctemperature_qc%2Cfluoresence_raw_qc%2Catmospheric_pressure_qc%2Cair_temperature_qc%2Crelative_humidity_qc%2Crelative_wind_speed_qc%2Crelative_wind_direction_qc%2Ctrue_wind_speed_qc%2Ctrue_wind_direction_qc&cruise=%22CV19001%22",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T12:01:32.347256",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "a35daac5-6a55-4976-932c-65d8a530da62",
+    "resourceName": "CSV  Underway Data",
+    "resourceUrl": "https://erddap.marine.ie/erddap/tabledap/imipublicunderway.csv?midgid%2Csdn_local_cdi_id%2Csdn_edmed_global%2Csdn_csrref_global%2Cplatform_name%2Cices_platform_code%2Ccruise%2Cexpocode%2Cyear%2Cmonth%2Ctime%2Cdepth%2Clatitude%2Clongitude%2Cspeed%2Cpitch%2Croll%2Cheave%2Ctrue_heading%2Cbathymetric_depth%2Cconductivity%2Csalinity%2Ctemperature%2Cfluoresence_raw%2Catmospheric_pressure%2Cair_temperature%2Crelative_humidity%2Crelative_wind_speed%2Crelative_wind_direction%2Ctrue_wind_speed%2Ctrue_wind_direction%2Cspeed_qc%2Cpitch_qc%2Croll_qc%2Cheave_qc%2Ctrue_heading_qc%2Cbathymetric_depth_qc%2Cconductivity_qc%2Csalinity_qc%2Ctemperature_qc%2Cfluoresence_raw_qc%2Catmospheric_pressure_qc%2Cair_temperature_qc%2Crelative_humidity_qc%2Crelative_wind_speed_qc%2Crelative_wind_direction_qc%2Ctrue_wind_speed_qc%2Ctrue_wind_direction_qc&cruise=%22CV19001%22",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

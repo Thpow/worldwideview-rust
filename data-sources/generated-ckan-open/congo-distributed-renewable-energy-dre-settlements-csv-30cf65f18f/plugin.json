@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://energydata.info/api/3/action/datastore_search?resource_id=899b112b-7d95-4b6b-a01e-14f09a1f5fda&limit=5000"
+  },
+  "description": "[The Distrubuted Renewable Energy (DRE) Atlas](https://dre.energydata.info) is an open-access, publicly accessible, web-based, and interactive platform providing detailed information on settlements across 58 countries. This platform enables users to easily navigate and obtain essential information about potential mini-grid sites, facilitating informed investment decisions. Its analytics capabilities allow decision-makers to identify key market indicators for investment planning.",
+  "format": "declarative",
+  "id": "ckan-open.energydata.30cf65f18f",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Congo - Distributed Renewable Energy (DRE) \u2014 Settlements (CSV)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "congo-distributed-renewable-energy-dre",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://map.vida.place/public/workspace/6ef3e414-9e01-44a8-9272-7358a368778a",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2025-06-12T12:25:03.742764",
+    "packageVersion": 1,
+    "portal": "energydata",
+    "resourceId": "899b112b-7d95-4b6b-a01e-14f09a1f5fda",
+    "resourceName": "Settlements (CSV)",
+    "resourceUrl": "https://energydata.info/dataset/0c7f7383-d0cf-4bff-9e1a-79c3b3bb265d/resource/899b112b-7d95-4b6b-a01e-14f09a1f5fda/download/congo_dre_atlas_settlements.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ogc.nature.scot/geoserver/landscape/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=landscape%3Awildfire&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Dataset containing best available data on wildfires and muirburn locations in Scotland from 2018 onwards. Owing to limitations in satellite imagery availability (cloud) and staff resources this will not be a complete dataset of burns in Scotland.",
+  "format": "declarative",
+  "id": "ckan-open.uk.c0a89cafa7",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Scottish wildfire and muirburn extents \u2014 wildfire",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "scottish-wildfire-and-muirburn-extents",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ogc.nature.scot/geoserver/landscape/wfs?request=GetCapabilities&service=WFS&version=2.0.0",
+    "license": "see upstream terms",
+    "modified": "2026-10-15T08:09:20.934264",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "e534aeb0-258f-452f-85ae-f4705fe67143",
+    "resourceName": "landscape:wildfire",
+    "resourceUrl": "https://ogc.nature.scot/geoserver/landscape/wfs?request=GetCapabilities&service=WFS&version=2.0.0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

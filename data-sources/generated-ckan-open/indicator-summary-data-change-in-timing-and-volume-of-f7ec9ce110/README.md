@@ -1,4 +1,4 @@
-# Indicator Summary Data — Trends in BC Riverflow Tim
+# Indicator Summary Data — Trends in BC Riverflow Tim (canada)
 
 WorldWideView data-source package generated from a CKAN open-data resource.
 

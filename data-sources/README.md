@@ -8,7 +8,7 @@ Each subdirectory is a repo-ready source package. A package becomes a standalone
 - `generated-usgs-water/`: deterministic USGS water monitoring packages by state/territory and parameter.
 - `generated-opendatasoft/`: validated OpenDataSoft geospatial datasets from public portals.
 - `generated-ckan-arcgis/`: CKAN-catalogued ArcGIS services discovered outside the ArcGIS Online harvest.
-- `generated-ckan-open/`: validated CKAN open resources, including direct GeoJSON/CSV/JSON endpoints, CKAN DataStore tabular APIs, and WFS services rewritten to GeoJSON requests.
+- `generated-ckan-open/`: validated CKAN open resources, including direct GeoJSON/CSV/JSON/KML/KMZ endpoints, CKAN DataStore tabular APIs, and WFS services rewritten to GeoJSON requests.
 - `community/`: optional mount point for independently maintained private source repositories.
 
 The runtime recursively discovers `plugin.json`/`wwv-plugin.json` files beneath roots listed in `WWV_DATA_SOURCE_DIRS` (default `data-sources`). See `docs/data-source-ecosystem.md` for activation, update, and repository-provisioning details.

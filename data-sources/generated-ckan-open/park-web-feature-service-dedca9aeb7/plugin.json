@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.ogd.stadt-zuerich.ch/wfs/geoportal/Park?service=WFS&version=1.1.0&request=GetFeature&typeName=poi_park_view&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=500"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.switzerland.dedca9aeb7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Park \u2014 Web Feature Service",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "park2",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.stadt-zuerich.ch/dataset/geo_park",
+    "license": "see upstream terms",
+    "modified": "2026-04-30T03:58:44.680172",
+    "packageVersion": 1,
+    "portal": "switzerland",
+    "resourceId": "2d890583-d8a3-490f-9144-219fd57d6af0",
+    "resourceName": "Web Feature Service",
+    "resourceUrl": "https://www.ogd.stadt-zuerich.ch/wfs/geoportal/Park?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=1.1.0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.ie/api/3/action/datastore_search?resource_id=89e4f774-3f51-44a6-be6e-5caac71a7ab7&limit=5000"
+  },
+  "description": "This data comprises weather data collected from the SmartBay buoy moored in Galway Bay. The Airmar Weather Station used to collect this data collects wind, temperature and pressure data and returns the following parameters: Latitude and Longitude Air Temperature (Degrees Celcius) Barometric Pressure (Bar) Barometric Pressure (Inches) Wind Direction (Degrees Magnetic) Wind Direction (Degrees True) Wind Speed (Knots) Wind Speed (Meters/Sec) The PB200 WeatherStation Instrument informs you of instantaneous changes in the weather. Wind Speed and Direction are measured using four ultrasonic transducers; no moving parts make it durable and reliable.The internal, WAAS GPS engine and three-axis solid-state compass provide both Apparent and True Wind Speed and Direction without the need to tack on a",
+  "format": "declarative",
+  "id": "ckan-open.ireland.cad9f4f5f8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "SmartBay Ireland Galway Bay Buoy Weather \u2014 Download CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "smartbay-ireland-galway-bay-buoy-weather",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://data.marine.ie/downloads/SmartBayIreland/GalwaySampleWeatherData.csv",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2024-02-26T01:43:26.670075",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "89e4f774-3f51-44a6-be6e-5caac71a7ab7",
+    "resourceName": "Download CSV",
+    "resourceUrl": "http://data.marine.ie/downloads/SmartBayIreland/GalwaySampleWeatherData.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

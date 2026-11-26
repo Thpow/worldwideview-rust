@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.lv/api/3/action/datastore_search?resource_id=6a82d637-48b8-4684-afeb-6a2cc704ac8a&limit=5000"
+  },
+  "description": "Datu kopa satur inform\u0101ciju par j\u016bras vides monitoringa nov\u0113rojumiem kop\u0161 1995.gada (t\u0101 tiek pak\u0101peniski papildin\u0101ta p\u0113c v\u0113sturisko datu kvalit\u0101tes p\u0101rbaudes). Parametru grupa: \u016bdens s\u0101\u013cums (PSU), temperat\u016bra (oC), iz\u0161\u0137\u012bdu\u0161ais sk\u0101beklis (ml/l), biog\u0113n\u0101s vielas (umol/l) - kop\u0113jais P un N, fosf\u0101ti, nitr\u012bti, nitr\u0101ti, amonijs, silik\u0101ti, pH un du\u013c\u0137ain\u012bba. Datu kopai ir paredz\u0113ts veikt datu kvalit\u0101tes kontroli atbilsto\u0161i SeaDataNet konsorcija izstr\u0101d\u0101tiem krit\u0113rijiem. Datu kvalit\u0101tes kontrole \u0161obr\u012bd nav veikta un datiem nav pie\u0161\u0137irtas kvalit\u0101tes v\u0113rt\u012bbas. Datu lietot\u0101js uz\u0146emas pilnu atbild\u012bbu par nep\u0101rbaud\u012btu datu izmanto\u0161anu. ",
+  "format": "declarative",
+  "id": "ckan-open.latvia.8f2ab9201d",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Hidro\u0137\u012bmiskie un hidrolo\u0123iskie nov\u0113rojumi Baltijas j\u016br\u0101 un R\u012bgas l\u012bc\u012b \u2014 hidro\u0137imija un",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "hidrokimiskie-un-hidrologiskie-noverojumi-baltijas-jura-un-rigas-lici",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://latmare.lhei.lv/api/data/hydrochemistry",
+    "license": "CC0 1.0",
+    "modified": "2021-12-07T14:31:11.850725",
+    "packageVersion": 1,
+    "portal": "latvia",
+    "resourceId": "6a82d637-48b8-4684-afeb-6a2cc704ac8a",
+    "resourceName": "hidro\u0137imija un hidrolo\u0123ija",
+    "resourceUrl": "https://latmare.lhei.lv/api/data/hydrochemistry",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

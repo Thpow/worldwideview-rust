@@ -3,11 +3,12 @@ use crate::support::{
     JsonRecordMapping,
 };
 use crate::xml_feeds::{
-    parse_gdacs_rss, parse_georss, parse_ndbc_stations, parse_unesco_world_heritage,
+    parse_gdacs_rss, parse_georss, parse_kml, parse_ndbc_stations, parse_unesco_world_heritage,
 };
 use crate::EntitySource;
 use serde_json::Value;
 use std::fs;
+use std::io::{Cursor, Read};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
@@ -63,6 +64,44 @@ fn field_mapping(
     }
 }
 
+fn decode_xml_bytes(bytes: &[u8]) -> String {
+    match std::str::from_utf8(bytes) {
+        Ok(text) => text.to_owned(),
+        Err(_) => bytes.iter().map(|byte| *byte as char).collect(),
+    }
+}
+
+fn extract_kml_text(bytes: &[u8]) -> Result<String, IngestError> {
+    if bytes.starts_with(b"PK\x03\x04") {
+        let cursor = Cursor::new(bytes);
+        let mut archive = zip::ZipArchive::new(cursor)
+            .map_err(|error| IngestError::Malformed(format!("invalid KMZ archive: {error}")))?;
+        for index in 0..archive.len() {
+            let file = archive
+                .by_index(index)
+                .map_err(|error| IngestError::Malformed(format!("invalid KMZ entry: {error}")))?;
+            if file.name().to_ascii_lowercase().ends_with(".kml") {
+                if file.size() > 64 * 1024 * 1024 {
+                    return Err(IngestError::Malformed(
+                        "KMZ KML entry exceeds the 64 MiB safety limit".into(),
+                    ));
+                }
+                let mut contents = Vec::new();
+                file.take(64 * 1024 * 1024)
+                    .read_to_end(&mut contents)
+                    .map_err(|error| {
+                        IngestError::Malformed(format!("invalid KMZ entry: {error}"))
+                    })?;
+                return Ok(decode_xml_bytes(&contents));
+            }
+        }
+        return Err(IngestError::Malformed(
+            "KMZ archive does not contain a KML document".into(),
+        ));
+    }
+    Ok(decode_xml_bytes(bytes))
+}
+
 fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String> {
     let format = manifest
         .data_source
@@ -96,15 +135,19 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
         }));
     }
 
+    if format == "kml" || format == "kmz" {
+        return Ok(Arc::new(move |bytes| {
+            let text = extract_kml_text(bytes)?;
+            Ok(parse_kml(&text, &plugin_id, limit))
+        }));
+    }
+
     if matches!(
         format.as_str(),
         "gdacs-rss" | "georss" | "ndbc-xml" | "unesco-xml"
     ) {
         return Ok(Arc::new(move |bytes| {
-            let text = match std::str::from_utf8(bytes) {
-                Ok(text) => text.to_owned(),
-                Err(_) => bytes.iter().map(|byte| *byte as char).collect(),
-            };
+            let text = decode_xml_bytes(bytes);
             Ok(match format.as_str() {
                 "gdacs-rss" => parse_gdacs_rss(&text, &plugin_id, limit),
                 "georss" => parse_georss(&text, &plugin_id, limit),
@@ -340,6 +383,27 @@ pub fn register_external_sources(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::io::Write;
+
+    #[test]
+    fn kmz_archives_extract_the_first_kml_document() {
+        let kml = br#"<kml><Document><Placemark><name>Compressed</name><Point><coordinates>2.5,41.5</coordinates></Point></Placemark></Document></kml>"#;
+        let mut bytes = Vec::new();
+        {
+            let mut writer = zip::ZipWriter::new(Cursor::new(&mut bytes));
+            writer
+                .start_file("doc.kml", zip::write::SimpleFileOptions::default())
+                .unwrap();
+            writer.write_all(kml).unwrap();
+            writer.finish().unwrap();
+        }
+        let text = extract_kml_text(&bytes).unwrap();
+        let entities = parse_kml(&text, "test.kmz", 10);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].label.as_deref(), Some("Compressed"));
+        assert_eq!(entities[0].latitude, 41.5);
+        assert_eq!(entities[0].longitude, 2.5);
+    }
 
     #[test]
     fn core_packages_parse_and_load_without_required_keys() {
@@ -511,7 +575,10 @@ mod tests {
                 .as_ref()
                 .unwrap()
                 .format;
-            assert!(matches!(format.as_str(), "json" | "geojson" | "csv"));
+            assert!(matches!(
+                format.as_str(),
+                "json" | "geojson" | "csv" | "kml" | "kmz"
+            ));
         }
         assert!(
             loaded.len() >= 750,

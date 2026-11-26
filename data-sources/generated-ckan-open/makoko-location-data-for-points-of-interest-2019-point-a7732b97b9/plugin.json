@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.africa/dataset/7d754184-dd13-4031-af36-d6e822580a14/resource/c18b0d8c-f798-4cb5-b897-4577855240ec/download/makoko-mapdata-poi.csv"
+  },
+  "description": "This is a geo-data with points of interest in Makoko. Makoko is one of Africa's Largest floating slums in Lagos Nigeria.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.openafrica.a7732b97b9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Makoko Location Data for Points of Interest, 2019 \u2014 Point of Interest in Makoko",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "point-of-interest-in-makoko-2019",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "Field Survey by Code for Africa",
+    "license": "Creative Commons Attribution",
+    "modified": "2020-05-12T07:32:33.851835",
+    "packageVersion": 1,
+    "portal": "openafrica",
+    "resourceId": "c18b0d8c-f798-4cb5-b897-4577855240ec",
+    "resourceName": "Point of Interest in Makoko",
+    "resourceUrl": "https://open.africa/dataset/7d754184-dd13-4031-af36-d6e822580a14/resource/c18b0d8c-f798-4cb5-b897-4577855240ec/download/makoko-mapdata-poi.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

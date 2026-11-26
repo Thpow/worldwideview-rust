@@ -1,4 +1,4 @@
-# Inactive Hazardous Sites — IH Sites Production Copy
+# Inactive Hazardous Sites — IH Sites Production
 
 WorldWideView Rust data-source package for `arcgis.4036f19fe1f1.l0`.
 

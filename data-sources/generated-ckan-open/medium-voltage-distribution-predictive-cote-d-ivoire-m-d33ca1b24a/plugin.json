@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://energydata.info/api/3/action/datastore_search?resource_id=bba60922-5189-4722-8398-c51ae9206d84&limit=5000"
+  },
+  "description": "Facebook has produced a model to help map global medium voltage (MV) grid infrastructure, i.e. the distribution lines which connect high-voltage transmission infrastructure to consumer-serving low-voltage distribution. The data found here are model outputs for six select African countries: Malawi, Nigeria, Uganda, DRC, Cote D\u2019Ivoire, and Zambia. The grid maps are produced using a new methodology that employs various publicly-available datasets (night time satellite imagery, roads, political boundaries, etc) to predict the location of existing MV grid infrastructure. The model documentation and code are also available , so data scientists and planners globally can replicate the model to expand model coverage to other countries where this data is not already available. You can find the model",
+  "format": "declarative",
+  "id": "ckan-open.energydata.d33ca1b24a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Medium-Voltage Distribution (Predictive) \u2014 Cote D'Ivoire - Medium Voltage Distribution (CSV)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "medium-voltage-distribution-predictive",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://energydata.info/dataset/a517e25c-8ae3-44eb-817c-d843ec74d2f7/resource/bba60922-5189-4722-8398-c51ae9206d84/download/electrical_grid_cote_divoire_15.csv",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2019-01-24T20:18:24.746026",
+    "packageVersion": 1,
+    "portal": "energydata",
+    "resourceId": "bba60922-5189-4722-8398-c51ae9206d84",
+    "resourceName": "Cote D'Ivoire - Medium Voltage Distribution (CSV)",
+    "resourceUrl": "https://energydata.info/dataset/a517e25c-8ae3-44eb-817c-d843ec74d2f7/resource/bba60922-5189-4722-8398-c51ae9206d84/download/electrical_grid_cote_divoire_15.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sa.gov.au/data/api/3/action/datastore_search?resource_id=b8a13897-40ed-45f2-b45f-e298c3683554&limit=5000"
+  },
+  "description": "Attendance rate for semester 1 in SA Government schools by school and year level, collected as part of the annual enrolment data collection in Term 3. Data provided each year from 2018. Important notes: \u2022 Attendance rate = (number of days attending school / number of days enrolled) x 100. \u2022 Attendance rates are only calculated for full time students who were enrolled or left during Semester 1. \u2022 Both whole day and part day absences are counted. \u2022 Attendance data is not collected from schools 1717 Watarru Anangu School (non operational), 849 Open Access College, 810 Thebarton Senior College , 583 Marden Senior College, 1012 Northern Adelaide Senior College and 195 Youth Education Centre. \u2022 Attendance rates in 2020 are lower than anticipated due to Covid-19 lockdowns. ",
+  "format": "declarative",
+  "id": "ckan-open.southaustralia.830899f9c3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Attendance rate by school by year level \u2014 Attendance rate by school by year level 2021",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "attendance-percentage-by-school-by-year-level",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.sa.gov.au/data/dataset/7ad9ad5a-0ee0-43ce-98fc-2db8922ad78c/resource/b8a13897-40ed-45f2-b45f-e298c3683554/download/14-attendance-rate-by-school-by-year-level-2021.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2021-12-20T05:51:56.652768",
+    "packageVersion": 1,
+    "portal": "south-australia",
+    "resourceId": "b8a13897-40ed-45f2-b45f-e298c3683554",
+    "resourceName": "Attendance rate by school by year level 2021",
+    "resourceUrl": "https://data.sa.gov.au/data/dataset/7ad9ad5a-0ee0-43ce-98fc-2db8922ad78c/resource/b8a13897-40ed-45f2-b45f-e298c3683554/download/14-attendance-rate-by-school-by-year-level-2021.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

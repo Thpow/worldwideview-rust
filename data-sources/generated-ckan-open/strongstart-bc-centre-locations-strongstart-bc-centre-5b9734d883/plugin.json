@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalogue.data.gov.bc.ca/api/3/action/datastore_search?resource_id=4d9c807c-be25-4b60-9805-a50ef08c74c1&limit=5000"
+  },
+  "description": "Contact and location information for StrongStart BC Centres. For dynamic contact information for schools, see http://www.bced.gov.bc.ca/apps/imcl/imclWeb/Home.do or view a map of BC districts and schools at http://www.bced.gov.bc.ca/reporting/maps/welcome.php",
+  "format": "declarative",
+  "id": "ckan-open.britishcolumbia.5b9734d883",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "StrongStart BC Centre Locations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "strongstart-bc-centre-locations",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/817daa97-25d5-4457-ba0e-9b654492a86d/resource/4d9c807c-be25-4b60-9805-a50ef08c74c1/download/strongstart_location_data-2025-09-11.csv",
+    "license": "Open Government Licence - British Columbia",
+    "modified": "2025-09-11T21:49:16.283017",
+    "packageVersion": 1,
+    "portal": "british-columbia",
+    "resourceId": "4d9c807c-be25-4b60-9805-a50ef08c74c1",
+    "resourceName": "StrongStart BC Centre Locations",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/817daa97-25d5-4457-ba0e-9b654492a86d/resource/4d9c807c-be25-4b60-9805-a50ef08c74c1/download/strongstart_location_data-2025-09-11.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

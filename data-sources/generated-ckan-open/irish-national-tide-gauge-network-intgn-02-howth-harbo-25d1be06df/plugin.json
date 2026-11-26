@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Howth%20Water%20Level%201%22"
+  },
+  "description": " Howth Harbour GLOSS: A tide gauge was installed on Howth Harbour in 2006 as part of the Irish National Tide Gauge Network, in conjunction with Fingal County Council as an extension to the Dublin greater area Flood forecasting and management system. From 2018 the gauge was permanently re-located due to pier works (from the middle to west piers). In 2020, the Global Sea Level Observing System (GLOSS) station(https://gloss-sealevel.org/sea-level-applications; https://uhslc.soest.hawaii.edu/gloss/) went live at the site. As a GLOSS requirement, there are three gauges co-located at the site. The primary gauge is named: \u201cHowth Harbour GLOSS 1\u201d, a second one \u201cHowth Harbour GLOSS 2\u201d for providing 100% redundancy and a third \u2018B-Gauge\u2019 that for calibration purposes, only measures from Mean Sea Leve",
+  "fieldMapping": {
+    "id": "station_id",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "timestamp": "time"
+  },
+  "format": "declarative",
+  "id": "ckan-open.ireland.25d1be06df",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Irish National Tide Gauge Network (INTGN) 02 \u2014 CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "irish-national-tide-gauge-network-intgn-02-howth-harbour-tide-gauge-co-dublin-ireland-2017-present",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Howth%20Water%20Level%201%22",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2025-11-13T17:22:42.782565",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "55e69b8b-46bb-491a-919f-f3824d4f1511",
+    "resourceName": "CSV",
+    "resourceUrl": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Howth%20Water%20Level%201%22",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

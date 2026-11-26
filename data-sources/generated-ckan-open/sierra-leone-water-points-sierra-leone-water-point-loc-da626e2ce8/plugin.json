@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.africa/dataset/56d743a7-a46b-4e60-9f61-9dfe4c39f356/resource/ada80b1e-40d9-47cf-bc85-3e71c932de5c/download/sierra-leone-water-points-2012.csv"
+  },
+  "description": "Country-wide dataset of water sources, including type, installer, quality ",
+  "fieldMapping": {
+    "id": "id",
+    "label": "name",
+    "latitude": "Y",
+    "longitude": "lon"
+  },
+  "format": "declarative",
+  "id": "ckan-open.openafrica.da626e2ce8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Sierra Leone Water Points \u2014 Sierra Leone water point locations based on 2012 survey",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "sierra-leone-water-points",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://open.africa/dataset/56d743a7-a46b-4e60-9f61-9dfe4c39f356/resource/ada80b1e-40d9-47cf-bc85-3e71c932de5c/download/sierra-leone-water-points-2012.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2016-03-01T17:16:43.961279",
+    "packageVersion": 1,
+    "portal": "openafrica",
+    "resourceId": "ada80b1e-40d9-47cf-bc85-3e71c932de5c",
+    "resourceName": "Sierra Leone water point locations based on 2012 survey",
+    "resourceUrl": "https://open.africa/dataset/56d743a7-a46b-4e60-9f61-9dfe4c39f356/resource/ada80b1e-40d9-47cf-bc85-3e71c932de5c/download/sierra-leone-water-points-2012.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nsw.gov.au/data/api/3/action/datastore_search?resource_id=c9d4e749-f028-40f4-9ba6-756ff278717a&limit=5000"
+  },
+  "description": "A monthly list of club and hotel licenced venue data containing licence number, licence name, venue address and geocodes, gaming machine information such as entitlement numbers and number of electronic gaming machines, SA2 name, SA2 band and whether the venue is subject to a Cap. Note: \u201cSubject to Cap\u201d applies for all the SA2 band 3's and Fairfield LGA. ",
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.d7dedbc9fa",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Find by LIA Band \u2014 Find my LIA Band - 1 Dec 2020",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "find-by-lia-band",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.nsw.gov.au/data/dataset/0ca84b91-46dc-4210-81d2-6ebef2d688d7/resource/c9d4e749-f028-40f4-9ba6-756ff278717a/download/find-my-lia-band-1-dec-2020.csv",
+    "license": "License Not Specified",
+    "modified": "2020-12-10T00:53:09.257114",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "c9d4e749-f028-40f4-9ba6-756ff278717a",
+    "resourceName": "Find my LIA Band - 1 Dec 2020",
+    "resourceUrl": "https://data.nsw.gov.au/data/dataset/0ca84b91-46dc-4210-81d2-6ebef2d688d7/resource/c9d4e749-f028-40f4-9ba6-756ff278717a/download/find-my-lia-band-1-dec-2020.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

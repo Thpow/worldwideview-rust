@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geofiles.be.ch/geoportal/pub/stac/de/MHP/collection.json?.language=de-CH"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.switzerland.b0bf064a63",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "P\u00e9rim\u00e8tre hydrologique indicatif pour les marais \u2014 STAC-Collection - MHP",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "moorhydrologischer-hinweisperimeter",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geofiles.be.ch/geoportal/pub/stac/de/MHP/collection.json?.language=de-CH",
+    "license": "see upstream terms",
+    "modified": "2026-06-23T01:18:19.905319",
+    "packageVersion": 1,
+    "portal": "switzerland",
+    "resourceId": "bab7baf9-68d8-4386-b9d9-3aac3a39f80e",
+    "resourceName": "STAC-Collection - MHP",
+    "resourceUrl": "https://geofiles.be.ch/geoportal/pub/stac/de/MHP/collection.json?.language=de-CH",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

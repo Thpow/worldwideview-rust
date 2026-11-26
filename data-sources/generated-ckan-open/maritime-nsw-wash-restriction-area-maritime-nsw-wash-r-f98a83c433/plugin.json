@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.transport.nsw.gov.au/data/dataset/ab4e3cf4-5135-4ed2-9ad4-a3282eba30d9/resource/a054c256-ae63-443c-9bf2-683a0dd86f2d/download/maritime_wash_restrictions.geojson"
+  },
+  "description": "This dataset provides areas where generation of wash is prohibited as designated by signs along the NSW waterway. Dataset formats include: - csv - geoJSON - JSON - kml - shapefile The dataset also includes an interactive map which allows for simple querying of the data and provides a visualisation of the locations. Data is refreshed on a weekly basis. ",
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.f98a83c433",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Maritime NSW Wash Restriction Area \u2014 Maritime NSW Wash Restriction Area - GeoJSON Format",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "2-maritime-no-wash-zone",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.transport.nsw.gov.au/data/dataset/ab4e3cf4-5135-4ed2-9ad4-a3282eba30d9/resource/a054c256-ae63-443c-9bf2-683a0dd86f2d/download/maritime_wash_restrictions.geojson",
+    "license": "Creative Commons Attribution",
+    "modified": "2025-09-24T05:21:50",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "5d6ac27d-e16b-48e0-9359-948de1e8df6a",
+    "resourceName": "Maritime NSW Wash Restriction Area - GeoJSON Format",
+    "resourceUrl": "https://opendata.transport.nsw.gov.au/data/dataset/ab4e3cf4-5135-4ed2-9ad4-a3282eba30d9/resource/a054c256-ae63-443c-9bf2-683a0dd86f2d/download/maritime_wash_restrictions.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

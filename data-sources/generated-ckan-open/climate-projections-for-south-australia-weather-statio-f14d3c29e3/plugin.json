@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sa.gov.au/data/dataset/53a2ba26-0fef-4370-89ee-0cdeb87687a0/resource/d02473b5-e858-44e8-b9dc-961cfcb6d74d/download/weather-station-coordinates.csv"
+  },
+  "description": "This is a sub-set of data released for GovHack 2017.The dataset includes simulations of daily weather variables for a small selection of weather stations (Adelaide, Coober Pedy, Mount Gambier, Port Pirie, Renmark) for historic and future (projected) climate conditions. The full dataset, which includes data for more than 200 weather stations and 15 climate models, can be found here https://data.sa.gov.au/data/dataset/goyder-institute-for-water-research-downscaled-climate-projections-for-south-australia",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Lat",
+    "longitude": "Long"
+  },
+  "format": "declarative",
+  "id": "ckan-open.southaustralia.f14d3c29e3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Climate Projections for South Australia \u2014 Weather Station Coordinates. (south-australia)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "climate-projections-for-south-australia",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.sa.gov.au/data/dataset/53a2ba26-0fef-4370-89ee-0cdeb87687a0/resource/d02473b5-e858-44e8-b9dc-961cfcb6d74d/download/weather-station-coordinates.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2017-06-14T23:38:50.961509",
+    "packageVersion": 1,
+    "portal": "south-australia",
+    "resourceId": "d02473b5-e858-44e8-b9dc-961cfcb6d74d",
+    "resourceName": "Weather Station Coordinates.",
+    "resourceUrl": "https://data.sa.gov.au/data/dataset/53a2ba26-0fef-4370-89ee-0cdeb87687a0/resource/d02473b5-e858-44e8-b9dc-961cfcb6d74d/download/weather-station-coordinates.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

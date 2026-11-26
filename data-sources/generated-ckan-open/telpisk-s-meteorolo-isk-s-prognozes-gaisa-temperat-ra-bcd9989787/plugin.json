@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.lv/api/3/action/datastore_search?resource_id=878eba46-4cc3-47b6-abe1-0c8093ab1d46&limit=5000"
+  },
+  "description": "Datu kopa satur meteorolo\u0123isko progno\u017eu parametru v\u0113rt\u012bbas, kas tiek prognoz\u0113tas n\u0101kamaj\u0101m 9 diennakt\u012bm. Pirmaj\u0101m 60 stund\u0101m progno\u017eu dati ir katrai stundai, t\u0101l\u0101kam periodam \u2013 ik p\u0113c 3 stund\u0101m. Datu kop\u0101 \"Nokri\u0161\u0146u varb\u016bt\u012bba\" progno\u017eu dati ir pieejami katrai stundai vis\u0101 9 dienu period\u0101; \"Varb\u016bt\u012bba, ka gaisa temperat\u016bra 2m augstum\u0101 b\u016bs zem 0 C \" \u2013 prognozes solis ir tr\u012bs stundas pirmo 6 dienu period\u0101, p\u0113c tam 6 stundas; \"UV indekss\" \u2013 katrai stundai 5 dienu period\u0101. Datu atjauno\u0161anas bie\u017eums nav regul\u0101rs un main\u0101s atbilsto\u0161i laikapst\u0101k\u013cu situ\u0101cijai, minim\u0101lais progno\u017eu datu kopas atjauno\u0161anas bie\u017eums ir 4 reizes diennakt\u012b. Datu kopa \"Nokri\u0161\u0146u varb\u016bt\u012bba\" tiek sagatavota atsevi\u0161\u0137i, un t\u0101s datu atjauno\u0161anas bie\u017eums un laiks var b\u016bt at\u0161\u0137ir\u012bgs. Tikl\u012bdz LV\u0122MC speci\u0101listi sagatavo jaunu prognozi,",
+  "format": "declarative",
+  "id": "ckan-open.latvia.bcd9989787",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Telpisk\u0101s meteorolo\u0123isk\u0101s prognozes \u2014 Gaisa temperat\u016bra",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "telpiskas-meteorologiskas-prognozes",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.lv/dati/dataset/76c7e3fe-2a07-4164-a391-9bca8e039992/resource/878eba46-4cc3-47b6-abe1-0c8093ab1d46/download/t.csv",
+    "license": "CC0-1.0",
+    "modified": "2026-11-26T20:55:56.517436",
+    "packageVersion": 1,
+    "portal": "latvia",
+    "resourceId": "878eba46-4cc3-47b6-abe1-0c8093ab1d46",
+    "resourceName": "Gaisa temperat\u016bra",
+    "resourceUrl": "https://data.gov.lv/dati/dataset/76c7e3fe-2a07-4164-a391-9bca8e039992/resource/878eba46-4cc3-47b6-abe1-0c8093ab1d46/download/t.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

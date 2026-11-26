@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://sbb.opendatasoft.com/api/v2/catalog/datasets/notausgang-entlang-strecke/exports/geojson"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.switzerland.ea22184366",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Emergency exits along the route \u2014 geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "notausgang-entlang-strecke",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://sbb.opendatasoft.com/explore/dataset/notausgang-entlang-strecke/",
+    "license": "see upstream terms",
+    "modified": "2026-07-31T08:37:20.299342",
+    "packageVersion": 1,
+    "portal": "switzerland",
+    "resourceId": "122f6853-a6e9-4819-8584-98cd6a31e8a5",
+    "resourceName": "geojson",
+    "resourceUrl": "https://sbb.opendatasoft.com/api/v2/catalog/datasets/notausgang-entlang-strecke/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

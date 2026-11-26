@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://dataworks.calderdale.gov.uk/download/2w783/yxs/Flood%20Siren%20Locations.geojson"
+  },
+  "description": " Calderdale's Flood Siren Locations, which includes Siren (Location), National Grid Reference (NGR), Address, Postcode and Co-Ordinates. Environment Map is available to visually view this dataset alongside others. Correct as of November 2025. ",
+  "format": "declarative",
+  "id": "ckan-open.uk.7cc32cc1e0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Flood Sirens \u2014 Flood Siren Locations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "flood-sirens1",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://dataworks.calderdale.gov.uk/dataset/flood-sirens-2w783",
+    "license": "see upstream terms",
+    "modified": "2026-09-25T11:51:13.571883",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "b06a5383-de33-447d-a0c2-d09f272db268",
+    "resourceName": "Flood Siren Locations",
+    "resourceUrl": "https://dataworks.calderdale.gov.uk/download/2w783/yxs/Flood%20Siren%20Locations.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

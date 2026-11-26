@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Castletownbere%20Port%22"
+  },
+  "description": " Castletownbere Port: A tide gauge was installed in Castletownbere Port in 2006 by the Department of Communications, Marine and Natural Resources (DCMNR). Originally a GLOSS station, it was re-classified as a regular tide gauge when it was taken over by the Marine Institute in 2016, who have managed and funded it since then as part of the Irish National Tide Gauge Network. For detailed site-specific metadata and broader information about the tide gauge network, please see below. Site-specific Metadata: Installation date: 05/12/2006 Latitude: 51.649730 Longitude: -9.903538 Mean Sea Level, MSL (relative to Ordnance Datum Malin Head, ODMH) = -0.163 m Lowest Astronomical Tide, LAT, relative to ODMH = -2.09 m Tide Gauge Benchmark, TGBM, relative to ODMH = 2.961 m Tidal range, between low and hi",
+  "fieldMapping": {
+    "id": "station_id",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "timestamp": "time"
+  },
+  "format": "declarative",
+  "id": "ckan-open.ireland.f416c4c90e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Irish National Tide Gauge Network (INTGN) 15 \u2014 CSV (ireland)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "-national-tide-gauge-network-intgn-15-castletownbere-harbour-tide-gauge-co-cork-ireland-2006-present",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Castletownbere%20Port%22",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2025-11-11T17:02:17.269939",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "13d5c55d-1617-4677-ba18-182a6739082c",
+    "resourceName": "CSV",
+    "resourceUrl": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Castletownbere%20Port%22",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

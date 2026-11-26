@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.ogd.stadt-zuerich.ch/wfs/geoportal/Gruenflaechen?service=WFS&version=1.1.0&request=GetFeature&typeName=gruenflaechen&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=25"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.switzerland.3f03b402c7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Gr\u00fcnfl\u00e4chen \u2014 Web Feature Service",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "grunflachen1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.stadt-zuerich.ch/dataset/geo_gruenflaechen",
+    "license": "see upstream terms",
+    "modified": "2026-04-30T03:43:47.248445",
+    "packageVersion": 1,
+    "portal": "switzerland",
+    "resourceId": "0a97267c-8c62-4940-88e4-75a357341327",
+    "resourceName": "Web Feature Service",
+    "resourceUrl": "https://www.ogd.stadt-zuerich.ch/wfs/geoportal/Gruenflaechen?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=1.1.0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

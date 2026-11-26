@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.africa/dataset/b362f9c7-9f05-483a-89c5-79d715f0a20c/resource/0958dc37-2ed6-4426-93cc-d4a48a50d9a1/download/drc-health-facilities-health-facilities-geocoded.csv"
+  },
+  "description": "Health facilities by zones with contacts and location. Coordinates are assigned at the Health Zone (Zone de Sant\u00e9) level \u2014 all facilities within a ZS share the same lat/lon centroid.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.openafrica.709e540c35",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Health Facilities in The Democratic Republic of Congo \u2014 DRC Health Facilities (Geocoded)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "health-facilities-in-the-democratic-republic-of-congo",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://help.unhcr.org/drc/services-et-assistance/avez-vous-subi-de-la-violence/soins-de-santee/",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-06-19T06:30:51.231705",
+    "packageVersion": 1,
+    "portal": "openafrica",
+    "resourceId": "0958dc37-2ed6-4426-93cc-d4a48a50d9a1",
+    "resourceName": "DRC Health Facilities (Geocoded)",
+    "resourceUrl": "https://open.africa/dataset/b362f9c7-9f05-483a-89c5-79d715f0a20c/resource/0958dc37-2ed6-4426-93cc-d4a48a50d9a1/download/drc-health-facilities-health-facilities-geocoded.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

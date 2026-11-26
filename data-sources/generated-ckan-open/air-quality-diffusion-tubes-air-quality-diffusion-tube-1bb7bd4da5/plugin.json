@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.arcgis.com/datasets/d30396f5dba34f48a7205bb4db765c07_20.geojson"
+  },
+  "description": "Locations of diffusion tubes for monitoring NO2 levels in York, along with their __latest available bias corrected annual mean__ values. Values currently displayed correspond to __calendar year 2022__. For more air quality related data please visit the following datasets: \u2022 [__Air Quality Management Areas (AQMAs) in York__](https://data.yorkopendata.org/dataset/local-air-quality-management-zones) \u2022 [__Air Quality Monitoring Stations Locations in York__](https://data.yorkopendata.org/dataset/local-air-quality-monitoring-stations) \u2022 [__York Air Quality Monitoring Stations Data__](https://data.yorkopendata.org/dataset/air-quality-monitoring-stations-data) \u2022 [__York Diffusion Tubes (NO2) Data__](https://data.yorkopendata.org/dataset/diffusion-tubes-data) *Please note that the data published wi",
+  "format": "declarative",
+  "id": "ckan-open.uk.1bb7bd4da5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Air Quality Diffusion Tubes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "diffusion-tubes-locations",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.arcgis.com/datasets/d30396f5dba34f48a7205bb4db765c07_20.geojson",
+    "license": "UK Open Government Licence (OGL)",
+    "modified": "2017-06-28T13:14:41.103288",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "dd250cc9-d80c-4575-aa2a-5cf93850b054",
+    "resourceName": "Air Quality Diffusion Tubes",
+    "resourceUrl": "https://opendata.arcgis.com/datasets/d30396f5dba34f48a7205bb4db765c07_20.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

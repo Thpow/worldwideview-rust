@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/wfd-groundwater-bodies-cycle-2-2019/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-6b5c81d9-1dc9-4635-b7bd-54d3d2488ccd%3AWFD_Groundwater_Bodies_Cycle_2_2019&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "WFD Groundwater Bodies Cycle 2 Classification 2019 is an alternate version of \u2018WFD Groundwater Bodies Cycle 2\u2019 with the addition of 2019 classification data and additional user attribution. The geometry has been simplified to improve user experience, so the high resolution legal definition of these water bodies remains \u2018WFD Groundwater Bodies Cycle 2\u2019. These are polygon datasets which have been created for the implementation of the Water Framework Directive (WFD). Article 2, clause 2 of the WFD defines them as '\u2026all water which is below the surface of the ground in the saturation zone and in direct contact with the ground or subsoil'. For the purposes of reporting under the WFD a groundwater body represent a distinct body of groundwater flow with a coherent flow unit including recharge and",
+  "format": "declarative",
+  "id": "ckan-open.uk.883c62ce51",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "WFD Groundwater Bodies Cycle 2 Classification 2019 \u2014 WFD Groundwater Bodies Cycle 2",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "wfd-groundwater-bodies-cycle-2-classification-2019",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://environment.data.gov.uk/spatialdata/wfd-groundwater-bodies-cycle-2-2019/wfs",
+    "license": "see upstream terms",
+    "modified": "2026-09-18T14:49:03.830475",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "362d5d04-a86b-4e7c-8088-31b3cd94b6b6",
+    "resourceName": "WFD_Groundwater_Bodies_Cycle_2_Classification_2019_WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/wfd-groundwater-bodies-cycle-2-2019/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

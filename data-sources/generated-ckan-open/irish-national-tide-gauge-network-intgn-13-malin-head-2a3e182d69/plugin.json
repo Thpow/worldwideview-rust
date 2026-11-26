@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Malin%20Head%20-%20Portmore%20Pier%22"
+  },
+  "description": "Malin Head \u2013 Portmore Pier: A tide gauge was installed on Malin Head \u2013 Portmore Pier in 2008, as part of the Irish National Tide Gauge Network. The Marine Institute carried out the installation and has managed and funded the gauge since then. This gauge runs in tandem with the Office of Public Works (OPW) set of tide gauges on Portmore Pier but remains in place, as the site is also the location of an important temperature time series, which is supported by the Irish National Tide Gauge Network. The OPW upgraded the site as a Global Sea Level Observing System (GLOSS) station (see http://www.waterlevel.ie/; https://gloss-sealevel.org/sea-level-applications; https://uhslc.soest.hawaii.edu/gloss/). The Marine Institute runs GLOSS stations at Howth Harbour and Union Hall Harbour. Malin Head \u2013 P",
+  "fieldMapping": {
+    "id": "station_id",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "timestamp": "time"
+  },
+  "format": "declarative",
+  "id": "ckan-open.ireland.2a3e182d69",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Irish National Tide Gauge Network (INTGN) 13 \u2014 Malin Head \u2013 Portmore Pier Tide Gauge, Co.",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "onal-tide-gauge-network-intgn-13-malin-head-portmore-pier-tide-gauge-co-donegal-ireland-2008-present",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Malin%20Head%20-%20Portmore%20Pier%22",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T12:02:36.729626",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "e027c9b5-2792-49c2-b3b1-a349d0560b99",
+    "resourceName": "CSV",
+    "resourceUrl": "https://erddap.marine.ie/erddap/tabledap/IrishNationalTideGaugeNetwork.csv?time%2Caltitude%2Clatitude%2Clongitude%2Cstation_id%2Cdatasourceid%2CWater_Level_LAT%2CWater_Level_OD_Malin%2CQC_Flag&station_id=%22Malin%20Head%20-%20Portmore%20Pier%22",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

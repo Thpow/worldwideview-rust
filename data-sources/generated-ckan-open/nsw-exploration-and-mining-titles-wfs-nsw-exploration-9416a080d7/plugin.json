@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public-gs.geoscience.nsw.gov.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=mining-and-exploration%3Atitles_title_applications&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Areas in NSW where a company or individual has the right to explore for or extract resources including petroleum, minerals and coal. All current titles for mineral and energy resource exploration, assessment and production.",
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.9416a080d7",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "WFS - NSW Exploration and Mining Titles",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "nsw-mining-titles",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://public-gs.geoscience.nsw.gov.au/geoserver/ows?service=WFS&acceptversions=2.0.0&request=GetCapabilities",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-10-02T05:17:45.091816",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "7553d3e5-e44a-4e05-8fd7-3f63c6a91a51",
+    "resourceName": "WFS - NSW Exploration and Mining Titles",
+    "resourceUrl": "https://public-gs.geoscience.nsw.gov.au/geoserver/ows?service=WFS&acceptversions=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

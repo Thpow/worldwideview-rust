@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "http://www.rfs.nsw.gov.au/feeds/majorIncidents.json"
+  },
+  "description": "The Current Incidents Feed contains a list of current incidents from the NSW RFS. Incident information is updated every 30 minutes.",
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.7221fd7c35",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "NSW Rural Fire Service Current Incidents Feed \u2014 Current Incidents Feed (GeoJSON)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "nsw-rural-fire-service-current-incidents-feed",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://www.rfs.nsw.gov.au/feeds/majorIncidents.json",
+    "license": "Creative Commons Attribution",
+    "modified": "2014-10-31T02:33:54.902527",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "c2cb1807-e7ca-4962-851f-c2eeda9e5a69",
+    "resourceName": "Current Incidents Feed (GeoJSON)",
+    "resourceUrl": "http://www.rfs.nsw.gov.au/feeds/majorIncidents.json",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

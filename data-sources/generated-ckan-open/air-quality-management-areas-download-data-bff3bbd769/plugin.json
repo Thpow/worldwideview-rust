@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://reigatebanstead.maps.xmap.cloud/reigatebanstead_public/air_quality_mgmt_areas/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=reigatebanstead_public%3Aair_quality_mgmt_areas&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Air Quality Management Areas defined by Reigate and Borough Council Please note that this dataset is automatically updated on a frequent basis and has been refreshed after the date listed as \"Last Updated\".",
+  "format": "declarative",
+  "id": "ckan-open.uk.bff3bbd769",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Air Quality Management Areas \u2014 Download Data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "aqma",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://reigatebanstead.maps.xmap.cloud/reigatebanstead_public/air_quality_mgmt_areas/wfs?request=GetCapabilities",
+    "license": "Creative Commons Attribution",
+    "modified": "2015-04-24T10:30:25.066750",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "94d833ac-764a-4467-bd05-e40cadb9ab5c",
+    "resourceName": "Download Data",
+    "resourceUrl": "https://reigatebanstead.maps.xmap.cloud/reigatebanstead_public/air_quality_mgmt_areas/wfs?request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

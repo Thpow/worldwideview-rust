@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/SCA11/JSON-stat/1.0/en"
+  },
+  "description": "Children aged 10 - 17 years who presented at a hospital emergency department following self harm",
+  "format": "declarative",
+  "id": "ckan-open.ireland.a2566ba719",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "SCA11 - Children aged 10 - 17 years who presented at a hospital emergency department following",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "sca11-n-aged-10-17-years-who-presented-at-a-hospital-emergency-department-following-self-harm-77b1",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/SCA11/JSON-stat/2.0/en",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2021-07-10T12:55:40.699351",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "35853c2d-1343-42ba-9bd4-b2df7344555a",
+    "resourceName": "Children aged 10 - 17 years who presented at a hospital emergency department following self harm",
+    "resourceUrl": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/SCA11/JSON-stat/1.0/en",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

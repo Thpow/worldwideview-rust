@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public-gs.geoscience.nsw.gov.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=mining-and-exploration%3Atitles_ancillary_mining_areas&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Ancillary Mining Areas (AMAs) are designated land zones used for infrastructure that supports mining operations\u2014such as roads, dams, stockpiles, buildings, and water\u2011management systems\u2014without being part of the extraction site. They require specific approvals under mining legislation to ensure environmental compliance, rehabilitation, and appropriate land\u2011use management. ",
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.a2bc15a2a3",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "NSW Ancillary Mining Areas",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "nsw-ancillary-mining-areas",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://public-gs.geoscience.nsw.gov.au/geoserver/ows?service=WFS&acceptversions=2.0.0&request=GetCapabilities",
+    "license": "Internal use only",
+    "modified": "2026-10-01T02:29:14.299657",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "4715fdf3-77ba-4da5-93b8-8fe27abe3442",
+    "resourceName": "NSW Ancillary Mining Areas",
+    "resourceUrl": "https://public-gs.geoscience.nsw.gov.au/geoserver/ows?service=WFS&acceptversions=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

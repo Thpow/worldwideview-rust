@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.london.gov.uk/download/2w184/e7cab585-b760-4dfd-8de4-cdff81174594/annual-objectives-by-site-and-species.csv"
+  },
+  "description": " Data for London air quality monitoring sites showing whether annual monitoring objectives were met for different species of pollutant. Data for 2016 includes the first two months of the year only so this is an indicative outlook. This data was accessed using the London Air API . For some species, all monitoring sites taking measurements have met the monitoring objectives over the last decade. Note that the total number of sites measuring a given species changes from year to year. Here all sites are grouped together regardless of their type (e.g. roadside, suburban, industrial) or geographic location. For other species, 60-100% of the monitoring sites taking measurements have met annual objectives over the last decade. All reportable sites are now compliant with the PM10 objective. The per",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.uk.e4f177b158",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Air quality summary statistics \u2014 annual-objectives-by-site-and-species",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "air-quality-summary-statistics1",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.london.gov.uk/dataset/air-quality-summary-statistics-2w184",
+    "license": "see upstream terms",
+    "modified": "2026-09-25T11:37:25.842750",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "59b16f83-ee33-4dbd-bde6-12ebfdea5d03",
+    "resourceName": "annual-objectives-by-site-and-species",
+    "resourceUrl": "https://data.london.gov.uk/download/2w184/e7cab585-b760-4dfd-8de4-cdff81174594/annual-objectives-by-site-and-species.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

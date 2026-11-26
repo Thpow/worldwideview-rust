@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalogue.data.gov.bc.ca/api/3/action/datastore_search?resource_id=b930d0c7-31e5-4816-a06d-3ea23dbc7635&limit=5000"
+  },
+  "description": "This dataset provides the names, addresses, geographic locations, affiliated institutions, and areas of research specialization for many research centres affiliated with public post-secondary institutions and research hospitals in British Columbia. _This dataset is intended to provide a robust set of examples of the research centres in BC it is not to be considered exhaustive or complete_. ",
+  "format": "declarative",
+  "id": "ckan-open.britishcolumbia.3adf2b5b24",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "BC Research Centres \u2014 econ whse research centres bc",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bc-research-centres",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/7859ae46-2aa1-47ee-a05b-7d0daa472678/resource/b930d0c7-31e5-4816-a06d-3ea23dbc7635/download/econ_whse_research_centres_bc.csv",
+    "license": "Access Only",
+    "modified": "2019-08-23T02:59:04.365000",
+    "packageVersion": 1,
+    "portal": "british-columbia",
+    "resourceId": "b930d0c7-31e5-4816-a06d-3ea23dbc7635",
+    "resourceName": "econ_whse_research_centres_bc",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/7859ae46-2aa1-47ee-a05b-7d0daa472678/resource/b930d0c7-31e5-4816-a06d-3ea23dbc7635/download/econ_whse_research_centres_bc.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

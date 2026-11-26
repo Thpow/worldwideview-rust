@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://coms.api.gov.bc.ca/api/v1/object/e4e1829d-c1a1-4932-b275-de6e423a6d71"
+  },
+  "description": "Environmental monitoring locations from the [Environmental Monitoring Data System (EnMoDS)](https://www2.gov.bc.ca/gov/content?id=BDE7F9F4BC4546629582CEBC4ABC8101). These point location records show where discrete environmental monitoring may have taken place. Locations are generally in naturalized settings such as rivers and lakes, but also include anthropogenic features like wells and industrial facilities including waste discharges. Key attribute fields for filtering include, location ID, location type, location group, observation count, and most recent field visit date. Observational results for each location can be accessed from [EnMoDS Web Reporting](https://enmodswr.nrs.gov.bc.ca/) or from [EnMoDS Results Data Records](https://catalogue.data.gov.bc.ca/dataset/83a585fe-effb-48bd-8a03",
+  "fieldMapping": {
+    "id": "ID",
+    "label": "NAME",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.britishcolumbia.aac4e0cba7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Environmental Monitoring Data System (EnMoDS) Spatial Sampling Locations \u2014 EnMoDS Sampling",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "environmental-monitoring-data-system-enmods-spatial-sampling-locations",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://coms.api.gov.bc.ca/api/v1/object/e4e1829d-c1a1-4932-b275-de6e423a6d71",
+    "license": "Open Government Licence - British Columbia",
+    "modified": "2026-03-03T19:39:45.775172",
+    "packageVersion": 1,
+    "portal": "british-columbia",
+    "resourceId": "e9b3198c-ad83-446e-af5f-3ebac43ab7be",
+    "resourceName": "EnMoDS Sampling Locations (.csv)",
+    "resourceUrl": "https://coms.api.gov.bc.ca/api/v1/object/e4e1829d-c1a1-4932-b275-de6e423a6d71",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

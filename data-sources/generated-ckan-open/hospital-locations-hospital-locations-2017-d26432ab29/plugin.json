@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://datamillnorth.org/download/2w3z4/e7037f3c-b086-436b-8128-0a6efbffa6a4/LTH%20Addresses.csv"
+  },
+  "description": " Dataset listing location information and contact details for hospitals in The Leeds Teaching Hospitals NHS Trust. ",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.uk.d26432ab29",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Hospital locations \u2014 Hospital locations 2017",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "hospital-locations",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://datamillnorth.org/dataset/hospital-locations-2w3z4",
+    "license": "see upstream terms",
+    "modified": "2026-09-25T12:05:12.929136",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "81383a01-44b9-4eec-b907-36a327c63847",
+    "resourceName": "Hospital locations 2017",
+    "resourceUrl": "https://datamillnorth.org/download/2w3z4/e7037f3c-b086-436b-8128-0a6efbffa6a4/LTH%20Addresses.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

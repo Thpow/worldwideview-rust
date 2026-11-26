@@ -1,4 +1,4 @@
-# NSW Rest Areas — NSW Rest Areas - CSV Format
+# NSW Rest Areas — NSW Rest Areas - CSV Format (australia)
 
 WorldWideView data-source package generated from a CKAN open-data resource.
 

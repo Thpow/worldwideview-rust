@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.africa/dataset/9cef5972-8278-4669-962a-3d92f959d243/resource/9fd13a70-c726-4540-8293-4e66da1f51c6/download/africa_data_complete.csv"
+  },
+  "description": "",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.openafrica.8008046c42",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Africa Climate Data \u2014 Air quality - Aerosol Optical Depth",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "africa-climate-data",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://open.africa/dataset/9cef5972-8278-4669-962a-3d92f959d243/resource/9fd13a70-c726-4540-8293-4e66da1f51c6/download/africa_data_complete.csv",
+    "license": "",
+    "modified": "2024-08-07T07:14:29.058556",
+    "packageVersion": 1,
+    "portal": "openafrica",
+    "resourceId": "9fd13a70-c726-4540-8293-4e66da1f51c6",
+    "resourceName": "Air quality - Aerosol Optical Depth",
+    "resourceUrl": "https://open.africa/dataset/9cef5972-8278-4669-962a-3d92f959d243/resource/9fd13a70-c726-4540-8293-4e66da1f51c6/download/africa_data_complete.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://datacatalogfiles.worldbank.org/ddh-published/0041079/1/DR0051232/existingpowerplant_0.geojson"
+  },
+  "description": "Data collected and prepared for a project of the World Bank Group Electricity Market Project in Romania. This data is based on a digitized PDF map, and so is intended as a schematic of rough locations of the power network. It is not suitable for applications requiring high accuracy. The PDF map can be viewed on the last page of report attached. To learn more, please visit http://projects.worldbank.org/P081406/electricity-market-project?lang=en ",
+  "format": "declarative",
+  "id": "ckan-open.energydata.0695664723",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Romania - Power Plants \u2014 Existing Power Plants",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "romania-power-plants-2009",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://projects.worldbank.org/P081406/electricity-market-project?lang=en",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2020-01-21T16:32:00",
+    "packageVersion": 1,
+    "portal": "energydata",
+    "resourceId": "a77ae36a-e7e4-43ec-afed-f6b09acfab31",
+    "resourceName": "Existing Power Plants",
+    "resourceUrl": "https://datacatalogfiles.worldbank.org/ddh-published/0041079/1/DR0051232/existingpowerplant_0.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

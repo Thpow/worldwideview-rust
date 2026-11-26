@@ -1,4 +1,4 @@
-# Feature layer generated from Buffer (dlkocis)
+# generated from Buffer (dlkocis)
 
 WorldWideView Rust data-source package for `arcgis.e05e0dcb20ea.l0`.
 

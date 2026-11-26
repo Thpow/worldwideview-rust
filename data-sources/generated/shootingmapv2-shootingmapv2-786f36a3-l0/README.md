@@ -1,4 +1,4 @@
-# Shooting Map V2
+# Shooting Map
 
 WorldWideView Rust data-source package for `arcgis.786f36a3059d.l0`.
 

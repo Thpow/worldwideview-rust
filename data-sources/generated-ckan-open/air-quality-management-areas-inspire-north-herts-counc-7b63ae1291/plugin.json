@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://maps.north-herts.gov.uk/WFS/wfs.exe?service=WFS&version=2.0.0&request=GetFeature&typeNames=ns%3AAir_Quality_Management_Area&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Air Quality Management Areas - The Environment Agency is a regulator for the release of air pollutants into the atmosphere from large, complex industrial processes. This will soon include emissions from some large-scale agricultural activities, but air pollutant releases from many agricultural activities will continue to be unregulated. Major sources of air pollution, such as transport, are subject to various measures at the European, national and local level. Local authorities regulate air pollution from smaller industrial processes. The Agency works with local authorities, the Highways Agency and others to implement the UK government's air quality strategy in England as mandated in the Environment Act 1995. The Environment Agency has an Air Quality Modelling and Assessment Unit (AQMAU) t",
+  "format": "declarative",
+  "id": "ckan-open.uk.7b63ae1291",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Air Quality Management Areas \u2014 Inspire North Herts Council WFS Service",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "north-hertfordshire-district-council-air-quality-management-areas",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://maps.north-herts.gov.uk/WFS/wfs.exe?",
+    "license": "UK Open Government Licence (OGL)",
+    "modified": "2024-10-03T20:11:27.351892",
+    "packageVersion": 1,
+    "portal": "uk",
+    "resourceId": "0f2dacd2-d7b0-4a54-b632-f12df5f8a6b0",
+    "resourceName": "INSPIRE North Herts Council WFS Service",
+    "resourceUrl": "https://maps.north-herts.gov.uk/WFS/wfs.exe?",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

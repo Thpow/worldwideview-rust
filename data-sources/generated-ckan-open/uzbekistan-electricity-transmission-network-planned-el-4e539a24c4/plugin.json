@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://datacatalogfiles.worldbank.org/ddh-published/0041184/DR0051419/futuretransmissionlines_0.geojson"
+  },
+  "description": "Data collected and prepared for a project of the World Bank Group Modernization and Upgrade of Transmission Substations project in Uzbekistan. This data is based on a digitized PDF map, and so is intended as a schematic of rough locations of the power network. It is not suitable for applications requiring high accuracy. The PDF map can be viewed on the last page of report attached. To learn more, please visit http://projects.worldbank.org/P156584/?lang=en&tab=overview ",
+  "format": "declarative",
+  "id": "ckan-open.energydata.4e539a24c4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Uzbekistan - Electricity Transmission Network \u2014 Planned Electricity Transmission Network",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "uzbekistan-electricity-transmission-network",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://documents.worldbank.org/curated/en/635091480129220617/pdf/Uzbek-PAD-11042016.pdf",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2018-11-14T12:24:00",
+    "packageVersion": 1,
+    "portal": "energydata",
+    "resourceId": "3b1cc2b7-af3e-43ba-bda3-cc20a9d0d44c",
+    "resourceName": "Planned Electricity Transmission Network",
+    "resourceUrl": "https://datacatalogfiles.worldbank.org/ddh-published/0041184/DR0051419/futuretransmissionlines_0.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

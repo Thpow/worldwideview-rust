@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://erddap.marine.ie/erddap/tabledap/IWaveBNetwork.csv?longitude%2Clatitude%2Ctime%2Cstation_id%2Cinstrument%2CPeakPeriod%2CPeakDirection%2CUpcrossPeriod%2CSignificantWaveHeight%2CSeaTemperature%2CHmax%2CTHmax%2CMeanCurDirTo%2CMeanCurSpeed%2CSignificantWaveHeight_qc%2CPeakPeriod_qc%2CPeakDirection_qc%2CUpcrossPeriod_qc%2CSeaTemperature_qc%2CHmax_qc%2CTHmax_qc%2CMeanCurDirTo_qc%2CMeanCurSpeed_qc&station_id=%22Brandon%20Bay%22"
+  },
+  "description": "The wave buoy at Brandon Bay, Co. Kerry (Lat:52.282333 Long:-10.094833) provided by Sustainable Energy Authority of Ireland was first deployed December 2020. The buoy measures wave height, wave direction, wave period, surface currents, and water temperature as well as storm impact. The wave buoy is part of a coastal erosion monitoring project with NUI Galway that involves a shore line monitoring system capturing images of the beach every 10 minutes. The Brandon Bay Waverider project is supported by the Marine Institute, NUI Galway and MaREI, the SFI Research Centre for Energy, Climate and Marine research and the Sustainable Energy Authority of Ireland. Parameters collected include: Station (ID), significant wave height (M), Average period (s), Direction of waves (\u00b0), sea surface temp (\u00b0C),",
+  "fieldMapping": {
+    "id": "station_id",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "timestamp": "time"
+  },
+  "format": "declarative",
+  "id": "ckan-open.ireland.91815bfc01",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Wave Buoy Brandon Bay, Co. Kerry 2020 - Present \u2014 CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "wave-buoy-brandon-bay-co-kerry-2020-present",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://erddap.marine.ie/erddap/tabledap/IWaveBNetwork.csv?longitude%2Clatitude%2Ctime%2Cstation_id%2Cinstrument%2CPeakPeriod%2CPeakDirection%2CUpcrossPeriod%2CSignificantWaveHeight%2CSeaTemperature%2CHmax%2CTHmax%2CMeanCurDirTo%2CMeanCurSpeed%2CSignificantWaveHeight_qc%2CPeakPeriod_qc%2CPeakDirection_qc%2CUpcrossPeriod_qc%2CSeaTemperature_qc%2CHmax_qc%2CTHmax_qc%2CMeanCurDirTo_qc%2CMeanCurSpeed_qc&station_id=%22Brandon%20Bay%22",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T12:02:30.058079",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "ade54e06-3bf1-464f-b41e-b352a555ea17",
+    "resourceName": "CSV",
+    "resourceUrl": "https://erddap.marine.ie/erddap/tabledap/IWaveBNetwork.csv?longitude%2Clatitude%2Ctime%2Cstation_id%2Cinstrument%2CPeakPeriod%2CPeakDirection%2CUpcrossPeriod%2CSignificantWaveHeight%2CSeaTemperature%2CHmax%2CTHmax%2CMeanCurDirTo%2CMeanCurSpeed%2CSignificantWaveHeight_qc%2CPeakPeriod_qc%2CPeakDirection_qc%2CUpcrossPeriod_qc%2CSeaTemperature_qc%2CHmax_qc%2CTHmax_qc%2CMeanCurDirTo_qc%2CMeanCurSpeed_qc&station_id=%22Brandon%20Bay%22",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

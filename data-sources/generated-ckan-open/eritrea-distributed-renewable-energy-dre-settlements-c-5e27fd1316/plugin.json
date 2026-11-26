@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://energydata.info/api/3/action/datastore_search?resource_id=e533b681-6655-4aa0-b3c8-2e30393ac16f&limit=5000"
+  },
+  "description": "[The Distrubuted Renewable Energy (DRE) Atlas](https://dre.energydata.info) is an open-access, publicly accessible, web-based, and interactive platform providing detailed information on settlements across 58 countries. This platform enables users to easily navigate and obtain essential information about potential mini-grid sites, facilitating informed investment decisions. Its analytics capabilities allow decision-makers to identify key market indicators for investment planning.",
+  "format": "declarative",
+  "id": "ckan-open.energydata.5e27fd1316",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Eritrea - Distributed Renewable Energy (DRE) \u2014 Settlements (CSV)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "eritrea-distributed-renewable-energy-dre",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://map.vida.place/public/workspace/20c7b74f-2403-43da-ba57-4ceac5b430f4",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2025-06-12T12:25:42.862573",
+    "packageVersion": 1,
+    "portal": "energydata",
+    "resourceId": "e533b681-6655-4aa0-b3c8-2e30393ac16f",
+    "resourceName": "Settlements (CSV)",
+    "resourceUrl": "https://energydata.info/dataset/636fcb23-49c4-4026-9fe0-decf4bd488e7/resource/e533b681-6655-4aa0-b3c8-2e30393ac16f/download/eritrea_dre_atlas_settlements.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

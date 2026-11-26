@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geofiles.be.ch/geoportal/pub/stac/de/GEWRAG/collection.json?.language=de-CH"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.switzerland.872a3a1d9f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Bases pour l'espace r\u00e9serv\u00e9 aux eaux \u2014 STAC-Collection - Gewrag",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "gewasserraum-grundlagen",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geofiles.be.ch/geoportal/pub/stac/de/GEWRAG/collection.json?.language=de-CH",
+    "license": "see upstream terms",
+    "modified": "2026-06-23T01:19:15.871024",
+    "packageVersion": 1,
+    "portal": "switzerland",
+    "resourceId": "0a018337-07eb-4033-8398-3528cc45a427",
+    "resourceName": "STAC-Collection - GEWRAG",
+    "resourceUrl": "https://geofiles.be.ch/geoportal/pub/stac/de/GEWRAG/collection.json?.language=de-CH",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,4 +1,4 @@
-# NSW Rural Fire Service Current Incidents Feed — Current Incidents Feed (GeoJSON)
+# NSW Rural Fire Service Current Incidents Feed — Current Incidents Feed (GeoJSON) (australia)
 
 WorldWideView data-source package generated from a CKAN open-data resource.
 

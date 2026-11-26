@@ -180,6 +180,8 @@ struct FrontendState {
     imported_layers: Vec<ImportedLayer>,
     geojson_preview: Option<NormalizeResult>,
     geojson_error: Option<String>,
+    layer_search_query: String,
+    source_catalog_search_query: String,
 }
 
 impl FrontendState {
@@ -2151,7 +2153,18 @@ fn render_ui(state: &FrontendState) {
             ids.push(id.clone())
         }
     }
+    let query = state.layer_search_query.trim().to_lowercase();
     for id in ids {
+        if !query.is_empty() {
+            let name = state
+                .layer_names
+                .get(&id)
+                .map(String::as_str)
+                .unwrap_or(&id);
+            if !name.to_lowercase().contains(&query) && !id.to_lowercase().contains(&query) {
+                continue;
+            }
+        }
         let Ok(section) = document().create_element("section") else {
             continue;
         };
@@ -4084,6 +4097,41 @@ fn wire_geojson_import(state: &Rc<RefCell<FrontendState>>) {
     }
 }
 
+fn wire_layer_search(state: &Rc<RefCell<FrontendState>>) {
+    for (id, source_catalog) in [("layerSearch", false), ("sourceCatalogSearch", true)] {
+        let Some(input) = document()
+            .get_element_by_id(id)
+            .and_then(|element| element.dyn_into::<web_sys::HtmlInputElement>().ok())
+        else {
+            continue;
+        };
+        let input_state = state.clone();
+        let oninput = Closure::<dyn FnMut()>::new(move || {
+            let Some(input) = document()
+                .get_element_by_id(id)
+                .and_then(|element| element.dyn_into::<web_sys::HtmlInputElement>().ok())
+            else {
+                return;
+            };
+            {
+                let mut borrowed = input_state.borrow_mut();
+                if source_catalog {
+                    borrowed.source_catalog_search_query = input.value();
+                } else {
+                    borrowed.layer_search_query = input.value();
+                }
+            }
+            if source_catalog {
+                render_source_catalog(&input_state.borrow());
+            } else {
+                sync(&input_state);
+            }
+        });
+        input.set_oninput(Some(oninput.as_ref().unchecked_ref()));
+        oninput.forget();
+    }
+}
+
 fn favorite_key(entity: &GeoEntity) -> (String, String) {
     (entity.id.clone(), entity.plugin_id.clone())
 }
@@ -4288,10 +4336,22 @@ fn render_source_catalog(state: &FrontendState) {
         return;
     };
     let mut html = String::from("<option value=\"\">Activate a data source…</option>");
+    let query = state.source_catalog_search_query.trim().to_lowercase();
+    let mut shown = 0usize;
     for id in &state.inactive_source_ids {
         let Some(manifest) = state.catalog_manifests.get(id) else {
             continue;
         };
+        if !query.is_empty()
+            && !manifest.name.to_lowercase().contains(&query)
+            && !id.to_lowercase().contains(&query)
+        {
+            continue;
+        }
+        if shown >= 200 {
+            continue;
+        }
+        shown += 1;
         html.push_str(&format!(
             "<option value=\"{}\">{}</option>",
             escape_html(id),
@@ -5022,6 +5082,7 @@ pub fn start() {
     wire_imagery_panel(&state);
     wire_favorites(&state);
     wire_geojson_import(&state);
+    wire_layer_search(&state);
     render_geojson_import(&state.borrow());
     let favorites_state = state.clone();
     spawn_local(async move { refresh_favorites(favorites_state).await });

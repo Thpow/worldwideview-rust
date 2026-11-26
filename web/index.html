@@ -43,7 +43,7 @@
             <p class="eyebrow">Live layers</p>
             <button id="refreshButton" type="button">Refresh</button>
           </div>
-          <div class="source-catalog"><select id="sourceCatalogSelect" aria-label="Inactive data sources"><option value="">Activate a data source…</option></select><button id="sourceActivateButton" type="button">Activate</button></div>
+          <input id="layerSearch" class="layer-search" type="search" placeholder="Search layers…" /><div class="source-catalog"><input id="sourceCatalogSearch" class="layer-search" type="search" placeholder="Search inactive sources…" /><select id="sourceCatalogSelect" aria-label="Inactive data sources"><option value="">Activate a data source…</option></select><button id="sourceActivateButton" type="button">Activate</button></div>
           <div id="layerList" class="layer-list"></div>
           <section class="filter-area" aria-label="Dynamic data filters">
             <p class="eyebrow">Data filters</p>
@@ -154,7 +154,7 @@
       </footer>
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
-    <script src="/cesium-bridge.js?v=0.70.0"></script>
-    <script type="module" src="/app.js?v=0.70.0"></script>
+    <script src="/cesium-bridge.js?v=0.71.0"></script>
+    <script type="module" src="/app.js?v=0.71.0"></script>
   </body>
 </html>

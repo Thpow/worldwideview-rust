@@ -6,7 +6,7 @@
 
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::BTreeMap;
 use std::rc::Rc;
 use wasm_bindgen::prelude::*;
@@ -768,6 +768,157 @@ fn wire_theme(state: &Rc<RefCell<FrontendState>>) {
     });
     select.set_onchange(Some(onchange.as_ref().unchecked_ref()));
     onchange.forget();
+}
+
+fn render_bottom_panel(state: &FrontendState) {
+    let active = state.store.active_bottom_panel.as_deref();
+    if let Some(dock) = document().get_element_by_id("bottomPanelDock") {
+        dock.class_list()
+            .toggle_with_force("floating-pills", active.is_none())
+            .ok();
+    }
+    if let Some(button) = document().get_element_by_id("timelineDockButton") {
+        button
+            .class_list()
+            .toggle_with_force("active", active == Some("timeline"))
+            .ok();
+    }
+    if let Some(panel) = document()
+        .get_element_by_id("bottomPanel")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        panel
+            .class_list()
+            .toggle_with_force("open", active.is_some())
+            .ok();
+        panel
+            .class_list()
+            .toggle_with_force("closed", active.is_none())
+            .ok();
+        panel
+            .style()
+            .set_property(
+                "height",
+                &if active.is_some() {
+                    format!("{}px", state.store.bottom_panel_height)
+                } else {
+                    "0px".into()
+                },
+            )
+            .ok();
+    }
+    if let Some(root) = document()
+        .document_element()
+        .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let panel_bottom_offset = 16.0;
+        let value = if active.is_some() && state.store.bottom_panel_height <= 400 {
+            panel_bottom_offset + 16.0 + f64::from(state.store.bottom_panel_height)
+        } else {
+            panel_bottom_offset
+        };
+        root.style()
+            .set_property("--sidebar-bottom", &format!("{value}px"))
+            .ok();
+    }
+}
+
+fn wire_bottom_panel(state: &Rc<RefCell<FrontendState>>) {
+    if let Some(button) = document()
+        .get_element_by_id("timelineDockButton")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let click_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            let mut borrowed = click_state.borrow_mut();
+            let next = if borrowed.store.active_bottom_panel.as_deref() == Some("timeline") {
+                None
+            } else {
+                Some("timeline".to_owned())
+            };
+            borrowed.store.set_active_bottom_panel(next);
+            render_bottom_panel(&borrowed);
+        });
+        button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+    if let Some(button) = document()
+        .get_element_by_id("bottomPanelClose")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let click_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            click_state.borrow_mut().store.set_active_bottom_panel(None);
+            render_bottom_panel(&click_state.borrow());
+        });
+        button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+    if let Some(handle) = document()
+        .get_element_by_id("bottomPanelResizeHandle")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let dragging = Rc::new(Cell::new(false));
+        let down_dragging = dragging.clone();
+        let down_handle = handle.clone();
+        let ondown = Closure::<dyn FnMut(web_sys::PointerEvent)>::new(
+            move |event: web_sys::PointerEvent| {
+                event.prevent_default();
+                down_handle.set_pointer_capture(event.pointer_id()).ok();
+                down_dragging.set(true);
+                if let Some(body) = document().body() {
+                    body.class_list().add_1("is-dragging-bottom-panel").ok();
+                }
+            },
+        );
+        handle.set_onpointerdown(Some(ondown.as_ref().unchecked_ref()));
+        ondown.forget();
+
+        let move_state = state.clone();
+        let move_dragging = dragging.clone();
+        let onmove = Closure::<dyn FnMut(web_sys::PointerEvent)>::new(
+            move |event: web_sys::PointerEvent| {
+                if !move_dragging.get() {
+                    return;
+                }
+                let Some(window) = web_sys::window() else {
+                    return;
+                };
+                let Some(inner_height) = window
+                    .inner_height()
+                    .ok()
+                    .and_then(|height| height.as_f64())
+                else {
+                    return;
+                };
+                let new_height = inner_height - f64::from(event.client_y());
+                let clamped = new_height.clamp(120.0, inner_height - 100.0).round() as u32;
+                move_state
+                    .borrow_mut()
+                    .store
+                    .set_bottom_panel_height(clamped);
+                render_bottom_panel(&move_state.borrow());
+            },
+        );
+        handle.set_onpointermove(Some(onmove.as_ref().unchecked_ref()));
+        onmove.forget();
+
+        let up_handle = handle.clone();
+        let up_dragging = dragging.clone();
+        let end_drag = Closure::<dyn FnMut(web_sys::PointerEvent)>::new(
+            move |event: web_sys::PointerEvent| {
+                up_handle.release_pointer_capture(event.pointer_id()).ok();
+                up_dragging.set(false);
+                if let Some(body) = document().body() {
+                    body.class_list().remove_1("is-dragging-bottom-panel").ok();
+                }
+            },
+        );
+        handle.set_onpointerup(Some(end_drag.as_ref().unchecked_ref()));
+        handle.set_onpointercancel(Some(end_drag.as_ref().unchecked_ref()));
+        end_drag.forget();
+    }
+    render_bottom_panel(&state.borrow());
 }
 
 fn wire_timeline(state: &Rc<RefCell<FrontendState>>) {
@@ -2266,6 +2417,7 @@ fn render_ui(state: &FrontendState) {
     render_hover_card(state);
     render_floating_streams(state);
     render_panel_toggles(state);
+    render_bottom_panel(state);
     if let Some(stack) = document().get_element_by_id("alertToastStack") {
         stack.set_inner_html("");
         for toast in &state.alert_toasts {
@@ -7654,6 +7806,7 @@ pub fn start() {
         }
         onclick.forget();
     }
+    wire_bottom_panel(&state);
     wire_timeline(&state);
     render_timeline(&state.borrow());
     schedule_timeline_tick(state.clone());

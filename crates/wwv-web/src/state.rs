@@ -503,6 +503,14 @@ impl AppStore {
         self.filters.clear();
     }
 
+    pub fn set_active_bottom_panel(&mut self, panel: Option<String>) {
+        self.active_bottom_panel = panel;
+    }
+
+    pub fn set_bottom_panel_height(&mut self, height: u32) {
+        self.bottom_panel_height = height;
+    }
+
     pub fn set_entities(&mut self, plugin_id: &str, entities: Vec<GeoEntity>) {
         if self
             .selected_entity

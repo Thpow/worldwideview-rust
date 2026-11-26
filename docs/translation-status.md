@@ -16,6 +16,7 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - Camera adapter registry with caching plus Caltrans, GDOT, TfL, 511NY, WSDOT, NCDOT, and OSM surveillance adapters.
 - Stateless JSON-RPC MCP foundation with initialize/ping/tools-list/resources and server-side entity query tools.
 - Initial maximum-Rust browser shell: entity state, websocket reconciliation, layer counts/status UI, rendering decisions, and Cesium entity update orchestration now run in Rust/WASM; JavaScript is limited to Cesium viewer construction and primitive interop.
+- Bottom panel manager now follows the upstream dock/shell/resize contract for the Timeline panel, including floating pill state, 120 px minimum height, viewport-bounded resizing, close behavior, and sidebar bottom offset.
 - Marketplace redirects now use the upstream HTTP 302 contract rather than axum’s default 303 responses.
 - Floating image and MJPEG-style streams now refresh with the upstream ten-second cache-busting cadence.
 - Floating stream content now follows upstream stream utility decisions more closely: tagged URL cleanup, HLS detection, known-platform iframe promotion, YouTube embed conversion, opaque-origin sandboxing for proxied iframe HTML, and camera proxying for image/video sources.

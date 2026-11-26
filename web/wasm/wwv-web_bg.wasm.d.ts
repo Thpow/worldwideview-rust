@@ -3,7 +3,7 @@
 export const memory: WebAssembly.Memory;
 export const selectEntity: (a: number, b: number) => void;
 export const start: () => void;
-export const __wasm_bindgen_func_elem_820: (a: number, b: number, c: number, d: any) => void;
+export const __wasm_bindgen_func_elem_821: (a: number, b: number, c: number, d: any) => void;
 export const __wasm_bindgen_func_elem_179: (a: number, b: number, c: any) => void;
 export const __wasm_bindgen_func_elem_179_4: (a: number, b: number, c: any) => void;
 export const __wasm_bindgen_func_elem_182: (a: number, b: number) => void;

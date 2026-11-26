@@ -4,6 +4,7 @@
 //! the same combined state as `AppStore` and the same mutators as methods.
 
 use chrono::{DateTime, Duration, Utc};
+use serde::Serialize;
 use serde_json::{Map, Value};
 use std::collections::BTreeMap;
 use wwv_core::GeoEntity;
@@ -44,7 +45,7 @@ pub fn time_range_for(window: TimeWindow, now: DateTime<Utc>) -> TimeRange {
     }
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct LayerState {
     pub enabled: bool,
     pub entity_count: usize,

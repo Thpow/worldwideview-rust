@@ -1571,6 +1571,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
 
 [[package]]
+name = "unicode-normalization"
+version = "0.1.26"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "75cd3fb03d5288b3ba9a1ee103ac7e9cbb59f0b03d64f8ddfcc04dd42758a85d"
+dependencies = [
+ "tinyvec",
+]
+
+[[package]]
 name = "untrusted"
 version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1902,7 +1911,7 @@ checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 
 [[package]]
 name = "wwv-cli"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "clap",
  "serde_json",
@@ -1913,7 +1922,7 @@ dependencies = [
 
 [[package]]
 name = "wwv-core"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "chrono",
  "serde",
@@ -1926,7 +1935,7 @@ dependencies = [
 
 [[package]]
 name = "wwv-ingest"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -1941,8 +1950,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "wwv-plugin-geojson"
+version = "0.6.0"
+dependencies = [
+ "chrono",
+ "serde",
+ "serde_json",
+ "unicode-normalization",
+ "wwv-core",
+ "wwv-plugin-sdk",
+]
+
+[[package]]
 name = "wwv-plugin-sdk"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -1956,7 +1977,7 @@ dependencies = [
 
 [[package]]
 name = "wwv-server"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "axum",
  "chrono",

@@ -5,6 +5,7 @@ members = [
     "crates/wwv-ingest",
     "crates/wwv-server",
     "crates/wwv-cli",
+    "crates/wwv-plugin-geojson",
 ]
 resolver = "2"
 
@@ -30,6 +31,7 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 url = "2"
 urlencoding = "2"
+unicode-normalization = "0.1"
 uuid = { version = "1", features = ["serde", "v4"] }
 
 [profile.release]

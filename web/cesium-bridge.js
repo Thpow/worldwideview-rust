@@ -34,6 +34,38 @@ const loadingModels = new Set();
 const MAX_MODELS = 30;
 const MODEL_DISTANCE_M = 80000;
 let modelLodFrameCount = 0;
+const entityChunkProcessor = {
+  currentRunId: 0,
+  cancel() { this.currentRunId += 1; },
+  processChunked(items, chunkSize, processFn) {
+    this.currentRunId += 1;
+    const runId = this.currentRunId;
+    return new Promise((resolve, reject) => {
+      if (!items || items.length === 0) {
+        resolve(true);
+        return;
+      }
+      let index = 0;
+      const processNextChunk = () => {
+        if (runId !== this.currentRunId) {
+          resolve(false);
+          return;
+        }
+        try {
+          const chunk = items.slice(index, index + chunkSize);
+          if (chunk.length) processFn(chunk);
+          index += chunkSize;
+        } catch (error) {
+          reject(error);
+          return;
+        }
+        if (index < items.length) window.requestAnimationFrame(processNextChunk);
+        else resolve(true);
+      };
+      window.requestAnimationFrame(processNextChunk);
+    });
+  },
+};
 
 function cachedColor(css, fallback = Cesium.Color.CYAN) {
   if (!css) return fallback;
@@ -1036,21 +1068,31 @@ window.WwvCesiumBridge = {
   },
   syncEntities(rows) {
     if (!viewer || !Array.isArray(rows)) return;
-    const current = new Set();
-    for (const row of rows) {
-      const key = row.key || keyFor(row.entity);
-      current.add(key);
-      upsertPrimitive(row);
+    const finishSync = (current) => {
+      for (const key of Array.from(rendered.keys())) {
+        if (!current.has(key)) removePrimitive(key);
+      }
+      rebuildStacks(true);
+      tickStackAnimation();
+      viewer.scene.requestRender();
+    };
+    const current = new Set(rows.map((row) => row.key || keyFor(row.entity)));
+    if (rows.length <= 500) {
+      entityChunkProcessor.cancel();
+      for (const row of rows) upsertPrimitive(row);
+      finishSync(current);
+      return;
     }
-    for (const key of Array.from(rendered.keys())) {
-      if (!current.has(key)) removePrimitive(key);
-    }
-    rebuildStacks(true);
-    tickStackAnimation();
-    viewer.scene.requestRender();
+    entityChunkProcessor.processChunked(rows, 500, (chunk) => {
+      for (const row of chunk) upsertPrimitive(row);
+      viewer.scene.requestRender();
+    }).then((completed) => {
+      if (completed && viewer && !viewer.isDestroyed()) finishSync(current);
+    }).catch((error) => console.warn("[entity-rendering] chunked sync failed", error));
   },
   upsertEntity(row) {
     if (!viewer) return;
+    entityChunkProcessor.cancel();
     upsertPrimitive(row);
     viewer.scene.requestRender();
   },

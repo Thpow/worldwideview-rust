@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/SNSA36/JSON-stat/1.0/en"
+  },
+  "description": "Recorded Crime - Glencar",
+  "format": "declarative",
+  "id": "europa.51c20c7aef",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "europa-open-data",
+    "europa-json"
+  ],
+  "name": "SNSA36 - Recorded Crime - Glencar",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-ie",
+    "country": "ie",
+    "datasetId": "6a850ebe-a4af-40c8-b034-1dc75298fff2~~1",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/SNSA36/JSON-stat/2.0/en",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2025-11-17T01:14:50",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "fba17e00-371a-4f28-9bb2-0d8174759f47",
+    "resourceName": "Recorded Crime - Glencar",
+    "resourceUrl": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/SNSA36/JSON-stat/1.0/en",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

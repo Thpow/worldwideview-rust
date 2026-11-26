@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://environment.data.gov.uk/spatialdata/risk-assessment-of-seabird-by-catch-in-uk-waters/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dataset-db447840-e7ed-40d7-8cc9-e0c4f1ea6857%3Asummer_riskmap_benthic&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "These data layers support the project Risk assessment of seabird bycatch in UK waters1, project MB0126, compiled by WWT Consulting. This dataset contains shapefile layers for: location of waterbird Special Protection Areas, seabird foraging ranges, survey effort, seabird predicted densities, and associated Confidence Values from modelling, fishing effort, bycatch vulnerability and bycatch risk. This is just a summary of layers present - please see full report (page 27) for fuller explanation and citation of data layers. The following layers are included in groups: \u2756 Display Layers \u27a2 UK Coastline polygon \u27a2 Marine waterbird Special Protection Areas \u27a2 Foraging ranges (Mean-maximum and Maximum) \u27a2 The 3km x 3km prediction grid used for modelling \u2756 Survey Effort \u27a2 Survey effort for the English w",
+  "format": "declarative",
+  "id": "europa.8570f13ff4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "ArcGIS layers accompanying report Risk assessment of seabird bycatch in UK waters - MB0126",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-uk",
+    "country": "gb",
+    "datasetId": "arcgis-layers-accompanying-report-risk-assessment-of-seabird-bycatch-in-uk-waters-mb0126",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/arcgis-layers-accompanying-report-risk-assessment-of-seabird-bycatch-in-uk-waters-mb0126",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "adab2f46-105c-4f94-be21-a64c36ae112c",
+    "resourceName": "Risk Assessment Of Seabird By Catch In UK Waters - WFS",
+    "resourceUrl": "https://environment.data.gov.uk/spatialdata/risk-assessment-of-seabird-by-catch-in-uk-waters/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

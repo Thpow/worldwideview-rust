@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/ACA03/JSON-stat/1.0/en"
+  },
+  "description": "Value for Output, Input and Income in Agriculture",
+  "format": "declarative",
+  "id": "europa.02cece8a2f",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "europa-open-data",
+    "europa-json"
+  ],
+  "name": "ACA03 - Value for Output, Input and Income in Agriculture",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-ie",
+    "country": "ie",
+    "datasetId": "f6af255f-ff2d-4519-99c3-cb1142ceb333",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/ACA03/JSON-stat/2.0/en",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2026-11-26T01:18:21",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "8b060519-0e34-4457-9a08-7390e735fbbc",
+    "resourceName": "Value for Output, Input and Income in Agriculture",
+    "resourceUrl": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/ACA03/JSON-stat/1.0/en",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

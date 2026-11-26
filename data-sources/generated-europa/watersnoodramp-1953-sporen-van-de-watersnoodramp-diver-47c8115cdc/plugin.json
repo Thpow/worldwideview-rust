@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geodata.zuid-holland.nl/geoserver/cultuur/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=cultuur%3AWATERSNOODRAMP_1953_GO_HERDENKINGEN_LIJN&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "In 2015 heeft de erfgoedlijn GO aan Tauw opdracht gegeven om van de relicten, herdenkingstekens, geschenkwoningen en andere objecten et cetera een GIS kaart te maken \u2018Sporen van de watersnoodramp\u2019. Deze kaart is ontsloten - en in te zien door het publiek \u2013 op de website erfgoedlijnen van Erfgoedhuis: https://www.geschiedenisvanzuidholland.nl/verhalen/sporen-van-de-watersnoodramp Op dezelfde pagina is meer info beschikbaar over de ramp op het eiland.",
+  "format": "declarative",
+  "id": "europa.47c8115cdc",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Watersnoodramp 1953 \u2014 Watersnoo",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dataportaal-van-de-nederlandse-overheid",
+    "country": "nl",
+    "datasetId": "83649-watersnoodramp-1953-sporen-van-de-watersnoodramp-diverse-herdenkings-en-herinneringsroutes",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/83649-watersnoodramp-1953-sporen-van-de-watersnoodramp-diverse-herdenkings-en-herinneringsroutes",
+    "license": "http://creativecommons.org/publicdomain/mark/1.0/deed.nl",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "b9829ce7-6171-4170-862e-8525f6b059b5",
+    "resourceName": "Watersnoodramp 1953: Sporen van de watersnoodramp - diverse herdenkings- en herinneringsroutes en deltawerken",
+    "resourceUrl": "https://geodata.zuid-holland.nl/geoserver/cultuur/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

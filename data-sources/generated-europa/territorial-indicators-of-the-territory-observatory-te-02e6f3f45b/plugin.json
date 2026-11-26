@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://analisi.transparenciacatalunya.cat/api/v3/views/8aaj-ypcb/query.geojson?accessType=DOWNLOAD"
+  },
+  "description": "Conjunt d'indicadors agrupats en diversos eixos tem\u00e0tics que fan refer\u00e8ncia al territori (dades b\u00e0siques territorials, assentaments urbans, espais oberts, vectors ambientals i planejament urban\u00edstic) i representats a nivell municipal. Tot i que l'actualitzaci\u00f3 \u00e9s anual, es pot donar el cas que algun indicador no es trobi informat. Ja podria ser per manca de dades o pel fet de que es tracti d'un indicador biennal. En aquests casos es deixa en blanc. Es disposa de les dades a partir del 2023.",
+  "format": "declarative",
+  "id": "europa.02e6f3f45b",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Territorial indicators of the Territory Observatory",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "datos-gob-es",
+    "country": "es",
+    "datasetId": "https-analisi-transparenciacatalunya-cat-api-views-8aaj-ypcb",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/https-analisi-transparenciacatalunya-cat-api-views-8aaj-ypcb",
+    "license": "https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/",
+    "modified": "2026-03-26T00:00:00+01:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "648aaecc-5143-4cf9-a78e-2ab625ab24b6",
+    "resourceName": "Territorial indicators of the Territory Observatory",
+    "resourceUrl": "https://analisi.transparenciacatalunya.cat/api/v3/views/8aaj-ypcb/query.geojson?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

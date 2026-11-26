@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.geoportal-beelitz.de/isk/beel_loeschwasser?service=WFS&version=2.0.0&request=GetFeature&typeNames=ms%3Affw_geraetehaeuser&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "The graphical representation of the locations of hydrants is used to optimise the central fire-fighting water supply within the municipality. In addition to the exact, spatial location, further factual information is kept.",
+  "format": "declarative",
+  "id": "europa.76eb070586",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Hydrants - City of Beelitz \u2014 Fire hydrants and equipment houses of the volunteer fire brigade",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "f30d1e63-8d1b-4220-a468-247edcb91547",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/f30d1e63-8d1b-4220-a468-247edcb91547",
+    "license": "http://dcat-ap.de/def/licenses/dl-by-de/2.0",
+    "modified": "2025-10-27T14:53:48",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "dcc57477-009f-4a35-b081-8a85a0e8d249",
+    "resourceName": "Fire hydrants and equipment houses of the volunteer fire brigade (WFS)",
+    "resourceUrl": "https://www.geoportal-beelitz.de/isk/beel_loeschwasser?REQUEST=GetCapabilities&SERVICE=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

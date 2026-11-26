@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/explore/v2.1/catalog/datasets/residences-de-tourisme-classees-en-ile-de-france/exports/geojson"
+  },
+  "description": "List of classified tourist residences including the public data mentioned in Article 5 of the Order of 4 June 2010 laying down the standards and procedure for classifying tourist residences. (Data of 23 June 2017)",
+  "format": "declarative",
+  "id": "europa.bfcfab945a",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Classified tourist residences in \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-data-iledefrance-fr-explore-dataset-residences-de-tourisme-classees-en-ile-de-france-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/residences-de-tourisme-classees-en-ile-de-france/",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2017-07-04T08:36:07",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "6ca14088-bbd6-4796-8d07-c0f66fc830f1",
+    "resourceName": "residences-de-tourisme-classees-en-ile-de-france.geojson",
+    "resourceUrl": "https://data.iledefrance.fr/api/explore/v2.1/catalog/datasets/residences-de-tourisme-classees-en-ile-de-france/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

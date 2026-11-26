@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoportale.regione.lazio.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode%3ANidi_tartarughe_marine&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "The dataset contains information on sea turtle nests (caretta caretta) along the Lazio coasts monitored by Tartalazio, a regional network for the recovery, rescue, custody and management of sea turtles in accordance with the MATTM guidelines, now MASE \u2013 Ministry of the Environment and Energy Safety.",
+  "format": "declarative",
+  "id": "europa.cead8c68e8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Sea turtle nests \u2014 Nidi turtles marine",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "rndt",
+    "country": "it",
+    "datasetId": "r_lazio-85e91a1a-459a-11ee-a9f8-0242",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/r_lazio-85e91a1a-459a-11ee-a9f8-0242",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "e549c893-e2dc-4bb1-9053-a1d8975769ba",
+    "resourceName": "geonode:Nidi_turtles_marine",
+    "resourceUrl": "https://geoportale.regione.lazio.it/geoserver/ows",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

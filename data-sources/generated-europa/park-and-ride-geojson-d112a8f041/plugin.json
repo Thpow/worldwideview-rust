@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open-data.dortmund.de/api/v2/catalog/datasets/park-and-ride/exports/geojson"
+  },
+  "description": " Places of Interest (XErleben) - Traffic - Park and Ride parking in Dortmund.",
+  "format": "declarative",
+  "id": "europa.d112a8f041",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Park and Ride \u2014 geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "park-and-ride-dortmund",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://open-data.dortmund.de/explore/dataset/park-and-ride/",
+    "license": "https://www.govdata.de/dl-de/zero-2-0",
+    "modified": "2026-11-12T02:01:45.108Z",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "18576e8f-425d-4f8b-87a1-15bbc54695a3",
+    "resourceName": "geojson",
+    "resourceUrl": "https://open-data.dortmund.de/api/v2/catalog/datasets/park-and-ride/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

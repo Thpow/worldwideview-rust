@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.geocloud.gov.sk/geoserver/du/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=du%3Aris_index_waterway_network&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "RIS index waterway network",
+  "format": "declarative",
+  "id": "europa.882ea4ac12",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "RIS index waterway network (europa)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-sk",
+    "country": "sk",
+    "datasetId": "https-rpi-gov-sk-api-opendata-150f7772-f586-4232-9d1c-99e9556fb6b7-json",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://rpi.gov.sk/metadata/150f7772-f586-4232-9d1c-99e9556fb6b7",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "db85740d-8c48-494b-8cc0-fac445e7f38b",
+    "resourceName": "RIS index waterway network",
+    "resourceUrl": "https://gis.geocloud.gov.sk/geoserver/du/wfs?request=GetCapabilities&service=WFS&version=2.0.0",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

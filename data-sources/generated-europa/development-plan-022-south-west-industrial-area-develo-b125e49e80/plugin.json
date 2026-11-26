@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://inspire.govconnect.de/ows/services/org.68.6cd7dae6-bd83-4869-8450-a70ed9bfb590_wfs/org.68.e8ac73b4-5e8d-4df4-8e69-cd07afd342b7?service=WFS&version=2.0.0&request=GetFeature&typeNames=ogr%3Akdo_planung&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Development plan 022 South-West industrial area in original data format",
+  "format": "declarative",
+  "id": "europa.b125e49e80",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Development plan 022 South-West industrial area \u2014 Development plan 022 Business park South-West",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "govdata",
+    "country": "de",
+    "datasetId": "11354216-2993-4b9e-9640-1fe185a0d382",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/11354216-2993-4b9e-9640-1fe185a0d382",
+    "license": "http://dcat-ap.de/def/licenses/dl-zero-de/2.0",
+    "modified": "2026-11-04T10:03:21.883177",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "9bbaaea2-57b9-401d-927d-9ef8df3d9de7",
+    "resourceName": "Development plan 022 Business park South-West",
+    "resourceUrl": "https://inspire.govconnect.de/ows/services/org.68.6cd7dae6-bd83-4869-8450-a70ed9bfb590_wfs/org.68.e8ac73b4-5e8d-4df4-8e69-cd07afd342b7?SERVICE=WFS&Request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.dov.vlaanderen.be/geoserver/g3dv3_1/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=g3dv3_1_06TR_Ke_Mu_Ro_Bu_07PE_He_v&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This layer indicates the limits of occurrence of the formations of Keuper, Muschelkalk, Rot, Buntsandstein and Helchteren, as defined in the Geological 3D model of the Flemish subsurface - version 3.1. The Geological 3D model was drawn up in the framework of the management agreement of the Flemish government with VITO, under the name VLAKO, on behalf of the Flemish Environmental Planning Bureau.",
+  "format": "declarative",
+  "id": "europa.949bb0949b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "G3Dv3.1 06 and 07, occurrence of Fm van Keuper, Muschelkalk, R\u00f6t, Buntsandstein and Helchteren",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "data-gov-be",
+    "country": "be",
+    "datasetId": "727af616-ea4f-48ec-b786-de354e1b0dbg",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://www.vlaanderen.be/DataCatalogRecord/3a75afec-99f0-46c4-91a0-26da891f2b52",
+    "license": "http://data.vlaanderen.be/id/licentie/modellicentie-gratis-hergebruik/v1.0",
+    "modified": "2023-11-23",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "bfbc6cc6-c876-42ab-88e6-79f934e431e4",
+    "resourceName": "g3dv3_1:g3dv3_1_06TR_Ke_Mu_Ro_Bu_07PE_He_v",
+    "resourceUrl": "https://www.dov.vlaanderen.be/geoserver/g3dv3_1/wfs?SERVICE=WFS&version=2.0.0&request=GetFeature&count=1&typeName=g3dv3_1_06TR_Ke_Mu_Ro_Bu_07PE_He_v",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

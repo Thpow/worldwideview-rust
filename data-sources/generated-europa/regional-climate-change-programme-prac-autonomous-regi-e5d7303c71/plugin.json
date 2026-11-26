@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://visualizador-idea.ambiente.azores.gov.pt/postgresql/idea/public/prac_azo/cgi-bin/qgis_mapserv.fcgi?service=WFS&version=1.1.0&request=GetFeature&typeName=prac_aguaestagnada_zec&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=25"
+  },
+  "description": "The Regional Climate Change Programme - Autonomous Region of the Azores (RAA) results from Government Council Resolution No \u00ba 123/2011 of 19 October 2011, which approved the Regional Climate Change Strategy (ERAC), developed by the Commission for Climate Change in the Autonomous Region of the Azores (ComClima), created by Government Council Resolution No \u00ba 109/2009 of 30 June 2009, and its central objective is to create operational conditions for the implementation of ERAC.",
+  "format": "declarative",
+  "id": "europa.e5d7303c71",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Regional Climate Change Programme (PRAC) - Autonomous Region of the Azores (RAA) \u2014 Geographical",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dados-gov-pt",
+    "country": "pt",
+    "datasetId": "66821728db2d533ca5b328c4",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://dados.gov.pt/datasets/programa-regional-de-alteracoes-climaticas-prac-regiao-autonoma-dos-acores-raa",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2026-09-29T05:30:03.311",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "60fc27ac-c7c4-40cd-b65b-5b628365b66b",
+    "resourceName": "Geographical Viewer IDE.A \u2013 Regional Climate Change Programme Download Service (WFS) (",
+    "resourceUrl": "https://visualizador-idea.ambiente.azores.gov.pt/postgresql/idea/public/prac_azo/cgi-bin/qgis_mapserv.fcgi?request=GetCapabilities&service=WFS&version=1.0.0",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

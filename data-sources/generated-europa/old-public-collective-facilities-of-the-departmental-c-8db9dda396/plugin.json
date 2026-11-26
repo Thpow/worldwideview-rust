@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.lamayenne.fr/api/explore/v2.1/catalog/datasets/225300011_equipements-publics_old/exports/geojson"
+  },
+  "description": "The geolocated data allowing to draw up the inventory and to map the **public collective facilities** located on the territory of the Mayenne, represent a major challenge of knowledge for all the strata of the local authorities. Reformulated and refined following several field experiments, the definition proposed by the EquipCo working group of CRIGE PACA states that public collective equipment is \u2018_ equipment offering a service to the public: structures or buildings, public or private, meeting the needs of the population in a _ territory. The data model is available on schema.data.gouv: : ",
+  "format": "declarative",
+  "id": "europa.8db9dda396",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "( )Public collective facilities of the Departmental Council of Mayenne",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-data-lamayenne-fr-explore-dataset-225300011_equipements-publics_old-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://data.lamayenne.fr/explore/dataset/225300011_equipements-publics_old/",
+    "license": "https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    "modified": "2026-03-09T08:34:04.892",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "7e2d6f99-d745-4350-b1ed-45c9c0deb8fa",
+    "resourceName": "225300011 _equipments-public _old.geojson",
+    "resourceUrl": "https://data.lamayenne.fr/api/explore/v2.1/catalog/datasets/225300011_equipements-publics_old/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

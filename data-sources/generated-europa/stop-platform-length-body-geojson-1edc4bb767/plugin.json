@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://sbb.opendatasoft.com/api/v2/catalog/datasets/perron/exports/geojson"
+  },
+  "description": "The platform is the part of the stop that is raised up from the railway tracks. It is used by passengers boarding, alighting from or waiting for a train. Platforms can be divided into sectors.This data set contains the structural length of the platforms. This can differ from the effective useful length on which passengers can board and alight.",
+  "format": "declarative",
+  "id": "europa.1edc4bb767",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Stop \u2014 geojson (d0b59d)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "opendata-swiss",
+    "country": "ch",
+    "datasetId": "perron-schweizerische-bundesbahnen-sbb",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://sbb.opendatasoft.com/explore/dataset/perron/",
+    "license": "http://dcat-ap.ch/vocabulary/licenses/terms_by",
+    "modified": "2026-11-24T23:02:47+00:00",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "b9b1be20-242a-427d-9142-45933fb046f6",
+    "resourceName": "geojson",
+    "resourceUrl": "https://sbb.opendatasoft.com/api/v2/catalog/datasets/perron/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

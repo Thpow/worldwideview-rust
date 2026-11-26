@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://visualizador-idea.ambiente.azores.gov.pt/postgresql/idea/public/prac_azo/cgi-bin/qgis_mapserv.fcgi?service=WFS&version=1.1.0&request=GetFeature&typeName=prac_zec&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=25"
+  },
+  "description": "Demarcation of the Special Areas of Conservation (SACs) of the Autonomous Region of the Azores (RAA). Vector mapping of the boundaries of the Natura 2000 sites of the Azores archipelago, published by Regional Legislative Decree No \u00ba 20/2006/A of 6 June 2006, amended by Corrigendum No \u00ba 48-A/2006 of 7 August 2006 and by Regional Legislative Decree No \u00ba 7/2007/A of 10 April 2007. This dataset is part of the High Value/HVD Datasets identified in accordance with Implementing Regulation (EU) 2023/138 of Directive (EU) 2019/1024 on open data and the re-use of public sector information.",
+  "format": "declarative",
+  "id": "europa.6dfb337f79",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Special Areas of Conservation (SAC) - Autonomous Region of the Azores (RAA) \u2014 Geographical",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dados-gov-pt",
+    "country": "pt",
+    "datasetId": "653b212050d1c818851529d1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://dados.gov.pt/datasets/zonas-especiais-de-conservacao-zec-regiao-autonoma-dos-acores-raa",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modified": "2026-11-12T05:25:31.851267",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "ba05f086-5a81-4d3c-bf3b-886dd6b393b8",
+    "resourceName": "Geographical Viewer IDE.A \u2013 Regional Climate Change Programme WFS Service",
+    "resourceUrl": "https://visualizador-idea.ambiente.azores.gov.pt/postgresql/idea/public/prac_azo/cgi-bin/qgis_mapserv.fcgi?request=GetCapabilities&service=WFS&version=1.0.0",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

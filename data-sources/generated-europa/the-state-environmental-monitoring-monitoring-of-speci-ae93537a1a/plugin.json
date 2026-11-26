@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://inspire.gios.gov.pl/wss/monit-species-habitats/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ef_mgsp%3AEnvironmentalMonitoringFacility&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The spatial dataset concerns the monitoring of species and natural habitats, which is carried out as part of the nature monitoring subsystem of the State Environmental Monitoring coordinated by the Chief Inspector of Environmental Protection. The main purpose of nature monitoring is to determine the conservation status of species and natural habitats in the biogeographic regions distinguished in the country. The continental region, the Alpine region and the Baltic Sea area stand out for Poland. The purpose of monitoring is also to provide data enabling the development of reports submitted every six years to the European Commission (EC) on the conservation status of natural habitats and species of European significance. These reports assess species coverage, population, species habitat, and",
+  "format": "declarative",
+  "id": "europa.ae93537a1a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "The State Environmental Monitoring - Monitoring of species and natural habitats \u2014 Inspire",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "geoportal-pl",
+    "country": "pl",
+    "datasetId": "e97df467-b9d1-4eee-9262-033bcecdad81",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/e97df467-b9d1-4eee-9262-033bcecdad81",
+    "license": "http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply",
+    "modified": "2025-06-13",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "5cde0cee-8c9c-4bfc-ba0f-c8483b7d89ce",
+    "resourceName": "INSPIRE download service for harmonized spatial dataset \u201cThe State Environmental Monitoring - Monitoring of species and natural habitats\u201d (WFS)\n                      \n                      \n                        INSPIRE Harmonized Spatial Data Set \"State Environmental Monitoring - Monitoring of Species and Natural Habitats\" (WFS) download service",
+    "resourceUrl": "https://inspire.gios.gov.pl/wss/monit-species-habitats/wfs?REQUEST=GetCapabilities&SERVICE=wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

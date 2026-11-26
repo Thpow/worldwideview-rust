@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://mappe.comune.genova.it/geoserver/SITGEO/V_GEV_CRITICITA_L/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=SITGEO%3AV_GEV_CRITICITA_L&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "Survey and monitoring of the hydrogeological and environmental criticalities of the Genoese valleys with a detailed description of the criticalities and with proposals for interventions for the recovery and redevelopment of the hilly territory.",
+  "format": "declarative",
+  "id": "europa.b115bae433",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Vallate Observatory - Criticism \u2014 V GEV Criticita L",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "rndt",
+    "country": "it",
+    "datasetId": "c_d969-65ad36ed-bdb6-426f-83c4-e242aea7c25e",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/c_d969-65ad36ed-bdb6-426f-83c4-e242aea7c25e",
+    "license": "see upstream terms",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "8ccef339-8cee-406f-9f8f-934639dbc17a",
+    "resourceName": "V_GEV_CRITICITA_L",
+    "resourceUrl": "https://mappe.comune.genova.it/geoserver/SITGEO/V_GEV_CRITICITA_L/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

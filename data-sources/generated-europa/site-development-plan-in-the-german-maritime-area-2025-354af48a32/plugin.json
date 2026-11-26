@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gdi.bsh.de/en/mapservice/Site-Development-Plan-in-the-German-Maritime-Area-2025-WFS?service=WFS&version=2.0.0&request=GetFeature&typeNames=Site_Development_Plan_2025%3AArea&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The service contains the published status of the spatial stipulations of the site development plan as an additional source of information. The planning scale of the plan is 1:400,000. The published documents are authoritative.",
+  "format": "declarative",
+  "id": "europa.354af48a32",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Site Development Plan in the German Maritime Area 2025 \u2014 Get Capabilities request for the Site",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "gdi-de",
+    "country": "de",
+    "datasetId": "fa757ed4-e067-437e-89ea-84959702ed79",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/fa757ed4-e067-437e-89ea-84959702ed79",
+    "license": "see upstream terms",
+    "modified": "2025-05-15",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "9a39373a-5626-45c7-b6ae-7c1e3c768447",
+    "resourceName": "GetCapabilities request for the Site Development Plan in the German Maritime Area 2025 WFS service",
+    "resourceUrl": "https://gdi.bsh.de/en/mapservice/Site-Development-Plan-in-the-German-Maritime-Area-2025-WFS?SERVICE=WFS&REQUEST=GetCapabilities&VERSION=2.0.0",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

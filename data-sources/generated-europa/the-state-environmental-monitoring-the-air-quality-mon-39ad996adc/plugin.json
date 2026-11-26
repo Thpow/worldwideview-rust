@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://inspire.gios.gov.pl/wss/monit-air-03-strat/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ef_ozon%3AEnvironmentalMonitoringFacility&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "The spatial dataset concerns measurements of the ozone layer and UV-B radiation intensity over Poland, carried out as part of the air quality monitoring subsystem of the State Environmental Monitoring. The purpose of the conducted measurements is to provide information which allows to assess the effectiveness of the activities to protect the ozone layer undertaken by international society basing on the protocols to the Vienna Convention for the Protection of the Ozone Layer, which establish the scope and schedules of the elimination of the substances damaging the ozone layer. The measurements are conducted basing on the national network constituting an element of the Global Ozone Observing System (GO3OS) and they include: daily measurements of total ozone contents in the atmosphere by mean",
+  "format": "declarative",
+  "id": "europa.39ad996adc",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "The State Environmental Monitoring - The air quality monitoring - The state of the ozone layer",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "geoportal-pl",
+    "country": "pl",
+    "datasetId": "23270fa8-3ab1-400f-a152-8470edabc26a",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "http://data.europa.eu/88u/dataset/23270fa8-3ab1-400f-a152-8470edabc26a",
+    "license": "http://inspire.ec.europa.eu/metadata-codelist/ConditionsApplyingToAccessAndUse/noConditionsApply",
+    "modified": "2024-11-20",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "9f4d7e46-9788-47f1-b1a8-241c35469052",
+    "resourceName": "INSPIRE Harmonised Spatial Data Set Download Service \"\ufeffNational Environmental Monitoring - \ufeffAir Quality Monitoring - Ozone Layer State\" (WFS)",
+    "resourceUrl": "https://inspire.gios.gov.pl/wss/monit-air-03-strat/wfs?REQUEST=GetCapabilities&SERVICE=wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

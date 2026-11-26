@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "kml",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://sit.comune.arezzo.it/metarepo2/api/datasets/area_stradale/resources/7/KML"
+  },
+  "description": "Dataset containing the area within road boundaries. It is the plan formed by the roadway and the relevant bands, i.e. docks, sidewalks and runways; it may include different types of roads, both pedestrian and road, or other types, such as tramways. Definition of the DECREE 10 November 2011 Technical rules for defining the content specifications of geotopographical databases. (Official Gazette No 48 of 27 February 2012 - Ordinary Supplement No 37). Corresponds to class (AR_STR - 010104) Road area of DM. ",
+  "format": "declarative",
+  "id": "europa.d46378ca84",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-kml"
+  ],
+  "name": "KML Distribution of Road Area",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "dati-gov-it",
+    "country": "it",
+    "datasetId": "c_a390-area_stradale-1",
+    "formatKind": "kml",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://maps.comune.arezzo.itopen/datasets/area_stradale#",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-11T02:23:29.567902",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "d618edae-0fa7-43c9-ae4a-e8c87ed77159",
+    "resourceName": "KML Distribution of Road Area",
+    "resourceUrl": "https://sit.comune.arezzo.it/metarepo2/api/datasets/area_stradale/resources/7/KML",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

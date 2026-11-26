@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geo.rijkswaterstaat.nl/services/ogc/gdr/weggeg/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=weggeg%3Akantstroken_wegvak&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=100"
+  },
+  "description": "Side strips: Side strips outside the main runway shall mean: all lanes and strips parallel to the main runway, not physically separated and intended for traffic to and from the main runway. (e.g. Flight and rush hour)",
+  "format": "declarative",
+  "id": "europa.f8bbce32ed",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "Road marking edge strips with road section level geometry (RWS) \u2014 kantstroken wegvak GeoPackage",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "ngr-nl",
+    "country": "nl",
+    "datasetId": "ba003268-429e-4fba-b86d-fa5e776c2dd1",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://geo.rijkswaterstaat.nl/arcgis/rest/services/GDR/weggeg/FeatureServer",
+    "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.nl",
+    "modified": "",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "7c4536bb-356b-47f8-b272-f525525cb78c",
+    "resourceName": "kantstroken_wegvak GeoPackage download",
+    "resourceUrl": "https://geo.rijkswaterstaat.nl/services/ogc/gdr/weggeg/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&OUTPUTFORMAT=application%2Fgeopackage%2Bsqlite3&TYPENAMES=kantstroken_wegvak",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

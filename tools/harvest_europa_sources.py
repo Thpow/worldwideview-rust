@@ -94,7 +94,7 @@ def resource_kind(distribution, url):
     return None
 
 
-def package_candidates(term, rows=100, pages=1):
+def package_candidates(term, rows=100, pages=3):
     output = []
     datasets = []
     for page in range(1, pages + 1):

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/secteurs-scolaires-ecoles-elementaires/exports/geojson"
+  },
+  "description": "Elementary school sector dataset **** The sectors are the areas of distribution of pupils in schools in Paris. [More information on elementary schools: Paris.fr](https://www.paris.fr/pages/ecoles-elementaires-2070) [Access to the map of the school sectors of the City of Paris](https://capgeo.sig.paris.fr/Apps/SecteursScolaires/)",
+  "format": "declarative",
+  "id": "europa.728c44ce17",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "europa-open-data",
+    "europa-geojson"
+  ],
+  "name": "School Sectors \u2013 Elementary Schools \u2014 sector-school-school-elementary.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "catalog": "plateforme-ouverte-des-donnees-publiques-francaises",
+    "country": "fr",
+    "datasetId": "https-opendata-paris-fr-explore-dataset-secteurs-scolaires-ecoles-elementaires-",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_europa_sources.py",
+    "homepage": "https://opendata.paris.fr/explore/dataset/secteurs-scolaires-ecoles-elementaires/",
+    "license": "http://opendatacommons.org/licenses/odbl/summary/",
+    "modified": "2026-03-03T15:53:30",
+    "packageVersion": 1,
+    "portal": "europa",
+    "resourceId": "3d16e5ed-9ba7-43ef-ad50-32988cf5917c",
+    "resourceName": "sector-school-school-elementary.geojson",
+    "resourceUrl": "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/secteurs-scolaires-ecoles-elementaires/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "europa-open-resource"
+  }
+}

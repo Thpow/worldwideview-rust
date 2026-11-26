@@ -250,6 +250,7 @@ pub fn public_data_router() -> Router<AppState> {
         .route("/api/places/details", get(places_details))
         .route("/api/build", get(build_info))
         .route("/api/service/ping", get(service_ping))
+        .route("/api/plugins/osm-search", axum::routing::post(osm_search))
 }
 
 async fn build_info(State(state): State<AppState>) -> Json<Value> {
@@ -265,4 +266,92 @@ async fn build_info(State(state): State<AppState>) -> Json<Value> {
 
 async fn service_ping() -> Json<Value> {
     Json(json!({"status":"ok","service":"globe","timestamp":chrono::Utc::now().timestamp_millis()}))
+}
+
+#[derive(Deserialize)]
+struct OsmSearchBody {
+    query: Option<Value>,
+}
+
+fn osm_query_allowed(query: &str) -> bool {
+    query.bytes().all(|b| {
+        b.is_ascii_alphanumeric() || b.is_ascii_whitespace() || b".,;()[]{}!=><~\"@/:-".contains(&b)
+    })
+}
+
+async fn osm_search(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<OsmSearchBody>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    if crate::auth_routes::authenticate_session(&state, &headers)
+        .await
+        .is_none()
+    {
+        return Err((
+            StatusCode::UNAUTHORIZED,
+            Json(json!({"error":"Unauthorized"})),
+        ));
+    }
+    let Some(query_value) = body.query else {
+        return Err((
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"Missing query"})),
+        ));
+    };
+    let Some(query) = query_value.as_str() else {
+        return Err((
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"Query must be a string"})),
+        ));
+    };
+    if query.len() > 500 {
+        return Err((
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"Query exceeds maximum length of 500 characters"})),
+        ));
+    }
+    if !osm_query_allowed(query) {
+        return Err((
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"Query contains disallowed characters"})),
+        ));
+    }
+    for mirror in [
+        "https://overpass-api.de/api/interpreter",
+        "https://lz4.overpass-api.de/api/interpreter",
+        "https://overpass.kumi.systems/api/interpreter",
+    ] {
+        let result = tokio::time::timeout(std::time::Duration::from_secs(25), async {
+            state
+                .http_client
+                .post(mirror)
+                .header("User-Agent", "WorldWideView/1.11")
+                .form(&[("data", query)])
+                .send()
+                .await
+        })
+        .await;
+        let Ok(Ok(response)) = result else { continue };
+        let status = response.status();
+        if status.is_success() {
+            let Ok(data) = response.json::<Value>().await else {
+                continue;
+            };
+            if let Some(elements) = data.get("elements") {
+                return Ok(Json(json!({"data":elements})));
+            }
+            if let Some(remark) = data.get("remark").and_then(Value::as_str) {
+                return Err((StatusCode::BAD_REQUEST, Json(json!({"error":remark}))));
+            }
+        } else if status.is_client_error() && status.as_u16() != 429 {
+            break;
+        }
+    }
+    Err((
+        StatusCode::GATEWAY_TIMEOUT,
+        Json(
+            json!({"error":"All Overpass mirrors failed or timed out. The OSM servers are likely under heavy load."}),
+        ),
+    ))
 }

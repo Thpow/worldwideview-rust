@@ -31,6 +31,26 @@
           <strong id="entityCount">0</strong>
         </div>
       </aside>
+      <aside id="timelinePanel" class="timeline" aria-label="Timeline controls">
+        <div class="timeline__content">
+          <div class="timeline__controls-row">
+            <label class="timeline__mode-toggle" id="playbackModeLabel">
+              <input id="playbackMode" type="checkbox" />
+              Playback Mode
+            </label>
+          </div>
+          <div class="timeline__row">
+            <div class="timeline__playback">
+              <button id="timelinePlay" class="timeline__play-btn" type="button">▶</button>
+              <select id="timelineSpeed" class="btn" aria-label="Playback speed">
+                <option value="1">1×</option><option value="2">2×</option><option value="10">10×</option><option value="100">100×</option>
+              </select>
+            </div>
+            <div class="timeline__scrubber"><input id="timelineTrack" class="timeline__track" type="range" min="0" max="1000" step="1" value="1000" /></div>
+          </div>
+          <div class="timeline__time-labels"><span id="timelineStart" class="timeline__time"></span><span id="timelineCurrent" class="timeline__time timeline__time--current"></span><span id="timelineEnd" class="timeline__time"></span></div>
+        </div>
+      </aside>
       <aside id="detailsPanel" class="hud details hidden" aria-label="Selected entity details">
         <div class="panel-header">
           <p class="eyebrow">Entity intel</p>
@@ -44,6 +64,6 @@
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
     <script src="/cesium-bridge.js"></script>
-    <script type="module" src="/app.js?v=0.26.0"></script>
+    <script type="module" src="/app.js?v=0.27.0"></script>
   </body>
 </html>

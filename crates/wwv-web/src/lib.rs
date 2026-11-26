@@ -231,6 +231,159 @@ fn render_entities(state: &FrontendState) {
     sync_entities(value);
 }
 
+fn timeline_input(id: &str) -> Option<web_sys::HtmlInputElement> {
+    document()
+        .get_element_by_id(id)?
+        .dyn_into::<web_sys::HtmlInputElement>()
+        .ok()
+}
+
+fn render_timeline(state: &FrontendState) {
+    let playback = state.store.is_playback_mode;
+    if let Some(input) = timeline_input("playbackMode") {
+        input.set_checked(playback);
+    }
+    if let Some(button) = document().get_element_by_id("timelinePlay") {
+        let _ = button.set_attribute("disabled", if playback { "" } else { "disabled" });
+        if playback {
+            let _ = button.remove_attribute("disabled");
+        }
+        button.set_text_content(Some(if state.store.is_playing { "⏸" } else { "▶" }));
+    }
+    if let Some(track) = timeline_input("timelineTrack") {
+        track.set_disabled(!playback);
+        let total = state.store.time_range.end.timestamp_millis()
+            - state.store.time_range.start.timestamp_millis();
+        let current = state.store.current_time.timestamp_millis()
+            - state.store.time_range.start.timestamp_millis();
+        let progress = if total > 0 {
+            (current as f64 / total as f64).clamp(0.0, 1.0)
+        } else {
+            1.0
+        };
+        if document()
+            .active_element()
+            .is_none_or(|active| active.id() != "timelineTrack")
+        {
+            track.set_value(&format!("{:.0}", progress * 1000.0));
+        }
+    }
+    let format_time = |time: chrono::DateTime<chrono::Utc>| time.format("%H:%M:%S").to_string();
+    set_text("timelineStart", &format_time(state.store.time_range.start));
+    set_text(
+        "timelineCurrent",
+        &state
+            .store
+            .current_time
+            .format("%H:%M:%S — %Y-%m-%d")
+            .to_string(),
+    );
+    set_text("timelineEnd", &format_time(state.store.time_range.end));
+}
+
+fn schedule_timeline_tick(state: Rc<RefCell<FrontendState>>) {
+    let tick_state = state.clone();
+    let closure = Closure::<dyn FnMut()>::once(move || {
+        {
+            let mut borrowed = tick_state.borrow_mut();
+            if borrowed.store.is_playback_mode {
+                if borrowed.store.is_playing {
+                    let step = (100.0 * borrowed.store.playback_speed).round() as i64;
+                    borrowed.store.current_time += chrono::Duration::milliseconds(step);
+                    if borrowed.store.current_time >= borrowed.store.time_range.end {
+                        borrowed.store.current_time = borrowed.store.time_range.end;
+                        borrowed.store.is_playing = false;
+                    }
+                    borrowed.store.playback_time = borrowed.store.current_time.timestamp_millis();
+                }
+            } else {
+                borrowed.store.current_time = chrono::Utc::now();
+                borrowed.store.playback_time = borrowed.store.current_time.timestamp_millis();
+            }
+        }
+        render_timeline(&tick_state.borrow());
+        schedule_timeline_tick(tick_state.clone());
+    });
+    let _ = web_sys::window()
+        .expect("window")
+        .set_timeout_with_callback_and_timeout_and_arguments_0(
+            closure.as_ref().unchecked_ref(),
+            100,
+        );
+    closure.forget();
+}
+
+fn wire_timeline(state: &Rc<RefCell<FrontendState>>) {
+    if let Some(input) = timeline_input("playbackMode") {
+        let control_state = state.clone();
+        let onchange = Closure::<dyn FnMut()>::new(move || {
+            let checked = timeline_input("playbackMode").is_some_and(|input| input.checked());
+            let mut borrowed = control_state.borrow_mut();
+            borrowed.store.is_playback_mode = checked;
+            if !checked {
+                borrowed.store.is_playing = false;
+                borrowed.store.current_time = chrono::Utc::now();
+            }
+            drop(borrowed);
+            render_timeline(&control_state.borrow());
+        });
+        input.set_onchange(Some(onchange.as_ref().unchecked_ref()));
+        onchange.forget();
+    }
+    if let Some(button) = document().get_element_by_id("timelinePlay") {
+        let control_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            let mut borrowed = control_state.borrow_mut();
+            if borrowed.store.is_playback_mode {
+                borrowed.store.is_playing = !borrowed.store.is_playing;
+            }
+            drop(borrowed);
+            render_timeline(&control_state.borrow());
+        });
+        if let Some(element) = button.dyn_ref::<web_sys::HtmlElement>() {
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        }
+        onclick.forget();
+    }
+    if let Some(select) = document()
+        .get_element_by_id("timelineSpeed")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlSelectElement>().ok())
+    {
+        let control_state = state.clone();
+        let onchange = Closure::<dyn FnMut()>::new(move || {
+            let speed = document()
+                .get_element_by_id("timelineSpeed")
+                .and_then(|element| element.dyn_into::<web_sys::HtmlSelectElement>().ok())
+                .and_then(|select| select.value().parse::<f64>().ok())
+                .unwrap_or(1.0);
+            control_state.borrow_mut().store.playback_speed = speed;
+        });
+        select.set_onchange(Some(onchange.as_ref().unchecked_ref()));
+        onchange.forget();
+    }
+    if let Some(track) = timeline_input("timelineTrack") {
+        let control_state = state.clone();
+        let oninput = Closure::<dyn FnMut()>::new(move || {
+            let fraction = timeline_input("timelineTrack")
+                .and_then(|track| track.value().parse::<f64>().ok())
+                .unwrap_or(1000.0)
+                / 1000.0;
+            let mut borrowed = control_state.borrow_mut();
+            let start = borrowed.store.time_range.start.timestamp_millis();
+            let end = borrowed.store.time_range.end.timestamp_millis();
+            let millis = start + ((end - start) as f64 * fraction).round() as i64;
+            if let Some(time) = chrono::DateTime::from_timestamp_millis(millis) {
+                borrowed.store.current_time = time;
+                borrowed.store.playback_time = millis;
+            }
+            drop(borrowed);
+            render_timeline(&control_state.borrow());
+        });
+        track.set_oninput(Some(oninput.as_ref().unchecked_ref()));
+        oninput.forget();
+    }
+}
+
 fn render_details(state: &FrontendState) {
     let Some(panel) = document().get_element_by_id("detailsPanel") else {
         return;
@@ -599,5 +752,8 @@ pub fn start() {
         }
         onclick.forget();
     }
+    wire_timeline(&state);
+    render_timeline(&state.borrow());
+    schedule_timeline_tick(state.clone());
     connect(state);
 }

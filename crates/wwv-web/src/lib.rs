@@ -290,6 +290,7 @@ impl FrontendState {
 }
 
 thread_local! {
+    static MARKETPLACE_SYNC_IN_FLIGHT: RefCell<bool> = const { RefCell::new(false) };
     static APP_STATE: RefCell<Option<Rc<RefCell<FrontendState>>>> = const { RefCell::new(None) };
     static STREAM_RECONNECT_ATTEMPTS: RefCell<u32> = const { RefCell::new(0) };
     static GLOBE_SESSION_ID: RefCell<Option<String>> = const { RefCell::new(None) };
@@ -1600,8 +1601,33 @@ fn schedule_dynamic_plugin_fetch(
     closure.forget();
 }
 
+fn dynamic_plugin_disabled(plugin_id: &str) -> bool {
+    let Some(storage) = web_sys::window().and_then(|window| window.local_storage().ok().flatten())
+    else {
+        return false;
+    };
+    let Ok(Some(raw)) = storage.get_item("wwv-disabled-plugins") else {
+        return false;
+    };
+    serde_json::from_str::<Vec<String>>(&raw)
+        .map(|ids| ids.iter().any(|id| id == plugin_id))
+        .unwrap_or(false)
+}
+
 async fn sync_marketplace_plugins(state: Rc<RefCell<FrontendState>>) {
+    let already_syncing = MARKETPLACE_SYNC_IN_FLIGHT.with(|slot| {
+        if *slot.borrow() {
+            true
+        } else {
+            *slot.borrow_mut() = true;
+            false
+        }
+    });
+    if already_syncing {
+        return;
+    }
     let Ok(value) = fetch_json("/api/marketplace/load").await else {
+        MARKETPLACE_SYNC_IN_FLIGHT.with(|slot| *slot.borrow_mut() = false);
         return;
     };
     let manifests = value
@@ -1614,7 +1640,9 @@ async fn sync_marketplace_plugins(state: Rc<RefCell<FrontendState>>) {
         let Ok(summary) = serde_json::from_value::<ManifestSummary>(manifest_value.clone()) else {
             continue;
         };
-        if state.borrow().dynamic_plugins.contains_key(&summary.id) {
+        if dynamic_plugin_disabled(&summary.id)
+            || state.borrow().dynamic_plugins.contains_key(&summary.id)
+        {
             continue;
         }
         let manifest_js = manifest_value
@@ -1702,6 +1730,20 @@ async fn sync_marketplace_plugins(state: Rc<RefCell<FrontendState>>) {
         publish_state_catalog(state.clone()).await;
         sync(&state);
     }
+    MARKETPLACE_SYNC_IN_FLIGHT.with(|slot| *slot.borrow_mut() = false);
+}
+
+fn wire_marketplace_focus_sync(state: &Rc<RefCell<FrontendState>>) {
+    let Some(window) = web_sys::window() else {
+        return;
+    };
+    let focus_state = state.clone();
+    let onfocus = Closure::<dyn FnMut()>::new(move || {
+        let next_state = focus_state.clone();
+        spawn_local(async move { sync_marketplace_plugins(next_state).await });
+    });
+    let _ = window.add_event_listener_with_callback("focus", onfocus.as_ref().unchecked_ref());
+    onfocus.forget();
 }
 
 async fn refresh_layers(state: Rc<RefCell<FrontendState>>) {
@@ -2372,6 +2414,7 @@ pub fn start() {
     spawn_local(async move { refresh_layers(refresh_state).await });
     let marketplace_state = state.clone();
     spawn_local(async move { sync_marketplace_plugins(marketplace_state).await });
+    wire_marketplace_focus_sync(&state);
     let alert_state = state.clone();
     spawn_local(async move { refresh_alert_rules(alert_state).await });
     schedule_alert_rules_refresh(state.clone());

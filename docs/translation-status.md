@@ -62,6 +62,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Upstream fixed-window rate limiting is now translated for sensitive API surfaces with shared per-policy state, rightmost-proxy client-IP extraction, trusted-header override support, exact 429 JSON semantics, and Retry-After headers across marketplace, camera proxy, feedback, API-key, MCP, globe-command, relay, and OSM-search routes.
 
+- Cloud provisioning setup links now use the upstream absolute instance-base-url contract, honoring tenant-domain overrides, configured app URLs, forwarded host/protocol, loopback HTTP, and Host-header fallback rather than returning relative setup paths.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

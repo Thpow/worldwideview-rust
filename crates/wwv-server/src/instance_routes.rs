@@ -19,6 +19,98 @@ fn error(status: StatusCode, message: &str) -> (StatusCode, Json<Value>) {
     (status, Json(json!({"error":message})))
 }
 
+fn normalize_host(value: Option<&str>) -> String {
+    value
+        .and_then(|value| value.split(',').next())
+        .unwrap_or_default()
+        .trim()
+        .to_ascii_lowercase()
+        .trim_start_matches("https://")
+        .trim_start_matches("http://")
+        .trim_start_matches('.')
+        .trim_end_matches('/')
+        .to_owned()
+}
+
+fn normalize_base_url(value: Option<String>) -> String {
+    let trimmed = value
+        .unwrap_or_default()
+        .trim()
+        .trim_end_matches('/')
+        .to_owned();
+    if trimmed.is_empty() {
+        return String::new();
+    }
+    if trimmed.starts_with("http://") || trimmed.starts_with("https://") {
+        trimmed
+    } else {
+        format!("https://{trimmed}")
+    }
+}
+
+fn is_loopback_host(host: &str) -> bool {
+    let host = host.split(':').next().unwrap_or(host);
+    host.eq_ignore_ascii_case("localhost")
+        || host == "127.0.0.1"
+        || host == "::1"
+        || host == "[::1]"
+}
+
+fn scheme_for(host: &str) -> &'static str {
+    if is_loopback_host(host) {
+        "http"
+    } else {
+        "https"
+    }
+}
+
+fn resolve_instance_base_url(headers: &HeaderMap, subdomain: Option<&str>) -> String {
+    let tenant_domain = normalize_host(
+        std::env::var("NEXT_PUBLIC_WWV_TENANT_DOMAIN")
+            .ok()
+            .as_deref(),
+    );
+    if let Some(subdomain) = subdomain.map(str::trim).filter(|value| !value.is_empty()) {
+        if !tenant_domain.is_empty() {
+            return format!(
+                "{}://{}.{}",
+                scheme_for(&tenant_domain),
+                subdomain.to_ascii_lowercase(),
+                tenant_domain
+            );
+        }
+    }
+    let configured = normalize_base_url(std::env::var("NEXT_PUBLIC_APP_URL").ok());
+    if !configured.is_empty() {
+        return configured;
+    }
+    let forwarded_host = normalize_host(
+        headers
+            .get("x-forwarded-host")
+            .and_then(|value| value.to_str().ok()),
+    );
+    if !forwarded_host.is_empty() {
+        let reported = headers
+            .get("x-forwarded-proto")
+            .and_then(|value| value.to_str().ok())
+            .and_then(|value| value.split(',').next())
+            .map(str::trim)
+            .unwrap_or_default()
+            .to_ascii_lowercase();
+        let proto = if reported == "http" || reported == "https" {
+            reported
+        } else {
+            scheme_for(&forwarded_host).to_owned()
+        };
+        return format!("{proto}://{forwarded_host}");
+    }
+    let request_host = normalize_host(headers.get("host").and_then(|value| value.to_str().ok()));
+    if !request_host.is_empty() {
+        return format!("{}://{}", scheme_for(&request_host), request_host);
+    }
+    String::new()
+}
+
 fn db(state: &AppState) -> Result<&wwv_persistence::Database, (StatusCode, Json<Value>)> {
     state
         .database
@@ -323,9 +415,10 @@ async fn provision_account_route(
             ),
         ));
     };
+    let base_url = resolve_instance_base_url(&headers, None);
     Ok(Json(json!({
         "setupToken":account.raw_token,
-        "setupUrl":format!("/setup?token={}",account.raw_token),
+        "setupUrl":format!("{}/setup?token={}",base_url,account.raw_token),
     })))
 }
 
@@ -340,4 +433,30 @@ pub fn instance_router() -> Router<AppState> {
             "/api/internal/workspace/{subdomain}",
             get(internal_workspace),
         )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn forwarded_host_controls_setup_base_url() {
+        let mut headers = HeaderMap::new();
+        headers.insert("x-forwarded-host", "tenant.example.com".parse().unwrap());
+        headers.insert("x-forwarded-proto", "https".parse().unwrap());
+        assert_eq!(
+            resolve_instance_base_url(&headers, None),
+            "https://tenant.example.com"
+        );
+    }
+
+    #[test]
+    fn loopback_host_uses_http() {
+        let mut headers = HeaderMap::new();
+        headers.insert("host", "127.0.0.1:18099".parse().unwrap());
+        assert_eq!(
+            resolve_instance_base_url(&headers, None),
+            "http://127.0.0.1:18099"
+        );
+    }
 }

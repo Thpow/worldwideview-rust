@@ -7,7 +7,7 @@ use wwv_core::{
     RenderingConfig, TrustTier,
 };
 
-pub const DEFAULT_ISS_URL: &str = "http://api.open-notify.org/iss-now.json";
+pub const DEFAULT_ISS_URL: &str = "https://api.wheretheiss.at/v1/satellites/25544";
 
 pub struct IssPositionSource {
     client: reqwest::Client,
@@ -24,7 +24,7 @@ impl IssPositionSource {
                 id: "core.iss".into(),
                 name: "International Space Station".into(),
                 version: "0.1.0".into(),
-                description: Some("Live ISS position from Open Notify".into()),
+                description: Some("Live ISS position from Where the ISS at".into()),
                 plugin_type: PluginType::DataLayer,
                 format: PluginFormat::Declarative,
                 trust: TrustTier::BuiltIn,
@@ -62,14 +62,12 @@ impl IssPositionSource {
 
     pub fn parse_payload(payload: &Value) -> Result<Vec<GeoEntity>, IngestError> {
         let latitude = payload
-            .pointer("/iss_position/latitude")
-            .and_then(Value::as_str)
-            .and_then(|raw| raw.parse::<f64>().ok())
+            .get("latitude")
+            .and_then(Value::as_f64)
             .ok_or_else(|| IngestError::Malformed("ISS latitude missing".into()))?;
         let longitude = payload
-            .pointer("/iss_position/longitude")
-            .and_then(Value::as_str)
-            .and_then(|raw| raw.parse::<f64>().ok())
+            .get("longitude")
+            .and_then(Value::as_f64)
             .ok_or_else(|| IngestError::Malformed("ISS longitude missing".into()))?;
         let unix = payload
             .get("timestamp")
@@ -82,12 +80,23 @@ impl IssPositionSource {
                 "ISS coordinates out of range".into(),
             ));
         }
+        let altitude_meters = payload
+            .get("altitude")
+            .and_then(Value::as_f64)
+            .map(|kilometers| kilometers * 1_000.0);
         let mut entity = GeoEntity::new("iss", "core.iss", latitude, longitude, timestamp);
-        entity.altitude = Some(420_000.0);
-        entity.label = Some("International Space Station".into());
-        entity
-            .properties
-            .insert("altitudeKm".into(), Value::from(420));
+        entity.altitude = altitude_meters;
+        entity.speed = payload.get("velocity").and_then(Value::as_f64);
+        entity.label = payload
+            .get("name")
+            .and_then(Value::as_str)
+            .map(str::to_owned)
+            .or_else(|| Some("International Space Station".into()));
+        for key in ["visibility", "footprint", "units"] {
+            if let Some(value) = payload.get(key) {
+                entity.properties.insert(key.into(), value.clone());
+            }
+        }
         Ok(vec![entity])
     }
 }
@@ -117,15 +126,23 @@ mod tests {
     use serde_json::json;
 
     #[test]
-    fn parses_open_notify_payload() {
+    fn parses_wheretheiss_payload() {
         let payload = json!({
+            "id": 25544,
+            "name": "iss",
+            "latitude": 35.7,
+            "longitude": -78.6,
+            "altitude": 431.6,
+            "velocity": 27557.0,
+            "visibility": "daylight",
+            "footprint": 4500.0,
             "timestamp": 1_700_000_000_i64,
-            "iss_position": {"latitude": "35.7", "longitude": "-78.6"},
-            "message": "success"
+            "units": "kilometers"
         });
         let entities = IssPositionSource::parse_payload(&payload).unwrap();
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].id, "iss");
-        assert_eq!(entities[0].altitude, Some(420_000.0));
+        assert_eq!(entities[0].altitude, Some(431_600.0));
+        assert_eq!(entities[0].speed, Some(27_557.0));
     }
 }

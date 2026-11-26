@@ -8,7 +8,7 @@ use wwv_core::{
 };
 
 pub const DEFAULT_USGS_URL: &str =
-    "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson";
+    "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson";
 
 pub struct UsgsEarthquakeSource {
     client: reqwest::Client,

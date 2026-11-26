@@ -130,6 +130,70 @@ function refreshHighlights() {
 }
 
 
+
+const scratchDisplacement = new Cesium.Cartesian3();
+const scratchNorth = new Cesium.Cartesian3();
+const scratchEast = new Cesium.Cartesian3();
+const scratchVelocity = new Cesium.Cartesian3();
+const scratchSurfaceNormal = new Cesium.Cartesian3();
+const scratchNorthPole = new Cesium.Cartesian3(0, 0, 1);
+
+function resetMotion(item, position, entity) {
+  item.basePosition = Cesium.Cartesian3.clone(position);
+  item.posRef = Cesium.Cartesian3.clone(position);
+  item.velocityVector = undefined;
+  item.motionTimestamp = entity?.timestamp || null;
+}
+
+function extrapolatePrimitive(item, nowMs) {
+  const entity = item.entity;
+  if (!entity?.timestamp || !item.basePosition) return;
+  const timestampMs = new Date(entity.timestamp).getTime();
+  if (!Number.isFinite(timestampMs)) return;
+  const dtSec = (nowMs - timestampMs) / 1000;
+  if (Math.abs(dtSec) > 30) return;
+
+  if (!entity.speed) {
+    if (!Cesium.Cartesian3.equals(item.primitive.position, item.basePosition)) {
+      item.primitive.position = item.basePosition;
+      const label = labelRendered.get(item.key);
+      if (label) label.position = item.basePosition;
+    }
+    return;
+  }
+
+  if (!item.velocityVector) {
+    const headingRad = Cesium.Math.toRadians(entity.heading || 0);
+    Cesium.Ellipsoid.WGS84.geodeticSurfaceNormal(item.basePosition, scratchSurfaceNormal);
+    Cesium.Cartesian3.cross(scratchNorthPole, scratchSurfaceNormal, scratchNorth);
+    Cesium.Cartesian3.cross(scratchSurfaceNormal, scratchNorth, scratchNorth);
+    Cesium.Cartesian3.normalize(scratchNorth, scratchNorth);
+    Cesium.Cartesian3.cross(scratchNorth, scratchSurfaceNormal, scratchEast);
+    Cesium.Cartesian3.normalize(scratchEast, scratchEast);
+    Cesium.Cartesian3.multiplyByScalar(scratchNorth, Math.cos(headingRad), scratchVelocity);
+    Cesium.Cartesian3.multiplyByScalar(scratchEast, Math.sin(headingRad), scratchEast);
+    Cesium.Cartesian3.add(scratchVelocity, scratchEast, scratchVelocity);
+    Cesium.Cartesian3.multiplyByScalar(scratchVelocity, entity.speed, scratchVelocity);
+    item.velocityVector = Cesium.Cartesian3.clone(scratchVelocity);
+  }
+
+  Cesium.Cartesian3.multiplyByScalar(item.velocityVector, dtSec, scratchDisplacement);
+  Cesium.Cartesian3.add(item.basePosition, scratchDisplacement, item.posRef);
+  item.primitive.position = item.posRef;
+  const label = labelRendered.get(item.key);
+  if (label) label.position = item.posRef;
+}
+
+function updateEntityAnimation() {
+  if (!viewer || viewer.isDestroyed()) return;
+  const nowMs = window.WwvWasmBridge?.isPlaybackMode?.()
+    ? window.WwvWasmBridge?.currentTimeMillis?.() || Date.now()
+    : Date.now();
+  for (const item of rendered.values()) {
+    if ((item.entity?.speed || 0) > 0) extrapolatePrimitive(item, nowMs);
+  }
+}
+
 function updateHorizonCulling() {
   if (!viewer || viewer.isDestroyed()) return;
   frameCount += 1;
@@ -233,8 +297,10 @@ function upsertPrimitive(row) {
       autoSvg: Boolean(options._isAutoSVG),
       entity,
       options,
+      key,
     };
     rendered.set(key, item);
+    resetMotion(item, position, entity);
   } else {
     const primitive = item.primitive;
     primitive.position = position;
@@ -255,6 +321,8 @@ function upsertPrimitive(row) {
 
   item.entity = entity;
   item.options = options;
+  item.key = key;
+  if (item.motionTimestamp !== entity.timestamp) resetMotion(item, position, entity);
   const activeLabel = labelRendered.get(key);
   if (activeLabel) {
     activeLabel.position = position;
@@ -291,7 +359,7 @@ window.WwvCesiumBridge = {
     billboards = viewer.scene.primitives.add(new Cesium.BillboardCollection({ scene: viewer.scene }));
     labels = viewer.scene.primitives.add(new Cesium.LabelCollection({ scene: viewer.scene }));
     viewer.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(-30, 25, 18_000_000), duration: 0 });
-    viewer.scene.preRender.addEventListener(updateHorizonCulling);
+    viewer.scene.preRender.addEventListener(() => { updateEntityAnimation(); updateHorizonCulling(); });
     viewer.camera.moveEnd.addEventListener(reportCamera);
     setTimeout(reportCamera, 1000);
     const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);

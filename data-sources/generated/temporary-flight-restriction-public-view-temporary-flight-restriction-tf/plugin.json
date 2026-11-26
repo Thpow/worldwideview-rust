@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/NYzD3RdsOTglw6xI/arcgis/rest/services/Temporary_Flight_Restriction_(public_view)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Temporary Flight Restriction (TFR)' from 'Temporary Flight Restriction (public view)'. Temporary flight restrictions issued from NOTAMs (Notices to Airmen) by the Federal Aviation Administration (FAA). View-only copy to be used for the Pennington County Public Safety Hub.",
+  "format": "declarative",
+  "id": "arcgis.70fac89bcfd7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Temporary Flight Restriction (public view) \u2014 Temporary Flight Restriction (TFR)",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "70fac89bcfd74d66a5b8c4e7324d48a0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=70fac89bcfd74d66a5b8c4e7324d48a0",
+    "layerName": "Temporary Flight Restriction (TFR)",
+    "license": "see upstream item/service terms",
+    "modified": 1744393378000,
+    "numViews": 71653,
+    "owner": "RCPCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/NYzD3RdsOTglw6xI/arcgis/rest/services/Temporary_Flight_Restriction_(public_view)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

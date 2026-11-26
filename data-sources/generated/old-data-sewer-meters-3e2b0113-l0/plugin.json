@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/01N0rdEJfb2YJ3Yt/arcgis/rest/services/PUBLISH_Old_Data___Sewer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Meters' from 'OLD DATA _ Sewer'. Old sewer data from Lewiston laptop and J-U-B Engineers. FOR REFERENCE.",
+  "format": "declarative",
+  "id": "arcgis.3e2b011354e9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "DATA Sewer \u2014 Meters",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3e2b011354e94586a2514855a2788c12",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3e2b011354e94586a2514855a2788c12",
+    "layerName": "Meters",
+    "license": "see upstream item/service terms",
+    "modified": 1639608101000,
+    "numViews": 28290,
+    "owner": "LewistonCity",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/01N0rdEJfb2YJ3Yt/arcgis/rest/services/PUBLISH_Old_Data___Sewer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

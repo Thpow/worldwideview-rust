@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/AUSTIN_AllUtility/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Regional Utilities - MUDs (AllUtility)' from 'Regional Utilities'. Regional Utilities - MUDs (AllUtility) To provide the City of Austin and the Austin Water Utility with information regarding the utilities, MUDs, WCIDs, and CCNs which surround Austin and which are sometimes served by Austin.",
+  "format": "declarative",
+  "id": "arcgis.2621b85d0f55.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Regional Utilities \u2014 Regional Utilities - MUDs (AllUtility)",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2621b85d0f554ad687fefe7e7a9801d3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2621b85d0f554ad687fefe7e7a9801d3",
+    "layerName": "Regional Utilities - MUDs (AllUtility)",
+    "license": "see upstream item/service terms",
+    "modified": 1790355583000,
+    "numViews": 48928,
+    "owner": "CTM.Publisher",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/AUSTIN_AllUtility/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

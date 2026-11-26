@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Internet_Connectivity_Boundaries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=100"
+  },
+  "description": "ArcGIS FeatureServer layer 'State' from 'Internet Connectivity in the United States'. Internet access is important because it expands educational opportunities, boosts the economy, increases healthcare access, and keeps us connected. However, not everyone is connected. In fact, on average 9.6% of people in the United States have access to the internet. ",
+  "format": "declarative",
+  "id": "arcgis.13f6e3ed9f7d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Internet Connectivity in the United States \u2014 State",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.6599999999999999,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "13f6e3ed9f7d4faa97a5ddb522c37af1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=13f6e3ed9f7d4faa97a5ddb522c37af1",
+    "layerName": "State",
+    "license": "see upstream item/service terms",
+    "modified": 1741172791000,
+    "numViews": 39138,
+    "owner": "mm.atlas",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Internet_Connectivity_Boundaries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

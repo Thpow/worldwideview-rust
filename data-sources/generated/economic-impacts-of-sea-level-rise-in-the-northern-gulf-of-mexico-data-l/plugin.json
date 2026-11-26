@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/eia_geoportal_vl/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'bexdam100_merge' from 'Economic impacts of sea level rise in the northern Gulf of Mexico (data layers)'. This item highlights economic impacts with sea level rise in the Northern Gulf of America (Florida, Alabama, Mississippi). This includes building damages, displaced people, impacted roads and bridges, and damaged essential facilities due to flooding associated with storm surge and future sea level rise. These data are associated with the ESLR funde",
+  "format": "declarative",
+  "id": "arcgis.c2d1dee19d9f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Economic impacts of sea level rise in the northern Gulf of Mexico (data layers) \u2014 bexdam100",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c2d1dee19d9f40a5abca1ace6e2a8702",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c2d1dee19d9f40a5abca1ace6e2a8702",
+    "layerName": "bexdam100_merge",
+    "license": "see upstream item/service terms",
+    "modified": 1758282428000,
+    "numViews": 43343,
+    "owner": "Christine.Addison_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/eia_geoportal_vl/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

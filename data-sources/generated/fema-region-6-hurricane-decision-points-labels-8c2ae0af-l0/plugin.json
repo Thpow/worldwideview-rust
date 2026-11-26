@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/R6_Hurr_Trigger_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LABELS' from 'FEMA Region 6 Hurricane Decision Points'. Hurricane Trigger for Region VI for deliberate planning.",
+  "format": "declarative",
+  "id": "arcgis.8c2ae0afb4b1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "FEMA Region 6 Hurricane Decision Points \u2014 Labels",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8c2ae0afb4b1449fa1674b9d15e68569",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8c2ae0afb4b1449fa1674b9d15e68569",
+    "layerName": "LABELS",
+    "license": "see upstream item/service terms",
+    "modified": 1559922951000,
+    "numViews": 119976,
+    "owner": "FEMA_R6_Watch_FEMA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/R6_Hurr_Trigger_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

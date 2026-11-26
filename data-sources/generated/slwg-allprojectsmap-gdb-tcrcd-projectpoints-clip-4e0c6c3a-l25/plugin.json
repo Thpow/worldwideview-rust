@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/q5omdaGFDyjXeOcp/arcgis/rest/services/SLWG_allprojectsmap_gdb/FeatureServer/25/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TCRCD_projectpoints_Clip' from 'SLWG_allprojectsmap_gdb'.",
+  "format": "declarative",
+  "id": "arcgis.4e0c6c3a7ffe.l25",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-multipoint"
+  ],
+  "name": "SLWG allprojectsmap \u2014 TCRCD projectpoints Clip",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4e0c6c3a7ffe423aa4003f3865a8136e",
+    "arcgisLayerId": 25,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4e0c6c3a7ffe423aa4003f3865a8136e",
+    "layerName": "TCRCD_projectpoints_Clip",
+    "license": "see upstream item/service terms",
+    "modified": 1763425647000,
+    "numViews": 57538,
+    "owner": "Sierra_InstituteNR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/q5omdaGFDyjXeOcp/arcgis/rest/services/SLWG_allprojectsmap_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

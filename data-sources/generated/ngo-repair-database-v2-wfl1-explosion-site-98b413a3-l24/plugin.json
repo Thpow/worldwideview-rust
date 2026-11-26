@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/tuNLpt6Wfhd22qmO/arcgis/rest/services/NGO_Repair_Database_v2_WFL1/FeatureServer/24/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Explosion Site' from 'NGO Repair Database v2_WFL1'. The response to the Beirut Port Explosion in Beirut\u2019s residential quarters was largely led by non-governmental organizations (NGOs). These organizations intervened without a comprehensive or integrated approach, each articulating a strategy for approaching shelter repair in accordance to internal criteria and/or parameters dictated by their donors.",
+  "format": "declarative",
+  "id": "arcgis.98b413a38b4b.l24",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "NGO Repair Database \u2014 Explosion Site",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "98b413a38b4b4d5380ead2f4d09d42eb",
+    "arcgisLayerId": 24,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=98b413a38b4b4d5380ead2f4d09d42eb",
+    "layerName": "Explosion Site",
+    "license": "see upstream item/service terms",
+    "modified": 1645012101000,
+    "numViews": 51423,
+    "owner": "hb98_AUB",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/tuNLpt6Wfhd22qmO/arcgis/rest/services/NGO_Repair_Database_v2_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

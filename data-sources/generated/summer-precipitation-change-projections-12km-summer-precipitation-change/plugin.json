@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Lq3V5RFuTBC9I7kv/arcgis/rest/services/Summer_Precipitation_Change___Projections_12km_grid/FeatureServer/339/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'summer_precipitation_change_projections_12km' from 'Summer Precipitation Change - Projections (12km)'. Projections of changes in summer precipitation rate (% change relative to a 1981-2000 baseline) for a range of future warming levels from the UK Climate Projections (UKCP18). Provided on a 12km grid. This dataset forms part of the Met Office Climate Data Portal service where other datasets, help and guidance can be found: https://climatedataportal.",
+  "format": "declarative",
+  "id": "arcgis.e3ae850b0dc0.l339",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Summer Precipitation Change - Projections (12km)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e3ae850b0dc04b1883879a6ba66a2b5b",
+    "arcgisLayerId": 339,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e3ae850b0dc04b1883879a6ba66a2b5b",
+    "layerName": "summer_precipitation_change_projections_12km",
+    "license": "see upstream item/service terms",
+    "modified": 1789473806000,
+    "numViews": 100666,
+    "owner": "MetOffice_data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Lq3V5RFuTBC9I7kv/arcgis/rest/services/Summer_Precipitation_Change___Projections_12km_grid/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

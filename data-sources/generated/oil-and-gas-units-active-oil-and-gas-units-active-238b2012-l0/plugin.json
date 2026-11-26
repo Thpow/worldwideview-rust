@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/Oil_and_Gas_Units_Active/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Oil and Gas Units Active' from 'Oil and Gas Units Active'. Updated: 11/22/26. Active Oil and Gas Units managed by the Texas General Land Office. Pooling State Leases: Chapter 52, Subchapter E of the Texas Natural Resources Code (Code) provides the statutory authority for pooling State Leases. The School Land Board (Board) must approve the pooling of State Leases (except leases covering highway rights-of-wa",
+  "format": "declarative",
+  "id": "arcgis.238b20122cd5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Oil and Gas Units Active",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "238b20122cd540579f357926440c61ec",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=238b20122cd540579f357926440c61ec",
+    "layerName": "Oil and Gas Units Active",
+    "license": "see upstream item/service terms",
+    "modified": 1795384185000,
+    "numViews": 46280,
+    "owner": "TxGLOGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/Oil_and_Gas_Units_Active/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

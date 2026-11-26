@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/cFEFS0EWrhfDeVw9/arcgis/rest/services/FP__3857__US_SanFrancisco__Transit_stops_in_service/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SF_Transit_Stops_In_Service' from 'San Francisco transit stops'. Transit stops (BART, Caltrain, Muni Metro) of San Francisco which are in service",
+  "format": "declarative",
+  "id": "arcgis.f0970a20dc6b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "San Francisco transit stops \u2014 SF Transit Stops In Service",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f0970a20dc6b4e69b15aac529f817094",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f0970a20dc6b4e69b15aac529f817094",
+    "layerName": "SF_Transit_Stops_In_Service",
+    "license": "see upstream item/service terms",
+    "modified": 1498744329000,
+    "numViews": 210924,
+    "owner": "scene_viewer",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/cFEFS0EWrhfDeVw9/arcgis/rest/services/FP__3857__US_SanFrancisco__Transit_stops_in_service/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

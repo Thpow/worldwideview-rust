@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/DClDQWuBNZ5pjfE7/arcgis/rest/services/AR_Railways/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Railroad_AHTD_122016' from 'AR_Railways'. Arkansas railways",
+  "format": "declarative",
+  "id": "arcgis.2bb043db5157.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "AR Railways \u2014 Railroad AHTD 122016",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2bb043db51574297b4757e80ecc093bb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2bb043db51574297b4757e80ecc093bb",
+    "layerName": "Railroad_AHTD_122016",
+    "license": "see upstream item/service terms",
+    "modified": 1607100448134,
+    "numViews": 111943,
+    "owner": "blutz_Arkansas",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/DClDQWuBNZ5pjfE7/arcgis/rest/services/AR_Railways/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

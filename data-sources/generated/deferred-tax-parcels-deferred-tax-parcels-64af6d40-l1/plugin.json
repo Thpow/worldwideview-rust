@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/fM4kjZmPOS4ay2Ff/arcgis/rest/services/Deferred_Tax_Parcels/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Deferred Tax Parcels' from 'Deferred Tax Parcels'. Deferred tax parcels in Sampson County, NC.",
+  "format": "declarative",
+  "id": "arcgis.64af6d40f61a.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Deferred Tax Parcels",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "64af6d40f61a498c963e964cb97f171c",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=64af6d40f61a498c963e964cb97f171c",
+    "layerName": "Deferred Tax Parcels",
+    "license": "see upstream item/service terms",
+    "modified": 1771418728000,
+    "numViews": 203849,
+    "owner": "SampsonCountyGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/fM4kjZmPOS4ay2Ff/arcgis/rest/services/Deferred_Tax_Parcels/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

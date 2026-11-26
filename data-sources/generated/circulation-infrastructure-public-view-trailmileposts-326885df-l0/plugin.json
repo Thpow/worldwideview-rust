@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/CirculationInfrastructure/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TrailMileposts' from 'Circulation Infrastructure (Public View)'. Miscellaneous circulation infrastructure layers, including trail mileposts, culverts, bridges, and tunnels. Data was collected prior to 2010.",
+  "format": "declarative",
+  "id": "arcgis.326885df7337.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Circulation Infrastructure (Public View) \u2014 Trail Mileposts",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "326885df73374a91b713079d7b9671a4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=326885df73374a91b713079d7b9671a4",
+    "layerName": "TrailMileposts",
+    "license": "see upstream item/service terms",
+    "modified": 1767992346000,
+    "numViews": 95102,
+    "owner": "Neil.Lasley@parks.wa.gov_wa_stateparks",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/CirculationInfrastructure/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

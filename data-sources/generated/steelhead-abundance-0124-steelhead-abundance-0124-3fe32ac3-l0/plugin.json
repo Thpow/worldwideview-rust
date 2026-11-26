@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/vVsGmpWOxUEQGPFl/arcgis/rest/services/Steelhead_Abundance_0124/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Steelhead_Abundance_0124' from 'Steelhead Abundance 0124'. This steelhead shapefile is a component of the CalFish Abundance Database. Linear and point features in the database depict the data collection sites associated with fisheries information that is currently contained in the CalFish Abundance Database. This shapefile is not meant to reflect fish distribution.",
+  "format": "declarative",
+  "id": "arcgis.3fe32ac35ee3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Steelhead Abundance 0124",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3fe32ac35ee3487a9301e0efae94c449",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3fe32ac35ee3487a9301e0efae94c449",
+    "layerName": "Steelhead_Abundance_0124",
+    "license": "see upstream item/service terms",
+    "modified": 1704911313000,
+    "numViews": 34818,
+    "owner": "MendoPBS.GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/vVsGmpWOxUEQGPFl/arcgis/rest/services/Steelhead_Abundance_0124/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/NHESP_Priority_Habitats/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NHESP Priority Habitats of Rare Species' from 'NHESP Priority Habitats of Rare Species (Feature Service)'. Areas delineated as Priority Habitats in Massachusetts are protected and can include wetlands, uplands, and marine habitats. Published from ArcGIS Server as a feature service by MassGIS.",
+  "format": "declarative",
+  "id": "arcgis.b1529fe446c3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NHESP Priority Habitats of Rare Species (Feature Service) \u2014 NHESP Priority Habitats of Rare",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b1529fe446c34b5fb0dbe500057a1caf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b1529fe446c34b5fb0dbe500057a1caf",
+    "layerName": "NHESP Priority Habitats of Rare Species",
+    "license": "see upstream item/service terms",
+    "modified": 1708467245000,
+    "numViews": 81460,
+    "owner": "MassGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/NHESP_Priority_Habitats/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

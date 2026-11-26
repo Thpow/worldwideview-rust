@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/r3QPSoe8NcYXWOTi/arcgis/rest/services/CRS_Outage_By_Lot_-_Public/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cyclone_OutageByLot' from 'CRS_OutageByLot_View'. Cyclone Response System - Outage By Lot Data",
+  "format": "declarative",
+  "id": "arcgis.9c6dd452edf9.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "CRS OutageByLot View \u2014 Cyclone OutageByLot",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9c6dd452edf94984969c51860a0c3e44",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9c6dd452edf94984969c51860a0c3e44",
+    "layerName": "Cyclone_OutageByLot",
+    "license": "see upstream item/service terms",
+    "modified": 1763956214000,
+    "numViews": 182184,
+    "owner": "samcreek_pwc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/r3QPSoe8NcYXWOTi/arcgis/rest/services/CRS_Outage_By_Lot_-_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/vkTwD8kHw2woKBqV/arcgis/rest/services/GoldCoast_data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GoldCoast_data' from 'GoldCoast_data'. AEIP data and report for council storm tide inundation zones.",
+  "format": "declarative",
+  "id": "arcgis.d62303b646c0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "GoldCoast data",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d62303b646c04da29adc7ab7a7428ac5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d62303b646c04da29adc7ab7a7428ac5",
+    "layerName": "GoldCoast_data",
+    "license": "see upstream item/service terms",
+    "modified": 1677543466000,
+    "numViews": 43952,
+    "owner": "SDCCPlanning_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/vkTwD8kHw2woKBqV/arcgis/rest/services/GoldCoast_data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

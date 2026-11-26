@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/86gdKBxZf7GIt2Or/arcgis/rest/services/Floodplain_Safety_Overlay/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DWR Awareness Flood Areas (160217)' from 'Floodplain_Safety_Overlay'. Yucaipa General Use Plan - Floodplain Safety Overlay",
+  "format": "declarative",
+  "id": "arcgis.e17e5b41b659.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Floodplain Safety Overlay \u2014 DWR Awareness Flood Areas (160217)",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e17e5b41b65944e082825517177a9702",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e17e5b41b65944e082825517177a9702",
+    "layerName": "DWR Awareness Flood Areas (160217)",
+    "license": "see upstream item/service terms",
+    "modified": 1753372228000,
+    "numViews": 204137,
+    "owner": "dvillalobos_yucaipa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/86gdKBxZf7GIt2Or/arcgis/rest/services/Floodplain_Safety_Overlay/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

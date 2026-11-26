@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/TsynfzBSE6sXfoLq/arcgis/rest/services/PSDWIncidents_ProdA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CallsforService' from 'PSDWIncidents_ProdA'. Crime Data from Data Warehouse containing crime incidents of Offenses and Calls for Service.",
+  "format": "declarative",
+  "id": "arcgis.cee99a41b7aa.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "PSDW Incidents ProdA \u2014 Callsfor Service",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cee99a41b7aa4e8eb8f281497e428b94",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cee99a41b7aa4e8eb8f281497e428b94",
+    "layerName": "CallsforService",
+    "license": "see upstream item/service terms",
+    "modified": 1795663870000,
+    "numViews": 219942,
+    "owner": "ChesterfieldVA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/TsynfzBSE6sXfoLq/arcgis/rest/services/PSDWIncidents_ProdA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

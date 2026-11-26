@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/USA_PM25_HexBins/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hex Bin 50km' from 'USA PM 2.5 Hot Spots by 50km Hex Bins'. This layer shows the statistical hot spots of PM 2.5 in the US by 50km hex bins 1998-2016. The data is created from NASA SEDAC data and aggregated to the hex bins and run through a multidimensional space time cube analysis and emerging hot spot.",
+  "format": "declarative",
+  "id": "arcgis.3a9b4a704b6e.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "USA PM 2.5 Hot Spots by 50km Hex Bins \u2014 Hex Bin 50km",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3a9b4a704b6e446aa1ae1642e0c038b7",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3a9b4a704b6e446aa1ae1642e0c038b7",
+    "layerName": "Hex Bin 50km",
+    "license": "see upstream item/service terms",
+    "modified": 1588105688000,
+    "numViews": 47523,
+    "owner": "lisa_berry",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/USA_PM25_HexBins/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

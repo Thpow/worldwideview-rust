@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/nGt4QxSblgDfeJn9/arcgis/rest/services/FarmersMarkets_per_Capita/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FarmersMarkets_per_Capita' from 'FarmersMarkets_per_Capita'. Feature layer generated from Summarize Within",
+  "format": "declarative",
+  "id": "arcgis.de943d5f206d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Farmers Markets per Capita",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "de943d5f206d4ea788df87bf3a7cb583",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=de943d5f206d4ea788df87bf3a7cb583",
+    "layerName": "FarmersMarkets_per_Capita",
+    "license": "see upstream item/service terms",
+    "modified": 1482438589000,
+    "numViews": 63397,
+    "owner": "j_nelson",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/nGt4QxSblgDfeJn9/arcgis/rest/services/FarmersMarkets_per_Capita/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

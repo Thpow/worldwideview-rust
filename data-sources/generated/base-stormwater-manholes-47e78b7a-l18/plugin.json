@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/xfm0cFP0ktvX4bq3/arcgis/rest/services/Stormwater/FeatureServer/18/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Manholes' from 'Base Stormwater'. stormwater utilities",
+  "format": "declarative",
+  "id": "arcgis.47e78b7aaad3.l18",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Base Stormwater \u2014 Manholes",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "47e78b7aaad34c8a8ddea20de325b0b3",
+    "arcgisLayerId": 18,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=47e78b7aaad34c8a8ddea20de325b0b3",
+    "layerName": "Manholes",
+    "license": "see upstream item/service terms",
+    "modified": 1787856356000,
+    "numViews": 131035,
+    "owner": "CityofRidgefield",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/xfm0cFP0ktvX4bq3/arcgis/rest/services/Stormwater/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/66aUo8zsujfVXRIT/arcgis/rest/services/Heart_Disease_in_Adults/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'COEnviroScreen_v1_BlockGroup_20230803' from 'Heart Disease in Adults'. FOR PLATFORM TESTING. Main Hosted Feature Layer. This dataset includes Colorado EnviroScreen data at the census block group (CBG) level from version 1 of the tool, published in June 2022. Variables include...",
+  "format": "declarative",
+  "id": "arcgis.c0a998e25b9d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Heart Disease in Adults",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c0a998e25b9d4088868527651637121b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c0a998e25b9d4088868527651637121b",
+    "layerName": "COEnviroScreen_v1_BlockGroup_20230803",
+    "license": "see upstream item/service terms",
+    "modified": 1701110604000,
+    "numViews": 32143,
+    "owner": "CDPHE_EJP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/66aUo8zsujfVXRIT/arcgis/rest/services/Heart_Disease_in_Adults/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

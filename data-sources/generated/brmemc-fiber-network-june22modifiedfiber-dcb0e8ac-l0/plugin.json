@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/hMAx8ICMET6TGbuB/arcgis/rest/services/BRMEMC_Fiber_Network/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'June22ModifiedFiber' from 'BRMEMC Fiber Network'. BRMEMC Mainline Fiber Network",
+  "format": "declarative",
+  "id": "arcgis.dcb0e8ac26ac.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Brmemc Fiber Network \u2014 June22 Modified Fiber",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dcb0e8ac26ac453195ac9b4643dcc8c3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dcb0e8ac26ac453195ac9b4643dcc8c3",
+    "layerName": "June22ModifiedFiber",
+    "license": "see upstream item/service terms",
+    "modified": 1716316318000,
+    "numViews": 136416,
+    "owner": "dfrizzell",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/hMAx8ICMET6TGbuB/arcgis/rest/services/BRMEMC_Fiber_Network/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

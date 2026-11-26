@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services4.arcgis.com/elXTloBrdXKBv3F4/arcgis/rest/services/CattleRailsAndTrails/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CattleTrails' from 'CattleRailsAndTrails'. Cattle trails and railroad shipping lines",
+  "format": "declarative",
+  "id": "arcgis.1d639e5025cc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Cattle Rails And Trails \u2014 Cattle Trails",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1d639e5025cc444b98d44d96f44eaed9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1d639e5025cc444b98d44d96f44eaed9",
+    "layerName": "CattleTrails",
+    "license": "see upstream item/service terms",
+    "modified": 1430364999000,
+    "numViews": 26296,
+    "owner": "anita_tage",
+    "packageVersion": 1,
+    "serviceUrl": "https://services4.arcgis.com/elXTloBrdXKBv3F4/arcgis/rest/services/CattleRailsAndTrails/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

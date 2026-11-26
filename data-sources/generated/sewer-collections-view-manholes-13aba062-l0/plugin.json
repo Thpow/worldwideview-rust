@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/Z3MHTaTojSxUKayj/arcgis/rest/services/Sewer_Collections_(view)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Manholes' from 'Sewer Collections (view)'. A view layer for: Sewer Collections linear assets for Athens, AL Utilities",
+  "format": "declarative",
+  "id": "arcgis.13aba0623984.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Sewer Collections (view) \u2014 Manholes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "13aba062398446e9a82d942bca17df60",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=13aba062398446e9a82d942bca17df60",
+    "layerName": "Manholes",
+    "license": "see upstream item/service terms",
+    "modified": 1690817750000,
+    "numViews": 165059,
+    "owner": "mjc34ua",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/Z3MHTaTojSxUKayj/arcgis/rest/services/Sewer_Collections_(view)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

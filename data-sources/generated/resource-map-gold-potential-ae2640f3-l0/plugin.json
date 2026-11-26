@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.saskatchewan.ca/egis/rest/services/Economy/Resource_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Gold Potential' from 'Resource Map'. This map service provides access to most of the Resource Map datasets shown on the GeoAtlas application.",
+  "format": "declarative",
+  "id": "arcgis.ae2640f3ecf6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Resource Map \u2014 Gold Potential",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ae2640f3ecf64e69a317d25cece224d2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ae2640f3ecf64e69a317d25cece224d2",
+    "layerName": "Gold Potential",
+    "license": "see upstream item/service terms",
+    "modified": 1731426255000,
+    "numViews": 181662,
+    "owner": "Saskatchewan.Government",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.saskatchewan.ca/egis/rest/services/Economy/Resource_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

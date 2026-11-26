@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/LORzk2hk9xzHouw9/arcgis/rest/services/VIEWLAYER_C19VaccinationRatesbyZIP/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'VaccbyRate' from 'VIEWLAYER_C19VaccinationRatesbyZIP'. Rates of Vaccinations for COVID19 by ZIP",
+  "format": "declarative",
+  "id": "arcgis.70f82841102c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Viewlayer C19 Vaccination Ratesby ZIP \u2014 VaccbyRate",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "70f82841102c4383a495eef37d281182",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=70f82841102c4383a495eef37d281182",
+    "layerName": "VaccbyRate",
+    "license": "see upstream item/service terms",
+    "modified": 1614118894000,
+    "numViews": 155747,
+    "owner": "TiffanyK_HCA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/LORzk2hk9xzHouw9/arcgis/rest/services/VIEWLAYER_C19VaccinationRatesbyZIP/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

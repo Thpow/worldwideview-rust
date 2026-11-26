@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/q5Jezm9AgzqyE7Q6/arcgis/rest/services/SalmonberryRiverCanyon_Conditions/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Road_Crossings' from 'SalmonberryRiverCanyon_Conditions'. Salmonberry River and West Canyon Conditions (loaded 8.11.2020)",
+  "format": "declarative",
+  "id": "arcgis.79faea1c582a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Salmonberry River Canyon Conditions \u2014 Road Crossings",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "79faea1c582a4b10adba638b28c39898",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=79faea1c582a4b10adba638b28c39898",
+    "layerName": "Road_Crossings",
+    "license": "see upstream item/service terms",
+    "modified": 1610557814000,
+    "numViews": 32421,
+    "owner": "joshahmann",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/q5Jezm9AgzqyE7Q6/arcgis/rest/services/SalmonberryRiverCanyon_Conditions/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

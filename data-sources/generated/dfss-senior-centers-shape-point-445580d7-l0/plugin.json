@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/A03QrhyHnDaUmK0W/arcgis/rest/services/DFSS_Senior_Centers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'shape_point' from 'DFSS Senior Centers'. Department of Family and Support Services - Regional and Satellite Senior Centers: https://www.chicago.gov/city/en/depts/fss/provdrs/senior/svcs/regional_senior_centers.html",
+  "format": "declarative",
+  "id": "arcgis.445580d73ded.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-multipoint"
+  ],
+  "name": "DFSS Senior Centers \u2014 shape point",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "445580d73ded4a3d8dad4e6f8ced49a9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=445580d73ded4a3d8dad4e6f8ced49a9",
+    "layerName": "shape_point",
+    "license": "see upstream item/service terms",
+    "modified": 1746021385000,
+    "numViews": 49021,
+    "owner": "CDPH.GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/A03QrhyHnDaUmK0W/arcgis/rest/services/DFSS_Senior_Centers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

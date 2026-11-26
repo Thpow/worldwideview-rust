@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/yrIZ0Nv0mSGTWJsH/arcgis/rest/services/County_Boundary/FeatureServer/58/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CountyBoundary' from 'County Boundary'. U.S. Counties (Generalized) provides 2010 U.S. Census demographic information, 2012 Census of Agriculture information, and generalized county boundaries to improve draw performance and be used effectively at a national level. This layer has been modified for the use of the Oklahoma Forestry Services GIS Department.",
+  "format": "declarative",
+  "id": "arcgis.8913d5860e65.l58",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "County Boundary (CMask OKForestry)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8913d5860e654cb0987f2de4374578cc",
+    "arcgisLayerId": 58,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8913d5860e654cb0987f2de4374578cc",
+    "layerName": "CountyBoundary",
+    "license": "see upstream item/service terms",
+    "modified": 1780939176000,
+    "numViews": 77208,
+    "owner": "CMask_OKForestry",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/yrIZ0Nv0mSGTWJsH/arcgis/rest/services/County_Boundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

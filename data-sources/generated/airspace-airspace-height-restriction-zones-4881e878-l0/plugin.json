@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/6DdnNWEqLRF18ltQ/arcgis/rest/services/Airspace/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Airspace Height Restriction Zones' from 'Airspace'. Airspace around Indy South Greenwood Airport",
+  "format": "declarative",
+  "id": "arcgis.4881e878fbb6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Airspace \u2014 Airspace Height Restriction Zones",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4881e878fbb64ef9bc4fd194238b4d2e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4881e878fbb64ef9bc4fd194238b4d2e",
+    "layerName": "Airspace Height Restriction Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1710269579000,
+    "numViews": 46976,
+    "owner": "GreenwoodGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/6DdnNWEqLRF18ltQ/arcgis/rest/services/Airspace/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

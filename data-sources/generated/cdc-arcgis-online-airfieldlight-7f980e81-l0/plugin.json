@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/k6rZTDGNZ7Srk5IB/arcgis/rest/services/CDC_ArcGIS_Online/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'airfieldlight' from 'CDC_ArcGIS_Online'. CDC",
+  "format": "declarative",
+  "id": "arcgis.7f980e810ee4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "CDC ArcGIS Online \u2014 airfieldlight",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7f980e810ee4443985b097f0d42db067",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7f980e810ee4443985b097f0d42db067",
+    "layerName": "airfieldlight",
+    "license": "see upstream item/service terms",
+    "modified": 1515538127000,
+    "numViews": 95236,
+    "owner": "GDA_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/k6rZTDGNZ7Srk5IB/arcgis/rest/services/CDC_ArcGIS_Online/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

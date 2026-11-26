@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/MaineFacilitiesStructuresNG911/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Maine_Ambulance_Service_E911' from 'MaineFacilitiesStructuresNG911'. Locations of Man-made Structures, using data from Maine E911 address point data.",
+  "format": "declarative",
+  "id": "arcgis.f9acdb47eb4d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Maine Facilities Structures NG911 \u2014 Maine Ambulance Service E911",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f9acdb47eb4d4bd7a04d06c854506452",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f9acdb47eb4d4bd7a04d06c854506452",
+    "layerName": "Maine_Ambulance_Service_E911",
+    "license": "see upstream item/service terms",
+    "modified": 1669923289000,
+    "numViews": 34973,
+    "owner": "MaineGIS_maine",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/MaineFacilitiesStructuresNG911/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

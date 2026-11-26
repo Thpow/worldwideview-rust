@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/FNsEJ848HT5uDOHD/arcgis/rest/services/SLAMM_MV_Focus_Areas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Focus Area' from 'SLAMM MV Focus Areas'. SLAMM data for MV focus areas for years 2011, 2050, & 2070. Sea level rise scenario for 2050 & 2070 is the 'intermediate high' of 2ft (by 2050) and 3ft (by 2070). Wetland categories have been aggregated from original NWI2011/SLAMM categories.",
+  "format": "declarative",
+  "id": "arcgis.c2539b3c9137.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "SLAMM MV Focus Areas \u2014 Focus Area",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c2539b3c91374891bbd315ca4d7b4111",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c2539b3c91374891bbd315ca4d7b4111",
+    "layerName": "Focus Area",
+    "license": "see upstream item/service terms",
+    "modified": 1612234330000,
+    "numViews": 84850,
+    "owner": "mvdukes",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/FNsEJ848HT5uDOHD/arcgis/rest/services/SLAMM_MV_Focus_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

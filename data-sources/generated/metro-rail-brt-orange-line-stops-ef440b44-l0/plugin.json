@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/tzwalEyxl2rpamKs/arcgis/rest/services/Metro_Rail_BRT/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Orange Line Stops' from 'Metro_Rail_BRT'. test",
+  "format": "declarative",
+  "id": "arcgis.ef440b44d4a6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Metro Rail BRT \u2014 Orange Line Stops",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ef440b44d4a643caa897034233676f08",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ef440b44d4a643caa897034233676f08",
+    "layerName": "Orange Line Stops",
+    "license": "see upstream item/service terms",
+    "modified": 1515534184000,
+    "numViews": 31014,
+    "owner": "charles.s.lee",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/tzwalEyxl2rpamKs/arcgis/rest/services/Metro_Rail_BRT/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

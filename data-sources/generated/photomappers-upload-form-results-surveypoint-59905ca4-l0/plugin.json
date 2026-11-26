@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/0ZRg6WRC7mxSLyKX/arcgis/rest/services/survey123_85163dd9335b4c518e3006e60389cfdd_stakeholder/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'surveyPoint' from 'PhotoMappers Upload Form_results'. This is the NAPSG 2020 Disasters Crowdsourced Photos Public Layer View by lifeline. Photos are uploaded to the 2020 Disasters Crowdsourced Photos Uploader (a Survey123 form): https://survey123.arcgis.com/share/85163dd9335b4c518e3006e60389cfdd",
+  "format": "declarative",
+  "id": "arcgis.59905ca4ee47.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Photo Mappers Upload Form results \u2014 surveyPoint",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "59905ca4ee47463c9efefff18a8b57d0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=59905ca4ee47463c9efefff18a8b57d0",
+    "layerName": "surveyPoint",
+    "license": "see upstream item/service terms",
+    "modified": 1776561350000,
+    "numViews": 122025,
+    "owner": "napsgCS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/0ZRg6WRC7mxSLyKX/arcgis/rest/services/survey123_85163dd9335b4c518e3006e60389cfdd_stakeholder/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

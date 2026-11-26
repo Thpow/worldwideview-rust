@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/neighborhood_map_layers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'neighborhood_map_layers' from 'Seattle Neighborhoods - Top 50 American Community Survey Data'. City of Seattle neighborhood boundaries with American Community Survey (ACS) 5-year series data of frequently requested topics. Data is pulled from block group tables for the most recent ACS vintage and summarized to the neighborhoods based on block group assignment. Seattle neighborhood geography of Council Districts, Comprehensive Plan Growth Are",
+  "format": "declarative",
+  "id": "arcgis.67cfe2dd8f0b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Seattle Neighborhoods - Top 50 American Community Survey Data \u2014 neighborhood map layers",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "67cfe2dd8f0b475891b8feba89037303",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=67cfe2dd8f0b475891b8feba89037303",
+    "layerName": "neighborhood_map_layers",
+    "license": "see upstream item/service terms",
+    "modified": 1772493191000,
+    "numViews": 34431,
+    "owner": "Planning_SeattleCityGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/neighborhood_map_layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/2cK5UGZmo8UhE16C/arcgis/rest/services/FiberOpticCable/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FiberOpticCable' from 'FiberOpticCable'. Fiber Optic Cable from ArcFM",
+  "format": "declarative",
+  "id": "arcgis.9d0da009a57f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Fiber Optic Cable",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9d0da009a57f45339b06fe1a6bc3fcf8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9d0da009a57f45339b06fe1a6bc3fcf8",
+    "layerName": "FiberOpticCable",
+    "license": "see upstream item/service terms",
+    "modified": 1740513395000,
+    "numViews": 195694,
+    "owner": "CollectorAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/2cK5UGZmo8UhE16C/arcgis/rest/services/FiberOpticCable/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/ALxeDxaeNjQo1Mf0/arcgis/rest/services/Otago_active_fault_sources_and_earthquake_shaking_intensity_scenarios/FeatureServer/70/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Seismic - Akatore Fault Mw7' from 'Otago active fault sources and earthquake shaking intensity scenarios'. Otago active fault sources and earthquake shaking intensity scenarios: Akatore Fault Mw7, Alpine Fault Mw8, Dunstan Sth Fault Mw7, Dunstan Nth Fault Mw7.",
+  "format": "declarative",
+  "id": "arcgis.09e4bf1d4b4f.l70",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Otago active fault sources and earthquake shaking intensity scenarios \u2014 Seismic - Akatore Fault",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "09e4bf1d4b4f4608adc77dd2a2e4814d",
+    "arcgisLayerId": 70,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=09e4bf1d4b4f4608adc77dd2a2e4814d",
+    "layerName": "Seismic - Akatore Fault Mw7",
+    "license": "see upstream item/service terms",
+    "modified": 1767916374000,
+    "numViews": 28238,
+    "owner": "OTAGOREGIONALCOUNCIL_ORCNZ",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/ALxeDxaeNjQo1Mf0/arcgis/rest/services/Otago_active_fault_sources_and_earthquake_shaking_intensity_scenarios/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

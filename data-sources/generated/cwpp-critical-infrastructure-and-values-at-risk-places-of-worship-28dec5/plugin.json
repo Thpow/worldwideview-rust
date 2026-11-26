@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/CWPP_Critical_Infrastructure_and_Values_at_Risk/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Places of Worship' from 'CWPP Critical Infrastructure and Values at Risk'. City of Austin/Travis County CWPP Critical Infrastructure and Values at Risk layers for Story Mapping purposes only. ",
+  "format": "declarative",
+  "id": "arcgis.28dec554cf32.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "CWPP Critical Infrastructure and Values at Risk \u2014 Places of Worship",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "28dec554cf324c06a19998fc3e086cba",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=28dec554cf324c06a19998fc3e086cba",
+    "layerName": "Places of Worship",
+    "license": "see upstream item/service terms",
+    "modified": 1791385656000,
+    "numViews": 43284,
+    "owner": "elisabeth.hitzfelder_austin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/CWPP_Critical_Infrastructure_and_Values_at_Risk/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

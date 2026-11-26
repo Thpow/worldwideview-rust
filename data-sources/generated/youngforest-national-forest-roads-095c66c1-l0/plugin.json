@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/qsZIVOgnyrsajEtb/arcgis/rest/services/YoungForest/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'National Forest Roads' from 'YoungForest'. Services used by Young Forest App. These layers will be used by the app to help hunters identify and access young forest stands within National Forest Land in Virginia. These stands are good habitat for Ruffed Grouse.",
+  "format": "declarative",
+  "id": "arcgis.095c66c1ef19.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "YoungForest \u2014 National Forest Roads",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "095c66c1ef194e99ab00eaf256923037",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=095c66c1ef194e99ab00eaf256923037",
+    "layerName": "National Forest Roads",
+    "license": "see upstream item/service terms",
+    "modified": 1568041768000,
+    "numViews": 122896,
+    "owner": "VDGIF",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/qsZIVOgnyrsajEtb/arcgis/rest/services/YoungForest/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

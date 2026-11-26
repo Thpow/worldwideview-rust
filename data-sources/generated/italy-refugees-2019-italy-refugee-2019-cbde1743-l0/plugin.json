@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/BG6nSlhZSAWtExvp/arcgis/rest/services/italy_refugee_2019/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'italy_refugee_2019' from 'Italy refugees 2019'. Italy's 2019 refugees by country of origin. UNHCR refugee, asylum-seekers, and others.",
+  "format": "declarative",
+  "id": "arcgis.cbde17432711.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Italy refugees 2019 \u2014 italy refugee 2019",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cbde17432711485e9bdc128f9886c964",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cbde17432711485e9bdc128f9886c964",
+    "layerName": "italy_refugee_2019",
+    "license": "see upstream item/service terms",
+    "modified": 1620241299000,
+    "numViews": 155805,
+    "owner": "Esri_GeoInquiry_APHG",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/BG6nSlhZSAWtExvp/arcgis/rest/services/italy_refugee_2019/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/aopigSLPh2SnT3cX/arcgis/rest/services/accidents/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ReportedAccidents' from '\uc5b8\ub860\ubcf4\ub3c4\uc0ac\uace0'. accidents collection by the people",
+  "format": "declarative",
+  "id": "arcgis.4ab94a79ea66.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "\uc5b8\ub860\ubcf4\ub3c4\uc0ac\uace0 \u2014 Reported Accidents",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4ab94a79ea6646378d7070f1b6d27a0c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4ab94a79ea6646378d7070f1b6d27a0c",
+    "layerName": "ReportedAccidents",
+    "license": "see upstream item/service terms",
+    "modified": 1727664120000,
+    "numViews": 54107,
+    "owner": "youngqlee@kfpa.or.kr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/aopigSLPh2SnT3cX/arcgis/rest/services/accidents/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

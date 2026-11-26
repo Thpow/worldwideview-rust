@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/INLANDWATERS_austin_full_develop_floodplain/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Greater Austin Fully Developed Floodplain' from 'INLANDWATERS_austin_full_develop_floodplain'. The FIRM is the basis for floodplain management, mitigation, and insurance activities for the National Flood Insurance Program (NFIP). Insurance applications include enforcement of the mandatory purchase requirement of the Flood Disaster Protection Act.",
+  "format": "declarative",
+  "id": "arcgis.718d9bd8c9a9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Inlandwaters austin full develop floodplain \u2014 Greater Austin Fully Developed Floodplain",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "718d9bd8c9a940fca629226dcc44bbc7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=718d9bd8c9a940fca629226dcc44bbc7",
+    "layerName": "Greater Austin Fully Developed Floodplain",
+    "license": "see upstream item/service terms",
+    "modified": 1790355899000,
+    "numViews": 105102,
+    "owner": "CTM.Publisher",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/INLANDWATERS_austin_full_develop_floodplain/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

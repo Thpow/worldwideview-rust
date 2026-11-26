@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/xsh7pVZv42relbEf/arcgis/rest/services/Global_Oil_and_Gas_Features/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Processing_Plants' from 'Global Oil and Gas Features'. A global database of Oil and Gas Features, including oil fields, pipelines, power stations, wells, surface platforms etc.",
+  "format": "declarative",
+  "id": "arcgis.c7020a05cdd0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Global Oil and Gas Features \u2014 Processing Plants",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c7020a05cdd04281b191b3fb96717ad1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c7020a05cdd04281b191b3fb96717ad1",
+    "layerName": "Processing_Plants",
+    "license": "see upstream item/service terms",
+    "modified": 1702049395000,
+    "numViews": 145564,
+    "owner": "BucknellGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/xsh7pVZv42relbEf/arcgis/rest/services/Global_Oil_and_Gas_Features/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

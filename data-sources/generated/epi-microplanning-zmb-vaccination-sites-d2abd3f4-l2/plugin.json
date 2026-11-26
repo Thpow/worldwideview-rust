@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/Cx53GJwgLxNNU9lp/arcgis/rest/services/service_6b01b3b4acc949739d3317d34de405ca/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Vaccination_Sites' from 'EPI MicroPlanning ZMB'.",
+  "format": "declarative",
+  "id": "arcgis.d2abd3f4e1ee.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "EPI Micro Planning ZMB \u2014 Vaccination Sites",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d2abd3f4e1ee438687759fddbc4fa100",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d2abd3f4e1ee438687759fddbc4fa100",
+    "layerName": "Vaccination_Sites",
+    "license": "see upstream item/service terms",
+    "modified": 1773823387000,
+    "numViews": 54620,
+    "owner": "AkrosResearch",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/Cx53GJwgLxNNU9lp/arcgis/rest/services/service_6b01b3b4acc949739d3317d34de405ca/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

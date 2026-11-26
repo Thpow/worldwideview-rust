@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/5MoZ4rGFfgp2h955/arcgis/rest/services/Tide_Stations_Interpolation_Feature_Layer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tide Stations' from 'Tide Stations Interpolation Feature Layer'. This feature layer is for the Tide Stations Interpolation data source for the LABINS website. The data source is pg11-1, and the feature class is base_and_survey.sde.tide_stations_3857 and base_and_survey.sde.tide_interpolation_3857.",
+  "format": "declarative",
+  "id": "arcgis.2f0f24f3e605.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Tide Stations Interpolation \u2014 Tide Stations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2f0f24f3e60541d4b57a78a5450b1d1b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2f0f24f3e60541d4b57a78a5450b1d1b",
+    "layerName": "Tide Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1772814050000,
+    "numViews": 124165,
+    "owner": "mcore_FREAC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/5MoZ4rGFfgp2h955/arcgis/rest/services/Tide_Stations_Interpolation_Feature_Layer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

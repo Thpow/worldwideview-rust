@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/3Ukh5HzAdI6WZ3KP/arcgis/rest/services/Soils_2026_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Soils_08032026_ExportFeatures1' from 'Soils 2026 '. Soil map units and related rating information for a localized area in Summit County . The service includes a polygon soil layer and a companion soil rates table for planning and interpretation.",
+  "format": "declarative",
+  "id": "arcgis.fd2cafa4ef2e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Soils 2026",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fd2cafa4ef2e4ce7bf3ae8a72915688d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fd2cafa4ef2e4ce7bf3ae8a72915688d",
+    "layerName": "Soils_08032026_ExportFeatures1",
+    "license": "see upstream item/service terms",
+    "modified": 1785784631000,
+    "numViews": 168680,
+    "owner": "gdurrant_sc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/3Ukh5HzAdI6WZ3KP/arcgis/rest/services/Soils_2026_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

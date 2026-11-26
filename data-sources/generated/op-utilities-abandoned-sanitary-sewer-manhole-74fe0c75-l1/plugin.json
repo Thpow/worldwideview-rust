@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/sVDuYsm37AMvFL49/arcgis/rest/services/OP_Utilities/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Abandoned Sanitary Sewer Manhole' from 'OP Utilities'. OP Utilities",
+  "format": "declarative",
+  "id": "arcgis.74fe0c75ffd2.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "OP Utilities \u2014 Abandoned Sanitary Sewer Manhole",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "74fe0c75ffd2424f86395bbffaa6e44e",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=74fe0c75ffd2424f86395bbffaa6e44e",
+    "layerName": "Abandoned Sanitary Sewer Manhole",
+    "license": "see upstream item/service terms",
+    "modified": 1708104827000,
+    "numViews": 71711,
+    "owner": "zzimmerman_vop",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/sVDuYsm37AMvFL49/arcgis/rest/services/OP_Utilities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

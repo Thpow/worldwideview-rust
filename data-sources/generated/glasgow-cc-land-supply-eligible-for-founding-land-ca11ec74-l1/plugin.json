@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://utility.arcgis.com/usrsvcs/servers/ca11ec743e514beb8b130b1c949de060/rest/services/AGOL/Land_Supply/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Eligible for Founding Land' from 'Glasgow CC Land Supply'. Glasgow City Council Land Supply Dateset. Layers containing latest Scottish Vacant and Derelict Land, Industrial and Business and Housing Land Supply.",
+  "format": "declarative",
+  "id": "arcgis.ca11ec743e51.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Glasgow CC Land Supply \u2014 Eligible for Founding Land",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ca11ec743e514beb8b130b1c949de060",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ca11ec743e514beb8b130b1c949de060",
+    "layerName": "Eligible for Founding Land",
+    "license": "see upstream item/service terms",
+    "modified": 1758632973000,
+    "numViews": 135726,
+    "owner": "GlasgowGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://utility.arcgis.com/usrsvcs/servers/ca11ec743e514beb8b130b1c949de060/rest/services/AGOL/Land_Supply/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

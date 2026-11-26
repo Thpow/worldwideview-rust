@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/Quaternary_Faults/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Quaternary Faults' from 'Quaternary Faults'. Quaternary faults and associated folds within Sonoma County",
+  "format": "declarative",
+  "id": "arcgis.643c1a5601cb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Quaternary Faults",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "643c1a5601cb43f1a137ee2e1647a556",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=643c1a5601cb43f1a137ee2e1647a556",
+    "layerName": "Quaternary Faults",
+    "license": "see upstream item/service terms",
+    "modified": 1730505846000,
+    "numViews": 35772,
+    "owner": "sc_prmdgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/Quaternary_Faults/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Transport/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Road Infrastructure - Vicmap Transport (TR_ROAD_INFRASTRUCTURE)' from 'Vicmap Transport'. Vicmap Transport provides an accurate representation of Victoria\u2019s statewide road, rail and airport assets. It is used in a variety of applications, particularly in emergency services, route management, logistics planning and development.",
+  "format": "declarative",
+  "id": "arcgis.9642c88db128.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Vicmap Transport \u2014 Road Infrastructure - Vicmap Transport (TR ROAD Infrastructure)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9642c88db1284027b41a91b0abd72dfe",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9642c88db1284027b41a91b0abd72dfe",
+    "layerName": "Road Infrastructure - Vicmap Transport (TR_ROAD_INFRASTRUCTURE)",
+    "license": "see upstream item/service terms",
+    "modified": 1795422488000,
+    "numViews": 173962,
+    "owner": "Vicmap_Prod",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Transport/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

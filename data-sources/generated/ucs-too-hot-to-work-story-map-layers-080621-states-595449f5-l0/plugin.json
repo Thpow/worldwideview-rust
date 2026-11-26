@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/Bj1zEDlg8rTU341s/arcgis/rest/services/UCS_Too_Hot_to_Work_story_map_layers_080621/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'states' from 'UCS_Too_Hot_to_Work_story_map_layers_080621'. The data presented here are part of the Union of Concerned Scientists' \"Too Hot to Work\" analysis. The layers show the number of workdays and earnings at risk due to extreme heat under different climate mitigation and adaptation scenarios. Census-derived data on the number of outdoor workers per county and the demographics of outdoor workers at the",
+  "format": "declarative",
+  "id": "arcgis.595449f5c754.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "UCS Too Hot to Work story map layers 080621 \u2014 states",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "595449f5c7544a458156976124e1556a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=595449f5c7544a458156976124e1556a",
+    "layerName": "states",
+    "license": "see upstream item/service terms",
+    "modified": 1760971590000,
+    "numViews": 138410,
+    "owner": "jdeclet_barreto_ucsusa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/Bj1zEDlg8rTU341s/arcgis/rest/services/UCS_Too_Hot_to_Work_story_map_layers_080621/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

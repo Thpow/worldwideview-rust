@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Vf718JZV3goJ8GJT/arcgis/rest/services/Slope_Polygon/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Slope_Polygon' from 'Slope_Polygon'. Steep Slope Polygon for lookup with reporting tool",
+  "format": "declarative",
+  "id": "arcgis.c46a472330a9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Slope Polygon",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c46a472330a9461aacb62cd957879e32",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c46a472330a9461aacb62cd957879e32",
+    "layerName": "Slope_Polygon",
+    "license": "see upstream item/service terms",
+    "modified": 1637277691000,
+    "numViews": 58918,
+    "owner": "Edgewood1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Vf718JZV3goJ8GJT/arcgis/rest/services/Slope_Polygon/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

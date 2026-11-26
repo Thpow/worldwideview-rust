@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/KaARkuoKF9vrGr3P/arcgis/rest/services/Storm_Sewer_Water_Quality_Pond/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Storm Sewer Water Quality Pond' from 'Stormwater Quality Pond'. This layer contains the Stormwater Quality Ponds in the City of Round Rock. ",
+  "format": "declarative",
+  "id": "arcgis.2a858c83038a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Stormwater Quality Pond \u2014 Storm Sewer Water Quality Pond",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2a858c83038a4bb0b1bafbe1d4f81322",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2a858c83038a4bb0b1bafbe1d4f81322",
+    "layerName": "Storm Sewer Water Quality Pond",
+    "license": "see upstream item/service terms",
+    "modified": 1770074352000,
+    "numViews": 130063,
+    "owner": "roundrockgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/KaARkuoKF9vrGr3P/arcgis/rest/services/Storm_Sewer_Water_Quality_Pond/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

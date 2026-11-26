@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/fM4kjZmPOS4ay2Ff/arcgis/rest/services/VAD_Parcels/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'VADParcels' from 'VAD Parcels'. Parcels enrolled in the Voluntary Ag program in Sampson County, NC.",
+  "format": "declarative",
+  "id": "arcgis.3d4e1d1ea043.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "VAD Parcels",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3d4e1d1ea04345eb981526ed225ddd18",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3d4e1d1ea04345eb981526ed225ddd18",
+    "layerName": "VADParcels",
+    "license": "see upstream item/service terms",
+    "modified": 1771418548000,
+    "numViews": 207485,
+    "owner": "SampsonCountyGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/fM4kjZmPOS4ay2Ff/arcgis/rest/services/VAD_Parcels/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

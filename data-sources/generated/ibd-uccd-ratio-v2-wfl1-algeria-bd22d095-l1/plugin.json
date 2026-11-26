@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/XSv3KNGfmrd1txPN/arcgis/rest/services/IBD_UCCD_Ratio_V2_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Algeria' from 'IBD UCCD Ratio V2_WFL1'. Global ulcerative colitis : Crohn's disease ratio.",
+  "format": "declarative",
+  "id": "arcgis.bd22d09514ea.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "IBD UCCD Ratio \u2014 Algeria",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bd22d09514ea4f0980b19bea8150f9d2",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bd22d09514ea4f0980b19bea8150f9d2",
+    "layerName": "Algeria",
+    "license": "see upstream item/service terms",
+    "modified": 1647877872000,
+    "numViews": 85502,
+    "owner": "sbcoward@ucalgary.ca_ucalgary",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/XSv3KNGfmrd1txPN/arcgis/rest/services/IBD_UCCD_Ratio_V2_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

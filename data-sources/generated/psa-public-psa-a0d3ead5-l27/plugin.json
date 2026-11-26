@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/PSA_(Public)/FeatureServer/27/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PSA' from 'PSA (Public)'. Production Sharing Agreements (PSA)",
+  "format": "declarative",
+  "id": "arcgis.a0d3ead5a5b8.l27",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "PSA (Public) \u2014 PSA",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a0d3ead5a5b8437689c793b9e46181ab",
+    "arcgisLayerId": 27,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a0d3ead5a5b8437689c793b9e46181ab",
+    "layerName": "PSA",
+    "license": "see upstream item/service terms",
+    "modified": 1787842944000,
+    "numViews": 52576,
+    "owner": "TxGLOGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/PSA_(Public)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

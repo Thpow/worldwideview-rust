@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/inMLldXC6rl9hzDo/arcgis/rest/services/AMP_Mobility_Basedata/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WELLSITES' from 'AMP_Mobility_Basedata'. This application maps AltaLink's assets with some basedata that is published on the GIS Portal for employees with a corporate iPhone. This application allows a user to access the maps 24/7 which is searchable based on asset information.",
+  "format": "declarative",
+  "id": "arcgis.4183eb946ab6.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "AMP Mobility Basedata \u2014 Wellsites",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4183eb946ab646eb8002bc4359db9535",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4183eb946ab646eb8002bc4359db9535",
+    "layerName": "WELLSITES",
+    "license": "see upstream item/service terms",
+    "modified": 1750336469000,
+    "numViews": 73625,
+    "owner": "agol_prod_config",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/inMLldXC6rl9hzDo/arcgis/rest/services/AMP_Mobility_Basedata/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

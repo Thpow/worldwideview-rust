@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/6E99CuinVlFZ3R03/arcgis/rest/services/Hope_Fire_Perimeter_7_14_2025/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hope_Fire_Perimeter_7_14_2025' from 'Hope Fire Perimeter 7_14_2025'.",
+  "format": "declarative",
+  "id": "arcgis.98e5338ed0f2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Hope Fire Perimeter 7 14 2025",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "98e5338ed0f24ae8a0ca05912bbc07ab",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=98e5338ed0f24ae8a0ca05912bbc07ab",
+    "layerName": "Hope_Fire_Perimeter_7_14_2025",
+    "license": "see upstream item/service terms",
+    "modified": 1752526298000,
+    "numViews": 49705,
+    "owner": "asellars@stevenscountywa.gov_stevenscounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/6E99CuinVlFZ3R03/arcgis/rest/services/Hope_Fire_Perimeter_7_14_2025/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

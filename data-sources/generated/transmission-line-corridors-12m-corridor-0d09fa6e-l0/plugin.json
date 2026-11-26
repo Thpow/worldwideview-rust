@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/AkUq3zcWf7TVqyR9/arcgis/rest/services/Transmission_Line_Corridors/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer '12m corridor' from 'Transmission_Line_Corridors'. Transpower transmission corridors within Auckland Council",
+  "format": "declarative",
+  "id": "arcgis.0d09fa6e87cd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Transmission Line Corridors \u2014 12m corridor",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0d09fa6e87cd4887992ba458fb50729c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0d09fa6e87cd4887992ba458fb50729c",
+    "layerName": "12m corridor",
+    "license": "see upstream item/service terms",
+    "modified": 1693519463000,
+    "numViews": 25658,
+    "owner": "Transpower_geospatial",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/AkUq3zcWf7TVqyR9/arcgis/rest/services/Transmission_Line_Corridors/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/mTaShYKffyWc5uRb/arcgis/rest/services/Selected_Transmission_Line_Routes_PJM_Oct_31_2023/FeatureServer/21/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Selected_Transmission_Line_Routes' from 'Selected Transmission Line Routes PJM Oct 31 2023'. Selected electric transmission line routes from PJM Transmission Expansion Advisory Committee (TEAC) October 31, 2023",
+  "format": "declarative",
+  "id": "arcgis.b22706e0a8a5.l21",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Selected Transmission Line Routes PJM Oct 31 2023 \u2014 Selected Transmission Line Routes",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b22706e0a8a54907a4cbbc5a7229d9d7",
+    "arcgisLayerId": 21,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b22706e0a8a54907a4cbbc5a7229d9d7",
+    "layerName": "Selected_Transmission_Line_Routes",
+    "license": "see upstream item/service terms",
+    "modified": 1710967661000,
+    "numViews": 94952,
+    "owner": "watsun31",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/mTaShYKffyWc5uRb/arcgis/rest/services/Selected_Transmission_Line_Routes_PJM_Oct_31_2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

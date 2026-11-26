@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/Fr5UUTVwNRJlXAkf/arcgis/rest/services/FSK_SafetyZone/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FSK_SafetyZone' from 'MARINE SAFETY INFORMATION BULLETIN 036-24 - SAFETY ZONE'. March 26, 2024 - a safety zone is established for all navigable waters of the Chesapeake Bay within a 2000-yard radius of the Francis Scott Key Bridge. The 948-foot Singapore-flagged vessel DALI struck the Francis Scott Key Bridge on March 26, 2024.",
+  "format": "declarative",
+  "id": "arcgis.37a5a7d40df1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Marine Safety Information Bulletin 036-24 - Safety ZONE \u2014 FSK SafetyZone",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "37a5a7d40df143c8887a9c79bee8611e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=37a5a7d40df143c8887a9c79bee8611e",
+    "layerName": "FSK_SafetyZone",
+    "license": "see upstream item/service terms",
+    "modified": 1714147157000,
+    "numViews": 32189,
+    "owner": "Ian.S.Hanna_uscoastguard",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/Fr5UUTVwNRJlXAkf/arcgis/rest/services/FSK_SafetyZone/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

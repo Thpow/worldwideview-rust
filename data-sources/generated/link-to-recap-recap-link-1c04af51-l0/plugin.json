@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/Boundary_LocationCode_shp/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Recap_Link' from 'Link to Recap'. This layer shows footprint boundaries and links to 3D files for facilities in King County Wastewater Treatment Division. It's consumed in Sewer Viewer web map.",
+  "format": "declarative",
+  "id": "arcgis.1c04af519c70.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Link to Recap \u2014 Recap Link",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1c04af519c704b8e98184d92fcf98a65",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1c04af519c704b8e98184d92fcf98a65",
+    "layerName": "Recap_Link",
+    "license": "see upstream item/service terms",
+    "modified": 1788189647000,
+    "numViews": 93305,
+    "owner": "oneilsh_kingcounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/Boundary_LocationCode_shp/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

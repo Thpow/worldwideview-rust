@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/BlJqQfSNemkyeqGU/arcgis/rest/services/Fire_Perimeters_1900___Present_NAD83_V3/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire Perimeters 2015 - Present' from 'Fire Perimeters 1900 To Present NAD83 V3'. Configured 11/15/24 to clean up auto-generated Cal Fire Fields and adjust symbology. ",
+  "format": "declarative",
+  "id": "arcgis.78e2ef5f10a6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Fire Perimeters 1900 To Present NAD83 \u2014 Fire Perimeters 2015 - Present",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "78e2ef5f10a6406b99e3c95e368052d9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=78e2ef5f10a6406b99e3c95e368052d9",
+    "layerName": "Fire Perimeters 2015 - Present",
+    "license": "see upstream item/service terms",
+    "modified": 1731702211000,
+    "numViews": 109746,
+    "owner": "adam_steiner_bcfsc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/BlJqQfSNemkyeqGU/arcgis/rest/services/Fire_Perimeters_1900___Present_NAD83_V3/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

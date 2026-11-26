@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://maps.pflugervilletx.gov/arcgis/rest/services/Engineering/Easements/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Public Utility Easement' from 'Easements'. Easements in the City of Pflugerville, TX.",
+  "format": "declarative",
+  "id": "arcgis.7756eadb85a2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Easements \u2014 Public Utility Easement",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7756eadb85a24f38a6268c9d2f856b72",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7756eadb85a24f38a6268c9d2f856b72",
+    "layerName": "Public Utility Easement",
+    "license": "see upstream item/service terms",
+    "modified": 1689194977000,
+    "numViews": 88858,
+    "owner": "MatthewTee",
+    "packageVersion": 1,
+    "serviceUrl": "https://maps.pflugervilletx.gov/arcgis/rest/services/Engineering/Easements/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/DXfJ1UFKElRbbqT4/arcgis/rest/services/Tornadoes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Indiana Tornadoes' from 'Tornadoes'. Tornado tracks verified by NOAA's Storm Prediction Center (SPC). ",
+  "format": "declarative",
+  "id": "arcgis.509a8ca8d85a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Indiana Tornadoes",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "509a8ca8d85a43dfb2b0374f754a12b3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=509a8ca8d85a43dfb2b0374f754a12b3",
+    "layerName": "Indiana Tornadoes",
+    "license": "see upstream item/service terms",
+    "modified": 1724764416000,
+    "numViews": 122099,
+    "owner": "amoore_ingov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/DXfJ1UFKElRbbqT4/arcgis/rest/services/Tornadoes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

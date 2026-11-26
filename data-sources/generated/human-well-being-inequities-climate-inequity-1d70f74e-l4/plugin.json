@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/lDFzr3JyGEn5Eymu/arcgis/rest/services/Human_Well_Being_Inequities/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Climate Inequity' from 'Human Well Being Inequities'. Priority human communities (2010 US census tracts) that face inequitable human well-being. These priorities can be used to focus conservation efforts on social equity. We define priority communities as socially vulnerable (historically marginalized) communities that are facing at least 1 additional inequity in 4 possible categories: Climate change ",
+  "format": "declarative",
+  "id": "arcgis.1d70f74e64c2.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Human Well Being Inequities \u2014 Climate Inequity",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1d70f74e64c24c7c85edbbd550674f70",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1d70f74e64c24c7c85edbbd550674f70",
+    "layerName": "Climate Inequity",
+    "license": "see upstream item/service terms",
+    "modified": 1713903777000,
+    "numViews": 59747,
+    "owner": "GIS_Help_audubon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/lDFzr3JyGEn5Eymu/arcgis/rest/services/Human_Well_Being_Inequities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

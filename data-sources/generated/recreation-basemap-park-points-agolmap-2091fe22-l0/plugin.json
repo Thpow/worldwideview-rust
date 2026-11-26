@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/RnGD2wABK1ZIJL6a/arcgis/rest/services/Recreation_Basemap/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Park_points_AGOLmap' from 'Recreation_Basemap'. Recreation basemap showing public recreation areas within Franklin.",
+  "format": "declarative",
+  "id": "arcgis.2091fe22a6b8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Recreation Basemap \u2014 Park points AGOLmap",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2091fe22a6b84d73a7cfff9247cb9968",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2091fe22a6b84d73a7cfff9247cb9968",
+    "layerName": "Park_points_AGOLmap",
+    "license": "see upstream item/service terms",
+    "modified": 1659351217000,
+    "numViews": 54039,
+    "owner": "ksjoberg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/RnGD2wABK1ZIJL6a/arcgis/rest/services/Recreation_Basemap/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

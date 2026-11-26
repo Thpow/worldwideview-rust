@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/9MmxkLJT84uEwsJx/arcgis/rest/services/Gritting_Bins/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Gritting Bins' from 'Gritting Bins'. Locations of Lancashire County Council maintained grit bins",
+  "format": "declarative",
+  "id": "arcgis.a29eb5ba2a5d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Gritting Bins",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a29eb5ba2a5d4ecd96edca3347a7979f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a29eb5ba2a5d4ecd96edca3347a7979f",
+    "layerName": "Gritting Bins",
+    "license": "see upstream item/service terms",
+    "modified": 1768998237000,
+    "numViews": 178761,
+    "owner": "LCCOpenData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/9MmxkLJT84uEwsJx/arcgis/rest/services/Gritting_Bins/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

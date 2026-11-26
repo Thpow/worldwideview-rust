@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/Nt9PzCzX9tz2k5Lq/arcgis/rest/services/sir_gl_pente_longitudinale/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'sir.sir76.sir_gl_pente_longitudinale' from 'PENTE_LONGITUDINALE_2019_CD76_20200814'. Table des pentes longitudinales du r\u00e9seau routier d\u00e9partemental de la Seine-Maritime au 31/12/2019",
+  "format": "declarative",
+  "id": "arcgis.813bed4a2cc9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "sir.sir76.sir gl pente longitudinale",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "813bed4a2cc942a2bbc88b9b52a200b7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=813bed4a2cc942a2bbc88b9b52a200b7",
+    "layerName": "sir.sir76.sir_gl_pente_longitudinale",
+    "license": "see upstream item/service terms",
+    "modified": 1601365830000,
+    "numViews": 25120,
+    "owner": "opendata76",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/Nt9PzCzX9tz2k5Lq/arcgis/rest/services/sir_gl_pente_longitudinale/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

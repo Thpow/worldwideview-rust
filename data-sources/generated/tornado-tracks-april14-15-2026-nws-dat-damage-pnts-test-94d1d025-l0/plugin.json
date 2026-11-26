@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ZqUZ99cjRiEOyN05/arcgis/rest/services/Tornado_Tracks_April14-15_2026/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'nws_dat_damage_pnts_test' from 'Tornado Tracks April14-15 2026'. Tornado track data from GRR weather office from the April 14-15, 2026 tornadoes.",
+  "format": "declarative",
+  "id": "arcgis.94d1d0254096.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "nws dat damage pnts test",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "94d1d02540964fb590d444028c0eccad",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=94d1d02540964fb590d444028c0eccad",
+    "layerName": "nws_dat_damage_pnts_test",
+    "license": "see upstream item/service terms",
+    "modified": 1776605744000,
+    "numViews": 208907,
+    "owner": "msp.seocgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ZqUZ99cjRiEOyN05/arcgis/rest/services/Tornado_Tracks_April14-15_2026/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

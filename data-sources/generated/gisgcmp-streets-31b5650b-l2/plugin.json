@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/FPJlJZYRsD8OhCWA/arcgis/rest/services/GISGCMP/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Streets' from 'GISGCMP'. Great 1st edition",
+  "format": "declarative",
+  "id": "arcgis.31b5650b1201.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Gisgcmp \u2014 Streets",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "31b5650b120142958fad2a9792649d95",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=31b5650b120142958fad2a9792649d95",
+    "layerName": "Streets",
+    "license": "see upstream item/service terms",
+    "modified": 1736224654000,
+    "numViews": 108421,
+    "owner": "matthew.santos_GovGuamGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/FPJlJZYRsD8OhCWA/arcgis/rest/services/GISGCMP/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/qntyUycFQYFTkQS6/arcgis/rest/services/MVPDATA_20171127_view/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'mile marker' from 'MVPDATA_20171127_view'.",
+  "format": "declarative",
+  "id": "arcgis.3715539fbc9c.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "mile marker (NRGeo2016)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3715539fbc9c479e8059780ce769949f",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3715539fbc9c479e8059780ce769949f",
+    "layerName": "mile marker",
+    "license": "see upstream item/service terms",
+    "modified": 1680637152000,
+    "numViews": 134943,
+    "owner": "NRGeo2016",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/qntyUycFQYFTkQS6/arcgis/rest/services/MVPDATA_20171127_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

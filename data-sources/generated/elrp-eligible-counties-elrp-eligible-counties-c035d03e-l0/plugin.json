@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/LLVEmB8Lsae3Um4s/arcgis/rest/services/ELRP_Eligible_Counties/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ELRP_Eligible_Counties' from 'ELRP_Eligible_Counties'. The Emergency Livestock Relief Program (ELRP) 2023 and 2024 Flood and Wildfire (FW), is part of the Farm Service Agency\u2019s (FSA) implementation of the Disaster Relief Supplemental Appropriations Act, 2025, Division B of the American Relief Act, 2025 (P.L. 118-158). ELRP 2023 and 2024 FW provides much needed assistance for livestock producers who exp",
+  "format": "declarative",
+  "id": "arcgis.c035d03ed846.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "ELRP Eligible Counties",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c035d03ed846403f965385f8b99c09c0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c035d03ed846403f965385f8b99c09c0",
+    "layerName": "ELRP_Eligible_Counties",
+    "license": "see upstream item/service terms",
+    "modified": 1789659222000,
+    "numViews": 103580,
+    "owner": "28200406300030039317_usdaonline",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/LLVEmB8Lsae3Um4s/arcgis/rest/services/ELRP_Eligible_Counties/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

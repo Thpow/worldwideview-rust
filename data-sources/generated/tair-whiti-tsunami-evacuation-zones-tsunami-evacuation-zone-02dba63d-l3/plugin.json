@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/8G10QCd84QpdcTJ9/arcgis/rest/services/Updated_Tsunami_Evacuation_Zones_2019/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tsunami Evacuation Zone' from 'Tair\u0101whiti Tsunami Evacuation Zones'. Tair\u0101whiti Tsunami Evacuation Zones",
+  "format": "declarative",
+  "id": "arcgis.02dba63d30c7.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Tair\u0101whiti Tsunami Evacuation Zones \u2014 Tsunami Evacuation Zone",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "02dba63d30c74dd2a967c310232164bc",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=02dba63d30c74dd2a967c310232164bc",
+    "layerName": "Tsunami Evacuation Zone",
+    "license": "see upstream item/service terms",
+    "modified": 1655064975000,
+    "numViews": 74211,
+    "owner": "GisborneDistrictCouncil",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/8G10QCd84QpdcTJ9/arcgis/rest/services/Updated_Tsunami_Evacuation_Zones_2019/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

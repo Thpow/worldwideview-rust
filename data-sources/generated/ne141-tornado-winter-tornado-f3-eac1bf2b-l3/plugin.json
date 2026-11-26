@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/y9GDEOvLjm83zkoF/arcgis/rest/services/NE141_Tornado/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Winter Tornado  F3' from 'NE141_Tornado'. Tornado Class Assignment",
+  "format": "declarative",
+  "id": "arcgis.eac1bf2bcccb.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "NE141 Tornado \u2014 Winter Tornado F3",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eac1bf2bcccb4b7cba7ae54028939306",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eac1bf2bcccb4b7cba7ae54028939306",
+    "layerName": "Winter Tornado  F3",
+    "license": "see upstream item/service terms",
+    "modified": 1522616762000,
+    "numViews": 27652,
+    "owner": "Lynnsonger",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/y9GDEOvLjm83zkoF/arcgis/rest/services/NE141_Tornado/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://coast.noaa.gov/arcgis/rest/services/Hosted/NorthAtlanticRightWhaleSeasonalManagementAreas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'North Atlantic Right Whale Seasonal Management Areas' from 'North Atlantic Right Whale Seasonal Management Areas'. These areas impose a speed restriction on vessels to reduce the risk of collision, injury, or death to the endangered North Atlantic right whale. ",
+  "format": "declarative",
+  "id": "arcgis.cd20d79c656f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "North Atlantic Right Whale Seasonal Management Areas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cd20d79c656f45f6b0fdbf06505d577a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cd20d79c656f45f6b0fdbf06505d577a",
+    "layerName": "North Atlantic Right Whale Seasonal Management Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1794519678000,
+    "numViews": 123284,
+    "owner": "marinecadastre_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://coast.noaa.gov/arcgis/rest/services/Hosted/NorthAtlanticRightWhaleSeasonalManagementAreas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

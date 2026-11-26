@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/ym4vv2kwBujSjhwm/arcgis/rest/services/mvp_revetments/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Revetment Line (AGOL Official)' from 'mvp_revetments_official_agol'. Revetments from MVP GIS Oracle SDE (Revetments_L). Copied to AGOL for use in apps and mobile GIS. Updated yearly. ",
+  "format": "declarative",
+  "id": "arcgis.221b792fd0ab.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "mvp revetments official agol \u2014 Revetment Line (AGOL Official)",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "221b792fd0ab4982aadd62b94965ae8a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=221b792fd0ab4982aadd62b94965ae8a",
+    "layerName": "Revetment Line (AGOL Official)",
+    "license": "see upstream item/service terms",
+    "modified": 1736786155000,
+    "numViews": 40483,
+    "owner": "kjh_mvp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/ym4vv2kwBujSjhwm/arcgis/rest/services/mvp_revetments/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

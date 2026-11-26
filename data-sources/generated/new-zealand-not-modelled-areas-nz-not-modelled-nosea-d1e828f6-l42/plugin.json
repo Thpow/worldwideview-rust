@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/fp1tibNcN9mbExhG/arcgis/rest/services/NZ_Not_Modelled/FeatureServer/42/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NZ_Not_Modelled_NoSea' from 'New Zealand Not Modelled Areas'. Polygon coverage of New Zealand areas identified as not modelled in a flood-related dataset. The layer supports mapping, coverage review, and spatial context for flood planning.",
+  "format": "declarative",
+  "id": "arcgis.d1e828f69c97.l42",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "New Zealand Not Modelled Areas \u2014 NZ Not Modelled NoSea",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d1e828f69c974e0f851ef25f7c0cb24d",
+    "arcgisLayerId": 42,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d1e828f69c974e0f851ef25f7c0cb24d",
+    "layerName": "NZ_Not_Modelled_NoSea",
+    "license": "see upstream item/service terms",
+    "modified": 1787786873000,
+    "numViews": 189759,
+    "owner": "sturmanjd_NIWA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/fp1tibNcN9mbExhG/arcgis/rest/services/NZ_Not_Modelled/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

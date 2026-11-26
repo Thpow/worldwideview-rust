@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/rMlsWo8szOzlrpCq/arcgis/rest/services/voies_historiques/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'voies_historiques' from 'voies_historiques'. Voies historiques / Historische Wege",
+  "format": "declarative",
+  "id": "arcgis.0464c8f276e6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polyline"
+  ],
+  "name": "voies historiques",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0464c8f276e64bd18c63f7a1003e8e01",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0464c8f276e64bd18c63f7a1003e8e01",
+    "layerName": "voies_historiques",
+    "license": "see upstream item/service terms",
+    "modified": 1781168128000,
+    "numViews": 137779,
+    "owner": "CC_GEO_Publisher",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/rMlsWo8szOzlrpCq/arcgis/rest/services/voies_historiques/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

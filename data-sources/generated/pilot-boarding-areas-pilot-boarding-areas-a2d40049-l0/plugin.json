@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://coast.noaa.gov/arcgis/rest/services/Hosted/PilotBoardingAreas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Pilot Boarding Areas' from 'Pilot Boarding Areas'. Local pilots can board larger vessels in these areas to navigate them safely to a destination port. ",
+  "format": "declarative",
+  "id": "arcgis.a2d400490e60.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Pilot Boarding Areas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a2d400490e604c6e8a9293e661a5845b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a2d400490e604c6e8a9293e661a5845b",
+    "layerName": "Pilot Boarding Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1767023984000,
+    "numViews": 55686,
+    "owner": "marinecadastre_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://coast.noaa.gov/arcgis/rest/services/Hosted/PilotBoardingAreas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

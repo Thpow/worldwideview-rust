@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/arcgis/rest/services/Alaska_Forest_Health_Aerial_Survey/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Alaska 2025 Forest Health Flightlines' from 'Alaska Forest Health Aerial Survey'. Forest-health damage observations, survey flightlines, and 2020 imagery-analysis footprints for Alaska, 2015\u20132025.",
+  "format": "declarative",
+  "id": "arcgis.9bd0adfecdd3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Alaska Forest Health Aerial Survey \u2014 Alaska 2025 Forest Health Flightlines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9bd0adfecdd346f29260eaca00be3e71",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9bd0adfecdd346f29260eaca00be3e71",
+    "layerName": "Alaska 2025 Forest Health Flightlines",
+    "license": "see upstream item/service terms",
+    "modified": 1795563806000,
+    "numViews": 33017,
+    "owner": "for_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/arcgis/rest/services/Alaska_Forest_Health_Aerial_Survey/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

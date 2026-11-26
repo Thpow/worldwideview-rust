@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/uYrPnJ33AoJIVlaW/arcgis/rest/services/Soil_R_Factor/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RFactor' from 'Soil R Factor'. R is the rainfall-runoff erosivity factor",
+  "format": "declarative",
+  "id": "arcgis.0517bcb881c3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Soil R Factor",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0517bcb881c343f595e0bedbe70632a6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0517bcb881c343f595e0bedbe70632a6",
+    "layerName": "RFactor",
+    "license": "see upstream item/service terms",
+    "modified": 1638568998000,
+    "numViews": 106148,
+    "owner": "ScottMeyer_OWP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/uYrPnJ33AoJIVlaW/arcgis/rest/services/Soil_R_Factor/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

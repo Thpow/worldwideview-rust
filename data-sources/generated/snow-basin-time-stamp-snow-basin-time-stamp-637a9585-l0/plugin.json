@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/SNOW_BASIN_TIME_STAMP/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SNOW_BASIN_TIME_STAMP' from 'Snow Basin Time Stamp'. Time of Update of Current Snow Basin Indices",
+  "format": "declarative",
+  "id": "arcgis.637a958538e4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Snow Basin Time Stamp",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "637a958538e44b928fda568784cbb8eb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=637a958538e44b928fda568784cbb8eb",
+    "layerName": "SNOW_BASIN_TIME_STAMP",
+    "license": "see upstream item/service terms",
+    "modified": 1592589035000,
+    "numViews": 93812,
+    "owner": "EM.RFC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/SNOW_BASIN_TIME_STAMP/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

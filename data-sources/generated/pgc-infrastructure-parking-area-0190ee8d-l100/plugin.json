@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/k8yxvICm95iIFicb/arcgis/rest/services/PGC_Infrastructure/FeatureServer/100/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Parking Area' from 'PGC Infrastructure'. Regional Headquarters, Visitor Centers, Parking Areas, Signs, Gates, and Boat Launches on State Game Lands.",
+  "format": "declarative",
+  "id": "arcgis.0190ee8d699a.l100",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "PGC Infrastructure \u2014 Parking Area",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0190ee8d699a4da080c6c0ad62d049c9",
+    "arcgisLayerId": 100,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0190ee8d699a4da080c6c0ad62d049c9",
+    "layerName": "Parking Area",
+    "license": "see upstream item/service terms",
+    "modified": 1795633370000,
+    "numViews": 77746,
+    "owner": "PAGameCommissionGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/k8yxvICm95iIFicb/arcgis/rest/services/PGC_Infrastructure/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

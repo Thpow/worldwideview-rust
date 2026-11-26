@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/L7G7UyFFygxBTZ4E/arcgis/rest/services/Noise_Contours/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Noise_Contours' from 'Noise Contours'. A study conducted for the Fort Smith Regional Airport to show the effects of jet engine noise from military aircraft on the surrounding area.",
+  "format": "declarative",
+  "id": "arcgis.74d02008b320.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "Noise Contours",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "74d02008b320458ea86ff9ed9140977e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=74d02008b320458ea86ff9ed9140977e",
+    "layerName": "Noise_Contours",
+    "license": "see upstream item/service terms",
+    "modified": 1752166176000,
+    "numViews": 32933,
+    "owner": "jfears_fsm_ar",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/L7G7UyFFygxBTZ4E/arcgis/rest/services/Noise_Contours/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

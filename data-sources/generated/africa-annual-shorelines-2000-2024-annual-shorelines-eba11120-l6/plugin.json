@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/arcgis/rest/services/Annual_Shorelines/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Annual Shorelines' from 'Africa Annual Shorelines (2000-2024)'. Continental dataset documenting two decades of coastal change across Africa. This layer represents the annual median or \u2018most representative\u2019 position of the shoreline at approximately mean sea level tide (0 m Above Mean Sea Level) for each year from 2000 to Present. ",
+  "format": "declarative",
+  "id": "arcgis.eba11120e382.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Annual Shorelines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eba11120e3824363ad04234c1a6850fe",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eba11120e3824363ad04234c1a6850fe",
+    "layerName": "Annual Shorelines",
+    "license": "see upstream item/service terms",
+    "modified": 1755003494000,
+    "numViews": 58639,
+    "owner": "DigitalEarthAfrica",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/arcgis/rest/services/Annual_Shorelines/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

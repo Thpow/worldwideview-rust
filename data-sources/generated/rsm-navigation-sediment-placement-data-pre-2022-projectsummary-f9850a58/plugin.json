@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/RSM_Navigation_Sediment_Placement_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ProjectSummary' from 'RSM_Navigation_Sediment_Placement_Data (pre-2022)'. Publicly releasable content from DIS that has been reviewed for accuracy from Districts (where noted). Dataset is in support of the RSM Navigation Sediment Placement database. Records in this database are pre-2022.",
+  "format": "declarative",
+  "id": "arcgis.f9850a58b12f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "RSM Navigation Sediment Placement Data (pre-2022) \u2014 Project Summary",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f9850a58b12f4ef79793229184ce5a3e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f9850a58b12f4ef79793229184ce5a3e",
+    "layerName": "ProjectSummary",
+    "license": "see upstream item/service terms",
+    "modified": 1756842955000,
+    "numViews": 110503,
+    "owner": "usace_sam_rd3",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/RSM_Navigation_Sediment_Placement_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/RyxlXSfFi87rAosq/arcgis/rest/services/NDOWBigGameDistributions/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Occupied_Black_Bear_Distribution' from 'NDOW Big Game Distributions'. Maps depicting the occupied seasonal habitat distributions and movement corridors of Nevada big game species.",
+  "format": "declarative",
+  "id": "arcgis.7ddbbb7934a0.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NDOW Big Game Distributions \u2014 Occupied Black Bear Distribution",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7ddbbb7934a04de09c75d7c3a8b1ff5d",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7ddbbb7934a04de09c75d7c3a8b1ff5d",
+    "layerName": "Occupied_Black_Bear_Distribution",
+    "license": "see upstream item/service terms",
+    "modified": 1743793125000,
+    "numViews": 125894,
+    "owner": "NDOW_DEV",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/RyxlXSfFi87rAosq/arcgis/rest/services/NDOWBigGameDistributions/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

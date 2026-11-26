@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/hVnyNvwbpFFPDV5j/arcgis/rest/services/EJ_Map_draft/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'tri_clip' from 'EJ_Map_draft'. ej map draft",
+  "format": "declarative",
+  "id": "arcgis.9eb7e56261a7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "EJ Map \u2014 tri clip",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9eb7e56261a743f0a5e1e5f95853ceb6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9eb7e56261a743f0a5e1e5f95853ceb6",
+    "layerName": "tri_clip",
+    "license": "see upstream item/service terms",
+    "modified": 1510540817000,
+    "numViews": 174763,
+    "owner": "tcaspi7",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/hVnyNvwbpFFPDV5j/arcgis/rest/services/EJ_Map_draft/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

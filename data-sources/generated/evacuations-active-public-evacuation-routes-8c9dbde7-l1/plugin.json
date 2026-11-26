@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/Uwyw37ql2fL8p2wi/arcgis/rest/services/Evacuations_active_public_3a3cf46f86234c4a83c3190200efe22b/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Evacuation Routes' from 'Evacuations_active_public'. A public feature layer view used to view active evacuation routes, areas, and their status.",
+  "format": "declarative",
+  "id": "arcgis.8c9dbde7bf8e.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Evacuations active public \u2014 Evacuation Routes (tbingham)",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8c9dbde7bf8e4098b24bfd7b9fc701fe",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8c9dbde7bf8e4098b24bfd7b9fc701fe",
+    "layerName": "Evacuation Routes",
+    "license": "see upstream item/service terms",
+    "modified": 1656613990000,
+    "numViews": 65532,
+    "owner": "tbingham",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/Uwyw37ql2fL8p2wi/arcgis/rest/services/Evacuations_active_public_3a3cf46f86234c4a83c3190200efe22b/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

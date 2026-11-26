@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/Lpf5uekGKCMMIEUK/arcgis/rest/services/Reporting_Vaccination/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Vaccination by Precinct' from 'Vaccination by Precinct'. Fort Bend County COVID-19 cases by Commissioner Precinct",
+  "format": "declarative",
+  "id": "arcgis.b2767b878c43.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Vaccination by Precinct",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b2767b878c4348aca58aa6266d8cca1b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b2767b878c4348aca58aa6266d8cca1b",
+    "layerName": "Vaccination by Precinct",
+    "license": "see upstream item/service terms",
+    "modified": 1625677929000,
+    "numViews": 102502,
+    "owner": "ds_hhsgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/Lpf5uekGKCMMIEUK/arcgis/rest/services/Reporting_Vaccination/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

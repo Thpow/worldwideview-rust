@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/SXlSqsMsFxtSuzjx/arcgis/rest/services/Sewer_Test_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Manholes' from 'Sewer_System_Public'. City of Mt. Juliet Sewer System Data",
+  "format": "declarative",
+  "id": "arcgis.5069b3c93dda.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Sewer System Public \u2014 Manholes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5069b3c93dda4aa2a14ff78f9b0042cb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5069b3c93dda4aa2a14ff78f9b0042cb",
+    "layerName": "Manholes",
+    "license": "see upstream item/service terms",
+    "modified": 1763662791000,
+    "numViews": 43579,
+    "owner": "realy_mtjuliet",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/SXlSqsMsFxtSuzjx/arcgis/rest/services/Sewer_Test_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

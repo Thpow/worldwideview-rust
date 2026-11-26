@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/SQVxkeGOcRYhZqOD/arcgis/rest/services/Critical_Manholes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Critical_Manholes' from 'Critical Manholes'. City of Taylor WW Collection System",
+  "format": "declarative",
+  "id": "arcgis.4023d22bc3d3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Critical Manholes",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4023d22bc3d34afd9e74f54d8be5762d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4023d22bc3d34afd9e74f54d8be5762d",
+    "layerName": "Critical_Manholes",
+    "license": "see upstream item/service terms",
+    "modified": 1656097057000,
+    "numViews": 132482,
+    "owner": "CityOfTaylorGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/SQVxkeGOcRYhZqOD/arcgis/rest/services/Critical_Manholes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

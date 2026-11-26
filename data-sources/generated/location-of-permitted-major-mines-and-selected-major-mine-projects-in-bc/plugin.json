@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/geojsonMMTI/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'geojsonMMTI_0' from 'Location of Permitted Major Mines and Selected Major Mine Projects in BC'. Geographical point locations of permitted major mines and selected major mine projects in British Columbia",
+  "format": "declarative",
+  "id": "arcgis.d732262e122d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Location of Permitted Major Mines and Selected Major Mine Projects in BC \u2014 geojsonMMTI 0",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d732262e122d4153bbb7e8f92329cfc6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d732262e122d4153bbb7e8f92329cfc6",
+    "layerName": "geojsonMMTI_0",
+    "license": "see upstream item/service terms",
+    "modified": 1576876363000,
+    "numViews": 185760,
+    "owner": "PX.EMLI.GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/geojsonMMTI/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

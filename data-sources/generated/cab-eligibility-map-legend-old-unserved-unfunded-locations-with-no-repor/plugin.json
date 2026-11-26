@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/mSDBiLWaIfH92NqI/arcgis/rest/services/CAB_Eligibility_Map_LEGEND/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Unserved & Unfunded Locations with No Reported Service ' from 'CAB Eligibility Map_LEGEND_old'. Broadband serviceable locations (BSLs) from the FCC Serviceable Location Fabric dataset for North Carolina, categorized into locations that are eligible for future funding (Unserved and Underserved) and locations that are ineligible for future funding (Served or received funding through past federal or state broadband funding programs). For LEGEND ",
+  "format": "declarative",
+  "id": "arcgis.e1ddb2cddc58.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "CAB Eligibility Map Legend \u2014 Unserved & Unfunded Locations with No Reported Service",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e1ddb2cddc584c52b36bff2ee26f4f4f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e1ddb2cddc584c52b36bff2ee26f4f4f",
+    "layerName": "Unserved & Unfunded Locations with No Reported Service ",
+    "license": "see upstream item/service terms",
+    "modified": 1738254835000,
+    "numViews": 106838,
+    "owner": "bdshelton",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/mSDBiLWaIfH92NqI/arcgis/rest/services/CAB_Eligibility_Map_LEGEND/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

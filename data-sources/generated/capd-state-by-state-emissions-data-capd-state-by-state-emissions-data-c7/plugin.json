@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/CAPD_State_by_State_Emissions_Data_/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CAPD_State_by_State_Emissions_Data_' from 'CAPD State by State Emissions Data '. This feature layer includes state-by-state emissions from CSAPR and ARP sources between 1990 and 2022. The map includes state-by-state emissions for SO\u2082, annual NO\u2093, Ozone Season NO\u2093, CO\u2082, and Hg.",
+  "format": "declarative",
+  "id": "arcgis.c7259da8033c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "CAPD State by State Emissions Data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c7259da8033c4e1b99187773919cba42",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c7259da8033c4e1b99187773919cba42",
+    "layerName": "CAPD_State_by_State_Emissions_Data_",
+    "license": "see upstream item/service terms",
+    "modified": 1727381291000,
+    "numViews": 50325,
+    "owner": "khollerb_EPA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/CAPD_State_by_State_Emissions_Data_/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

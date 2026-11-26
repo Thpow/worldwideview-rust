@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/ALxeDxaeNjQo1Mf0/arcgis/rest/services/TsunamiEvacuationZones/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Otago Tsunami Evacuation Zones' from 'Otago Tsunami Evacuation Zones'. Tsunami Evacuation Zones, areas that you may need to evacuate from if you feel a long or strong earthquake, or if there is an official tsunami warning.",
+  "format": "declarative",
+  "id": "arcgis.57921d0bf556.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Otago Tsunami Evacuation Zones",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "57921d0bf5564b6fbdd6a49e6cd649cb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=57921d0bf5564b6fbdd6a49e6cd649cb",
+    "layerName": "Otago Tsunami Evacuation Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1748385006000,
+    "numViews": 70456,
+    "owner": "OTAGOREGIONALCOUNCIL_ORCNZ",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/ALxeDxaeNjQo1Mf0/arcgis/rest/services/TsunamiEvacuationZones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

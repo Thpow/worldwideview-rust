@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/k8yxvICm95iIFicb/arcgis/rest/services/Habitat_Treatments/FeatureServer/900/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Habitat Treatments - Forestry' from 'Habitat Treatments'. Habitat treatments completed on State Game Lands.",
+  "format": "declarative",
+  "id": "arcgis.9ed25a65620b.l900",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Habitat Treatments \u2014 Habitat Treatments - Forestry",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9ed25a65620b445a894cfca2f526cbdb",
+    "arcgisLayerId": 900,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9ed25a65620b445a894cfca2f526cbdb",
+    "layerName": "Habitat Treatments - Forestry",
+    "license": "see upstream item/service terms",
+    "modified": 1787137977000,
+    "numViews": 169992,
+    "owner": "PAGameCommissionGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/k8yxvICm95iIFicb/arcgis/rest/services/Habitat_Treatments/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/sAM6cEtLhQaR2pX6/arcgis/rest/services/BASIN_POLY/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BASIN_POLY' from 'BASIN_POLY'. The polygon features define the contributing drainage area for individual reservoirs, lakes, ponds and river and stream reaches in Connecticut. These are hydrologic land units where precipitation is collected. Rain falling in a basin may take two courses. It may both run over the land and quickly enter surface watercourses, or it may soak into the ",
+  "format": "declarative",
+  "id": "arcgis.f6d65daf76ac.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "BASIN POLY",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f6d65daf76ac4cff825085a2d79f5066",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f6d65daf76ac4cff825085a2d79f5066",
+    "layerName": "BASIN_POLY",
+    "license": "see upstream item/service terms",
+    "modified": 1562333650000,
+    "numViews": 26195,
+    "owner": "ELBAO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/sAM6cEtLhQaR2pX6/arcgis/rest/services/BASIN_POLY/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

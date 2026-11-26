@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/8PAo5HGmvRMlF2eU/arcgis/rest/services/SLIDO_Release_4p5_wMetadata_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Index_LS_Studies' from 'Statewide Landslide Information Database for Oregon (SLIDO)'. This database is an inventory map of existing landslide studies included in SLIDO-4.5. The landslide inventory (deposits, scarp flanks, and scarp lines) is one of the essential data layers used to delineate regional landslide susceptibility. This inventory is not regulatory, and revisions can happen when new information regarding landslides is foun",
+  "format": "declarative",
+  "id": "arcgis.2052a56a76c5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Statewide Landslide Information Database for Oregon (SLIDO) \u2014 Index LS Studies",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2052a56a76c54c1ab261edb04a5d05bb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2052a56a76c54c1ab261edb04a5d05bb",
+    "layerName": "Index_LS_Studies",
+    "license": "see upstream item/service terms",
+    "modified": 1718319393000,
+    "numViews": 146059,
+    "owner": "OR_FRAMEWORK",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/8PAo5HGmvRMlF2eU/arcgis/rest/services/SLIDO_Release_4p5_wMetadata_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

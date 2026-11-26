@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/VVapzOPgBae5joyC/arcgis/rest/services/CityofSugarLand/FeatureServer/22/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WWTP' from 'CityofSugarLand'. City of Sugar Land",
+  "format": "declarative",
+  "id": "arcgis.f83638c12956.l22",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Cityof Sugar Land \u2014 WWTP",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f83638c12956416284c8606ae76a1784",
+    "arcgisLayerId": 22,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f83638c12956416284c8606ae76a1784",
+    "layerName": "WWTP",
+    "license": "see upstream item/service terms",
+    "modified": 1636545623000,
+    "numViews": 40530,
+    "owner": "seetoner_CDMSmith",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/VVapzOPgBae5joyC/arcgis/rest/services/CityofSugarLand/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

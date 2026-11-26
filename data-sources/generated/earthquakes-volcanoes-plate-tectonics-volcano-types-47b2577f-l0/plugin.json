@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services4.arcgis.com/ZgDywiEiHuPo9jON/arcgis/rest/services/Earthquakes_Volcanoes_Plate_Tectonics/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Volcano_types' from 'Earthquakes_Volcanoes_Plate_Tectonics'. Earthquakes, volcanoes, and seafloor ages data displayed for use with Plate Tectonics lessons",
+  "format": "declarative",
+  "id": "arcgis.47b2577fc574.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Earthquakes Volcanoes Plate Tectonics \u2014 Volcano types",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "47b2577fc57446889acafc3d960d2a0b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=47b2577fc57446889acafc3d960d2a0b",
+    "layerName": "Volcano_types",
+    "license": "see upstream item/service terms",
+    "modified": 1772730447000,
+    "numViews": 157625,
+    "owner": "mpgilligan_fcps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services4.arcgis.com/ZgDywiEiHuPo9jON/arcgis/rest/services/Earthquakes_Volcanoes_Plate_Tectonics/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

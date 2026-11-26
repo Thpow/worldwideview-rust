@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/nGt4QxSblgDfeJn9/arcgis/rest/services/Cities_Precip_and_Temp_RCP_85_2040/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cities_Precip_Temp' from 'Urban Precipitation and Temperature RCP 8.5 2050'. Feature service that combines average precipitation and temperature change predictions in 2040-2059 along with population data for major cities around the world. ",
+  "format": "declarative",
+  "id": "arcgis.cfef8fc1fafc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Urban Precipitation and Temperature RCP 8.5 2050 \u2014 Cities Precip Temp",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cfef8fc1fafc4c47bbdba271aa16d43b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cfef8fc1fafc4c47bbdba271aa16d43b",
+    "layerName": "Cities_Precip_Temp",
+    "license": "see upstream item/service terms",
+    "modified": 1550189328000,
+    "numViews": 50257,
+    "owner": "dpisut",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/nGt4QxSblgDfeJn9/arcgis/rest/services/Cities_Precip_and_Temp_RCP_85_2040/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

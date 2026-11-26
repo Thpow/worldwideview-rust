@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/PLOR6Lqgjdua9pO5/arcgis/rest/services/NCTCOG_GISDATA/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NCTCOG_RAILROADS_2017' from 'NCTCOG_GISDATA'. North Central Texas Council of Governments regional layers",
+  "format": "declarative",
+  "id": "arcgis.ecef75c789d3.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Nctcog Gisdata \u2014 Nctcog Railroads 2017",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ecef75c789d34db996c65e43565f2291",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ecef75c789d34db996c65e43565f2291",
+    "layerName": "NCTCOG_RAILROADS_2017",
+    "license": "see upstream item/service terms",
+    "modified": 1605820969000,
+    "numViews": 212427,
+    "owner": "padministrator_decaturtx",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/PLOR6Lqgjdua9pO5/arcgis/rest/services/NCTCOG_GISDATA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

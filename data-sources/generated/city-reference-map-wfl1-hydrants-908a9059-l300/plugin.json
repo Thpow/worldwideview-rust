@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/iISaUisYi4rM2M0D/arcgis/rest/services/City_Reference_Map_WFL1/FeatureServer/300/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hydrants' from 'City Reference Map_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.908a9059ee5e.l300",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "City Reference Map \u2014 Hydrants",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "908a9059ee5e401abbb441eb06d9c7e8",
+    "arcgisLayerId": 300,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=908a9059ee5e401abbb441eb06d9c7e8",
+    "layerName": "Hydrants",
+    "license": "see upstream item/service terms",
+    "modified": 1703105668000,
+    "numViews": 45633,
+    "owner": "Casey_Delta",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/iISaUisYi4rM2M0D/arcgis/rest/services/City_Reference_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

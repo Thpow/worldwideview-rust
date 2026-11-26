@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Y6ubaOgtVe9iI9sU/arcgis/rest/services/Levy_County_Environment_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Municipality' from 'Levy County Environment_WFL1'. Environmental Information for Levy County, Florida",
+  "format": "declarative",
+  "id": "arcgis.cf3659cf5c36.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Levy County Environment \u2014 Municipality",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cf3659cf5c3644379fa799cae4ed65c7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cf3659cf5c3644379fa799cae4ed65c7",
+    "layerName": "Municipality",
+    "license": "see upstream item/service terms",
+    "modified": 1776781531000,
+    "numViews": 153055,
+    "owner": "nasim_levypz",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Y6ubaOgtVe9iI9sU/arcgis/rest/services/Levy_County_Environment_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

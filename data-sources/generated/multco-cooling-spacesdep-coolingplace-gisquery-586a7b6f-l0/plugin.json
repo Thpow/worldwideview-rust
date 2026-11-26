@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/x7DNZL1YqNQVNykA/arcgis/rest/services/Weather_event_support_centers_worksheet_for_Multnomah_County/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1996"
+  },
+  "description": "ArcGIS FeatureServer layer 'CoolingPlace_GISquery' from 'MultCo_Cooling_SpacesDEP'. The data connection for this layer is broken and a new on is in process to be completed by 07/03/2024 - note the name on this layer is now DEP (for deprecated).Comprehensive dataset of severe weather support centers such as cooling areas for heat events (pools, misters, AC facilities, etc.) or warming centers in winter.",
+  "format": "declarative",
+  "id": "arcgis.586a7b6f188d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "MultCo Cooling SpacesDEP \u2014 Cooling Place GISquery",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1996
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "586a7b6f188d4bf5ae77045202896d74",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=586a7b6f188d4bf5ae77045202896d74",
+    "layerName": "CoolingPlace_GISquery",
+    "license": "see upstream item/service terms",
+    "modified": 1720041938000,
+    "numViews": 49496,
+    "owner": "waynec@co.multnomah.or.us_multco",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/x7DNZL1YqNQVNykA/arcgis/rest/services/Weather_event_support_centers_worksheet_for_Multnomah_County/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

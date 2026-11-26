@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/SaBe5HMtmnbqSWlu/arcgis/rest/services/KhersonFloodExtent/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'KhersonFloodExtent' from 'KhersonFloodExtent'. Flooding extent for the Nova Kakhovka Dam burst in June 2023 as of June 9, 2023 for the Interactive swipe map. ",
+  "format": "declarative",
+  "id": "arcgis.dac943de5d04.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Kherson Flood Extent",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dac943de5d044e118427642e3b80549c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dac943de5d044e118427642e3b80549c",
+    "layerName": "KhersonFloodExtent",
+    "license": "see upstream item/service terms",
+    "modified": 1686856347000,
+    "numViews": 148098,
+    "owner": "gbarros_understandingwar",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/SaBe5HMtmnbqSWlu/arcgis/rest/services/KhersonFloodExtent/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

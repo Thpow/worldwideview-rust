@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/IMW_2020_earthquakes_webmap_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'epicenter_UT' from 'IMW 2020 earthquakes webmap_WFL1'. These webmap layers are for IMW 2020 earthquakes webmap. It helps show different aspects of these earthquakes including epicenters, intensity contours, seismic station, foreshocks and aftershocks.",
+  "format": "declarative",
+  "id": "arcgis.5f52f6c18561.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "IMW 2020 earthquakes webmap \u2014 epicenter UT",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5f52f6c185614a3d94dab2a2e2d51914",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5f52f6c185614a3d94dab2a2e2d51914",
+    "layerName": "epicenter_UT",
+    "license": "see upstream item/service terms",
+    "modified": 1623264876000,
+    "numViews": 207874,
+    "owner": "rschmitt@usgs.gov_USGS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/IMW_2020_earthquakes_webmap_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

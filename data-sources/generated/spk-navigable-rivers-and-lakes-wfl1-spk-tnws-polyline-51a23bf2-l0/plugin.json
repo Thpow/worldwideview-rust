@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/fIxWxKCksQz2Hltv/arcgis/rest/services/SPK_Navigable_Rivers_and_Lakes_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SPK TNWs Polyline' from 'SPK Navigable Rivers and Lakes_WFL1'. SPK Navigable Rivers and Lakes",
+  "format": "declarative",
+  "id": "arcgis.51a23bf25105.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "SPK Navigable Rivers and Lakes \u2014 SPK TNWs Polyline",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "51a23bf251054a2790fbcc24eff3d038",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=51a23bf251054a2790fbcc24eff3d038",
+    "layerName": "SPK TNWs Polyline",
+    "license": "see upstream item/service terms",
+    "modified": 1747780423000,
+    "numViews": 55465,
+    "owner": "Jason@USACE",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/fIxWxKCksQz2Hltv/arcgis/rest/services/SPK_Navigable_Rivers_and_Lakes_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

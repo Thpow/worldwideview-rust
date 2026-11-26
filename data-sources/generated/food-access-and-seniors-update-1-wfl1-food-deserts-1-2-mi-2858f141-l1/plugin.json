@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/HYLRafMc4Ux6DA8c/arcgis/rest/services/Food_Access_and_Seniors_Update_1_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Food Deserts (1/2 mi)' from 'Food Access and Seniors Update 1_WFL1'. Several layers pertaining to food access, poverty, and senior citizens for analysis of needs in Cobb County by tract. Data sourced from the USDA and US Census. Update: cleaned up attributes and pop-ups, added LA and LILA for 1/2 mile stats.",
+  "format": "declarative",
+  "id": "arcgis.2858f1412580.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Food Access and Seniors Update 1 \u2014 Food Deserts (1/2 mi)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2858f1412580495db9d75fbfd56812bc",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2858f1412580495db9d75fbfd56812bc",
+    "layerName": "Food Deserts (1/2 mi)",
+    "license": "see upstream item/service terms",
+    "modified": 1576258508000,
+    "numViews": 29633,
+    "owner": "CobbCountyCore",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/HYLRafMc4Ux6DA8c/arcgis/rest/services/Food_Access_and_Seniors_Update_1_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

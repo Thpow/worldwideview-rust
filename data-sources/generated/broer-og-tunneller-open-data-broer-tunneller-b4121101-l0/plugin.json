@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/QcgJt0vVxSaqMKl7/arcgis/rest/services/Broer_og_tunneller_OpenData/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Broer_tunneller' from 'Broer og tunneller (Open Data)'. Banedanmarks broer og tunneller i drift",
+  "format": "declarative",
+  "id": "arcgis.b4121101c1ce.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Broer og tunneller (Open Data) \u2014 Broer tunneller",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b4121101c1ce42bc998052155d43769d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b4121101c1ce42bc998052155d43769d",
+    "layerName": "Broer_tunneller",
+    "license": "see upstream item/service terms",
+    "modified": 1743168960000,
+    "numViews": 130959,
+    "owner": "arcgisonline_dataejer",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/QcgJt0vVxSaqMKl7/arcgis/rest/services/Broer_og_tunneller_OpenData/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

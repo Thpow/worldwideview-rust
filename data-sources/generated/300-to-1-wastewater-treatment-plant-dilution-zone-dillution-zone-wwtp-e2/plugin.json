@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/300_to_1_Wastewater_Treatment_Plant_Dilution_Zone/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'dillution_zone_WWTP' from '300 to 1 Wastewater Treatment Plant Dilution Zone'. Areas adjacent to wastewater treatment plant outfalls where Limited Purpose Aquaculture (LPA) cannot be sited.",
+  "format": "declarative",
+  "id": "arcgis.e216a1c7d192.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "300 to 1 Wastewater Treatment Plant Dilution Zone \u2014 dillution zone WWTP",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e216a1c7d19241db81948799d517a906",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e216a1c7d19241db81948799d517a906",
+    "layerName": "dillution_zone_WWTP",
+    "license": "see upstream item/service terms",
+    "modified": 1653057882000,
+    "numViews": 214524,
+    "owner": "Kelsey.Peterson@maine.gov_maine",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/300_to_1_Wastewater_Treatment_Plant_Dilution_Zone/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

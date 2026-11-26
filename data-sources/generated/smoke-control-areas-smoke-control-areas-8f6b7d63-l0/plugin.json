@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/8BCxIKxxRBT1Jsaz/arcgis/rest/services/Smoke_Control_Areas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Smoke_Control_Areas' from 'Smoke Control Areas'. Smoke Control Areas within Craven District Council Administrative Area",
+  "format": "declarative",
+  "id": "arcgis.8f6b7d63e515.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Smoke Control Areas (Wendy Feather)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8f6b7d63e51547d49eb2b27c727e361b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8f6b7d63e51547d49eb2b27c727e361b",
+    "layerName": "Smoke_Control_Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1682416122000,
+    "numViews": 44098,
+    "owner": "WendyFeather",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/8BCxIKxxRBT1Jsaz/arcgis/rest/services/Smoke_Control_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

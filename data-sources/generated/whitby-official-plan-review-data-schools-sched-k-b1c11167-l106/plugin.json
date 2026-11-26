@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ATdLnvuMRJk8AGkQ/arcgis/rest/services/Whitby_Official_Plan_Review/FeatureServer/106/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Schools_Sched_K' from 'Whitby Official Plan Review Data'. Data being used in Whitby's Official Plan review.",
+  "format": "declarative",
+  "id": "arcgis.b1c11167459c.l106",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Whitby Official Plan Review Data \u2014 Schools Sched K",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b1c11167459c4067a09bbe3d4f877832",
+    "arcgisLayerId": 106,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b1c11167459c4067a09bbe3d4f877832",
+    "layerName": "Schools_Sched_K",
+    "license": "see upstream item/service terms",
+    "modified": 1728053985000,
+    "numViews": 61034,
+    "owner": "WhitbyGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ATdLnvuMRJk8AGkQ/arcgis/rest/services/Whitby_Official_Plan_Review/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

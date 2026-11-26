@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/HrMiNYsSqqPpLTDE/arcgis/rest/services/MidBris/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Dams and weirs' from 'MidBris'. This is a Hosted Feature Service for the MidBrisbane Walking the Landscape Map Journal",
+  "format": "declarative",
+  "id": "arcgis.dbd62ef2d83d.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "MidBris \u2014 Dams and weirs",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dbd62ef2d83d4d53a5038c89cf344f50",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dbd62ef2d83d4d53a5038c89cf344f50",
+    "layerName": "Dams and weirs",
+    "license": "see upstream item/service terms",
+    "modified": 1461647747000,
+    "numViews": 101792,
+    "owner": "wetlands_qgsp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/HrMiNYsSqqPpLTDE/arcgis/rest/services/MidBris/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

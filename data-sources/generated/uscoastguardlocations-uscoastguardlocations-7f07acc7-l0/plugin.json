@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/7iJyYTjCtKsZS1LR/arcgis/rest/services/USCoastGuardLocations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USCoastGuardLocations' from 'USCoastGuardLocations'. US Coast Guard Locations in coastal Massachusetts created for the 2022 edition of the Sea Level Rise and Coastal Flooding Viewer operated by the Massachusetts Office of Coastal Zone Management (CZM).",
+  "format": "declarative",
+  "id": "arcgis.7f07acc7935e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "US Coast Guard Locations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7f07acc7935e4198b7ef48a051887f12",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7f07acc7935e4198b7ef48a051887f12",
+    "layerName": "USCoastGuardLocations",
+    "license": "see upstream item/service terms",
+    "modified": 1685470027000,
+    "numViews": 67507,
+    "owner": "MassCZM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/7iJyYTjCtKsZS1LR/arcgis/rest/services/USCoastGuardLocations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

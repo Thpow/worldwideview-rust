@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/Qptn479QktK11k72/arcgis/rest/services/PCN_Rehaul_Map_v2/FeatureServer/80/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Towns' from 'PCN Rehaul Map v2'. Full ER PCN map",
+  "format": "declarative",
+  "id": "arcgis.579b299da467.l80",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "PCN Rehaul Map \u2014 Towns",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "579b299da46748ada1339f317310182a",
+    "arcgisLayerId": 80,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=579b299da46748ada1339f317310182a",
+    "layerName": "Towns",
+    "license": "see upstream item/service terms",
+    "modified": 1688656153000,
+    "numViews": 150144,
+    "owner": "michael.ward_eastriding3",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/Qptn479QktK11k72/arcgis/rest/services/PCN_Rehaul_Map_v2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/HrMiNYsSqqPpLTDE/arcgis/rest/services/Lockyer_v1_7/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Dam or weir' from 'Lockyer_v1_7'. This is a feature layer hosted map service for the Lockyer Creek Map Journal",
+  "format": "declarative",
+  "id": "arcgis.be0288747a37.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Lockyer 7 \u2014 Dam or weir",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "be0288747a3749f39a392df78faa61f6",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=be0288747a3749f39a392df78faa61f6",
+    "layerName": "Dam or weir",
+    "license": "see upstream item/service terms",
+    "modified": 1450058905000,
+    "numViews": 98915,
+    "owner": "wetlands_qgsp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/HrMiNYsSqqPpLTDE/arcgis/rest/services/Lockyer_v1_7/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

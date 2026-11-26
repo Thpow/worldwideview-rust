@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/xk4RA36G57mVH7Aw/arcgis/rest/services/Reg19SitesData/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Reg19SitesData' from 'LocalPlanSitesData'. Sites data supporting the Local Plan for housing, employment and gypsy and traveller sites",
+  "format": "declarative",
+  "id": "arcgis.b8a892202ef1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Local Plan Sites Data \u2014 Reg19 Sites Data",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b8a892202ef147a28c44503f7fb9748a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b8a892202ef147a28c44503f7fb9748a",
+    "layerName": "Reg19SitesData",
+    "license": "see upstream item/service terms",
+    "modified": 1781528030000,
+    "numViews": 105718,
+    "owner": "Liam.Powell@dover.gov.uk_DoverDC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/xk4RA36G57mVH7Aw/arcgis/rest/services/Reg19SitesData/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

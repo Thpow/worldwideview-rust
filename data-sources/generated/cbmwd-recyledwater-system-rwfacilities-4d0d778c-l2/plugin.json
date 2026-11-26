@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/zKeJnobNMUux96Vi/arcgis/rest/services/CBMWD_RecyledWater_System/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'rwFacilities' from 'CBMWD_RecyledWater_System'. CBMWD Recyled Water",
+  "format": "declarative",
+  "id": "arcgis.4d0d778c742b.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "CBMWD Recyled Water System \u2014 rw Facilities",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4d0d778c742b4e6ea8347448e647a5b0",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4d0d778c742b4e6ea8347448e647a5b0",
+    "layerName": "rwFacilities",
+    "license": "see upstream item/service terms",
+    "modified": 1768589485000,
+    "numViews": 182796,
+    "owner": "centralbasinmwd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/zKeJnobNMUux96Vi/arcgis/rest/services/CBMWD_RecyledWater_System/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

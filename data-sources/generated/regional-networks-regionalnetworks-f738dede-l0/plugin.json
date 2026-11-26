@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/V7U0SOtZo77TJV8c/arcgis/rest/services/Regional_Network/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RegionalNetworks' from 'Regional Networks'. Feature layer hosted by Office of Intermodal Planning and Investment providing the geographic representation of the VTrans Regional Network travel market.",
+  "format": "declarative",
+  "id": "arcgis.f738dede660f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Regional Networks",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f738dede660f4d0e824dbb4f76c97557",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f738dede660f4d0e824dbb4f76c97557",
+    "layerName": "RegionalNetworks",
+    "license": "see upstream item/service terms",
+    "modified": 1791205603000,
+    "numViews": 56180,
+    "owner": "oipi.admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/V7U0SOtZo77TJV8c/arcgis/rest/services/Regional_Network/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

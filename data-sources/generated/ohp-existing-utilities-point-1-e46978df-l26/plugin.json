@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/MJL7ERS6nTm5gNLo/arcgis/rest/services/OHP_EXISTING_UTILITIES/FeatureServer/26/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Point_1' from 'OHP_EXISTING UTILITIES'. All existing utilities in the OHP project zone",
+  "format": "declarative",
+  "id": "arcgis.e46978df0ef4.l26",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "OHP Existing Utilities \u2014 Point 1",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e46978df0ef445968c4a936e89838204",
+    "arcgisLayerId": 26,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e46978df0ef445968c4a936e89838204",
+    "layerName": "Point_1",
+    "license": "see upstream item/service terms",
+    "modified": 1781093485000,
+    "numViews": 126241,
+    "owner": "alberto.quinones",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/MJL7ERS6nTm5gNLo/arcgis/rest/services/OHP_EXISTING_UTILITIES/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

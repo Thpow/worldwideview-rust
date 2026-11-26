@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/jQV6VMr2Loovu7GU/arcgis/rest/services/Metis_Settlements_Alberta/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Metis_Settlements_AB__WebM' from 'Metis Settlements (Alberta)'. The locations of Metis settlements located in Alberta, Canada.",
+  "format": "declarative",
+  "id": "arcgis.65e4510a3ecc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Metis Settlements (Alberta) \u2014 Metis Settlements AB WebM",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "65e4510a3ecc418fbbcf523a23f1db0d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=65e4510a3ecc418fbbcf523a23f1db0d",
+    "layerName": "Metis_Settlements_AB__WebM",
+    "license": "see upstream item/service terms",
+    "modified": 1648841813000,
+    "numViews": 117906,
+    "owner": "alberta-geological-survey",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/jQV6VMr2Loovu7GU/arcgis/rest/services/Metis_Settlements_Alberta/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

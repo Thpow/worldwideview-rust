@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/MbAE16Yh5vFeqsTC/arcgis/rest/services/CT_2020_HPA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CT_2020_HPA' from 'CT_2020_HPA'. High Poverty Area",
+  "format": "declarative",
+  "id": "arcgis.c591c96d7a55.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "CT 2020 HPA",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c591c96d7a55402cb436d6f34917eab3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c591c96d7a55402cb436d6f34917eab3",
+    "layerName": "CT_2020_HPA",
+    "license": "see upstream item/service terms",
+    "modified": 1747924374000,
+    "numViews": 36546,
+    "owner": "isaiah.cherkas_icf",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/MbAE16Yh5vFeqsTC/arcgis/rest/services/CT_2020_HPA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

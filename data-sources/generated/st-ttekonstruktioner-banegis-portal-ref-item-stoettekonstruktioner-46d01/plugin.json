@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.bane.dk/server/rest/services/Hosted/Stoettekonstruktioner_Opendata/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Stoettekonstruktioner' from 'St\u00f8ttekonstruktioner (BaneGIS Portal/ref. item)'. St\u00f8ttekonstruktioner (Open Data)",
+  "format": "declarative",
+  "id": "arcgis.46d01e0e0c2a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "St\u00f8ttekonstruktioner (BaneGIS Portal/ref. item) \u2014 Stoettekonstruktioner",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "46d01e0e0c2a4ea78ec7c99e97ffa598",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=46d01e0e0c2a4ea78ec7c99e97ffa598",
+    "layerName": "Stoettekonstruktioner",
+    "license": "see upstream item/service terms",
+    "modified": 1749202500000,
+    "numViews": 148427,
+    "owner": "arcgisonline_dataejer",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.bane.dk/server/rest/services/Hosted/Stoettekonstruktioner_Opendata/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

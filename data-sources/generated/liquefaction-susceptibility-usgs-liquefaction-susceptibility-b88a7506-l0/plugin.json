@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/i2dkYWmb4wHvYPda/arcgis/rest/services/usgs_liquefaction_susceptibility/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'usgs_liquefaction_susceptibility' from 'Liquefaction Susceptibility'. Delineation of different types and ages of Quaternary deposits and their susceptibility to liquefaction. Provides a framework for the architecture and history of the Quaternary sedimentary basins, which is used in estimating earthquake shaking.",
+  "format": "declarative",
+  "id": "arcgis.b88a7506b305.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "usgs liquefaction susceptibility",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b88a7506b3054189b2cbd475371b1199",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b88a7506b3054189b2cbd475371b1199",
+    "layerName": "usgs_liquefaction_susceptibility",
+    "license": "see upstream item/service terms",
+    "modified": 1670006956000,
+    "numViews": 43724,
+    "owner": "orgData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/i2dkYWmb4wHvYPda/arcgis/rest/services/usgs_liquefaction_susceptibility/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

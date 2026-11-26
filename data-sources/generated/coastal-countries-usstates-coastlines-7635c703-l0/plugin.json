@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/JNsV9gwtc6W7wYcK/arcgis/rest/services/coastal_countries_USstates/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'coastlines' from 'coastal countries USstates'. This feature service contains US states, countries and coastal lines of the world.",
+  "format": "declarative",
+  "id": "arcgis.7635c7034892.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "coastal countries USstates \u2014 coastlines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7635c703489246c186d17e688bfabfee",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7635c703489246c186d17e688bfabfee",
+    "layerName": "coastlines",
+    "license": "see upstream item/service terms",
+    "modified": 1792262875000,
+    "numViews": 40367,
+    "owner": "rssemmens_kscgeog",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/JNsV9gwtc6W7wYcK/arcgis/rest/services/coastal_countries_USstates/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

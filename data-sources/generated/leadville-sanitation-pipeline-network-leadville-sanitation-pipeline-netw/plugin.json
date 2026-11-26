@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/38PTfoP8IjlBsxZN/arcgis/rest/services/Leadville_Sanitation_Pipeline_Network/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Leadville_Sanitation_Pipeline_Network' from 'Leadville Sanitation Pipeline Network'. The best data available of Leadville Sanitation District's pipeline network in Leadville, Colorado, and surrounding areas. Please consult with Leadville Sanitation for any questions or concerns about this data.",
+  "format": "declarative",
+  "id": "arcgis.f24c2e66f45f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Leadville Sanitation Pipeline Network",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f24c2e66f45f40bd962d63c47265f1f7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f24c2e66f45f40bd962d63c47265f1f7",
+    "layerName": "Leadville_Sanitation_Pipeline_Network",
+    "license": "see upstream item/service terms",
+    "modified": 1756846042000,
+    "numViews": 99945,
+    "owner": "Appraiser2018",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/38PTfoP8IjlBsxZN/arcgis/rest/services/Leadville_Sanitation_Pipeline_Network/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/WSiUmUhlFx4CtMBB/arcgis/rest/services/Exaggerated_Plume_Height_(MISR)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'all_plumes_exaggerated_50x_20191216' from 'Exaggerated (20x) Plume Height (MISR) on 12/16/19 for the Australian Fires'.",
+  "format": "declarative",
+  "id": "arcgis.9f7ccef738ea.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Exaggerated (20x) Plume Height (MISR) on 12/16/19 for the Australian Fires \u2014 all plumes",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9f7ccef738ea4b64840387cf84214f5c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9f7ccef738ea4b64840387cf84214f5c",
+    "layerName": "all_plumes_exaggerated_50x_20191216",
+    "license": "see upstream item/service terms",
+    "modified": 1633614995000,
+    "numViews": 31538,
+    "owner": "gwlayne_NASA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/WSiUmUhlFx4CtMBB/arcgis/rest/services/Exaggerated_Plume_Height_(MISR)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

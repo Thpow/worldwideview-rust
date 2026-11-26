@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/YBp5dUuxCMd8W1EI/arcgis/rest/services/2020_LIHM/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EJ_2020_Final_BG' from 'Environmental Justice Areas'. Environmental Justice areas as of 2020. Created with various factors related to environmental impact of the Sacramento region.",
+  "format": "declarative",
+  "id": "arcgis.bd8e95f309f5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Environmental Justice Areas \u2014 EJ 2020 Final BG",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bd8e95f309f54ea5b9a50f159b941c81",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bd8e95f309f54ea5b9a50f159b941c81",
+    "layerName": "EJ_2020_Final_BG",
+    "license": "see upstream item/service terms",
+    "modified": 1677283624000,
+    "numViews": 52307,
+    "owner": "SACOG_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/YBp5dUuxCMd8W1EI/arcgis/rest/services/2020_LIHM/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

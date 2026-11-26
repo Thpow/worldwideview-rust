@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/nJbIFHiSnaX0z0hS/arcgis/rest/services/PONTOTOC_FLOOD_ZONES/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PONTOTOC_FLOOD_ZONES' from 'PONTOTOC_FLOOD_ZONES'. The FIRM is the basis for floodplain management, mitigation, and insurance activities for the National Flood Insurance Program (NFIP). Insurance applications include enforcement of the mandatory purchase requirement of the Flood Disaster Protection Act, which \"... requires the purchase of flood insurance by property owners who are being assisted by",
+  "format": "declarative",
+  "id": "arcgis.b15d23ccb5d2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Pontotoc FLOOD ZONES",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b15d23ccb5d24b3fa7b80955f1aebadb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b15d23ccb5d24b3fa7b80955f1aebadb",
+    "layerName": "PONTOTOC_FLOOD_ZONES",
+    "license": "see upstream item/service terms",
+    "modified": 1733954476000,
+    "numViews": 70363,
+    "owner": "aaronjhosford",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/nJbIFHiSnaX0z0hS/arcgis/rest/services/PONTOTOC_FLOOD_ZONES/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

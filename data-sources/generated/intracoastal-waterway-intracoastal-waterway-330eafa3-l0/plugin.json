@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/jcVUvxpWnajErgCr/arcgis/rest/services/Intracoastal_Waterway/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Intracoastal_Waterway' from 'Intracoastal_Waterway'. The approximate alignment of the Gulf Intracoastal Waterway as it passes through Mississippi Sound, Mobile Bay, Bon Secour Bay and Perdido Bay.",
+  "format": "declarative",
+  "id": "arcgis.330eafa313a3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Intracoastal Waterway",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "330eafa313a347e8bd4fbcfd3c5f09a7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=330eafa313a347e8bd4fbcfd3c5f09a7",
+    "layerName": "Intracoastal_Waterway",
+    "license": "see upstream item/service terms",
+    "modified": 1631636968000,
+    "numViews": 40257,
+    "owner": "rrigby_ALDCNR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/jcVUvxpWnajErgCr/arcgis/rest/services/Intracoastal_Waterway/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

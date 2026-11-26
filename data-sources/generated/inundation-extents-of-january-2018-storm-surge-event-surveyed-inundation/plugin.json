@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/2bzQ0Ix3iO7MItUa/arcgis/rest/services/Inundation_Extents_of_January_2018_storm_surge_event/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Surveyed Inundation Extent' from 'Inundation extents of January 2018 storm surge event'. Surveyed points that show the inundation extent for the 4-6 January 2018 storm surge event at locations along the Firth of Thames and Coromandel Peninsula. Inundation extent polygons have been mapped along the Kaiaua Miranda coastline, based on a desktop study of pasture burn captured in aerial imagery (early 2018) following the 4-6 January 2018 st",
+  "format": "declarative",
+  "id": "arcgis.d70de2033b0f.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Inundation extents of January 2018 storm surge event \u2014 Surveyed Inundation Extent",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d70de2033b0f442296d0870089935ffd",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d70de2033b0f442296d0870089935ffd",
+    "layerName": "Surveyed Inundation Extent",
+    "license": "see upstream item/service terms",
+    "modified": 1794801547000,
+    "numViews": 196018,
+    "owner": "WaikatoRegionalCouncil",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/2bzQ0Ix3iO7MItUa/arcgis/rest/services/Inundation_Extents_of_January_2018_storm_surge_event/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/9zsULJeyrUBZlYEV/arcgis/rest/services/BLM_OGData_Jan2021_Western/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AllAuthorizedBLMOilGasLeases_Western' from 'BLM_OGData_Jan2021_Western'.",
+  "format": "declarative",
+  "id": "arcgis.099fda1adf7a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "BLM OGData Jan2021 Western \u2014 All Authorized BLM Oil Gas Leases Western",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "099fda1adf7a4771b906afb6cb051b79",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=099fda1adf7a4771b906afb6cb051b79",
+    "layerName": "AllAuthorizedBLMOilGasLeases_Western",
+    "license": "see upstream item/service terms",
+    "modified": 1613513425000,
+    "numViews": 112470,
+    "owner": "westernpriorities",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/9zsULJeyrUBZlYEV/arcgis/rest/services/BLM_OGData_Jan2021_Western/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

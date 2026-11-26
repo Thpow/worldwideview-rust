@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/LaneCounty_FinalDA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LaneCountyHFFDA' from 'Lane County Final Damage Assessments'. Final damage assessment layer from Lane County. Point of contact is Adam Vellutini, Lane County GIS. This layer is a copy of date, found here: https://geo.maps.arcgis.com/home/item.html?id=353e232021a64cf7878539f352f02feb",
+  "format": "declarative",
+  "id": "arcgis.b16539f8d657.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Lane County Final Damage Assessments \u2014 Lane County HFFDA",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b16539f8d6574374b64aebb27b24132c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b16539f8d6574374b64aebb27b24132c",
+    "layerName": "LaneCountyHFFDA",
+    "license": "see upstream item/service terms",
+    "modified": 1620256543000,
+    "numViews": 198166,
+    "owner": "Oregon_OEM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/LaneCounty_FinalDA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

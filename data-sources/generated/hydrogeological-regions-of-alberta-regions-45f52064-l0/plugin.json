@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/jQV6VMr2Loovu7GU/arcgis/rest/services/New_Regions_UPDATE_UPDATE/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Regions' from 'Hydrogeological Regions of Alberta'. A feature layer showing the hydrogeological regions of Alberta. Each region has unique groundwater conditions considering regional geology, physiography, and climate.",
+  "format": "declarative",
+  "id": "arcgis.45f520640939.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Hydrogeological Regions of Alberta \u2014 Regions",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "45f5206409394287ae4a414eaa5323c0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=45f5206409394287ae4a414eaa5323c0",
+    "layerName": "Regions",
+    "license": "see upstream item/service terms",
+    "modified": 1619203999000,
+    "numViews": 114953,
+    "owner": "alberta-geological-survey",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/jQV6VMr2Loovu7GU/arcgis/rest/services/New_Regions_UPDATE_UPDATE/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

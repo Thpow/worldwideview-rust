@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/NlsizNmbMFiinWw4/arcgis/rest/services/UBC_Vancouver_Campus_Biodiversity_Asset_Map_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GBIF_occurrence' from 'UBC Vancouver Campus Biodiversity Asset Map_WFL1'. This map is intended to aggregate spatial research data compiled by UBC students through the SEEDS Sustainability Program, relating to campus Biodiversity Assets. Biodiversity assets are defined as places, people, programs, and projects that enhance, conserve, and educate about biodiversity on campus.",
+  "format": "declarative",
+  "id": "arcgis.2f5986c07aa2.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "UBC Vancouver Campus Biodiversity Asset Map \u2014 GBIF occurrence",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2f5986c07aa248dbabf84229b580e644",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2f5986c07aa248dbabf84229b580e644",
+    "layerName": "GBIF_occurrence",
+    "license": "see upstream item/service terms",
+    "modified": 1642546457000,
+    "numViews": 60747,
+    "owner": "bscheuf_UBC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/NlsizNmbMFiinWw4/arcgis/rest/services/UBC_Vancouver_Campus_Biodiversity_Asset_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

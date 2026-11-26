@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/hWByVnSkh6ElzHkf/arcgis/rest/services/Flood_Extent_Observations_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HawkesBay_FloodExtentObservations' from 'Flood_Extent_Observations_gdb'. This layer indicates the extent of major weather event flooding from analysis based on information such as photographs, videos, satellite photos, local council building inspection information and ground contours. The extents have been prepared based on the best information available to the councils and may be subject to change at any time as new in",
+  "format": "declarative",
+  "id": "arcgis.674a0badb228.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "HawkesBay Flood Extent Observations",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "674a0badb22848c7a1af09159d8bcd26",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=674a0badb22848c7a1af09159d8bcd26",
+    "layerName": "HawkesBay_FloodExtentObservations",
+    "license": "see upstream item/service terms",
+    "modified": 1789344252000,
+    "numViews": 27370,
+    "owner": "HBRC_GISAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/hWByVnSkh6ElzHkf/arcgis/rest/services/Flood_Extent_Observations_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

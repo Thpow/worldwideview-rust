@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/DTI_Arrests/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Arrests' from 'Police Transparency - Arrests - Last 90 Days (Dataset)'. This dataset provides demographic information related to recent arrests made in the past 90 days by the Tempe Police Department. Demographic fields include race and ethnicity, age range at the time of arrest, and gender for each party. This feature supports specific dashboards on recent arrests. ",
+  "format": "declarative",
+  "id": "arcgis.8931f2aae8f4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Police Transparency - Arrests - Last 90 Days (Dataset) \u2014 Arrests",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8931f2aae8f44e9786d6398c4bdc6151",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8931f2aae8f44e9786d6398c4bdc6151",
+    "layerName": "Arrests",
+    "license": "see upstream item/service terms",
+    "modified": 1779467570000,
+    "numViews": 69476,
+    "owner": "TempeData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/lQySeXwbBg53XWDi/arcgis/rest/services/DTI_Arrests/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

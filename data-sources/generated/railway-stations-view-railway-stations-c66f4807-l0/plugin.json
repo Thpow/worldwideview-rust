@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/kkZ3q6EOlzIRG0yO/arcgis/rest/services/Railway_stations_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Railway_stations' from 'Railway stations view'.",
+  "format": "declarative",
+  "id": "arcgis.c66f4807b944.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Railway stations view \u2014 Railway stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c66f4807b9444a9cb3e4508aa1d1eaf8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c66f4807b9444a9cb3e4508aa1d1eaf8",
+    "layerName": "Railway_stations",
+    "license": "see upstream item/service terms",
+    "modified": 1784042541000,
+    "numViews": 85582,
+    "owner": "Matthew.Wylie@salford.gov.uk",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/kkZ3q6EOlzIRG0yO/arcgis/rest/services/Railway_stations_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/DlJzJLOZpPXmMpWi/arcgis/rest/services/CRE_2022_Tracts_view/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tract' from 'Community Resilience Estimates 2022: Census Tracts'. The Community Resilience Estimates (CRE) provides an easily understood metric for how socially vulnerable every neighborhood in the United States is to the impacts of disasters. Contains estimates for the nation, states, counties, and tracts.",
+  "format": "declarative",
+  "id": "arcgis.e8f5ff5ac7a3.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Community Resilience Estimates 2022 \u2014 Tract",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e8f5ff5ac7a347b3a95076ed41749583",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e8f5ff5ac7a347b3a95076ed41749583",
+    "layerName": "Tract",
+    "license": "see upstream item/service terms",
+    "modified": 1741037530000,
+    "numViews": 50203,
+    "owner": "Census_OpenData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/DlJzJLOZpPXmMpWi/arcgis/rest/services/CRE_2022_Tracts_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

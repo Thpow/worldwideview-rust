@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Lq3V5RFuTBC9I7kv/arcgis/rest/services/Annual_Index_of_Wind_Driven_Rain_Projections_5km/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Annual Index of Wind Driven Rain - Projections (5km)' from 'Annual Index of Wind Driven Rain - Projections (5km)'. Annual index of wind-driven rain (sum of all wind-driven rain spells in each year) derived from the UK Climate Projections (UKCP18) for a range of future global warming levels provided on a 5km British National Grid (BNG). The annual index is calculated for eight wall orientations corresponding to the cardinal and ordinal points of the compass. Thi",
+  "format": "declarative",
+  "id": "arcgis.013eca12d8d5.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Annual Index of Wind Driven Rain - Projections (5km)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "013eca12d8d54fd6a95e65eca1699e4e",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=013eca12d8d54fd6a95e65eca1699e4e",
+    "layerName": "Annual Index of Wind Driven Rain - Projections (5km)",
+    "license": "see upstream item/service terms",
+    "modified": 1789479018000,
+    "numViews": 43150,
+    "owner": "MetOffice_data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Lq3V5RFuTBC9I7kv/arcgis/rest/services/Annual_Index_of_Wind_Driven_Rain_Projections_5km/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/MD_OZ_INCENTIVE_ZONES/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'County Boundaries' from 'MD_OZ_INCENTIVE_ZONES'. Map service of Maryland Incentive Zones",
+  "format": "declarative",
+  "id": "arcgis.ac87b39fd846.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "MD OZ Incentive ZONES \u2014 County Boundaries",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ac87b39fd846441286cdc7cdfea7a759",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ac87b39fd846441286cdc7cdfea7a759",
+    "layerName": "County Boundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1685030068000,
+    "numViews": 174949,
+    "owner": "BRAD.WOLTERS@maryland.gov_maryland",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/MD_OZ_INCENTIVE_ZONES/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

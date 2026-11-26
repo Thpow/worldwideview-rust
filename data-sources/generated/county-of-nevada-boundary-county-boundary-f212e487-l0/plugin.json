@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/UvqJJ6GFv4u5BZQj/arcgis/rest/services/county_boundary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'county_boundary' from 'County of Nevada Boundary'. The county boundary of the Nevada County, California. Derived from dissolving the parcel polygons.",
+  "format": "declarative",
+  "id": "arcgis.f212e487dabf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "County of Nevada Boundary \u2014 county boundary",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f212e487dabf4f36b525c6771b537ecb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f212e487dabf4f36b525c6771b537ecb",
+    "layerName": "county_boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1597953418000,
+    "numViews": 160414,
+    "owner": "CountyofNevada",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/UvqJJ6GFv4u5BZQj/arcgis/rest/services/county_boundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

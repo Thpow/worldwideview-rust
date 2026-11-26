@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/DCM_Federal_Navigation_Channel_Setbacks/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DCM_Federal_Navigation_Channel_Setbacks' from 'DCM Federal Navigation Channel Setbacks'. Federal Channel Setbacks in North Carolina. Up to date as of June 04, 2015. Data are not maintained by NC DCM.",
+  "format": "declarative",
+  "id": "arcgis.13cd09e74b65.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "DCM Federal Navigation Channel Setbacks",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "13cd09e74b654cdc82f918b0e096b5ea",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=13cd09e74b654cdc82f918b0e096b5ea",
+    "layerName": "DCM_Federal_Navigation_Channel_Setbacks",
+    "license": "see upstream item/service terms",
+    "modified": 1496249464000,
+    "numViews": 145050,
+    "owner": "krrichardson_ncdenr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/DCM_Federal_Navigation_Channel_Setbacks/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

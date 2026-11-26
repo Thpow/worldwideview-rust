@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/G5Ma95RzqJRPKsWL/arcgis/rest/services/OCS_Marine_Minerals_Lease_Areas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'OCS Marine Minerals Lease Areas' from 'OCS Marine Minerals Lease Areas'. The purpose of this dataset is to reflect the current status and spatial extent of non-energy marine mineral leasing activity on the OCS, which is a critical component of the BOEM's comprehensive resource management and stewardship role. The BOEM uses these data to manage OCS marine mineral (sediment) resources, reduce or avoid potential conflicts ",
+  "format": "declarative",
+  "id": "arcgis.31849f4f0c91.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "OCS Marine Minerals Lease Areas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "31849f4f0c9148a480fca5d1dffb092a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=31849f4f0c9148a480fca5d1dffb092a",
+    "layerName": "OCS Marine Minerals Lease Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1795553136000,
+    "numViews": 43140,
+    "owner": "BOEM_MMIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/G5Ma95RzqJRPKsWL/arcgis/rest/services/OCS_Marine_Minerals_Lease_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

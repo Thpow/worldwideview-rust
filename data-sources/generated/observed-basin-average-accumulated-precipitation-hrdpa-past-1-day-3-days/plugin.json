@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/HRDPA_SubBasins_Precipitation_Distribution_Past_1day_3_days__7_days/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Observed_Basin_Average_Accumulated_Precipitation__HRDPA___Past_1day__3_days___7_days_' from 'Observed Basin-Average Accumulated Precipitation (HRDPA - Past 1 day, 3 days & 7 days)'. This polygon layer depicts sub-basin average observed precipitation from the High Resolution Deterministic Precipitation Analysis (HRDPA). Offers insight into how much rain/snow actually fell across each watershed in the past observation period. Observation periods we are interested are for past 1 day, 3 days and 7 days.",
+  "format": "declarative",
+  "id": "arcgis.5fa8d7e44894.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Observed Basin-Average Accumulated Precipitation (HRDPA - Past 1 day, 3 days & 7 days)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5fa8d7e448944e9d84b06420696b127e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5fa8d7e448944e9d84b06420696b127e",
+    "layerName": "Observed_Basin_Average_Accumulated_Precipitation__HRDPA___Past_1day__3_days___7_days_",
+    "license": "see upstream item/service terms",
+    "modified": 1795720301000,
+    "numViews": 39845,
+    "owner": "Manitoba_Government",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/HRDPA_SubBasins_Precipitation_Distribution_Past_1day_3_days__7_days/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

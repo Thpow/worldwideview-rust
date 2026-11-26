@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/Sq7KUOgahdDkqoAp/arcgis/rest/services/Agricultural_Districts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Agricultural_Districts' from 'Agricultural Districts'. REQUIRED: A summary of the intentions with which the data set was developed.",
+  "format": "declarative",
+  "id": "arcgis.8866b06b6f24.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Agricultural Districts",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8866b06b6f244a86983992f4ab543b60",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8866b06b6f244a86983992f4ab543b60",
+    "layerName": "Agricultural_Districts",
+    "license": "see upstream item/service terms",
+    "modified": 1771437098000,
+    "numViews": 203558,
+    "owner": "jcraigmile_wyco",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/Sq7KUOgahdDkqoAp/arcgis/rest/services/Agricultural_Districts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

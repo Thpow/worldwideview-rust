@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/nkunl3y8FDxPkXDl/arcgis/rest/services/arcfy2023/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Distressed Areas, FY 2023' from 'arcfy2023'. ARC's economic status designation for counties and census tracts in the Appalachian Region for fiscal year 2023.",
+  "format": "declarative",
+  "id": "arcgis.2c67c2cff876.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "arcfy2023 \u2014 Distressed Areas, FY 2023",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2c67c2cff8764754a669913677c71f2f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2c67c2cff8764754a669913677c71f2f",
+    "layerName": "Distressed Areas, FY 2023",
+    "license": "see upstream item/service terms",
+    "modified": 1667324369000,
+    "numViews": 176560,
+    "owner": "kwitt_arcgov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/nkunl3y8FDxPkXDl/arcgis/rest/services/arcfy2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

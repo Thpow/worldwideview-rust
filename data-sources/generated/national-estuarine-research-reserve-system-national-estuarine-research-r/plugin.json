@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://coast.noaa.gov/arcgis/rest/services/Hosted/NationalEstuarineResearchReserveSystem/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'National Estuarine Research Reserve System' from 'National Estuarine Research Reserve System'. Established through the Coastal Zone Management Act, the reserve system is a partnership program between NOAA and the coastal states to support ecosystem health and the connection of people to the environment.",
+  "format": "declarative",
+  "id": "arcgis.c3984675bafb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "National Estuarine Research Reserve System",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c3984675bafb4a4b9bb2b10e045fd76f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c3984675bafb4a4b9bb2b10e045fd76f",
+    "layerName": "National Estuarine Research Reserve System",
+    "license": "see upstream item/service terms",
+    "modified": 1767016261000,
+    "numViews": 52312,
+    "owner": "marinecadastre_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://coast.noaa.gov/arcgis/rest/services/Hosted/NationalEstuarineResearchReserveSystem/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

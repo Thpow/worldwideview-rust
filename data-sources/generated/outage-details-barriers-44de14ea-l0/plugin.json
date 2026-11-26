@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/mbo4CkTxRxNUaNGx/arcgis/rest/services/Outage_Details_d371fe1ca6a94066a65bb30693b70a53/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Barriers' from 'Outage Details'. Enables water utilities to share outage information with their staff and customers.",
+  "format": "declarative",
+  "id": "arcgis.44de14ea8124.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Outage Details \u2014 Barriers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "44de14ea81244487b8afc6979b84e578",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=44de14ea81244487b8afc6979b84e578",
+    "layerName": "Barriers",
+    "license": "see upstream item/service terms",
+    "modified": 1524255479000,
+    "numViews": 32482,
+    "owner": "UtilitySolutionsTryItLive",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/mbo4CkTxRxNUaNGx/arcgis/rest/services/Outage_Details_d371fe1ca6a94066a65bb30693b70a53/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/yIZWbv8PF0WADSXn/arcgis/rest/services/PotentialFloodModeling/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Stream Gauge' from 'Flood Risk Modeling'. Flood risk modeling boundary with associated attributes.",
+  "format": "declarative",
+  "id": "arcgis.0e0d89c491d6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Flood Risk Modeling \u2014 Stream Gauge",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0e0d89c491d64a31a91213d3de2b5d72",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0e0d89c491d64a31a91213d3de2b5d72",
+    "layerName": "Stream Gauge",
+    "license": "see upstream item/service terms",
+    "modified": 1779135887000,
+    "numViews": 46962,
+    "owner": "CityofRoseville",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/yIZWbv8PF0WADSXn/arcgis/rest/services/PotentialFloodModeling/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/AqmeshHrlyDataWLoc/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AqmeshHrlyDataWLoc' from 'Air Monitoring Station Hourly Readings'. AQ mesh air quality data aggregated to the hour.",
+  "format": "declarative",
+  "id": "arcgis.7f7293db60ed.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Air Monitoring Station Hourly Readings \u2014 Aqmesh Hrly Data W Loc",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7f7293db60ed4beda4d64b3c848e2a5d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7f7293db60ed4beda4d64b3c848e2a5d",
+    "layerName": "AqmeshHrlyDataWLoc",
+    "license": "see upstream item/service terms",
+    "modified": 1740760335000,
+    "numViews": 76906,
+    "owner": "gisWebService_DallasGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/AqmeshHrlyDataWLoc/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

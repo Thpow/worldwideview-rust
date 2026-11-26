@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/FfXcfzaZUQfAzkvt/arcgis/rest/services/Retrofit_AGOL_20250610_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Retrofit_Properties_Awards' from 'Retrofit_AGOL_20250610_gdb'. Properties included in grant awards (in Rounds 1-3) and eligible for awards (in Round 4) of MBI's Residential Retrofit program.",
+  "format": "declarative",
+  "id": "arcgis.8411198d3835.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Retrofit Properties Awards",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8411198d38354184af45cb35207f95fa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8411198d38354184af45cb35207f95fa",
+    "layerName": "Retrofit_Properties_Awards",
+    "license": "see upstream item/service terms",
+    "modified": 1749744983000,
+    "numViews": 25596,
+    "owner": "mbiadmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/FfXcfzaZUQfAzkvt/arcgis/rest/services/Retrofit_AGOL_20250610_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Municipal_Parcels_by_Owner/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Municipal Parcels: Avondale' from 'Municipal_Parcels_by_Owner'. Municipal Parcels by Owner Group",
+  "format": "declarative",
+  "id": "arcgis.30fbeca1f320.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Municipal Parcels by Owner \u2014 Avondale",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "30fbeca1f320441f8a9fbb8dfec9ee73",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=30fbeca1f320441f8a9fbb8dfec9ee73",
+    "layerName": "Municipal Parcels: Avondale",
+    "license": "see upstream item/service terms",
+    "modified": 1667322474000,
+    "numViews": 49046,
+    "owner": "AQD_PopeR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Municipal_Parcels_by_Owner/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

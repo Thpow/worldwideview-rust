@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/VNBXMoypt7gPCpIk/arcgis/rest/services/TrailsMountain/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TrailsMountain' from 'TrailsMountain'. SDRP Mountain trails. Updated May 4 2022",
+  "format": "declarative",
+  "id": "arcgis.d7f6a1e227a0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Trails Mountain",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d7f6a1e227a04e529d11e91d43e27b55",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d7f6a1e227a04e529d11e91d43e27b55",
+    "layerName": "TrailsMountain",
+    "license": "see upstream item/service terms",
+    "modified": 1653326614000,
+    "numViews": 62766,
+    "owner": "sdrp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/VNBXMoypt7gPCpIk/arcgis/rest/services/TrailsMountain/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

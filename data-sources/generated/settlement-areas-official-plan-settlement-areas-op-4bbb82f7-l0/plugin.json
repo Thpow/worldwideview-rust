@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/YmmKxwNVvLQW5zcm/arcgis/rest/services/LA_settlementArea/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Settlement Areas (OP)' from 'Settlement Areas (Official Plan)'. Official Plan designated Settlement Areas in the County of Lennox & Addington. These represent villages and/or hamlets.",
+  "format": "declarative",
+  "id": "arcgis.4bbb82f7c33c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Settlement Areas (Official Plan) \u2014 Settlement Areas (OP)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4bbb82f7c33c468ea26cf167029a4803",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4bbb82f7c33c468ea26cf167029a4803",
+    "layerName": "Settlement Areas (OP)",
+    "license": "see upstream item/service terms",
+    "modified": 1787687174000,
+    "numViews": 86698,
+    "owner": "LA_County_RB",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/YmmKxwNVvLQW5zcm/arcgis/rest/services/LA_settlementArea/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

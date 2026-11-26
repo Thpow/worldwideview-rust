@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/Public_Shooting_Ranges_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Public Shooting Ranges' from 'Public Shooting Ranges'. This layer contains point data representing the locations of public shooting ranges within West Virginia. It includes information on the name, location, ownership, management, available facilities, allowed activities, and operating hours of each shooting range.",
+  "format": "declarative",
+  "id": "arcgis.a3230b005633.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Public Shooting Ranges",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a3230b0056334e6794208bd1c94c7978",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a3230b0056334e6794208bd1c94c7978",
+    "layerName": "Public Shooting Ranges",
+    "license": "see upstream item/service terms",
+    "modified": 1793112844000,
+    "numViews": 164109,
+    "owner": "bbachman_WVDNR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/SQbkdxLkuQJuLGtx/arcgis/rest/services/Public_Shooting_Ranges_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

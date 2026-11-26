@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/rExmJXzTylAKURvh/arcgis/rest/services/GMP/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Potential Ground Rupture Areas' from 'GMP'. Ground Movement Potential, fr. Cotton, Shires. Displays regions of instable or potentially unstable areas, intended to help constrain risk and future development. Dashed areas are known faults where surface rupture is likely in a seismic event. Single fused layer, Web Mercator projection.",
+  "format": "declarative",
+  "id": "arcgis.840ec564882e.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "GMP \u2014 Potential Ground Rupture Areas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "840ec564882e4c56aaea3fda7ca3f3b3",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=840ec564882e4c56aaea3fda7ca3f3b3",
+    "layerName": "Potential Ground Rupture Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1711049102000,
+    "numViews": 26016,
+    "owner": "patrickk_Saratoga",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/rExmJXzTylAKURvh/arcgis/rest/services/GMP/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

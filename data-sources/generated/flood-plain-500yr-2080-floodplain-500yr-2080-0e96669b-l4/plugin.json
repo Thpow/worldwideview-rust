@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/yG5s3afENB5iO9fj/arcgis/rest/services/Flood_Plain_500yr_2080/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FloodPlain_500yr_2080' from 'Flood Plain 500yr 2080'. Future floodplain in 2080s with sea level rise",
+  "format": "declarative",
+  "id": "arcgis.0e96669be0cc.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Flood Plain 500yr 2080",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0e96669be0cc472bb6d15a15442aef81",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0e96669be0cc472bb6d15a15442aef81",
+    "layerName": "FloodPlain_500yr_2080",
+    "license": "see upstream item/service terms",
+    "modified": 1773850377000,
+    "numViews": 33446,
+    "owner": "MCROSWE@planning.nyc.gov_nyc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/yG5s3afENB5iO9fj/arcgis/rest/services/Flood_Plain_500yr_2080/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

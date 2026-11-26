@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/mSDBiLWaIfH92NqI/arcgis/rest/services/FCC_477_June2020/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FCC_477_LessThan_10_Download_And_1_Upload_Dec2020' from 'FCC_Blocks_LessThan_10_Download_And_1_Upload_December2020'. FCC Form 477 Data displaying census blocks with reported broadband service of less than 10mb/s Download and 1mb/s Upload. December 2020 data release.",
+  "format": "declarative",
+  "id": "arcgis.86473c5dc12b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "FCC Blocks LessThan 10 Download And 1 Upload December2020",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "86473c5dc12b4c07b7029727ce855c83",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=86473c5dc12b4c07b7029727ce855c83",
+    "layerName": "FCC_477_LessThan_10_Download_And_1_Upload_Dec2020",
+    "license": "see upstream item/service terms",
+    "modified": 1642000512000,
+    "numViews": 24930,
+    "owner": "elizabeth.daniel_nconemap",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/mSDBiLWaIfH92NqI/arcgis/rest/services/FCC_477_June2020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/wfNKYeHsOyaFyPw3/arcgis/rest/services/Generalised_Flight_Path_Probabilities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flight_Path_Probabilities_Generalised' from 'Generalised_Flight_Path_Probabilities'. Cartographic dataset, created solely for use in GA Story Map Flight Path Probabilites based on Burst Frequency Offset analysis. This dataset is a cartographic...",
+  "format": "declarative",
+  "id": "arcgis.994e4014ef99.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "Generalised Flight Path Probabilities \u2014 Flight Path Probabilities Generalised",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "994e4014ef9944c48f4cf8754314afbc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=994e4014ef9944c48f4cf8754314afbc",
+    "layerName": "Flight_Path_Probabilities_Generalised",
+    "license": "see upstream item/service terms",
+    "modified": 1631743866000,
+    "numViews": 108328,
+    "owner": "geoscienceaustralia",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/wfNKYeHsOyaFyPw3/arcgis/rest/services/Generalised_Flight_Path_Probabilities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

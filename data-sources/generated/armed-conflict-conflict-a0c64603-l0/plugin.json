@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/vTTWq5Gz9iTH6xTD/arcgis/rest/services/Armed_conflict/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'conflict' from 'Armed conflict'. Armed conflicts in the lower Mekong region, 2000 to present.",
+  "format": "declarative",
+  "id": "arcgis.a0c64603f0f6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Armed conflict",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a0c64603f0f64e38aa37f694e711a294",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a0c64603f0f64e38aa37f694e711a294",
+    "layerName": "conflict",
+    "license": "see upstream item/service terms",
+    "modified": 1588709081000,
+    "numViews": 27893,
+    "owner": "regankwan1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/vTTWq5Gz9iTH6xTD/arcgis/rest/services/Armed_conflict/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/IKb64LX6xMARlx1c/arcgis/rest/services/CCI_RG_inventories_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CCI_Inventories' from 'CCI_RG_inventories_WFL1'. Rock glacier inventory using InSAR (kinematical approach) developped in the framework of the CCI Permafrots project",
+  "format": "declarative",
+  "id": "arcgis.855b4191baa3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "CCI RG inventories \u2014 CCI Inventories",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "855b4191baa34609b0a5c4472648a1d4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=855b4191baa34609b0a5c4472648a1d4",
+    "layerName": "CCI_Inventories",
+    "license": "see upstream item/service terms",
+    "modified": 1705401324000,
+    "numViews": 30653,
+    "owner": "reynald.delaloye@unifr.ch_Unifr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/IKb64LX6xMARlx1c/arcgis/rest/services/CCI_RG_inventories_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

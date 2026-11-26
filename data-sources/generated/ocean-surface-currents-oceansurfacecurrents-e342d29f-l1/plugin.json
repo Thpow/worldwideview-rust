@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/j80Jz20at6Bi0thr/arcgis/rest/services/OceanSurfaceCurrents/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'OceanSurfaceCurrents' from 'Ocean Surface Currents'. The ocean's surface currents shape your local climate and ecosystem.",
+  "format": "declarative",
+  "id": "arcgis.e342d29f83f6.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Ocean Surface Currents (carinem)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e342d29f83f648859e890fc33bb144cd",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e342d29f83f648859e890fc33bb144cd",
+    "layerName": "OceanSurfaceCurrents",
+    "license": "see upstream item/service terms",
+    "modified": 1717519203000,
+    "numViews": 85059,
+    "owner": "carinem",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/j80Jz20at6Bi0thr/arcgis/rest/services/OceanSurfaceCurrents/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

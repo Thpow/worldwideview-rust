@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/tp9wqSVX1AitKgjd/ArcGIS/rest/services/SoCal/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SoCalMerge' from 'Outside City of Los Angeles'.",
+  "format": "declarative",
+  "id": "arcgis.87a11c862fa5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Outside City of Los Angeles \u2014 SoCalMerge",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "87a11c862fa5428ebbfd9ae94bd3d27b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=87a11c862fa5428ebbfd9ae94bd3d27b",
+    "layerName": "SoCalMerge",
+    "license": "see upstream item/service terms",
+    "modified": 1489786217000,
+    "numViews": 156295,
+    "owner": "vladimir.gallegos_ladot",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/tp9wqSVX1AitKgjd/ArcGIS/rest/services/SoCal/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

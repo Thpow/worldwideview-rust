@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/RVMSajYQji1bjmZ4/arcgis/rest/services/Basic_layers/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Main Roads' from 'Basic_layers'. City of Hope Arkansas streets and city limits",
+  "format": "declarative",
+  "id": "arcgis.358fd65a3d75.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Basic layers \u2014 Main Roads",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "358fd65a3d754f6f83979e7943492d73",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=358fd65a3d754f6f83979e7943492d73",
+    "layerName": "Main Roads",
+    "license": "see upstream item/service terms",
+    "modified": 1795043569000,
+    "numViews": 222796,
+    "owner": "hopegis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/RVMSajYQji1bjmZ4/arcgis/rest/services/Basic_layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

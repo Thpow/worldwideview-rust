@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/fUAsosS8WXl3mXcn/arcgis/rest/services/Light_Rail_Route/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Light Rail Route' from 'Light Rail Route'. Incorporation into the City of Norfolk GIS",
+  "format": "declarative",
+  "id": "arcgis.0674420321e2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Light Rail Route",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0674420321e24d1c8969a4c9eb42cb72",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0674420321e24d1c8969a4c9eb42cb72",
+    "layerName": "Light Rail Route",
+    "license": "see upstream item/service terms",
+    "modified": 1752763150000,
+    "numViews": 82341,
+    "owner": "GISDEV",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/fUAsosS8WXl3mXcn/arcgis/rest/services/Light_Rail_Route/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

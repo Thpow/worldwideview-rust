@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/LHR3xygGZdtJuI79/arcgis/rest/services/South_Bound_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'States' from 'South_Bound_WFL1'. Maps are derived from hundreds of millions of data points analyzed to map dimensions of life in the United States. The resulting maps underline, in demographic, cultural, and historical terms the resilience of that place we call the South.",
+  "format": "declarative",
+  "id": "arcgis.e8c6404197bb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "South Bound \u2014 States",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e8c6404197bb476eb30c334555ed0689",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e8c6404197bb476eb30c334555ed0689",
+    "layerName": "States",
+    "license": "see upstream item/service terms",
+    "modified": 1590262817000,
+    "numViews": 90745,
+    "owner": "RLBUNCH_uncg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/LHR3xygGZdtJuI79/arcgis/rest/services/South_Bound_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

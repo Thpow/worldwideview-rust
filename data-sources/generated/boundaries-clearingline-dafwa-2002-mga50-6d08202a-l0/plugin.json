@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/mUAz725hB6g8FqK5/arcgis/rest/services/boundaries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ClearingLine_DAFWA_2002_MGA50' from 'boundaries'. Biodiversity boundaries",
+  "format": "declarative",
+  "id": "arcgis.6d08202a803f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "boundaries \u2014 Clearing Line DAFWA 2002 MGA50",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6d08202a803f4ffa817f92cebfb6cb2c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6d08202a803f4ffa817f92cebfb6cb2c",
+    "layerName": "ClearingLine_DAFWA_2002_MGA50",
+    "license": "see upstream item/service terms",
+    "modified": 1529992611000,
+    "numViews": 73903,
+    "owner": "NACC_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/mUAz725hB6g8FqK5/arcgis/rest/services/boundaries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

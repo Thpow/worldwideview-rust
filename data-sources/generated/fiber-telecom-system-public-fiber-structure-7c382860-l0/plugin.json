@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/ccRMrVzOSHBUG6X2/arcgis/rest/services/Fiber_Telecom_System_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fiber Structure' from 'Fiber Telecom System Public'. Fiber and Telecom System in Marysville",
+  "format": "declarative",
+  "id": "arcgis.7c382860e530.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Fiber Telecom System Public \u2014 Fiber Structure",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7c382860e53041a1a95abde2fa2b7400",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7c382860e53041a1a95abde2fa2b7400",
+    "layerName": "Fiber Structure",
+    "license": "see upstream item/service terms",
+    "modified": 1788453352000,
+    "numViews": 104386,
+    "owner": "dporchetti@marysvilleohio.org_Marysville",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/ccRMrVzOSHBUG6X2/arcgis/rest/services/Fiber_Telecom_System_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

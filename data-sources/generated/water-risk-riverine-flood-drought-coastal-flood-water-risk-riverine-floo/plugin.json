@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/eMd5K6XXEvJETxfQ/arcgis/rest/services/water_risk_riverine_flood_drought_coastal_flood/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'water_risk_riverine_flood_drought_coastal_flood' from 'water_risk_riverine_flood_drought_coastal_flood'.",
+  "format": "declarative",
+  "id": "arcgis.540abe33f1b8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "water risk riverine flood drought coastal flood",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "540abe33f1b84c2a92317d2aab4f33b8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=540abe33f1b84c2a92317d2aab4f33b8",
+    "layerName": "water_risk_riverine_flood_drought_coastal_flood",
+    "license": "see upstream item/service terms",
+    "modified": 1751465174000,
+    "numViews": 62422,
+    "owner": "f_avakian",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/eMd5K6XXEvJETxfQ/arcgis/rest/services/water_risk_riverine_flood_drought_coastal_flood/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

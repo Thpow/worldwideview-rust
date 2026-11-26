@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/9oDT7ErWemWCzvY7/arcgis/rest/services/DRPT_AGOL_Other_May2020Update/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Port Facilities' from 'DRPT_AGOL_Other_May2020Update'. DRPT Rail Data Review - Updated 5/2020.",
+  "format": "declarative",
+  "id": "arcgis.8845daee70cf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "DRPT AGOL Other May2020 Update \u2014 Port Facilities",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8845daee70cf47adb1d6ba1e165845bd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8845daee70cf47adb1d6ba1e165845bd",
+    "layerName": "Port Facilities",
+    "license": "see upstream item/service terms",
+    "modified": 1658848045000,
+    "numViews": 53525,
+    "owner": "taylor.holden@DRPT",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/9oDT7ErWemWCzvY7/arcgis/rest/services/DRPT_AGOL_Other_May2020Update/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/SouthernCalifornia_Threatened_and_Endangered_Species_2010/FeatureServer/49/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Western_snowy_plover_nests' from 'Southern California ESI Threatened and Endangered Species (2010)'. Environmental Sensitivity Index (ESI) data characterize the marine and coastal environments and wildlife based on sensitivity to spilled oil.",
+  "format": "declarative",
+  "id": "arcgis.ac2ec03fcf46.l49",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Southern California ESI Threatened and Endangered Species (2010) \u2014 Western snowy plover nests",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ac2ec03fcf4645d481f5e11ec6760cd6",
+    "arcgisLayerId": 49,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ac2ec03fcf4645d481f5e11ec6760cd6",
+    "layerName": "Western_snowy_plover_nests",
+    "license": "see upstream item/service terms",
+    "modified": 1711124720000,
+    "numViews": 82470,
+    "owner": "zachary.whelan_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/SouthernCalifornia_Threatened_and_Endangered_Species_2010/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

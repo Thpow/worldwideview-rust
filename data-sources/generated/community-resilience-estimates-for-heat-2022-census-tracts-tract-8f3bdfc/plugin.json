@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/DlJzJLOZpPXmMpWi/arcgis/rest/services/CRE_for_Heat_TRACTS/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tract' from 'Community Resilience Estimates for Heat 2022 - Census Tracts'. The social vulnerabilities to extreme heat exposure differ from other natural disasters. As a result, the CRE Team created a new set of estimates called the Community Resilience Estimates for Heat (CRE for Heat).",
+  "format": "declarative",
+  "id": "arcgis.8f3bdfc48178.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Community Resilience Estimates for Heat 2022 - Census Tracts \u2014 Tract",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8f3bdfc481784b769eb3dde9010bf7b0",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8f3bdfc481784b769eb3dde9010bf7b0",
+    "layerName": "Tract",
+    "license": "see upstream item/service terms",
+    "modified": 1721072758000,
+    "numViews": 120668,
+    "owner": "Census_OpenData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/DlJzJLOZpPXmMpWi/arcgis/rest/services/CRE_for_Heat_TRACTS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/HUP9nOAGSEOUUsmE/arcgis/rest/services/IG23035_Dublin_Transport_Study_Spatial_Data_240820/FeatureServer/23/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'National_Monument_in_State_Care' from 'IG23035 Dublin Transport Study Spatial Data 240820'.",
+  "format": "declarative",
+  "id": "arcgis.f801aa9cd861.l23",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "National Monument in State Care",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f801aa9cd8614bdc845e1894cfa7ae0d",
+    "arcgisLayerId": 23,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f801aa9cd8614bdc845e1894cfa7ae0d",
+    "layerName": "National_Monument_in_State_Care",
+    "license": "see upstream item/service terms",
+    "modified": 1730493073000,
+    "numViews": 35895,
+    "owner": "alison.daly_UCDIreland",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/HUP9nOAGSEOUUsmE/arcgis/rest/services/IG23035_Dublin_Transport_Study_Spatial_Data_240820/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

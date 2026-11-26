@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/RQBDTPtsbT0jebs7/arcgis/rest/services/Recreation_Amenities_Water_Points_AGOL/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Recreation Amenities Water Points' from 'Recreation Amenities Water Points AppID_0000'. Recreational Amenities associated with water such as boat launches, municipal docks, beaches, and splash pads as mentioned on the COKL website. Data also exist under RECREATION_AMENITIES as polygon layer with the respective outline of the feature. No updating process scheduled. Some data needs to be verified as mentioned in the GISREVIEWNOTE.",
+  "format": "declarative",
+  "id": "arcgis.a585fc41392d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Recreation Amenities Water Points AppID 0000 \u2014 Recreation Amenities Water Points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a585fc41392d4e4d925bd63978d1cb4e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a585fc41392d4e4d925bd63978d1cb4e",
+    "layerName": "Recreation Amenities Water Points",
+    "license": "see upstream item/service terms",
+    "modified": 1795253341000,
+    "numViews": 59242,
+    "owner": "ckl_agol_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/RQBDTPtsbT0jebs7/arcgis/rest/services/Recreation_Amenities_Water_Points_AGOL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

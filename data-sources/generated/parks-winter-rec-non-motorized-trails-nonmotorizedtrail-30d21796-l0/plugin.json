@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/Winter_Rec_Non_Motorized_Trails/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NonMotorizedTrail' from 'PARKS - Winter Rec Non-Motorized Trails'. Non-Motorized winter recreation trails in Washington State. Non-motorized Sno-Parks are only open to winter recreation sports such as cross-country skiing, dog sledding, snowshoeing, and snow play. This layer is a public view of the master dataset and updates in real time as changes are made to the authoritative source. It provides an up\u2011to\u2011date re",
+  "format": "declarative",
+  "id": "arcgis.30d217961f3e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "PARKS - Winter Rec Non-Motorized Trails \u2014 Non Motorized Trail",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "30d217961f3e40b8ba8559cc5b0249d7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=30d217961f3e40b8ba8559cc5b0249d7",
+    "layerName": "NonMotorizedTrail",
+    "license": "see upstream item/service terms",
+    "modified": 1767992446000,
+    "numViews": 107869,
+    "owner": "Neil.Lasley@parks.wa.gov_wa_stateparks",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/Winter_Rec_Non_Motorized_Trails/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

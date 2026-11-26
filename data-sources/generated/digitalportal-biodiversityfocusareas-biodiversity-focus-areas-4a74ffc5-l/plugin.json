@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/n4yPwebTjJCmXB6W/arcgis/rest/services/DigitalPortal_BiodiversityFocusAreas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Biodiversity Focus Areas' from 'DigitalPortal_BiodiversityFocusAreas'. Digital Portal Dataset - Biodiversity Focus Areas",
+  "format": "declarative",
+  "id": "arcgis.4a74ffc5b6ab.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Digital Portal Biodiversity Focus Areas",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4a74ffc5b6ab4cb3a871f43869e5ba38",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4a74ffc5b6ab4cb3a871f43869e5ba38",
+    "layerName": "Biodiversity Focus Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1631166569000,
+    "numViews": 36832,
+    "owner": "AC_owner",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/n4yPwebTjJCmXB6W/arcgis/rest/services/DigitalPortal_BiodiversityFocusAreas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

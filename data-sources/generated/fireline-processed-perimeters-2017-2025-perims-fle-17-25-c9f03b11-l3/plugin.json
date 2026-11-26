@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/KNdRU5cN6ENqCTjk/arcgis/rest/services/Fireline_Processed_Perimeters_2017_2025/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Perims_FLE_17_25' from 'Fireline_Processed_Perimeters_2017_2025'. The Fireline QAQC GIS product is a tool developed by Alexander Arkowitz (Colorado State University/USFS Contractor) and Matt Thompson (US Forest Service Rocky Mountain Research Station). It aims to provide properly QAQCed fireline data suitable for environmental modeling. The tool utilizes the National Interagency Fire Center's National Incident Fe",
+  "format": "declarative",
+  "id": "arcgis.c9f03b1163ec.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Perims FLE 17 25",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c9f03b1163ec48c4abfe57ac5310973c",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c9f03b1163ec48c4abfe57ac5310973c",
+    "layerName": "Perims_FLE_17_25",
+    "license": "see upstream item/service terms",
+    "modified": 1790357378000,
+    "numViews": 49663,
+    "owner": "arkowitz_CSUesri",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/KNdRU5cN6ENqCTjk/arcgis/rest/services/Fireline_Processed_Perimeters_2017_2025/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

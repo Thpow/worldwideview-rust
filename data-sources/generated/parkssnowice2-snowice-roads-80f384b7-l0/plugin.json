@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/rFQQFFw3jz8ox3VY/arcgis/rest/services/parksSnowIce2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SnowIce_Roads' from 'parksSnowIce2'. Manhattan Parks snow and ice removal priorities for winter 2014-2015",
+  "format": "declarative",
+  "id": "arcgis.80f384b71f0d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "parks Snow Ice2 \u2014 SnowIce Roads",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "80f384b71f0d47919b0dadaa08c97fc1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=80f384b71f0d47919b0dadaa08c97fc1",
+    "layerName": "SnowIce_Roads",
+    "license": "see upstream item/service terms",
+    "modified": 1603980838000,
+    "numViews": 175971,
+    "owner": "martinson.manhattan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/rFQQFFw3jz8ox3VY/arcgis/rest/services/parksSnowIce2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

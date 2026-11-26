@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/cPVqgcKAQtE6xCja/arcgis/rest/services/CDC_Regions_where_ticks_live/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USA_Ticks' from 'CDC Regions where ticks live'. These maps show the general distribution of human-biting ticks in the contiguous United States. Populations of ticks may be found outside shaded areas. Naturally occurring populations of the ticks described below do not occur in Alaska; however, the brown dog tick occurs in Hawaii. Note that adult ticks are the easiest to identify and male and fema",
+  "format": "declarative",
+  "id": "arcgis.61a4612d9d89.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "CDC Regions where ticks live \u2014 USA Ticks",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "61a4612d9d8947a2afc1dbc157938bb8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=61a4612d9d8947a2afc1dbc157938bb8",
+    "layerName": "USA_Ticks",
+    "license": "see upstream item/service terms",
+    "modified": 1640786402000,
+    "numViews": 215840,
+    "owner": "modelhealthorg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/cPVqgcKAQtE6xCja/arcgis/rest/services/CDC_Regions_where_ticks_live/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/GAP_2021_Address_Points_2/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CentraCom_Genola_Addresses' from 'GAP 2021 Address Points 2'. Submitted address points for GAP 2021",
+  "format": "declarative",
+  "id": "arcgis.af5028ea0a48.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "GAP 2021 Address Points 2 \u2014 CentraCom Genola Addresses",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "af5028ea0a48412a83a6b7e213ac1300",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=af5028ea0a48412a83a6b7e213ac1300",
+    "layerName": "CentraCom_Genola_Addresses",
+    "license": "see upstream item/service terms",
+    "modified": 1637013853000,
+    "numViews": 46719,
+    "owner": "UtahAGRC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/GAP_2021_Address_Points_2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

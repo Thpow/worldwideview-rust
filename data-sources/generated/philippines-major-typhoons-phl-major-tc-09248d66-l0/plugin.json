@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XSeYKQzfXnEgju9o/arcgis/rest/services/PHL_major_TC/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PHL_major_TC' from 'Philippines - major typhoons'.",
+  "format": "declarative",
+  "id": "arcgis.09248d669d63.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Philippines - major typhoons \u2014 PHL major TC",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "09248d669d634d309c77c62f3e2aa890",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=09248d669d634d309c77c62f3e2aa890",
+    "layerName": "PHL_major_TC",
+    "license": "see upstream item/service terms",
+    "modified": 1664273272000,
+    "numViews": 33007,
+    "owner": "Katie_Education",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XSeYKQzfXnEgju9o/arcgis/rest/services/PHL_major_TC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

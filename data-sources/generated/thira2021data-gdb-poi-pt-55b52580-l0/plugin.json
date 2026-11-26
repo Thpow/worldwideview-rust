@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/wpJGOi6N4Rq5cqFv/arcgis/rest/services/Thira2021Data_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'POI_pt' from 'Thira2021Data_gdb'.",
+  "format": "declarative",
+  "id": "arcgis.55b5258041ec.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Thira2021 Data \u2014 POI pt",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "55b5258041ec4988b33a5aefe2f4478c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=55b5258041ec4988b33a5aefe2f4478c",
+    "layerName": "POI_pt",
+    "license": "see upstream item/service terms",
+    "modified": 1724423868000,
+    "numViews": 42840,
+    "owner": "CountyCityPub",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/wpJGOi6N4Rq5cqFv/arcgis/rest/services/Thira2021Data_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

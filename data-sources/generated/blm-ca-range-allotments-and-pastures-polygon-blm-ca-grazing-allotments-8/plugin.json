@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.blm.gov/caarcgis/rest/services/Grazing/BLM_CA_Range_Allotments_and_Pastures/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BLM CA Grazing Allotments' from 'BLM CA Range Allotments and Pastures Polygon'. The purpose of this polygon feature class is to show BLM CA Grazing Allotments and Pastures, which are areas of land designated and managed for grazing of livestock. It may include private, state, and public lands under the jurisdiction of the Bureau of Land Management and/or other federal agencies. An allotment is derived from its pastures, where ",
+  "format": "declarative",
+  "id": "arcgis.881ada647f15.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "BLM CA Range Allotments and Pastures Polygon \u2014 BLM CA Grazing Allotments",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "881ada647f154e8da4c3e786bfec8c9e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=881ada647f154e8da4c3e786bfec8c9e",
+    "layerName": "BLM CA Grazing Allotments",
+    "license": "see upstream item/service terms",
+    "modified": 1705520088000,
+    "numViews": 25884,
+    "owner": "blm_arcgis_hub_ca",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.blm.gov/caarcgis/rest/services/Grazing/BLM_CA_Range_Allotments_and_Pastures/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

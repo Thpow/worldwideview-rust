@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/6DIQcwlPy8knb6sg/arcgis/rest/services/CoriolisCurrents/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Currents_Coriolis' from 'CoriolisCurrents'. Five major gyres of ocean currents caused by the Coriolis Force",
+  "format": "declarative",
+  "id": "arcgis.85f86610d731.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Coriolis Currents \u2014 Currents Coriolis",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "85f86610d7314f108996531f52c5d9e6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=85f86610d7314f108996531f52c5d9e6",
+    "layerName": "Currents_Coriolis",
+    "license": "see upstream item/service terms",
+    "modified": 1523294682000,
+    "numViews": 167194,
+    "owner": "Witek",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/6DIQcwlPy8knb6sg/arcgis/rest/services/CoriolisCurrents/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/yw4gqar8UPhNkPqY/arcgis/rest/services/D5_3_Cogeneration_Excess_Heat_HRE4/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Main excess heat category' from 'D5_3_Cogeneration_Excess_Heat_HRE4'. This is a layer with excess heat potentials from power plants and Waste-to-Energy facilities in EU28. The data is a subset from the full excess heat potentials dataset (also including industries) developed in the Heat Roadmap Europe project (HRE4). ",
+  "format": "declarative",
+  "id": "arcgis.bba79fc49624.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "D5 3 Cogeneration Excess Heat HRE4 \u2014 Main excess heat category",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bba79fc4962443bd88efc0bf4aaf84bc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bba79fc4962443bd88efc0bf4aaf84bc",
+    "layerName": "Main excess heat category",
+    "license": "see upstream item/service terms",
+    "modified": 1742305522000,
+    "numViews": 27010,
+    "owner": "Bernd_Moeller",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/yw4gqar8UPhNkPqY/arcgis/rest/services/D5_3_Cogeneration_Excess_Heat_HRE4/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/rMlsWo8szOzlrpCq/arcgis/rest/services/bisses/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bisses' from 'bisses'. Inventaire cantonal des bisses / Kantonales Suoneninventar",
+  "format": "declarative",
+  "id": "arcgis.4e3ba4f25176.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polyline"
+  ],
+  "name": "bisses",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4e3ba4f2517648278809ec9ea50d2bbe",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4e3ba4f2517648278809ec9ea50d2bbe",
+    "layerName": "Bisses",
+    "license": "see upstream item/service terms",
+    "modified": 1781168896000,
+    "numViews": 82057,
+    "owner": "CC_GEO_Publisher",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/rMlsWo8szOzlrpCq/arcgis/rest/services/bisses/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

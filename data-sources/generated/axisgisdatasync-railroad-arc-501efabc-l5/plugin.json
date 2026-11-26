@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/tx9Uvjgzus1Kx8xQ/arcgis/rest/services/AxisGISDataSync/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'railroad_arc' from 'AxisGISDataSync'. Parcels with AxisGIS derived attributes",
+  "format": "declarative",
+  "id": "arcgis.501efabc85cb.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Axis GIS Data Sync \u2014 railroad arc",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "501efabc85cb44868c7331c4143321ce",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=501efabc85cb44868c7331c4143321ce",
+    "layerName": "railroad_arc",
+    "license": "see upstream item/service terms",
+    "modified": 1790269132000,
+    "numViews": 159614,
+    "owner": "CAI_Fitchburgma",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/tx9Uvjgzus1Kx8xQ/arcgis/rest/services/AxisGISDataSync/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

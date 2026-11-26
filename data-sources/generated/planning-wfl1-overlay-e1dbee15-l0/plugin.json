@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/XhE4Nx2bBPScQrhF/arcgis/rest/services/Planning_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Overlay' from 'Planning_WFL1'. Browser Planning",
+  "format": "declarative",
+  "id": "arcgis.e1dbee15e6d0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Planning \u2014 Overlay",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e1dbee15e6d04b70866c5b65fab4a7df",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e1dbee15e6d04b70866c5b65fab4a7df",
+    "layerName": "Overlay",
+    "license": "see upstream item/service terms",
+    "modified": 1766436057000,
+    "numViews": 116583,
+    "owner": "FontanaCA11",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/XhE4Nx2bBPScQrhF/arcgis/rest/services/Planning_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

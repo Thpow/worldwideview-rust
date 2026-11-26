@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/BLN4oKB0N1YSgvY8/arcgis/rest/services/State_Hazard_Mitigation_Plan_Counties/FeatureServer/40/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'wildfire' from 'State Hazard Mitigation Plan Counties'. This layer represents the 58 Counties throughout California, and has related data to all of the hazard risk assessment results conducted as part of the 2023 State Hazard Mitigation Plan Updates.",
+  "format": "declarative",
+  "id": "arcgis.33b28b57b2ba.l40",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "State Hazard Mitigation Plan Counties \u2014 wildfire",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "33b28b57b2ba47989653aaf89a9b1d59",
+    "arcgisLayerId": 40,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=33b28b57b2ba47989653aaf89a9b1d59",
+    "layerName": "wildfire",
+    "license": "see upstream item/service terms",
+    "modified": 1690402972000,
+    "numViews": 41951,
+    "owner": "SHMP_DM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/BLN4oKB0N1YSgvY8/arcgis/rest/services/State_Hazard_Mitigation_Plan_Counties/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

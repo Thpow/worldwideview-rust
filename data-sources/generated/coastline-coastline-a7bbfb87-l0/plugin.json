@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/rLkpFp1GxgPDr9HL/arcgis/rest/services/Coastline/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Coastline' from 'Coastline'. Howe Sound coastline as capture at 5000 scale from satellite image. ",
+  "format": "declarative",
+  "id": "arcgis.a7bbfb872e6a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polyline"
+  ],
+  "name": "Coastline",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a7bbfb872e6a48d69fc5ba3ef35f2437",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a7bbfb872e6a48d69fc5ba3ef35f2437",
+    "layerName": "Coastline",
+    "license": "see upstream item/service terms",
+    "modified": 1725471898000,
+    "numViews": 32095,
+    "owner": "dsfgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/rLkpFp1GxgPDr9HL/arcgis/rest/services/Coastline/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

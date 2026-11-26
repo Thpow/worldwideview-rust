@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/GaT8GzOa0Kqi9sL7/arcgis/rest/services/Business_Points_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Business_Points_Final' from 'Business Points View'. Business points or points of interest symbolized appropriately. They contain the name of the business, Building type and a Building category used for the grouping of symbology. 0 - Other 1 - Airport 2.1 - ATM, 2.2 - Bank, 2.3 Credit Union 3 - Bus Station 4 - Car rental Service 5 - Casino 6 - City Hall 7 - Bar, 7.2 - Night 8 - Cafe 9 - Court House 1",
+  "format": "declarative",
+  "id": "arcgis.fa70fd22a130.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Business Points View \u2014 Business Points Final",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fa70fd22a1304f3c9d305cece9d0328d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fa70fd22a1304f3c9d305cece9d0328d",
+    "layerName": "Business_Points_Final",
+    "license": "see upstream item/service terms",
+    "modified": 1687450011000,
+    "numViews": 96925,
+    "owner": "Lsd_KNero",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/GaT8GzOa0Kqi9sL7/arcgis/rest/services/Business_Points_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

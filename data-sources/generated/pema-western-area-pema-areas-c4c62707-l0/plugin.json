@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/xtuWQvb2YQnp0z3F/arcgis/rest/services/PEMA_Areas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PEMA_Areas' from 'PEMA Western Area'. PEMA Area Offices work as the field extension of PEMA, coordinating with commonwealth agencies, county and municipal government, volunteers and the private sector to assist in the prevention of, preparedness for, response to and recovery from all types of disasters.",
+  "format": "declarative",
+  "id": "arcgis.c4c627072e33.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "PEMA Western Area \u2014 PEMA Areas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c4c627072e334b208a655438694e6855",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c4c627072e334b208a655438694e6855",
+    "layerName": "PEMA_Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1600733698000,
+    "numViews": 108557,
+    "owner": "pema_gis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/xtuWQvb2YQnp0z3F/arcgis/rest/services/PEMA_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/yq3FgOI44hYHAFVZ/arcgis/rest/services/Tsunami_Hazard_Area_Extended_3/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SMC Tsunami Hazard Zone' from 'Tsunami Hazard Area'. Purpose: This Tsunami Hazard Area is prepared to assist cities and counties in identifying their exposure to tsunami hazards. It is intended for local jurisdictional, coastal evacuation planning uses only. This map and these data, and the information presented herein, are not legal documents and do not meet disclosure requirements for real estate t",
+  "format": "declarative",
+  "id": "arcgis.75f9e291d24e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Tsunami Hazard Area \u2014 SMC Tsunami Hazard Zone",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "75f9e291d24e433f9115debdb6558875",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=75f9e291d24e433f9115debdb6558875",
+    "layerName": "SMC Tsunami Hazard Zone",
+    "license": "see upstream item/service terms",
+    "modified": 1743029219000,
+    "numViews": 89179,
+    "owner": "bye@smcgov.org_smcmaps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/yq3FgOI44hYHAFVZ/arcgis/rest/services/Tsunami_Hazard_Area_Extended_3/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

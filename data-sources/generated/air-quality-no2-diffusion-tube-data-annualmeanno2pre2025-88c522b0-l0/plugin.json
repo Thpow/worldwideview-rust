@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/a4vR8lmmksFixzmB/arcgis/rest/services/AnnualNO2diffusionBNG_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AnnualMeanNO2pre2025' from 'Air Quality (NO2 diffusion tube) data'. NO2 diffusion monitors with annual mean NO2 concentration \u03bcg/m3 in 2022",
+  "format": "declarative",
+  "id": "arcgis.88c522b0507d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Air Quality (NO2 diffusion tube) data \u2014 Annual Mean NO2pre2025",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "88c522b0507d452da29fcfc2c725a193",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=88c522b0507d452da29fcfc2c725a193",
+    "layerName": "AnnualMeanNO2pre2025",
+    "license": "see upstream item/service terms",
+    "modified": 1795090118000,
+    "numViews": 56075,
+    "owner": "Peter.Spurgeon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/a4vR8lmmksFixzmB/arcgis/rest/services/AnnualNO2diffusionBNG_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

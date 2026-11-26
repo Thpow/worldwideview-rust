@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/lxSAUdLBzqpQJnUP/arcgis/rest/services/FMPt_Salmon_Pressures_25072018/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Atlantic Salmon Pressures Map' from 'Atlantic Salmon Pressures'. Scottish Government & Fisheries Management Scotland Atlantic Salmon Pressures Launch 1st November 2019 ",
+  "format": "declarative",
+  "id": "arcgis.a4573b341709.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Atlantic Salmon Pressures \u2014 Atlantic Salmon Pressures Map",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a4573b3417094455905b2a603898563f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a4573b3417094455905b2a603898563f",
+    "layerName": "Atlantic Salmon Pressures Map",
+    "license": "see upstream item/service terms",
+    "modified": 1647381329000,
+    "numViews": 46828,
+    "owner": "s.dugan@marlab.ac.uk",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/lxSAUdLBzqpQJnUP/arcgis/rest/services/FMPt_Salmon_Pressures_25072018/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

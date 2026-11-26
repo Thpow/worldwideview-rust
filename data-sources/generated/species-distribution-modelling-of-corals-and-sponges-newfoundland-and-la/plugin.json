@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/khIMcsNnPXZQg2Ef/arcgis/rest/services/SDM_Features/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Large Gorgonians' from 'Species Distribution Modelling of Corals and Sponges - Newfoundland and Labrador'. This dataset represents the prescence and absence of large gorgonian corals recorded in DFO multispecies trawl surveys, DFO/industry northern shrimp surveys and Spanish groundfish trawl surveys conducted between 2003 and 2015 in the Newfoundland and Labrador Region. One trawl gear type were used: Campelen. Absence records were created from null (ze",
+  "format": "declarative",
+  "id": "arcgis.5da27060edd4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Species Distribution Modelling of Corals and Sponges - Newfoundland and Labrador \u2014 Large",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5da27060edd44e839488e6106e6c9c0a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5da27060edd44e839488e6106e6c9c0a",
+    "layerName": "Large Gorgonians",
+    "license": "see upstream item/service terms",
+    "modified": 1653750920000,
+    "numViews": 35869,
+    "owner": "CPAWS_NL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/khIMcsNnPXZQg2Ef/arcgis/rest/services/SDM_Features/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

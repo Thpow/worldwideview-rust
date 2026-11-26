@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/L7G7UyFFygxBTZ4E/arcgis/rest/services/AR_Act_1278_Runway_Buffer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AR_Act_1278_Runway_Buffer' from 'AR Act 1278 Runway Buffer'. A runway safety buffer of 2500 feet based on House Bill 1704, Act 1278 of 1999 to protect the users of public airports by establishing a minimum distance between towers and runways. Title 127, Chapter 117, Subchapter 1 of the Arkansas Code, Section 1 subsection b defines this buffer which includes the runway protection zone and runway safety area.",
+  "format": "declarative",
+  "id": "arcgis.8d60eca5359f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "AR Act 1278 Runway Buffer",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8d60eca5359f43d3a3ac01e20dba55bc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8d60eca5359f43d3a3ac01e20dba55bc",
+    "layerName": "AR_Act_1278_Runway_Buffer",
+    "license": "see upstream item/service terms",
+    "modified": 1752166315000,
+    "numViews": 33236,
+    "owner": "jfears_fsm_ar",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/L7G7UyFFygxBTZ4E/arcgis/rest/services/AR_Act_1278_Runway_Buffer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/VZFBz62gxB8VrbIS/arcgis/rest/services/Tsunami_Warn_latest3days_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tsunami_Warn_latest3days_view' from '\u6d25\u6ce2\u60c5\u5831(\u904e\u53bb3\u65e5\u9593) (\u6c17\u8c61\u5e81, 2026/6/25 7:39\u6642\u70b9)'.",
+  "format": "declarative",
+  "id": "arcgis.c54eef016d3f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Tsunami Warn latest3days view",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c54eef016d3f4aee900ab791f75c43c4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c54eef016d3f4aee900ab791f75c43c4",
+    "layerName": "Tsunami_Warn_latest3days_view",
+    "license": "see upstream item/service terms",
+    "modified": 1782341485000,
+    "numViews": 53040,
+    "owner": "NIED_CRS@bosai",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/VZFBz62gxB8VrbIS/arcgis/rest/services/Tsunami_Warn_latest3days_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

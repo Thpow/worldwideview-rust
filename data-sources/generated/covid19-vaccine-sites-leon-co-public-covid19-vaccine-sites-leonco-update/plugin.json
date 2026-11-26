@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ptvDyBs1KkcwzQNJ/arcgis/rest/services/COVID19_Vaccine_Sites_Leon_Co_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'COVID19_Vaccine_Sites_LeonCo_Update' from 'COVID19 Vaccine Sites Leon Co Public'. A public facing layer for mapping COVID19 Vaccination sites in Tallahassee and Leon County, Florida.",
+  "format": "declarative",
+  "id": "arcgis.410352b69777.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "COVID19 Vaccine Sites Leon Co Public \u2014 COVID19 Vaccine Sites LeonCo Update",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "410352b697774f18a2627cc67bdfb2da",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=410352b697774f18a2627cc67bdfb2da",
+    "layerName": "COVID19_Vaccine_Sites_LeonCo_Update",
+    "license": "see upstream item/service terms",
+    "modified": 1619120215000,
+    "numViews": 172324,
+    "owner": "cakee",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ptvDyBs1KkcwzQNJ/arcgis/rest/services/COVID19_Vaccine_Sites_Leon_Co_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/RWMP_Stations_2021Medians_6Parameters/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Quality Concentrations' from 'Water Quality Concentrations'. Data used in the Water Quality Index (WQI) web map & dashboard, which is featured in TRCA's Watershed and Ecosystems Reporting Hub.",
+  "format": "declarative",
+  "id": "arcgis.625c86a6a2f8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Water Quality Concentrations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "625c86a6a2f84e7689521f8a479b71b0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=625c86a6a2f84e7689521f8a479b71b0",
+    "layerName": "Water Quality Concentrations",
+    "license": "see upstream item/service terms",
+    "modified": 1753277370000,
+    "numViews": 45607,
+    "owner": "trca_d.macleod",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/RWMP_Stations_2021Medians_6Parameters/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

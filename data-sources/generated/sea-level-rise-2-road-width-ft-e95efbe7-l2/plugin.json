@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/PNkCg7xWnaf90qde/arcgis/rest/services/Sea_Level_Rise_2/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Road Width (ft.)' from 'Sea Level Rise 2'. SJC Sea Level Rise projections using ESA Coastal Geo models for 2 yr and 5 yr probabilities. FEMA flood map is included for comparison. ",
+  "format": "declarative",
+  "id": "arcgis.e95efbe73c34.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Sea Level Rise 2 \u2014 Road Width (ft.)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e95efbe73c3443a980c26f23da8c028e",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e95efbe73c3443a980c26f23da8c028e",
+    "layerName": "Road Width (ft.)",
+    "license": "see upstream item/service terms",
+    "modified": 1726770218000,
+    "numViews": 38884,
+    "owner": "susane_SJCGIS6",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/PNkCg7xWnaf90qde/arcgis/rest/services/Sea_Level_Rise_2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

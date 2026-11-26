@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/Air_Quality_Control_Board/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PUBLISH_PRMD_ENG_WS_BND_AIR_QAL_CNTRL' from 'Air Quality Control Board - DEPRECATED'. Air Quality Control Board boundaries within Sonoma County. Replaced by MAIN Public REST: https://socogis.sonomacounty.ca.gov/map/rest/services/CAPublic/Air_Quality_Control_Board/FeatureServer/0",
+  "format": "declarative",
+  "id": "arcgis.a2549faaccc5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Air Quality Control Board \u2014 Publish PRMD ENG WS BND AIR QAL CNTRL",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a2549faaccc54bbe9c0568624a6baa0f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a2549faaccc54bbe9c0568624a6baa0f",
+    "layerName": "PUBLISH_PRMD_ENG_WS_BND_AIR_QAL_CNTRL",
+    "license": "see upstream item/service terms",
+    "modified": 1790273817000,
+    "numViews": 58405,
+    "owner": "sc_prmdgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/Air_Quality_Control_Board/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

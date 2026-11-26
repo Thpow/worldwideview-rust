@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/RkRiuS2fUE4f2ixu/arcgis/rest/services/Onshore_Windfarms/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Operational' from 'Onshore_Windfarms'. The locations of all onshore constructed, consented, in planning and under construction wind farms within the UK",
+  "format": "declarative",
+  "id": "arcgis.827a642ad5e7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Onshore Windfarms \u2014 Operational",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "827a642ad5e741e5bb7f5c3993b568d8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=827a642ad5e741e5bb7f5c3993b568d8",
+    "layerName": "Operational",
+    "license": "see upstream item/service terms",
+    "modified": 1656337211000,
+    "numViews": 36373,
+    "owner": "asampson@esriuk.com_EsriUK_Training",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/RkRiuS2fUE4f2ixu/arcgis/rest/services/Onshore_Windfarms/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

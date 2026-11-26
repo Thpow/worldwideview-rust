@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/Vegetation_Surveys_2018/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'VegPolys' from 'PARKS - Vegetation Surveys'. The WSPRC Vegetation survey database is derived from various field studies conducted from 2006 to 2022 in Washington State Parks by Pacific Biodiversity Institute (PBI) and others on behalf of Washington State Parks & Recreation Commission.",
+  "format": "declarative",
+  "id": "arcgis.40be556577c8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "PARKS - Vegetation Surveys \u2014 VegPolys",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "40be556577c84f82a4d3f7322767076d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=40be556577c84f82a4d3f7322767076d",
+    "layerName": "VegPolys",
+    "license": "see upstream item/service terms",
+    "modified": 1713995939000,
+    "numViews": 72146,
+    "owner": "brian.hall@parks.wa.gov_wa_stateparks",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/4LKAHwqnBooVDUlX/arcgis/rest/services/Vegetation_Surveys_2018/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/J8errK5dyxu7Xjf7/arcgis/rest/services/Northland_Coastal_Flood_Hazard_Zones/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Coastal Flood Hazard Zone 0 (Current)' from 'Coastal Flood Hazard Zones'. The Coastal Flood Hazard Zones in Northland.",
+  "format": "declarative",
+  "id": "arcgis.ded0b8985344.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Coastal Flood Hazard Zones \u2014 Coastal Flood Hazard Zone 0 (Current)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ded0b898534448659706d6dc5e75f754",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ded0b898534448659706d6dc5e75f754",
+    "layerName": "Coastal Flood Hazard Zone 0 (Current)",
+    "license": "see upstream item/service terms",
+    "modified": 1710977588000,
+    "numViews": 112550,
+    "owner": "NRC_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/J8errK5dyxu7Xjf7/arcgis/rest/services/Northland_Coastal_Flood_Hazard_Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

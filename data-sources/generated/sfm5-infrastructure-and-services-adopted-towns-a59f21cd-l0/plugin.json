@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/ktIX0lbLK1PjSHV8/arcgis/rest/services/SFM5_Infrastructure_and_Services_Adopted/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Towns' from 'SFM5_Infrastructure_and_Services_Adopted'. SFM5_Infrastructure_and_Services_Adopted",
+  "format": "declarative",
+  "id": "arcgis.a59f21cd5a1a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "SFM5 Infrastructure and Services Adopted \u2014 Towns",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a59f21cd5a1a4fe9861dc083f83aeb17",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a59f21cd5a1a4fe9861dc083f83aeb17",
+    "layerName": "Towns",
+    "license": "see upstream item/service terms",
+    "modified": 1791354610000,
+    "numViews": 169692,
+    "owner": "chrcgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/ktIX0lbLK1PjSHV8/arcgis/rest/services/SFM5_Infrastructure_and_Services_Adopted/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

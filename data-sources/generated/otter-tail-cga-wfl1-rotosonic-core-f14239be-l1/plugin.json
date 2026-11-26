@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/8df8p0NlLFEShl0r/arcgis/rest/services/Otter_Tail_CGA_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Rotosonic Core' from 'Otter Tail CGA_WFL1'. County Geologic Atlas for Otter Tail County, Minnesota",
+  "format": "declarative",
+  "id": "arcgis.f14239bedefe.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Otter Tail CGA \u2014 Rotosonic Core",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f14239bedefe4871a5fa059c3d206c99",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f14239bedefe4871a5fa059c3d206c99",
+    "layerName": "Rotosonic Core",
+    "license": "see upstream item/service terms",
+    "modified": 1701356380000,
+    "numViews": 118469,
+    "owner": "franc944_UMN",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/8df8p0NlLFEShl0r/arcgis/rest/services/Otter_Tail_CGA_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

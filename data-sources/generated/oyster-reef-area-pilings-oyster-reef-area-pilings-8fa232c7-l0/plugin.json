@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/jcVUvxpWnajErgCr/arcgis/rest/services/Oyster_Reef_Area_Pilings/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Oyster_Reef_Area_Pilings' from 'Oyster_Reef_Area_Pilings'. Pilings installed in the vicinity of Cedar Point Reef for the purpose of aiding navigation.",
+  "format": "declarative",
+  "id": "arcgis.8fa232c7d883.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Oyster Reef Area Pilings",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8fa232c7d8834278b76a63a0175e0ab5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8fa232c7d8834278b76a63a0175e0ab5",
+    "layerName": "Oyster_Reef_Area_Pilings",
+    "license": "see upstream item/service terms",
+    "modified": 1631811108000,
+    "numViews": 41514,
+    "owner": "rrigby_ALDCNR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/jcVUvxpWnajErgCr/arcgis/rest/services/Oyster_Reef_Area_Pilings/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

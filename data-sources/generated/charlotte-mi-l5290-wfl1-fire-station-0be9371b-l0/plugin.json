@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/7kZ9ejBkXzDTCStF/arcgis/rest/services/Charlotte_MI_L5290_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire Station' from 'Charlotte MI L5290_WFL1'. Current and proposed response capabilities of Charlotte, MI, fire department. Population risk category and community risk by Census block group for the CFD response area",
+  "format": "declarative",
+  "id": "arcgis.0be9371b4671.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Charlotte MI L5290 \u2014 Fire Station",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0be9371b467144cdae433b4929be7ebe",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0be9371b467144cdae433b4929be7ebe",
+    "layerName": "Fire Station",
+    "license": "see upstream item/service terms",
+    "modified": 1653409250000,
+    "numViews": 37339,
+    "owner": "analyst8_IAFF",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/7kZ9ejBkXzDTCStF/arcgis/rest/services/Charlotte_MI_L5290_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

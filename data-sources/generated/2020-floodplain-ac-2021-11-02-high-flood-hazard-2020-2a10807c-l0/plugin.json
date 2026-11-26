@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/zow9Ot3ujGSyJI3C/arcgis/rest/services/2020_Floodplain_AC_2021_11_02/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'High Flood Hazard (2020)' from '2020 Floodplain AC 2021 11 02'. . Removed MSL, DFE fields. All starting elevations (the seaward boundary) are the MSL_2100 value.",
+  "format": "declarative",
+  "id": "arcgis.2a10807c5b8a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "High Flood Hazard (2020)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2a10807c5b8a4cc0a99d622d76eef7dc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2a10807c5b8a4cc0a99d622d76eef7dc",
+    "layerName": "High Flood Hazard (2020)",
+    "license": "see upstream item/service terms",
+    "modified": 1635960660000,
+    "numViews": 141509,
+    "owner": "gpei_mrmacmillan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/zow9Ot3ujGSyJI3C/arcgis/rest/services/2020_Floodplain_AC_2021_11_02/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

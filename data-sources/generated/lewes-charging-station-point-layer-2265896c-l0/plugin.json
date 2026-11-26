@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/TjQwpWVAA5lh4b05/arcgis/rest/services/Lewes_Charging_Station/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Point layer' from 'Lewes Charging Station'. location of electric car charging stations within the city of Lewes, de",
+  "format": "declarative",
+  "id": "arcgis.2265896cd545.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Lewes Charging Station \u2014 Point layer",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2265896cd5454c978ca82701a5b7a587",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2265896cd5454c978ca82701a5b7a587",
+    "layerName": "Point layer",
+    "license": "see upstream item/service terms",
+    "modified": 1632835856000,
+    "numViews": 97499,
+    "owner": "jcornwell265",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/TjQwpWVAA5lh4b05/arcgis/rest/services/Lewes_Charging_Station/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

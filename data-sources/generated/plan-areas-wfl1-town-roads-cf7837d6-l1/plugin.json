@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/YMpTviDVFIDyQwRm/arcgis/rest/services/Plan_Areas_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Town Roads' from 'Plan Areas_WFL1'. Overview of Plan Areas",
+  "format": "declarative",
+  "id": "arcgis.cf7837d6d40d.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polyline"
+  ],
+  "name": "Plan Areas \u2014 Town Roads",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cf7837d6d40d4d16a766baa5b5b618ed",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cf7837d6d40d4d16a766baa5b5b618ed",
+    "layerName": "Town Roads",
+    "license": "see upstream item/service terms",
+    "modified": 1636052662000,
+    "numViews": 138837,
+    "owner": "cjordan_TOA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/YMpTviDVFIDyQwRm/arcgis/rest/services/Plan_Areas_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

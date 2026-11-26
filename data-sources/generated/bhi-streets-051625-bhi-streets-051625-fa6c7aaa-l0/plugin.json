@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/uFAr0LUPy14bDaLg/arcgis/rest/services/BHI_Streets_051625/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BHI_Streets_051625' from 'BHI_Streets_051625'. This FeatureClass is one of a set of FeatureClasses derived from our main FeatureClass (STREETS), which were created to display information related to our County's streets. This set of derivative product include the following FeatureClasses: GeoStreets --> An Arc FeatureClass of Miami-Dade County streets with seamless address ranges. GeoActualRange",
+  "format": "declarative",
+  "id": "arcgis.fa6c7aaad80c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "BHI Streets 051625",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fa6c7aaad80c4649836ba3bb9dc90c3d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fa6c7aaad80c4649836ba3bb9dc90c3d",
+    "layerName": "BHI_Streets_051625",
+    "license": "see upstream item/service terms",
+    "modified": 1747438369000,
+    "numViews": 68480,
+    "owner": "patrick.corley_mark_43",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/uFAr0LUPy14bDaLg/arcgis/rest/services/BHI_Streets_051625/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

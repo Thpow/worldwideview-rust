@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/BLM_Natl_Grazing_Pasture_Polygons/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BLM Natl Grazing Pasture Polygons' from 'BLM Natl Grazing Pasture Polygons'. This feature class represents the polygon features that show the boundaries for the BLM Grazing Pastures. These pasture attributes may be duplicated in RAS, but are considered minimum information for unique identification and cartographic purposes. During the physical implementation of Grazing Allotments and Pastures, if an Allotment does not have ",
+  "format": "declarative",
+  "id": "arcgis.7c41e1cd49c7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "BLM Natl Grazing Pasture Polygons",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7c41e1cd49c74b7091c767adac76fcb0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7c41e1cd49c74b7091c767adac76fcb0",
+    "layerName": "BLM Natl Grazing Pasture Polygons",
+    "license": "see upstream item/service terms",
+    "modified": 1794503243000,
+    "numViews": 50956,
+    "owner": "blm_arcgis_hub_natl",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/KbxwQRRfWyEYLgp4/arcgis/rest/services/BLM_Natl_Grazing_Pasture_Polygons/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/4Z9x989NrBVrvFwm/arcgis/rest/services/RSAP_Coastal_Flood_Hazards/FeatureServer/37/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '0.8 ft (2050) SLR Scenario (BCDC 2024)' from 'Coastal Flood Hazards'. Coastal Flood Hazard data layers showing combined sea level rise induced tidal inundation (MHHW), emergent and shallow groundwater rise, and 100-year Storm Surge hazards layers based on the California Sea Level Rise Guidance (2024). These layers combine hazard data from two sources, the Adapting To Rising Tides Sea Level Rise (SLR) flood maps and U",
+  "format": "declarative",
+  "id": "arcgis.ee9e4d5d7baa.l37",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Coastal Flood Hazards",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ee9e4d5d7baa4ca4a3c6ea2a6b910227",
+    "arcgisLayerId": 37,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ee9e4d5d7baa4ca4a3c6ea2a6b910227",
+    "layerName": "0.8 ft (2050) SLR Scenario (BCDC 2024)",
+    "license": "see upstream item/service terms",
+    "modified": 1751434054000,
+    "numViews": 45963,
+    "owner": "bayrat_BCDC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/4Z9x989NrBVrvFwm/arcgis/rest/services/RSAP_Coastal_Flood_Hazards/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

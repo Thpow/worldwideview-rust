@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/iq8zYa0SRsvIFFKz/arcgis/rest/services/Turkey_Earthquake_AI_based_Damage_Assessment_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'hatay_ms_damage' from 'Turkey Earthquake AI_based Damage Assessment_WFL1'. Berkeley + Defense Innovation Unit + Microsoft AI-based damage assessment of cities in Turkey. Outputs are provisional. Imagery courtesy of Maxar Open Data and Planet.",
+  "format": "declarative",
+  "id": "arcgis.b4eda1865923.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Turkey Earthquake AI based Damage Assessment \u2014 hatay ms damage",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b4eda18659234d9abd650ce610c91ac9",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b4eda18659234d9abd650ce610c91ac9",
+    "layerName": "hatay_ms_damage",
+    "license": "see upstream item/service terms",
+    "modified": 1676508202000,
+    "numViews": 47151,
+    "owner": "1752408_CAL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/iq8zYa0SRsvIFFKz/arcgis/rest/services/Turkey_Earthquake_AI_based_Damage_Assessment_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

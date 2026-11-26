@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/Q2crTJYujvn27IJC/arcgis/rest/services/Aircraft_Accident_Potential/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Aircraft Accident Potential' from 'Aircraft_Accident_Potential'. Island County does not have jurisdiction over the APZ location, size or shape, as this is set by the Navy. Island County chose to adopt into its local Zoning...",
+  "format": "declarative",
+  "id": "arcgis.d6604390075f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Aircraft Accident Potential",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d6604390075f44eca6054137c39d39bf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d6604390075f44eca6054137c39d39bf",
+    "layerName": "Aircraft Accident Potential",
+    "license": "see upstream item/service terms",
+    "modified": 1795697186000,
+    "numViews": 61356,
+    "owner": "IslandCountyGISCoordinator",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/Q2crTJYujvn27IJC/arcgis/rest/services/Aircraft_Accident_Potential/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

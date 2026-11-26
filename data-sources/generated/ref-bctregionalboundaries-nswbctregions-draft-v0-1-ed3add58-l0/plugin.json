@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/RYwXzrqre8JeYrSa/arcgis/rest/services/BCT_Regional_Boundaries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NSWBCTRegions_Draft_v0.1' from 'REF_BCTRegionalBoundaries'. Regional boundaries for the NSW Biodiversity Conservation Trust.",
+  "format": "declarative",
+  "id": "arcgis.ed3add5827d4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "REF BCT Regional Boundaries \u2014 Nswbct Regions",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ed3add5827d440f8817abeb2c197e7be",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ed3add5827d440f8817abeb2c197e7be",
+    "layerName": "NSWBCTRegions_Draft_v0.1",
+    "license": "see upstream item/service terms",
+    "modified": 1600692968000,
+    "numViews": 94779,
+    "owner": "BCT_Enterprise_BCT",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/RYwXzrqre8JeYrSa/arcgis/rest/services/BCT_Regional_Boundaries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

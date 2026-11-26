@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/apTfC6SUmnNfnxuF/arcgis/rest/services/Streams/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Streams' from 'Streams'. The stream GIS dataset depicts the hydrography lines of all flowing water features within Hillsborough County and is intended to use for geographic display and...",
+  "format": "declarative",
+  "id": "arcgis.a16bc3d23a1c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Streams",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a16bc3d23a1c44259b71ff2f35b15565",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a16bc3d23a1c44259b71ff2f35b15565",
+    "layerName": "Streams",
+    "license": "see upstream item/service terms",
+    "modified": 1757102906000,
+    "numViews": 31461,
+    "owner": "HillsboroughCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/apTfC6SUmnNfnxuF/arcgis/rest/services/Streams/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/58OkQHOp7SaHMfRO/arcgis/rest/services/TAPR_2020_Final_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Major Connection Point' from 'TAPR_2020_WFL1'. TAPR",
+  "format": "declarative",
+  "id": "arcgis.dfbf797df7ae.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "TAPR 2020 \u2014 Major Connection Point",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dfbf797df7ae4d838ae904bd25fd8649",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dfbf797df7ae4d838ae904bd25fd8649",
+    "layerName": "Major Connection Point",
+    "license": "see upstream item/service terms",
+    "modified": 1615789989000,
+    "numViews": 57897,
+    "owner": "arcgis_electranet",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/58OkQHOp7SaHMfRO/arcgis/rest/services/TAPR_2020_Final_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

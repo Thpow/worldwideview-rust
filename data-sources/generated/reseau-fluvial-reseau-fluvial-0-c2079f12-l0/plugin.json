@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/LECtQF4gFoj63H2c/arcgis/rest/services/reseau_fluvial/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'reseau_fluvial_0' from 'reseau_fluvial'. R\u00e9seau fluvial navigable de la R\u00e9gion Hauts-de-France.",
+  "format": "declarative",
+  "id": "arcgis.c2079f12c9ea.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "reseau fluvial \u2014 reseau fluvial 0",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c2079f12c9ea488ca3c14203dfcd6544",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c2079f12c9ea488ca3c14203dfcd6544",
+    "layerName": "reseau_fluvial_0",
+    "license": "see upstream item/service terms",
+    "modified": 1636045365000,
+    "numViews": 65674,
+    "owner": "Dunkerque_Promotion",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/LECtQF4gFoj63H2c/arcgis/rest/services/reseau_fluvial/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

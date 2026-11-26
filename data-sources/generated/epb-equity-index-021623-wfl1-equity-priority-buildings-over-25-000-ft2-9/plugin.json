@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/EPB_Equity_Index_021623_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Equity Priority Buildings over 25,000 ft2' from 'EPB Equity Index 021623_WFL1'. Denver Equity Priority Buildings prepared for Office of Climate Action, Sustainability, and Resilience",
+  "format": "declarative",
+  "id": "arcgis.934176597845.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "EPB Equity Index 021623 \u2014 Equity Priority Buildings over 25,000 ft2",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9341765978454101938245ca13f53b52",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9341765978454101938245ca13f53b52",
+    "layerName": "Equity Priority Buildings over 25,000 ft2",
+    "license": "see upstream item/service terms",
+    "modified": 1756134386000,
+    "numViews": 188400,
+    "owner": "The_City_and_County_of_Denver",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/EPB_Equity_Index_021623_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

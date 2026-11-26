@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.qldc.govt.nz/server/rest/services/Hazards/Flooding/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Return Period of Flood Events' from 'Hazards - Flooding'. Collection of Flooding data for the Queenstown Lakes area, including rainfall, damburst, and return period of flood events.",
+  "format": "declarative",
+  "id": "arcgis.573463c83bff.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Hazards - Flooding \u2014 Return Period of Flood Events",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "573463c83bff46b18abb420eeedc089d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=573463c83bff46b18abb420eeedc089d",
+    "layerName": "Return Period of Flood Events",
+    "license": "see upstream item/service terms",
+    "modified": 1792537152000,
+    "numViews": 29477,
+    "owner": "QLDCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.qldc.govt.nz/server/rest/services/Hazards/Flooding/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

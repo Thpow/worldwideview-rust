@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ZyuQAFDZ3HsELH0k/arcgis/rest/services/TownshipBoundary/FeatureServer/62/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MunicipalBoundary' from 'TownshipBoundary'. Municipal boundary for the Pittsfield Township.",
+  "format": "declarative",
+  "id": "arcgis.48d8f1ba723d.l62",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Township Boundary \u2014 Municipal Boundary",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "48d8f1ba723d4b71b5440cf78d833fdd",
+    "arcgisLayerId": 62,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=48d8f1ba723d4b71b5440cf78d833fdd",
+    "layerName": "MunicipalBoundary",
+    "license": "see upstream item/service terms",
+    "modified": 1605724403000,
+    "numViews": 94295,
+    "owner": "user_PCT",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ZyuQAFDZ3HsELH0k/arcgis/rest/services/TownshipBoundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassDepEelgrassMappingProject/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Phase 6:  2019-2023' from 'MassDEP Eelgrass Mapping Project (Feature Service)'. These layers depict eelgrass beds mapped by the MassDEP Eelgrass Mapping Project. Seagrass beds are critical wetlands components of shallow marine ecosystems along the Massachusetts coastline. Feature service from MassGIS.",
+  "format": "declarative",
+  "id": "arcgis.06aaf0fdd9f5.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "MassDEP Eelgrass Mapping Project (Feature Service)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "06aaf0fdd9f54a11b815a169fde88989",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=06aaf0fdd9f54a11b815a169fde88989",
+    "layerName": "Phase 6:  2019-2023",
+    "license": "see upstream item/service terms",
+    "modified": 1741730807000,
+    "numViews": 62703,
+    "owner": "MassGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassDepEelgrassMappingProject/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

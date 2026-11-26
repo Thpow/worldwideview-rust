@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/FAgEZRLybpkpIX4O/arcgis/rest/services/MiltonTransitRoutes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TRANSIT STOPS' from 'MiltonTransitRoutes'. Milton transit stops and routes created based of GTFS feed",
+  "format": "declarative",
+  "id": "arcgis.7c5593a83cb2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Milton Transit Routes \u2014 Transit STOPS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7c5593a83cb2416abe98fefa4cc012e7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7c5593a83cb2416abe98fefa4cc012e7",
+    "layerName": "TRANSIT STOPS",
+    "license": "see upstream item/service terms",
+    "modified": 1666967205000,
+    "numViews": 202249,
+    "owner": "Milton_Maps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/FAgEZRLybpkpIX4O/arcgis/rest/services/MiltonTransitRoutes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/zci5bUiJ8olAal7N/arcgis/rest/services/OSM_AF_Tourism/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'OSM_AF_Tourism' from 'OpenStreetMap Tourist Attractions for Africa'. This feature layer provides access to OpenStreetMap tourist attraction point data for Africa, which is updated frequently. Zoom in to large scales (e.g. 1:160k) to see the features display. Click on feature for popup.",
+  "format": "declarative",
+  "id": "arcgis.d00cdd36743a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Open Street Map Tourist Attractions for Africa \u2014 OSM AF Tourism",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d00cdd36743a4a2888d760f8dbd71ce5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d00cdd36743a4a2888d760f8dbd71ce5",
+    "layerName": "OSM_AF_Tourism",
+    "license": "see upstream item/service terms",
+    "modified": 1786567350000,
+    "numViews": 49087,
+    "owner": "smoore2_osm",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/zci5bUiJ8olAal7N/arcgis/rest/services/OSM_AF_Tourism/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

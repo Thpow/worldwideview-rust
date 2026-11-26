@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/WIHMP_Data_WFL/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RecordingNonRecordingPrecipitationStations' from 'WIHMP_Data_WFL'. watershed infiltration and hydromodification management plan data for Orange County",
+  "format": "declarative",
+  "id": "arcgis.d63c3f43b06e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "WIHMP Data WFL \u2014 Recording Non Recording Precipitation Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d63c3f43b06e4bf2b582b665ce6bfd6b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d63c3f43b06e4bf2b582b665ce6bfd6b",
+    "layerName": "RecordingNonRecordingPrecipitationStations",
+    "license": "see upstream item/service terms",
+    "modified": 1474395849000,
+    "numViews": 134332,
+    "owner": "grantsharp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/WIHMP_Data_WFL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

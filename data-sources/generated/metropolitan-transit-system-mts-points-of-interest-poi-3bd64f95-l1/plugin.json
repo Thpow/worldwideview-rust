@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/mXNwDpiENQiMIzRv/arcgis/rest/services/Metropolitan_Transit_System_(MTS)/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Points Of Interest (POI)' from 'Metropolitan Transit System (MTS)'. Metropolitan Transit System (MTS) stop features for the University of California San Diego (UCSD)",
+  "format": "declarative",
+  "id": "arcgis.3bd64f9500c6.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Metropolitan Transit System (MTS) \u2014 Points Of Interest (POI)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3bd64f9500c6483997e3a631b1c951e9",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3bd64f9500c6483997e3a631b1c951e9",
+    "layerName": "Points Of Interest (POI)",
+    "license": "see upstream item/service terms",
+    "modified": 1787683786000,
+    "numViews": 205025,
+    "owner": "AdminAGO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/mXNwDpiENQiMIzRv/arcgis/rest/services/Metropolitan_Transit_System_(MTS)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/aA3snZwJfFkVyDuP/arcgis/rest/services/CNTYBiotic/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'County Boundary Line' from 'CNTYBiotic'. County of San Bernardino Biotic Data ",
+  "format": "declarative",
+  "id": "arcgis.d2c8dfc2a381.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "CNTYBiotic \u2014 County Boundary Line",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d2c8dfc2a38140618fe40463b1fb0100",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d2c8dfc2a38140618fe40463b1fb0100",
+    "layerName": "County Boundary Line",
+    "license": "see upstream item/service terms",
+    "modified": 1646852325000,
+    "numViews": 80823,
+    "owner": "SBCountyDPW",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/aA3snZwJfFkVyDuP/arcgis/rest/services/CNTYBiotic/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/wRDGa9ePkNlOU5F5/arcgis/rest/services/Somerset_Zoning_Map_WFL1/FeatureServer/13/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Roads_2021' from 'Somerset Zoning Map_WFL1'. Zoning Map of Somerset County MD",
+  "format": "declarative",
+  "id": "arcgis.c07a28e5ba53.l13",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Somerset Zoning Map \u2014 Roads 2021",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c07a28e5ba534704a5075762b631c8d5",
+    "arcgisLayerId": 13,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c07a28e5ba534704a5075762b631c8d5",
+    "layerName": "Roads_2021",
+    "license": "see upstream item/service terms",
+    "modified": 1729784579000,
+    "numViews": 49701,
+    "owner": "mduvall1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/wRDGa9ePkNlOU5F5/arcgis/rest/services/Somerset_Zoning_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/Updated_R7_HAZUS_Results/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=500"
+  },
+  "description": "ArcGIS FeatureServer layer 'Nuclear Power Plant - Proability of Damage Exceeding Moderate' from 'Updated_R7_HAZUS_Results'. HAZUS regional exercise detail Results",
+  "format": "declarative",
+  "id": "arcgis.bb648e128175.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Updated R7 HAZUS Results \u2014 Nuclear Power Plant - Proability of Damage Exceeding Moderate",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bb648e1281754dc5b9f22062596f3c47",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bb648e1281754dc5b9f22062596f3c47",
+    "layerName": "Nuclear Power Plant - Proability of Damage Exceeding Moderate",
+    "license": "see upstream item/service terms",
+    "modified": 1559177845000,
+    "numViews": 72544,
+    "owner": "FEMA_MAC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/Updated_R7_HAZUS_Results/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

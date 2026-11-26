@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/AgwDJMQH12AGieWa/arcgis/rest/services/Forecast_Precipitation_5_inches_or_more_9_11_18_through_9_18_18/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Forecast9_11_9_18_Enriched_Filtered' from 'Forecast Precipitation 5 inches or more Sept. 11 - Sept. 18'. Areas with a forecast precipitation of 5 inches or more. Valid 9/11/18 - 9/18/18. First Published 9/11/18. Source: National Weather Service",
+  "format": "declarative",
+  "id": "arcgis.efe4f41d91c5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Forecast Precipitation 5 inches or more Sept. 11 - Sept. 18 \u2014 Forecast9 11 9 18 Enriched",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "efe4f41d91c54d5488c68f305c1ec9dd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=efe4f41d91c54d5488c68f305c1ec9dd",
+    "layerName": "Forecast9_11_9_18_Enriched_Filtered",
+    "license": "see upstream item/service terms",
+    "modified": 1536689585000,
+    "numViews": 220309,
+    "owner": "CVaillancourt_EsriMedia",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/AgwDJMQH12AGieWa/arcgis/rest/services/Forecast_Precipitation_5_inches_or_more_9_11_18_through_9_18_18/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

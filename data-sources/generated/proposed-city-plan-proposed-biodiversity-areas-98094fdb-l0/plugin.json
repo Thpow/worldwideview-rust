@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/3vStCH7NDoBOZ5zn/arcgis/rest/services/ProposedCityPlan/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Proposed biodiversity areas' from 'Proposed City Plan'. Proposed City Plan",
+  "format": "declarative",
+  "id": "arcgis.98094fdb7290.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Proposed City Plan \u2014 Proposed biodiversity areas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "98094fdb72904bb3afaf8ba0f81ad29f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=98094fdb72904bb3afaf8ba0f81ad29f",
+    "layerName": "Proposed biodiversity areas",
+    "license": "see upstream item/service terms",
+    "modified": 1576792465000,
+    "numViews": 76272,
+    "owner": "opendata_goldcoast",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/3vStCH7NDoBOZ5zn/arcgis/rest/services/ProposedCityPlan/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

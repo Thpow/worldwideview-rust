@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/IyvyFk20mB7Wpc95/arcgis/rest/services/gfw_4wings_7days_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'fishing_events_20230521_onwards' from 'Global Fishing Activity (Global Fishing Watch)'. Global dataset of automatic identification system (AIS)-based apparent fishing effort, fishing vessel events including fishing, encounters, loitering and port-visits. Updated every hour, with a 72-hour lag.",
+  "format": "declarative",
+  "id": "arcgis.38181526f943.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Global Fishing Activity (Global Fishing Watch)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "38181526f9434ea08bd59f3edca29ece",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=38181526f9434ea08bd59f3edca29ece",
+    "layerName": "fishing_events_20230521_onwards",
+    "license": "see upstream item/service terms",
+    "modified": 1709841927000,
+    "numViews": 44176,
+    "owner": "sdgs.today",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/IyvyFk20mB7Wpc95/arcgis/rest/services/gfw_4wings_7days_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

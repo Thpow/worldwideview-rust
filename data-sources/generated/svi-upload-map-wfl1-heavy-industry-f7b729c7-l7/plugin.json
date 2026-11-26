@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/s7sf6tjwacbC63i1/arcgis/rest/services/SVI_Upload_Map_WFL1/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Heavy Industry' from 'SVI Upload Map_WFL1'. Social Vulnerability Index Map with 2010 and 2020 Vulnerability Layers, critical infrastructure and assets, and flooding. ",
+  "format": "declarative",
+  "id": "arcgis.f7b729c708ec.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "SVI Upload Map \u2014 Heavy Industry",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f7b729c708ec4e73b30443f70ba5dfa1",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f7b729c708ec4e73b30443f70ba5dfa1",
+    "layerName": "Heavy Industry",
+    "license": "see upstream item/service terms",
+    "modified": 1698772328000,
+    "numViews": 60702,
+    "owner": "joseph.dwyer_uvigeocas11",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/s7sf6tjwacbC63i1/arcgis/rest/services/SVI_Upload_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

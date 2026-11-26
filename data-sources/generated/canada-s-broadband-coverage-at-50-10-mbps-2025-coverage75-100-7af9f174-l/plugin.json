@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/NationalBroadbandCoverage_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Coverage75_100' from 'Canada's broadband coverage at 50/10 Mbps (2025)'. The National Broadband Data represents coverage across Canada for existing broadband service providers with their associated technology types. This layer displays the percentages of the population across Canada receiving a download/upload speed of 50/10 Mbps.",
+  "format": "declarative",
+  "id": "arcgis.7af9f17450f5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Coverage75 100",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7af9f17450f54fd193e8cb2ea7c59f70",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7af9f17450f54fd193e8cb2ea7c59f70",
+    "layerName": "Coverage75_100",
+    "license": "see upstream item/service terms",
+    "modified": 1784732543000,
+    "numViews": 36584,
+    "owner": "EsriCanadaContent",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/NationalBroadbandCoverage_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

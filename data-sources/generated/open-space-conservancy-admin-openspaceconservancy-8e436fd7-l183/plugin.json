@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/oX0kbxItOpLtURFa/arcgis/rest/services/Open_Space_Conservancy/FeatureServer/183/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ADMIN.OpenSpaceConservancy' from 'Open Space Conservancy'. Union and Snyder County polygon Layer. Includes all land deemed Open Space. Ex: State Parks, Ag Pres, SGL, Conservancy, Etc. ",
+  "format": "declarative",
+  "id": "arcgis.8e436fd75245.l183",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "ADMIN.Open Space Conservancy",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8e436fd752454231a28fbedf489dac1e",
+    "arcgisLayerId": 183,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8e436fd752454231a28fbedf489dac1e",
+    "layerName": "ADMIN.OpenSpaceConservancy",
+    "license": "see upstream item/service terms",
+    "modified": 1748008140000,
+    "numViews": 105680,
+    "owner": "lsmith_unioncounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/oX0kbxItOpLtURFa/arcgis/rest/services/Open_Space_Conservancy/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

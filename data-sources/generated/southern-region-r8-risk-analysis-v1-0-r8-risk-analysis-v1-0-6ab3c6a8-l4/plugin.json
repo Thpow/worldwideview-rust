@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/R8_Risk_Analysis_v1_0/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'R8 Risk Analysis v1.0' from 'Southern Region (R8) Risk Analysis v1.0'. A spatial dataset of wildfire risks, exposures, vulnerabilities, and opportunities for reducing risks through strategic management investments. The analysis area is all landscapes in the Southeastern United States with at least 25% forest cover. The Southern Region Fire Adaptation project is undertaken by researchers at the USDA Forest Service Sout",
+  "format": "declarative",
+  "id": "arcgis.6ab3c6a8931f.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Southern Region (R8) Risk Analysis",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6ab3c6a8931f485f98f587beda8b23d8",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6ab3c6a8931f485f98f587beda8b23d8",
+    "layerName": "R8 Risk Analysis v1.0",
+    "license": "see upstream item/service terms",
+    "modified": 1715616195000,
+    "numViews": 205886,
+    "owner": "USFSRegion08_FAM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/R8_Risk_Analysis_v1_0/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

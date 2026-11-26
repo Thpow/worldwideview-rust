@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/KpTMgZmCVSozGfjL/arcgis/rest/services/HTAC_FAA_DB/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AirportControlPoint' from 'HTAC_FAA_DB'.",
+  "format": "declarative",
+  "id": "arcgis.661492f134c9.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "HTAC FAA DB \u2014 Airport Control Point",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "661492f134c940b5938fbe495851faff",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=661492f134c940b5938fbe495851faff",
+    "layerName": "AirportControlPoint",
+    "license": "see upstream item/service terms",
+    "modified": 1787681379000,
+    "numViews": 44946,
+    "owner": "mph_ryan_htac",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/KpTMgZmCVSozGfjL/arcgis/rest/services/HTAC_FAA_DB/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

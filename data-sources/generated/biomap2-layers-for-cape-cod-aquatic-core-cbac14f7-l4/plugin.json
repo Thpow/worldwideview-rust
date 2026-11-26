@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/HeiWxRQNLtkQbSSQ/arcgis/rest/services/BioMap2/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Aquatic Core' from 'BioMap2 layers for Cape Cod'. BioMap2 guides strategic biodiversity conservation by highlighting the areas most critical for ensuring the long-term persistence of rare and other native species. It includes core habitats and critical natural landscapes.",
+  "format": "declarative",
+  "id": "arcgis.cbac14f7e225.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "BioMap2 layers for Cape Cod \u2014 Aquatic Core",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cbac14f7e22549ee9c51246fbd870065",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cbac14f7e22549ee9c51246fbd870065",
+    "layerName": "Aquatic Core",
+    "license": "see upstream item/service terms",
+    "modified": 1593453684000,
+    "numViews": 50700,
+    "owner": "jmora_APCC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/HeiWxRQNLtkQbSSQ/arcgis/rest/services/BioMap2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

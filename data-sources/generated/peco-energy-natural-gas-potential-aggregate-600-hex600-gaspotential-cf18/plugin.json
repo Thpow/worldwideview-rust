@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/uhXQCh3djCD8zBfu/arcgis/rest/services/hex600/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hex600_gasPotential' from 'PECO Energy Natural Gas Potential (Aggregate 600)'. Natural gas potential.",
+  "format": "declarative",
+  "id": "arcgis.cf185bcb5620.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "PECO Energy Natural Gas Potential (Aggregate 600) \u2014 Hex600 gas Potential",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cf185bcb56204bbaa915e6760b06d132",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cf185bcb56204bbaa915e6760b06d132",
+    "layerName": "Hex600_gasPotential",
+    "license": "see upstream item/service terms",
+    "modified": 1549291314000,
+    "numViews": 128739,
+    "owner": "PECO_AppSupp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/uhXQCh3djCD8zBfu/arcgis/rest/services/hex600/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/JmsEp6kLWIAAV8tm/arcgis/rest/services/Transmission_Lines_and_Substations_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '765 kV and Above' from 'Transmission Lines and Substations (HIFLD Legacy)'. Feature layer with transmission lines and substations.",
+  "format": "declarative",
+  "id": "arcgis.5e4997243257.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Transmission Lines and Substations (HIFLD ) \u2014 765 kV and Above",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5e499724325749fdad3bfa101cbef015",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5e499724325749fdad3bfa101cbef015",
+    "layerName": "765 kV and Above",
+    "license": "see upstream item/service terms",
+    "modified": 1772044892000,
+    "numViews": 221547,
+    "owner": "jmendez66",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/JmsEp6kLWIAAV8tm/arcgis/rest/services/Transmission_Lines_and_Substations_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/g8WusZB13b9OegfU/arcgis/rest/services/Tropical_Tree_Cover/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tropical_Tree_Cover_polygons' from 'Tropical Tree Cover'. Displays tree extent at the ten-meter scale and tree cover at the half hectare scale to enable accurate monitoring of trees in urban areas, agricultural lands, and in open canopy and dry forest ecosystems. Visit this page and scroll down to \"Download the Tropical Tree Cover data\" for instructions on using this download page: https://www.globalfores",
+  "format": "declarative",
+  "id": "arcgis.a72920c18d85.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Tropical Tree Cover \u2014 Tropical Tree Cover polygons",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a72920c18d854bd1b622c6d1ee44e2f5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a72920c18d854bd1b622c6d1ee44e2f5",
+    "layerName": "Tropical_Tree_Cover_polygons",
+    "license": "see upstream item/service terms",
+    "modified": 1706636428000,
+    "numViews": 54503,
+    "owner": "GlobalForestWatch",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/g8WusZB13b9OegfU/arcgis/rest/services/Tropical_Tree_Cover/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

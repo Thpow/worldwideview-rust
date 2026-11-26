@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/eqsXlDArbs19VWhn/ArcGIS/rest/services/Public_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PGE Location' from 'PGE - Public Utility Company'. Layer reference to PGE's Public Data (Transmission lines, structures and right of ways). Pole data is updated weekly by PGE.",
+  "format": "declarative",
+  "id": "arcgis.d5734afb8cbc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "PGE - Public Utility Company \u2014 PGE Location",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d5734afb8cbc45e5aa43920552a4c564",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d5734afb8cbc45e5aa43920552a4c564",
+    "layerName": "PGE Location",
+    "license": "see upstream item/service terms",
+    "modified": 1628014966000,
+    "numViews": 101781,
+    "owner": "Marion_County",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/eqsXlDArbs19VWhn/ArcGIS/rest/services/Public_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

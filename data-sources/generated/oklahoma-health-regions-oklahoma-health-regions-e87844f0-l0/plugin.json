@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/QeqGrHRDFO8mPwTf/arcgis/rest/services/Health_Regions/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Oklahoma Health Regions' from 'Oklahoma Health Regions'. This map layer delineates Oklahoma's Health Regions, integral to the Regional Medical Response System (RMRS). These regions are pivotal in coordinating statewide healthcare preparedness and emergency response activities, ensuring efficient resource distribution and management during public health emergencies.",
+  "format": "declarative",
+  "id": "arcgis.e87844f00d65.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Oklahoma Health Regions",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e87844f00d654524913f0db22ee06665",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e87844f00d654524913f0db22ee06665",
+    "layerName": "Oklahoma Health Regions",
+    "license": "see upstream item/service terms",
+    "modified": 1776106541000,
+    "numViews": 173069,
+    "owner": "sitrm_osdh",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/QeqGrHRDFO8mPwTf/arcgis/rest/services/Health_Regions/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

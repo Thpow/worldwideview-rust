@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/eXdFvmkR7OZ7t7xd/arcgis/rest/services/survey123_351f6ce63cf1420f893d5d78dcca228c_results/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'Hurricane Helene Debris Pile Assessments for Bradford Gilchrist and Union Counties_results'. Debris Pile Assessments for Bradford Gilchrist and Union Counties in FDOT D2",
+  "format": "declarative",
+  "id": "arcgis.33a99b6b9567.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Hurricane Helene Debris Pile Assessments for Bradford Gilchrist and Union Counties results",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "33a99b6b95674e6db9077ed17fba54e2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=33a99b6b95674e6db9077ed17fba54e2",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1774977182000,
+    "numViews": 74023,
+    "owner": "sworsley_eismanrusso",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/eXdFvmkR7OZ7t7xd/arcgis/rest/services/survey123_351f6ce63cf1420f893d5d78dcca228c_results/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

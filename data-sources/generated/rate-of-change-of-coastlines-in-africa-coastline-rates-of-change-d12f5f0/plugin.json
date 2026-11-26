@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/arcgis/rest/services/DE_Africa_coastlines_v0_4_0_rates_of_change/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Coastline Rates of Change' from 'Rate of change of coastlines in Africa'. This coastline dataset by Digital Earth Africa contains statistics on the rate of change along coastlines of Africa from 2000 to Present.",
+  "format": "declarative",
+  "id": "arcgis.d12f5f00fa5c.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Rate of change of coastlines in Africa \u2014 Coastline Rates of Change",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d12f5f00fa5c41dea3391eef49ba5215",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d12f5f00fa5c41dea3391eef49ba5215",
+    "layerName": "Coastline Rates of Change",
+    "license": "see upstream item/service terms",
+    "modified": 1755000865000,
+    "numViews": 42639,
+    "owner": "DigitalEarthAfrica",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/arcgis/rest/services/DE_Africa_coastlines_v0_4_0_rates_of_change/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

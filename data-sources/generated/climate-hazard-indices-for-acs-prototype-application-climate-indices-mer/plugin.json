@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/Xoz8Es66HpfM8jP9/arcgis/rest/services/climate_indices_all/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'climate_indices_merge_all' from 'Climate Hazard Indices for ACS Prototype Application'. Climate hazard data for use in the ACS Prototype Application and the Heath Health Risk Index maps for the website.",
+  "format": "declarative",
+  "id": "arcgis.fb41fd77caa5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Climate Hazard Indices for ACS Prototype Application \u2014 climate indices merge all",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fb41fd77caa54c558c831791445fde53",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fb41fd77caa54c558c831791445fde53",
+    "layerName": "climate_indices_merge_all",
+    "license": "see upstream item/service terms",
+    "modified": 1744696613000,
+    "numViews": 172068,
+    "owner": "ACS_ServiceAccount",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/Xoz8Es66HpfM8jP9/arcgis/rest/services/climate_indices_all/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

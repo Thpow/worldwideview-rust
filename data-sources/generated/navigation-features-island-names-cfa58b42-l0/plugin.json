@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/xEHq4N54Na2L3oyh/arcgis/rest/services/Navigation_Features/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Island Names' from 'Navigation_Features'. Navigation Features for the Columbia River which include Channel, river miles and pile dikes as well as other navigation related features.",
+  "format": "declarative",
+  "id": "arcgis.cfa58b42097c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Navigation Features \u2014 Island Names",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cfa58b42097c4d74b41efa829c321559",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cfa58b42097c4d74b41efa829c321559",
+    "layerName": "Island Names",
+    "license": "see upstream item/service terms",
+    "modified": 1734387512000,
+    "numViews": 49148,
+    "owner": "g2ectjgm",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/xEHq4N54Na2L3oyh/arcgis/rest/services/Navigation_Features/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

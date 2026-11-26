@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/6iGx1Dq91oKtcE7x/arcgis/rest/services/Ontario_Plan_Discussion_Paper_Data_(Public_View)/FeatureServer/15/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hospitals' from 'T250YXJpbyBQbGFuIERpc2N1c3Npb24gUGFwZXIgRGF0YSAoT250YXJpbyBQbGFuIERpc2N1c3Npb24gUGFwZXIgUHVibGljIFZpZXcpCg'. Q29udGFpbnMgbWFwIGRhdGEgZm9yOgotIE9udGFyaW8ncyBUcmFuc3BvcnRhdGlvbiBOZXR3b3JrCi0gSW50ZXJjb21tdW5pdHkgUGFzc2VuZ2VyIFRyYW5zcG9ydGF0aW9uIChJUFQpIEJ1cyBhbmQgUmFpbAotIEludGVyY29tbXVuaXR5IFBhc3NlbmdlciBUcmFuc3BvcnRhdGlvbiAoSVBUKSBBaXIgYW5kIEZlcnJ5Ci0gUHJvdmluY2UtV2lkZSBTdHJhdGVnaWMgR29vZHMgTW92ZW1lbnQgTmV0d29yawotIEdyZWVuICYgZWxlY3RyaWMgVmVoaWNsZSAoRVYpIF",
+  "format": "declarative",
+  "id": "arcgis.b491e4cf3b26.l15",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Hospitals (Authoritative iCorridor mto on ca)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b491e4cf3b264c908abd1b790668ba5f",
+    "arcgisLayerId": 15,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b491e4cf3b264c908abd1b790668ba5f",
+    "layerName": "Hospitals",
+    "license": "see upstream item/service terms",
+    "modified": 1753456672000,
+    "numViews": 154380,
+    "owner": "Authoritative_iCorridor_mto_on_ca",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/6iGx1Dq91oKtcE7x/arcgis/rest/services/Ontario_Plan_Discussion_Paper_Data_(Public_View)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

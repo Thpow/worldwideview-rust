@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://maps.cityofdubuque.org/arcgisweb2/rest/services/Eng_Fiber/FutureFiberNeeds/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fiber Project Point' from 'FutureFiberNeeds'. Shows City of Dubuque Future Fiber Needs and proposed private company fiber projects.",
+  "format": "declarative",
+  "id": "arcgis.8f7a16ba4ab1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Future Fiber Needs \u2014 Fiber Project Point",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8f7a16ba4ab141deb54686a3c347828c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8f7a16ba4ab141deb54686a3c347828c",
+    "layerName": "Fiber Project Point",
+    "license": "see upstream item/service terms",
+    "modified": 1607621185000,
+    "numViews": 31689,
+    "owner": "TKress223",
+    "packageVersion": 1,
+    "serviceUrl": "https://maps.cityofdubuque.org/arcgisweb2/rest/services/Eng_Fiber/FutureFiberNeeds/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

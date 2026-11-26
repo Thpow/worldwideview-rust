@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/x7DNZL1YqNQVNykA/arcgis/rest/services/Weather_event_support_centers_worksheet_for_Multnomah_County_/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1995"
+  },
+  "description": "ArcGIS FeatureServer layer 'SupportCentersAll_SourceDataEdi' from 'MultCo_Cooling_Spaces'. Comprehensive dataset of severe weather support centers such as cooling areas for heat events (pools, misters, AC facilities, etc.) or warming centers in winter.",
+  "format": "declarative",
+  "id": "arcgis.498ada396fdf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "MultCo Cooling Spaces \u2014 Support Centers All Source Data Edi",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1995
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "498ada396fdf47dda2100913cc022a84",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=498ada396fdf47dda2100913cc022a84",
+    "layerName": "SupportCentersAll_SourceDataEdi",
+    "license": "see upstream item/service terms",
+    "modified": 1752611765000,
+    "numViews": 35910,
+    "owner": "waynec@co.multnomah.or.us_multco",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/x7DNZL1YqNQVNykA/arcgis/rest/services/Weather_event_support_centers_worksheet_for_Multnomah_County_/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/CZU_Fire_Perimeter/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CZU Fire Perimeter' from 'CZU Fire Perimeter'. CZU Fire Perimeter",
+  "format": "declarative",
+  "id": "arcgis.9d4f49a3fcf2.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "CZU Fire Perimeter",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9d4f49a3fcf24acface2614e3b625e5f",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9d4f49a3fcf24acface2614e3b625e5f",
+    "layerName": "CZU Fire Perimeter",
+    "license": "see upstream item/service terms",
+    "modified": 1649436205000,
+    "numViews": 41936,
+    "owner": "SantaCruzCountyGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/CZU_Fire_Perimeter/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

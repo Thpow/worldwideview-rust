@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/iq8zYa0SRsvIFFKz/arcgis/rest/services/shapefiles2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'shapefiles2' from 'Bay Area School (24hrs)'.",
+  "format": "declarative",
+  "id": "arcgis.010bb0ea00d4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Bay Area School (24hrs) \u2014 shapefiles2",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "010bb0ea00d44e20a4aefcb2c64ce0d0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=010bb0ea00d44e20a4aefcb2c64ce0d0",
+    "layerName": "shapefiles2",
+    "license": "see upstream item/service terms",
+    "modified": 1795504199000,
+    "numViews": 79337,
+    "owner": "1011894_CAL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/iq8zYa0SRsvIFFKz/arcgis/rest/services/shapefiles2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

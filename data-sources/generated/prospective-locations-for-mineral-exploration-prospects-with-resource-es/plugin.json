@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/jQV6VMr2Loovu7GU/arcgis/rest/services/Prospective_Locations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Prospects with Resource Estimate' from 'Prospective Locations for Mineral Exploration'. To outline areas favourable for the exploration of mineral deposits in Alberta and to determine the different levels of development and gaps of information within those areas. ",
+  "format": "declarative",
+  "id": "arcgis.9acf63279e3c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Prospective Locations for Mineral Exploration \u2014 Prospects with Resource Estimate",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9acf63279e3c4db38665e1f0adb3ecaa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9acf63279e3c4db38665e1f0adb3ecaa",
+    "layerName": "Prospects with Resource Estimate",
+    "license": "see upstream item/service terms",
+    "modified": 1712159087000,
+    "numViews": 83564,
+    "owner": "alberta-geological-survey",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/jQV6VMr2Loovu7GU/arcgis/rest/services/Prospective_Locations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

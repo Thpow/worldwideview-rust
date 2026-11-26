@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/K8W2oZWmBOVHwjhP/arcgis/rest/services/CITY_LIMITS_Web_AppBuilder_Single_Services/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AGOL_LA_PORTE__City_Limit' from 'City Limits'. City of La Porte, TX city limits",
+  "format": "declarative",
+  "id": "arcgis.8d6092c7997f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "City Limits \u2014 AGOL LA PORTE City Limit",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8d6092c7997f44f8bcded79460446f00",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8d6092c7997f44f8bcded79460446f00",
+    "layerName": "AGOL_LA_PORTE__City_Limit",
+    "license": "see upstream item/service terms",
+    "modified": 1689021191000,
+    "numViews": 128619,
+    "owner": "GIS_Admin_LaPorte",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/K8W2oZWmBOVHwjhP/arcgis/rest/services/CITY_LIMITS_Web_AppBuilder_Single_Services/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

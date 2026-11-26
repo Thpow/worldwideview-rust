@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/apTfC6SUmnNfnxuF/arcgis/rest/services/GravityMains_MetalSegments_PROD/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GravityMains_MetalSegments' from 'GravityMains_MetalSegments_PROD'. Wastewater gravity main segments that were inspected and confirmed to have a metallic material.",
+  "format": "declarative",
+  "id": "arcgis.708ff897ff3f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Gravity Mains Metal Segments PROD \u2014 Gravity Mains Metal Segments",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "708ff897ff3f487e8d4e54fdf8c79008",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=708ff897ff3f487e8d4e54fdf8c79008",
+    "layerName": "GravityMains_MetalSegments",
+    "license": "see upstream item/service terms",
+    "modified": 1718382665000,
+    "numViews": 137072,
+    "owner": "curt.walker.hc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/apTfC6SUmnNfnxuF/arcgis/rest/services/GravityMains_MetalSegments_PROD/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

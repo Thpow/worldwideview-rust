@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/HeiWxRQNLtkQbSSQ/arcgis/rest/services/MassGIS/FeatureServer/14/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Anadromous Fish Presence' from 'Priority habitats of Cape Cod from MassGIS'. Feature layers are symbolized for display in the Critical Habitats Atlas. They were downloaded from MassGIS, added to map document, symbolized in accordance with the MORIS/OLIVER displays.",
+  "format": "declarative",
+  "id": "arcgis.4995c08bc60c.l14",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-multipoint"
+  ],
+  "name": "Priority habitats of Cape Cod from MassGIS \u2014 Anadromous Fish Presence",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4995c08bc60c461baaf3779e40e3896e",
+    "arcgisLayerId": 14,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4995c08bc60c461baaf3779e40e3896e",
+    "layerName": "Anadromous Fish Presence",
+    "license": "see upstream item/service terms",
+    "modified": 1593453684000,
+    "numViews": 113741,
+    "owner": "jmora_APCC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/HeiWxRQNLtkQbSSQ/arcgis/rest/services/MassGIS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

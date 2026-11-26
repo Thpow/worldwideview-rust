@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/x7DNZL1YqNQVNykA/arcgis/rest/services/Disaster_Resource_Centers_Facilities_List_Winter/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1992"
+  },
+  "description": "ArcGIS FeatureServer layer 'Query to GIS (INTERNAL)' from 'Deprecated Disaster_Resource_Centers_Facilities_List'. These are winter warming locations supported by Multnomah County. They are managed as Disaster Resource Centers and can be used for other purposes depending on the activation event. During an activation this data is changing regularly and may not be reflcected in the GIS feaure Service data for short period of time. Also note that some or all count",
+  "format": "declarative",
+  "id": "arcgis.9cd66c292b40.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Disaster Resource Centers Facilities List \u2014 Query to GIS (Internal)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1992
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9cd66c292b404850bccc7182fb471190",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9cd66c292b404850bccc7182fb471190",
+    "layerName": "Query to GIS (INTERNAL)",
+    "license": "see upstream item/service terms",
+    "modified": 1732136969000,
+    "numViews": 27444,
+    "owner": "waynec@co.multnomah.or.us_multco",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/x7DNZL1YqNQVNykA/arcgis/rest/services/Disaster_Resource_Centers_Facilities_List_Winter/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

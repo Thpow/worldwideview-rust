@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/zy02xMI7T6QrPvfO/arcgis/rest/services/VaccineDistribution_current_a2e7d6122df044389f31e22777825505/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Current Metrics' from 'VaccineDistribution_current'. A feature layer view used to view current vaccine distribution metrics for a given set of reporting areas.",
+  "format": "declarative",
+  "id": "arcgis.c7f9d7a25d4b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Vaccine Distribution current \u2014 Current Metrics",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c7f9d7a25d4b46ffb9a499a7c9c0262e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c7f9d7a25d4b46ffb9a499a7c9c0262e",
+    "layerName": "Current Metrics",
+    "license": "see upstream item/service terms",
+    "modified": 1608681486000,
+    "numViews": 145255,
+    "owner": "LewisClarkGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/zy02xMI7T6QrPvfO/arcgis/rest/services/VaccineDistribution_current_a2e7d6122df044389f31e22777825505/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

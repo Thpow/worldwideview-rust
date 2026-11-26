@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/AK42VSd2ESNY4Vkp/arcgis/rest/services/Campus_Boundaries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Campus Boundaries' from 'Campus Boundaries'. Campus boundaries for WSU.",
+  "format": "declarative",
+  "id": "arcgis.497ed27b5e5b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Campus Boundaries",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "497ed27b5e5b425aad6ab2974fd589a0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=497ed27b5e5b425aad6ab2974fd589a0",
+    "layerName": "Campus Boundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1745528254000,
+    "numViews": 82580,
+    "owner": "gis@wsu.edu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/AK42VSd2ESNY4Vkp/arcgis/rest/services/Campus_Boundaries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

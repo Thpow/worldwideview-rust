@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/arcgis/rest/services/Coastlines_Hotspots/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'coastlines_hotspots_zoom_3' from 'Coastlines Hotspots in Africa'. The coastlines hotspots in Africa represents the changes of coastlines across the continent at three differing scales of 15 km, 5 km, and 1 km from 2000 to Present.",
+  "format": "declarative",
+  "id": "arcgis.e33faba246b6.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Coastlines Hotspots in Africa \u2014 coastlines hotspots zoom 3",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e33faba246b642ffab5297920c7ead55",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e33faba246b642ffab5297920c7ead55",
+    "layerName": "coastlines_hotspots_zoom_3",
+    "license": "see upstream item/service terms",
+    "modified": 1755010820000,
+    "numViews": 67558,
+    "owner": "DigitalEarthAfrica",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/arcgis/rest/services/Coastlines_Hotspots/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/DisplacementRisk_Demographics2020/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Displacement_Demographics_2020_Final' from 'Project Connect Anti-Displacement Dashboard Data 2020'. This database includes data used in the Project Connect Anti-Displacement Dashboard. The file includes 2020 decennial population and housing unit counts at the Block level, combined with 2020 ACS data at the Census Tract level that was used in the 2020 Displacement Risk map. To determine displacement risk, researchers at the University of Texas con",
+  "format": "declarative",
+  "id": "arcgis.98e7a75d97d6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Project Connect Anti-Displacement Dashboard Data 2020 \u2014 Displacement Demographics 2020 Final",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "98e7a75d97d64e68b4637b0467e1227c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=98e7a75d97d64e68b4637b0467e1227c",
+    "layerName": "Displacement_Demographics_2020_Final",
+    "license": "see upstream item/service terms",
+    "modified": 1722878299000,
+    "numViews": 29431,
+    "owner": "hpd_administrator",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/DisplacementRisk_Demographics2020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

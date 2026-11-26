@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/YfqBAUM5nWR3yhGP/arcgis/rest/services/NCWRC_CWD_Surveillance_Areas_Current_Season_View/FeatureServer/10/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CWDSurvillanceAreas' from 'NCWRC CWD Surveillance Areas Current Season View'. The CWD Surveillance Areas \u2013 Current Season view displays only the active Chronic Wasting Disease (CWD) Surveillance and Management Area boundaries designated for the current surveillance season. This view allows staff, partners, and internal stakeholders to quickly reference the boundaries and regulations currently in effect.",
+  "format": "declarative",
+  "id": "arcgis.96ba60247e5c.l10",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NCWRC CWD Surveillance Areas Current Season View \u2014 CWD Survillance Areas",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "96ba60247e5c4f288e24e58d06655c3f",
+    "arcgisLayerId": 10,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=96ba60247e5c4f288e24e58d06655c3f",
+    "layerName": "CWDSurvillanceAreas",
+    "license": "see upstream item/service terms",
+    "modified": 1793282329000,
+    "numViews": 43393,
+    "owner": "cyrenea.millberry@ncwildlife.gov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/YfqBAUM5nWR3yhGP/arcgis/rest/services/NCWRC_CWD_Surveillance_Areas_Current_Season_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

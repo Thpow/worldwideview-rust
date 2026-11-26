@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/NHESP_Potential_Vernal_Pools/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NHESP Potential Vernal Pools' from 'NHESP Potential Vernal Pools (Feature Service)'. Potential, unverified, vernal pool habitats in Massachusetts. Feature service by MassGIS.",
+  "format": "declarative",
+  "id": "arcgis.97774b54b1fa.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-multipoint"
+  ],
+  "name": "NHESP Potential Vernal Pools (Feature Service) \u2014 NHESP Potential Vernal Pools",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "97774b54b1fa4417ae5a1c96839cc52f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=97774b54b1fa4417ae5a1c96839cc52f",
+    "layerName": "NHESP Potential Vernal Pools",
+    "license": "see upstream item/service terms",
+    "modified": 1708972510000,
+    "numViews": 60276,
+    "owner": "MassGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/NHESP_Potential_Vernal_Pools/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

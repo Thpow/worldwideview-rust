@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/3foZbDxfCo9kcPwP/arcgis/rest/services/LGA_2020_Populate_Merc/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'lga_summary' from 'LGA_2020_Populate_Merc'. Summary statistics for Australian tree crops",
+  "format": "declarative",
+  "id": "arcgis.0336c0c6c19f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "LGA 2020 Populate Merc \u2014 lga summary",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0336c0c6c19f482987f1ca478780e7ca",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0336c0c6c19f482987f1ca478780e7ca",
+    "layerName": "lga_summary",
+    "license": "see upstream item/service terms",
+    "modified": 1779075615000,
+    "numViews": 140191,
+    "owner": "AARSC_UNE",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/3foZbDxfCo9kcPwP/arcgis/rest/services/LGA_2020_Populate_Merc/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

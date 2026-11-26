@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.blm.gov/nvarcgis/rest/services/BLM_Nevada_Range_Management/BLM_NV_Grazing_Allotments/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BLM_NV_Grazing_Allotments' from 'BLM NV Grazing Allotments'. The purpose of this polygon feature class is to show BLM Grazing Allotments within the BLM Administrative State of Nevada., which are areas of land designated and managed for grazing of livestock. It may include private, state, and public lands under the jurisdiction of the Bureau of Land Management and/or other federal agencies. An allotment is de",
+  "format": "declarative",
+  "id": "arcgis.5d9cd3247178.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "BLM NV Grazing Allotments",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5d9cd3247178478aa7356635b4ee5d5c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5d9cd3247178478aa7356635b4ee5d5c",
+    "layerName": "BLM_NV_Grazing_Allotments",
+    "license": "see upstream item/service terms",
+    "modified": 1707405051000,
+    "numViews": 27453,
+    "owner": "blm_arcgis_hub_nv",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.blm.gov/nvarcgis/rest/services/BLM_Nevada_Range_Management/BLM_NV_Grazing_Allotments/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

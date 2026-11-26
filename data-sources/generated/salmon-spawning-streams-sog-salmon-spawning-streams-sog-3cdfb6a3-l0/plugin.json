@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/yHbO69mL1QTGCPQG/arcgis/rest/services/Salmon_Spawning_Streams_(SOG)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Salmon_Spawning_Streams_(SOG)' from 'Salmon Spawning Streams (SOG)'. Known salmon spawning locations in British Columbia. Source data from DataBC - Fisheries Inventory Summary System (FISS) Historic Spawning Zones.",
+  "format": "declarative",
+  "id": "arcgis.3cdfb6a3ae11.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Salmon Spawning Streams (SOG)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3cdfb6a3ae114002a82dc581e75a603a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3cdfb6a3ae114002a82dc581e75a603a",
+    "layerName": "Salmon_Spawning_Streams_(SOG)",
+    "license": "see upstream item/service terms",
+    "modified": 1638666910000,
+    "numViews": 45641,
+    "owner": "psf_salishsea",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/yHbO69mL1QTGCPQG/arcgis/rest/services/Salmon_Spawning_Streams_(SOG)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/RWHujKM5TItecIqp/arcgis/rest/services/KentCo_SubstationLocations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'KentCo_SubstationLocations' from 'KentCo_SubstationLocations'. Map showing electric substations in Kent County, Maryland, and surrounding area.",
+  "format": "declarative",
+  "id": "arcgis.143e671858ab.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "KentCo Substation Locations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "143e671858ab4335bec19c5c7e075184",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=143e671858ab4335bec19c5c7e075184",
+    "layerName": "KentCo_SubstationLocations",
+    "license": "see upstream item/service terms",
+    "modified": 1581352902000,
+    "numViews": 63099,
+    "owner": "KentCountyMD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/RWHujKM5TItecIqp/arcgis/rest/services/KentCo_SubstationLocations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

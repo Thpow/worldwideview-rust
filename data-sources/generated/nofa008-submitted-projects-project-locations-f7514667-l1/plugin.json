@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/vPD5PVLI6sfkZ5E4/arcgis/rest/services/NOFA008_Project_Posting_final/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Project Locations' from 'NOFA008 Submitted Projects'. Application locations and areas within Iowa, submitted by eligible applicants between 7/14/2023 - 8/25/2023 (5:00 PM CST) for Notification of Funding Availability (NOFA) #008.",
+  "format": "declarative",
+  "id": "arcgis.f7514667f577.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "NOFA008 Submitted Projects \u2014 Project Locations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f7514667f5774429be60e3bc8bfac21c",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f7514667f5774429be60e3bc8bfac21c",
+    "layerName": "Project Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1695759962000,
+    "numViews": 35076,
+    "owner": "joe.drahos@iowa.gov_iowa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/vPD5PVLI6sfkZ5E4/arcgis/rest/services/NOFA008_Project_Posting_final/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

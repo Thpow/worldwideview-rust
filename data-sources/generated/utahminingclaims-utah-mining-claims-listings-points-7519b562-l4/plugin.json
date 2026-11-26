@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/aEZWbbQHTw7fmHLY/arcgis/rest/services/UtahMiningClaims/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Utah Mining Claims Listings Points' from 'UtahMiningClaims'.",
+  "format": "declarative",
+  "id": "arcgis.7519b562722b.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Utah Mining Claims \u2014 Utah Mining Claims Listings Points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7519b562722b480197f65df327c04f9f",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7519b562722b480197f65df327c04f9f",
+    "layerName": "Utah Mining Claims Listings Points",
+    "license": "see upstream item/service terms",
+    "modified": 1794706771000,
+    "numViews": 94193,
+    "owner": "NVDataMiner",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/aEZWbbQHTw7fmHLY/arcgis/rest/services/UtahMiningClaims/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

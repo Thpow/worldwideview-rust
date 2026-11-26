@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/M6FVSymJ2XsnL91N/arcgis/rest/services/StatewideMapPublicFiles/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AffordableHousing' from 'StatewideMapPublicFiles'. The data collected here is for the purposes of determining broadband needs across Washington State. NoaNet is a public-benefit telecommunications organization that supplies solutions and resources for all aspects of broadband and telecom projects to serve Washington State. It is our hope that by collecting and providing this data to the public, we ",
+  "format": "declarative",
+  "id": "arcgis.729835e6aab8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Statewide Map Public Files \u2014 Affordable Housing",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "729835e6aab84fb58a6c97c5e684fd2e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=729835e6aab84fb58a6c97c5e684fd2e",
+    "layerName": "AffordableHousing",
+    "license": "see upstream item/service terms",
+    "modified": 1763751910000,
+    "numViews": 27807,
+    "owner": "andrew.wuest@noanet.net_NoaNet",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/M6FVSymJ2XsnL91N/arcgis/rest/services/StatewideMapPublicFiles/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

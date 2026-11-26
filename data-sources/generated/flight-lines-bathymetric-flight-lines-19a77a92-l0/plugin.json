@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/toXrrFSpKBY8ezFk/arcgis/rest/services/Flight_Lines/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bathymetric Flight Lines' from 'Flight Lines'. Topographic and Bathymetric flight lines from 2017 LiDAR Capture",
+  "format": "declarative",
+  "id": "arcgis.19a77a924715.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "Bathymetric Flight Lines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "19a77a9247154d8e9c8718e66b4d536e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=19a77a9247154d8e9c8718e66b4d536e",
+    "layerName": "Bathymetric Flight Lines",
+    "license": "see upstream item/service terms",
+    "modified": 1706810211000,
+    "numViews": 32035,
+    "owner": "mohammedrahman",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/toXrrFSpKBY8ezFk/arcgis/rest/services/Flight_Lines/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

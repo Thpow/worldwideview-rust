@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/hVnyNvwbpFFPDV5j/arcgis/rest/services/Biodiversity_Sub_indices_WFL1/FeatureServer/18/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CN_0075_ACE_All' from 'Biodiversity Sub_indices_WFL1'. From the Summary Datasets for the California Department of Fish and Wildlife ACE (Areas of Conservation Emphasis) data",
+  "format": "declarative",
+  "id": "arcgis.55ea089ff96c.l18",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Biodiversity Sub indices \u2014 CN 0075 ACE All",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "55ea089ff96c4fe794d02f4f988993d5",
+    "arcgisLayerId": 18,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=55ea089ff96c4fe794d02f4f988993d5",
+    "layerName": "CN_0075_ACE_All",
+    "license": "see upstream item/service terms",
+    "modified": 1785893855000,
+    "numViews": 123399,
+    "owner": "susanp@pitzer.edu_claremont",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/hVnyNvwbpFFPDV5j/arcgis/rest/services/Biodiversity_Sub_indices_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

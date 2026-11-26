@@ -3,7 +3,7 @@
 Each subdirectory is a repo-ready source package. A package becomes a standalone private repository by copying/splitting its directory or by running `tools/materialize_source_repos.py`.
 
 - `core/`: curated first-party global feeds and reference datasets.
-- `generated/`: generated ArcGIS FeatureServer long-tail catalog (5000 packages at the current synchronization target).
+- `generated/`: generated ArcGIS FeatureServer long-tail catalog (12000 packages at the current synchronization target).
 - `generated-socrata/`: live-validated Socrata geospatial datasets.
 - `generated-usgs-water/`: deterministic USGS water monitoring packages by state/territory and parameter.
 - `generated-opendatasoft/`: validated OpenDataSoft geospatial datasets from public portals.

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/REPS_SubBasins_Precipitation_Distribution_72_Hrs/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Forecasted_Basin_Average_Accumulated_Precipitation__REPS___72_Hrs_' from 'Forecasted Basin-Average Accumulated Precipitation (REPS - 72 Hrs)'. This polygon layer shows the spatial distribution of forecasted accumulated precipitation across watershed sub\u2011basins using data derived from the Regional Ensemble Prediction System (REPS). In other words, it aggregates precipitation amounts\u2014computed from processed REPS forecast output (converted from GRIB2 files into raster [TIF] format)\u2014over defi",
+  "format": "declarative",
+  "id": "arcgis.cb07111f30ac.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Forecasted Basin-Average Accumulated Precipitation (REPS - 72 Hrs) \u2014 Forecasted Basin Average",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cb07111f30ac413c94f9b3ea0116c41c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cb07111f30ac413c94f9b3ea0116c41c",
+    "layerName": "Forecasted_Basin_Average_Accumulated_Precipitation__REPS___72_Hrs_",
+    "license": "see upstream item/service terms",
+    "modified": 1776190749000,
+    "numViews": 36432,
+    "owner": "Manitoba_Government",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/REPS_SubBasins_Precipitation_Distribution_72_Hrs/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

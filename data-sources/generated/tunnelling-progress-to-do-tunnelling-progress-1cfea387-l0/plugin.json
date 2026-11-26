@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/T6w5mVwtVdms2Axe/arcgis/rest/services/Tunnelling_Progress/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tunnelling_Progress' from 'Tunnelling Progress - To Do'.",
+  "format": "declarative",
+  "id": "arcgis.1cfea3879f47.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Tunnelling Progress - To Do \u2014 Tunnelling Progress",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1cfea3879f4749019e259ca26167c61e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1cfea3879f4749019e259ca26167c61e",
+    "layerName": "Tunnelling_Progress",
+    "license": "see upstream item/service terms",
+    "modified": 1593760794000,
+    "numViews": 97535,
+    "owner": "leshan.zhang@railprojects.vic.gov.au",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/T6w5mVwtVdms2Axe/arcgis/rest/services/Tunnelling_Progress/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

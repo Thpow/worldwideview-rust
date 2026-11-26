@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/June_5_coseismic/FeatureServer/148/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'hazard_coseismic' from 'Earthquake (Coseismic Landslide) - Hazard Extent  - DCRRA'. This earthquake hazard layer represents regions threatened by coseismic landslide. The criteria for coseismic landslide is the intersect of slopes where ground motions from the 2475-year return period earthquake exceed a slope\u2019s critical acceleration.",
+  "format": "declarative",
+  "id": "arcgis.d8a60e61c8f7.l148",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Earthquake (Coseismic Landslide) - Hazard Extent - DCRRA \u2014 hazard coseismic",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d8a60e61c8f7428895339544cae8c1b7",
+    "arcgisLayerId": 148,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d8a60e61c8f7428895339544cae8c1b7",
+    "layerName": "hazard_coseismic",
+    "license": "see upstream item/service terms",
+    "modified": 1793383810000,
+    "numViews": 45389,
+    "owner": "PX.DCRRA.Edit",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/June_5_coseismic/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

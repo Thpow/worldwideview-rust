@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/pF6IF6uuRJJtwEi9/arcgis/rest/services/Servicios_e_Industria/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Paradores' from 'Servicios_e_Industria'. Servicios e industria",
+  "format": "declarative",
+  "id": "arcgis.804b94e8ab39.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-multipoint"
+  ],
+  "name": "Servicios e Industria \u2014 Paradores",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "804b94e8ab3944b7adb6d924cfca83c0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=804b94e8ab3944b7adb6d924cfca83c0",
+    "layerName": "Paradores",
+    "license": "see upstream item/service terms",
+    "modified": 1638260485000,
+    "numViews": 97748,
+    "owner": "ParquesNacionales",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/pF6IF6uuRJJtwEi9/arcgis/rest/services/Servicios_e_Industria/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

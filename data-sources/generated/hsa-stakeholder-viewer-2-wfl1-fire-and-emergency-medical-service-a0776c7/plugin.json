@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ummKLWWxvHkQ1zgc/arcgis/rest/services/HSA_Stakeholder_Viewer_2_WFL1/FeatureServer/24/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire and Emergency Medical Service' from 'HSA_Stakeholder_Viewer_2_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.a0776c771257.l24",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "HSA Stakeholder Viewer 2 \u2014 Fire and Emergency Medical Service",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a0776c7712574e82bed70e0d88b4e161",
+    "arcgisLayerId": 24,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a0776c7712574e82bed70e0d88b4e161",
+    "layerName": "Fire and Emergency Medical Service",
+    "license": "see upstream item/service terms",
+    "modified": 1734933026000,
+    "numViews": 50056,
+    "owner": "HollawayEnv",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ummKLWWxvHkQ1zgc/arcgis/rest/services/HSA_Stakeholder_Viewer_2_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

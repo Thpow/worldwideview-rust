@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/j80Jz20at6Bi0thr/arcgis/rest/services/stacey_addresses/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'stacey_addresses' from 'Learn ArcGIS_3_Cholera death addresses'.",
+  "format": "declarative",
+  "id": "arcgis.5e431dc76351.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Learn ArcGIS 3 Cholera death addresses \u2014 stacey addresses",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5e431dc76351430c863a29bc03a2a17b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5e431dc76351430c863a29bc03a2a17b",
+    "layerName": "stacey_addresses",
+    "license": "see upstream item/service terms",
+    "modified": 1451762402000,
+    "numViews": 181742,
+    "owner": "Lyn_Malone_LearnArcGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/j80Jz20at6Bi0thr/arcgis/rest/services/stacey_addresses/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

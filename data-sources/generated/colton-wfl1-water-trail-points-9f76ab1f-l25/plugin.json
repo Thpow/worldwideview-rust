@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/Colton_WFL1/FeatureServer/25/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Trail Points' from 'Colton_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.9f76ab1f62f5.l25",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Colton \u2014 Water Trail Points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9f76ab1f62f54ec3ba21e75908cb6dd9",
+    "arcgisLayerId": 25,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9f76ab1f62f54ec3ba21e75908cb6dd9",
+    "layerName": "Water Trail Points",
+    "license": "see upstream item/service terms",
+    "modified": 1697569888000,
+    "numViews": 30518,
+    "owner": "thotak_CU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/Colton_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

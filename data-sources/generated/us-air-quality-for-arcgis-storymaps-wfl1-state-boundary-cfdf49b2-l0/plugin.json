@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ze0XBzU1FXj94DJq/arcgis/rest/services/US_air_quality_for_ArcGIS_StoryMaps_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'State Boundary' from 'US air quality for ArcGIS StoryMaps_WFL1'. US air quality for ArcGIS StoryMaps",
+  "format": "declarative",
+  "id": "arcgis.cfdf49b2b8b9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "US air quality for ArcGIS StoryMaps \u2014 State Boundary",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cfdf49b2b8b94e3bbaa06025c9baec61",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cfdf49b2b8b94e3bbaa06025c9baec61",
+    "layerName": "State Boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1664544697000,
+    "numViews": 66395,
+    "owner": "felicity_rutgers",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ze0XBzU1FXj94DJq/arcgis/rest/services/US_air_quality_for_ArcGIS_StoryMaps_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

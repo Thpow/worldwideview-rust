@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/Internet_Connectivity/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Maximum download speed by block (Ookla\u00ae Nov 2022 - Oct 2023)' from 'Internet Connectivity'. Internet connectivity layers include Ookla\u00ae Speedtests from November 2022 - October 2023 aggregated to Census Blocks, American Community Survey results about types of computers and internet subscriptions (2021 5-Year), and ISP-reported availability data provided by the FCC (June 2023). ",
+  "format": "declarative",
+  "id": "arcgis.2c666ee12ec8.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Internet Connectivity",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2c666ee12ec84fa1b50a15eeeeceb866",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2c666ee12ec84fa1b50a15eeeeceb866",
+    "layerName": "Maximum download speed by block (Ookla\u00ae Nov 2022 - Oct 2023)",
+    "license": "see upstream item/service terms",
+    "modified": 1700677316000,
+    "numViews": 28171,
+    "owner": "cparkhurst_azgeo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/Internet_Connectivity/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/NlsizNmbMFiinWw4/arcgis/rest/services/The_Final_Viz_65_WFL1/FeatureServer/26/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EV Charging Stations' from 'The Final Viz 65_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.24b9697368a1.l26",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "The Final Viz 65 \u2014 EV Charging Stations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "24b9697368a146d2a517d8905648fd3e",
+    "arcgisLayerId": 26,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=24b9697368a146d2a517d8905648fd3e",
+    "layerName": "EV Charging Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1687480330000,
+    "numViews": 57289,
+    "owner": "toglow_UBC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/NlsizNmbMFiinWw4/arcgis/rest/services/The_Final_Viz_65_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

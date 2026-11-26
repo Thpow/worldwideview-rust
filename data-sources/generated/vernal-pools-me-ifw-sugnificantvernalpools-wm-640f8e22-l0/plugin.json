@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/6rdFM2yuFcLY3Shu/arcgis/rest/services/Vernal_Pools/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ME_IFW_SugnificantVernalPools_WM' from 'Vernal Pools'. Vernal pools in the Town of Gray. Subset of Maine Significant Vernal Pols (SVP) from Maine Department of Inland Fisheries and Wildlife. ",
+  "format": "declarative",
+  "id": "arcgis.640f8e22ec3e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Vernal Pools \u2014 ME IFW Sugnificant Vernal Pools WM",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "640f8e22ec3e4a8ea1b324be292d11c6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=640f8e22ec3e4a8ea1b324be292d11c6",
+    "layerName": "ME_IFW_SugnificantVernalPools_WM",
+    "license": "see upstream item/service terms",
+    "modified": 1706633578000,
+    "numViews": 78579,
+    "owner": "mabu@graymaine.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/6rdFM2yuFcLY3Shu/arcgis/rest/services/Vernal_Pools/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

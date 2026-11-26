@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ePKBjXrBZ2vEEgWd/arcgis/rest/services/Stolen_Bikes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'StolenBikes' from 'Boulder Stolen Bikes'. Reports and counts of stolen bicycles reported to the Boulder Police Department. All data points are randomly offset to obscure the original crime location but are in the general area of the offense.",
+  "format": "declarative",
+  "id": "arcgis.0fb10d7ab513.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Boulder Stolen Bikes",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0fb10d7ab5134840bbd260bcafc5eb95",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0fb10d7ab5134840bbd260bcafc5eb95",
+    "layerName": "StolenBikes",
+    "license": "see upstream item/service terms",
+    "modified": 1791213772000,
+    "numViews": 86162,
+    "owner": "PD_CommunityContact",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ePKBjXrBZ2vEEgWd/arcgis/rest/services/Stolen_Bikes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

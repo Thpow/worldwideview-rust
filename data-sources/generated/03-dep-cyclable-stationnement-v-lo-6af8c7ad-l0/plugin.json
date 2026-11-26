@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/OVnBiPdDkYQqbZEE/arcgis/rest/services/03_dep_cyclable/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'stationnement v\u00e9lo' from '03_dep_cyclable'. Am\u00e9nagements cyclables sur Lorient dans le cadre du plan v\u00e9los pocket",
+  "format": "declarative",
+  "id": "arcgis.6af8c7adbe2d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "03 dep cyclable \u2014 stationnement v\u00e9lo",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6af8c7adbe2d407f80ec0d4b2f7e8fa3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6af8c7adbe2d407f80ec0d4b2f7e8fa3",
+    "layerName": "stationnement v\u00e9lo",
+    "license": "see upstream item/service terms",
+    "modified": 1584954455000,
+    "numViews": 30327,
+    "owner": "Lorient056",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/OVnBiPdDkYQqbZEE/arcgis/rest/services/03_dep_cyclable/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

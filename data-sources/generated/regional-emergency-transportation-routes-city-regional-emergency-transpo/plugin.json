@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/quVN97tn06YNGj9s/arcgis/rest/services/Regional_Emergency_Transportation_Routes__City_/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Regional Emergency Transportation Routes (City)' from 'Regional Emergency Transportation Routes _City_'. This dataset is a derivative of the Regional Emergency Transportation Routes dataset and is intended for cartographic purposes only, and specifically with PBOT's Winter Weather Center snow plow map.",
+  "format": "declarative",
+  "id": "arcgis.bdd36f69b0c4.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Regional Emergency Transportation Routes (City)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bdd36f69b0c442bfaa82e8717e778f82",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bdd36f69b0c442bfaa82e8717e778f82",
+    "layerName": "Regional Emergency Transportation Routes (City)",
+    "license": "see upstream item/service terms",
+    "modified": 1751410731000,
+    "numViews": 192696,
+    "owner": "PBOT_ADMIN",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/quVN97tn06YNGj9s/arcgis/rest/services/Regional_Emergency_Transportation_Routes__City_/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/7EYs6KMa4rSDmllk/arcgis/rest/services/Aerial_Detection_Surveys_1997_2019/FeatureServer/23/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Colorado Counties' from 'Aerial Detection Surveys 1997_2019'. Aerial Detection Survey Data from US Forest Service for Beetle Damage from 1997 to 2019",
+  "format": "declarative",
+  "id": "arcgis.240ef82e66fd.l23",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Colorado Counties (eecourt09091981)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "240ef82e66fd41578cfee082ba20e200",
+    "arcgisLayerId": 23,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=240ef82e66fd41578cfee082ba20e200",
+    "layerName": "Colorado Counties",
+    "license": "see upstream item/service terms",
+    "modified": 1591247695000,
+    "numViews": 78443,
+    "owner": "eecourt09091981",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/7EYs6KMa4rSDmllk/arcgis/rest/services/Aerial_Detection_Surveys_1997_2019/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

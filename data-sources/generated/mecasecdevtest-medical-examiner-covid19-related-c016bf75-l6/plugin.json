@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/I5Or36sMcO7Y9vQ3/arcgis/rest/services/meCaseCDevTest/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Medical Examiner COVID19 Related' from 'meCaseCDevTest'. For development & testing. Medical Examiner death records in Cook County, Illinois",
+  "format": "declarative",
+  "id": "arcgis.c016bf75cc45.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "me Case C Dev Test \u2014 Medical Examiner COVID19 Related",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c016bf75cc454dada11b119ba9807c68",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c016bf75cc454dada11b119ba9807c68",
+    "layerName": "Medical Examiner COVID19 Related",
+    "license": "see upstream item/service terms",
+    "modified": 1613520961000,
+    "numViews": 49918,
+    "owner": "GISETL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/I5Or36sMcO7Y9vQ3/arcgis/rest/services/meCaseCDevTest/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

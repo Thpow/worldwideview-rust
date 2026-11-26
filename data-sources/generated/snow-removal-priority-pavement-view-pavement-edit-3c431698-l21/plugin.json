@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/NqY8dnPSEdMJhuRw/arcgis/rest/services/Snow_Removal_Priority_(Pavement_View)/FeatureServer/21/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Pavement_Edit' from 'Snow Removal Priority Pavement View'. Roadway pavement view for Dublin, Ohio that supports snow removal prioritization and pavement management. It includes route, maintenance, and roadway condition attributes for local transportation operations.",
+  "format": "declarative",
+  "id": "arcgis.3c4316982fdf.l21",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Snow Removal Priority Pavement View \u2014 Pavement Edit",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3c4316982fdf48f5bdee6d0a4c67bb9e",
+    "arcgisLayerId": 21,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3c4316982fdf48f5bdee6d0a4c67bb9e",
+    "layerName": "Pavement_Edit",
+    "license": "see upstream item/service terms",
+    "modified": 1785267576000,
+    "numViews": 124258,
+    "owner": "rjtaylor@dublin.oh.us_DublinOhio",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/NqY8dnPSEdMJhuRw/arcgis/rest/services/Snow_Removal_Priority_(Pavement_View)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

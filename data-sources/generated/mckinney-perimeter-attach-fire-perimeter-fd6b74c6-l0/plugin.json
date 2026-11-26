@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/McKinney_Perimeter_Attach/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire_Perimeter' from 'McKinney_Perimeter_Attach'.",
+  "format": "declarative",
+  "id": "arcgis.fd6b74c6b9d2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "McKinney Perimeter Attach \u2014 Fire Perimeter",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fd6b74c6b9d24d858ebf7177a7fe9318",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fd6b74c6b9d24d858ebf7177a7fe9318",
+    "layerName": "Fire_Perimeter",
+    "license": "see upstream item/service terms",
+    "modified": 1661797855000,
+    "numViews": 48394,
+    "owner": "bkonicke_siskiyou",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/McKinney_Perimeter_Attach/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

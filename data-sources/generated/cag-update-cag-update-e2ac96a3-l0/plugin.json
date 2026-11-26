@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/FjPcSmEFuDYlIdKC/arcgis/rest/services/CAG_update/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CAG_update' from 'CAG_update'. This layer contains information about locations with coastal access for the general public in the state of Connecticut, including state-owned, town-owned, and privately-owned sites. Recommended zoom scales 1:5,000 - 1:500,000.",
+  "format": "declarative",
+  "id": "arcgis.e2ac96a369e0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "CAG update",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e2ac96a369e043058700f68e55c39b1c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e2ac96a369e043058700f68e55c39b1c",
+    "layerName": "CAG_update",
+    "license": "see upstream item/service terms",
+    "modified": 1763575112000,
+    "numViews": 147953,
+    "owner": "Jacque.Benway_CTDEEP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/FjPcSmEFuDYlIdKC/arcgis/rest/services/CAG_update/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

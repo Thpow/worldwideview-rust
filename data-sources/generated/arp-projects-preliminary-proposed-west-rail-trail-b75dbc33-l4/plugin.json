@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/1oF9XVrVYcFTsAKj/arcgis/rest/services/ARP_Projects_Preliminary/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Proposed_West_Rail_Trail' from 'ARP Projects Preliminary'. Preliminary ARPA Projects",
+  "format": "declarative",
+  "id": "arcgis.b75dbc332c06.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "ARP Projects Preliminary \u2014 Proposed West Rail Trail",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b75dbc332c06454b96dbb8b65b5effe8",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b75dbc332c06454b96dbb8b65b5effe8",
+    "layerName": "Proposed_West_Rail_Trail",
+    "license": "see upstream item/service terms",
+    "modified": 1643828389000,
+    "numViews": 31820,
+    "owner": "alvaro.garcia@halff.com",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/1oF9XVrVYcFTsAKj/arcgis/rest/services/ARP_Projects_Preliminary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

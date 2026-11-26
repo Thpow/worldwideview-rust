@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/2zdLB7oo67wV4Ezg/arcgis/rest/services/ICES_Stat_Rectangle/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ICES_Stat_Rectangle' from 'ICES Stat Rectangle'. International Council Exploration of the Seas (ICES) statistical rectangle boundaries represent a reporting unit under ICES. ICES reporting area is divided into approximately 5000 reporting units known as Statistical Rectangle",
+  "format": "declarative",
+  "id": "arcgis.421681d11eea.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "ICES Stat Rectangle",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "421681d11eea4b40925ca42edb0dd162",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=421681d11eea4b40925ca42edb0dd162",
+    "layerName": "ICES_Stat_Rectangle",
+    "license": "see upstream item/service terms",
+    "modified": 1773056212000,
+    "numViews": 26337,
+    "owner": "ecunningham@marine.ie_ie_marine",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/2zdLB7oo67wV4Ezg/arcgis/rest/services/ICES_Stat_Rectangle/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

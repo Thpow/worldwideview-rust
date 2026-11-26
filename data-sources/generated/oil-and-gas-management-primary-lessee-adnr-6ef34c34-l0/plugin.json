@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/DlE4MSUhoXlyq64t/arcgis/rest/services/Oil_and_Gas_Management/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Primary Lessee - ADNR' from 'Oil and Gas Management'. Oil and Gas management data from Alaska Department of Natural Resources and US Bureau of Land Management summarized across the North Slope - January 2019.",
+  "format": "declarative",
+  "id": "arcgis.6ef34c343759.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Oil and Gas Management \u2014 Primary Lessee - ADNR",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6ef34c34375943f08efd884870a876b5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6ef34c34375943f08efd884870a876b5",
+    "layerName": "Primary Lessee - ADNR",
+    "license": "see upstream item/service terms",
+    "modified": 1551485512000,
+    "numViews": 31449,
+    "owner": "ACCScience",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/DlE4MSUhoXlyq64t/arcgis/rest/services/Oil_and_Gas_Management/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

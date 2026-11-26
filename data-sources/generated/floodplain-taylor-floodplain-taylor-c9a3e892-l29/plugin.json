@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/SQVxkeGOcRYhZqOD/arcgis/rest/services/Floodplain_Taylor/FeatureServer/29/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Floodplain Taylor' from 'Floodplain Taylor'. Disclaimer: Please note the provided floodplain extents represent the 100-year storm event (i.e., 1% annual chance) riverine floodplains. These floodplains were generated using Atlas 14 rainfall data and generated in support of the Drainage Master Planning effort and are not intended to be used for regulatory purposes not do they replace the FEMA e",
+  "format": "declarative",
+  "id": "arcgis.c9a3e892e32b.l29",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Floodplain Taylor",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c9a3e892e32b4a05a3fe46f47764876b",
+    "arcgisLayerId": 29,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c9a3e892e32b4a05a3fe46f47764876b",
+    "layerName": "Floodplain Taylor",
+    "license": "see upstream item/service terms",
+    "modified": 1761846263000,
+    "numViews": 62986,
+    "owner": "CityOfTaylorGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/SQVxkeGOcRYhZqOD/arcgis/rest/services/Floodplain_Taylor/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

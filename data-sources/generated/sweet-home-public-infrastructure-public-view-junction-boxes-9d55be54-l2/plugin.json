@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/BsoDXITBbyVjvV7L/arcgis/rest/services/Sweet_Home_Public_Infrastructure_Public_View/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Junction Boxes' from 'Sweet Home Public Infrastructure Public View'. A map of the City of Sweet Home public infrastructure. Layers include water utility, sanitary sewer utility, and stormwater utility.",
+  "format": "declarative",
+  "id": "arcgis.9d55be543afc.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Sweet Home Public Infrastructure Public View \u2014 Junction Boxes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9d55be543afc498a867d2747c73b6e4d",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9d55be543afc498a867d2747c73b6e4d",
+    "layerName": "Junction Boxes",
+    "license": "see upstream item/service terms",
+    "modified": 1770241305000,
+    "numViews": 102937,
+    "owner": "lgideonSH",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/BsoDXITBbyVjvV7L/arcgis/rest/services/Sweet_Home_Public_Infrastructure_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

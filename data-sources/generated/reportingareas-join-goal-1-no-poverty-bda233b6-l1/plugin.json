@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/7pxWboj3YvCWYdcm/arcgis/rest/services/ReportingAreas_join_f4a5e4596c524d5d9d50cb60415f9ef8/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Goal 1: No poverty' from 'ReportingAreas_join'. A feature layer view used to view current SDG indicator metrics for a given set of reporting areas.",
+  "format": "declarative",
+  "id": "arcgis.bda233b6803b.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Reporting Areas join \u2014 No poverty (apfister sdg)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bda233b6803b4572b529988ab2923a70",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bda233b6803b4572b529988ab2923a70",
+    "layerName": "Goal 1: No poverty",
+    "license": "see upstream item/service terms",
+    "modified": 1670290716000,
+    "numViews": 46620,
+    "owner": "apfister_sdg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/7pxWboj3YvCWYdcm/arcgis/rest/services/ReportingAreas_join_f4a5e4596c524d5d9d50cb60415f9ef8/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

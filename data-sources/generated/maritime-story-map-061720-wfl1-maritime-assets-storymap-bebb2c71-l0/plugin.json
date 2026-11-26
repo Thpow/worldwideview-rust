@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/ns1EEubdWeIzN6zU/arcgis/rest/services/Maritime_Story_Map_061720_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Maritime_assets_Storymap' from 'Maritime Story Map 061720_WFL1'. Maritime point and line assets",
+  "format": "declarative",
+  "id": "arcgis.bebb2c7152f2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Maritime Story Map 061720 \u2014 Maritime assets Storymap",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bebb2c7152f240ae94557988b74143dd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bebb2c7152f240ae94557988b74143dd",
+    "layerName": "Maritime_assets_Storymap",
+    "license": "see upstream item/service terms",
+    "modified": 1726010181000,
+    "numViews": 66981,
+    "owner": "krismaygis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/ns1EEubdWeIzN6zU/arcgis/rest/services/Maritime_Story_Map_061720_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

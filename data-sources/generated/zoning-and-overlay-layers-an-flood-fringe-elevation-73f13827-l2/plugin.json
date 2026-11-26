@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/08bk1ZSzqef9JX5q/arcgis/rest/services/Zoning/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AN Flood Fringe Elevation' from 'Zoning And Overlay Layers'. Zoning and planning overlay layers for municipalities in Peterborough County and surrounding areas, including flood-related and environmental constraint boundaries.",
+  "format": "declarative",
+  "id": "arcgis.73f138272f20.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Zoning And Overlay Layers \u2014 AN Flood Fringe Elevation",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "73f138272f204934ad97e8841e661fc1",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=73f138272f204934ad97e8841e661fc1",
+    "layerName": "AN Flood Fringe Elevation",
+    "license": "see upstream item/service terms",
+    "modified": 1795186903000,
+    "numViews": 201003,
+    "owner": "GIS_PtboCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/08bk1ZSzqef9JX5q/arcgis/rest/services/Zoning/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

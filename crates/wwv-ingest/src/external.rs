@@ -370,8 +370,8 @@ mod tests {
             );
         }
         assert!(
-            loaded.len() >= 5_000,
-            "expected generated ArcGIS catalog to remain at 5000+ packages, got {}",
+            loaded.len() >= 10_000,
+            "expected generated ArcGIS catalog to remain at 10000+ packages, got {}",
             loaded.len()
         );
     }
@@ -495,7 +495,7 @@ mod tests {
         let mut files = Vec::new();
         visit_manifest_files(&root, 0, &mut files);
         assert!(
-            files.len() >= 6_600,
+            files.len() >= 13_600,
             "expected the integrated catalog to remain present, got {} packages",
             files.len()
         );

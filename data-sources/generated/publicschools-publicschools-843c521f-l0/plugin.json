@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/Sq7KUOgahdDkqoAp/arcgis/rest/services/PublicSchools/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PublicSchools' from 'PublicSchools'. Dataset prepared for Wyoming County Emergency Services to inventory infrastructure and assess damages in the event of a natural disaster.",
+  "format": "declarative",
+  "id": "arcgis.843c521f3dbe.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Public Schools (jcraigmile wyco)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "843c521f3dbe4ee89e882302cb2f89bd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=843c521f3dbe4ee89e882302cb2f89bd",
+    "layerName": "PublicSchools",
+    "license": "see upstream item/service terms",
+    "modified": 1663173802000,
+    "numViews": 172672,
+    "owner": "jcraigmile_wyco",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/Sq7KUOgahdDkqoAp/arcgis/rest/services/PublicSchools/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

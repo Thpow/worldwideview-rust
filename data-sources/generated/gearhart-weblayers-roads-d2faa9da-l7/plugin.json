@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/q5Jezm9AgzqyE7Q6/arcgis/rest/services/Gearhart_WebLayers/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Roads' from 'Gearhart_WebLayers'. Web Layers for Gearhart Facility Plan Update Project",
+  "format": "declarative",
+  "id": "arcgis.d2faa9dabf5b.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Gearhart WebLayers \u2014 Roads",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d2faa9dabf5b48f88c9da51603d24bdf",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d2faa9dabf5b48f88c9da51603d24bdf",
+    "layerName": "Roads",
+    "license": "see upstream item/service terms",
+    "modified": 1607560020000,
+    "numViews": 29015,
+    "owner": "Chad_PMX",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/q5Jezm9AgzqyE7Q6/arcgis/rest/services/Gearhart_WebLayers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

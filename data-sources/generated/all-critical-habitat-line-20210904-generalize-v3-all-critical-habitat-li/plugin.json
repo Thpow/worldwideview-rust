@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/All_critical_habitat_line_20210904_generalize_v3/FeatureServer/123/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'All_critical_habitat_line_generalized' from 'All_critical_habitat_line_20210904_generalize_v3'. The \"All_critical_habitat_line_YYYYMMDD\" feature class is the output from merging all available line data for proposed and designated critical habitat. The...",
+  "format": "declarative",
+  "id": "arcgis.07b012077241.l123",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "All critical habitat line generalized",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "07b0120772414f7eaa7bf9afd9531dc2",
+    "arcgisLayerId": 123,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=07b0120772414f7eaa7bf9afd9531dc2",
+    "layerName": "All_critical_habitat_line_generalized",
+    "license": "see upstream item/service terms",
+    "modified": 1649130843000,
+    "numViews": 73068,
+    "owner": "jonathan.molineaux_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/All_critical_habitat_line_20210904_generalize_v3/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

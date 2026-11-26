@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/vPD5PVLI6sfkZ5E4/arcgis/rest/services/iabbv4_overview/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'iabbv4_overview' from 'Iowa Broadband V4 (Overview)'. Iowa Broadband Version 4 Overview Feature Layer. Blocks dissolved on county and tier to reduce # of geometries. No detailed information.",
+  "format": "declarative",
+  "id": "arcgis.b392c46525c1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Iowa Broadband (Overview) \u2014 iabbv4 overview",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b392c46525c14773ab54da1cf7811eaf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b392c46525c14773ab54da1cf7811eaf",
+    "layerName": "iabbv4_overview",
+    "license": "see upstream item/service terms",
+    "modified": 1627412381000,
+    "numViews": 27689,
+    "owner": "pwilkebrown_iowa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/vPD5PVLI6sfkZ5E4/arcgis/rest/services/iabbv4_overview/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

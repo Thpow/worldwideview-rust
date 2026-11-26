@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/6DIQcwlPy8knb6sg/arcgis/rest/services/El_Nino/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'El Nino currents' from 'El_Nino'. Ocean Currents during the El Nino condition on the Pacific Ocean.",
+  "format": "declarative",
+  "id": "arcgis.fd977556a0cc.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "El Nino \u2014 El Nino currents",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fd977556a0cc464489908e3cbb7e9268",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fd977556a0cc464489908e3cbb7e9268",
+    "layerName": "El Nino currents",
+    "license": "see upstream item/service terms",
+    "modified": 1525281222000,
+    "numViews": 114088,
+    "owner": "Witek",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/6DIQcwlPy8knb6sg/arcgis/rest/services/El_Nino/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

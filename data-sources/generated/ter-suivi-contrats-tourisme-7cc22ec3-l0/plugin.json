@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/OSTljxuSj3y4z219/arcgis/rest/services/TER_suivi_contrats/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tourisme' from 'TER_suivi_contrats'. Soutien \u00e0 l\u2019investissement local : les projets des collectivit\u00e9s inscrits dans les Contrats 2017-2021 ",
+  "format": "declarative",
+  "id": "arcgis.7cc22ec35b8b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "TER suivi contrats \u2014 Tourisme",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7cc22ec35b8b4409a2421825b7cfcdef",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7cc22ec35b8b4409a2421825b7cfcdef",
+    "layerName": "Tourisme",
+    "license": "see upstream item/service terms",
+    "modified": 1741182766000,
+    "numViews": 115884,
+    "owner": "SIGNormandie",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/OSTljxuSj3y4z219/arcgis/rest/services/TER_suivi_contrats/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

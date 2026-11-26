@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/RjM4BJrv5ZkqP4XC/arcgis/rest/services/Special_District_Areas_Hub/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BID Maintenance Grid' from 'Special_District_Areas_Hub'. Map of City of Reno, NV with special districts and areas -- Opportunity Zones, Business Improvement District (BID, in downtown), Community Development Special Assessment District (SAD), Redevelopment Agency Districts 1 and 2, Tourism Improvement Districts, and Sanitary Reimbursement Areas (Golden Meadows, McCarran and Stanharrah). Updated July 2018",
+  "format": "declarative",
+  "id": "arcgis.29681d297959.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polyline"
+  ],
+  "name": "Special District Areas Hub \u2014 BID Maintenance Grid",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "29681d2979594dedaba3ac41692643cf",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=29681d2979594dedaba3ac41692643cf",
+    "layerName": "BID Maintenance Grid",
+    "license": "see upstream item/service terms",
+    "modified": 1795104039000,
+    "numViews": 186004,
+    "owner": "gisadmin_cityofreno",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/RjM4BJrv5ZkqP4XC/arcgis/rest/services/Special_District_Areas_Hub/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

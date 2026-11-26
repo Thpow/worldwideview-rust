@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/HpJC1O7FLVQlHgaG/arcgis/rest/services/PovertyRates_n_Florida/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer '2024_FL-AL-GA_povertyrates_above20' from 'PovertyRates_n_Florida'. Poverty Rates above 20% in the States of Florida, Georgia, and Alabama in 2024",
+  "format": "declarative",
+  "id": "arcgis.91e7b7abaf8a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Poverty Rates n Florida \u2014 2024 FL-AL-GA povertyrates above20",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "91e7b7abaf8a41979f02ce6a082b48b1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=91e7b7abaf8a41979f02ce6a082b48b1",
+    "layerName": "2024_FL-AL-GA_povertyrates_above20",
+    "license": "see upstream item/service terms",
+    "modified": 1770054937000,
+    "numViews": 40739,
+    "owner": "lmsgispro",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/HpJC1O7FLVQlHgaG/arcgis/rest/services/PovertyRates_n_Florida/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

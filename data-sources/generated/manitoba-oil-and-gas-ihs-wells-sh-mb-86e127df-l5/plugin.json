@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/x1TkFfsiumPGDEXQ/arcgis/rest/services/Manitoba_Oil_and_Gas_IHS/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wells_SH_MB' from 'Manitoba Oil and Gas IHS'. Manitoba Oil and Gas IHS data June 2022 showing wellsite's and pipelines",
+  "format": "declarative",
+  "id": "arcgis.86e127dfbaff.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Manitoba Oil and Gas IHS \u2014 Wells SH MB",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "86e127dfbaff4daba762d2e7b3994ace",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=86e127dfbaff4daba762d2e7b3994ace",
+    "layerName": "Wells_SH_MB",
+    "license": "see upstream item/service terms",
+    "modified": 1655307999000,
+    "numViews": 199405,
+    "owner": "RFNowGISAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/x1TkFfsiumPGDEXQ/arcgis/rest/services/Manitoba_Oil_and_Gas_IHS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

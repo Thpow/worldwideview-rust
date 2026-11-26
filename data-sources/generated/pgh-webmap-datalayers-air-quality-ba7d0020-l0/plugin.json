@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/wI2OpgROmXYHVNiB/arcgis/rest/services/PGH_Webmap_DataLayers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Air Quality' from 'PGH_Webmap_DataLayers'. Final data package for Phase 1 of Interface Studio's project for the Pittsburgh Park Conservency, 2017-2018.",
+  "format": "declarative",
+  "id": "arcgis.ba7d0020aaa8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "PGH Webmap DataLayers \u2014 Air Quality",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ba7d0020aaa84ff293510e20e8571343",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ba7d0020aaa84ff293510e20e8571343",
+    "layerName": "Air Quality",
+    "license": "see upstream item/service terms",
+    "modified": 1616173785000,
+    "numViews": 59084,
+    "owner": "spage16",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/wI2OpgROmXYHVNiB/arcgis/rest/services/PGH_Webmap_DataLayers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

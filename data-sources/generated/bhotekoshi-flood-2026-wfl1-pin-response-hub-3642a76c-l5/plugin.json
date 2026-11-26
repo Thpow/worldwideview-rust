@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E30nMIuUoea7pBjP/arcgis/rest/services/Bhotekoshi_Flood_2026_WFL1/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PIN Response Hub' from 'Bhotekoshi Flood 2026_WFL1'. flood exposure and settlement assessment map for Bhotekoshi 2026",
+  "format": "declarative",
+  "id": "arcgis.3642a76cf1a5.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Bhotekoshi Flood 2026 \u2014 PIN Response Hub",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3642a76cf1a54591b1844764360bec79",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3642a76cf1a54591b1844764360bec79",
+    "layerName": "PIN Response Hub",
+    "license": "see upstream item/service terms",
+    "modified": 1788846136000,
+    "numViews": 49080,
+    "owner": "pin.nepal",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/E30nMIuUoea7pBjP/arcgis/rest/services/Bhotekoshi_Flood_2026_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/q2CglofYX6ACNEeu/arcgis/rest/services/KS_Cellular/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'KS_Cellular' from 'Kansas Cell Towers'. Cellular tower locations in Kansas from the Federal Communications Commission. Cellular tower locations as recorded by the Federal Communications Commission, extracted from the FCC Universal Licensing System Database.",
+  "format": "declarative",
+  "id": "arcgis.d35f79cc1550.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Kansas Cell Towers \u2014 KS Cellular",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d35f79cc15504674989dcce5638d6b6c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d35f79cc15504674989dcce5638d6b6c",
+    "layerName": "KS_Cellular",
+    "license": "see upstream item/service terms",
+    "modified": 1780326036000,
+    "numViews": 46071,
+    "owner": "KansasGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/q2CglofYX6ACNEeu/arcgis/rest/services/KS_Cellular/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

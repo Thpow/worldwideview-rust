@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/HRDPA_Observed_Accumulated_Precipitation_Past_1day__3_days___7_days/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HRDPA_Observed_Accumulated_Precipitation___Past_1day__3_days___7_days' from 'HRDPA Observed Accumulated Precipitation - Past 1day, 3 days & 7 days'. This polygon layer visualizes actual observed precipitation polygons (classed by amounts) from the HRDPA product, offering a clear map-based depiction of recent rainfall or snowfall distribution. Observation periods depicted are past 1 day, past 3 days and past 7 days.",
+  "format": "declarative",
+  "id": "arcgis.445779f6e02c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "HRDPA Observed Accumulated Precipitation - Past 1day, 3 days & 7 days \u2014 HRDPA Observed",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "445779f6e02c4bab85d8cbeb50837a85",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=445779f6e02c4bab85d8cbeb50837a85",
+    "layerName": "HRDPA_Observed_Accumulated_Precipitation___Past_1day__3_days___7_days",
+    "license": "see upstream item/service terms",
+    "modified": 1795720872000,
+    "numViews": 65205,
+    "owner": "Manitoba_Government",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/HRDPA_Observed_Accumulated_Precipitation_Past_1day__3_days___7_days/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Streets/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GDBA_TRANSPORTATION__streets_911' from 'Streets'. This dataset represents road centerlines (RCLs) for all named streets and private driveways in Snohomish County for use in the Washington State Next Generation 911 (NG911) program to support emergency call routing. ",
+  "format": "declarative",
+  "id": "arcgis.64e99e56e6e7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polyline"
+  ],
+  "name": "Streets \u2014 GDBA Transportation streets 911",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "64e99e56e6e745ee87bf473e37229bce",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=64e99e56e6e745ee87bf473e37229bce",
+    "layerName": "GDBA_TRANSPORTATION__streets_911",
+    "license": "see upstream item/service terms",
+    "modified": 1795691425000,
+    "numViews": 37650,
+    "owner": "SnocoGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Streets/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

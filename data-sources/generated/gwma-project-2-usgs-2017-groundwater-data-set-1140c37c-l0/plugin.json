@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/9Qz94N8Zml9hnG84/arcgis/rest/services/GWMA_Project_2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USGS 2017 Groundwater Data Set' from 'GWMA_Project_2'. Data used for GWMA Analysis.",
+  "format": "declarative",
+  "id": "arcgis.1140c37cecf0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "GWMA Project 2 \u2014 USGS 2017 Groundwater Data Set",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1140c37cecf0415a943108b9df1b27a5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1140c37cecf0415a943108b9df1b27a5",
+    "layerName": "USGS 2017 Groundwater Data Set",
+    "license": "see upstream item/service terms",
+    "modified": 1582226417000,
+    "numViews": 203228,
+    "owner": "YakimaGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/9Qz94N8Zml9hnG84/arcgis/rest/services/GWMA_Project_2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

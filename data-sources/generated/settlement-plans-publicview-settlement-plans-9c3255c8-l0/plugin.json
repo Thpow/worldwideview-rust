@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/1cOXMgl48vVRhreT/arcgis/rest/services/Settlement_Plans_Publicview/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Settlement Plans' from 'Settlement Plans Publicview'. Tipperary County Council Settlement Plans Public View",
+  "format": "declarative",
+  "id": "arcgis.9c3255c8fa26.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Settlement Plans Publicview \u2014 Settlement Plans",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9c3255c8fa2640399a1f45b274edb201",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9c3255c8fa2640399a1f45b274edb201",
+    "layerName": "Settlement Plans",
+    "license": "see upstream item/service terms",
+    "modified": 1759922060000,
+    "numViews": 69371,
+    "owner": "pti-algo-dmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/1cOXMgl48vVRhreT/arcgis/rest/services/Settlement_Plans_Publicview/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

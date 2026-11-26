@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/1L9nSO7QmA3AYgYY/arcgis/rest/services/DesertLevelsV9Feature/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DesertLevelsV9Feature' from 'DesertLevelsV9Feature'. Desert Feature Layer with corrected poverty. This is the final feature that is used in the Desert Mapping Application that was released for the RFA!",
+  "format": "declarative",
+  "id": "arcgis.3c153d9c8599.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Desert Levels V9 Feature",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3c153d9c85994284af50bb0cbb80eca1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3c153d9c85994284af50bb0cbb80eca1",
+    "layerName": "DesertLevelsV9Feature",
+    "license": "see upstream item/service terms",
+    "modified": 1701994847000,
+    "numViews": 83690,
+    "owner": "RobinEsriOnline",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/1L9nSO7QmA3AYgYY/arcgis/rest/services/DesertLevelsV9Feature/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

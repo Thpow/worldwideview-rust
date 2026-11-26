@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/wmZOI9vyUBq1zTZx/arcgis/rest/services/Bridge_Extents_Limit_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bridge_Extents_Limit' from 'Bridge_Extents_Limit_View'. Bridge_Extents_Limit_",
+  "format": "declarative",
+  "id": "arcgis.b327b0d0260d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Bridge Extents Limit View \u2014 Bridge Extents Limit",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b327b0d0260d40b39140309bb0cff80b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b327b0d0260d40b39140309bb0cff80b",
+    "layerName": "Bridge_Extents_Limit",
+    "license": "see upstream item/service terms",
+    "modified": 1750442555000,
+    "numViews": 208810,
+    "owner": "pdrew2_NYCDOT",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/wmZOI9vyUBq1zTZx/arcgis/rest/services/Bridge_Extents_Limit_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

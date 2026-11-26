@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/WQ9KVmV6xGGMnCiQ/arcgis/rest/services/Brit_Ice_Data_Layers_WFL/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tunnel Valley' from 'Brit_Ice_Data_Layers_WFL'. For a full description of the data please visit: http://www.sheffield.ac.uk/geography/staff/clark_chris/britice",
+  "format": "declarative",
+  "id": "arcgis.588095ed96ec.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Brit Ice Data Layers WFL \u2014 Tunnel Valley",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "588095ed96ec40c2a670b942b80d8f0f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=588095ed96ec40c2a670b942b80d8f0f",
+    "layerName": "Tunnel Valley",
+    "license": "see upstream item/service terms",
+    "modified": 1481715670000,
+    "numViews": 73059,
+    "owner": "bflanagan_bureau",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/WQ9KVmV6xGGMnCiQ/arcgis/rest/services/Brit_Ice_Data_Layers_WFL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/X3qSy0bYVFfbfwMe/arcgis/rest/services/a4485d/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'pga_contours' from 'Peak Ground Acceleration (PGA) Last 30 Days - Earth Sciences NZ Shaking Layers'. This service presents Earth Sciences NZ Shaking Layers information from recent earthquakes with a recorded intensity above MMI 4.0 for the last 30 days. The layer includes the official PGA information in units of g.",
+  "format": "declarative",
+  "id": "arcgis.cf21ecca02a6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Peak Ground Acceleration (PGA) Last 30 Days - Earth Sciences NZ Shaking Layers \u2014 pga contours",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cf21ecca02a646a0b13f11c2f4b95172",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cf21ecca02a646a0b13f11c2f4b95172",
+    "layerName": "pga_contours",
+    "license": "see upstream item/service terms",
+    "modified": 1756865685000,
+    "numViews": 176738,
+    "owner": "GNS_GeoNet",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/X3qSy0bYVFfbfwMe/arcgis/rest/services/a4485d/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

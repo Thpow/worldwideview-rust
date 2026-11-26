@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/cGUu4IVTSN4USSSj/arcgis/rest/services/DE_verkehr_ports/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DE_verkehr_ports' from 'DE_Transport_Hafen (Port)'. DE_verkehr_ports",
+  "format": "declarative",
+  "id": "arcgis.b73a8f0367e6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "DE Transport Hafen (Port) \u2014 DE verkehr ports",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b73a8f0367e643a78fa9b0de3b464a24",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b73a8f0367e643a78fa9b0de3b464a24",
+    "layerName": "DE_verkehr_ports",
+    "license": "see upstream item/service terms",
+    "modified": 1750749116000,
+    "numViews": 186356,
+    "owner": "Holger.Wohrle@eu.jll.com_JLL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/cGUu4IVTSN4USSSj/arcgis/rest/services/DE_verkehr_ports/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

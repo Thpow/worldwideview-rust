@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/rGGrs6HCnw87OFOT/arcgis/rest/services/WildfireSmokeExposureV3/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wildfire Smoke Exposure' from 'Wildfire Smoke Exposure'. This layer, also referred to as a measure on the Environmental Health Disparities (EHD) Map, looks at how many smoky days there were and how bad smoke pollution was to create a score of wildfire smoke exposure. Each census tract is assigned a rank from 1 to 10 that indicates how the tract compares with other tracts, where 1 is the least impacted an",
+  "format": "declarative",
+  "id": "arcgis.f2fb7086f744.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Wildfire Smoke Exposure",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f2fb7086f74448479bdf287313300738",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f2fb7086f74448479bdf287313300738",
+    "layerName": "Wildfire Smoke Exposure",
+    "license": "see upstream item/service terms",
+    "modified": 1794508576000,
+    "numViews": 30503,
+    "owner": "Shelby.Bradford@doh.wa.gov_WADOH",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/rGGrs6HCnw87OFOT/arcgis/rest/services/WildfireSmokeExposureV3/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

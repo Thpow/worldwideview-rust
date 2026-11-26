@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/PwrabBhZHUggYYSp/arcgis/rest/services/DP54_Broadband_AwardedAreas_2021/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'March 2022 Awardees - Lines' from 'Broadband Awardees'. Broadband expansion grant awardees, years 2022, 2021, 2020, 2019.",
+  "format": "declarative",
+  "id": "arcgis.134a664cdc35.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Broadband Awardees \u2014 March 2022 Awardees - Lines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "134a664cdc3541358ba7ece01569ea39",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=134a664cdc3541358ba7ece01569ea39",
+    "layerName": "March 2022 Awardees - Lines",
+    "license": "see upstream item/service terms",
+    "modified": 1703172475000,
+    "numViews": 130034,
+    "owner": "BIT.GIS.Dev",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/PwrabBhZHUggYYSp/arcgis/rest/services/DP54_Broadband_AwardedAreas_2021/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

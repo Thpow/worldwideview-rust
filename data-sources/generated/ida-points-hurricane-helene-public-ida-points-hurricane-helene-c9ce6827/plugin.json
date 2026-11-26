@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ptvDyBs1KkcwzQNJ/arcgis/rest/services/IDA_Points_Hurricane_Helene_Public/FeatureServer/9/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'IDA_Points_Hurricane_Helene' from 'IDA_Points_Hurricane_Helene_Public'. Initial Damage Assessment Points for Hurricane Helene September 2024 Tallahassee and Leon County, Florida. A public view for for use in Dashboards and Web Apps",
+  "format": "declarative",
+  "id": "arcgis.c9ce6827970b.l9",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "IDA Points Hurricane Helene Public \u2014 IDA Points Hurricane Helene",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c9ce6827970b48db939a28bc63194a93",
+    "arcgisLayerId": 9,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c9ce6827970b48db939a28bc63194a93",
+    "layerName": "IDA_Points_Hurricane_Helene",
+    "license": "see upstream item/service terms",
+    "modified": 1727540730000,
+    "numViews": 45598,
+    "owner": "admin_emgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ptvDyBs1KkcwzQNJ/arcgis/rest/services/IDA_Points_Hurricane_Helene_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/FNsEJ848HT5uDOHD/arcgis/rest/services/zov_tis/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tisbury - Coastal District' from 'Tisbury Overlay Zoning Districts'. Overlay Zoning Districts for Tisbury, MA",
+  "format": "declarative",
+  "id": "arcgis.73e1b0600505.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Tisbury Overlay Zoning Districts \u2014 Tisbury - Coastal District",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "73e1b060050549de988a69ce660ecbb2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=73e1b060050549de988a69ce660ecbb2",
+    "layerName": "Tisbury - Coastal District",
+    "license": "see upstream item/service terms",
+    "modified": 1738096371000,
+    "numViews": 44689,
+    "owner": "mvdukes",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/FNsEJ848HT5uDOHD/arcgis/rest/services/zov_tis/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/GM5KudYVoaALNBe2/arcgis/rest/services/SnowRouteAllCityStreets/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Snow Route All City Streets' from 'SnowRouteAllCityStreets'. All snow routes (residential, blue, red)",
+  "format": "declarative",
+  "id": "arcgis.5cd415ed1b09.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Snow Route All City Streets",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5cd415ed1b094c009a3d90e5875b1194",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5cd415ed1b094c009a3d90e5875b1194",
+    "layerName": "Snow Route All City Streets",
+    "license": "see upstream item/service terms",
+    "modified": 1646927133000,
+    "numViews": 134338,
+    "owner": "Lisa.Mondt@cityofames.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/GM5KudYVoaALNBe2/arcgis/rest/services/SnowRouteAllCityStreets/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/jUpNdisbWqRpMo35/arcgis/rest/services/Mountainbikewege_Bayern/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Mountainbikewege_Bayern' from 'Mountainbikewege - Bayern'. Mountainbikewege des Freistaats Bayern bereitgestellt durch Bayern \u00fcber die bayerische Vermessungsverwaltung. Stand: 02.2025",
+  "format": "declarative",
+  "id": "arcgis.6c72808d036f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Mountainbikewege - Bayern",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6c72808d036f4b99b9caa092ccc7ba7d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6c72808d036f4b99b9caa092ccc7ba7d",
+    "layerName": "Mountainbikewege_Bayern",
+    "license": "see upstream item/service terms",
+    "modified": 1744881706000,
+    "numViews": 94878,
+    "owner": "esri_DE_content",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/jUpNdisbWqRpMo35/arcgis/rest/services/Mountainbikewege_Bayern/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

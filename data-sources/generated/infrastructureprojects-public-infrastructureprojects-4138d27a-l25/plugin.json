@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/JisFYcK2mIVg9ueP/arcgis/rest/services/InfrastructureProjects_Public/FeatureServer/25/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'InfrastructureProjects' from 'InfrastructureProjects_Public'. A feature layer of Infrastructure projects identified by project leads responsible for maintenance and improvement of public infrastructure. View intended for public use.",
+  "format": "declarative",
+  "id": "arcgis.4138d27ad61b.l25",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Infrastructure Projects Public \u2014 Infrastructure Projects",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4138d27ad61b4a329df10181a3ec3e9b",
+    "arcgisLayerId": 25,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4138d27ad61b4a329df10181a3ec3e9b",
+    "layerName": "InfrastructureProjects",
+    "license": "see upstream item/service terms",
+    "modified": 1785271698000,
+    "numViews": 36210,
+    "owner": "cbouse@bendoregon.gov_bendoregon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/JisFYcK2mIVg9ueP/arcgis/rest/services/InfrastructureProjects_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

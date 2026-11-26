@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Eg4L1xEv2R3abuQd/arcgis/rest/services/EvacuationRoads/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EvacuationRoads' from 'EvacuationRoads'. Main roads used for Emergency Evacuations.",
+  "format": "declarative",
+  "id": "arcgis.355d01b76815.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Evacuation Roads",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "355d01b768154d7ba1fb964899212b3e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=355d01b768154d7ba1fb964899212b3e",
+    "layerName": "EvacuationRoads",
+    "license": "see upstream item/service terms",
+    "modified": 1791487013000,
+    "numViews": 165337,
+    "owner": "gisupdates_SantaRosaGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Eg4L1xEv2R3abuQd/arcgis/rest/services/EvacuationRoads/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

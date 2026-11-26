@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/s8wtJX9suxFen6TA/arcgis/rest/services/OpenData_Wetlands_Seagrass/FeatureServer/25/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'IRL Seagrass 2025, Shoreline 2008' from 'Indian River Lagoon (IRL) Seagrass'. Wetlands seagrass geospatial content of the St Johns River Water Management District (SJRWMD).",
+  "format": "declarative",
+  "id": "arcgis.50003891254a.l25",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Indian River Lagoon (IRL) Seagrass",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "50003891254a4f40877a4928a9cb2603",
+    "arcgisLayerId": 25,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=50003891254a4f40877a4928a9cb2603",
+    "layerName": "IRL Seagrass 2025, Shoreline 2008",
+    "license": "see upstream item/service terms",
+    "modified": 1780677662000,
+    "numViews": 172863,
+    "owner": "SJRWMDGeospatialSolutions",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/s8wtJX9suxFen6TA/arcgis/rest/services/OpenData_Wetlands_Seagrass/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/sAv98EYUZbLCVPW0/arcgis/rest/services/Statewide_Network_Project_Status_vw/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MMBI_Statewide_Network_High' from 'Statewide_Network_Project_Status_vw'. This is the Statewide Middle Mile Broadband Initiative (MMBI) network design for public use. Statewide Network Project Status segments.",
+  "format": "declarative",
+  "id": "arcgis.ab3010840faa.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Statewide Network Project Status vw \u2014 MMBI Statewide Network High",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ab3010840faa4cbea569ee2e2d5858d1",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ab3010840faa4cbea569ee2e2d5858d1",
+    "layerName": "MMBI_Statewide_Network_High",
+    "license": "see upstream item/service terms",
+    "modified": 1782750593000,
+    "numViews": 30834,
+    "owner": "CA_MMBI_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/sAv98EYUZbLCVPW0/arcgis/rest/services/Statewide_Network_Project_Status_vw/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

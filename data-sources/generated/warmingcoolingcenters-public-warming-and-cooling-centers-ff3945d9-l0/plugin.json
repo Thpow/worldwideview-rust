@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/WarmingCoolingCenters_public_d61fd9d97f5d4368a50db8e362c0503b/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Warming and Cooling Centers' from 'WarmingCoolingCenters_public'. A public view of warming and cooling centers set up by local governments to temporarily deal with health effects caused by extreme hot and cold temperatures.",
+  "format": "declarative",
+  "id": "arcgis.ff3945d9bd12.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Warming Cooling Centers public \u2014 Warming and Cooling Centers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ff3945d9bd1242afbc222f53b35ba40e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ff3945d9bd1242afbc222f53b35ba40e",
+    "layerName": "Warming and Cooling Centers",
+    "license": "see upstream item/service terms",
+    "modified": 1689609342000,
+    "numViews": 48299,
+    "owner": "SiskiyouGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/WarmingCoolingCenters_public_d61fd9d97f5d4368a50db8e362c0503b/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

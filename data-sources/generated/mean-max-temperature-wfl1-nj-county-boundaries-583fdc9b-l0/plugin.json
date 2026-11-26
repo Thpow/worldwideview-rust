@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ze0XBzU1FXj94DJq/arcgis/rest/services/Mean_Max_Temperature_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NJ County Boundaries' from 'Mean Max Temperature_WFL1'. Mean maximum daily temperature is simulated using a grid over the state. The mean daily maximum temperature for the selected season is computed at each grid cell. The statewide seasonal mean is calculated by averaging these grid cell values over the whole state. Temperature modeled under conditions of the International Panel on Climate Change (IPCC",
+  "format": "declarative",
+  "id": "arcgis.583fdc9b03cd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Mean Max Temperature \u2014 NJ County Boundaries",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "583fdc9b03cd4dee90090026608d5f85",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=583fdc9b03cd4dee90090026608d5f85",
+    "layerName": "NJ County Boundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1710781407000,
+    "numViews": 52543,
+    "owner": "ljmarxen_rutgers",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ze0XBzU1FXj94DJq/arcgis/rest/services/Mean_Max_Temperature_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

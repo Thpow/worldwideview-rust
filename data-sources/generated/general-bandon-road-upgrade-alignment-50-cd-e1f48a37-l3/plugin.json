@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/WgaYJgqkRJkZ2L7E/arcgis/rest/services/General/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bandon Road Upgrade Alignment (50%CD)' from 'General'. Digital REF for TfNSW Bandon Road upgrade. General map overview",
+  "format": "declarative",
+  "id": "arcgis.e1f48a379e15.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "General \u2014 Bandon Road Upgrade Alignment (50%CD)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e1f48a379e154dcfa904c749539ecf0d",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e1f48a379e154dcfa904c749539ecf0d",
+    "layerName": "Bandon Road Upgrade Alignment (50%CD)",
+    "license": "see upstream item/service terms",
+    "modified": 1778816157000,
+    "numViews": 63555,
+    "owner": "Camille.Karski@arup.com_arup_apac",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/WgaYJgqkRJkZ2L7E/arcgis/rest/services/General/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/ALxeDxaeNjQo1Mf0/arcgis/rest/services/Tsunami_AffectedArea_2007/FeatureServer/9/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tsunami - Affected Area - Final' from 'Tsunami AffectedArea (2007)'. Shows the maxium extent of land affected by Tsunami at locations along the Otago Coast, according to modelling by NIWA in the 2007 Tsunami modelling study.",
+  "format": "declarative",
+  "id": "arcgis.ff7f3814373c.l9",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Tsunami Affected Area (2007) \u2014 Tsunami - Affected Area - Final",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ff7f3814373c4236b6d994b2c4a836bb",
+    "arcgisLayerId": 9,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ff7f3814373c4236b6d994b2c4a836bb",
+    "layerName": "Tsunami - Affected Area - Final",
+    "license": "see upstream item/service terms",
+    "modified": 1795657654000,
+    "numViews": 26131,
+    "owner": "OTAGOREGIONALCOUNCIL_ORCNZ",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/ALxeDxaeNjQo1Mf0/arcgis/rest/services/Tsunami_AffectedArea_2007/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

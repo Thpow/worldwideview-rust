@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/RS7BXJAO6ksvblJm/arcgis/rest/services/Tsunami_Zones_Wellington_Region/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wellington_Region_Tsunami_Evacuation_Zones_Gridded' from 'GWRC Tsunami Zones Wellington Region'. Tsunami evacuation maps containing three zones; red, orange and yellow, corresponding to different threat levels for the development of tsunami evacuation plans, public awareness, self evacuation and official civil defence emergency management or emergency services evacuations in the event of a tsunami. The zones were digitised onto orthophoto cove",
+  "format": "declarative",
+  "id": "arcgis.1d93fbef1945.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "GWRC Tsunami Zones Wellington Region \u2014 Wellington Region Tsunami Evacuation Zones Gridded",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1d93fbef19454ecfbb4c06b3edcb248b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1d93fbef19454ecfbb4c06b3edcb248b",
+    "layerName": "Wellington_Region_Tsunami_Evacuation_Zones_Gridded",
+    "license": "see upstream item/service terms",
+    "modified": 1720562597000,
+    "numViews": 171685,
+    "owner": "GWRC_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/RS7BXJAO6ksvblJm/arcgis/rest/services/Tsunami_Zones_Wellington_Region/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

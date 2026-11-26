@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/uKh72TYBlxpm42Cm/arcgis/rest/services/ParcelNACopWeb20220503/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Parcel_Secure_2020' from 'Parcel_Secure_2020'. This dataset represents land ownership boundaries (parcels) in Skamania County, Washington, along with attributes derived from the Skamania County Assessor's records or otherwise generated to fulfill Skamania County's business needs. This dataset has been developed for general mapping, planning, and analysis for internal use by Skamania County and ",
+  "format": "declarative",
+  "id": "arcgis.261de86c8891.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Parcel Secure 2020",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "261de86c8891461fa939937575c7720f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=261de86c8891461fa939937575c7720f",
+    "layerName": "Parcel_Secure_2020",
+    "license": "see upstream item/service terms",
+    "modified": 1653427762000,
+    "numViews": 45181,
+    "owner": "rudd_skaco",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/uKh72TYBlxpm42Cm/arcgis/rest/services/ParcelNACopWeb20220503/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

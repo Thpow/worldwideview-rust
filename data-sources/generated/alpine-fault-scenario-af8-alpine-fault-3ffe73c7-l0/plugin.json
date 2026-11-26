@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/F26II9HjEhOOA8UC/arcgis/rest/services/Alpine_Fault_Scenario/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AF8 Alpine Fault' from 'Alpine Fault Scenario'. Data relating to the Alpine Fault AF8 South to North scenario. This data was obtained from the AF8 working group for Te Waipounamu, and shared to the public through Otago's Civil Defence AGOL platform.",
+  "format": "declarative",
+  "id": "arcgis.3ffe73c7ea1d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Alpine Fault Scenario \u2014 AF8 Alpine Fault",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3ffe73c7ea1d4db7b1da39598587e6cb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3ffe73c7ea1d4db7b1da39598587e6cb",
+    "layerName": "AF8 Alpine Fault",
+    "license": "see upstream item/service terms",
+    "modified": 1746581746000,
+    "numViews": 47549,
+    "owner": "EM_Otago",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/F26II9HjEhOOA8UC/arcgis/rest/services/Alpine_Fault_Scenario/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/pdgME6WNwHQeBFHS/arcgis/rest/services/Alachua_County_Critical_Infrastructure_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Airports_Private_Alachua' from 'Alachua County Critical Infrastructure_WFL1'. Web map identifying areas of critical infrastructure for Alachua County.",
+  "format": "declarative",
+  "id": "arcgis.6037b57bfc51.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Alachua County Critical Infrastructure \u2014 Airports Private Alachua",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6037b57bfc51445c921c9719e7135a1d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6037b57bfc51445c921c9719e7135a1d",
+    "layerName": "Airports_Private_Alachua",
+    "license": "see upstream item/service terms",
+    "modified": 1660337858000,
+    "numViews": 129493,
+    "owner": "abuchans_jonesedmunds",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/pdgME6WNwHQeBFHS/arcgis/rest/services/Alachua_County_Critical_Infrastructure_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

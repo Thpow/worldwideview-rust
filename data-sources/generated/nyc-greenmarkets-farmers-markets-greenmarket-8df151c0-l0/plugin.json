@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/uKN48PkxmWiqJM9q/arcgis/rest/services/COVID19_Greenmarkets/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Greenmarket' from 'NYC Greenmarkets/Farmers Markets'. GrowNYC greenmarkets, and farmers markets in New York City",
+  "format": "declarative",
+  "id": "arcgis.8df151c00e18.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "NYC Greenmarkets/Farmers Markets \u2014 Greenmarket",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8df151c00e184555b0f71aa2e118591f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8df151c00e184555b0f71aa2e118591f",
+    "layerName": "Greenmarket",
+    "license": "see upstream item/service terms",
+    "modified": 1595334537000,
+    "numViews": 150472,
+    "owner": "DSNY_Admin_COVID19",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/uKN48PkxmWiqJM9q/arcgis/rest/services/COVID19_Greenmarkets/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/dLSpoSuiU8QkkRAK/arcgis/rest/services/Water_Utility_Layers/FeatureServer/228/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Fittings' from 'Water Utility Layers'. Johnstown Water Utility Layers",
+  "format": "declarative",
+  "id": "arcgis.90d04d20ebde.l228",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Water Utility Layers \u2014 Water Fittings",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "90d04d20ebde447a81e58a4958ed7dc4",
+    "arcgisLayerId": 228,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=90d04d20ebde447a81e58a4958ed7dc4",
+    "layerName": "Water Fittings",
+    "license": "see upstream item/service terms",
+    "modified": 1772130961000,
+    "numViews": 108363,
+    "owner": "adminjohnstown",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/dLSpoSuiU8QkkRAK/arcgis/rest/services/Water_Utility_Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

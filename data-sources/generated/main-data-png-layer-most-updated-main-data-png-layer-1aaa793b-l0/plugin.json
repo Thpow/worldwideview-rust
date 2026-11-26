@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/PHia28eJFSKIteha/arcgis/rest/services/Main_data_PNG_layer_Most_Updated/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Main data PNG layer' from 'Main data PNG layer Most Updated'. 2014 to 2021 PNG Drought Risk Maps",
+  "format": "declarative",
+  "id": "arcgis.1aaa793bbd43.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Main data PNG layer Most Updated \u2014 Main data PNG layer",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1aaa793bbd43406c8ef30707943bce0f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1aaa793bbd43406c8ef30707943bce0f",
+    "layerName": "Main data PNG layer",
+    "license": "see upstream item/service terms",
+    "modified": 1684980713000,
+    "numViews": 62272,
+    "owner": "s3891377_RMITUniversity",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/PHia28eJFSKIteha/arcgis/rest/services/Main_data_PNG_layer_Most_Updated/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

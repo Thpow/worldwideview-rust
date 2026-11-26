@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/an1TuZOdFp9M3PVx/arcgis/rest/services/Energi_og_forbrug/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Energiproduktionsoverskud_p' from 'Energi_og_forbrug'. Data omhandlende Energiproduktionsoverskud pr. station og forbrugsd\u00e6kningsprocent pr. kommune. Fra database fra samarbejde med Dansk Energi.",
+  "format": "declarative",
+  "id": "arcgis.f19106d5cc07.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Energi og forbrug \u2014 Energiproduktionsoverskud p",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f19106d5cc074d748cdac80f922f8002",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f19106d5cc074d748cdac80f922f8002",
+    "layerName": "Energiproduktionsoverskud_p",
+    "license": "see upstream item/service terms",
+    "modified": 1780045459000,
+    "numViews": 139458,
+    "owner": "it_gis@energinet.dk",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/an1TuZOdFp9M3PVx/arcgis/rest/services/Energi_og_forbrug/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

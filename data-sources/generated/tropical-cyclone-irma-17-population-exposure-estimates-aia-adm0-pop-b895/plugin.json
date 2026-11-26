@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/tPY1NaqA2ETpJ86A/arcgis/rest/services/Tropical_Cyclone_IRMA17__Population_Exposure_estimates/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AIA_adm0_pop' from 'Tropical Cyclone IRMA-17 : Population Exposure estimates'. Population exposure estimates based on tropical cyclone IRMA-17 path observed and predicted at 7 September 2017.",
+  "format": "declarative",
+  "id": "arcgis.b89594d525e5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Tropical Cyclone IRMA-17 \u2014 AIA adm0 pop",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b89594d525e541ca8cdd893c7c55719a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b89594d525e541ca8cdd893c7c55719a",
+    "layerName": "AIA_adm0_pop",
+    "license": "see upstream item/service terms",
+    "modified": 1740694713000,
+    "numViews": 33938,
+    "owner": "Caribbean_GeoPortal",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/tPY1NaqA2ETpJ86A/arcgis/rest/services/Tropical_Cyclone_IRMA17__Population_Exposure_estimates/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/0UEH6aSHSRlnunGR/arcgis/rest/services/extractedData_harbour_arcmap/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Harbour_Beacon_Lateral_point' from 'Navigation Aids'. Buoys and beacons in Casco Bay. Source: NOAA Office of Coast Survey, Electronic Navigation Charts data. Layers downloaded 1/20/2022.",
+  "format": "declarative",
+  "id": "arcgis.578ed55385e8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Navigation Aids \u2014 Harbour Beacon Lateral point",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "578ed55385e8464e87b30b24aba2ffd4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=578ed55385e8464e87b30b24aba2ffd4",
+    "layerName": "Harbour_Beacon_Lateral_point",
+    "license": "see upstream item/service terms",
+    "modified": 1692618089000,
+    "numViews": 59910,
+    "owner": "MattPanfil",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/0UEH6aSHSRlnunGR/arcgis/rest/services/extractedData_harbour_arcmap/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/9yy6msODkIBzkUXU/arcgis/rest/services/Warming_Stations_Staging_Public_View_2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WarmingStations' from 'Warming Centers Public View'. Read-only view of warming centers in Columbus, Ohio; used in publicly shared Find Nearest Warming Centers web application",
+  "format": "declarative",
+  "id": "arcgis.685e9e3c00a5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Warming Centers Public View \u2014 Warming Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "685e9e3c00a54d9fbb5cb557f492d921",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=685e9e3c00a54d9fbb5cb557f492d921",
+    "layerName": "WarmingStations",
+    "license": "see upstream item/service terms",
+    "modified": 1778599045000,
+    "numViews": 143135,
+    "owner": "ColumbusOhioGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/9yy6msODkIBzkUXU/arcgis/rest/services/Warming_Stations_Staging_Public_View_2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

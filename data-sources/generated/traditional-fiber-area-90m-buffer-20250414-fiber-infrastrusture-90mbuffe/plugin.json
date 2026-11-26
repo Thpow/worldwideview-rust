@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Rh3p6jlaIKVa2VfP/arcgis/rest/services/Fiber_Service_Area_20250313/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fiber_Infrastrusture_90mBuffer_5Aug2025' from 'Traditional Fiber Area 90m Buffer 20250414'. Potential service area for traditional fiber internet. Service area was created by using a 90m buffer from traditional fiber infrastructure to help facilitate the decision making process for customer amiability and sign ups. This buffer was originally 500ft and then revised to 90m/295ft. 27 June 2025.",
+  "format": "declarative",
+  "id": "arcgis.dc30b0bfd6bb.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Fiber Infrastrusture 90mBuffer 5Aug2025",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dc30b0bfd6bb40d09130bcc201a18374",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dc30b0bfd6bb40d09130bcc201a18374",
+    "layerName": "Fiber_Infrastrusture_90mBuffer_5Aug2025",
+    "license": "see upstream item/service terms",
+    "modified": 1754676186000,
+    "numViews": 40560,
+    "owner": "EnetAthenaAli",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Rh3p6jlaIKVa2VfP/arcgis/rest/services/Fiber_Service_Area_20250313/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

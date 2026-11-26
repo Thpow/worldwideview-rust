@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/j80Jz20at6Bi0thr/arcgis/rest/services/Wind_Power_Class_Colorado/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wind Power Class 2021' from 'Wind Power Class'. Colorado Wind Power Class from 50m above surface for the Learn ArcGIS Lesson Perform a site suitability analysis for a new wind farm. ",
+  "format": "declarative",
+  "id": "arcgis.10fce8471994.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Wind Power Class \u2014 Wind Power Class 2021",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "10fce847199446378ec51abc0588ac12",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=10fce847199446378ec51abc0588ac12",
+    "layerName": "Wind Power Class 2021",
+    "license": "see upstream item/service terms",
+    "modified": 1667497083000,
+    "numViews": 99685,
+    "owner": "Esri_Tutorials",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/j80Jz20at6Bi0thr/arcgis/rest/services/Wind_Power_Class_Colorado/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

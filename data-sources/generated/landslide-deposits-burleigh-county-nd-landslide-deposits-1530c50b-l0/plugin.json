@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/8r0lsT7QHelkANsD/arcgis/rest/services/Landslide_Deposits_Burleigh_County_ND/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Landslide_Deposits' from 'Landslide_Deposits_Burleigh_County_ND'. This layer denotes the landslides inventory of Burleigh County, North Dakota.",
+  "format": "declarative",
+  "id": "arcgis.1530c50ba0d5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Landslide Deposits Burleigh County ND \u2014 Landslide Deposits",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1530c50ba0d54638b37b19da3edfd5c8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1530c50ba0d54638b37b19da3edfd5c8",
+    "layerName": "Landslide_Deposits",
+    "license": "see upstream item/service terms",
+    "modified": 1773757656000,
+    "numViews": 48303,
+    "owner": "BurleighCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/8r0lsT7QHelkANsD/arcgis/rest/services/Landslide_Deposits_Burleigh_County_ND/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

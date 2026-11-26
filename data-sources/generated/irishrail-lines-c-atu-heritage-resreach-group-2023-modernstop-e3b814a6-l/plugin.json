@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/LECKuNPMEBstblNx/arcgis/rest/services/IrishRail_Lines/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ModernStop' from 'IrishRail_Lines(C) ATU Heritage Resreach Group 2023'. Historical Irish Railway map, created by Atlantic Technological University - Galway City students in Heritage Studies. The project was a co-production between ATU, Irish Rail and the Heritage Council through Heritage Maps",
+  "format": "declarative",
+  "id": "arcgis.e3b814a64b00.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "IrishRail Lines(C) ATU Heritage Resreach Group 2023 \u2014 ModernStop",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e3b814a64b004b41a2632a5abc155e48",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e3b814a64b004b41a2632a5abc155e48",
+    "layerName": "ModernStop",
+    "license": "see upstream item/service terms",
+    "modified": 1708780334000,
+    "numViews": 96639,
+    "owner": "gary.dempsey@atu.ie",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/LECKuNPMEBstblNx/arcgis/rest/services/IrishRail_Lines/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/zcv98lgAl8xQ04cW/arcgis/rest/services/Wildlife_Management_Zones/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wildlife_Management_Zones' from 'Wildlife Management Zones'. The Wildlife Management Zone polygons are a representation of the zones as described in legislation. They are used for the management of wildlife in Saskatchewan.",
+  "format": "declarative",
+  "id": "arcgis.df164d6d57ad.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Wildlife Management Zones",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "df164d6d57ad437f82c902098d06463d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=df164d6d57ad437f82c902098d06463d",
+    "layerName": "Wildlife_Management_Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1795643054000,
+    "numViews": 221970,
+    "owner": "Saskatchewan.Government",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/zcv98lgAl8xQ04cW/arcgis/rest/services/Wildlife_Management_Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

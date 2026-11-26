@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/2zdLB7oo67wV4Ezg/arcgis/rest/services/ICES_Stat_Area/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ICES_Stat_Area' from 'ICES Stat Area'. International Council Exploration of the Seas (ICES) statistical area boundaries represent a reporting unit under ICES. ICES reporting area is divided into 65 reporting units known as Statistical Areas formerly known as ICES Divisions. ",
+  "format": "declarative",
+  "id": "arcgis.c069ce5e727c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "ICES Stat Area",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c069ce5e727c444db8294b98ea399b56",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c069ce5e727c444db8294b98ea399b56",
+    "layerName": "ICES_Stat_Area",
+    "license": "see upstream item/service terms",
+    "modified": 1773056392000,
+    "numViews": 25852,
+    "owner": "ecunningham@marine.ie_ie_marine",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/2zdLB7oo67wV4Ezg/arcgis/rest/services/ICES_Stat_Area/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/zVN3OC2fz0Sgv7ip/arcgis/rest/services/RGP_Site_Visits/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RGP Site Visits' from 'RGP_Site_Visits'. Locations of property examinations carried out by the Ontario Geological Survey\u2019s Resident Geologist Program (RGP) from the 1960s to present.",
+  "format": "declarative",
+  "id": "arcgis.034bebd5ac49.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "RGP Site Visits",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "034bebd5ac4946798dc9f860042f6b6c",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=034bebd5ac4946798dc9f860042f6b6c",
+    "layerName": "RGP Site Visits",
+    "license": "see upstream item/service terms",
+    "modified": 1795533026000,
+    "numViews": 92393,
+    "owner": "dorlandge",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/zVN3OC2fz0Sgv7ip/arcgis/rest/services/RGP_Site_Visits/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

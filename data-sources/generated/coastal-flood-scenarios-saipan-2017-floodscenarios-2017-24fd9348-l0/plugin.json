@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/qchgHH9IIeiivY5M/arcgis/rest/services/Coastal_Flood_Scenarios_Saipan_2017/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FloodScenarios_2017' from 'Coastal Flood Scenarios - Saipan (2017)'. Six coastal flooding scenarios for the island of Saipan, CNMI were mapped using NOAA's 2017 sea level trends analysis and estimates of 100-year recurrence sea level extremes for Saipan Harbor. The scenario, SLR50_OND_TY, is adopted by the CNMI.",
+  "format": "declarative",
+  "id": "arcgis.24fd9348da9e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Coastal Flood Scenarios - Saipan (2017) \u2014 Flood Scenarios 2017",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "24fd9348da9e44dfa29d6ec8625b18fb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=24fd9348da9e44dfa29d6ec8625b18fb",
+    "layerName": "FloodScenarios_2017",
+    "license": "see upstream item/service terms",
+    "modified": 1559863558000,
+    "numViews": 80873,
+    "owner": "CRMOGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/qchgHH9IIeiivY5M/arcgis/rest/services/Coastal_Flood_Scenarios_Saipan_2017/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

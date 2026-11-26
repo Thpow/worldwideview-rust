@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Z97DqGCAX2zfV5Ss/arcgis/rest/services/AMSS_Needs_Layers_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Warehouse and Distribution Centers' from 'AMSS Needs Layers_WFL1'. NJTPA AMSS Refresher - CMP Kickoff Meeting June 2024",
+  "format": "declarative",
+  "id": "arcgis.207ecfc713cc.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-multipoint"
+  ],
+  "name": "AMSS Needs Layers \u2014 Warehouse and Distribution Centers",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "207ecfc713cc4d01a914412705e7664a",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=207ecfc713cc4d01a914412705e7664a",
+    "layerName": "Warehouse and Distribution Centers",
+    "license": "see upstream item/service terms",
+    "modified": 1718132905000,
+    "numViews": 46662,
+    "owner": "Akshita_Velpuru",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Z97DqGCAX2zfV5Ss/arcgis/rest/services/AMSS_Needs_Layers_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

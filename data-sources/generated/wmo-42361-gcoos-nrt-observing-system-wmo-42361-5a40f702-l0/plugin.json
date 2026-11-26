@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/2DGR1sZBUvcPcd8Z/arcgis/rest/services/wmo_42361/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'wmo_42361' from 'wmo_42361 (GCOOS: NRT Observing System)'. Data for ioos-station-wmo-42361 for the period 2023/06. 2023/06 time series data for ioos-station-wmo-42361 platform served via Gulf of Mexico Coastal Observing System (GCOOS) Data Portal.. wmo_42361 was generated with erddap2agol from the erddap.gcoos.org ERDDAP.",
+  "format": "declarative",
+  "id": "arcgis.5a40f702bf63.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "wmo 42361 (GCOOS \u2014 wmo 42361",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5a40f702bf63464586605c4cd02f97c0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5a40f702bf63464586605c4cd02f97c0",
+    "layerName": "wmo_42361",
+    "license": "see upstream item/service terms",
+    "modified": 1750769341000,
+    "numViews": 54896,
+    "owner": "GCOOS_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/2DGR1sZBUvcPcd8Z/arcgis/rest/services/wmo_42361/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

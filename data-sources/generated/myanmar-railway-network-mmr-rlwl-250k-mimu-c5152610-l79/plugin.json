@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/cNDCgk1JvyCTzUa8/arcgis/rest/services/mmr_rlwl_250k_mimu/FeatureServer/79/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'mmr_rlwl_250k_mimu' from 'Myanmar Railway Network'. Myanmar national rail network (lines). Place names from General Administration Department (GAD), are available in Myanmar Unicode. Transliteration in roman script by MIMU. Updated railway data in March 2022 based on Google Satellite images and the Ministry of Transport and Communications. This layer shows the transportation network based on availab",
+  "format": "declarative",
+  "id": "arcgis.c515261027a5.l79",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Myanmar Railway Network \u2014 mmr rlwl 250k mimu",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c515261027a544759550af59f12df7de",
+    "arcgisLayerId": 79,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c515261027a544759550af59f12df7de",
+    "layerName": "mmr_rlwl_250k_mimu",
+    "license": "see upstream item/service terms",
+    "modified": 1738897063000,
+    "numViews": 50802,
+    "owner": "mimuwebgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/cNDCgk1JvyCTzUa8/arcgis/rest/services/mmr_rlwl_250k_mimu/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

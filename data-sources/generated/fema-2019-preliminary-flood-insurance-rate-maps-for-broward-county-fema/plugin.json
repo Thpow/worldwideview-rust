@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/FEMAPreliminary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FEMA Combined Preliminary' from 'FEMA 2019 Preliminary Flood Insurance Rate Maps for Broward County'. Updated preliminary flood maps released by FEMA in 2019 for Broward County, showing changes in flood zones and insurance requirements resulting from a comprehensive coastal flooding study.",
+  "format": "declarative",
+  "id": "arcgis.be4cc699c819.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "FEMA 2019 Preliminary Flood Insurance Rate Maps for Broward County \u2014 FEMA Combined Preliminary",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "be4cc699c81946088ffb9c4e756f8228",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=be4cc699c81946088ffb9c4e756f8228",
+    "layerName": "FEMA Combined Preliminary",
+    "license": "see upstream item/service terms",
+    "modified": 1785848636000,
+    "numViews": 204039,
+    "owner": "gdrice_BCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/FEMAPreliminary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

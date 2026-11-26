@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/British_Columbia_Water_Scarcity_Levels_(view)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'B.C. Water Scarcity' from 'British Columbia Water Scarcity Levels'. The B.C. Water Scarcity Level Layer represents the current water scarcity levels in British Columbia. This layer is currently a pilot project. Water scarcity levels describe the risk of water shortage for people or ecosystems, reflecting local watershed values and indicators.",
+  "format": "declarative",
+  "id": "arcgis.d05636f90157.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "British Columbia Water Scarcity Levels \u2014 B.C. Water Scarcity",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d05636f901574eb1b508aa39513f5ce8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d05636f901574eb1b508aa39513f5ce8",
+    "layerName": "B.C. Water Scarcity",
+    "license": "see upstream item/service terms",
+    "modified": 1793896139000,
+    "numViews": 33629,
+    "owner": "EM.RegionalDrought",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/British_Columbia_Water_Scarcity_Levels_(view)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/RTK5Unh1Z71JKIiR/arcgis/rest/services/Fisheries_Nordsee_Polygons_MAPSS/FeatureServer/11/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Seemeilen Zone Daten aus KRAFI 2014' from 'Fisheries German North Sea Polygons of Interest'. Grouped hosted feature layer composed of several areas of interest polygon feature layers within the German North Sea EEZ. There are nine datasets within this feature layer listed below.",
+  "format": "declarative",
+  "id": "arcgis.168318ebfd11.l11",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Fisheries German North Sea Polygons of Interest \u2014 Seemeilen Zone Daten aus KRAFI 2014",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "168318ebfd114fd5a7f2db69c6ab6579",
+    "arcgisLayerId": 11,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=168318ebfd114fd5a7f2db69c6ab6579",
+    "layerName": "Seemeilen Zone Daten aus KRAFI 2014",
+    "license": "see upstream item/service terms",
+    "modified": 1747729237000,
+    "numViews": 37615,
+    "owner": "WWF_Globil",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/RTK5Unh1Z71JKIiR/arcgis/rest/services/Fisheries_Nordsee_Polygons_MAPSS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

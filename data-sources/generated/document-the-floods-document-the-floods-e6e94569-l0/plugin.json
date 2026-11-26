@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/Document_The_Floods_public_data_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Document_The_Floods' from 'Document The Floods'. A citizen science service for reporting flood observations, photos, and environmental conditions across Broward County, Florida.",
+  "format": "declarative",
+  "id": "arcgis.e6e9456969d1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Document The Floods",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e6e9456969d145be90075b71db915f2d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e6e9456969d145be90075b71db915f2d",
+    "layerName": "Document_The_Floods",
+    "license": "see upstream item/service terms",
+    "modified": 1787586093000,
+    "numViews": 27316,
+    "owner": "resilience_BCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/Document_The_Floods_public_data_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

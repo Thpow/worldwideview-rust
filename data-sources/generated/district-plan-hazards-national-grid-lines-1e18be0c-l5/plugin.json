@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://maps.upperhutt.govt.nz/arcgis/rest/services/District_Plan_Hazards/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'National Grid Lines' from 'District Plan Hazards'. Upper Hutt's current District Plan Hazards. See Upper Hutt City Council's District Plan for more information.",
+  "format": "declarative",
+  "id": "arcgis.1e18be0ca0e8.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "District Plan Hazards \u2014 National Grid Lines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1e18be0ca0e84997b64fe73970433e7e",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1e18be0ca0e84997b64fe73970433e7e",
+    "layerName": "National Grid Lines",
+    "license": "see upstream item/service terms",
+    "modified": 1791856038000,
+    "numViews": 56252,
+    "owner": "connor.spence_UHCC",
+    "packageVersion": 1,
+    "serviceUrl": "https://maps.upperhutt.govt.nz/arcgis/rest/services/District_Plan_Hazards/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

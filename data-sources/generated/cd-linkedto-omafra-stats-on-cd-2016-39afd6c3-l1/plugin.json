@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/pbmLC0kii9WWwA29/arcgis/rest/services/CD_Linkedto_OMAFRA_Stats/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ON_CD_2016' from 'CD_Linkedto_OMAFRA_Stats'. Census Division feature layer which includes in the attribute table links to OMAFRA's Ag Census summary spreadsheets. Updated to include 2021 data. https://data.ontario.ca/dataset/ontario-farm-data-by-county",
+  "format": "declarative",
+  "id": "arcgis.39afd6c3297b.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "CD Linkedto Omafra Stats \u2014 ON CD 2016",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "39afd6c3297b4c1b9f9a50991cb759b2",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=39afd6c3297b4c1b9f9a50991cb759b2",
+    "layerName": "ON_CD_2016",
+    "license": "see upstream item/service terms",
+    "modified": 1671045395000,
+    "numViews": 82359,
+    "owner": "OMAFRAGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/pbmLC0kii9WWwA29/arcgis/rest/services/CD_Linkedto_OMAFRA_Stats/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/VhGABKWvW4uih8Rb/arcgis/rest/services/ARTC_Rail_Tunnels_Py_view/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tunnel' from 'ARTC Rail Tunnels'. ARTC Rail Tunnel locations",
+  "format": "declarative",
+  "id": "arcgis.06223c6ac668.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "ARTC Rail Tunnels \u2014 Tunnel",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "06223c6ac66848d6beccc845c05b9250",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=06223c6ac66848d6beccc845c05b9250",
+    "layerName": "Tunnel",
+    "license": "see upstream item/service terms",
+    "modified": 1747097653000,
+    "numViews": 37071,
+    "owner": "AGOL_ARTCAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/VhGABKWvW4uih8Rb/arcgis/rest/services/ARTC_Rail_Tunnels_Py_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

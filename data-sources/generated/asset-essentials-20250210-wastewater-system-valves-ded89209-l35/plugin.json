@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/F3eqpl8ixwADS2P2/arcgis/rest/services/Asset_Essentials_20250210/FeatureServer/35/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wastewater: System Valves' from 'Asset Essentials 20250210'.",
+  "format": "declarative",
+  "id": "arcgis.ded8920988bf.l35",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "System Valves",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ded8920988bf45f39f9723ddc53a5b4d",
+    "arcgisLayerId": 35,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ded8920988bf45f39f9723ddc53a5b4d",
+    "layerName": "Wastewater: System Valves",
+    "license": "see upstream item/service terms",
+    "modified": 1788955744000,
+    "numViews": 142708,
+    "owner": "consultant_cspb",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/F3eqpl8ixwADS2P2/arcgis/rest/services/Asset_Essentials_20250210/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

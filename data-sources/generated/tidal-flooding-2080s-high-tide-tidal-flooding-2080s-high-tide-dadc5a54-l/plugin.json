@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/yG5s3afENB5iO9fj/arcgis/rest/services/TidalFlooding_90thPercentile_2080s_Clipped/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tidal Flooding: 2080s High Tide' from 'Tidal Flooding: 2080s High Tide'. This layer shows areas affected by tidal flooding with 2080s projected sea levels, using the National Oceanic and Atmospheric Administration\u2019s (NOAA) Mean Higher High Water (MHHW) datum and the New York City Panel on Climate Change\u2019s (NPCC) 2015 90th percentile sea level rise projections for the 2080s. ",
+  "format": "declarative",
+  "id": "arcgis.dadc5a541e44.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Tidal Flooding \u2014 2080s High Tide",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dadc5a541e444206b352aa10d5e5e42e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dadc5a541e444206b352aa10d5e5e42e",
+    "layerName": "Tidal Flooding: 2080s High Tide",
+    "license": "see upstream item/service terms",
+    "modified": 1711474108000,
+    "numViews": 66867,
+    "owner": "mocej.nyc.data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/yG5s3afENB5iO9fj/arcgis/rest/services/TidalFlooding_90thPercentile_2080s_Clipped/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

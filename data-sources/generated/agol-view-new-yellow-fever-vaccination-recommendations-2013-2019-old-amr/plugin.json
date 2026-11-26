@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/5T5nSi527N4F7luB/arcgis/rest/services/VIEW_NEW_Yellow_Fever_Vaccination_Recommendations_2013-2019_view/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AMRO_Adm2_VaccinationRecommendation_2019' from 'AGOL_VIEW_NEW_Yellow_Fever_Vaccination_Recommendations_2013-2019_Old'. Yellow fever recommendation vaccination areas in the Americas (2013 to date). Contains environmental risk factors by ADM2",
+  "format": "declarative",
+  "id": "arcgis.804e5e6982e5.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "AMRO Adm2 Vaccination Recommendation 2019",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "804e5e6982e5401fa307d610b95cf1bc",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=804e5e6982e5401fa307d610b95cf1bc",
+    "layerName": "AMRO_Adm2_VaccinationRecommendation_2019",
+    "license": "see upstream item/service terms",
+    "modified": 1777660953000,
+    "numViews": 40022,
+    "owner": "PAHO_PHE-HIM_GIS_Content",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/5T5nSi527N4F7luB/arcgis/rest/services/VIEW_NEW_Yellow_Fever_Vaccination_Recommendations_2013-2019_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

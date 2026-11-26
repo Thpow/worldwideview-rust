@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/sdTb0lsRURdKFejG/arcgis/rest/services/LanierSurface/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Lake_Lanier_Surface' from 'Lake Lanier Surface'. Polygon of Lake Lanier at 1071' MSL.",
+  "format": "declarative",
+  "id": "arcgis.46fc5e55afa2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Lake Lanier Surface",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "46fc5e55afa245fa85a915bd25d814e0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=46fc5e55afa245fa85a915bd25d814e0",
+    "layerName": "Lake_Lanier_Surface",
+    "license": "see upstream item/service terms",
+    "modified": 1706252405000,
+    "numViews": 107470,
+    "owner": "jlrooks_cesamusace",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/sdTb0lsRURdKFejG/arcgis/rest/services/LanierSurface/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

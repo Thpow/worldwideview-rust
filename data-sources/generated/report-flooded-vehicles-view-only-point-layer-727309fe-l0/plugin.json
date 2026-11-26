@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/Report_Flooded_Vehicles_VIEW_ONLY/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Point layer' from 'Report Flooded Vehicles VIEW ONLY'. Report Flooded Vehicles VIEW ONLY",
+  "format": "declarative",
+  "id": "arcgis.727309fefd26.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Report Flooded Vehicles VIEW ONLY \u2014 Point layer",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "727309fefd26459c82359cf8247b6550",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=727309fefd26459c82359cf8247b6550",
+    "layerName": "Point layer",
+    "license": "see upstream item/service terms",
+    "modified": 1773410439000,
+    "numViews": 32200,
+    "owner": "ksmith_CityofHoboken",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/Report_Flooded_Vehicles_VIEW_ONLY/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

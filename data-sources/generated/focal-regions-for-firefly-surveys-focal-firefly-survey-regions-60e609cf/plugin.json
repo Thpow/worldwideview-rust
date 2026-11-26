@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/blOLLDKGIKLkf1Bv/arcgis/rest/services/Focal_firefly_survey_regions/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Focal_firefly_survey_regions' from 'Focal regions for firefly surveys'. This layer defines the approximate boundaries of the focal regions for thirteen priority species of the Xerces Society for Invertebrate Conservation's Firefly Atlas. Firefly surveys within these boundaries are of particular interest.",
+  "format": "declarative",
+  "id": "arcgis.60e609cfc559.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Focal regions for firefly surveys \u2014 Focal firefly survey regions",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "60e609cfc5594024a3357e649fcaec6a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=60e609cfc5594024a3357e649fcaec6a",
+    "layerName": "Focal_firefly_survey_regions",
+    "license": "see upstream item/service terms",
+    "modified": 1692980670000,
+    "numViews": 113426,
+    "owner": "richard.joyce_Xerces",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/blOLLDKGIKLkf1Bv/arcgis/rest/services/Focal_firefly_survey_regions/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

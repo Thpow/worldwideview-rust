@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/Texas_Fish_Habitat_Structures_20221206/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Texas_Fish_Habitat_Structures' from 'Texas_Fish_Habitat_Structures'. This feature layer depicts fish habitat structures placed by Texas Parks and Wildlife Inland Fisheries Division and associated partners in public waters of Texas.",
+  "format": "declarative",
+  "id": "arcgis.e9e4d4de85ce.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Texas Fish Habitat Structures",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e9e4d4de85ce4a379600ffc7978cc1c6",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e9e4d4de85ce4a379600ffc7978cc1c6",
+    "layerName": "Texas_Fish_Habitat_Structures",
+    "license": "see upstream item/service terms",
+    "modified": 1779897722000,
+    "numViews": 184948,
+    "owner": "TPWD_InlandFisheries",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/Texas_Fish_Habitat_Structures_20221206/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/9scQWTgPOi3GxJRr/arcgis/rest/services/Protected_Rivers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Protected_Rivers' from 'Protected_Rivers'. The river corridor layer is a subset of the digital information contained in the 1:100,000 U.S. Geological Survey Hydrography Digital Line Graph Data for the State of Georgia. The file contains the digital stream reach representations that are impacted by the Georgia State Law that defines \"the protection of river corridors\" (HB No. 643, see refere",
+  "format": "declarative",
+  "id": "arcgis.f3c5422ab207.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Protected Rivers",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f3c5422ab207498e8fa3deeaf31c7263",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f3c5422ab207498e8fa3deeaf31c7263",
+    "layerName": "Protected_Rivers",
+    "license": "see upstream item/service terms",
+    "modified": 1680814063000,
+    "numViews": 186917,
+    "owner": "PMelserGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/9scQWTgPOi3GxJRr/arcgis/rest/services/Protected_Rivers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

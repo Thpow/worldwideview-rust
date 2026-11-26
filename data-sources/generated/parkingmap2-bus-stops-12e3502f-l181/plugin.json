@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/6ItOFXGFmdtfeOZb/arcgis/rest/services/ParkingMap2/FeatureServer/181/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer '    Bus Stops' from 'ParkingMap2'. UConn Storrs Campus Parking Map",
+  "format": "declarative",
+  "id": "arcgis.12e3502fbcb8.l181",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "ParkingMap2 \u2014 Bus Stops",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "12e3502fbcb840c4aa7043bd122b9803",
+    "arcgisLayerId": 181,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=12e3502fbcb840c4aa7043bd122b9803",
+    "layerName": "    Bus Stops",
+    "license": "see upstream item/service terms",
+    "modified": 1721631241000,
+    "numViews": 163220,
+    "owner": "ParkingTranspo_UConn",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/6ItOFXGFmdtfeOZb/arcgis/rest/services/ParkingMap2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

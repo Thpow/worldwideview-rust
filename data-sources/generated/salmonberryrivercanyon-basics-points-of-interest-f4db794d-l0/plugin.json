@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/q5Jezm9AgzqyE7Q6/arcgis/rest/services/SalmonberryRiverCanyon_Basics/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Points of Interest' from 'SalmonberryRiverCanyon_Basics'. Salmonberry River and Canyon Basics (loaded 6.30.2020)",
+  "format": "declarative",
+  "id": "arcgis.f4db794dab0a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Salmonberry River Canyon Basics \u2014 Points of Interest",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f4db794dab0a44b383fd035b1151ca70",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f4db794dab0a44b383fd035b1151ca70",
+    "layerName": "Points of Interest",
+    "license": "see upstream item/service terms",
+    "modified": 1606348503000,
+    "numViews": 35576,
+    "owner": "joshahmann",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/q5Jezm9AgzqyE7Q6/arcgis/rest/services/SalmonberryRiverCanyon_Basics/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

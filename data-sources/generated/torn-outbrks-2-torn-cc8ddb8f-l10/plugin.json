@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/7k5pwykhBf04bSfy/arcgis/rest/services/Torn_outbrks_2/FeatureServer/10/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'torn' from 'Torn_outbrks_2'. The 10 worst torndao outbreaks to occur in the United States",
+  "format": "declarative",
+  "id": "arcgis.cc8ddb8fffcc.l10",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Torn outbrks 2 \u2014 torn",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cc8ddb8fffcc46dcbeab4ed29ebc6d6a",
+    "arcgisLayerId": 10,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cc8ddb8fffcc46dcbeab4ed29ebc6d6a",
+    "layerName": "torn",
+    "license": "see upstream item/service terms",
+    "modified": 1545073977000,
+    "numViews": 48399,
+    "owner": "tbexton_emich",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/7k5pwykhBf04bSfy/arcgis/rest/services/Torn_outbrks_2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/Xoz8Es66HpfM8jP9/arcgis/rest/services/tropcyclone_hazardvariables_classified_aus/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'tropcyclone_tctracks__histobs__1981_2022__aus' from 'tropcyclone_hazardvariables_classified_aus'. This feature service contains data for tropical cyclone hazard variables and has been created through a process to classify input NetCDF and shapefile data into classes and then converted from raster to polygon. The original NetCDF and shapefile data is available on the ACS data catalogue.",
+  "format": "declarative",
+  "id": "arcgis.993f72ffa151.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "tropcyclone hazardvariables classified aus",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "993f72ffa151464d835d999b5e6bc2f9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=993f72ffa151464d835d999b5e6bc2f9",
+    "layerName": "tropcyclone_tctracks__histobs__1981_2022__aus",
+    "license": "see upstream item/service terms",
+    "modified": 1773732885000,
+    "numViews": 53182,
+    "owner": "ACS_ServiceAccount",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/Xoz8Es66HpfM8jP9/arcgis/rest/services/tropcyclone_hazardvariables_classified_aus/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

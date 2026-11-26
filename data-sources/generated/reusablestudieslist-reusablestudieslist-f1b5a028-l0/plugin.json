@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/G5Ma95RzqJRPKsWL/arcgis/rest/services/REUSABLESTUDIESLIST/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'REUSABLESTUDIESLIST' from 'REUSABLESTUDIESLIST'. This layer compiles information on Biology, Chemistry, Physics, and Social Sciences research on over 50 topical and timely research themes addressing BOEM's most pressing offshore energy and minerals information needs. It's purpose is to make ESP research more accessible for researchers and the public.",
+  "format": "declarative",
+  "id": "arcgis.f1b5a028b91d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Reusablestudieslist",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f1b5a028b91d4cb1af0e0dd3ad86f441",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f1b5a028b91d4cb1af0e0dd3ad86f441",
+    "layerName": "REUSABLESTUDIESLIST",
+    "license": "see upstream item/service terms",
+    "modified": 1782306909000,
+    "numViews": 86236,
+    "owner": "BOEM_geoESPIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/G5Ma95RzqJRPKsWL/arcgis/rest/services/REUSABLESTUDIESLIST/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

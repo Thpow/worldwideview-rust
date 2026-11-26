@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/uriB49wQuOhO1ZVZ/arcgis/rest/services/MCM_Road_Closures/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MarineCorpsMarathon_closures_2025' from 'MCM Road Closures'. Arlington County, VA road closure data for the Marine Corps Marathon taking place on October 26, 2025.",
+  "format": "declarative",
+  "id": "arcgis.9fa39809ee77.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "MCM Road Closures \u2014 Marine Corps Marathon closures 2025",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9fa39809ee7747cd8dde13de5f6b71b2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9fa39809ee7747cd8dde13de5f6b71b2",
+    "layerName": "MarineCorpsMarathon_closures_2025",
+    "license": "see upstream item/service terms",
+    "modified": 1761250433000,
+    "numViews": 126547,
+    "owner": "AFedotova.ctr_usmc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/uriB49wQuOhO1ZVZ/arcgis/rest/services/MCM_Road_Closures/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

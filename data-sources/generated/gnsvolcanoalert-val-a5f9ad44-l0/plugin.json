@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XTtANUDT8Va4DLwI/arcgis/rest/services/GNSVolcanoAlert/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'val' from 'GNSVolcanoAlert'. Live dataset of the status of New Zealand Volcanoes from GeoNet.",
+  "format": "declarative",
+  "id": "arcgis.a5f9ad44c4c2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "GNS Volcano Alert \u2014 val",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a5f9ad44c4c24133b0ff2632838bb0f0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a5f9ad44c4c24133b0ff2632838bb0f0",
+    "layerName": "val",
+    "license": "see upstream item/service terms",
+    "modified": 1714704271000,
+    "numViews": 37080,
+    "owner": "eaglegis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XTtANUDT8Va4DLwI/arcgis/rest/services/GNSVolcanoAlert/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

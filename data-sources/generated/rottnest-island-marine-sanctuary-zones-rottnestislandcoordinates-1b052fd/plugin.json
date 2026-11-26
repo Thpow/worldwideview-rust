@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/NxaIos6bsLPQJAmb/arcgis/rest/services/RottnestIslandReserve/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RottnestIslandCoordinates' from 'Rottnest Island Marine Sanctuary Zones'. Feature service from Dept of Fisheries describing Rottnest Island Marine Sanctuary Zones",
+  "format": "declarative",
+  "id": "arcgis.1b052fdf8327.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Rottnest Island Marine Sanctuary Zones \u2014 Rottnest Island Coordinates",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1b052fdf832746bcb9cb0c2e75605421",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1b052fdf832746bcb9cb0c2e75605421",
+    "layerName": "RottnestIslandCoordinates",
+    "license": "see upstream item/service terms",
+    "modified": 1789529804000,
+    "numViews": 86808,
+    "owner": "gis_rottnest",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/NxaIos6bsLPQJAmb/arcgis/rest/services/RottnestIslandReserve/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

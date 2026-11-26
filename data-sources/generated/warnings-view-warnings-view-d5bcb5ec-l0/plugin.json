@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/dsBx9Fh6umHq10SL/arcgis/rest/services/Sewer_Warnings_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Warnings View' from 'Warnings View'. Sewer warning feature layer",
+  "format": "declarative",
+  "id": "arcgis.d5bcb5ecd5d5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Warnings View",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d5bcb5ecd5d54a139f31755b1311be1e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d5bcb5ecd5d54a139f31755b1311be1e",
+    "layerName": "Warnings View",
+    "license": "see upstream item/service terms",
+    "modified": 1784833071000,
+    "numViews": 203484,
+    "owner": "robb_hodges",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/dsBx9Fh6umHq10SL/arcgis/rest/services/Sewer_Warnings_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

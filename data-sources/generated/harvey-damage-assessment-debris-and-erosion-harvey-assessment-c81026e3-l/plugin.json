@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/nLl0k0Mja5hnSeSl/arcgis/rest/services/HarveyAssessment_DebrisRemoved/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Harvey Assessment' from 'Harvey Damage Assessment - Debris and Erosion'. Public view of HCFCD's post Hurricane Harvey damage assessment.",
+  "format": "declarative",
+  "id": "arcgis.c81026e3a53d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Harvey Damage Assessment - Debris and Erosion \u2014 Harvey Assessment",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c81026e3a53d4cd19c20dd824a33a0ba",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c81026e3a53d4cd19c20dd824a33a0ba",
+    "layerName": "Harvey Assessment",
+    "license": "see upstream item/service terms",
+    "modified": 1697135568000,
+    "numViews": 67730,
+    "owner": "Matthew.Barr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/nLl0k0Mja5hnSeSl/arcgis/rest/services/HarveyAssessment_DebrisRemoved/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

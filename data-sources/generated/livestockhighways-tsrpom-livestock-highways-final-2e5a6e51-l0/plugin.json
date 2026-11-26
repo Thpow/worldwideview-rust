@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/xDL0LTy98rbQTFbo/arcgis/rest/services/LivestockHighways/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LIVESTOCK_HIGHWAYS_FINAL' from 'LivestockHighways_TSRPOM'. Livestock Highways of NSW, these are the main droving routes connection NSW to QLD and VIC",
+  "format": "declarative",
+  "id": "arcgis.2e5a6e512646.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polyline"
+  ],
+  "name": "Livestock Highways Tsrpom \u2014 Livestock Highways FINAL",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2e5a6e51264640639f1491151265255c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2e5a6e51264640639f1491151265255c",
+    "layerName": "LIVESTOCK_HIGHWAYS_FINAL",
+    "license": "see upstream item/service terms",
+    "modified": 1541122010000,
+    "numViews": 127678,
+    "owner": "LLS_Trade_AGOL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/xDL0LTy98rbQTFbo/arcgis/rest/services/LivestockHighways/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

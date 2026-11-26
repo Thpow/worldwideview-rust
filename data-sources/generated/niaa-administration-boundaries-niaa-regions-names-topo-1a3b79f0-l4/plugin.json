@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/EPcAWuPcSWtfB9jL/arcgis/rest/services/NIAA_Administrative_Boundaries_2020/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NIAA Regions Names (topo)' from 'NIAA Administration Boundaries'. The NIAA Administrative Boundaries dataset contains the regional boundaries used by the National Indigenous Australians Agency (NIAA) for administrative, planning, reporting, and service delivery purposes. The dataset provides a consistent geographic framework for policy development, program delivery, governance, reporting, and regional engagement ",
+  "format": "declarative",
+  "id": "arcgis.1a3b79f01c92.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "NIAA Administration Boundaries \u2014 NIAA Regions Names (topo)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1a3b79f01c924a689ee2ec9bf5500ee0",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1a3b79f01c924a689ee2ec9bf5500ee0",
+    "layerName": "NIAA Regions Names (topo)",
+    "license": "see upstream item/service terms",
+    "modified": 1795492494000,
+    "numViews": 33852,
+    "owner": "indigenous_aus",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/EPcAWuPcSWtfB9jL/arcgis/rest/services/NIAA_Administrative_Boundaries_2020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

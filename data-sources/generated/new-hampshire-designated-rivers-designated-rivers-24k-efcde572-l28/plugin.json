@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/MAcUimSes4gPY4sM/arcgis/rest/services/Designated_Rivers_24K/FeatureServer/28/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Designated_Rivers_24K' from 'New Hampshire Designated Rivers'. New Hampshire's rivers and streams comprise one of its most important natural resources, historically vital to New Hampshire's commerce, industry, tourism, and the quality of life of New Hampshire people. It is the policy of the state to ensure the continued viability of New Hampshire rivers as valued economic and social assets for the benefit of p",
+  "format": "declarative",
+  "id": "arcgis.efcde5726675.l28",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "New Hampshire Designated Rivers \u2014 Designated Rivers 24K",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "efcde572667546b498147a2a1c49cbf2",
+    "arcgisLayerId": 28,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=efcde572667546b498147a2a1c49cbf2",
+    "layerName": "Designated_Rivers_24K",
+    "license": "see upstream item/service terms",
+    "modified": 1782326799000,
+    "numViews": 63774,
+    "owner": "Rivers.Program_NHDES",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/MAcUimSes4gPY4sM/arcgis/rest/services/Designated_Rivers_24K/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

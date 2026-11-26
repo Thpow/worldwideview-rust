@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/7Oitys6FI8gOlxlr/arcgis/rest/services/VTSV_GIS_5222019_Prod_VL/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'smanhole' from 'VTSV_GIS_5222019_Prod_VL'. Zoning map created by former VTSV staff, SAGE GIS llc. This map package aims to build reliable valid data for the planning director and will serve as a baseline for 2019 VTSV planning and zoning.",
+  "format": "declarative",
+  "id": "arcgis.de9282a98b66.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "VTSV GIS 5222019 Prod VL \u2014 smanhole",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "de9282a98b664e3c8bf612f37f81cc98",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=de9282a98b664e3c8bf612f37f81cc98",
+    "layerName": "smanhole",
+    "license": "see upstream item/service terms",
+    "modified": 1682540157000,
+    "numViews": 46078,
+    "owner": "pnicholson_VTSV",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/7Oitys6FI8gOlxlr/arcgis/rest/services/VTSV_GIS_5222019_Prod_VL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/q2CglofYX6ACNEeu/arcgis/rest/services/Tiger_2020_Boundaries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tiger 2020 Blocks' from 'Tiger 2020 Boundaries'. Blocks, block groups, counties, tracts, political townships, American Indian reservations, and military boundaries from 2020. The geography is from Census TIGER line files.",
+  "format": "declarative",
+  "id": "arcgis.e9b7eebd6e30.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Tiger 2020 Boundaries \u2014 Tiger 2020 Blocks",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e9b7eebd6e304675b9ae217f72d3084a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e9b7eebd6e304675b9ae217f72d3084a",
+    "layerName": "Tiger 2020 Blocks",
+    "license": "see upstream item/service terms",
+    "modified": 1780329174000,
+    "numViews": 190284,
+    "owner": "KansasGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/q2CglofYX6ACNEeu/arcgis/rest/services/Tiger_2020_Boundaries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

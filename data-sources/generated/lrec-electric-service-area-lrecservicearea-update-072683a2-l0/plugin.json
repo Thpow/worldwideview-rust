@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/auMlM6TKY56tjHAB/arcgis/rest/services/LRECServiceArea_Update/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LRECServiceArea_Update' from 'LREC Electric Service Area'.",
+  "format": "declarative",
+  "id": "arcgis.072683a2086d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "LREC Electric Service Area \u2014 LREC Service Area Update",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "072683a2086d43c48963a691a24b3996",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=072683a2086d43c48963a691a24b3996",
+    "layerName": "LRECServiceArea_Update",
+    "license": "see upstream item/service terms",
+    "modified": 1633024290000,
+    "numViews": 28823,
+    "owner": "coatesgb",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/auMlM6TKY56tjHAB/arcgis/rest/services/LRECServiceArea_Update/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

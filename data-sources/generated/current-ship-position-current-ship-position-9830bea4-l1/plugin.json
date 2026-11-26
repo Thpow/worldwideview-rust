@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/eQokUDmReWyB8og0/arcgis/rest/services/Current_Ship_Position/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Current_Ship_Position' from 'Current_Ship_Position'. Current Ship Position",
+  "format": "declarative",
+  "id": "arcgis.9830bea4c966.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Current Ship Position",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9830bea4c96642c6978d853458492ca0",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9830bea4c96642c6978d853458492ca0",
+    "layerName": "Current_Ship_Position",
+    "license": "see upstream item/service terms",
+    "modified": 1783075001000,
+    "numViews": 131439,
+    "owner": "SubTelForum",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/eQokUDmReWyB8og0/arcgis/rest/services/Current_Ship_Position/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

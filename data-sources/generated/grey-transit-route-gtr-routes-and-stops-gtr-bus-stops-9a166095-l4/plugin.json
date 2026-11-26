@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.grey.ca/server/rest/services/Public/GC_GTR/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GTR Bus Stops' from 'Grey Transit Route (GTR) Routes and Stops'. Grey County Transit Routes and Stops",
+  "format": "declarative",
+  "id": "arcgis.9a166095f9fb.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Grey Transit Route (GTR) Routes and Stops \u2014 GTR Bus Stops",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9a166095f9fb42b1bb7485ac9b72f8f7",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9a166095f9fb42b1bb7485ac9b72f8f7",
+    "layerName": "GTR Bus Stops",
+    "license": "see upstream item/service terms",
+    "modified": 1683102631000,
+    "numViews": 219445,
+    "owner": "service_grey",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.grey.ca/server/rest/services/Public/GC_GTR/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

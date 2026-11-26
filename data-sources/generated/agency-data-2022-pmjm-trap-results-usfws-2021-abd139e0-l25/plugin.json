@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/hM64JlcTb9I6RENl/arcgis/rest/services/Agency_Data_2022/FeatureServer/25/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PMJM Trap Results (USFWS 2021)' from 'Agency Data 2022'. CPW, USFWS, USGS, FEMA, COGCC, and other agency data. This data includes the updated CPW HPH layers from January 2022. The three COGCC HPH layers are from 2021 - the 2022 updates are pending.",
+  "format": "declarative",
+  "id": "arcgis.abd139e03d7c.l25",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Agency Data 2022 \u2014 PMJM Trap Results (USFWS 2021)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "abd139e03d7c4f05bc09e12ac98c2012",
+    "arcgisLayerId": 25,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=abd139e03d7c4f05bc09e12ac98c2012",
+    "layerName": "PMJM Trap Results (USFWS 2021)",
+    "license": "see upstream item/service terms",
+    "modified": 1699462700000,
+    "numViews": 159020,
+    "owner": "rbeam_rpgres",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/hM64JlcTb9I6RENl/arcgis/rest/services/Agency_Data_2022/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

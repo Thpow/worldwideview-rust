@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Redevelopment_Areas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Redevelopment Area' from 'Redevelopment Areas'. Pasadena Redevelopment Areas",
+  "format": "declarative",
+  "id": "arcgis.ed809e7b7ec8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Redevelopment Areas \u2014 Redevelopment Area",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ed809e7b7ec849ef9feedfed9f5ee221",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ed809e7b7ec849ef9feedfed9f5ee221",
+    "layerName": "Redevelopment Area",
+    "license": "see upstream item/service terms",
+    "modified": 1723670760000,
+    "numViews": 123917,
+    "owner": "CityOfPasadenaCAGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/zNjnZafDYCAJAbN0/arcgis/rest/services/Redevelopment_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

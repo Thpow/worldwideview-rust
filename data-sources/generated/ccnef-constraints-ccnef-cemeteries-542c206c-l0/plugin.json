@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/mnQodcJB5QHh9I5h/arcgis/rest/services/CCNEF_Constraints/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CCNEF_Cemeteries' from 'CCNEF_Constraints'.",
+  "format": "declarative",
+  "id": "arcgis.542c206ce890.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "CCNEF Constraints \u2014 CCNEF Cemeteries",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "542c206ce89046e4902ac89dbd7c0652",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=542c206ce89046e4902ac89dbd7c0652",
+    "layerName": "CCNEF_Cemeteries",
+    "license": "see upstream item/service terms",
+    "modified": 1762130388000,
+    "numViews": 172093,
+    "owner": "eselmore12",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/mnQodcJB5QHh9I5h/arcgis/rest/services/CCNEF_Constraints/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

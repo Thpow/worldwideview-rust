@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/7vxqqNxnsIHE3EKt/arcgis/rest/services/Non_cube_anthro_v110424_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '[L_A02] Reported AIS vessel tracks - kernel density layer - Mean (2011-2020) (amount/10km2)' from 'Non_cube_anthro_v110424_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.0c5769954f93.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Non cube anthro",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0c5769954f93435491655bc8d3cfe6b6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0c5769954f93435491655bc8d3cfe6b6",
+    "layerName": "[L_A02] Reported AIS vessel tracks - kernel density layer - Mean (2011-2020) (amount/10km2)",
+    "license": "see upstream item/service terms",
+    "modified": 1733921708000,
+    "numViews": 64089,
+    "owner": "hsp1e21",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/7vxqqNxnsIHE3EKt/arcgis/rest/services/Non_cube_anthro_v110424_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

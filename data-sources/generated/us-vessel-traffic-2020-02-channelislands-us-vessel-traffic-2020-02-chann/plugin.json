@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/US_Vessel_Traffic_2020_02_ChannelIslands/FeatureServer/26/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'US_Vessel_Traffic_2020_02_ChannelIslands_ALL' from 'US_Vessel_Traffic_2020_02_ChannelIslands'. US Vessel Traffic for two fishing boats visiting the Channel Islands in February 2020. ",
+  "format": "declarative",
+  "id": "arcgis.ec2503fc1c53.l26",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "US Vessel Traffic 2020 02 Channel Islands \u2014 US Vessel Traffic 2020 02 Channel Islands ALL",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ec2503fc1c53495fa277ffd97cb23103",
+    "arcgisLayerId": 26,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ec2503fc1c53495fa277ffd97cb23103",
+    "layerName": "US_Vessel_Traffic_2020_02_ChannelIslands_ALL",
+    "license": "see upstream item/service terms",
+    "modified": 1736973438000,
+    "numViews": 25009,
+    "owner": "cmccabe_content",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/US_Vessel_Traffic_2020_02_ChannelIslands/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

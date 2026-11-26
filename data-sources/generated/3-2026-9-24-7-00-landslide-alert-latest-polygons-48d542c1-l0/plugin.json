@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/VZFBz62gxB8VrbIS/arcgis/rest/services/Landslide_Alert_latest_f3478/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Landslide_Alert_latest_polygons' from '\u5927\u96e8\u8b66\u5831(\u6d78\u6c34\u5bb3 )\u30fb\u6d2a\u6c34\u8b66\u5831\u5371\u967a\u5ea6\u5206\u5e03\uff08\u7d71\u5408\u7248\uff09(\u904e\u53bb3\u65e5\u9593) (\u6c17\u8c61\u5e81, 2026/9/24 7:00\u6642\u70b9)'.",
+  "format": "declarative",
+  "id": "arcgis.48d542c19bfe.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Landslide Alert latest polygons",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "48d542c19bfe46f4b794780ade5b7047",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=48d542c19bfe46f4b794780ade5b7047",
+    "layerName": "Landslide_Alert_latest_polygons",
+    "license": "see upstream item/service terms",
+    "modified": 1790202163000,
+    "numViews": 110849,
+    "owner": "NIED_CRS@bosai",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/VZFBz62gxB8VrbIS/arcgis/rest/services/Landslide_Alert_latest_f3478/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

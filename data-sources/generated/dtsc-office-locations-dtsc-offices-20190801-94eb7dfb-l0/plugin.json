@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/Oy2JTCD10wkoelxS/arcgis/rest/services/DTSC_Offices_20190801/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DTSC_Offices_20190801' from 'DTSC Office Locations'. Locations of Department of Toxic Substances Control Headquarters, Field and Satellite Offices Statewide.",
+  "format": "declarative",
+  "id": "arcgis.94eb7dfba915.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-multipoint"
+  ],
+  "name": "DTSC Office Locations",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "94eb7dfba9154dc2aafb064bbc37f75f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=94eb7dfba9154dc2aafb064bbc37f75f",
+    "layerName": "DTSC_Offices_20190801",
+    "license": "see upstream item/service terms",
+    "modified": 1604528597000,
+    "numViews": 26406,
+    "owner": "DTSC_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/Oy2JTCD10wkoelxS/arcgis/rest/services/DTSC_Offices_20190801/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/bWPjFyq029ChCGur/arcgis/rest/services/Round_1_Solicitation_Dec2023/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Round_1_Solicitation_Dec2023' from 'Round 1 Solicitation Electric Fuel Corridor Groups (updated December 2023)'. This layer includes the groups for Round 1 of California's NEVI Funding Program. California-designated electric fuel corridors are grouped by location and number of new charging stations required under NEVI. Users can click on a corridor segment to see the start and end points of the segment. A pop-up window will appear that identifies the corridor",
+  "format": "declarative",
+  "id": "arcgis.1a14bfb49570.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Round 1 Solicitation Electric Fuel Corridor Groups (updated December 2023) \u2014 Round 1",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1a14bfb4957044008a062e2bf4b6288c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1a14bfb4957044008a062e2bf4b6288c",
+    "layerName": "Round_1_Solicitation_Dec2023",
+    "license": "see upstream item/service terms",
+    "modified": 1786639012000,
+    "numViews": 26125,
+    "owner": "THoang_CAEnergy",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/bWPjFyq029ChCGur/arcgis/rest/services/Round_1_Solicitation_Dec2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

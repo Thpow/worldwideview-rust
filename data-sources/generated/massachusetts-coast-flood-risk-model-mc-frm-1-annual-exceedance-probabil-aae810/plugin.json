@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/7iJyYTjCtKsZS1LR/arcgis/rest/services/MA_2030_1Perc_v11/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MCFRM_1pct_2030' from 'Massachusetts Coast Flood Risk Model (MC-FRM) 1% Annual Exceedance Probability: 2030'. Projected coastal flooding in Massachusetts driven by sea level rise and storm surge for 2030",
+  "format": "declarative",
+  "id": "arcgis.a96a27cd149f.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Massachusetts Coast Flood Risk Model (MC-FRM) 1% Annual Exceedance Probability \u2014 MCFRM 1pct 2030",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a96a27cd149f4dcfa876aff39b35bd33",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a96a27cd149f4dcfa876aff39b35bd33",
+    "layerName": "MCFRM_1pct_2030",
+    "license": "see upstream item/service terms",
+    "modified": 1727797111000,
+    "numViews": 34948,
+    "owner": "DominiqueP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/7iJyYTjCtKsZS1LR/arcgis/rest/services/MA_2030_1Perc_v11/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

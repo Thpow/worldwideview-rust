@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/Bj1zEDlg8rTU341s/arcgis/rest/services/otc/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Average days per year with an off-the-charts heat index' from 'otc'. Average days per year with off-the-charts heat index for historical, and midcentury, late century for RCP4.5, RCP8.5, and Paris agreement scenarios for U.S. counties.",
+  "format": "declarative",
+  "id": "arcgis.52289565377e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "otc \u2014 Average days per year with an off-the-charts heat index",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "52289565377e404b964ea4e8dd031652",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=52289565377e404b964ea4e8dd031652",
+    "layerName": "Average days per year with an off-the-charts heat index",
+    "license": "see upstream item/service terms",
+    "modified": 1561485817000,
+    "numViews": 110454,
+    "owner": "jdeclet_barreto_ucsusa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/Bj1zEDlg8rTU341s/arcgis/rest/services/otc/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

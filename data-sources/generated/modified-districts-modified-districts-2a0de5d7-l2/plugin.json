@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/0Q7l03Ls62VG0fy4/arcgis/rest/services/Modified_Districts/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Modified Districts' from 'Modified Districts'. Modified Police Districts to reflect the changes to MP incorporating General Ridge Golf Course and Signal Hill Park. Modified 8/12/2019.",
+  "format": "declarative",
+  "id": "arcgis.2a0de5d76b72.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Modified Districts",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2a0de5d76b724b089e84e82605e68b75",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2a0de5d76b724b089e84e82605e68b75",
+    "layerName": "Modified Districts",
+    "license": "see upstream item/service terms",
+    "modified": 1752504748000,
+    "numViews": 162195,
+    "owner": "PrinceWilliamCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/0Q7l03Ls62VG0fy4/arcgis/rest/services/Modified_Districts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

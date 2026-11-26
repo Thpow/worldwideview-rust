@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/CoralHAPC/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CoralHAPC' from 'Coral Habitat Area of Particular Concern (HAPC) - Gulf of America (formerly Gulf of Mexico)'. A HAPC (Habitat Area of Particular Concern) provides an extremely important ecological function or are especially vulnerable to degradation. This map shows the current HAPC areas in the Gulf of America (formerly Gulf of Mexico) Region.",
+  "format": "declarative",
+  "id": "arcgis.02b0b72ae0a0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Coral Habitat Area of Particular Concern (HAPC) - Gulf of America (formerly Gulf of Mexico)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "02b0b72ae0a04076bbddd54446e879db",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=02b0b72ae0a04076bbddd54446e879db",
+    "layerName": "CoralHAPC",
+    "license": "see upstream item/service terms",
+    "modified": 1758149909000,
+    "numViews": 46497,
+    "owner": "nccos_msp_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/CoralHAPC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

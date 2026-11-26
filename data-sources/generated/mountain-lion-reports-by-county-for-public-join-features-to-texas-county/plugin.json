@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/Join_Features_to_Texas_County_Boundaries_One_Two_Many/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Join_Features_to_Texas_County_Boundaries_One_Two_Many' from 'Mountain Lion Reports by County For Public'. Mountain lion reports generalized to county level for public viewing.",
+  "format": "declarative",
+  "id": "arcgis.a742931cf159.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Mountain Lion Reports by County For Public \u2014 Join Features to Texas County Boundaries One Two",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a742931cf15947e2bdb327b9c2a19719",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a742931cf15947e2bdb327b9c2a19719",
+    "layerName": "Join_Features_to_Texas_County_Boundaries_One_Two_Many",
+    "license": "see upstream item/service terms",
+    "modified": 1705404901000,
+    "numViews": 101287,
+    "owner": "Jonah.Evans@tpwd.texas.gov_TPWD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/Join_Features_to_Texas_County_Boundaries_One_Two_Many/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

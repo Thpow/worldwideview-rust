@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/0DaVqrPt2eyXUS9g/arcgis/rest/services/Kauai_Tsunami_Evacuation_Zones/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tsunami_Evacuation_Zone' from 'Kauai Tsunami Evacuation Zones'. Tsunami and Extreme Tsunami Evacuation Zones for the island of Kauai",
+  "format": "declarative",
+  "id": "arcgis.ca42726e87f5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Kauai Tsunami Evacuation Zones \u2014 Tsunami Evacuation Zone",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ca42726e87f54798bdead8ddd0c83693",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ca42726e87f54798bdead8ddd0c83693",
+    "layerName": "Tsunami_Evacuation_Zone",
+    "license": "see upstream item/service terms",
+    "modified": 1695335206000,
+    "numViews": 45349,
+    "owner": "aimkamp@kauai.gov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/0DaVqrPt2eyXUS9g/arcgis/rest/services/Kauai_Tsunami_Evacuation_Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

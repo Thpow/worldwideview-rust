@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/7iJyYTjCtKsZS1LR/arcgis/rest/services/Worst_case_Hurricane_Surge_Inundation_Zones/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Worst-case Hurricane Surge Inundation Zones' from 'Worst Case Hurricane Surge Inundation Zones'. Worst-case Hurricane Surge Inundation areas for Category 1 through 4 hurricanes striking the coast of Massachusetts ** These data have been updated. A tiled service form MassGIS should be used: https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/SLOSH_2022/MapServer",
+  "format": "declarative",
+  "id": "arcgis.5bd2a4c107ee.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Worst Case Hurricane Surge Inundation Zones",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5bd2a4c107ee4fde802ad15463ced137",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5bd2a4c107ee4fde802ad15463ced137",
+    "layerName": "Worst-case Hurricane Surge Inundation Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1712941322000,
+    "numViews": 143697,
+    "owner": "MassEOEEA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/7iJyYTjCtKsZS1LR/arcgis/rest/services/Worst_case_Hurricane_Surge_Inundation_Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

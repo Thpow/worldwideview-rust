@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/r9yUQy2Mlp8XERvO/arcgis/rest/services/GRNMS_Shapefiles_ASoss2020_gdb/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Research Area Boundary Corners' from 'Grays Reef National Marine Sanctuary'. Includes boundaries of marine sanctuary, research areas within the sanctuary, and bottom types. Data provided by Grays Reef National Marine Sanctuary office",
+  "format": "declarative",
+  "id": "arcgis.15c0e869ae0b.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Grays Reef National Marine Sanctuary \u2014 Research Area Boundary Corners",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "15c0e869ae0b4e9a969d664ddbac35dc",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=15c0e869ae0b4e9a969d664ddbac35dc",
+    "layerName": "Research Area Boundary Corners",
+    "license": "see upstream item/service terms",
+    "modified": 1647288301000,
+    "numViews": 130872,
+    "owner": "cpbrin2000lbs",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/r9yUQy2Mlp8XERvO/arcgis/rest/services/GRNMS_Shapefiles_ASoss2020_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

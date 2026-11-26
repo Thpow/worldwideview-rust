@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/XqaKEQIgV03geG0E/arcgis/rest/services/Names_of_affected_prefectures__epicenter_and_Fukushima_Daichii_Nucleanr_Power_Plant/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Names of affected prefectures, epicenter and Fukushima Daichii Nucleanr Power Plant' from 'Names of prefectures affected by the 2011 Tohoku Earthquake and Tsunami (layer includes location of epicenter and Fukushima Daichii Nuclear Power Plant)'. Data taken from Google Maps and modified for visualization. Attribute table contains latitude and longitude data of prefectures, epicenter and Fukushima Daichii Nuclear Power Plant as captured by Google Maps.",
+  "format": "declarative",
+  "id": "arcgis.2428be27272e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Names of prefectures affected by the 2011 Tohoku Earthquake and Tsunami (layer includes",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2428be27272e41c48544844df64d766c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2428be27272e41c48544844df64d766c",
+    "layerName": "Names of affected prefectures, epicenter and Fukushima Daichii Nucleanr Power Plant",
+    "license": "see upstream item/service terms",
+    "modified": 1568606308000,
+    "numViews": 26156,
+    "owner": "GY_admin7",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/XqaKEQIgV03geG0E/arcgis/rest/services/Names_of_affected_prefectures__epicenter_and_Fukushima_Daichii_Nucleanr_Power_Plant/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/les_etablissements_hospitaliers_franciliens/exports/json?limit=5000"
+  },
+  "description": " Liste et g\u00e9olocalisation des \u00e9tablissements hospitaliers d'\u00cele-de-France (source FINESS) : centres hospitaliers r\u00e9gionaux (C.H.R.), centres hospitaliers (C.H.), centres hospitaliers sp\u00e9cialis\u00e9s lutte maladies mentales, centres de lutte contre le cancer, h\u00f4pitaux locaux, \u00e9tablissements de soins de suite et de r\u00e9adaptation, \u00e9tablissements de soins de longue dur\u00e9e, \u00e9tablissements de soins de courte dur\u00e9e, autres \u00e9tablissements de lutte contre les maladies mentales, \u00e9tablissements d'enfants \u00e0 caract\u00e8re sanitaire, \u00e9tablissements de lutte contre l'alcoolisme. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_administrative_1",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse_administrative_1": "adresse_administrative_1",
+      "adresse_administrative_2": "adresse_administrative_2",
+      "cpt_num": "cpt_num",
+      "finess_ej": "finess_ej",
+      "finess_et": "finess_et",
+      "num_voie": "num_voie",
+      "raison_sociale": "raison_sociale",
+      "raison_sociale_entite_juridique": "raison_sociale_entite_juridique"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lesetablissementshospitaliersfrancil.176979aa",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Les \u00e9tablissements hospitaliers franciliens",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "les_etablissements_hospitaliers_franciliens",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/les_etablissements_hospitaliers_franciliens/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

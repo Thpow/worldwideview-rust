@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/maisons-des-illustres-en-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Cr\u00e9\u00e9 en 2011, le label \u00ab Maisons des Illustres \u00bb signale des lieux dont la vocation est de conserver et transmettre la m\u00e9moire de femmes et d'hommes qui se sont illustr\u00e9s dans l'histoire politique, sociale et culturelle de la France. Le label est attribu\u00e9 par le minist\u00e8re de la Culture pour une dur\u00e9e de 5 ans renouvelable. Des mises \u00e0 jour participatives s'effectuent en ligne sur le site : https://basedeslieux.culture.gouv.fr Les informations soumises sont v\u00e9rifi\u00e9es par des mod\u00e9rateurs en administration centrale et en direction r\u00e9gionale des affaires culturelles. NB : le mod\u00e8le de donn\u00e9es a \u00e9volu\u00e9 depuis le 2 f\u00e9vrier 2023. Le code identifiant de la Maison anciennement nomm\u00e9 \"code id\" est renomm\u00e9 \"identifiant origine\". ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees_geo_mdi.lat",
+    "longitude": "coordonnees_geo_mdi.lon",
+    "properties": {
+      "adresse_complete": "adresse_complete",
+      "adresse_entree_public": "adresse_entree_public",
+      "code_commune": "code_commune",
+      "code_postal": "code_postal",
+      "complement_adresse": "complement_adresse",
+      "id": "id",
+      "nom": "nom",
+      "numero_et_libelle_voie": "numero_et_libelle_voie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.maisonsdesillustreseniledefrance.87d536a1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Maisons des Illustres en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "maisons-des-illustres-en-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geo_mdi",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/maisons-des-illustres-en-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

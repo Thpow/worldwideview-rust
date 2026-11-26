@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/les-installations-sportives-dile-de-france/exports/json?limit=5000"
+  },
+  "description": "[Situation 2016] Couche pr\u00e9sentant de fa\u00e7on exhaustive les installations sportives d'\u00cele-de-France. Une installation contient un ou plusieurs \u00e9quipements sportifs. Vous trouverez par installation, le nombre d'\u00e9quipements en son sein, le type de propri\u00e9taire ainsi que le nombre de familles d'\u00e9quipements. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ins_nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "eqt_nb": "eqt_nb",
+      "ins_com": "ins_com",
+      "ins_id": "ins_id",
+      "ins_insee": "ins_insee",
+      "ins_interc": "ins_interc",
+      "ins_nom": "ins_nom",
+      "ins_partic": "ins_partic",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lesinstallationssportivesdiledefranc.565e49ec",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Installations sportives d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "les-installations-sportives-dile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/les-installations-sportives-dile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

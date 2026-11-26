@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/voyages_scolaires_partenariat_memorial_shoah/exports/json?limit=5000"
+  },
+  "description": " Liste des lyc\u00e9es et CFA franciliens ayant pris part \u00e0 la visite du camp d'Auschwitz-Birkenau, dans le cadre du partenariat entre le M\u00e9morial de la Shoah et la R\u00e9gion \u00cele-de-France. Cette visite est propos\u00e9e chaque ann\u00e9e pour 24 lyc\u00e9es (depuis 2000) et 5 CFA (depuis 2010) et est limit\u00e9e \u00e0 vingt personnes par \u00e9tablissements (18 jeunes et 2 accompagnateurs-rices). Depuis juillet 2000, la R\u00e9gion \u00cele-de-France entretient un partenariat avec le M\u00e9morial de la Shoah pour la mise en oeuvre d'actions de sensibilisation sur l'histoire de la Shoah. Les actions constitutives de ce partenariat sont les suivantes : Voyages de formation sur l'histoire de la Shoah propos\u00e9s aux membres des \u00e9quipes \u00e9ducatives et aux documentalistes des \u00e9tablissements volontaires Accueil des jeunes au centre d'information e",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "2000": "2000",
+      "adresse": "adresse",
+      "cfa_ou_lycee": "cfa_ou_lycee",
+      "code_postal": "code_postal",
+      "departement": "departement",
+      "etablissement": "etablissement",
+      "public_prive": "public_prive",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.voyagesscolairespartenariatmemorials.ffc339ca",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Partenariat R\u00e9gion - M\u00e9morial de la Shoah de 2000 \u00e0 2015",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "voyages_scolaires_partenariat_memorial_shoah",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/voyages_scolaires_partenariat_memorial_shoah/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

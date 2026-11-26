@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/les-fabriques-de-culture-soutenues-en-2014/exports/json?limit=5000"
+  },
+  "description": " Adopt\u00e9 en 2012, le dispositif de soutien aux Fabriques de Culture a pour objectif de soutenir les espaces de travail ind\u00e9pendants d\u00e9di\u00e9s principalement \u00e0 la cr\u00e9ation artistique et culturelle, \u00e0 l\u2019exp\u00e9rimentation et \u00e0 la recherche. Ces lieux appel\u00e9s Fabriques de Culture soutiennent l\u2019\u00e9mergence culturelle. Ils ont la capacit\u00e9 de susciter et organiser des modalit\u00e9s renouvel\u00e9es de rencontre avec le public (amateur ou professionnel) et de transmission des savoirs et ainsi, inscrivent leur action en relation avec leur environnement. Depuis la cr\u00e9ation du dispositif, les appels \u00e0 projet de 2012, 2013 puis de 2014 ont permis \u00e0 41 structures de b\u00e9n\u00e9ficier de l\u2019aide de la R\u00e9gion. Pour en savoir plus sur ce dispositif : voir la description compl\u00e8te du dispositif (nouvelle fen\u00eatre) . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_la_fabrique",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "departement": "departement",
+      "nom_de_la_fabrique": "nom_de_la_fabrique",
+      "theme": "theme",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lesfabriquesdeculturesoutenuesen2014.764a3b2d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Les Fabriques de Culture soutenues en 2014",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "les-fabriques-de-culture-soutenues-en-2014",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/les-fabriques-de-culture-soutenues-en-2014/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

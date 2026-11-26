@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/arbres-dalignement-sur-la-voirie-departementale-des-hauts-de-seine/exports/json?limit=5000"
+  },
+  "description": " Localisation des arbres d'alignement sur la voirie d\u00e9partementale Ce jeu de donn\u00e9es localise les arbres d'alignement pris en charge par les services du D\u00e9partement. Ce document permet de les identifier et de suivre leur \u00e9tat phytosanitaire. Observations particuli\u00e8res L'\u00e9tat phytosanitaire correspond \u00e0 celui pr\u00e9valant \u00e0 la date qui figure dans le jeu de donn\u00e9es. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_emplacement": "code_emplacement",
+      "code_insee": "code_insee",
+      "genre": "genre",
+      "id_emplacement": "id_emplacement",
+      "nom_commune": "nom_commune",
+      "nom_voie": "nom_voie",
+      "num_rd": "num_rd",
+      "position_voie": "position_voie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.arbresdalignementsurlavoiriedepartem.f9d7bd2f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Arbres d'alignement sur la voirie d\u00e9partementale - Hauts-de-Seine",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "arbres-dalignement-sur-la-voirie-departementale-des-hauts-de-seine",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/arbres-dalignement-sur-la-voirie-departementale-des-hauts-de-seine/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

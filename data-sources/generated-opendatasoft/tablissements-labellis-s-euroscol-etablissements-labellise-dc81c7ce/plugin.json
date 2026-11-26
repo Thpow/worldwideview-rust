@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/etablissements-labellises-euroscol/exports/json?limit=5000"
+  },
+  "description": " Cet actif a \u00e9t\u00e9 li\u00e9 \u00e0 l'actif suivant : \u00c9tablissements labellis\u00e9s Euroscol - Visualization Le label \u00ab Euroscol \u00bb vise \u00e0 reconna\u00eetre la mobilisation des \u00e9coles et des \u00e9tablissements scolaires publics ou priv\u00e9s sous contrat s'inscrivant dans une dynamique europ\u00e9enne, par le portage et la participation \u00e0 des projets et par la construction de parcours europ\u00e9ens dans la perspective de la cr\u00e9ation d'un Espace europ\u00e9en de l'\u00e9ducation. Plus d'informations sur https://eduscol.education.fr/1098/euroscol-le-label-des-ecoles-et-des-etablissements-scolaires ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_etablissement",
+    "latitude": "position.lat",
+    "longitude": "position.lon",
+    "properties": {
+      "academie": "academie",
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "niveau_etablissement": "niveau_etablissement",
+      "niveau_etablissement_simplifie": "niveau_etablissement_simplifie",
+      "nom_etablissement": "nom_etablissement",
+      "rne": "rne",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.etablissementslabelliseseuroscol.dc81c7ce",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9tablissements labellis\u00e9s Euroscol",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "etablissements-labellises-euroscol",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/etablissements-labellises-euroscol/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

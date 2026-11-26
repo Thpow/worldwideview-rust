@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/ilots-morphologiques-urbains-dile-de-france0/exports/json?limit=5000"
+  },
+  "description": "[Situation 2012] La couche IMU caract\u00e9rise tant les \u00eelots urbains (\u00ab p\u00e2t\u00e9s de maisons \u00bb) que les \u00eelots d\u2019espaces ouverts sans b\u00e2ti, pour toute l\u2019\u00cele-de-France. Chaque entit\u00e9 g\u00e9ographique IMU se compose d\u2019une ou plusieurs parcelles d\u00e9limit\u00e9es par les emprises de voies routi\u00e8res circul\u00e9es, d\u2019infrastructures ferroviaires ou de cours d\u2019eau. Les caract\u00e9ristiques typo-morphologiques de chaque IMU ont ensuite \u00e9t\u00e9 calcul\u00e9es par croisement g\u00e9ographique \u00e0 partir des bases de donn\u00e9es num\u00e9riques urbaines de r\u00e9f\u00e9rence (plus d\u2019une quarantaine). Consulter la m\u00e9tadonn\u00e9e Information compl\u00e9mentaire ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "age_bati_m",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "ces": "ces",
+      "code_imu": "code_imu",
+      "constr_max": "constr_max",
+      "constr_min": "constr_min",
+      "haut_max": "haut_max",
+      "haut_min": "haut_min",
+      "nb_hab_imu": "nb_hab_imu",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ilotsmorphologiquesurbainsdiledefran.8ffea1d6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00celots morphologiques urbains d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ilots-morphologiques-urbains-dile-de-france0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/ilots-morphologiques-urbains-dile-de-france0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/velo_amenag_projets_iledefrance_wgs84/exports/json?limit=5000"
+  },
+  "description": " Projets d'am\u00e9nagements cyclables subventionn\u00e9s par la R\u00e9gion \u00cele-de-France depuis octobre 2011. Par rapport \u00e0 la pr\u00e9c\u00e9dente publication, le jeu de donn\u00e9es a \u00e9t\u00e9 enrichi des attributs suivants : TYPO_CALC : typologie pr\u00e9cise des am\u00e9nagements REALISE : indique si l'am\u00e9nagement est r\u00e9alis\u00e9 ou en projet ANNEE_CP : ann\u00e9e du vote en commission permanente L'attribut DOUBLSENS est renomm\u00e9 CONTRESENS (sens de circulation de l'am\u00e9nagement en contre-sens de la circulation automobile). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "departement": "departement",
+      "direction": "direction",
+      "id": "id",
+      "lateral": "lateral",
+      "moa": "moa",
+      "nom": "nom",
+      "objectid": "objectid",
+      "typologie": "typologie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.veloamenagprojetsiledefrancewgs84.3a75a42a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Projets d'am\u00e9nagements cyclables subventionn\u00e9s par la R\u00e9gion \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "velo_amenag_projets_iledefrance_wgs84",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/velo_amenag_projets_iledefrance_wgs84/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

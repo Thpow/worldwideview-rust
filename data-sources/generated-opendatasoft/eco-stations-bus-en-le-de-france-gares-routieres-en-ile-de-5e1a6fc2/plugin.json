@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/gares-routieres-en-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Couche g\u00e9ographique d\u00e9crivant les \u00e9co-stations bus d'\u00cele-de-France. D\u00e9finition Une station bus (anciennement gare routi\u00e8re) est un am\u00e9nagement polarisant la prise en charge ou la d\u00e9pose des voyageurs de services r\u00e9guliers de transport public routier. Cet am\u00e9nagement int\u00e8gre les installations annexes n\u00e9cessaires \u00e0 l'accueil des passagers et aux services \u00e0 destination des entreprises de transport public de personnes. Pour en savoir plus sur les stations bus : Livre_GuideEcoStationBus.indb G\u00e9n\u00e9alogie Saisie sur fond orthophotographique, \u00e0 partir des plans issus du SDGR (Sch\u00e9ma Directeur des Gares Routi\u00e8res - \u00cele-de-France Mobilit\u00e9s). Qualit\u00e9 Un polygone d\u00e9crit les contours d'une station bus. Historique des modifications 2026 Mise \u00e0 jour des contours des stations bus, reprise des contours. Su",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gr_nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "acces_pmr": "acces_pmr",
+      "comm_nom": "comm_nom",
+      "dpt_id": "dpt_id",
+      "gare_nom": "gare_nom",
+      "gr_id": "gr_id",
+      "gr_nom": "gr_nom",
+      "insee_txt": "insee_txt",
+      "zda_id": "zda_id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.garesroutiereseniledefrance.5e1a6fc2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Eco-stations Bus en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "gares-routieres-en-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/gares-routieres-en-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

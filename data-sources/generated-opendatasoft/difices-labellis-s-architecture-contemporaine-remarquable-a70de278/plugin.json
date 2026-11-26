@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/edifices-labellises-architecture-contemporaine-remarquable-acr/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense les \u00e9difices, ensembles et ouvrages d'art situ\u00e9s en \u00cele-de-France qui portent le label \u00ab Architecture contemporaine remarquable \u00bb (ACR). Ce label, cr\u00e9\u00e9 par la loi du 7 juillet 2016 relative \u00e0 la libert\u00e9 de la cr\u00e9ation, \u00e0 l'architecture et au patrimoine, a succ\u00e9d\u00e9 au label \u00ab Patrimoine du XXe si\u00e8cle \u00bb instaur\u00e9 en 1999. Il distingue des r\u00e9alisations architecturales et urbaines de moins de cent ans qui pr\u00e9sentent un int\u00e9r\u00eat architectural ou technique, et qui ne sont pas prot\u00e9g\u00e9es au titre des monuments historiques. Il est attribu\u00e9 par le pr\u00e9fet de r\u00e9gion, apr\u00e8s avis de la commission r\u00e9gionale du patrimoine et de l'architecture. Chaque notice pr\u00e9cise notamment la localisation de l'\u00e9difice, sa d\u00e9nomination, sa datation, ses auteurs, l'ann\u00e9e de labellisation et, lorsqu",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ancien_nom_commune",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "ancien_nom_commune": "ancien_nom_commune",
+      "ancienne_reference_de_la_notice_renv": "ancienne_reference_de_la_notice_renv",
+      "cadre_de_l_etude": "cadre_de_l_etude",
+      "commune": "commune",
+      "commune_forme_editoriale": "commune_forme_editoriale",
+      "departement_en_lettres": "departement_en_lettres",
+      "numero_departement": "numero_departement",
+      "reference_de_la_notice": "reference_de_la_notice"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.edificeslabellisesarchitecturecontem.a70de278",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9difices labellis\u00e9s \u00ab Architecture contemporaine remarquable \u00bb (ACR) en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "edifices-labellises-architecture-contemporaine-remarquable-acr",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/edifices-labellises-architecture-contemporaine-remarquable-acr/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

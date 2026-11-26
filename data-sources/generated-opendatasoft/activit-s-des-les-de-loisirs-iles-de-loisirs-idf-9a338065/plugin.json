@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/iles_de_loisirs_idf/exports/json?limit=5000"
+  },
+  "description": " Ensemble des activit\u00e9s propos\u00e9es sur les \u00eeles de loisirs de la R\u00e9gion \u00cele-de-France (anciennement \"bases de loisirs\"). Pour en savoir plus, rendez-vous sur le site internet des \u00eeles de loisirs : http://www.ilesdeloisirs.iledefrance.fr/ N.B. : les activit\u00e9s g\u00e9n\u00e9riques sont localis\u00e9es \u00e0 l'\u00eele de loisir et non au lieu de l'activit\u00e9. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ile_de_loisir",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "departement": "departement",
+      "ile_de_loisir": "ile_de_loisir",
+      "lien_activite": "lien_activite",
+      "titre": "titre"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ilesdeloisirsidf.9a338065",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Activit\u00e9s des \u00eeles de loisirs",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "iles_de_loisirs_idf",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/iles_de_loisirs_idf/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,4 +1,4 @@
-# US Electric Power Transmission Lines — Electric Power Transmission Lines A (emily granstaff@fws.gov fws)
+# US Electric Power Transmission Lines — Electric Power Transmission Lines A (emily
 
 WorldWideView Rust data-source package for `arcgis.a1dd8f589ab4.l0`.
 

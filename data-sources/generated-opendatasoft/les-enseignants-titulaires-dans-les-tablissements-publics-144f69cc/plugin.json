@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/les-enseignants-titulaires-dans-les-etablissements-publics-de-l-enseignement-sup/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es pr\u00e9sente les effectifs d' enseignants-chercheurs et d\u2019 enseignants titulaires en activit\u00e9, affect\u00e9s dans les \u00e9tablissements publics sous tutelle du minist\u00e8re en charge de l\u2019Enseignement sup\u00e9rieur et de la Recherche de 2010-2011 \u00e0 2021-2022. Les donn\u00e9es sont tir\u00e9es du syst\u00e8me d'information relatif \u00e0 la gestion de carri\u00e8re des enseignants-chercheurs et des enseignants affect\u00e9s dans les \u00e9tablissements d\u2019enseignement sup\u00e9rieur (RH-SUPINFO). Afin de r\u00e9pondre \u00e0 des besoins nouveaux et dans un souci de mise en coh\u00e9rence et d'harmonisation, la structure de ce jeu de donn\u00e9es a \u00e9t\u00e9 modifi\u00e9e en septembre 2021. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "rentree",
+    "latitude": "etablissement_coordonnees.lat",
+    "longitude": "etablissement_coordonnees.lon",
+    "properties": {
+      "categorie_assimilation": "categorie_assimilation",
+      "etablissement_lib": "etablissement_lib",
+      "etablissement_type": "etablissement_type",
+      "grande_discipline": "grande_discipline",
+      "groupe_cnu": "groupe_cnu",
+      "rentree": "rentree",
+      "section_cnu": "section_cnu",
+      "sexe": "sexe"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lesenseignantstitulairesdanslesetabl.144f69cc",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Les enseignants titulaires dans les \u00e9tablissements publics de l'enseignement sup\u00e9rieur",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "les-enseignants-titulaires-dans-les-etablissements-publics-de-l-enseignement-sup",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "etablissement_coordonnees",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/les-enseignants-titulaires-dans-les-etablissements-publics-de-l-enseignement-sup/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

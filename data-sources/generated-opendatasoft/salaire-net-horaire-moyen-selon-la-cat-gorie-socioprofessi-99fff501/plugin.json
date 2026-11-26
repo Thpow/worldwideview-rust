@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/salaire-net-horaire-moyen-selon-la-categorie-socioprofessionnelle-le-sexe-et-lag/exports/json?limit=5000"
+  },
+  "description": " Ce fichier fournit des donn\u00e9es sur les salaires nets horaires. Les indicateurs sont ventil\u00e9s par commune selon le sexe, l'\u00e2ge, la cat\u00e9gorie socioprofessionnelle. Les statistiques sont \u00e9tablies \u00e0 partir des informations recueillies sur les entreprises du secteur priv\u00e9 et les entreprises publiques localis\u00e9es en France. Les statistiques sur les cat\u00e9gories socioprofessionnelles portent sur le poste principal occup\u00e9 par le salari\u00e9 dans l'ann\u00e9e, hors agriculture et cat\u00e9gorie socioprofessionnelle non d\u00e9finie. Les personnes dont l'\u00e2ge n'est pas renseign\u00e9 et les mineurs sont \u00e9galement exclus du champ statistique. Les donn\u00e9es issues des D\u00e9clarations Annuelles de Donn\u00e9es Sociales (DADS) sont soumises au secret statistique. Aucune statistique n'est diffus\u00e9e pour les zones de moins de 2.000 habitants.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_dept",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codgeo": "codgeo",
+      "libgeo": "libgeo",
+      "snhm14": "snhm14",
+      "snhmc14": "snhmc14",
+      "snhme14": "snhme14",
+      "snhmf14": "snhmf14",
+      "snhmo14": "snhmo14",
+      "snhmp14": "snhmp14"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.salairenethorairemoyenselonlacategor.99fff501",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Salaire net horaire moyen selon la cat\u00e9gorie socioprofessionnelle, le sexe et l'\u00e2ge en 2014",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "salaire-net-horaire-moyen-selon-la-categorie-socioprofessionnelle-le-sexe-et-lag",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/salaire-net-horaire-moyen-selon-la-categorie-socioprofessionnelle-le-sexe-et-lag/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

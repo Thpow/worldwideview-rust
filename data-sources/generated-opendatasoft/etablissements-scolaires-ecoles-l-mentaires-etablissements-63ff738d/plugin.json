@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/etablissements-scolaires-ecoles-elementaires/exports/json?limit=5000"
+  },
+  "description": " Localisation des \u00e9coles \u00e9l\u00e9mentaires de la Ville de Paris. Vous pouvez retrouver sur ce lien, le jeu de donn\u00e9es des Secteurs scolaire - Ecoles \u00e9l\u00e9mentaires . Plus d'information sur les \u00e9coles \u00e9l\u00e9mentaires : Paris.fr Acc\u00e8s \u00e0 la carte des secteurs scolaires de la Ville de Paris ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "annee_scol": "annee_scol",
+      "arr_insee": "arr_insee",
+      "arr_libelle": "arr_libelle",
+      "id_projet": "id_projet",
+      "libelle": "libelle",
+      "type_etabl": "type_etabl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.etablissementsscolairesecoleselement.63ff738d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Etablissements scolaires \u2013 Ecoles \u00e9l\u00e9mentaires",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "etablissements-scolaires-ecoles-elementaires",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/etablissements-scolaires-ecoles-elementaires/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

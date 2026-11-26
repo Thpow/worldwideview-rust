@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/bureaux_votes_2026/exports/json?limit=5000"
+  },
+  "description": " Sectionnement 2026 - Localisation des bureaux de vote Le sectionnement 2026, qui a fait l\u2019objet de l\u2019arr\u00eat\u00e9 pr\u00e9fectoral du 12 janvier 2026, comprend 903 bureaux de vote. Les bureaux de vote sont les lieux o\u00f9 les personnes inscrites sur les listes \u00e9lectorales se d\u00e9placent pour voter. La loi du 11 ao\u00fbt 2025 visant \u00e0 r\u00e9former le mode d'\u00e9lection des membres du conseil de Paris et des conseils municipaux de Lyon et de Marseille a conduit \u00e0 la modification de plusieurs adresses de bureaux de vote. Les bureaux de vote sont le plus souvent localis\u00e9s dans les mairies d\u2019arrondissement, les \u00e9tablissements scolaires et les gymnases. La localisation des bureaux de vote est issue de SIEL (Syst\u00e8me d\u2019Information des ELections). Le bureau de vote est g\u00e9n\u00e9ralement situ\u00e9 dans le secteur du bureau de vote as",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "cp": "cp",
+      "id_bv": "id_bv",
+      "lib": "lib",
+      "num_bv": "num_bv",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bureauxvotes2026.b470f474",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Bureaux de vote 2026",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bureaux_votes_2026",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/bureaux_votes_2026/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

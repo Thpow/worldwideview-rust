@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/donnees-communales-sur-la-population-dile-de-france/exports/json?limit=5000"
+  },
+  "description": " Population communale de 1962 \u00e0 2017. (On y trouve \u00e9galement l'ann\u00e9e 1946). L'INSEE pr\u00e9conise d'utiliser jusqu'\u00e0 1990 la population sans double compte, en 1999 la population exhaustive, entre 2006 et 2010 la population municipale. On peut comparer 1990 \u00e0 1999 et 2010. On peut \u00e9galement comparer 1990 \u00e0 1999 et 2007 mais on ne peut pas comparer 2006 \u00e0 2010. Ce n'est qu'\u00e0 partir de 2011 que les donn\u00e9es sont comparables \u00e0 2006, en effet avec la nouvelle m\u00e9thode de recensement, il faudra attendre 5 ann\u00e9es pour que deux collectes soient comparables. Ces statistiques sont faites sur la bases des communes au 01 Janvier 2018(ann\u00e9e de r\u00e9f\u00e9rence de l'INSEE pour le RGP 2017) Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "insee": "insee",
+      "pop1946": "pop1946",
+      "popexh1999": "popexh1999",
+      "psdc1962": "psdc1962",
+      "psdc1968": "psdc1968",
+      "psdc1975": "psdc1975",
+      "psdc1982": "psdc1982",
+      "psdc1990": "psdc1990"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.donneescommunalessurlapopulationdile.19ec7897",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Donn\u00e9es communales sur la population d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "donnees-communales-sur-la-population-dile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/donnees-communales-sur-la-population-dile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

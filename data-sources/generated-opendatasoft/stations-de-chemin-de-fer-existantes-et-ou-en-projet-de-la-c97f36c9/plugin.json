@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/stations-de-chemin-de-fer-existantes-etou-en-projet-cdgt2013/exports/json?limit=5000"
+  },
+  "description": " [Situation 2013] Couche de points recensant l'ensemble des points d'arr\u00eats existants et en projet, retenus pour le Sdrif 2013 : gares ferr\u00e9es, gares du Grand Paris, stations de m\u00e9tros hors Paris. Cette couche est \u00e0 utiliser avec les couches de r\u00e9seaux existants et en projets. Cette donn\u00e9e a notamment pour but de r\u00e9pondre \u00e0 l'objectif de produire une information d'un niveau de pr\u00e9cision adapt\u00e9 \u00e0 une carte au 1/150000 qui doit \u00e9galement respecter le niveau de subsidiarit\u00e9 du document R\u00e9gional qu'est le Sdrif (se r\u00e9f\u00e9rer au fascicule Orientations r\u00e8glementaires et carte de destination g\u00e9n\u00e9rale des diff\u00e9rentes parties du territoire 27 d\u00e9cembre 2013). Des diff\u00e9rences peuvent appara\u00eetre entre ces donn\u00e9es et la carte officielle du Sdrif approuv\u00e9 par d\u00e9cret le 27 d\u00e9cembre 2013. Consulter la m\u00e9tad",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "exist_proj": "exist_proj",
+      "nom": "nom",
+      "objectid": "objectid",
+      "objectid_1": "objectid_1",
+      "tgv_1": "tgv_1"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationsdechemindeferexistantesetoue.c97f36c9",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Stations de chemin de fer existantes et/ou en projet de la r\u00e9gion \u00cele-de-France localis\u00e9es sur",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stations-de-chemin-de-fer-existantes-etou-en-projet-cdgt2013",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/stations-de-chemin-de-fer-existantes-etou-en-projet-cdgt2013/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

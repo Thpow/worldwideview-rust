@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/decoupage-en-118-secteurs-en-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " [Situation 2011] D\u00e9coupage de la R\u00e9gion \u00cele-de-France en 118 secteurs d'\u00e9tude. Ce d\u00e9coupage correspond en grande partie \u00e0 des limites de SCOT et/ ou d'intercommunalit\u00e9. Lorsque les communes n'\u00e9taient pas couvertes par l'une ou l'autre de ces structures le regroupement de communes s'est fait \u00e0 dire d'expert en consultant les correspondants d\u00e9partementaux. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "nom": "nom",
+      "objectid": "objectid",
+      "secteurs": "secteurs",
+      "st_areasha": "st_areasha",
+      "st_lengths": "st_lengths"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.decoupageen118secteurseniledefrance.03a1e9fa",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9coupage de la r\u00e9gion en secteurs d'\u00e9tude",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "decoupage-en-118-secteurs-en-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/decoupage-en-118-secteurs-en-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

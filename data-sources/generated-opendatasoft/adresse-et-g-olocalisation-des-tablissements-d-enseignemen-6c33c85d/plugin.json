@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/les_etablissements_d_enseignement_des_1er_et_2d_degres_en_idf/exports/json?limit=5000"
+  },
+  "description": " Liste g\u00e9olocalis\u00e9e des \u00e9tablissements d'enseignement des premier et second degr\u00e9s (tous minist\u00e8res de tutelle, secteurs public et priv\u00e9) situ\u00e9s en France et dans les collectivit\u00e9s d'outre-mer. Les \u00e9tablissements concern\u00e9s sont d\u00e9termin\u00e9s selon leur code nature dans la nomenclature de l'\u00e9ducation nationale. Les codes entre 100 et 199 (premier degr\u00e9) et entre 300 et 399 (second degr\u00e9) sont retenus. Les donn\u00e9es sont issues de RAMSESE (r\u00e9pertoire acad\u00e9mique et minist\u00e9riel sur les \u00e9tablissements du syst\u00e8me \u00e9ducatif). Le r\u00e9f\u00e9rentiel national des b\u00e2timents a \u00e9t\u00e9 ajout\u00e9 \u00e0 ce jeu de donn\u00e9es am\u00e9liorant l'information sur l'\u00e9tablissement. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "denomination_principale",
+    "latitude": "position.lat",
+    "longitude": "position.lon",
+    "properties": {
+      "adresse_uai": "adresse_uai",
+      "appellation_officielle": "appellation_officielle",
+      "boite_postale_uai": "boite_postale_uai",
+      "denomination_principale": "denomination_principale",
+      "lieu_dit_uai": "lieu_dit_uai",
+      "numero_uai": "numero_uai",
+      "patronyme_uai": "patronyme_uai",
+      "secteur_public_prive_libe": "secteur_public_prive_libe"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lesetablissementsdenseignementdes1er.6c33c85d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Adresse et g\u00e9olocalisation des \u00e9tablissements d'enseignement des premier et second degr\u00e9s",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "les_etablissements_d_enseignement_des_1er_et_2d_degres_en_idf",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/les_etablissements_d_enseignement_des_1er_et_2d_degres_en_idf/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

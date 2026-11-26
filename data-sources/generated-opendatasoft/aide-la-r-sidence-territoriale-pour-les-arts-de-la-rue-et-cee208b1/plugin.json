@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/aide-residence-territoriale-arts-de-la-rue-arts-du-cirque-2013/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es concerne les aides accord\u00e9es en 2013 et 2014 dans le cadre de l'aide \u00e0 la r\u00e9sidence territoriale pour les arts de la rue et les arts du cirque. La r\u00e9sidence est entendue comme l\u2019association d\u2019un artiste ou d\u2019une \u00e9quipe artistique et d\u2019une collectivit\u00e9 locale ou structure d\u2019accueil autour d\u2019un projet de r\u00e9sidence arts de la rue ou de la piste dans l\u2019espace public. Il s\u2019agit de favoriser la pr\u00e9sence durable d\u2019artistes sur un territoire pour une dur\u00e9e qui d\u00e9passe celle de la simple pr\u00e9sentation d\u2019une \u0153uvre ou d\u2019un spectacle. Cette pr\u00e9sence s\u2019inscrit dans une strat\u00e9gie de d\u00e9veloppement local et repose sur une triple mission : la cr\u00e9ation ou pr\u00e9sentation d\u2019\u00e9tapes de travail ou maquettes, la diffusion large et diversifi\u00e9e de la production et des actions de sensibilisation et d",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_administrative_du_tiers_beneficiaire",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "beneficiaire": "beneficiaire",
+      "commission": "commission",
+      "dossier": "dossier",
+      "exercice_de_la_premiere_decision": "exercice_de_la_premiere_decision",
+      "famille_de_procedure_du_dossier": "famille_de_procedure_du_dossier",
+      "localisation_projet": "localisation_projet",
+      "montant_vote": "montant_vote",
+      "type_de_tiers": "type_de_tiers"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.aideresidenceterritorialeartsdelarue.cee208b1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Aide \u00e0 la r\u00e9sidence territoriale pour les arts de la rue et les arts du cirque (2013 et 2014)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aide-residence-territoriale-arts-de-la-rue-arts-du-cirque-2013",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/aide-residence-territoriale-arts-de-la-rue-arts-du-cirque-2013/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/cueillettes-a-la-ferme-en-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Liste des fermes ou \u00e9tablissements franciliens o\u00f9 on peut r\u00e9colter soi-m\u00eame ses fruits, l\u00e9gumes et parfois ses fleurs. Sont indiqu\u00e9s : n\u00b0 de SIRET, nom de l'\u00e9tablissement ou de la ferme, adresse, code postal, commune, donn\u00e9es GPS (format WGS84), le site web, l'adresse email de contact, le t\u00e9l\u00e9phone, les jours et heures d'ouverture, l'ouverture et les conditions d'acc\u00e8s suite au d\u00e9confinement. Si des \u00e9tablissements ont \u00e9t\u00e9 oubli\u00e9s, nous vous remercions de nous les signaler en nous pr\u00e9cisant, si possible, l'adresse de leur site internet. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "gps.lat",
+    "longitude": "gps.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commune": "commune",
+      "cp": "cp",
+      "email": "email",
+      "nom": "nom",
+      "siret": "siret",
+      "tel": "tel",
+      "web": "web"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cueillettesalafermeeniledefrance.dfa3230f",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Cueillettes \u00e0 la ferme en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cueillettes-a-la-ferme-en-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "gps",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/cueillettes-a-la-ferme-en-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

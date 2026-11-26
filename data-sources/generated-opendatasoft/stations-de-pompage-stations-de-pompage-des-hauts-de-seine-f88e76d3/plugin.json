@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/stations-de-pompage-des-hauts-de-seine/exports/json?limit=5000"
+  },
+  "description": " Localisation des stations de pompage du r\u00e9seau d\u00e9partemental d'assainissement Ce jeu de donn\u00e9es localise les stations de pompage faisant partie des ouvrages du r\u00e9seau d\u00e9partemental d'assainissement dont le ma\u00eetre d'ouvrage est le D\u00e9partement. Lexique Type d'ouvrage STAT_CRU Station de pompage de d\u00e9fense contre les crues STAT_EP Station de pompage de rel\u00e8vement des eaux de voirie (passages inf\u00e9rieurs) STAT_EU Station de pompage de rel\u00e8vement des eaux us\u00e9es STAT_EUC Station de pompage de rel\u00e8vement des eaux us\u00e9es et de d\u00e9fense contre les crues VID_SIPHON Vidange de siphons Type de r\u00e9seau EP R\u00e9seau s\u00e9paratif eaux pluviales UN R\u00e9seau unitaire ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codinsee": "codinsee",
+      "nom": "nom",
+      "nommo": "nommo",
+      "numero": "numero",
+      "ouvtype": "ouvtype",
+      "reseau": "reseau"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationsdepompagedeshautsdeseine.f88e76d3",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "opendatasoft"
+  ],
+  "name": "Stations de pompage",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stations-de-pompage-des-hauts-de-seine",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/stations-de-pompage-des-hauts-de-seine/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

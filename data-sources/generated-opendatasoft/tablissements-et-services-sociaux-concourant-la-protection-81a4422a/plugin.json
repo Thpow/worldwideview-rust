@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/etablissements_et_services_sociaux_concourant_a_la_protection_de_l_enfance/exports/json?limit=5000"
+  },
+  "description": " Liste des \u00e9tablissements et services sociaux concourant \u00e0 la protection de l'enfance situ\u00e9s en \u00cele-de-France (source FINESS /15-05-2013), leurs coordonn\u00e9es, adresse et g\u00e9olocalisation : \u00e9tablissements de l'aide sociale \u00e0 l'enfance accueils m\u00e8re-enfant pouponni\u00e8res \u00e0 caract\u00e8re social foyers de l'enfance villages d'enfants village d'enfants maisons d'enfants \u00e0 caract\u00e8re social centres placement familial socio-\u00e9ducatif interm\u00e9diaires de placement social \u00e9tablissements et services du Minist\u00e8re de la Justice pour Mineurs foyers d'action \u00e9ducative (F.A.E.) services \u00e9ducatifs aupr\u00e8s des tribunaux (S.E.A.T.) centres d'action \u00e9ducative (C.A.E.) services concourant \u00e0 la protection de l'enfance clubs \u00e9quipe de pr\u00e9vention services action \u00e9ducative en milieu ouvert services d\u00e9l\u00e9gu\u00e9s aux prestations fa",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_administrative_1",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse_administrative_1": "adresse_administrative_1",
+      "adresse_administrative_2": "adresse_administrative_2",
+      "adresse_complete": "adresse_complete",
+      "complement_adresse": "complement_adresse",
+      "finess_ej": "finess_ej",
+      "finess_et": "finess_et",
+      "raison_sociale": "raison_sociale",
+      "raison_sociale_entite_juridique": "raison_sociale_entite_juridique"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.etablissementsetservicessociauxconco.81a4422a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9tablissements et services sociaux concourant \u00e0 la protection de l'enfance",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "etablissements_et_services_sociaux_concourant_a_la_protection_de_l_enfance",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/etablissements_et_services_sociaux_concourant_a_la_protection_de_l_enfance/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

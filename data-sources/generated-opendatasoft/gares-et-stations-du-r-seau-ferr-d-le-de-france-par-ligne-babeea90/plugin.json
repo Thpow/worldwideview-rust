@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/gares-et-stations-du-reseau-ferre-dile-de-france-par-ligne/exports/json?limit=5000"
+  },
+  "description": " Couche g\u00e9ographique d\u00e9crivant, par ligne, les gares de Train et de RER, les stations de m\u00e9tro, de tramways, de val et de funiculaire ouvertes aux voyageurs en \u00cele-de-France. G\u00e9n\u00e9alogie de la donn\u00e9e Donn\u00e9e communiqu\u00e9e par les transporteurs et recal\u00e9e sur la photo a\u00e9rienne lorsque la gare n'est pas souterraine. Qualit\u00e9 de la donn\u00e9e Il y a un objet (ponctuel) par station/gare, pour chacune des lignes qui la dessert (quel que soit le mode : fer, m\u00e9tro, tramway, val). Une station/gare est donc d\u00e9crite plusieurs fois, aux emplacements du point d\u2019arr\u00eat de chaque ligne. Par cons\u00e9quent, il peut y avoir superposition de points (deux lignes peuvent avoir le m\u00eame point d\u2019arr\u00eat). Derni\u00e8res modifications Octobre 2026 : Ajout du M\u00e9tro 18 de Massy - Palaiseau \u00e0 Christ de Saclay D\u00e9cembre 2025 : Ajout de l",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_gares",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "id_gare_g": "id_gare_g",
+      "id_gares": "id_gares",
+      "id_ref_zda": "id_ref_zda",
+      "id_ref_zdc": "id_ref_zdc",
+      "nom_gares": "nom_gares",
+      "nom_so_gar": "nom_so_gar",
+      "nom_su_gar": "nom_su_gar",
+      "nom_zdc": "nom_zdc"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.garesetstationsdureseauferrediledefr.babeea90",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Gares et stations du r\u00e9seau ferr\u00e9 d'\u00cele-de-France (par ligne)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "gares-et-stations-du-reseau-ferre-dile-de-france-par-ligne",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/gares-et-stations-du-reseau-ferre-dile-de-france-par-ligne/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

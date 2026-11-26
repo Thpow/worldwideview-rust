@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/base-comparateur-de-territoires/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es pr\u00e9sente une trentaine d\u2019indicateurs d\u00e9crivant la population, les logements, les revenus, l\u2019emploi et les \u00e9tablissements au niveau communal. Les indicateurs sont soumis au secret statistique pour garantir la confidentialit\u00e9 des donn\u00e9es. La plupart des indicateurs propos\u00e9s sont non sommables. Les taux de pauvret\u00e9 sont diffus\u00e9s sur les zones de plus de 1000 m\u00e9nages ou plus de 2000 personnes dans lesquelles au moins 200 personnes et au moins 11 m\u00e9nages sont pauvres, et au moins 200 personnes et au moins 11 m\u00e9nages ne sont pas pauvres. Ils sont diffus\u00e9s sur les sous-populations associ\u00e9es \u00e0 un crit\u00e8re socio-d\u00e9mographique (par exemple les moins de 30 ans) ayant un effectif minimum d'au moins 200 personnes et au moins 11 m\u00e9nages pauvres et d'au moins 200 personnes et au moins 1",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_officiel_commune_arrondissement_municipal",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "codgeo": "codgeo",
+      "dece1420": "dece1420",
+      "nais1420": "nais1420",
+      "nom_officiel_commune_arrondissement_municipal": "nom_officiel_commune_arrondissement_municipal",
+      "p14_pop": "p14_pop",
+      "p20_men": "p20_men",
+      "p20_pop": "p20_pop",
+      "superf": "superf"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.basecomparateurdeterritoires.7a675f9b",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Base comparateur de territoires",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "base-comparateur-de-territoires",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/base-comparateur-de-territoires/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/developpement_des_terrains_synthetiques_de_grands_jeux/exports/json?limit=5000"
+  },
+  "description": "L\u2019extraction concerne les subventions d\u2019investissement attribu\u00e9es dans le cadre du dispositif cadre de soutien au d\u00e9veloppement des terrains synth\u00e9tiques de grands jeux en Ile-de-France adopt\u00e9 par la d\u00e9lib\u00e9ration CR 04-11 du 10 f\u00e9vrier 2011. L\u2019extraction pr\u00e9sente les b\u00e9n\u00e9ficiaires subventionn\u00e9s, l\u2019objet d\u00e9taill\u00e9 du projet et sa localisation g\u00e9ographique ainsi que le montant de la subvention.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "exercice",
+    "latitude": "geometry_x_y.lat",
+    "longitude": "geometry_x_y.lon",
+    "properties": {
+      "beneficiaire": "beneficiaire",
+      "beneficiaire_code": "beneficiaire_code",
+      "dossier_code": "dossier_code",
+      "exercice": "exercice",
+      "localisation": "localisation",
+      "montant_vote": "montant_vote",
+      "objet_du_dossier": "objet_du_dossier"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.developpementdesterrainssynthetiques.a3ea6387",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9veloppement des terrains synth\u00e9tiques de grands jeux",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "developpement_des_terrains_synthetiques_de_grands_jeux",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geometry_x_y",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/developpement_des_terrains_synthetiques_de_grands_jeux/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

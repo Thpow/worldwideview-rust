@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/referentiel-parkings-saemes/exports/json?limit=5000"
+  },
+  "description": " Les caract\u00e9ristiques de l'ensemble des parkings exploit\u00e9s par Saemes sont indiqu\u00e9es. Notamment la localisation, les horaires, les services, les tarifs horaires (\u00e0 partir de 15 minutes) et les tarifs des abonnements. D'autres jeux de donn\u00e9es sont ou seront compl\u00e9mentaires sur l'accessibilit\u00e9, les bornes de recharges \u00e9lectriques et les places disponibles en temps r\u00e9el. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_parking",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "adresse_principale_d_acces_vehicules": "adresse_principale_d_acces_vehicules",
+      "code_abreviation": "code_abreviation",
+      "code_parking": "code_parking",
+      "code_postal": "code_postal",
+      "email": "email",
+      "nom_parking": "nom_parking",
+      "telephone": "telephone",
+      "type_de_parc": "type_de_parc"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.referentielparkingssaemes.5e7d6394",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9f\u00e9rentiel parkings Saemes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "referentiel-parkings-saemes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/referentiel-parkings-saemes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

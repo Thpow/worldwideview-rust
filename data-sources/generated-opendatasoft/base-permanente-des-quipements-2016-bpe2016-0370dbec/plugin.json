@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/bpe2016/exports/json?limit=5000"
+  },
+  "description": " La base permanente des \u00e9quipements (BPE) est r\u00e9alis\u00e9e par l'Insee annuellement, avec comme date de r\u00e9f\u00e9rence le 1er janvier, depuis 2007. \u00c9labor\u00e9e \u00e0 partir de diff\u00e9rentes sources administratives actualis\u00e9es chaque ann\u00e9e, cette base r\u00e9pertorie un large \u00e9ventail d'\u00e9quipements et de services rendus \u00e0 la population. La BPE couvre les domaines des services, marchands ou non, des commerces, de la sant\u00e9 et de l'action sociale, de l'enseignement, du tourisme, du sport et des loisirs. La localisation fine des \u00e9quipements et de la population, au niveau de la commune et des \u00eelots regroup\u00e9s pour l'information statistique (IRIS), permet de calculer des distances (entre communes \u00e9quip\u00e9es et non \u00e9quip\u00e9es par exemple), d'\u00e9tudier la concentration spatiale des \u00e9quipements, de mettre en rapport les \u00e9quipeme",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "com_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "an": "an",
+      "dciris": "dciris",
+      "dep": "dep",
+      "depcom": "depcom",
+      "libdom": "libdom",
+      "nom_com": "nom_com",
+      "nom_dept": "nom_dept",
+      "reg": "reg"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bpe2016.0370dbec",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Base permanente des \u00e9quipements 2016",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bpe2016",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/bpe2016/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

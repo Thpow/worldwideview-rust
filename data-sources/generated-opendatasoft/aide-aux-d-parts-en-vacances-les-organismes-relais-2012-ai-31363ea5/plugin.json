@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/aide-aux-departs-en-vacances-les-organismes-relais-2012/exports/json?limit=5000"
+  },
+  "description": " Le dispositif Aide aux d\u00e9parts en vacances a pour objectif de faire partir des familles franciliennes une semaine en pension compl\u00e8te en village vacances. La R\u00e9gion vise principalement les familles non partantes pour des raisons \u00e9conomiques et sociales et les familles aux revenus modestes et notamment monoparentales. Il est mis en \u0153uvre par l'Union nationale des associations de tourisme d\u2019\u00cele-de-France (Unat IDF). Les familles s'inscrivent aupr\u00e8s d'associations caritatives ou de centres sociaux. Le jeu de donn\u00e9es pr\u00e9sente ces organismes relais et le nombre de b\u00e9n\u00e9ficiaires en 2012. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_l_association",
+    "latitude": "lat_lon.lat",
+    "longitude": "lat_lon.lon",
+    "properties": {
+      "adresse": "adresse",
+      "cp": "cp",
+      "departement": "departement",
+      "nom_de_l_association": "nom_de_l_association",
+      "nombre_de_familles_beneficiaires": "nombre_de_familles_beneficiaires",
+      "nombre_de_personnes_beneficiaires": "nombre_de_personnes_beneficiaires",
+      "part_de_familles_monoparentales_en": "part_de_familles_monoparentales_en",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.aideauxdepartsenvacanceslesorganisme.31363ea5",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Aide aux d\u00e9parts en vacances \u2014 les organismes relais (2012)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aide-aux-departs-en-vacances-les-organismes-relais-2012",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "lat_lon",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/aide-aux-departs-en-vacances-les-organismes-relais-2012/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

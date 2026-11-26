@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/bpe2016-transports-tourisme/exports/json?limit=5000"
+  },
+  "description": " La base permanente des \u00e9quipements (BPE) est r\u00e9alis\u00e9e par l'Insee annuellement, avec comme date de r\u00e9f\u00e9rence le 1er janvier, depuis 2007. \u00c9labor\u00e9e \u00e0 partir de diff\u00e9rentes sources administratives actualis\u00e9es chaque ann\u00e9e, cette base r\u00e9pertorie un large \u00e9ventail d'\u00e9quipements et de services rendus \u00e0 la population. Ce jeu de donn\u00e9es couvre le domaine du tourisme et du transport au niveau communal (arrondissement municipal et commune). La localisation fine des \u00e9quipements et de la population, au niveau de la commune et des \u00eelots regroup\u00e9s pour l'information statistique (IRIS), permet de calculer des distances (entre communes \u00e9quip\u00e9es et non \u00e9quip\u00e9es par exemple), d'\u00e9tudier la concentration spatiale des \u00e9quipements, de mettre en rapport les \u00e9quipements et leurs utilisateurs potentiels. Donn\u00e9es",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "dep_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codgeo": "codgeo",
+      "dep": "dep",
+      "libgeo": "libgeo",
+      "nb_e101": "nb_e101",
+      "nb_e102": "nb_e102",
+      "nb_e103": "nb_e103",
+      "nb_e106": "nb_e106",
+      "nom_dept": "nom_dept"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bpe2016transportstourisme.4268cdc8",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Base permanente des \u00e9quipements 2016 \u2014 transports tourisme",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bpe2016-transports-tourisme",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/bpe2016-transports-tourisme/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

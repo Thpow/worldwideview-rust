@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/logements-sociaux-finances-a-paris/exports/json?limit=5000"
+  },
+  "description": " Inventaire des logements sociaux financ\u00e9s \u00e0 Paris , par arrondissement, par ann\u00e9e, par ma\u00eetre d\u2019ouvrage, par nombre de logements, par nature de programme, par cat\u00e9gorie de financement et par mode de r\u00e9alisation. Informations compl\u00e9mentaires : Les logements sociaux se diff\u00e9rencient notamment par: &gt; Cat\u00e9gorie de financement : - Les logements PLA I (Pr\u00eat locatif aid\u00e9 d\u2019int\u00e9gration) sont des logements tr\u00e8s sociaux pour les personnes ayant des difficult\u00e9s particuli\u00e8res d\u2019acc\u00e8s au logement. Ils comprennent notamment des logements d\u2019insertion g\u00e9r\u00e9s par des associations pour l\u2019h\u00e9bergement des personnes d\u00e9favoris\u00e9es. - Les logements PLUS (Pr\u00eat locatif \u00e0 usage social) correspondent aux logements sociaux classiques. - Les logements PLS (Pr\u00eat locatif social) sont des logements sociaux de type inte",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_programme",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse_programme": "adresse_programme",
+      "annee": "annee",
+      "bs": "bs",
+      "code_postal": "code_postal",
+      "id_livraison": "id_livraison",
+      "nb_logmt_total": "nb_logmt_total",
+      "nb_plai": "nb_plai",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.logementssociauxfinancesaparis.fb5bb89d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Programmes de logements sociaux financ\u00e9s \u00e0 Paris",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "logements-sociaux-finances-a-paris",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/logements-sociaux-finances-a-paris/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

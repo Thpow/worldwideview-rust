@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/iles_de_loisirs_point/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es localisant sous forme de ponctuels les \u00eeles de loisirs r\u00e9gionales. Processus de cr\u00e9ation de la donn\u00e9e Les administrateurs du SIG r\u00e9gional ont vectoris\u00e9 les \u00eeles de loisirs sous forme de ponctuel sur la base de la photographie a\u00e9rienne. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "actif": "actif",
+      "actif_txt": "actif_txt",
+      "min_nom": "min_nom",
+      "nom": "nom",
+      "numero": "numero",
+      "shape_leng": "shape_leng"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ilesdeloisirspoint.2a5e0c14",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Les \u00eeles de loisirs en \u00cele-de-France (ponctuel)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "iles_de_loisirs_point",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/iles_de_loisirs_point/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

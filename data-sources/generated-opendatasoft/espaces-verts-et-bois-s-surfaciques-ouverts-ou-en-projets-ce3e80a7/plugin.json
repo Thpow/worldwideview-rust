@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/espaces-verts-et-boises-surfaciques-ouverts-ou-en-projets-douverture-au-public/exports/json?limit=5000"
+  },
+  "description": "Cette base pr\u00e9sente un \u00e9tat de l'offre en espaces verts et bois\u00e9s ouverts au public dans toute l'\u00cele-de-France. En 2024 v1 : il s'agit de la premi\u00e8re version de la mise \u00e0 jour, bas\u00e9e sur des enqu\u00eates datant de 2023-2024. Certains territoires manquent. Ils seront compl\u00e9t\u00e9s dans la version2. Consulter la m\u00e9tadonn\u00e9e Processus de cr\u00e9ation de la donn\u00e9e Data constitu\u00e9e par L'Institut Paris Region \u00e0 partir d'enqu\u00eate aupr\u00e8s de diff\u00e9rents organismes (communes, d\u00e9partements, r\u00e9gion, IDF Nature, ONF, EPCI, etc.), \u00e0 l'aide de l'orthophotoplan de 2021, des donn\u00e9es MAGIC 2023, OSM, GoogleMaps. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "entreepay": "entreepay",
+      "insee": "insee",
+      "nom": "nom",
+      "numero": "numero",
+      "objectid": "objectid",
+      "statouvlib": "statouvlib",
+      "statutouv": "statutouv",
+      "surfdonnee": "surfdonnee"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.espacesvertsetboisessurfaciquesouver.ce3e80a7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Espaces verts et bois\u00e9s surfaciques, ouverts ou en projets d'ouverture au public d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "espaces-verts-et-boises-surfaciques-ouverts-ou-en-projets-douverture-au-public",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/espaces-verts-et-boises-surfaciques-ouverts-ou-en-projets-douverture-au-public/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

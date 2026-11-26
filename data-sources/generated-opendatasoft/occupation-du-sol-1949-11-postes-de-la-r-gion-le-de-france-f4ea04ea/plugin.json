@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/occupation-du-sol-1949-a-11-postes-de-la-region-ile-de-france0/exports/json?limit=5000"
+  },
+  "description": "[Situation 1949] Mode d'occupation du sol en \u00cele de France en 1949 en 11 postes. Version : 1 La mise \u00e0 jour 1949 a \u00e9t\u00e9 r\u00e9alis\u00e9e directement \u00e0 l'\u00e9cran, \u00e0 partir d'une orthophotographie num\u00e9rique R\u00e9gionale historique en noir et blanc de r\u00e9solution 50 cm acquise aupr\u00e8s de l'IGN. Cette technique efficace permet un travail plus pr\u00e9cis et plus fiable que la m\u00e9thode traditionnelle (photo-interpr\u00e9tation sur calques, \u00e0 partir de clich\u00e9s papier), tant pour la photo-interpr\u00e9tation visuelle que pour la saisie des modifications g\u00e9om\u00e9triques Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "objectid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "insee": "insee",
+      "mos1949_11": "mos1949_11",
+      "objectid": "objectid",
+      "st_areashape": "st_areashape",
+      "st_lengthshape": "st_lengthshape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.occupationdusol1949a11postesdelaregi.f4ea04ea",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Occupation du sol 1949 \u00e0 11 postes de la r\u00e9gion \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "occupation-du-sol-1949-a-11-postes-de-la-region-ile-de-france0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/occupation-du-sol-1949-a-11-postes-de-la-region-ile-de-france0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

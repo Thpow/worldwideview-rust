@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/patrimoine-bati-historique-2013/exports/json?limit=5000"
+  },
+  "description": " Cette couche permet de recenser le b\u00e2ti patrimonial. Cette donn\u00e9e est relev\u00e9e par les techniciens sur le terrain avec l\u2019aide de GPS et par photo-interpr\u00e9tation. L\u00e9gende des colonnes : OBJECTID OBJECTID Identifiant d\u2019objet Identifiant SDE N_BASE_BAT N_BASE_BAT Entier long Identifiant du b\u00e2ti de la base de donn\u00e9es de gestion du b\u00e2ti de l\u2019AEV (Nhectar) NOM_BATI NOM_BATI Texte Nom du b\u00e2ti TYPE TYPE Texte Type de patrimoine OPERATEUR OPERATEUR Texte Nom de l\u2019op\u00e9rateur DATE_ DATE_ Date Date de la saisie SHAPE Shape Point G\u00e9om\u00e9trie PRIF_NUM_N PRIF_NUM_N Court Num\u00e9ro du PRIF OBSERVATIONS OBSERVATIONS Texte Observations COM_INSEE COM_INSEE Texte Code INSEE de la commune PUBLIQUE Diffusion publique Court Diffusion publique de la donn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_bati",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "nom_bati": "nom_bati",
+      "observatio": "observatio",
+      "publique": "publique",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.patrimoinebatihistorique2013.c2fdc628",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Patrimoine b\u00e2ti historique - 2013",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "patrimoine-bati-historique-2013",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/patrimoine-bati-historique-2013/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

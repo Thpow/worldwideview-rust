@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/rne-maires/exports/json?limit=5000"
+  },
+  "description": " Le R\u00e9pertoire national des \u00e9lus (RNE) a pour finalit\u00e9 le suivi des titulaires d\u2019un mandat \u00e9lectoral. Il est renseign\u00e9 et tenu \u00e0 jour par les pr\u00e9fectures et par les services du minist\u00e8re de l'int\u00e9rieur, notamment sur la base des \u00e9l\u00e9ments fournis par les \u00e9lus lors de la phase d\u2019enregistrement des candidatures. Les donn\u00e9es du RNE sont structur\u00e9es par mandat. Ne sont publi\u00e9s ici que les maires. Le fichier mis en ligne est actualis\u00e9 trimestriellement. Les donn\u00e9es relatives \u00e0 la profession sont d\u00e9claratives. Le r\u00e9f\u00e9rentiel des codes professions correspond au r\u00e9f\u00e9rentiel de l'INSEE. Les demandes de rectification doivent \u00eatre adress\u00e9es directement par courriel \u00e0 la pr\u00e9fecture territorialement comp\u00e9tente (pref-rne-contact@nom-du-departement.gouv.fr). Aucune demande de rectification adress\u00e9e sur ce",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_elu",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "code_de_la_commune": "code_de_la_commune",
+      "date_debut_fonction": "date_debut_fonction",
+      "date_debut_mandat": "date_debut_mandat",
+      "date_naissance": "date_naissance",
+      "libelle_commune": "libelle_commune",
+      "nom_elu": "nom_elu",
+      "prenom_elu": "prenom_elu",
+      "sexe": "sexe"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.rnemaires.b4628c45",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9pertoire national des \u00e9lus \u2014 les maires franciliens",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "rne-maires",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/rne-maires/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

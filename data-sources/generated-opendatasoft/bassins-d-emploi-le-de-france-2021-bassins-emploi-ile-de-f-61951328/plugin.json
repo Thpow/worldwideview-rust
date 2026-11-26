@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/bassins_emploi_ile_de_france/exports/json?limit=5000"
+  },
+  "description": " [R\u00e9f\u00e9rentiel : IGN / GEOFLA] Pour mettre en ad\u00e9quation les besoins de formation des Franciliens avec la r\u00e9alit\u00e9 \u00e9conomique des territoires, l'\u00cele-de-France est d\u00e9sormais d\u00e9coup\u00e9e en 25 bassins d\u2019emploi. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_be": "code_be",
+      "nom": "nom",
+      "nom_suppl": "nom_suppl",
+      "objectid": "objectid",
+      "shape_area": "shape_area",
+      "shape_len": "shape_len",
+      "statut": "statut"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bassinsemploiiledefrance.61951328",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Bassins d'emploi \u00cele-de-France 2021",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bassins_emploi_ile_de_france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/bassins_emploi_ile_de_france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

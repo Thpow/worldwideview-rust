@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/liste-des-jardins-remarquables/exports/json?limit=5000"
+  },
+  "description": " Liste des jardins et parcs d'\u00cele-de-France b\u00e9n\u00e9ficiant du label \u00ab Jardin remarquable \u00bb. Ce jeu de donn\u00e9es est la d\u00e9clinaison r\u00e9gionale du jeu national \u00ab Liste des jardins remarquables \u00bb publi\u00e9 par le minist\u00e8re de la Culture. Mis en place en 2004, le label Jardin remarquable distingue des jardins et des parcs, publics ou priv\u00e9s, pr\u00e9sentant un int\u00e9r\u00eat culturel, esth\u00e9tique, historique ou botanique. Il est attribu\u00e9 par le minist\u00e8re de la Culture pour une dur\u00e9e de cinq ans renouvelable et donne lieu \u00e0 divers avantages, notamment une signalisation sur routes et autoroutes selon le m\u00eame processus que les \u00e9difices prot\u00e9g\u00e9s au titre des monuments historiques. Les informations sont mises \u00e0 jour de fa\u00e7on participative sur la Base des lieux du minist\u00e8re de la Culture, puis v\u00e9rifi\u00e9es par des mod\u00e9rateu",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_jardin",
+    "latitude": "coordonnees_geographiques_jardin.lat",
+    "longitude": "coordonnees_geographiques_jardin.lon",
+    "properties": {
+      "adresse_complete": "adresse_complete",
+      "adresse_entree_public": "adresse_entree_public",
+      "code_commune": "code_commune",
+      "code_postal": "code_postal",
+      "complement_adresse": "complement_adresse",
+      "id": "id",
+      "nom_du_jardin": "nom_du_jardin",
+      "numero_et_libelle_voie": "numero_et_libelle_voie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedesjardinsremarquables.8171b86b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Jardins remarquables en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-jardins-remarquables",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geographiques_jardin",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/liste-des-jardins-remarquables/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

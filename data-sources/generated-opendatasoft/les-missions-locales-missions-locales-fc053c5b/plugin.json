@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/missions-locales/exports/json?limit=5000"
+  },
+  "description": " Les 172 organisations li\u00e9es aux missions locales franciliennes et les communes de rattachement. Attention : un jeune d'une commune doit s'adresser au si\u00e8ge (ou site pour Paris) de la mission locale attitr\u00e9e uniquement, il est ensuite redirig\u00e9 vers une antenne, ou non, selon son profil ou les sp\u00e9cificit\u00e9s du territoire. En pi\u00e8ce jointe figure le fichier \"Territoires\" qui comprend la liste des communes d'\u00cele-de-France ainsi que leur mission locale de rattachement : L'\u00cele-de-France compte 1300 communes (Paris se compte par arrondissement et compte donc 20 communes). Toutes les communes sont couvertes par une seule Mission locale (Si\u00e8ge ou Site uniquement). Pour rechercher \u00e0 quelle Mission locale se rattache une commune, filtrer sur le code commune ou le nom de la commune. Pour rechercher les",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_l_organisation",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse": "adresse",
+      "complement_d_adresse_1": "complement_d_adresse_1",
+      "complement_d_adresse_2": "complement_d_adresse_2",
+      "id_crm_organisation": "id_crm_organisation",
+      "id_crm_siege": "id_crm_siege",
+      "id_p3_organisation": "id_p3_organisation",
+      "nom_de_l_organisation": "nom_de_l_organisation",
+      "type_organisation": "type_organisation"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.missionslocales.fc053c5b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Les missions locales",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "missions-locales",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/missions-locales/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/sdap-arrets-associes/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es est issu du croisement de la liste des lignes SDAP et des donn\u00e9es d\u2019offre issues du jeu de donn\u00e9es \u00ab Horaires pr\u00e9vues sur les lignes de transport en commun d'Ile-de-France (GTFS Datahub) \u00bb. Il liste les arr\u00eats desservis par les lignes de bus inscrites au SDAP. Ces arr\u00eats doivent faire l\u2019objet d\u2019une description de l\u2019accessibilit\u00e9 de la voirie dans un rayon de 200m (article 27 de la loi d\u2019orientation des mobilit\u00e9s) D\u00e9tails : Validit\u00e9 du jeu de donn\u00e9es : septembre 2021 Ce jeu de donn\u00e9es reprend les noms de champs du GTFS, mais il n'est pas synchronis\u00e9 avec. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "linename",
+    "latitude": "arrgeopoint.lat",
+    "longitude": "arrgeopoint.lon",
+    "properties": {
+      "arrname": "arrname",
+      "arrpostalregion": "arrpostalregion",
+      "arrtown": "arrtown",
+      "arrxepsg2154": "arrxepsg2154",
+      "linename": "linename",
+      "operatorname": "operatorname",
+      "route_id": "route_id",
+      "stop_id": "stop_id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.sdaparretsassocies.d23d41a8",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Sch\u00e9ma directeur d'accessibilit\u00e9 programm\u00e9 \u2014 arr\u00eats associ\u00e9s",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sdap-arrets-associes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "arrgeopoint",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/sdap-arrets-associes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

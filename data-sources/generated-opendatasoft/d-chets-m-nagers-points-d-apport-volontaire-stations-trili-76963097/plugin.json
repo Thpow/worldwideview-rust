@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/dechets-menagers-points-dapport-volontaire-stations-trilib/exports/json?limit=5000"
+  },
+  "description": " Localisation des stations Trilib' pour le tri des emballages, verre et d\u00e9chets alimentaires. Les stations Trilib' sont des points d'apport volontaire destin\u00e9s aux emballages, papiers, verre et d\u00e9chets alimentaires (compl\u00e9tant l'offre de tri des d\u00e9chets alimentaires fournie \u00e9galement par les abri-bacs d\u00e9chets alimentaires (voir jeu de donn\u00e9es associ\u00e9s). Une station Trilib' est compos\u00e9e, en r\u00e8gle g\u00e9n\u00e9rale, de quatre \"modules\" permettant le tri : Deux modules d'opercule de couleur jaune : vous pouvez jeter tout ce que vous jetez d'habitude dans le bac \u00e0 couvercle jaune (emballages plastiques - m\u00e9talliques - papier, journaux, cartons, etc.). Un module d'opercule de couleur blanche : vous pouvez jeter tout ce qui est emballages en verre (bouteilles, pots, etc.) Un module d'opercule de couleur ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "identifiant",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adr": "adr",
+      "arrdt": "arrdt",
+      "emplacement_statut": "emplacement_statut",
+      "identifiant": "identifiant"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dechetsmenagerspointsdapportvolontai.76963097",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9chets m\u00e9nagers - Points d'apport volontaire - Stations Trilib'",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dechets-menagers-points-dapport-volontaire-stations-trilib",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/dechets-menagers-points-dapport-volontaire-stations-trilib/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

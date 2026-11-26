@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/beneficiaires-de-la-cmu-de-base-par-departement-2007-2011/exports/json?limit=5000"
+  },
+  "description": " La couverture maladie universelle de base permet l\u2019acc\u00e8s \u00e0 l\u2019assurance maladie, pour la part obligatoire, pour toutes les personnes r\u00e9sidant en France de mani\u00e8re stable et r\u00e9guli\u00e8re, et qui n\u2019ont pas droit \u00e0 l\u2019assurance maladie \u00e0 un autre titre (activit\u00e9 professionnelle, etc.). Les valeurs indiqu\u00e9es correspondent \u00e0 la moyenne des effectifs sur les 12 mois de l'ann\u00e9e concern\u00e9e. Pour la population, le Fonds CMU prend comme r\u00e9f\u00e9rences les donn\u00e9es \"Populations l\u00e9gales des d\u00e9partements\" de l'INSEE. Les derni\u00e8res donn\u00e9es disponibles sont celles de 2009, mises \u00e0 jour au 1er janvier 2012. Elles sont reproduites \u00e0 l'identique pour les exercices 2010 \u00e0 2011. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "annee",
+    "latitude": "cmuc_population.lat",
+    "longitude": "cmuc_population.lon",
+    "properties": {
+      "annee": "annee",
+      "cmu_base": "cmu_base",
+      "dep": "dep",
+      "departement": "departement",
+      "population": "population"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.beneficiairesdelacmudebasepardeparte.929263a7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "B\u00e9n\u00e9ficiaires de la CMU de base par d\u00e9partement (2007-2011)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "beneficiaires-de-la-cmu-de-base-par-departement-2007-2011",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "cmuc_population",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/beneficiaires-de-la-cmu-de-base-par-departement-2007-2011/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

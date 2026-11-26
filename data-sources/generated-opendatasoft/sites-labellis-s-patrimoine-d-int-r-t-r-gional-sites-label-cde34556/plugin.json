@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/sites-labellises-patrimoine-dinteret-regional/exports/json?limit=5000"
+  },
+  "description": " Cr\u00e9\u00e9 en 2017 par la R\u00e9gion \u00cele-de-France, le label est d\u00e9cern\u00e9 aux b\u00e2timents ou ensembles non prot\u00e9g\u00e9s au titre des Monuments Historiques pr\u00e9sentant un int\u00e9r\u00eat patrimonial av\u00e9r\u00e9 et repr\u00e9sentatif pour la r\u00e9gion. En savoir plus sur le label Patrimoine d'int\u00e9r\u00eat r\u00e9gional ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_site",
+    "latitude": "gps.lat",
+    "longitude": "gps.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commentaires": "commentaires",
+      "departement": "departement",
+      "label": "label",
+      "nom_du_site": "nom_du_site",
+      "photos_oui_non": "photos_oui_non",
+      "proprietaire_du_bien_et_ou_de_la_structure_mandatee_par_le_proprietaire": "proprietaire_du_bien_et_ou_de_la_structure_mandatee_par_le_proprietaire",
+      "reference_photo": "reference_photo"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.siteslabellisespatrimoinedinteretreg.cde34556",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Sites labellis\u00e9s Patrimoine d'int\u00e9r\u00eat r\u00e9gional",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sites-labellises-patrimoine-dinteret-regional",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "gps",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/sites-labellises-patrimoine-dinteret-regional/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

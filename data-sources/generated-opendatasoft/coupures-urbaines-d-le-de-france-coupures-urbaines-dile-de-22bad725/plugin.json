@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/coupures-urbaines-dile-de-france/exports/json?limit=5000"
+  },
+  "description": " [Situation 2015] L\u2019IAU \u00eedF a identifi\u00e9 une centaine de coupures qui tendent \u00e0 g\u00eaner, modifier, et limiter l\u2019accessibilit\u00e9 et la connectivit\u00e9 de la ville pour les cyclistes et les pi\u00e9tons. Dans le cadre de la r\u00e9vision du Plan de D\u00e9placements Urbains d'\u00cele-de-France en 2010, l'objectif est l'analyse des principales coupures et la r\u00e9alisation de propositions de principes d\u2019am\u00e9nagement pour faciliter le passage des pi\u00e9tons, des PMR et des cyclistes. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomcom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "nomcom": "nomcom",
+      "nomcoupure": "nomcoupure",
+      "numcoupure": "numcoupure",
+      "numdep": "numdep",
+      "objectid": "objectid",
+      "prioritair": "prioritair",
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.coupuresurbainesdiledefrance.22bad725",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Coupures urbaines d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "coupures-urbaines-dile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/coupures-urbaines-dile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/communes-dile-de-france-labellisees-villes-et-villages-fleuris-2016/exports/json?limit=5000"
+  },
+  "description": " Le Comit\u00e9 R\u00e9gional du Tourisme est charg\u00e9 de la coordination du concours r\u00e9gional des Villes et Villages Fleuris qui attribue un label de 1 \u00e0 4 fleurs. Le Conseil National des Villes &amp; Villages Fleuris a \u00e9t\u00e9 cr\u00e9\u00e9 pour inciter les communes \u00e0 am\u00e9liorer leur cadre de vie, pr\u00e9server et valoriser leur patrimoine et espaces naturels, dans le but de favoriser l\u2019accueil des touristes et la qualit\u00e9 de vie des habitants. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "label_vvf",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse_1": "adresse_1",
+      "adresse_2": "adresse_2",
+      "boite_postale": "boite_postale",
+      "code_postal": "code_postal",
+      "departement": "departement",
+      "label_vvf": "label_vvf",
+      "libgeo": "libgeo",
+      "mairie": "mairie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.communesdiledefrancelabelliseesville.0393fe25",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Communes d'\u00cele-de-France labellis\u00e9es Villes et Villages Fleuris 2016",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "communes-dile-de-france-labellisees-villes-et-villages-fleuris-2016",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/communes-dile-de-france-labellisees-villes-et-villages-fleuris-2016/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/epa_iledefrance_wgs84/exports/json?limit=5000"
+  },
+  "description": " P\u00e9rim\u00e8tre des \u00e9tablissements public d'am\u00e9nagement (EPA). En France un type d'\u00e9tablissement public \u00e0 caract\u00e8re industriel et commercial, consiste en une structure op\u00e9rationnelle sous l'autorit\u00e9 de l'\u00c9tat ayant pour vocation de r\u00e9aliser des op\u00e9rations fonci\u00e8res et d'am\u00e9nagement pour le compte de celui-ci, d'une collectivit\u00e9 territoriale ou d'un \u00e9tablissement public. En 2010, la loi Grenelle II a autoris\u00e9 le gouvernement \u00e0 - par voie d'ordonnance - r\u00e9nover le code de l'urbanisme, et ce faisant \u00e0 notamment \u00ab clarifier les dispositions relatives aux \u00e9tablissements publics fonciers et d'am\u00e9nagement et mieux distinguer le cadre juridique qui leur est applicable, en pr\u00e9cisant leurs comp\u00e9tences et missions et en r\u00e9novant leur mode de gouvernance \u00bb ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "nom": "nom",
+      "objectid": "objectid",
+      "siret": "siret"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.epailedefrancewgs84.eb31c6b6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9tablissements publics d'am\u00e9nagement (EPA) \u00cele-de- France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "epa_iledefrance_wgs84",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/epa_iledefrance_wgs84/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

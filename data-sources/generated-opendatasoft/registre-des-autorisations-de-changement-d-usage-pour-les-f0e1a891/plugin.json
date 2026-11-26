@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/registre-des-autorisations-de-changement-dusage-pour-les-meubles/exports/json?limit=5000"
+  },
+  "description": " Les autorisations recens\u00e9es dans cette liste concernent les locations de meubl\u00e9s touristiques d'une dur\u00e9e sup\u00e9rieure \u00e0 4 mois par an pour les r\u00e9sidences principales et pour toute location en dehors de la r\u00e9sidence principale. NB: des locations de meubl\u00e9s touristiques peuvent aussi \u00eatre r\u00e9alis\u00e9es l\u00e9galement sur des locaux non r\u00e9f\u00e9renc\u00e9s dans cette liste comme meubl\u00e9s (par ex dans un local \u00e0 usage commercial) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "xy.lat",
+    "longitude": "xy.lon",
+    "properties": {
+      "adresse": "adresse",
+      "annee": "annee",
+      "arrondissement": "arrondissement",
+      "commentaire": "commentaire",
+      "nb_de_decisions": "nb_de_decisions",
+      "nb_de_logements": "nb_de_logements"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.registredesautorisationsdechangement.f0e1a891",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Registre des autorisations de changement d'usage pour les meubl\u00e9s touristiques",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "registre-des-autorisations-de-changement-dusage-pour-les-meubles",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "xy",
+    "homepage": "https://opendata.paris.fr/explore/dataset/registre-des-autorisations-de-changement-dusage-pour-les-meubles/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

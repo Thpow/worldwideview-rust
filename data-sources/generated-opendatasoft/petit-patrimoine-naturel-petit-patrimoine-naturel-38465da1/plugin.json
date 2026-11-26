@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/petit-patrimoine-naturel/exports/json?limit=5000"
+  },
+  "description": " La R\u00e9gion encourage les propri\u00e9taires et locataires de jardins, parcs et autres petits espaces de nature d'\u00cele-de-France \u00e0 y d\u00e9velopper de bonnes pratiques en faveur de la biodiversit\u00e9. Ce qu'ils y gagnent ? Un label et un accompagnement pour obtenir des aides compl\u00e9mentaires. En savoir + sur la d\u00e9marche Le jeu de donn\u00e9es recense les laur\u00e9ats dont les donn\u00e9es peuvent \u00eatre rendues publiques. Nom de l'espace Adresse (pour les sites publics) code Insee et nom de la commune Type d'espace (espace vert public, espace collectif priv\u00e9, espace vert d'entreprise, jardin individuel, autre) Ouvert au public (Oui/Non) Actions r\u00e9alis\u00e9es \u00c9paisseur de substrat Photo D\u2019ici \u00e0 2027, l\u2019objectif est de parvenir \u00e0 la labellisation de 500 espaces v\u00e9g\u00e9talis\u00e9s de moins de 20.000 m\u00b2 afin de constituer un r\u00e9seau d\u2019",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_l_espace",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "epaisseur_de_substrat": "epaisseur_de_substrat",
+      "nom_de_l_espace": "nom_de_l_espace",
+      "numero_espace": "numero_espace",
+      "surface_m2": "surface_m2",
+      "type_d_espace": "type_d_espace"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.petitpatrimoinenaturel.38465da1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Petit patrimoine naturel",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "petit-patrimoine-naturel",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/petit-patrimoine-naturel/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

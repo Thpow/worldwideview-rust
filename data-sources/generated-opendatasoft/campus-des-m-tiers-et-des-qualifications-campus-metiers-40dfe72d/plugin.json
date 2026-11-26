@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/campus-metiers/exports/json?limit=5000"
+  },
+  "description": " La R\u00e9gion \u00cele-de-France contribue \u00e0 la cr\u00e9ation et au d\u00e9veloppement des \u00ab campus des m\u00e9tiers et des qualifications \u00bb autour de fili\u00e8res m\u00e9tiers strat\u00e9giques. Ces structures en r\u00e9seaux f\u00e9d\u00e8rent autour des \u00e9tablissements de formation du CAP au doctorat, les acteurs du territoires, acteurs de l\u2019emploi et acteurs \u00e9conomiques sur une m\u00eame fili\u00e8re. Les objectifs de ces CMQ visent une meilleure information m\u00e9tiers, une cr\u00e9ation ou adaptation des formations afin de mieux r\u00e9pondre aux besoins en emplois et comp\u00e9tences du territoire. Le label est accord\u00e9 au niveau national par 4 minist\u00e8res (\u00e9ducation, enseignement sup\u00e9rieur, travail, \u00e9conomie). En savoir plus ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_campus",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "etat": "etat",
+      "instagram": "instagram",
+      "lieu_d_incarnation": "lieu_d_incarnation",
+      "nom_du_campus": "nom_du_campus",
+      "site_web": "site_web",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.campusmetiers.40dfe72d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Campus des m\u00e9tiers et des qualifications",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "campus-metiers",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/campus-metiers/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

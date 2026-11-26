@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/traces-des-lignes-regulieres-de-bus-en-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Couche g\u00e9ographique d\u00e9crivant les itin\u00e9raires des lignes commerciales r\u00e9guli\u00e8res de bus en \u00cele-de-France, autoris\u00e9es \u00e0 circuler par \u00cele-de-France Mobilit\u00e9s. G\u00e9n\u00e9alogie La \"ligne commerciale\" d\u00e9crit la ligne telle que per\u00e7ue sur le terrain par le voyageur. En gestion interne \u00e0 Ile-de-France Mobilit\u00e9s, elle est rattach\u00e9e \u00e0 une \"ligne administrative\" qui englobe une \u00e0 plusieurs lignes commerciales. Les attributs permettent de faire le lien. La mise \u00e0 jour des lignes est r\u00e9alis\u00e9e progressivement. Un d\u00e9calage entre la donn\u00e9e et le terrain peut \u00eatre observ\u00e9. Qualit\u00e9 La date de valeur de l'objet permet d'appr\u00e9hender la validit\u00e9 de l'itin\u00e9raire de ligne propos\u00e9. Le r\u00e9f\u00e9rentiel routier d'OpenStreetMap est utilis\u00e9 pour la cr\u00e9ation des lignes (\u00a9 Les contributeurs OpenStreetMap). Historique des modif",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "linename",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "linecolor": "linecolor",
+      "linecolorc": "linecolorc",
+      "linecolorr": "linecolorr",
+      "lineid": "lineid",
+      "linename": "linename",
+      "lineshortn": "lineshortn",
+      "linetextco": "linetextco",
+      "operatorid": "operatorid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tracesdeslignesregulieresdebuseniled.f81fb655",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Trac\u00e9s des lignes r\u00e9guli\u00e8res commerciales de bus en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "traces-des-lignes-regulieres-de-bus-en-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/traces-des-lignes-regulieres-de-bus-en-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

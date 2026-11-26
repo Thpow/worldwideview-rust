@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/cumul-de-nuisances-environnementales-grille-regionale-au-pas-de-500m-dile-de-fra/exports/json?limit=5000"
+  },
+  "description": "Le nombre cumul\u00e9 de nuisances et pollutions a \u00e9t\u00e9 calcul\u00e9 \u00e0 la maille de 500 m de c\u00f4t\u00e9 \u00e0 partir des 5 indicateurs de nuisances et pollutions, \u00e9labor\u00e9s en partenariat avec Airparif, Bruitparif, la DRIEE Ile-de-France et l'ARS Ile-de-France: la pollution de l'air, le bruit, la pollution des sols, la pollution de l'eau distribu\u00e9e, les pollutions chroniques diffuses li\u00e9es \u00e0 l'activit\u00e9 industrielle. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "objectid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "ident500": "ident500",
+      "idf": "idf",
+      "insee": "insee",
+      "nb_nuis_po": "nb_nuis_po",
+      "objectid": "objectid",
+      "pne": "pne",
+      "shape_leng": "shape_leng"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cumuldenuisancesenvironnementalesgri.19ca5d7c",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Cumul de nuisances environnementales - Grille r\u00e9gionale au pas de 500m d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cumul-de-nuisances-environnementales-grille-regionale-au-pas-de-500m-dile-de-fra",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/cumul-de-nuisances-environnementales-grille-regionale-au-pas-de-500m-dile-de-fra/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

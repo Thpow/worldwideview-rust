@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/agenda-entrepreneur-leader/exports/json?limit=5000"
+  },
+  "description": " La R\u00e9gion \u00cele-de-France et ses partenaires experts Entrepreneur#Leader mettent \u00e0 votre disposition l'agenda des \u00e9v\u00e9nements d\u00e9di\u00e9s \u00e0 la cr\u00e9ation et \u00e0 la reprise d'entreprise en \u00cele-de-France. Les \u00e9v\u00e9nements propos\u00e9s \u2014 ateliers, informations collectives, rencontres th\u00e9matiques \u2014 se tiennent en pr\u00e9sentiel ou en ligne sur l'ensemble de l'\u00cele-de-France. Les donn\u00e9es comprennent pour chaque \u00e9v\u00e9nement : titre, description, dates et horaires, conditions de participation, mode de participation (sur place ou en ligne), coordonn\u00e9es du lieu et lien d'inscription le cas \u00e9ch\u00e9ant. Le champ \"past\" (bool\u00e9en) indique si l'\u00e9v\u00e9nement est termin\u00e9 (true) ou encore \u00e0 venir (false). En savoir plus sur le dispositif Pass Entrepreneur #Leader ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "location_name",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "accessibilite": "accessibilite",
+      "daterange": "daterange",
+      "description": "description",
+      "keywords": "keywords",
+      "longdescription": "longdescription",
+      "slug": "slug",
+      "title": "title",
+      "uid": "uid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.agendaentrepreneurleader.359d9ba0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Agenda Entrepreneur#Leader",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "agenda-entrepreneur-leader",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/agenda-entrepreneur-leader/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

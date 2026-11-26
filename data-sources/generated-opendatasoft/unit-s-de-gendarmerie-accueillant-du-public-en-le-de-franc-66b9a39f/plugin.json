@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/unites_de_gendarmerie_accueillant_du_public_en_idf/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es couvre certaines unit\u00e9s de gendarmerie (brigade, centre d'informations et de recrutement, unit\u00e9s de s\u00e9curit\u00e9 routi\u00e8re) permanentes ou temporaires, localis\u00e9es en \u00cele-de-France qui ont vocation \u00e0 accueillir du public. Le jeu de donn\u00e9es provient de la Gendarmerie Nationale, service public certifi\u00e9. Les donn\u00e9es sont agr\u00e9g\u00e9es \u00e0 partir de plusieurs bases de donn\u00e9es et sont publi\u00e9es sous licence ouverte. Les horaires d\u2019accueil journaliers des unit\u00e9s ne sont pas exclusifs d'une disponibilit\u00e9 24H/24, 7J/7 en cas d'urgence. Les Centres Op\u00e9rationnels de la Gendarmerie (COG) assurent \u00e9galement en permanence un accueil t\u00e9l\u00e9phonique d\u00e9di\u00e9 aux urgences au travers du num\u00e9ro de t\u00e9l\u00e9phone 17 ainsi que la mise en relation avec les militaires des unit\u00e9s territoriales. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_geographique",
+    "latitude": "gps.lat",
+    "longitude": "gps.lon",
+    "properties": {
+      "adresse_geographique": "adresse_geographique",
+      "code_commune_insee": "code_commune_insee",
+      "code_postal": "code_postal",
+      "departement": "departement",
+      "identifiant_public_unite": "identifiant_public_unite",
+      "service": "service",
+      "telephone": "telephone",
+      "voie": "voie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.unitesdegendarmerieaccueillantdupubl.66b9a39f",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "opendatasoft"
+  ],
+  "name": "Unit\u00e9s de gendarmerie accueillant du public en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "unites_de_gendarmerie_accueillant_du_public_en_idf",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "gps",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/unites_de_gendarmerie_accueillant_du_public_en_idf/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

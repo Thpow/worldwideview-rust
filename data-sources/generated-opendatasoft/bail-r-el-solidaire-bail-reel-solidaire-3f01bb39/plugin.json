@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/bail-reel-solidaire/exports/json?limit=5000"
+  },
+  "description": " Depuis f\u00e9vrier 2022, la R\u00e9gion \u00cele-de-France propose un dispositif de soutien \u00e0 la construction de logements dans le cadre du bail r\u00e9el solidaire (BRS). Ce dispositif offre la possibilit\u00e9 aux Franciliens modestes de devenir propri\u00e9taires de leur logement gr\u00e2ce \u00e0 une dissociation du foncier et du b\u00e2ti, et ainsi \u00e0 des prix d'achat de 30 \u00e0 50% plus bas que ceux du march\u00e9 classique. En savoir plus sur le dispositif Le jeu de donn\u00e9es recense l'ensemble des op\u00e9rations vot\u00e9es depuis 2022. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "cp",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "code_postal": "code_postal",
+      "cp": "cp",
+      "dossier_iris": "dossier_iris",
+      "nbe_logts_brs": "nbe_logts_brs",
+      "numero_cp": "numero_cp",
+      "operation": "operation",
+      "ville": "ville",
+      "vote": "vote"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bailreelsolidaire.3f01bb39",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Bail r\u00e9el solidaire",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bail-reel-solidaire",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/bail-reel-solidaire/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

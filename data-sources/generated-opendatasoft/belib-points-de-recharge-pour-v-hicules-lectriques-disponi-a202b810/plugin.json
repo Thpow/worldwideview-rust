@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/belib-points-de-recharge-pour-vehicules-electriques-disponibilite-temps-reel/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9e g\u00e9olocalis\u00e9e de disponibilit\u00e9 en temps r\u00e9el des Points de recharge [ B\u00e9lib' ] pour v\u00e9hicules \u00e9lectriques - Infrastructure de Recharge des V\u00e9hicules Electriques (IRVE) Le conseil de Paris a vot\u00e9 l\u2019attribution d\u2019une concession de services \u00e0 un nouvel op\u00e9rateur, Total Marketing France (TMF) , pour l\u2019exploitation technique et commerciale des bornes de recharge publiques \u00e0 Paris. Concr\u00e8tement, le r\u00e9seau d\u2019anciennes bornes Autolib' va progressivement \u00eatre remplac\u00e9 par de nouvelles bornes. La fin de ce d\u00e9ploiement est pr\u00e9vu pour janvier 2022. Les bornes Belib\u2019 restent quant \u00e0 elles en place. La totalit\u00e9 du nouveau r\u00e9seau de bornes s\u2019appellera Belib\u2019. \u00c0 l\u2019issue du d\u00e9ploiement, Paris sera alors dot\u00e9e sur voirie de 433 stations de bornes de recharge pour v\u00e9hicules \u00e9lectriques (une station es",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_station",
+    "latitude": "coordonneesxy.lat",
+    "longitude": "coordonneesxy.lon",
+    "properties": {
+      "adresse_station": "adresse_station",
+      "arrondissement": "arrondissement",
+      "code_insee_commune": "code_insee_commune",
+      "id_pdc": "id_pdc",
+      "last_updated": "last_updated",
+      "statut_pdc": "statut_pdc",
+      "url_description_pdc": "url_description_pdc"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.belibpointsderechargepourvehiculesel.a202b810",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Belib' - Points de recharge pour v\u00e9hicules \u00e9lectriques - Disponibilit\u00e9 temps r\u00e9el",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "belib-points-de-recharge-pour-vehicules-electriques-disponibilite-temps-reel",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonneesxy",
+    "homepage": "https://opendata.paris.fr/explore/dataset/belib-points-de-recharge-pour-vehicules-electriques-disponibilite-temps-reel/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

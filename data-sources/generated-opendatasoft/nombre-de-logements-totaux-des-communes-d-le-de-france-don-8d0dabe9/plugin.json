@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/nombre-de-logements-totaux-des-communes-dile-de-france-donnee-insee/exports/json?limit=5000"
+  },
+  "description": "[Situation 2017] Nombre de Logements (totaux) de 1962 \u00e0 2017. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nblog2022",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "insee": "insee",
+      "nblog2015": "nblog2015",
+      "nblog2016": "nblog2016",
+      "nblog2017": "nblog2017",
+      "nblog2018": "nblog2018",
+      "nblog2020": "nblog2020",
+      "nblog2021": "nblog2021",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.nombredelogementstotauxdescommunesdi.8d0dabe9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Nombre de logements (totaux) des communes d'\u00cele-de-France (donn\u00e9es Insee)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "nombre-de-logements-totaux-des-communes-dile-de-france-donnee-insee",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/nombre-de-logements-totaux-des-communes-dile-de-france-donnee-insee/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/ensemble-des-lieux-de-restauration-des-crous/exports/json?limit=5000"
+  },
+  "description": " Ensemble des lieux de restauration des CROUS (\u00cele-de-France) les ressources ci-dessous recensent les restaurants, brasseries et caf\u00e9t\u00e9rias dans le r\u00e9seau des CROUS. Ces donn\u00e9es sont issues du jeu de donn\u00e9es open data mis \u00e0 disposition par le Centre National des \u0152uvres Universitaires et Scolaires (CNOUS) https://www.data.gouv.fr/fr/datasets/ensemble-des-lieux-de-restauration-des-crous-france-entiere-1/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "title",
+    "latitude": "geolocalisation.lat",
+    "longitude": "geolocalisation.lon",
+    "properties": {
+      "contact": "contact",
+      "id": "id",
+      "infos": "infos",
+      "lat": "lat",
+      "short_desc": "short_desc",
+      "title": "title",
+      "type": "type",
+      "zone": "zone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ensembledeslieuxderestaurationdescro.032fd947",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Ensemble des lieux de restauration des CROUS",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ensemble-des-lieux-de-restauration-des-crous",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocalisation",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/ensemble-des-lieux-de-restauration-des-crous/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

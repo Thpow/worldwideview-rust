@@ -1,0 +1,50 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS_offshore_petroleum_licence_blocks_(ED50)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " A Licence is a geographically defined area for prospecting, exploration or extraction of petroleum resources.&nbsp; The North Sea Transition Authority's licensing system covers oil and gas within Great Britain, its territorial sea and on the UK Continental Shelf (UKCS). The Petroleum Act 1998 vests all rights to the nation's petroleum resources in the Crown, but the NSTA can grant licences that confer exclusive rights to 'search and bore for and get' petroleum. Licences fall into several categories. The principal distinctions are between onshore and offshore licences, and between exploration licences (which cover exploration alone) and production licences (which cover both exploration and production). The NSTA has discretion in the granting of licences to help maximise the economic recove",
+  "format": "declarative",
+  "id": "ckan-arcgis.ukgov.48a9d1ce33",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "UKCS offshore petroleum licence blocks (ED50) \u2014 Petroleum Licences Blocks ED50 PROD A",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "ukcs-offshore-petroleum-licence-blocks-ed50",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://open-data-ukcs-transition.hub.arcgis.com/datasets/a3f1d95e9bd847c5bb3b8a0d079f9e85_0",
+    "layerName": "PETROLEUM_LICENCES_BLOCKS_ED50_PROD_A",
+    "license": "see upstream terms",
+    "packageVersion": 1,
+    "portal": "uk-gov",
+    "serviceUrl": "https://services-eu1.arcgis.com/OZMfUznmLTnWccBc/arcgis/rest/services/UKCS_offshore_petroleum_licence_blocks_(ED50)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/plans-locaux-durbanisme-en-cours-dile-de-france1/exports/json?limit=5000"
+  },
+  "description": "Situation2015 Plans locaux d\u2019urbanisme en cours au 10 septembre 2015. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomcom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_encou": "date_encou",
+      "insee": "insee",
+      "nomcom": "nomcom",
+      "numdep": "numdep",
+      "objectid": "objectid",
+      "shape_leng": "shape_leng",
+      "st_areashape": "st_areashape",
+      "st_lengthshape": "st_lengthshape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.planslocauxdurbanismeencoursdiledefr.43616552",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Plans locaux d'urbanisme en cours d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plans-locaux-durbanisme-en-cours-dile-de-france1",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/plans-locaux-durbanisme-en-cours-dile-de-france1/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

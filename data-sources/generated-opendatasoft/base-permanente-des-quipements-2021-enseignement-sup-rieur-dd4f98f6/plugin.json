@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/bpe2016-ens-sup-form-serv/exports/json?limit=5000"
+  },
+  "description": " La base permanente des \u00e9quipements (BPE) est destin\u00e9e \u00e0 fournir le niveau d'\u00e9quipements et de services rendus sur un territoire \u00e0 la population. Cette base permet de produire diff\u00e9rentes donn\u00e9es, comme la pr\u00e9sence ou l'absence d'un \u00e9quipement, la densit\u00e9 d'un \u00e9quipement, ou un indicateur de disponibilit\u00e9 d'un \u00e9quipement du point de vue des habitants ; toutes ces donn\u00e9es sont rapport\u00e9es \u00e0 une zone. Ce jeu de donn\u00e9es couvre le domaine de l'enseignement sup\u00e9rieur, de la formation et des services de l'\u00e9ducation au niveau communal (arrondissement municipal et commune). D\u00e9finition d'un \u00e9quipement Un \u00e9quipement est d\u00e9fini comme un service rendu par un \u00e9tablissement. Ainsi, un \u00e9tablissement peut \u00eatre compt\u00e9 plusieurs fois dans la base, s\u2019il rend plusieurs services. Selon le domaine ou la source d",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "codgeo",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codgeo": "codgeo",
+      "dep": "dep",
+      "libgeo": "libgeo",
+      "nb_c401": "nb_c401",
+      "nb_c402": "nb_c402",
+      "nb_c403": "nb_c403",
+      "nb_c409": "nb_c409",
+      "nb_c501": "nb_c501"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bpe2016enssupformserv.dd4f98f6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Base permanente des \u00e9quipements 2021 \u2014 enseignement sup\u00e9rieur, formation et services de",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bpe2016-ens-sup-form-serv",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/bpe2016-ens-sup-form-serv/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,4 +1,4 @@
-# Web Map Auxiliary Features — Terminus Facilities
+# Auxiliary Features — Terminus Facilities
 
 WorldWideView Rust data-source package for `arcgis.fc60537d5c96.l1`.
 

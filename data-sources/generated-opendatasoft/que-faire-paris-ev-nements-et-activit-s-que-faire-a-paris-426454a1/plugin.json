@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/que-faire-a-paris-/exports/json?limit=5000"
+  },
+  "description": " Que faire \u00e0 Paris est l\u2019agenda participatif de la Ville de Paris. Vous trouverez ici tous les \u00e9v\u00e9nements et activit\u00e9s de Paris et sa r\u00e9gion publi\u00e9s sur le site. La structure du jeu de donn\u00e9es a \u00e9volu\u00e9. Les deux taxonomies \u2013 cat\u00e9gories et tags \u2013 ont \u00e9t\u00e9s rassembl\u00e9es en une seule. Les anciennes cat\u00e9gories \u00e9taient exclusives (un \u00e9v\u00e8nement ne pouvait avoir qu'une seule cat\u00e9gorie), et les cat\u00e9gories et tags choisis \u00e9taient souvent redondants ; nous avons donc conserv\u00e9 uniquement le classement par tags en transformant les anciennes cat\u00e9gories en tags, et nettoy\u00e9 les potentiels doublons. Site web : Que Faire \u00e0 Paris Le site Que faire \u00e0 Paris est un agenda participatif, les lieux parisiens tels que les Biblioth\u00e8ques et Mus\u00e9es de la Ville, les parcs et jardins, les centres d'animations, les piscin",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "address_name",
+    "latitude": "lat_lon.lat",
+    "longitude": "lat_lon.lon",
+    "properties": {
+      "date_end": "date_end",
+      "date_start": "date_start",
+      "description": "description",
+      "event_id": "event_id",
+      "id": "id",
+      "lead_text": "lead_text",
+      "title": "title",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.quefaireaparis.426454a1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Que Faire \u00e0 Paris ? - Ev\u00e8nements et activit\u00e9s",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "que-faire-a-paris-",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "lat_lon",
+    "homepage": "https://opendata.paris.fr/explore/dataset/que-faire-a-paris-/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

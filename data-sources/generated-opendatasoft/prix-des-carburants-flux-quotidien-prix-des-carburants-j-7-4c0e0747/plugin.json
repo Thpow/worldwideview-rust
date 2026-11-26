@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/prix-des-carburants-j-7/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es propose un suivi complet des prix des carburants (essence et diesel) pratiqu\u00e9s dans les stations-service de France. Issu du site officiel gouvernemental sur le prix des carburants, il regroupe les tarifs constat\u00e9s \u00e0 la derni\u00e8re date de mise \u00e0 jour (flux quotidien). Il couvre l'ensemble des types d'essence et de diesel disponibles sur le march\u00e9 fran\u00e7ais : Gazole, SP95, SP98, E10, E85 (Bio\u00e9thanol) et GPLc. G\u00e9olocalisation pr\u00e9cise : Enrichissement des donn\u00e9es avec la hi\u00e9rarchie administrative (r\u00e9gions, d\u00e9partements, EPCI). Disponibilit\u00e9 : Suivi des ruptures de stock par type de carburant. Services : Liste des services associ\u00e9s (boutique, gonflage, lavage, etc.). Localisation : Distinction entre les stations sur autoroute et sur route. Source : https://www.prix-carburants.go",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "address": "address",
+      "automate_24_24": "automate_24_24",
+      "city": "city",
+      "cp": "cp",
+      "fuel": "fuel",
+      "id": "id",
+      "name": "name",
+      "pop": "pop"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.prixdescarburantsj7.4c0e0747",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Prix des carburants - Flux Quotidien",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "prix-des-carburants-j-7",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/prix-des-carburants-j-7/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

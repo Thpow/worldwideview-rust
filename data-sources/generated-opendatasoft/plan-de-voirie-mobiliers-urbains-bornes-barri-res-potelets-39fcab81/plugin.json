@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/bornes-et-arceaux-de-stationnement-a-paris/exports/json?limit=5000"
+  },
+  "description": " Potelet pour v\u00e9hicule - Arceau pour v\u00e9hicule - Muret pour v\u00e9hicule - Borne de voirie - Anneau au sol - Borne de voirie escamotable - Bitte d'amarrage - Borne \u00e0 v\u00e9los - Arceau pour deux roues - Epingle deux roues moto - Epingle deux roues v\u00e9lo - Accroche v\u00e9lo - Arr\u00eatoir a v\u00e9los - Bornette v\u00e9los en libre service - Bornette autos en libre service - Borne pour v\u00e9hicule \u00e9lectrique - Bornette pour v\u00e9hicule \u00e9lectrique. Barri\u00e8re pivotante - Barri\u00e8re pi\u00e9ton - Poteau de barri\u00e8re pi\u00e9ton continue - Borne support de barri\u00e8re - Barri\u00e8re \u00e0 borne - Garde-corps - Glissi\u00e8re de s\u00e9curit\u00e9 - Muret de s\u00e9curit\u00e9 -S\u00e9parateur mobile Le Plan de Voirie de Paris : Le Plan de Voirie de Paris (PVP) est destin\u00e9 \u00e0 l'instruction technique des projets sur la voie publique, conform\u00e9ment au r\u00e8glement de voirie en vigueur. Le ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "num_pave",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "igds_level": "igds_level",
+      "lib_classe": "lib_classe",
+      "lib_level": "lib_level",
+      "num_pave": "num_pave",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bornesetarceauxdestationnementaparis.39fcab81",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Plan de voirie - Mobiliers urbains - Bornes - Barri\u00e8res - Potelets",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bornes-et-arceaux-de-stationnement-a-paris",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/bornes-et-arceaux-de-stationnement-a-paris/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/dotation-initiale-de-laide-regionale-a-lintroduction-de-produits-biologiques-au-/exports/json?limit=5000"
+  },
+  "description": " L\u2019objectif de l\u2019aide est d\u2019assurer une prise en charge d\u2019une partie du surco\u00fbt li\u00e9 \u00e0 l\u2019introduction de ces produits et d\u2019en favoriser le d\u00e9veloppement. Description des champs : Dotation : valeur calcul\u00e9e suivant le bar\u00e8me annuel ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_a_c_tablissement",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "commune": "commune",
+      "cp": "cp",
+      "dpt": "dpt",
+      "montant_de_la_dotation_2014": "montant_de_la_dotation_2014",
+      "nom_a_c_tablissement": "nom_a_c_tablissement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dotationinitialedelaideregionalealin.bb5ec4d9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Dotation initiale de l\u2019aide r\u00e9gionale \u00e0 l\u2019introduction de produits biologiques au sein des (data.iledefrance.fr)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dotation-initiale-de-laide-regionale-a-lintroduction-de-produits-biologiques-au-",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/dotation-initiale-de-laide-regionale-a-lintroduction-de-produits-biologiques-au-/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

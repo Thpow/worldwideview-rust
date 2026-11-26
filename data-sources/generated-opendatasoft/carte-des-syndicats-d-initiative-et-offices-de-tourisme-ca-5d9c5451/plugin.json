@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/carte-des-syndicats-dinitiative-et-offices-de-tourisme-2015/exports/json?limit=5000"
+  },
+  "description": " Liste des Offices de tourisme, Points Information Tourisme et Syndicats d'Initiative d'\u00cele-de-France Donn\u00e9es mises \u00e0 jour : ao\u00fbt 2019 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse": "adresse",
+      "adresse_complement": "adresse_complement",
+      "cp": "cp",
+      "insee": "insee",
+      "libgeo": "libgeo",
+      "raison_sociale": "raison_sociale",
+      "tel": "tel",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cartedessyndicatsdinitiativeetoffice.5d9c5451",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Carte des syndicats d'initiative et offices de tourisme",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "carte-des-syndicats-dinitiative-et-offices-de-tourisme-2015",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/carte-des-syndicats-dinitiative-et-offices-de-tourisme-2015/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

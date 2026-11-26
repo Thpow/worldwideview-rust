@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/communes-et-arrondissements-municipaux-annee-en-cours/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es rassemble les informations sur les communes franciliennes et arrondissements parisiens et fait partie du \"r\u00e9f\u00e9rentiel g\u00e9ographique\" Huwise / Opendatasoft. Il est filtr\u00e9 sur le dernier mill\u00e9sime (Ann\u00e9e en cours ou ann\u00e9e -1 selon la disponibilit\u00e9 des informations). Ces donn\u00e9es ont \u00e9t\u00e9 cr\u00e9\u00e9es \u00e0 partir de plusieurs sources diff\u00e9rentes. Donn\u00e9es Donn\u00e9es COG INSEE Donn\u00e9es IGN (GEOFLA/ADMINEXPRESS) Enrichissement/Modification Ajout des codes iso 3166-3. Les g\u00e9om\u00e9tries ont \u00e9t\u00e9 simplifi\u00e9es pour am\u00e9liorer les performances d'affichage sur la plateforme. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arrdep_code": "arrdep_code",
+      "arrdep_name": "arrdep_name",
+      "dep_code": "dep_code",
+      "dep_name": "dep_name",
+      "reg_code": "reg_code",
+      "reg_name": "reg_name",
+      "year": "year",
+      "ze2020_code": "ze2020_code"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.communesetarrondissementsmunicipauxa.48439d82",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Communes et arrondissements municipaux - ann\u00e9e en cours",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "communes-et-arrondissements-municipaux-annee-en-cours",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/communes-et-arrondissements-municipaux-annee-en-cours/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

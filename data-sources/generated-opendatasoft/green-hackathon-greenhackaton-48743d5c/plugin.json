@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/greenhackaton/exports/json?limit=5000"
+  },
+  "description": " Du 16 septembre 2020 au 14 octobre 2020, 71 \u00e9quipes de lyc\u00e9ens franciliens ont particip\u00e9 au Green Hackathon, le concours d\u2019id\u00e9es prim\u00e9es pour imaginer un lyc\u00e9e plus \u00e9cologique. Le jeu de donn\u00e9es pr\u00e9sente les 24 projets finalistes. Green Hackathon, k\u00e9sako ? \u00ab Green \u00bb (\u00ab vert \u00bb en anglais) parce que le concours est tourn\u00e9 vers le d\u00e9veloppement durable. \u00ab Hack \u00bb parce qu'il s'agit non pas de pirater quoi que ce soit, mais de mobiliser sa cr\u00e9ativit\u00e9 pour penser le lyc\u00e9e de demain. \u00ab Athon \u00bb parce que, comme dans un marathon, les groupes ont un temps limit\u00e9 pour b\u00e2tir leur projet. Trois cat\u00e9gories Plus de vert dans mon lyc\u00e9e Comment valoriser la nature (flore ou faune) dans mon lyc\u00e9e Mieux manger, mieux consommer ? Comment rendre plus durables la consommation et l'alimentation a\u200bu sein du lyc\u00e9",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_lycee",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "categorie": "categorie",
+      "description_courte_du_projet": "description_courte_du_projet",
+      "edition": "edition",
+      "nom_de_l_equipe": "nom_de_l_equipe",
+      "nom_du_lycee": "nom_du_lycee",
+      "nom_du_projet": "nom_du_projet",
+      "recompense": "recompense",
+      "uai": "uai"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.greenhackaton.48743d5c",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Green Hackathon",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "greenhackaton",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/greenhackaton/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

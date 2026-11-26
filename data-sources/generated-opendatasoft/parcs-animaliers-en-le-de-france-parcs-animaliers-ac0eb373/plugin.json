@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/parcs-animaliers/exports/json?limit=5000"
+  },
+  "description": " Liste des parcs animaliers franciliens : zoos, aquariums, fermes p\u00e9dagogiques... Sont indiqu\u00e9s : nom de l'\u00e9tablissement , adresse, code postal, commune, donn\u00e9es GPS (format WGS84), le site web, l'adresse email de contact, le t\u00e9l\u00e9phone, les jours et heures d'ouverture, la gratuit\u00e9 ou non des visites, l'ouverture et les conditions d'acc\u00e8s suite au d\u00e9confinement. Si des \u00e9tablissements ont \u00e9t\u00e9 oubli\u00e9s, nous vous remercions de nous les signaler en nous pr\u00e9cisant, si possible, l'adresse de leur site internet. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "gps.lat",
+    "longitude": "gps.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commune": "commune",
+      "cp": "cp",
+      "description": "description",
+      "id": "id",
+      "nom": "nom",
+      "type": "type",
+      "web": "web"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.parcsanimaliers.ac0eb373",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Parcs animaliers en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "parcs-animaliers",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "gps",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/parcs-animaliers/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

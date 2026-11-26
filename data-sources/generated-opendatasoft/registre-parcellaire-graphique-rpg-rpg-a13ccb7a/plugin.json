@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/rpg/exports/json?limit=5000"
+  },
+  "description": " [RPG \u00c9dition 2022] Contours des parcelles et \u00eelots culturaux et leur groupe de cultures majoritaire Le Registre Parcellaire Graphique (RPG) est un syst\u00e8me d\u2019information g\u00e9ographique permettant l\u2019identification des parcelles agricoles, g\u00e9r\u00e9 par l\u2019ASP (Agence de Service et de Paiement). Ces donn\u00e9es fournissent des informations d\u00e9taill\u00e9es sur l\u2019occupation du sol et les structures fonci\u00e8res et elles correspondent \u00e0 l\u2019ensemble des limites de parcelles agricoles d\u00e9clar\u00e9es l\u2019ann\u00e9e N, dans leur situation connue et arr\u00eat\u00e9e au 1er janvier de l\u2019ann\u00e9e N+1. Le RPG permet de conna\u00eetre la localisation et certaines caract\u00e9ristiques des parcelles des exploitants agricoles ayant d\u00e9pos\u00e9 une d\u00e9claration en vue d\u2019une aide de la PAC (Politique Agricole Commune). Le RPG doit \u00eatre mani\u00e9 avec prudence pour les an",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle_groupe_culture",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_cultu": "code_cultu",
+      "code_group": "code_group",
+      "culture_d1": "culture_d1",
+      "id_parcel": "id_parcel",
+      "libelle_culture": "libelle_culture",
+      "libelle_culture_derobee_1": "libelle_culture_derobee_1",
+      "libelle_groupe_culture": "libelle_groupe_culture",
+      "surf_parc": "surf_parc"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.rpg.a13ccb7a",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Registre parcellaire graphique (RPG)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "rpg",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/rpg/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

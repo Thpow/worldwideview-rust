@@ -451,8 +451,8 @@ mod tests {
             );
         }
         assert!(
-            loaded.len() >= 500,
-            "expected generated OpenDataSoft catalog to remain at 500+ packages, got {}",
+            loaded.len() >= 900,
+            "expected generated OpenDataSoft catalog to remain at 900+ packages, got {}",
             loaded.len()
         );
     }
@@ -495,7 +495,7 @@ mod tests {
         let mut files = Vec::new();
         visit_manifest_files(&root, 0, &mut files);
         assert!(
-            files.len() >= 13_600,
+            files.len() >= 14_100,
             "expected the integrated catalog to remain present, got {} packages",
             files.len()
         );

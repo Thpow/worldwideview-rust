@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/elections-regionales-2015-1ertour/exports/json?limit=5000"
+  },
+  "description": " R\u00e9sultats du 1er tour des \u00e9lections r\u00e9gionales du 06 D\u00e9cembre 2015 par bureau de vote, quartier, arrondissement et circonscription. Vous retrouverez : Nombre de procurations Nombre d\u2019inscrits Nombre d\u2019\u00e9margements Nombre de votants Nombre de blancs Nombre de nuls Nombre d\u2019exprim\u00e9s Les r\u00e9sultats pour chaque candidat Un identifiant ID_BVOTE permet de r\u00e9aliser une jointure avec les jeux de donn\u00e9es g\u00e9ographiques des secteurs de bureaux de vote Ces r\u00e9sultats correspondent aux extraits le soir de scrutin du Syst\u00e8me d'information \u00e9lection de la Ville de Paris ( \"Sigles r\u00e9sultats\" jusqu'en 2015 et de \"Paris Vote\" \u00e0 partir de 2017). Nous attirons l'attention des utilisateurs sur le fait que des \u00e9carts peuvent exister entre les r\u00e9sultats de ces fichiers et ceux publi\u00e9s par le Minist\u00e8re de l\u2019Int\u00e9rieu",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "id_bvote",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee": "annee",
+      "date": "date",
+      "id_bvote": "id_bvote",
+      "num_arrond": "num_arrond",
+      "num_circ": "num_circ",
+      "num_quartier": "num_quartier",
+      "scrutin": "scrutin",
+      "tour": "tour"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.electionsregionales20151ertour.5ea937c2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Elections - R\u00e9gionales 2015 - 1erTour",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "elections-regionales-2015-1ertour",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/elections-regionales-2015-1ertour/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

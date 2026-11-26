@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/jardins-ouverts-2023/exports/json?limit=5000"
+  },
+  "description": " Jardins ouverts revient du 1er juillet au 27 ao\u00fbt 2023. L\u2019occasion de (re)d\u00e9couvrir le patrimoine naturel de l\u2019\u00cele-de-France gr\u00e2ce \u00e0 une programmation de pr\u00e8s de 500 animations alliant nature et culture dans plus de 200 jardins. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "location_name",
+    "latitude": "location_coordinates.lat",
+    "longitude": "location_coordinates.lon",
+    "properties": {
+      "canonicalurl": "canonicalurl",
+      "conditions_fr": "conditions_fr",
+      "description_fr": "description_fr",
+      "keywords_fr": "keywords_fr",
+      "longdescription_fr": "longdescription_fr",
+      "slug": "slug",
+      "title_fr": "title_fr",
+      "uid": "uid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.jardinsouverts2023.51a16175",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Jardins ouverts 2023",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "jardins-ouverts-2023",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "location_coordinates",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/jardins-ouverts-2023/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

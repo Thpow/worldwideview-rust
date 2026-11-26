@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/bornes-topographiques-des-hauts-de-seine/exports/json?limit=5000"
+  },
+  "description": " Bornes topographiques sur le r\u00e9seau primaire pour le rattachement des relev\u00e9s Pour garantir une meilleure pr\u00e9cision sur les lev\u00e9s (cr\u00e9ation d'un plan ou d'une carte \u00e0 partir d'informations relev\u00e9es sur le terrain), le Conseil d\u00e9partemental a financ\u00e9 l'implantation de bornes topographiques r\u00e9parties sur le d\u00e9partement (Canevas d\u00e9partemental rattach\u00e9 dans les syst\u00e8mes de r\u00e9f\u00e9rence en planim\u00e9trie au RGF93 et en altim\u00e9trie au r\u00e9seau IGN69). Quatorze bornes espac\u00e9es de 3 km ont ainsi \u00e9t\u00e9 positionn\u00e9es sur le territoire des Hauts-de-Seine. Observations particuli\u00e8res Donn\u00e9es p\u00e9rennes. L'implantation de ces bornes a \u00e9t\u00e9 r\u00e9alis\u00e9 afin d'avoir une uniformisation des relev\u00e9s topographiques. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "identifian",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "commune": "commune",
+      "cp": "cp",
+      "identifian": "identifian",
+      "localisati": "localisati",
+      "nature": "nature",
+      "observatio": "observatio",
+      "x_cc49": "x_cc49"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bornestopographiquesdeshautsdeseine.58d988ad",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Bornes topographiques",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bornes-topographiques-des-hauts-de-seine",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/bornes-topographiques-des-hauts-de-seine/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

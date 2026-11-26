@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/patrimoines-en-poesie-2025/exports/json?limit=5000"
+  },
+  "description": " Du 20 septembre au 15 d\u00e9cembre 2025, le concours \u00ab Patrimoines en po\u00e9sie \u00bb, organis\u00e9 par la R\u00e9gion et la Drac \u00cele-de-France, invite les enfants de 8 \u00e0 12 ans \u00e0 laisser libre cours \u00e0 leur imagination en composant, chez eux ou dans le cadre d'un atelier, un po\u00e8me sur le patrimoine francilien. Les po\u00e9sies les plus cr\u00e9atives seront r\u00e9compens\u00e9es ! De nombreux lots exceptionnels r\u00e9compensent les gagnants : entr\u00e9es au mus\u00e9e, ch\u00e8ques-culture, abonnements aux magazines partenaires du concours (Le Petit L\u00e9onard, Virgule...). Le jeu-concours propose 2 modes de participation : dans le cadre familial ou dans le cadre d'un atelier d'\u00e9criture dont le pr\u00e9sent jeu de donn\u00e9es donne les informations. En savoir plus sur la 10e \u00e9dition de Patrimoines en po\u00e9sie ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geolocalisation.lat",
+    "longitude": "geolocalisation.lon",
+    "properties": {
+      "categorie": "categorie",
+      "conditions": "conditions",
+      "dates": "dates",
+      "horaires": "horaires",
+      "inscriptions": "inscriptions",
+      "institution": "institution",
+      "nom": "nom",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.patrimoinesenpoesie2025.cf0ef6e4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Patrimoines en po\u00e9sie 2025",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "patrimoines-en-poesie-2025",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocalisation",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/patrimoines-en-poesie-2025/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

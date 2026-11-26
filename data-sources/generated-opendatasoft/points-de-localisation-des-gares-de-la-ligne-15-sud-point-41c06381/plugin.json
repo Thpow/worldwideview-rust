@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/point-de-localisation-des-gares-de-la-ligne-15-sud/exports/json?limit=5000"
+  },
+  "description": " Le Grand Paris Express est un projet de m\u00e9tro automatique qui s\u2019inscrit dans le cadre du Nouveau Grand Paris des transports et dont la r\u00e9alisation va s\u2019\u00e9chelonner d\u2019ici \u00e0 2030. Au sein du Grand Paris Express, le pr\u00e9sent jeu de donn\u00e9es porte sur le \u00ab r\u00e9seau de transport public du Grand Paris \u00bb, dont la ma\u00eetrise d\u2019ouvrage est assur\u00e9e par l\u2019\u00e9tablissement public Soci\u00e9t\u00e9 du Grand Paris au titre de la loi n\u00b0 2010-597 du 3 juin 2010 relative au Grand Paris et dont les principales caract\u00e9ristiques sont d\u00e9crites dans le sch\u00e9ma d\u2019ensemble approuv\u00e9 par le d\u00e9cret n\u00b0 2011-1011 du 24 ao\u00fbt 2011. --- Avertissement --- Les donn\u00e9es sont indicatives au moment de leur publication. Elles sont susceptibles d\u2019\u00eatre mises \u00e0 jour tout au long de l\u2019avancement de la conception des projets d\u2019infrastructure du R\u00e9seau ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code": "code",
+      "libelle": "libelle",
+      "objectid": "objectid",
+      "objet": "objet",
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pointdelocalisationdesgaresdelaligne.41c06381",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Points de localisation des gares de la ligne 15 sud",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "point-de-localisation-des-gares-de-la-ligne-15-sud",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/point-de-localisation-des-gares-de-la-ligne-15-sud/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

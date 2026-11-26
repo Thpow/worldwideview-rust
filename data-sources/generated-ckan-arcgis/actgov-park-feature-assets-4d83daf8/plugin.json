@@ -1,0 +1,50 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Park_Feature_Assets/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " This point dataset shows the locations of Park Features in the Australian Capital Territory. These assets are either owned or managed by City Services, City and Environment Directorate (CED) and Parks and Conservation Service, City and Environment Directorate (CED). Assets managed and / or owned privately, by other ACT Government Directorates or by the Federal Government may not be included. Attributes include location description, suburb, asset sub type (Bird Hide, Bird Roost, Canberra Centenary Trail 100 Gateway, Entry Archway, Habitat Tree, Historic Site, Katy Gallagher Seating Wall, Metal Tree, Possum Run, Power Pole) and material (e.g. meal, timber). These assets are captured and maintained in the asset database through the works as executed (WAE) handover process or field audits. Fo",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.4d83daf8f0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point",
+    "ckan"
+  ],
+  "name": "ACTGOV Park Feature Assets",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 1,
+    "ckanPackage": "actgov-park-feature-assets1",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Park_Feature_Assets/FeatureServer/1",
+    "layerName": "ACTGOV Park Feature Assets",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Park_Feature_Assets/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

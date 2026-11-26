@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/emprises-des-plans-de-secteur/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es pr\u00e9sente les emprises g\u00e9ographiques des secteurs provenant du jeu de donn\u00e9es Plans de secteur . Qualit\u00e9 ATTENTION : certains plans sont pour l'instant indisponibles au t\u00e9l\u00e9chargement. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_sect_1",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date": "date",
+      "departement": "departement",
+      "nom_sect_1": "nom_sect_1",
+      "numero": "numero",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.emprisesdesplansdesecteur.039fbb34",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Emprises des plans de secteur",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "emprises-des-plans-de-secteur",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/emprises-des-plans-de-secteur/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

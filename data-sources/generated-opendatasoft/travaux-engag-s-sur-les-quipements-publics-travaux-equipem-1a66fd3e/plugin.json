@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/travaux_equipements_publics/exports/json?limit=5000"
+  },
+  "description": " Travaux engag\u00e9s sur les \u00e9quipements publics Ce jeu de donn\u00e9es pr\u00e9sente la localisation des travaux en cours ou termin\u00e9s sur les \u00e9quipements publics de la Ville de Paris. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "annee_livraison": "annee_livraison",
+      "code_postal": "code_postal",
+      "date_livraison": "date_livraison",
+      "equipement": "equipement",
+      "service": "service",
+      "type_construction": "type_construction",
+      "type_equipement": "type_equipement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.travauxequipementspublics.1a66fd3e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Travaux engag\u00e9s sur les \u00e9quipements publics",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "travaux_equipements_publics",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/travaux_equipements_publics/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

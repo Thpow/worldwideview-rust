@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/mos-occupation-du-sol-2025-and-2021-en-79-postes-de-la-region-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " \u00c9volution spatio-temporelle de l'occupation du sol en \u00cele-de-France entre 2021 et 2025. \u00c0 chaque mise \u00e0 jour les dates ant\u00e9rieures peuvent \u00eatre modifi\u00e9es. Cette couche remplace les versions pr\u00e9c\u00e9dentes. La version livr\u00e9e en f\u00e9vrier 2026 sera am\u00e9lior\u00e9e r\u00e9guli\u00e8rement et de nouvelles versions seront disponibles deux fois par an. Le mode d'occupation de l'IPR est entr\u00e9 dans une phase active d'am\u00e9lioration de sa qualit\u00e9 graphique et de ses usages, dont la premi\u00e8re phase consistait \u00e0 introduire l'ensemble des espaces publics (routes, places, trottoirs, talus) qu'importe leur dimension. Ces travaux vont se poursuivre et l'IPR pr\u00e9voit de corriger notamment : l'identification des espaces verts ; les postes d'\u00e9quipements (\u00e9ducation, sant\u00e9, sport) etc. ; l'habitat et l'activit\u00e9 avec la possibilit\u00e9 d",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "2021poste",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "2021poste": "2021poste",
+      "2025poste": "2025poste",
+      "insee": "insee",
+      "mos2021": "mos2021",
+      "mos2025": "mos2025",
+      "st_area_sh": "st_area_sh",
+      "st_length": "st_length"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.mosoccupationdusol2025and2021en79pos.5ea44b6b",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Occupation du sol 2025 & 2021 en 79 Postes de la r\u00e9gion \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "mos-occupation-du-sol-2025-and-2021-en-79-postes-de-la-region-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/mos-occupation-du-sol-2025-and-2021-en-79-postes-de-la-region-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

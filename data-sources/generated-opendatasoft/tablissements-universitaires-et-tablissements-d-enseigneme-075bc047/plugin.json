@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/etablissements-universitaires-et-etablissements-denseignement-general-superieur0/exports/json?limit=5000"
+  },
+  "description": " [Situation 2015] Les \u00e9tablissements universitaires et \u00e9tablissements d'enseignement g\u00e9n\u00e9ral sup\u00e9rieur priv\u00e9. Unit\u00e9s de formation et de recherche et/ou Antenne d'UFR, Instituts universitaires professionnalis\u00e9s (IUP), Instituts universitaires de technologie et/ou antennes d'IUT, autres \u00e9tablissements universitaires publics et priv\u00e9s. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "cp": "cp",
+      "insee": "insee",
+      "objectid": "objectid",
+      "patronyme": "patronyme"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.etablissementsuniversitairesetetabli.075bc047",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9tablissements universitaires et \u00e9tablissements d'enseignement g\u00e9n\u00e9ral sup\u00e9rieur priv\u00e9",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "etablissements-universitaires-et-etablissements-denseignement-general-superieur0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/etablissements-universitaires-et-etablissements-denseignement-general-superieur0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/aides-aux-reseaux-culturels-franciliens-2008-2013/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es concerne les aides aux r\u00e9seaux culturels franciliens de 2008 \u00e0 2014. Depuis 2005, les aides aux r\u00e9seaux soutiennent le fonctionnement de structures professionnelles franciliennes, repr\u00e9sentatives (notamment en nombre d\u2019adh\u00e9rents) d\u2019une esth\u00e9tique ou d\u2019un secteur artistique ou culturel \u00e0 l\u2019\u00e9chelle r\u00e9gionale, et qui permettent de mettre des moyens en commun. En 2013, 23 r\u00e9seaux ont b\u00e9n\u00e9fici\u00e9 de l\u2019aide de la R\u00e9gion. B\u00e9n\u00e9ficiaires Tout r\u00e9seau culturel francilien Conditions d\u2019\u00e9ligibilit\u00e9 - Etre repr\u00e9sentatif \u00e0 l\u2019\u00e9chelon r\u00e9gional, par l\u2019ampleur du regroupement ou par le caract\u00e8re innovant ou in\u00e9dit des formes d\u2019interventions propos\u00e9es - Proposer une offre de mutualisation de moyens dont l\u2019efficacit\u00e9 et la pertinence peuvent \u00eatre appr\u00e9ci\u00e9es aupr\u00e8s des adh\u00e9rents - Disposer de pa",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_administrative_du_tiers_beneficiaire",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "beneficiaire": "beneficiaire",
+      "commission": "commission",
+      "dossier": "dossier",
+      "exercice_de_la_premiere_decision": "exercice_de_la_premiere_decision",
+      "famille_de_procedure_du_dossier": "famille_de_procedure_du_dossier",
+      "montant_vote": "montant_vote",
+      "objet_du_dossier": "objet_du_dossier",
+      "type_de_tiers": "type_de_tiers"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.aidesauxreseauxculturelsfranciliens2.18848ea4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Aides aux r\u00e9seaux culturels franciliens 2008-2014",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aides-aux-reseaux-culturels-franciliens-2008-2013",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/aides-aux-reseaux-culturels-franciliens-2008-2013/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

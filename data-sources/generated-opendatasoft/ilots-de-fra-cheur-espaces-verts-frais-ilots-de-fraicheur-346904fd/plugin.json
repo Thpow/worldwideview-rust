@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/ilots-de-fraicheur-espaces-verts-frais/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense les espaces verts \u00ab frais \u00bb de la Ville de Paris ainsi que certains parcs et jardins de l\u2019Etat class\u00e9s en fonction de leur part de v\u00e9g\u00e9tation haute (ombrage attendu) et de leurs ouvertures nocturnes. Cette classification propos\u00e9e par l\u2019APUR (Atelier parisien d\u2019urbanisme), est issue de l\u2019\u00e9tude command\u00e9e par la Ville de Paris sur le couvert v\u00e9g\u00e9tal et la canop\u00e9e qui a permis de cartographier la v\u00e9g\u00e9tation haute de plus de 8m de haut, sur l\u2019ensemble du territoire parisien. La part de v\u00e9g\u00e9tation haute permet en journ\u00e9e de d\u00e9terminer si l\u2019espace vert en question est : Tr\u00e8s expos\u00e9 au soleil donc plut\u00f4t chaud (moins de 25% de v\u00e9g\u00e9tation haute) Partiellement ombrag\u00e9 donc mod\u00e9r\u00e9ment frais (de 25 \u00e0 50% de v\u00e9g\u00e9tation haute) Tr\u00e8s ombrag\u00e9 donc frais (plus de 50% de v\u00e9g\u00e9tation",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "arrondissement": "arrondissement",
+      "identifiant": "identifiant",
+      "nom": "nom",
+      "nsq_espace_vert": "nsq_espace_vert",
+      "p_vegetation_h": "p_vegetation_h",
+      "proportion_vegetation_haute": "proportion_vegetation_haute",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ilotsdefraicheurespacesvertsfrais.346904fd",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Ilots de fra\u00eecheur - Espaces verts \"frais\"",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ilots-de-fraicheur-espaces-verts-frais",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/ilots-de-fraicheur-espaces-verts-frais/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

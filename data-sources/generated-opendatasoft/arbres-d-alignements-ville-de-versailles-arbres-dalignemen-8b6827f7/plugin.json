@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/arbres-dalignements/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es des espaces verts de la Ville de Versailles.Ce jeu de donn\u00e9es contient les arbres d'alignements, les arbres situ\u00e9s dans les parcs et jardins de la ville, les arbres remarquables, les parcs et jardins publics. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "espece": "espece",
+      "francais": "francais",
+      "nom_voie": "nom_voie",
+      "objectid": "objectid",
+      "objectid_1": "objectid_1",
+      "quartier": "quartier",
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.arbresdalignements.8b6827f7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Arbres d'alignements - Ville de Versailles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "arbres-dalignements",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/arbres-dalignements/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/aev_poi_photos/exports/json?limit=5000"
+  },
+  "description": " Cette couche de points permet de recenser les points d\u2019int\u00e9r\u00eats identifi\u00e9s dans le cadre du projet de communication \u00ab balade en for\u00eat \u00bb. Cette donn\u00e9e est constitu\u00e9e sur le terrain avec l\u2019aide de GPS et photo-interpr\u00e9tation. L\u00e9gende des colonnes : Nom Alias Type Description OBJECTID OBJECTID Identifiant d\u2019objet Identifiant SDE NUM NUM Entier long Num\u00e9ro incr\u00e9ment\u00e9 en fonction du sens de la balade (de 0 \u00e0 N o\u00f9 0 = parking et 99 = point d\u2019int\u00e9r\u00eat non diffus\u00e9 au public) NOM NOM Texte Nom du point se retrouvant sur le plan for\u00eat PHOT PHOT Texte Nom de la photo sur le serveur avec son extension(.bmp/.jpg/.tiff) NOM_B NOM_B Texte Nom de la balade NUM_PRIF Num\u00e9ro_PRIF Entier long Num\u00e9ro du PRIF OPER OPER Texte Nom de l\u2019op\u00e9rateur COM COM Texte Description du point d\u2019int\u00e9r\u00eat ID_PROMENADE ID_PROMENA",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "com": "com",
+      "id_promena": "id_promena",
+      "nom": "nom",
+      "nom_b": "nom_b",
+      "num": "num"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.aevpoiphotos.42e5b4a8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Points d'int\u00e9r\u00eats avec photos (projet balade) - 2014",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aev_poi_photos",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/aev_poi_photos/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

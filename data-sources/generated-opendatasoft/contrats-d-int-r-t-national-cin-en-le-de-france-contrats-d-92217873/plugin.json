@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/contrats-dinteret-national-cin-en-ile-de-france0/exports/json?limit=5000"
+  },
+  "description": " [Situation 2020] Contrats d'int\u00e9r\u00eat national (CIN) en \u00cele-de-France. Un contrat d'int\u00e9r\u00eat national (CIN) est un partenariat entre l'\u00c9tat, les collectivit\u00e9s, et des acteurs \u00e9conomiques publics et priv\u00e9s, afin de faire \u00e9merger des projets d'am\u00e9nagement d'envergure nationale. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "objectid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cin": "cin",
+      "date": "date",
+      "etat": "etat",
+      "objectid": "objectid",
+      "st_areashape": "st_areashape",
+      "st_lengthshape": "st_lengthshape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.contratsdinteretnationalcineniledefr.92217873",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Contrats d'int\u00e9r\u00eat national (CIN) en \u00cele-de-France.",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "contrats-dinteret-national-cin-en-ile-de-france0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/contrats-dinteret-national-cin-en-ile-de-france0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

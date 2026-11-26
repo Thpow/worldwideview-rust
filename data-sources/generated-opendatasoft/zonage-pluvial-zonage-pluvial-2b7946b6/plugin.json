@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/zonage-pluvial/exports/json?limit=5000"
+  },
+  "description": " Zonage du R\u00e8glement pluvial de Paris Le zonage pluvial de Paris, opposable depuis mars 2018 et annex\u00e9 au PLUb, a fait l'objet d'une r\u00e9vision en octobre 2025. Cette r\u00e9vision est entr\u00e9e en vigueur le 1 er janvier 2026. L'objectif du zonage pluvial est de valoriser l'eau de pluie au plus pr\u00e8s de l'endroit o\u00f9 elle tombe et de r\u00e9duire les rejets vers le r\u00e9seau d'assainissement, afin de pr\u00e9server la qualit\u00e9 de la Seine et la ressource en eau, de r\u00e9duire le risque d\u2019inondation par d\u00e9bordement du r\u00e9seau, de favoriser la cr\u00e9ation d\u2019\u00eelots de fra\u00eecheur et de soutenir la biodiversit\u00e9. Le zonage pluvial fixe les r\u00e8gles de gestion des eaux pluviales applicables \u00e0 tous les projets de construction ou d'am\u00e9nagement, publics et priv\u00e9s, entrant dans le champ d'application du r\u00e8glement. Pour tout projet, l'o",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "type",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "superficie_ha": "superficie_ha",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zonagepluvial.2b7946b6",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Zonage pluvial",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zonage-pluvial",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/zonage-pluvial/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

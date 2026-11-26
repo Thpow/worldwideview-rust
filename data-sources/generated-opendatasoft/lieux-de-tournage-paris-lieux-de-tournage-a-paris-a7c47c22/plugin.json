@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/lieux-de-tournage-a-paris/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es inventoriant les lieux de tournage de film \u00e0 Paris Lieux de tournage de sc\u00e8ne en ext\u00e9rieur \u00e0 Paris depuis 2016. Les donn\u00e9es de l'ann\u00e9e en cours ne sont pas publi\u00e9es. Les tournages d\u00e9signent les longs m\u00e9trages, les s\u00e9ries et les t\u00e9l\u00e9films, r\u00e9alis\u00e9s \u00e0 l\u2019ext\u00e9rieur. Les lieux de tournage de l\u2019ann\u00e9e en cours ne sont pas diffus\u00e9s. Depuis 2017, les informations sont issues de l\u2019application AGATE, application d'instruction des demandes de tournage utilis\u00e9e par la Mission Cin\u00e9ma. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_tournage",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse_lieu": "adresse_lieu",
+      "annee_tournage": "annee_tournage",
+      "ardt_lieu": "ardt_lieu",
+      "id_lieu": "id_lieu",
+      "nom_producteur": "nom_producteur",
+      "nom_realisateur": "nom_realisateur",
+      "nom_tournage": "nom_tournage",
+      "type_tournage": "type_tournage"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lieuxdetournageaparis.a7c47c22",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Lieux de tournage \u00e0 Paris",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lieux-de-tournage-a-paris",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/lieux-de-tournage-a-paris/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/plu-annexes-droit-de-preemption-urbain-renforce/exports/json?limit=5000"
+  },
+  "description": " Parcelles soumises au Droit de Pr\u00e9emption Urbain Renforc\u00e9. Informations annex\u00e9es au PLU de Paris Donn\u00e9es conformes aux derni\u00e8res d\u00e9lib\u00e9rations du Conseil de Paris les ayant modifi\u00e9es (7 octobre 2025); Documentation compl\u00e8te : cf. PLU_ANX_DPUR.PDF en pi\u00e8ce jointe Donn\u00e9es disponibles pour information et sans valeur r\u00e9glementaire. Pour acc\u00e9der au PLU officiel (en PDF), consulter le Portail des R\u00e8gles d'Urbanisme Pour acc\u00e9der aux autres donn\u00e9es du PLU disponibles sur l'Opendata, consulter cette page Les documents et donn\u00e9es du PLU sont \u00e9galement t\u00e9l\u00e9chargeables sur le G\u00e9oportail National de l'Urbanisme ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nase",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "n_sq_delib": "n_sq_delib",
+      "n_sq_dpur": "n_sq_dpur",
+      "nar": "nar",
+      "nase": "nase",
+      "npc": "npc",
+      "st_area_sh": "st_area_sh",
+      "st_perimet": "st_perimet"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pluannexesdroitdepreemptionurbainren.57920d21",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "PLU - Annexes - Droit de Pr\u00e9emption Urbain Renforc\u00e9",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plu-annexes-droit-de-preemption-urbain-renforce",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/plu-annexes-droit-de-preemption-urbain-renforce/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/etablissements_publics_locaux_d_enseignement/exports/json?limit=5000"
+  },
+  "description": " Localisation des ensembles immobiliers qui composent les EPLE. Ex : Un EPLE, lyc\u00e9e, peut \u00eatre compos\u00e9 de deux EI, site principal et Annexe. Champs : ID_EI : identifiant unique de l\u2019ensemble immobilier Patronyme : nom de l\u2019\u00e9tablissement INSEE : code INSEE de la commune de localisation de l\u2019EI CP_EI : Code postal de la commune de localisation de l\u2019EI Dep : D\u00e9partement de localisation de l\u2019EI Commune : nom de la commune de localisation de l\u2019EI Type : qualification de l\u2019EI Geolocalisation bd_adresse_2011 : g\u00e9olocalisation r\u00e9alis\u00e9e \u00e0 partir de la bd adresse de l\u2019IGN (2011) Manuelle_orthophotoaerienne : g\u00e9olocalisation faite par rapport \u00e0 une orthophothographie de 2008 Hors_zone : Un EI se situe en bretagne et n\u2019a pas \u00e9t\u00e9 g\u00e9olocalis\u00e9 X et Y : coordonn\u00e9es de g\u00e9olocalisation WGS84 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "patronyme",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "commune": "commune",
+      "cp_ei": "cp_ei",
+      "dep": "dep",
+      "geolocalis": "geolocalis",
+      "id_ei": "id_ei",
+      "insee": "insee",
+      "patronyme": "patronyme",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.etablissementspublicslocauxdenseigne.f39dedd1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9tablissements publics locaux d\u2019enseignement",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "etablissements_publics_locaux_d_enseignement",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/etablissements_publics_locaux_d_enseignement/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

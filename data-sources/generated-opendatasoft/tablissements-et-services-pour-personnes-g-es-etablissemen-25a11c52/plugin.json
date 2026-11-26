@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/etablissements_et_services_pour_personnes_agees/exports/json?limit=5000"
+  },
+  "description": " Liste des \u00e9tablissements et services pour personnes \u00e2g\u00e9es situ\u00e9s en \u00cele-de-France (source FINESS /15-05-2013) et g\u00e9olocalisation : \u00e9tablissements d'H\u00e9bergement pour Personnes \u00c2g\u00e9es (hospices, maisons de retraites, logement, accueil temporaire) ; services sanitaires de maintien \u00e0 domicile (centres de jour) ; services sociaux (foyers clubs restaurants,aide m\u00e9nag\u00e8re \u00e0 domicile, alarme m\u00e9dico-sociale, repas \u00e0 domicile, services d'aides) ; \u00e9tablissements exp\u00e9rimentaux en faveur des personnes \u00e2g\u00e9es ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_administrative_1",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse_administrative_1": "adresse_administrative_1",
+      "adresse_administrative_2": "adresse_administrative_2",
+      "adresse_complete": "adresse_complete",
+      "finess_ej": "finess_ej",
+      "finess_et": "finess_et",
+      "raison_sociale": "raison_sociale",
+      "raison_sociale_entite_juridique": "raison_sociale_entite_juridique",
+      "voie": "voie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.etablissementsetservicespourpersonne.25a11c52",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9tablissements et services pour personnes \u00e2g\u00e9es",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "etablissements_et_services_pour_personnes_agees",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/etablissements_et_services_pour_personnes_agees/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

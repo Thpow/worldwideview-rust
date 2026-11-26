@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/crte/exports/json?limit=5000"
+  },
+  "description": " Les territoires franciliens couverts par un contrat pour la r\u00e9ussite de la transition \u00e9cologique (CRTE). Dans le contexte de la territorialisation de planification \u00e9cologique, les Contrats pour la r\u00e9ussite de la transition \u00e9cologique \u2013 anciennement Contrats de relance et de transition \u00e9cologique \u2013, deviennent le lieu privil\u00e9gi\u00e9 de l'accompagnement par l\u2019\u00c9tat des collectivit\u00e9s locales dans la mise en \u0153uvre, \u00e0 l'\u00e9chelle des bassins de vie, de leur projet de territoire en coh\u00e9rence avec la strat\u00e9gie retenue au niveau r\u00e9gional dans le cadre des \u00ab conf\u00e9rences des parties \u00bb (COP). Processus de cr\u00e9ation de la donn\u00e9e Donn\u00e9es r\u00e9cup\u00e9r\u00e9es aupr\u00e8s de l' ANCT et cr\u00e9ation des entit\u00e9s g\u00e9ographiques par agr\u00e9gation du r\u00e9f\u00e9rentiel des communes de l' IGN (BD-TOPO). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "t_comm_crt",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_signa": "date_signa",
+      "shape_leng": "shape_leng",
+      "t_comm_c_1": "t_comm_c_1",
+      "t_comm_crt": "t_comm_crt"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.crte.5e95ad3e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Contrats pour la r\u00e9ussite de la transition \u00e9cologique (CRTE) en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "crte",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/crte/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

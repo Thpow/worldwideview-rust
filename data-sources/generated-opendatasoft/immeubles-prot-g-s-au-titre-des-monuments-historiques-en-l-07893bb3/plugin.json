@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/immeubles-proteges-au-titre-des-monuments-historiques/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense les \u00e9difices et immeubles situ\u00e9s en \u00cele-de-France qui ont \u00e9t\u00e9 ou sont prot\u00e9g\u00e9s au titre des monuments historiques, par classement ou par inscription, depuis 1840 jusqu'\u00e0 aujourd'hui. Il s'agit d'une extraction r\u00e9gionale de la liste nationale publi\u00e9e par le minist\u00e8re de la Culture, elle-m\u00eame issue de la base M\u00e9rim\u00e9e. Les informations proviennent des arr\u00eat\u00e9s et dossiers de protection \u00e9tablis par le service des monuments historiques. Les notices reprennent les termes de l'arr\u00eat\u00e9 de protection et constituent la liste g\u00e9n\u00e9rale des immeubles prot\u00e9g\u00e9s pr\u00e9vue par le Code du patrimoine (article R. 621-80). Contenu Les \u00e9difices prot\u00e9g\u00e9s rel\u00e8vent de toutes les cat\u00e9gories d'architecture : \u00e9difices religieux, ch\u00e2teaux et demeures, immeubles et h\u00f4tels particuliers, ouvrages de",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "denomination_de_l_edifice",
+    "latitude": "coordonnees_au_format_wgs84.lat",
+    "longitude": "coordonnees_au_format_wgs84.lon",
+    "properties": {
+      "autre_appellation_de_l_edifice": "autre_appellation_de_l_edifice",
+      "denomination_de_l_edifice": "denomination_de_l_edifice",
+      "domaine": "domaine",
+      "genre_du_destinataire": "genre_du_destinataire",
+      "pop": "pop",
+      "precision_sur_la_denomination": "precision_sur_la_denomination",
+      "reference": "reference",
+      "titre_editorial_de_la_notice": "titre_editorial_de_la_notice"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.immeublesprotegesautitredesmonuments.07893bb3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Immeubles prot\u00e9g\u00e9s au titre des monuments historiques en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "immeubles-proteges-au-titre-des-monuments-historiques",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_au_format_wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/immeubles-proteges-au-titre-des-monuments-historiques/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

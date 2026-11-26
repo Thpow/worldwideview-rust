@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/repertoire-national-des-associations-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Que contient le RNA ? Le RNA r\u00e9pertorie l\u2019ensemble des associations relevant de la loi du 1er juillet 1901 relative au contrat d\u2019association , dont le si\u00e8ge est en France (m\u00e9tropole et outre-mer) \u00e0 l\u2019exclusion des d\u00e9partements de la Moselle (57), du Bas-Rhin (67) et du Haut-Rhin (68) qui rel\u00e8vent d\u2019un r\u00e9gime sp\u00e9cifique. Le RNA contient \u00e9galement, dans les m\u00eames conditions, les associations reconnues d\u2019utilit\u00e9 publique . Le RNA est aliment\u00e9 apr\u00e8s instruction du dossier par le greffe des associations lors d\u2019une cr\u00e9ation, d\u2019une modification ou d\u2019une dissolution. Les d\u00e9clarations de cr\u00e9ation sont ensuite publi\u00e9es au Journal Officiel des Associations et Fondations d\u2019Entreprise (JOAFE) . Modalit\u00e9s de diffusion des donn\u00e9es du RNA Conform\u00e9ment aux dispositions de la loi pour une R\u00e9publique num\u00e9ri",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "street_name_asso",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "creation_date": "creation_date",
+      "declaration_date": "declaration_date",
+      "id": "id",
+      "id_ex": "id_ex",
+      "management": "management",
+      "publication_date": "publication_date",
+      "rup_mi": "rup_mi",
+      "siret": "siret"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.repertoirenationaldesassociationsile.19575ee5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9pertoire national des associations (RNA) - \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "repertoire-national-des-associations-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/repertoire-national-des-associations-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

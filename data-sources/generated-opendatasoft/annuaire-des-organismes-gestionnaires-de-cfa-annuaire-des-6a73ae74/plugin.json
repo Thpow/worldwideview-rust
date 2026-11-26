@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/annuaire_des_organismes_gestionnaires_de_cfa/exports/json?limit=5000"
+  },
+  "description": " Les organismes gestionnaires des centres de formation d'apprentis (CFA) sont des organismes priv\u00e9s (associations, entreprises, etc.), des chambres de m\u00e9tiers ou de commerce et d'industrie, et des organismes publics (lyc\u00e9es, universit\u00e9s, etc.). Chaque CFA est plac\u00e9 sous l'autorit\u00e9 d'un directeur, recrut\u00e9 par l'organisme gestionnaire. Description des donn\u00e9es : Nom de l'organisme, Adresse 1, Adresse 2, D\u00e9partement,D\u00e9partement, Code postal, Commune, Num\u00e9ro convention, Date d\u00e9but convention, Date fin convention, Nom CFA Conventionnel, Nom court CFA Conventionnel, Adresse CFA Conventionnel, Adresse CFA Conventionnel (suite), Code Postal CFA conventionnel, Ville CFA conventionnel, g\u00e9olocalisation (WGS84) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_l_organisme",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse_1": "adresse_1",
+      "adresse_2": "adresse_2",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "date_debut_convention": "date_debut_convention",
+      "dpt": "dpt",
+      "nom_de_l_organisme": "nom_de_l_organisme",
+      "numero_convention": "numero_convention"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.annuairedesorganismesgestionnairesde.6a73ae74",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Annuaire des organismes gestionnaires de CFA",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "annuaire_des_organismes_gestionnaires_de_cfa",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/annuaire_des_organismes_gestionnaires_de_cfa/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

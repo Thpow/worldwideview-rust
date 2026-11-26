@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/domiciliation-des-agents-bilan-social/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense la localisation par zones (province, grande couronne, petite couronne, Paris), par d\u00e9partement, par ville, par code postal, du domicile priv\u00e9 des agents permanents de la collectivit\u00e9 parisienne, r\u00e9partis par direction, fili\u00e8res, cat\u00e9gorie hi\u00e9rarchique, sexe, au 31 d\u00e9cembre de chaque ann\u00e9e mesur\u00e9e. Le bilan social de la collectivit\u00e9 parisienne fournit, chaque ann\u00e9e, les informations quantitatives mais aussi qualitatives sur les ressources humaines de la Ville de Paris. Il retrace l\u2019\u00e9volution des principaux indicateurs relatifs \u00e0 la politique des ressources humaines, qu\u2019il s\u2019agisse des effectifs, des r\u00e9mun\u00e9rations, de l\u2019hygi\u00e8ne et de la s\u00e9curit\u00e9, des carri\u00e8res et de la formation ou encore des conditions de travail et des relations sociales. Par anticipation, les je",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "collectivite",
+    "latitude": "coordonnees_xy_code_postal.lat",
+    "longitude": "coordonnees_xy_code_postal.lon",
+    "properties": {
+      "categorie": "categorie",
+      "code_postal": "code_postal",
+      "collectivite": "collectivite",
+      "date": "date",
+      "direction": "direction",
+      "filiere": "filiere",
+      "sexe": "sexe",
+      "zone": "zone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.domiciliationdesagentsbilansocial.0811c068",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Bilan Social - Domiciliation des agents",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "domiciliation-des-agents-bilan-social",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_xy_code_postal",
+    "homepage": "https://opendata.paris.fr/explore/dataset/domiciliation-des-agents-bilan-social/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

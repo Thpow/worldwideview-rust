@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/caravane-olympiade-culturelle-2023/exports/json?limit=5000"
+  },
+  "description": " Du 14 juillet au 3 septembre 2023, dans le cadre de l\u2019Olympiade culturelle, la Caravane de l\u2019\u00cele-de-France sillonnera le territoire francilien pour v\u00e9hiculer les valeurs de l\u2019olympisme et offrir aux Franciliens des loisirs culturels et sportifs. Au programme : expo, th\u00e9\u00e2tre, danse, hip-hop, graffiti, basketball, initiation au Breaking\u2026 Le jeu de donn\u00e9es recense les villes ou \u00eeles de loisirs qui accueilleront la Caravane, les dates et horaires. Les adresses exactes n'\u00e9tant pas toutes d\u00e9finies, les \u00e9tapes, dont le champ \"Adresse espace d'accueil \" n'est pas renseign\u00e9, sont g\u00e9olocalis\u00e9es au centre de la commune. Pour en savoir plus ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_espace_d_accueil",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "adresse_espace_d_accueil": "adresse_espace_d_accueil",
+      "code_postal": "code_postal",
+      "date_d_accueil": "date_d_accueil",
+      "empty": "empty",
+      "horaires_des_animations": "horaires_des_animations",
+      "villes": "villes"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.caravaneolympiadeculturelle2023.3ff80023",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Olympiade culturelle - La Caravane de l'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "caravane-olympiade-culturelle-2023",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/caravane-olympiade-culturelle-2023/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

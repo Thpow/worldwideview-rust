@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/les_fondations_reconnues_d_utilite_publique_en_ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es contient la liste des fondations franciliennes reconnues d'utilit\u00e9 publique. Il contient le code de la fondation, son nom, son titre, sa date de reconnaissance, sa cat\u00e9gorie, son adresse, son code postal et la ville correspondante ainsi que sa g\u00e9olocalisation (WGS84). Une fondation reconnue d'utilit\u00e9 publique g\u00e8re un patrimoine important en vue de r\u00e9aliser une \u0153uvre d'int\u00e9r\u00eat g\u00e9n\u00e9ral, le plus souvent sur le long terme. La loi du 23 juillet 1987 sur le d\u00e9veloppement du m\u00e9c\u00e9nat r\u00e9glemente pr\u00e9cis\u00e9ment le fonctionnement d'une fondation. (Source : Minist\u00e8re de l'int\u00e9rieur, 4/07/2013) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "annee_envoi_comptes": "annee_envoi_comptes",
+      "categorie": "categorie",
+      "code": "code",
+      "date_derniere_modif": "date_derniere_modif",
+      "date_reconnaissance": "date_reconnaissance",
+      "dept": "dept",
+      "nom": "nom",
+      "titres": "titres"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lesfondationsreconnuesdutilitepubliq.177b587e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Les fondations reconnues d'utilit\u00e9 publique en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "les_fondations_reconnues_d_utilite_publique_en_ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/les_fondations_reconnues_d_utilite_publique_en_ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

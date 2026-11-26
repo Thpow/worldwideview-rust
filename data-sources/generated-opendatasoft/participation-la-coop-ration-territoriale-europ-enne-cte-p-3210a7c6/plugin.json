@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/participation-a-la-cooperation-territoriale-europeenne-cte/exports/json?limit=5000"
+  },
+  "description": " Liste des projets des programmes europ\u00e9ens INTERREG IVB (Europe du Nord-Ouest) et INTERREG IVC (programme interr\u00e9gional) auxquels la R\u00e9gion et / ou l'un de ses organismes associ\u00e9s a particip\u00e9 en tant que chef de file ou partenaire. Pour d\u00e9couvrir ces programmes en d\u00e9tail, cliquer sur les liens suivants : INTERREG IVB INTERREG IVC ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_projet",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "acronyme": "acronyme",
+      "acteur_1": "acteur_1",
+      "date": "date",
+      "description": "description",
+      "nom_projet": "nom_projet",
+      "programme": "programme",
+      "secteur": "secteur",
+      "sous_secteur": "sous_secteur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.participationalacooperationterritori.3210a7c6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Participation \u00e0 la coop\u00e9ration territoriale europ\u00e9enne (CTE)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "participation-a-la-cooperation-territoriale-europeenne-cte",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/participation-a-la-cooperation-territoriale-europeenne-cte/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

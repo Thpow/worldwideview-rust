@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/musees-ouverts-pendant-lete-2020/exports/json?limit=5000"
+  },
+  "description": " Recensement des mus\u00e9es franciliens qui seront ouverts ou ferm\u00e9s cet \u00e9t\u00e9, suite au d\u00e9confinement. La liste s'appuie sur la base Mus\u00e9ofile publi\u00e9e en open data par le Minist\u00e8re de la Culture. Les identifiants et le domaine th\u00e9matique ont \u00e9t\u00e9 repris. Les URLs des sites des mus\u00e9es ont toutes \u00e9t\u00e9 rev\u00e9rifi\u00e9es voire corrig\u00e9es. Les donn\u00e9es GPS ont \u00e9galement \u00e9t\u00e9 toutes revues. L'acc\u00e8s au mus\u00e9e est d\u00e9fini dans la colonne \"ETAT\" : Ouvert / ouverture prochaine - les mus\u00e9es ont d\u00e9j\u00e0 rouvert ou ont annonc\u00e9 une date de r\u00e9ouverture fin juin ou en juillet. Ferm\u00e9 - les mus\u00e9es seront ferm\u00e9s cet \u00e9t\u00e9. Ferm\u00e9 jusqu'\u00e0 nouvel ordre - les mus\u00e9es peuvent ouvrir cet \u00e9t\u00e9, mais sont ferm\u00e9s \u00e0 l'heure o\u00f9 nous publions le jeu de donn\u00e9es Information non communiqu\u00e9e - date de r\u00e9ouverture inconnue La colonne \"POST-COVID\" do",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "covid": "covid",
+      "domaine_thematique": "domaine_thematique",
+      "etat": "etat",
+      "id": "id",
+      "nom": "nom",
+      "tel": "tel",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.museesouvertspendantlete2020.2d616c73",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Mus\u00e9es ouverts pendant l'\u00e9t\u00e9 2020",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "musees-ouverts-pendant-lete-2020",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/musees-ouverts-pendant-lete-2020/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

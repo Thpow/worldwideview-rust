@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/arbre_remarquable/exports/json?limit=5000"
+  },
+  "description": "Positions des v\u00e9g\u00e9taux remarquables en \u00cele de France publi\u00e9s par l'Agence des Espaces Vert d'\u00cele de France",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geom_x_y.lat",
+    "longitude": "geom_x_y.lon",
+    "properties": {
+      "com": "com",
+      "date_sais": "date_sais",
+      "id": "id",
+      "n_prif": "n_prif",
+      "nom": "nom",
+      "objectid": "objectid",
+      "valide": "valide"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.arbreremarquable.55bdd853",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Arbres remarquables 2013",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "arbre_remarquable",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom_x_y",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/arbre_remarquable/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/boites-a-livres-dans-les-gares-franciliennes/exports/json?limit=5000"
+  },
+  "description": " Des bo\u00eetes install\u00e9es dans les gares ou \u00e0 leurs abords, o\u00f9 chacun peut prendre et d\u00e9poser des ouvrages : ce sont les Bo\u00eetes \u00e0 livres, que la R\u00e9gion d\u00e9ploie dans une centaine de gares franciliennes. Le but : donner \u00e0 tous et partout une irr\u00e9sistible envie de lire, aux voyageurs du quotidien comme aux simples passants. Le jeu de donn\u00e9es propose la liste des bo\u00eetes \u00e0 livres, leur emplacement et leur date d'installation. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_comp",
+    "latitude": "latlong.lat",
+    "longitude": "latlong.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "code_postal": "code_postal",
+      "gare": "gare",
+      "latitude": "latitude",
+      "ligne": "ligne",
+      "numero_de_voie": "numero_de_voie",
+      "ville": "ville",
+      "voie": "voie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.boitesalivresdanslesgaresfrancilienn.84d03bc1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Bo\u00eetes \u00e0 livres dans les gares franciliennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "boites-a-livres-dans-les-gares-franciliennes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "latlong",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/boites-a-livres-dans-les-gares-franciliennes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

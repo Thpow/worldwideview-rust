@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/les_bureaux_de_poste_et_agences_postales_en_idf/exports/json?limit=5000"
+  },
+  "description": " Liste des points de contact du r\u00e9seau postal francilien (bureaux de poste, agences postales et relais poste), incluant l'adresse, les coordonn\u00e9es de g\u00e9olocalisation et le bureau de rattachement (lorsque l'entit\u00e9 est un relais ou une agence). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reverse_geoloc_commune_nom_com",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "caracteristique_du_site": "caracteristique_du_site",
+      "code_postal": "code_postal",
+      "complement_d_adresse": "complement_d_adresse",
+      "libelle_du_site": "libelle_du_site",
+      "lieu_dit": "lieu_dit",
+      "localite": "localite",
+      "pays": "pays"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lesbureauxdeposteetagencespostalesen.a495e080",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Les bureaux de poste, agences postales et relais poste",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "les_bureaux_de_poste_et_agences_postales_en_idf",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/les_bureaux_de_poste_et_agences_postales_en_idf/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

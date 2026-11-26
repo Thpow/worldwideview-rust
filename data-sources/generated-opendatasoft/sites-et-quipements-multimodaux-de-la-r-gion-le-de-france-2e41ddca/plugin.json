@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/sites-et-equipements-multimodaux-de-la-region-ile-de-france-localisees-sur-la-c0/exports/json?limit=5000"
+  },
+  "description": " Figure sur cette couche une s\u00e9lection de sites multimodaux, embranch\u00e9s fer ou fleuve, ports urbains. De sites de \"niveau d'enjeux territoriaux\" sont repr\u00e9sent\u00e9s uniquement sur les d\u00e9partements de petite couronne et sur Paris. Cette donn\u00e9e a notamment pour but de r\u00e9pondre \u00e0 l'objectif de produire une information d'un niveau de pr\u00e9cision adapt\u00e9 \u00e0 une carte au 1/150000 qui doit \u00e9galement respecter le niveau de subsidiarit\u00e9 du document R\u00e9gional qu'est le SDRIF (se r\u00e9f\u00e9rer au fascicule \"Orientations r\u00e8glementaires et carte de destination g\u00e9n\u00e9rale des diff\u00e9rentes parties du territoire\" 27 d\u00e9cembre 2013). Des diff\u00e9rences peuvent appara\u00eetre entre ces donn\u00e9es et la carte officielle du Sdrif approuv\u00e9 par d\u00e9cret le 27 d\u00e9cembre 2013. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_site",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_leg": "code_leg",
+      "mode": "mode",
+      "nom_site": "nom_site",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.sitesetequipementsmultimodauxdelareg.2e41ddca",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Sites et \u00e9quipements multimodaux de la R\u00e9gion \u00cele-de-France localis\u00e9es sur la CDGT du Sdrif",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sites-et-equipements-multimodaux-de-la-region-ile-de-france-localisees-sur-la-c0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/sites-et-equipements-multimodaux-de-la-region-ile-de-france-localisees-sur-la-c0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

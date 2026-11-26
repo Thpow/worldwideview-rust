@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/carte-des-syndicats-dinitiative-et-offices-de-tourisme/exports/json?limit=5000"
+  },
+  "description": " Liste des syndicats d'initiative et offices de tourisme : d\u00e9partement, raison sociale, adresse, t\u00e9l\u00e9phone, fax, e-mail, site internet, g\u00e9olocalisation (WGS84) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse": "adresse",
+      "cp": "cp",
+      "dept": "dept",
+      "e_mail": "e_mail",
+      "fax": "fax",
+      "raison_sociale": "raison_sociale",
+      "tel": "tel",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cartedessyndicatsdinitiativeetoffice.781574f7",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Carte des syndicats d'initiative et offices de tourisme - 2014",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "carte-des-syndicats-dinitiative-et-offices-de-tourisme",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/carte-des-syndicats-dinitiative-et-offices-de-tourisme/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

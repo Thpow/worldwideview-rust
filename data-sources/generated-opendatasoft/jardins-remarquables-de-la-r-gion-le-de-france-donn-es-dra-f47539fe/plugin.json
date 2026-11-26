@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/jardins-remarquables-de-la-region-ile-de-france-donnee-drac0/exports/json?limit=5000"
+  },
+  "description": "[Situation 2016] Inventaire des jardins labellis\u00e9s 'jardins remarquables en 2016. Ce label vise \u00e0 reconna\u00eetre et valoriser des parcs et jardins ouverts au public et bien entretenus.Ce label concerne \u00e0 la fois les jardins anciens, prot\u00e9g\u00e9s ou non au titre des monuments historiques, et les jardins contemporains. Il s'agit d'un label d'\u00c9tat, accord\u00e9 pour 5 ans par une d\u00e9cision du pr\u00e9fet de R\u00e9gion apr\u00e8s avis favorable d'une commission pr\u00e9sid\u00e9e par le directeur r\u00e9gional des affaires culturelles, d\u00e9cision r\u00e9vocable et renouvelable. Consulter la m\u00e9tadonn\u00e9e Propri\u00e9t\u00e9s de la DRAC les donn\u00e9es ont \u00e9t\u00e9 t\u00e9l\u00e9charg\u00e9es sur le site de l' Atlas du patrimoine ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "coordx": "coordx",
+      "coordy": "coordy",
+      "fid_jardin": "fid_jardin",
+      "insee": "insee",
+      "nom": "nom",
+      "nomcom": "nomcom",
+      "objectid": "objectid",
+      "s_inscrit": "s_inscrit"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.jardinsremarquablesdelaregioniledefr.f47539fe",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Jardins remarquables de la r\u00e9gion \u00cele-de-France (donn\u00e9es Drac)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "jardins-remarquables-de-la-region-ile-de-france-donnee-drac0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/jardins-remarquables-de-la-region-ile-de-france-donnee-drac0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

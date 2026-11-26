@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/sites-labellises-patrimoine-mondial-de-lunesco-en-ile-de-france-donnee-minister0/exports/json?limit=5000"
+  },
+  "description": "[Situation 2015] Sites labellis\u00e9s patrimoine mondial de l\u2019UNESCO en \u00cele-de-France (donn\u00e9e Minist\u00e8re de la Culture et de la Communication) Consulter la m\u00e9tadonn\u00e9e Propri\u00e9t\u00e9s de la DRAC les donn\u00e9es ont \u00e9t\u00e9 t\u00e9l\u00e9charg\u00e9es sur le site de l' Atlas du patrimoine ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomzonelab",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "departemen": "departemen",
+      "id_label": "id_label",
+      "nb_com": "nb_com",
+      "nomzonelab": "nomzonelab",
+      "objectid": "objectid",
+      "objectid_1": "objectid_1",
+      "type_label": "type_label",
+      "type_zone": "type_zone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.siteslabellisespatrimoinemondialdelu.379d3aef",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Sites labellis\u00e9s patrimoine mondial de l\u2019UNESCO en \u00cele-de-France (donn\u00e9es Minist\u00e8re de la",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sites-labellises-patrimoine-mondial-de-lunesco-en-ile-de-france-donnee-minister0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/sites-labellises-patrimoine-mondial-de-lunesco-en-ile-de-france-donnee-minister0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

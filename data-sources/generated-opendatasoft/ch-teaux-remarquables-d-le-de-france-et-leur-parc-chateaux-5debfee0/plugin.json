@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/chateaux-remarquables-dile-de-france-et-leur-parc0/exports/json?limit=5000"
+  },
+  "description": " [Situation 2016] Les ch\u00e2teaux remarquables d'\u00cele-de-France et leur parc Cette couche rassemble les ch\u00e2teaux prot\u00e9g\u00e9s (DRAC) ainsi que ceux non prot\u00e9g\u00e9s de la r\u00e9gion \u00cele-de-France, ainsi que leur parc et/ou jardin botanique, issu de la base des Espaces verts produite par l'Institut Paris Region. Sont prot\u00e9g\u00e9s les immeubles \u00ab dont la conservation pr\u00e9sente, du point de vue de l\u2019histoire ou de l\u2019art un int\u00e9r\u00eat public \u00bb (Loi du 31 d\u00e9cembre 1913). Deux protections peuvent s\u2019appliquer : le monument peut \u00eatre class\u00e9 lorsqu\u2019il pr\u00e9sente un int\u00e9r\u00eat majeur, le monument peut \u00eatre inscrit s\u2019il pr\u00e9sente \u00ab un int\u00e9r\u00eat d\u2019histoire ou d\u2019art suffisant \u00bb. Dans les deux cas, toute modification du monument historique class\u00e9 ou inscrit est soumis \u00e0 autorisation. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_cp",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "id": "id",
+      "nom_cp": "nom_cp",
+      "objectid": "objectid",
+      "shape_leng": "shape_leng",
+      "source_cp": "source_cp",
+      "st_areashape": "st_areashape",
+      "st_lengthshape": "st_lengthshape",
+      "type_cp": "type_cp"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.chateauxremarquablesdiledefranceetle.5debfee0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Ch\u00e2teaux remarquables d'\u00cele-de-France et leur parc",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "chateaux-remarquables-dile-de-france-et-leur-parc0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/chateaux-remarquables-dile-de-france-et-leur-parc0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/chomage-structure-par-age-exhaustif-des-communes-dile-de-france-donnee-insee0/exports/json?limit=5000"
+  },
+  "description": " Ch\u00f4mage : structure par \u00e2ge en 2019 (exhaustif). Les ch\u00f4meurs au sens du recensement de la population sont les personnes (de 15 ans ou plus) qui se sont d\u00e9clar\u00e9es ch\u00f4meurs (inscrits ou non \u00e0 l'ANPE) sauf si elles ont, en outre d\u00e9clar\u00e9 explicitement ne pas rechercher de travail. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "objectid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "chom15_19": "chom15_19",
+      "chom20_24": "chom20_24",
+      "chom25_29": "chom25_29",
+      "chom30_49": "chom30_49",
+      "chom50_54": "chom50_54",
+      "chom55_59": "chom55_59",
+      "insee": "insee",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.chomagestructureparageexhaustifdesco.ac112711",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Ch\u00f4mage \u2014 structure par \u00e2ge (exhaustif) des communes d'\u00cele-de-France (donn\u00e9es Insee)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "chomage-structure-par-age-exhaustif-des-communes-dile-de-france-donnee-insee0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/chomage-structure-par-age-exhaustif-des-communes-dile-de-france-donnee-insee0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

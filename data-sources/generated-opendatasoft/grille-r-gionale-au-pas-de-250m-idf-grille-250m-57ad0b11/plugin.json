@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/idf_GRILLE_250M/exports/json?limit=5000"
+  },
+  "description": "Grille r\u00e9gionale au pas de 250M",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ligne250",
+    "latitude": "geom_x_y.lat",
+    "longitude": "geom_x_y.lon",
+    "properties": {
+      "carro250m": "carro250m",
+      "colon250": "colon250",
+      "ident250": "ident250",
+      "ident500": "ident500",
+      "ligne250": "ligne250",
+      "objectid": "objectid",
+      "shape_area": "shape_area",
+      "shape_leng": "shape_leng"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.idfgrille250m.57ad0b11",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Grille r\u00e9gionale au pas de 250M",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "idf_GRILLE_250M",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom_x_y",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/idf_GRILLE_250M/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

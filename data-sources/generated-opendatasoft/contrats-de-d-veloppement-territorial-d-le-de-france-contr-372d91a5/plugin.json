@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/contrats-de-developpement-territorial-dile-de-france0/exports/json?limit=5000"
+  },
+  "description": "[Situation 2018] Le contrat de d\u00e9veloppement territorial est un projet de territoire assorti d'un programme d'action sur les th\u00e8mes de l'\u00e9conomie, du logement, du transport et de l'environnement en lien avec la mise en place du r\u00e9seau de transport du Grand Paris Express. Le projet de CDT fait l'objet d'une \u00e9valuation environnementale. Il donne lieu \u00e0 une enqu\u00eate publique et \u00e0 signature des participants. Sa dur\u00e9e est de 15 ans avec des clauses de r\u00e9visions tous les 3 ans. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "objectid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdt": "cdt",
+      "datesign": "datesign",
+      "etat": "etat",
+      "id_cdt": "id_cdt",
+      "nbcom": "nbcom",
+      "nbepci": "nbepci",
+      "non_sign": "non_sign",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.contratsdedeveloppementterritorialdi.372d91a5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Contrats de d\u00e9veloppement territorial d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "contrats-de-developpement-territorial-dile-de-france0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/contrats-de-developpement-territorial-dile-de-france0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

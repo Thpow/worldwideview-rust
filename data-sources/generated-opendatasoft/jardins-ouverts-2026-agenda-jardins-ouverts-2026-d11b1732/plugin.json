@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/agenda-jardins-ouverts-2026/exports/json?limit=5000"
+  },
+  "description": " Agenda des animations et \u00e9v\u00e9nements culturels de l'op\u00e9ration \u00ab Jardins ouverts 2026 \u00bb, organis\u00e9e par la R\u00e9gion \u00cele-de-France du 27 juin au 30 ao\u00fbt 2026. Ce jeu de donn\u00e9es recense les \u00e9v\u00e9nements artistiques, p\u00e9dagogiques et patrimoniaux propos\u00e9s dans les jardins, parcs et espaces verts franciliens participant \u00e0 la 10e \u00e9dition de cette manifestation estivale. Tout au long de l'\u00e9t\u00e9, les amoureux de culture et de nature sont invit\u00e9s \u00e0 d\u00e9couvrir ou red\u00e9couvrir le patrimoine naturel francilien \u00e0 travers des \u00e9v\u00e9nements multiples et originaux : spectacles, concerts, lectures, expositions, ateliers, conf\u00e9rences, visites guid\u00e9es\u2026 En 2025, pr\u00e8s de 500 animations ont \u00e9t\u00e9 propos\u00e9es dans 200 jardins r\u00e9partis sur l'ensemble du territoire r\u00e9gional. L'op\u00e9ration est ouverte \u00e0 tous les types d'espaces verts",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "location_name",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "accessibilite": "accessibilite",
+      "daterange": "daterange",
+      "description": "description",
+      "keywords": "keywords",
+      "longdescription": "longdescription",
+      "slug": "slug",
+      "title": "title",
+      "uid": "uid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.agendajardinsouverts2026.d11b1732",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Jardins ouverts 2026",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "agenda-jardins-ouverts-2026",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/agenda-jardins-ouverts-2026/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

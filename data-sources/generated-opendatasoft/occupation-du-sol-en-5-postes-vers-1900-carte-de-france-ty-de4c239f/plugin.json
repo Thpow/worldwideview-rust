@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/occupation-du-sol-en-5-postes-vers-1900-carte-de-france-type-1900-dile-de-franc1/exports/json?limit=5000"
+  },
+  "description": "[Situation 1900] Ce jeu de donn\u00e9es repr\u00e9sente l'occupation du sol d'\u00cele-de-France vers 1900 (carte de France type 1900). Crois\u00e9e avec d'autres jeux de donn\u00e9es du SIGR (limites communales, couvert forestier...), cette donn\u00e9e sch\u00e9matique permet d'approcher et de quantifier l'\u00e9volution des territoires analys\u00e9s et d'avoir une id\u00e9e globale du d\u00e9veloppement des infrastructures. Elle ne couvre pas toute l'\u00cele-de-France mais seulement l'emprise des 9 feuilles au 1/50.000 centr\u00e9es sur Paris (de Melun \u00e0 Meaux, de l'Isle-Adam \u00e0 Corbeil). Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "codzon",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codzon": "codzon",
+      "objectid": "objectid",
+      "st_areashape": "st_areashape",
+      "st_lengthshape": "st_lengthshape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.occupationdusolen5postesvers1900cart.de4c239f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Occupation du sol en 5 Postes vers 1900 (Carte de France type 1900) d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "occupation-du-sol-en-5-postes-vers-1900-carte-de-france-type-1900-dile-de-franc1",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/occupation-du-sol-en-5-postes-vers-1900-carte-de-france-type-1900-dile-de-franc1/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/monuments-historiques-classes-ou-inscrits-de-type-industriel-en-ile-de-france-do/exports/json?limit=5000"
+  },
+  "description": "[Situation 2012] Monuments historiques class\u00e9s ou inscrits de type industriel en \u00cele-de-France Consulter la m\u00e9tadonn\u00e9e Propri\u00e9t\u00e9s de la DRAC les donn\u00e9es ont \u00e9t\u00e9 t\u00e9l\u00e9charg\u00e9es sur le site de l' Atlas du patrimoine ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomcom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_prot": "date_prot",
+      "immeuble": "immeuble",
+      "insee": "insee",
+      "lien_merim": "lien_merim",
+      "objectid": "objectid",
+      "objectid_1": "objectid_1",
+      "protection": "protection",
+      "ref_merim": "ref_merim"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.monumentshistoriquesclassesouinscrit.2a1e48ba",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Monuments historiques class\u00e9s ou inscrits de type industriel en \u00cele-de-France (donn\u00e9e Drac)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "monuments-historiques-classes-ou-inscrits-de-type-industriel-en-ile-de-france-do",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/monuments-historiques-classes-ou-inscrits-de-type-industriel-en-ile-de-france-do/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

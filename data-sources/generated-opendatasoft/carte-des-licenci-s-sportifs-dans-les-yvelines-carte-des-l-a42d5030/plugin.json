@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/carte-des-licencies-sportifs-dans-les-yvelines/exports/json?limit=5000"
+  },
+  "description": " Recensement en 2011 des licences aupr\u00e8s des f\u00e9d\u00e9rations sportives agr\u00e9\u00e9es par le minist\u00e8re en charge des sports. Le jeu de donn\u00e9es pr\u00e9sente par ville et par f\u00e9d\u00e9ration le nombre de licenci\u00e9s dans les Yvelines, femmes, moins de 20 ans, + de 60 ans, les donn\u00e9es Insee de la population. Les donn\u00e9es sont g\u00e9ocod\u00e9es (communes). (Source Minist\u00e8re des sports, 23 sept. 2013) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "commune",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "entre_20_et_60_ans": "entre_20_et_60_ans",
+      "federation": "federation",
+      "licences_en_2011": "licences_en_2011",
+      "moins_de_20_ans": "moins_de_20_ans",
+      "plus_de_60_ans": "plus_de_60_ans"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cartedeslicenciessportifsdanslesyvel.a42d5030",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Carte des licenci\u00e9s sportifs dans les Yvelines",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "carte-des-licencies-sportifs-dans-les-yvelines",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/carte-des-licencies-sportifs-dans-les-yvelines/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

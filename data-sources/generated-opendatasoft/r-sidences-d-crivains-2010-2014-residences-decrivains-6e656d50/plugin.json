@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/residences-decrivains/exports/json?limit=5000"
+  },
+  "description": " Le programme r\u00e9gional de r\u00e9sidences d\u2019\u00e9crivains permet d\u2019associer un auteur \u00e0 un lieu, dans une dimension d\u2019aide \u00e0 la cr\u00e9ation litt\u00e9raire et d\u2019action culturelle. Objectifs de l'aide : Favoriser une relation vivante des habitants \u00e0 la cr\u00e9ation litt\u00e9raire tout en permettant le projet d'\u00e9criture propre \u00e0 l'auteur. La \u00ab r\u00e9sidence \u00bb est entendue comme l'association d'un auteur et d'une structure d'accueil pour r\u00e9aliser un projet d'action litt\u00e9raire sur une p\u00e9riode de 2 \u00e0 10 mois. B\u00e9n\u00e9ficiaires : Organismes porteurs d'un projet de r\u00e9sidence : lyc\u00e9es, biblioth\u00e8ques, centres sociaux, comit\u00e9s d'entreprise, h\u00f4pitaux, etc. Personnes en r\u00e9sidences : auteurs, traducteurs, critiques litt\u00e9raires, fran\u00e7ais et \u00e9trangers. Auteurs : avoir publi\u00e9 au moins un ouvrage \u00e0 compte d'\u00e9diteur en langue fran\u00e7aise ou ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_administrative_du_tiers_beneficiaire",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse_administrative_code_postal_du_tiers_beneficiaire": "adresse_administrative_code_postal_du_tiers_beneficiaire",
+      "adresse_administrative_du_tiers_beneficiaire": "adresse_administrative_du_tiers_beneficiaire",
+      "adresse_administrative_ville_du_tiers_beneficiaire": "adresse_administrative_ville_du_tiers_beneficiaire",
+      "beneficiaire": "beneficiaire",
+      "exercice_de_la_premiere_decision": "exercice_de_la_premiere_decision",
+      "localisation_projet": "localisation_projet",
+      "montant_vote": "montant_vote",
+      "type_de_tiers": "type_de_tiers"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.residencesdecrivains.6e656d50",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9sidences d'\u00e9crivains 2010 - 2014",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "residences-decrivains",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/residences-decrivains/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

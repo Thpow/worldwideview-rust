@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/perimetres-2km-autour-des-gares-de-la-region-ile-de-france-localises-sur-la-cdgt/exports/json?limit=5000"
+  },
+  "description": "[Situation 2013] Rep\u00e8re approximatif d'aide \u00e0 la localisation des droits d'extension non cartographi\u00e9s li\u00e9s aux secteurs en d\u00e9veloppement \u00e0 proximit\u00e9 des gares (se r\u00e9f\u00e9rer au fascicule Orientations r\u00e8glementaires et carte de destination g\u00e9n\u00e9rale des diff\u00e9rentes parties du territoire 27 d\u00e9cembre 2013). Cette donn\u00e9e a notamment pour but de r\u00e9pondre \u00e0 l'objectif de produire une information d'un niveau de pr\u00e9cision adapt\u00e9 \u00e0 une carte au 1/150000 qui doit \u00e9galement respecter le niveau de subsidiarit\u00e9 du document R\u00e9gional qu'est le SDRIF. Des diff\u00e9rences peuvent appara\u00eetre entre ces donn\u00e9es et la carte officielle du Sdrif approuv\u00e9 par d\u00e9cret le 27 d\u00e9cembre 2013. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "objectid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "objectid": "objectid",
+      "shape_leng": "shape_leng",
+      "st_areashape": "st_areashape",
+      "st_lengthshape": "st_lengthshape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.perimetres2kmautourdesgaresdelaregio.6b8689f1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tres (2km) autour des gares de la r\u00e9gion \u00cele-de-France localis\u00e9s sur la CDGT du Sdrif",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "perimetres-2km-autour-des-gares-de-la-region-ile-de-france-localises-sur-la-cdgt",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/perimetres-2km-autour-des-gares-de-la-region-ile-de-france-localises-sur-la-cdgt/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

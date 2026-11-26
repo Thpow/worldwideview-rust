@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/aide_a_la_demi-pension_des_lyceens_2012-2013/exports/json?limit=5000"
+  },
+  "description": " La R\u00e9gion mobilise plus de 4 millions d'euros pour aider les familles de lyc\u00e9ens qui \u00e9prouvent des difficult\u00e9s \u00e0 payer la restauration scolaire. Les b\u00e9n\u00e9ficiaires sont les lyc\u00e9ens des \u00e9tablissements publics, y compris ceux des formations post-bac. Les modalit\u00e9s d\u2019attribution individuelle de l\u2019aide sont d\u00e9finies par le conseil d\u2019administration du lyc\u00e9e mais d\u00e9termin\u00e9 en fonction d\u2019un bar\u00e8me r\u00e9gional de quotient familial. La R\u00e9gion verse une/des dotations annuelles aux \u00e9tablissements qui en assurent la gestion en faveur des \u00e9l\u00e8ves : une dotation initiale calcul\u00e9e \u00e0 partir du nombre de boursiers et des parts de bourses qui leur ont \u00e9t\u00e9 attribu\u00e9es par l\u2019\u00e9tat et vot\u00e9e avant le d\u00e9but de l\u2019ann\u00e9e scolaire. Les ajustements sont effectu\u00e9s en cours d\u2019ann\u00e9e pour tenir compte des variations d\u2019effectif",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commune": "commune",
+      "cp": "cp",
+      "dept": "dept",
+      "dotation_brute": "dotation_brute",
+      "nb_ets": "nb_ets",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.aidealademipensiondeslyceens20122013.3d52ff24",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Aide \u00e0 la demi-pension des lyc\u00e9ens 2012-2013",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aide_a_la_demi-pension_des_lyceens_2012-2013",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/aide_a_la_demi-pension_des_lyceens_2012-2013/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

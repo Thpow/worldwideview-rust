@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/papilles-impressionnistes-2024/exports/json?limit=5000"
+  },
+  "description": " La R\u00e9gion \u00cele-de-France organise l\u2019op\u00e9ration \u00ab Les Papilles impressionnistes \u00bb, du 1er au 30 juin 2024, dans le cadre du 150e anniversaire de la 1re exposition du mouvement impressionniste en 1874. L'ambition des Papilles impressionnistes ? Faire d\u00e9couvrir aux visiteurs un menu \u00e9labor\u00e9 \u00e0 partir de recettes inspir\u00e9es par des peintres impressionnistes, en \u00cele-de-France et en Normandie, dans les restaurants participants ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "codecommuneetablissement": "codecommuneetablissement",
+      "commune": "commune",
+      "restaurant": "restaurant",
+      "siret": "siret",
+      "site_internet": "site_internet",
+      "telephone": "telephone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.papillesimpressionnistes2024.eb846d98",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Les Papilles impressionnistes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "papilles-impressionnistes-2024",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/papilles-impressionnistes-2024/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

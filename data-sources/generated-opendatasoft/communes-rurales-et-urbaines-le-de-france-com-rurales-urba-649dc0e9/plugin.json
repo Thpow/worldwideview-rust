@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/com_rurales_urbaines_ile_de_france/exports/json?limit=5000"
+  },
+  "description": " La d\u00e9finition r\u00e9gionale du caract\u00e8re rural vs urbain des communes a \u00e9t\u00e9 act\u00e9e en 2016.Une commune est r\u00e9put\u00e9e rurale si elle poss\u00e8de moins de 10000 habitants et se trouve hors de la m\u00e9tropole du Grand Paris. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_com",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_dept": "code_dept",
+      "insee_com": "insee_com",
+      "nom_com": "nom_com",
+      "nom_dept": "nom_dept",
+      "objectid": "objectid",
+      "population": "population",
+      "rural_urb": "rural_urb",
+      "superficie": "superficie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.comruralesurbainesiledefrance.649dc0e9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Communes rurales et urbaines \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "com_rurales_urbaines_ile_de_france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/com_rurales_urbaines_ile_de_france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

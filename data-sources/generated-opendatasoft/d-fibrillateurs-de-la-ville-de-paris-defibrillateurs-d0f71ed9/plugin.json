@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/defibrillateurs/exports/json?limit=5000"
+  },
+  "description": " Localisation des d\u00e9fibrillateurs automatiques g\u00e9r\u00e9s par la Ville de Paris Pour d\u00e9finir le programme d\u2019installation des d\u00e9fibrillateurs \u00e0 Paris une \u00e9tude a \u00e9t\u00e9 r\u00e9alis\u00e9e par le SAMU 75, la Brigade des sapeurs-pompiers de Paris et le Centre de r\u00e9f\u00e9rence de la mort subite. L\u2019essentiel des arr\u00eats cardiaques surviennent aux abords des gares, sur les lieux publics pr\u00e9sentant un flux important de personnes (grands boulevards, grandes places notamment lors des rassemblements, n\u0153uds d\u2019interconnexion des transports en commun), ainsi que dans les bois et parcs fr\u00e9quent\u00e9s par les sportifs (Bois de Vincennes, parc des Buttes-Chaumont\u2026). Depuis plusieurs ann\u00e9es, l\u2019ensemble des piscines, des stades et des centres sportifs, des mairies d\u2019arrondissement, des mus\u00e9es de la Ville de Paris, certaines biblioth\u00e8",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_etabl",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adr_post": "adr_post",
+      "code_post": "code_post",
+      "commune": "commune",
+      "cplmt_info": "cplmt_info",
+      "etat_inst": "etat_inst",
+      "nom_etabl": "nom_etabl",
+      "objectid": "objectid",
+      "type_etabl": "type_etabl"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.defibrillateurs.d0f71ed9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9fibrillateurs de la Ville de Paris",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "defibrillateurs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/defibrillateurs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

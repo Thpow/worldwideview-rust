@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/mos-2012-en-11-postes-de-legende-dile-de-france-au-pas-de-25-m-grille/exports/json?limit=5000"
+  },
+  "description": " Mode d'occupation du sol en Ile de France en 2012 en11 postes de l\u00e9gende au pas de 25 m. Le Mos (Modes d'Occupation du Sol) est l'atlas cartographique informatis\u00e9 de l'occupation du sol de l'\u00cele-de-France. Actualis\u00e9 r\u00e9guli\u00e8rement depuis sa premi\u00e8re \u00e9dition de 1982, le Mos permet de suivre et d'analyser en d\u00e9tail l'\u00e9volution de l'occupation du sol sur tout le territoire R\u00e9gional. L'IAU \u00eedF vient de terminer la mise \u00e0 jour 2012 du Mos. Le premier inventaire complet de l'occupation du sol en \u00cele-de-France (Modes d'Occupation des Sols : MOS) date de 1982. Depuis cette date, le Mos a \u00e9t\u00e9 mis \u00e0 jour huit fois (1987, 1990, 1994, 1999, 2003, 2008 et 2012). Gr\u00e2ce \u00e0 ces mises \u00e0 jour tr\u00e8s r\u00e9guli\u00e8res et \u00e0 sa pr\u00e9cision \u00e0 la fois th\u00e9matique (la nomenclature de base comporte 81 postes de l\u00e9gende) et g\u00e9o",
+  "fieldMapping": {
+    "id": "__index__",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code11": "code11"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.mos2012en11postesdelegendediledefran.dd29c6a3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "MOS 2012 en 11 postes de l\u00e9gende d'\u00cele-de-France au pas de 25 m (grille)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "mos-2012-en-11-postes-de-legende-dile-de-france-au-pas-de-25-m-grille",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/mos-2012-en-11-postes-de-legende-dile-de-france-au-pas-de-25-m-grille/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

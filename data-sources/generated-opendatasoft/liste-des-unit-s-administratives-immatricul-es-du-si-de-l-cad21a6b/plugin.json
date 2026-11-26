@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/liste-des-unites-administratives-immatriculees-du-si-de-lenseignement-agricole/exports/json?limit=5000"
+  },
+  "description": " Pr\u00e9sentation par ann\u00e9e scolaire des unit\u00e9s administratives immatricul\u00e9es (UAI) depuis 2006/2007 jusqu\u2019\u00e0 l\u2019ann\u00e9e scolaire N+2. Ce jeu de donn\u00e9es comprend les informations suivantes : l\u2019ann\u00e9e scolaire les informations de l\u2019UAI le libell\u00e9 d\u2019usage du type d\u2019UAI les modes de contact avec leurs valeurs les sigles permanents des minist\u00e8res de tutelle le libell\u00e9 d\u2019usage du secteur de l\u2019UAI le libell\u00e9 d\u2019usage de la nature UAI le libell\u00e9 d\u2019usage de l\u2019organisme d\u2019affiliation le libell\u00e9 d\u2019usage du type de contrat l\u2019identifiant et le libell\u00e9 de l\u2019UAI dans la base de l\u2019\u00c9ducation Nationale (BCE) des indicateurs pr\u00e9calcul\u00e9s concernant les apprenants autoris\u00e9s dans l\u2019UAI des indicateurs pr\u00e9calcul\u00e9s concernant les apprenants autoris\u00e9s dans les filles et petites-filles de l\u2019UAI des informations concernant l",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "uai_siteweb_lb",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "anneesco_cdn": "anneesco_cdn",
+      "anneesco_libusage": "anneesco_libusage",
+      "id": "id",
+      "typuai_cdn": "typuai_cdn",
+      "typuai_libusage": "typuai_libusage",
+      "uai_id_cdn": "uai_id_cdn",
+      "uailib_admin_lb": "uailib_admin_lb",
+      "uailib_usuel_lb": "uailib_usuel_lb"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedesunitesadministrativesimmatri.cad21a6b",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Liste des unit\u00e9s administratives immatricul\u00e9es du SI de l'enseignement agricole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-unites-administratives-immatriculees-du-si-de-lenseignement-agricole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/liste-des-unites-administratives-immatriculees-du-si-de-lenseignement-agricole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

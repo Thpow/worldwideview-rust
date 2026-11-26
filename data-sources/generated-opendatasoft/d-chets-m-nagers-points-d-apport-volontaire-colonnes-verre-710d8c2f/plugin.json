@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/dechets-menagers-points-dapport-volontaire-colonnes-a-verre/exports/json?limit=5000"
+  },
+  "description": " Localisation des points de collecte en apport volontaire destin\u00e9s au verre. Comme le bac blanc les colonnes \u00e0 verre servent \u00e0 collecter les emballages en verre afin qu'ils soient recycl\u00e9s. Il y a aujourd'hui plus d'un millier de colonnes \u00e0 verre install\u00e9es sur la voie publique, en surface, et 70 colonnes \u00e0 verre enterr\u00e9es. On peut y d\u00e9poser les m\u00eames d\u00e9chets que dans le bac blanc (emballages en verre : pots, bouteilles et bocaux. Une attention particuli\u00e8re a \u00e9t\u00e9 port\u00e9e \u00e0 leur dispositif d\u2019insonorisation. Par ailleurs, la plupart des colonnes \u00e0 verre sont dot\u00e9es d'ouvertures surbaiss\u00e9es, afin de les rendre plus accessibles aux personnes \u00e0 mobilit\u00e9 r\u00e9duite. Que met-on dans le bac blanc et les colonnes \u00e0 verre ? \u00b7 les bouteilles, bocaux, flacons en verre (boissons, huile, conserves, confitur",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "id_mobilier",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adr": "adr",
+      "arrdt": "arrdt",
+      "cquartier": "cquartier",
+      "emplacement_statut": "emplacement_statut",
+      "id_emplacement": "id_emplacement",
+      "id_mobilier": "id_mobilier",
+      "type_mobilier": "type_mobilier"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dechetsmenagerspointsdapportvolontai.710d8c2f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9chets m\u00e9nagers -points-d'apport-volontaire Colonnes \u00e0 verre",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dechets-menagers-points-dapport-volontaire-colonnes-a-verre",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/dechets-menagers-points-dapport-volontaire-colonnes-a-verre/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

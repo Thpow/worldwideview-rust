@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/patrimoines-en-poesie-2024/exports/json?limit=5000"
+  },
+  "description": " Le jeu-concours \u00ab Patrimoines en po\u00e9sie \u00bb, permet aux enfants de 8 \u00e0 12 ans de raconter de fa\u00e7on po\u00e9tique et avec un maximum de cr\u00e9ativit\u00e9 le patrimoine qu'ils pr\u00e9f\u00e8rent en \u00cele-de-France. De nombreux lots exceptionnels r\u00e9compensent les gagnants : entr\u00e9es au mus\u00e9e, ch\u00e8ques-culture, abonnements aux magazines partenaires du concours (Le Petit L\u00e9onard, Virgule...). Le jeu-concours propose 2 modes de participation : dans le cadre familial ou dans le cadre d'un atelier d'\u00e9criture dont le pr\u00e9sent jeu de donn\u00e9es donne les informations. En savoir plus sur la 9e \u00e9dition ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geolocalisation.lat",
+    "longitude": "geolocalisation.lon",
+    "properties": {
+      "categorie": "categorie",
+      "conditions": "conditions",
+      "dates": "dates",
+      "horaires": "horaires",
+      "institution": "institution",
+      "intitule_de_l_atelier": "intitule_de_l_atelier",
+      "nom": "nom",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.patrimoinesenpoesie2024.1e64161a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Patrimoines en po\u00e9sie 2024",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "patrimoines-en-poesie-2024",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocalisation",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/patrimoines-en-poesie-2024/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

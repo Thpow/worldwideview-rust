@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/zonereseauchaleur/exports/json?limit=5000"
+  },
+  "description": " Parcelles incluses dans la zone de d\u00e9veloppement prioritaire du r\u00e9seau de chaleur \u00c0 compter du 1er septembre 2022, les b\u00e2timents situ\u00e9s dans le p\u00e9rim\u00e8tre de d\u00e9veloppement prioritaire du r\u00e9seau de chaleur d\u00e9fini par la Ville de Paris doivent obligatoirement s'y raccorder s\u2019il s\u2019agit de nouveaux b\u00e2timents ou de b\u00e2timents existants qui remplacent un syst\u00e8me de chauffage collectif. La zone de d\u00e9veloppement prioritaire est d\u00e9finie comme l\u2019ensemble des parcelles cadastrales dont plus de 50 % de la surface est situ\u00e9e \u00e0 moins de 60 m du r\u00e9seau de chaleur existant. Ces crit\u00e8res permettent de garantir que les conditions financi\u00e8res de raccordement au r\u00e9seau de chaleur du fait du classement resteront ma\u00eetris\u00e9es. Le p\u00e9rim\u00e8tre englobe \u00e9galement des op\u00e9rations d'am\u00e9nagement pour lesquelles les strat\u00e9gi",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_op",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "c_asp": "c_asp",
+      "nom_op": "nom_op",
+      "st_area_shape": "st_area_shape",
+      "st_perimeter_shape": "st_perimeter_shape",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zonereseauchaleur.b9d85ae2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Zone de d\u00e9veloppement prioritaire du r\u00e9seau de chaleur",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zonereseauchaleur",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/zonereseauchaleur/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

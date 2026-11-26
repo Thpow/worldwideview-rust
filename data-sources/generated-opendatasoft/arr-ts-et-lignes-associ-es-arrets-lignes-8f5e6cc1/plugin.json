@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/arrets-lignes/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es liste toutes les lignes du r\u00e9seau francilien et les arr\u00eats desservis pour chacune de ces lignes comme dans le GTFS . les arr\u00eats des lignes RER et Transilien SNCF sont des zone d'arr\u00eats, elles sont identifi\u00e9es dans le GTFS ainsi : (ID IDFM:monomodalStopPlace:XXXXXX). les arr\u00eats des autres lignes sont des arr\u00eats de r\u00e9f\u00e9rence, ils sont identifi\u00e9s dans le GTFS ainsi : (ID IDFM:XXXXXX) Documentation Une documentation relative aux donn\u00e9es GTFS d\u2019\u00cele-de-France Mobilit\u00e9s est disponible. Consulter la documentation sur les donn\u00e9es Ile-de-France Mobilit\u00e9s ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "route_long_name",
+    "latitude": "pointgeo.lat",
+    "longitude": "pointgeo.lon",
+    "properties": {
+      "id": "id",
+      "operatorname": "operatorname",
+      "route_long_name": "route_long_name",
+      "shortname": "shortname",
+      "stop_id": "stop_id",
+      "stop_lat": "stop_lat",
+      "stop_lon": "stop_lon",
+      "stop_name": "stop_name"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.arretslignes.8f5e6cc1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Arr\u00eats et lignes associ\u00e9es",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "arrets-lignes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "pointgeo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/arrets-lignes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

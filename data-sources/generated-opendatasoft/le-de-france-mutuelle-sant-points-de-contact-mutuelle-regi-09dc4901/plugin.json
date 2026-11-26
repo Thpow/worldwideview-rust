@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/mutuelle-regionale-contacts/exports/json?limit=5000"
+  },
+  "description": " La R\u00e9gion innove, depuis le 1er f\u00e9vrier 2023, avec la premi\u00e8re mutuelle r\u00e9gionale en France. Propos\u00e9e en partenariat avec La Mutuelle Familiale, Harmonie Mutuelle et AXA, \u00ab \u00cele-de-France Mutuelle Sant\u00e9 \u00bb vise \u00e0 offrir \u00e0 tous les Franciliens un acc\u00e8s aux soins et \u00e0 la pr\u00e9vention \u00e0 des tarifs avantageux pour pr\u00e9server leur pouvoir d'achat. Des questions ? Comment souscrire \u00e0 \u00ab \u00cele-de-France Mutuelle Sant\u00e9 \u00bb ? Un num\u00e9ro vert (gratuit) est \u00e0 votre disposition : 0800 730 641 (du lundi au vendredi de 9h \u00e0 18h). Les Franciliens peuvent \u00e9galement se rendre dans l'une des agences des partenaires list\u00e9es dans ce jeu de donn\u00e9es. Nom du partenaire Nom de l'agence Adresse Jours et horaires d'ouverture Modalit\u00e9s d'acc\u00e8s (avec ou sans rendez-vous, ...) T\u00e9l\u00e9phone Email En savoir plus sur \u00cele-de-France Mu",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ndeget_libelle_de_la_voie",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "adresse_complement_identification": "adresse_complement_identification",
+      "adresse_mention_speciale": "adresse_mention_speciale",
+      "amc_p": "amc_p",
+      "code_insee": "code_insee",
+      "identifiant": "identifiant",
+      "intitule_du_point_de_contact_physique": "intitule_du_point_de_contact_physique",
+      "ndeget_libelle_de_la_voie": "ndeget_libelle_de_la_voie",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.mutuelleregionalecontacts.09dc4901",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00cele-de-France Mutuelle Sant\u00e9 - points de contact",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "mutuelle-regionale-contacts",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/mutuelle-regionale-contacts/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

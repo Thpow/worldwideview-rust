@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/itineraire-promenade-projet-balade-2014/exports/json?limit=5000"
+  },
+  "description": " Lin\u00e9aire repr\u00e9sentant les \u00e9tapes du parcours identifi\u00e9 dans le cadre du projet de communication \u00ab balade en for\u00eat \u00bb. Chaque ligne correspond \u00e0 un tron\u00e7on reliant deux points d\u2019int\u00e9r\u00eat. Cette donn\u00e9e est issue de la composante route de la BDTOPO de l\u2019IGN et compl\u00e9t\u00e9e par les techniciens APEN. Cette donn\u00e9e a \u00e9t\u00e9 corrig\u00e9e par la mission SIG et le service communication. L\u00e9gendes des colonnes : Nom Alias Type Description OBJECTID OBJECTID Identifiant d\u2019objet Identifiant SDE NUM num\u00e9ro Court Num\u00e9ro de l\u2019\u00e9tape NUM_D num\u00e9ro d\u00e9part Court Num\u00e9ro du point d\u2019int\u00e9r\u00eat de d\u00e9part NUM_A num\u00e9ro arriv\u00e9 Court Num\u00e9ro du point d\u2019int\u00e9r\u00eat d\u2019arriv\u00e9e NOM Nom Texte Nom de l\u2019\u00e9tape (facultatif) COM Commentaire Texte Commentaire de l\u2019\u00e9tape (facultatif) DIST Distance R\u00e9el double Distance en m\u00e8tre entre deux points d\u2019int",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "com": "com",
+      "dist": "dist",
+      "nom": "nom",
+      "nom_b": "nom_b",
+      "num": "num",
+      "num_a": "num_a",
+      "num_d": "num_d",
+      "tmp": "tmp"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.itinerairepromenadeprojetbalade2014.49cee39d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Itin\u00e9raire promenade (projet balade) - 2014",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "itineraire-promenade-projet-balade-2014",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/itineraire-promenade-projet-balade-2014/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

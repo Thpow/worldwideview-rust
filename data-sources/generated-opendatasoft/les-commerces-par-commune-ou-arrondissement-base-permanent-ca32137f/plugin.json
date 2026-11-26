@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/les-commerces-par-commune-ou-arrondissement-base-permanente-des-equipements/exports/json?limit=5000"
+  },
+  "description": " La base permanente des \u00e9quipements (BPE), produite par l'INSEE, est destin\u00e9e \u00e0 fournir le niveau d'\u00e9quipement et de services rendus par un territoire \u00e0 la population. Ce jeu de donn\u00e9es d\u00e9nombre les \u00e9quipements dans le domaine du commerce au niveau communal (arrondissement de Paris et commune). Liste des variables : Grandes surfaces Hypermarch\u00e9 ; Supermarch\u00e9 ; Grande surface de bricolage ; Commerces alimentaires Sup\u00e9rette ; \u00c9picerie ; Boulangerie ; Boucherie charcuterie ; Produits surgel\u00e9s ; Poissonnerie ; Commerces sp\u00e9cialis\u00e9s non alimentaires Librairie papeterie journaux ; Magasin de v\u00eatements ; Magasin d'\u00e9quipements du foyer ; Magasin de chaussures ; Magasin d'\u00e9lectrom\u00e9nager et de mat\u00e9riel audio-vid\u00e9o ; Magasin de meubles ; Magasin d'articles de sports et de loisirs ; Magasin de rev\u00eatem",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle_de_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arrondissement": "arrondissement",
+      "canton_ville": "canton_ville",
+      "departement": "departement",
+      "departement_commune": "departement_commune",
+      "libelle_de_commune": "libelle_de_commune",
+      "population_2010": "population_2010",
+      "unite_urbaine": "unite_urbaine",
+      "zone_d_emploi": "zone_d_emploi"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lescommercesparcommuneouarrondisseme.ca32137f",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Les commerces par commune ou arrondissement (base permanente des \u00e9quipements)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "les-commerces-par-commune-ou-arrondissement-base-permanente-des-equipements",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/les-commerces-par-commune-ou-arrondissement-base-permanente-des-equipements/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

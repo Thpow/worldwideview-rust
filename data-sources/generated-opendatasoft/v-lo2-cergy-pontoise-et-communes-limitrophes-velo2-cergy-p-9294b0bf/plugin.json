@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/velo2_-_cergy-pontoise_et_communes_limitrophes/exports/json?limit=5000"
+  },
+  "description": " V\u00e9los en libre-service \u00e0 Cergy, Courdimanche, Eragny-sur-Oise, Neuville-sur-Oise, Pontoise, Saint-Ouen-L'Aumone, Vaur\u00e9al. Champs : num\u00e9ro, adresse de la station, d\u00e9partement, code postal, commune, latitude et longitude ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "address": "address",
+      "cp": "cp",
+      "dept": "dept",
+      "latitude": "latitude",
+      "longitude": "longitude",
+      "name": "name",
+      "number": "number",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.velo2cergypontoiseetcommuneslimitrop.9294b0bf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "V\u00e9lo2 - Cergy-Pontoise et communes limitrophes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "velo2_-_cergy-pontoise_et_communes_limitrophes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/velo2_-_cergy-pontoise_et_communes_limitrophes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

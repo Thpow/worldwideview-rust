@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/hebergements-casvp/exports/json?limit=5000"
+  },
+  "description": " Les centres d\u2019h\u00e9bergement d\u2019urgence (CHU) et les centres d\u2019h\u00e9bergement et de r\u00e9insertion sociale (CHRS) accueillent, h\u00e9bergent et accompagnent vers l\u2019insertion des personnes en grande pr\u00e9carit\u00e9 sur le territoire parisien. Pour plus d'informations : https://www.paris.fr/services-et-infos-pratiques/social-et-solidarites/personnes-en-situation-de-precarite/lieux-d-accueil-128 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "nom": "nom",
+      "precisions": "precisions",
+      "telephone": "telephone",
+      "type": "type",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.hebergementscasvp.70feee9f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Liste des Centres d\u2019H\u00e9bergement",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "hebergements-casvp",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://opendata.paris.fr/explore/dataset/hebergements-casvp/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

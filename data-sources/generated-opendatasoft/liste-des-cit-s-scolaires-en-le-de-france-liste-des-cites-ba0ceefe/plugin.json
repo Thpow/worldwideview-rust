@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/liste-des-cites-scolaires-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Liste g\u00e9olocalis\u00e9e des \u00e9tablissements publics et priv\u00e9s appartenant \u00e0 une cit\u00e9 scolaire en \u00cele-de-France, comprenant des \u00e9tablissements du premier et du second degr\u00e9. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle_long_cite_scolaire",
+    "latitude": "position.lat",
+    "longitude": "position.lon",
+    "properties": {
+      "appellation_officielle": "appellation_officielle",
+      "code_cite_scolaire": "code_cite_scolaire",
+      "code_nature": "code_nature",
+      "date_maj_donnees": "date_maj_donnees",
+      "libelle_long_cite_scolaire": "libelle_long_cite_scolaire",
+      "libelle_nature": "libelle_nature",
+      "libelle_secteur": "libelle_secteur",
+      "uai": "uai"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedescitesscolairesiledefrance.ba0ceefe",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Liste des cit\u00e9s scolaires en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-cites-scolaires-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/liste-des-cites-scolaires-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

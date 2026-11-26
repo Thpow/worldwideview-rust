@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/journees-portes-ouvertes-formations-sanitaires-et-sociales/exports/json?limit=5000"
+  },
+  "description": " Du 23 au 28 novembre 2020, d\u00e9couvrez les formations et les m\u00e9tiers du secteur sanitaire, social et m\u00e9dico-social (aide-soignant, infirmier, \u00e9ducateur sp\u00e9cialis\u00e9...). Les \u00e9tablissements d'\u00cele-de-France vous ouvrent virtuellement leurs portes pour permettre la rencontre des acteurs de l\u2019orientation, de la formation, de l\u2019emploi et les candidats et futurs professionnels. Pour en savoir plus : pr\u00e9sentation des journ\u00e9es portes ouvertes des formations sanitaires et sociales ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_etablissement",
+    "latitude": "geopoint.lat",
+    "longitude": "geopoint.lon",
+    "properties": {
+      "date_debut": "date_debut",
+      "date_fin": "date_fin",
+      "departement": "departement",
+      "id": "id",
+      "metiers_multivalue": "metiers_multivalue",
+      "presentialite": "presentialite",
+      "type_evenement_multivalue": "type_evenement_multivalue",
+      "url_evenement_internet": "url_evenement_internet"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.journeesportesouvertesformationssani.b6a1d0be",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Journ\u00e9es portes ouvertes formations sanitaires et sociales",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "journees-portes-ouvertes-formations-sanitaires-et-sociales",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geopoint",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/journees-portes-ouvertes-formations-sanitaires-et-sociales/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

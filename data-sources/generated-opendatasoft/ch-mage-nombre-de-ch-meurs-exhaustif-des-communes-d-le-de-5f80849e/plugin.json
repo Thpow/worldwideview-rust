@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/chomage-nombre-de-chomeurs-exhaustif-des-communes-dile-de-france-donnee-insee/exports/json?limit=5000"
+  },
+  "description": " Nombre de ch\u00f4meurs de 1975 \u00e0 2020 (recensement RGP - exhaustif) Les ch\u00f4meurs au sens du recensement de la population sont les personnes (de 15 ans ou plus) qui se sont d\u00e9clar\u00e9es ch\u00f4meurs (inscrits ou non \u00e0 France Travail) sauf si elles ont, en outre d\u00e9clar\u00e9 explicitement ne pas rechercher de travail. La d\u00e9finition du ch\u00f4mage au sens du recensement diff\u00e8re de celles du Bureau international du travail (BIT) et de France Travail. Le ch\u00f4mage au recensement est plus \u00e9lev\u00e9 que le ch\u00f4mage au sens du BIT car les personnes inactives ont parfois tendance \u00e0 se d\u00e9clarer au ch\u00f4mage alors qu'elles ne r\u00e9pondent pas \u00e0 tous les crit\u00e8res du BIT. Il est conseill\u00e9 de raisonner en structure ou en positionnement relatif, aussi bien \u00e0 une date donn\u00e9e qu'en \u00e9volution. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "chom2015": "chom2015",
+      "chom2016": "chom2016",
+      "chom2017": "chom2017",
+      "chom2018": "chom2018",
+      "chom2019": "chom2019",
+      "chom2020": "chom2020",
+      "insee": "insee",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.chomagenombredechomeursexhaustifdesc.5f80849e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Ch\u00f4mage \u2014 nombre de ch\u00f4meurs (exhaustif) des communes d'\u00cele-de-France (Donn\u00e9e Insee)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "chomage-nombre-de-chomeurs-exhaustif-des-communes-dile-de-france-donnee-insee",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/chomage-nombre-de-chomeurs-exhaustif-des-communes-dile-de-france-donnee-insee/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

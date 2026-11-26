@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/autoroutes-et-voies-rapides-simplifiees-en-ile-de-france/exports/json?limit=5000"
+  },
+  "description": "[ Situation 2012 ] Ce jeu de donn\u00e9es contient l'ensemble des autoroutes et voies rapides simplifi\u00e9es par g\u00e9n\u00e9ralisation. Les discontinuit\u00e9s et arc pendants ont \u00e9t\u00e9 corrig\u00e9s Certains tron\u00e7ons ont \u00e9t\u00e9 allong\u00e9s pour assurer une continuit\u00e9 visuelle. Consulter la m\u00e9tadonn\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "nom": "nom",
+      "objectid": "objectid",
+      "st_lengths": "st_lengths",
+      "statut": "statut"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.autoroutesetvoiesrapidessimplifieese.3cd9236b",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Autoroutes et voies rapides (trac\u00e9 simplifi\u00e9) en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "autoroutes-et-voies-rapides-simplifiees-en-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/autoroutes-et-voies-rapides-simplifiees-en-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

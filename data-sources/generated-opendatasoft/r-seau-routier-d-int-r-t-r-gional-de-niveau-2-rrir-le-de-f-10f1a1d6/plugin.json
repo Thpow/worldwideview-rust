@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/rrir_niv2_iledefrance_wgs84/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es contient l'ensemble des axes de voies. Ces voies principales (autoroutes, voies rapides, routes nationales et d\u00e9partementales, voies secondaires importantes) sont renseign\u00e9es par le nom et le statut. R\u00e9seau routier d'int\u00e9r\u00eat r\u00e9gional (RRIR) de niveau 2 approuv\u00e9 en Conseil R\u00e9gional dans le cadre du Plan Route ( Rapport CR 2017-54 ) . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "chauss": "chauss",
+      "larg": "larg",
+      "nom": "nom",
+      "numero": "numero",
+      "objectid": "objectid",
+      "objectid_1": "objectid_1",
+      "sens": "sens",
+      "tunnel": "tunnel"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.rrirniv2iledefrancewgs84.10f1a1d6",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9seau routier d'int\u00e9r\u00eat r\u00e9gional de niveau 2 (RRIR) \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "rrir_niv2_iledefrance_wgs84",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/rrir_niv2_iledefrance_wgs84/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

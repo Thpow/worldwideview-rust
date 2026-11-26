@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/iles_de_loisirs_acces/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es contient les diff\u00e9rents acc\u00e8s aux \u00eeles de loisirs selon leur nature (publics, pompiers...). Il contient aussi les checkpoints de s\u00e9curit\u00e9 pr\u00e9vus aux diff\u00e9rents endroits des sites. Processus de cr\u00e9ation de la donn\u00e9e Vectorisation r\u00e9alis\u00e9e par les administrateurs du SIG r\u00e9gional sur la base de la photographie a\u00e9rienne et des remont\u00e9es d\u2019informations du service Loisirs, ainsi que des \u00eeles de loisirs. Les remont\u00e9es du terrain sont en cours et certaines donn\u00e9es pourraient \u00eatre corrig\u00e9es ou modifi\u00e9es. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "idl": "idl",
+      "nom": "nom",
+      "type_acces": "type_acces"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ilesdeloisirsacces.cf6b333e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Acc\u00e8s aux \u00eeles de loisirs d\u2019\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "iles_de_loisirs_acces",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/iles_de_loisirs_acces/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/sensibilisation-lyceens-perturbateurs-endocriniens/exports/json?limit=5000"
+  },
+  "description": " La R\u00e9gion \u00cele-de-France est engag\u00e9e dans la lutte contre les perturbateurs endocriniens, notamment en sensibilisant les lyc\u00e9ens. En 2023, plus de 2000 lyc\u00e9ens ont \u00e9t\u00e9 sensibilis\u00e9s dont pr\u00e8s de 500 ont particip\u00e9 \u00e0 une exp\u00e9rience scientifique afin d\u2019\u00e9valuer leur exposition \u00e0 9 phtalates. L\u2019objectif du projet \u00e9tait de familiariser les lyc\u00e9ens \u00e0 la question des perturbateurs endocriniens, en particulier au moyen d'une brochure diffus\u00e9e \u00e0 13000 exemplaires, mais aussi de les faire participer. Pour cela, 489 d\u2019entre eux ont port\u00e9 un bracelet en silicone pendant 7 jours afin d\u2019\u00e9valuer leur exposition \u00e0 9 phtalates. Le jeu de donn\u00e9es dresse la liste des lyc\u00e9es participants, le nombre d'\u00e9l\u00e8ves sensibilis\u00e9s et le nombre d'\u00e9l\u00e8ves ayant accept\u00e9 de participer \u00e0 l'exp\u00e9rience scientifique en portant le ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "annee",
+    "latitude": "position.lat",
+    "longitude": "position.lon",
+    "properties": {
+      "annee": "annee",
+      "localisation": "localisation",
+      "lycees": "lycees",
+      "nb_d_eleves_participants_a_l_experience_bracelets": "nb_d_eleves_participants_a_l_experience_bracelets",
+      "nb_d_eleves_sensibilises_directement_par_les_conferences": "nb_d_eleves_sensibilises_directement_par_les_conferences",
+      "statut_public_prive": "statut_public_prive",
+      "type": "type",
+      "uai": "uai"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.sensibilisationlyceensperturbateurse.bf2dcc43",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Sensibilisation des lyc\u00e9ens aux perturbateurs endocriniens",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sensibilisation-lyceens-perturbateurs-endocriniens",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/sensibilisation-lyceens-perturbateurs-endocriniens/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

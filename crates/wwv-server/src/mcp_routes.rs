@@ -267,6 +267,46 @@ async fn mcp_post(
                     "Set globe timeline position, time window, or playback mode",
                     json!({"type":"object","properties":{"currentTime":{"type":"string"},"timeWindow":{"type":"string","enum":["1h","6h","24h","48h","7d"]},"isPlaybackMode":{"type":"boolean"},"sessionId":{"type":"string"}}}),
                 ),
+                tool(
+                    "fly_to",
+                    "Alias for pan_globe using latitude/longitude/altitude",
+                    json!({"type":"object","properties":{"lat":{"type":"number"},"lon":{"type":"number"},"alt":{"type":"number"},"sessionId":{"type":"string"}},"required":["lat","lon","alt"]}),
+                ),
+                tool(
+                    "find_nearby_entities",
+                    "Find streamed entities within a radius of coordinates",
+                    json!({"type":"object","properties":{"lat":{"type":"number"},"lon":{"type":"number"},"radiusKm":{"type":"number"},"pluginId":{"type":"string"},"limit":{"type":"number"}},"required":["lat","lon","radiusKm"]}),
+                ),
+                tool(
+                    "get_globe_context",
+                    "Get active globe sessions and layer state",
+                    json!({"type":"object","properties":{}}),
+                ),
+                tool(
+                    "get_regional_analytics",
+                    "Summarize entity counts, layers, and altitude in a bounding box",
+                    json!({"type":"object","properties":{"north":{"type":"number"},"south":{"type":"number"},"east":{"type":"number"},"west":{"type":"number"}},"required":["north","south","east","west"]}),
+                ),
+                tool(
+                    "list_favorites",
+                    "List the authenticated user's favorite entities",
+                    json!({"type":"object","properties":{}}),
+                ),
+                tool(
+                    "save_favorite",
+                    "Save or update a favorite entity",
+                    json!({"type":"object","properties":{"entityId":{"type":"string"},"pluginId":{"type":"string"},"label":{"type":"string"},"notes":{"type":"string"}},"required":["entityId","pluginId"]}),
+                ),
+                tool(
+                    "update_favorite",
+                    "Update favorite notes or label",
+                    json!({"type":"object","properties":{"entityId":{"type":"string"},"pluginId":{"type":"string"},"label":{"type":"string"},"notes":{"type":"string"}},"required":["entityId","pluginId"]}),
+                ),
+                tool(
+                    "remove_favorite",
+                    "Remove a favorite entity",
+                    json!({"type":"object","properties":{"entityId":{"type":"string"}},"required":["entityId"]}),
+                ),
             ];
             append_catalog_tools(
                 &mut tools,
@@ -646,6 +686,209 @@ async fn mcp_post(
                         id,
                         json!(format!("Camera panning to lat={lat}, lon={lon}, alt={alt}")),
                     ))
+                }
+                "fly_to" => {
+                    let mut rewritten = args.clone();
+                    rewritten["panAlias"] = json!(true);
+                    let lat = rewritten.get("lat").and_then(Value::as_f64);
+                    let lon = rewritten.get("lon").and_then(Value::as_f64);
+                    let alt = rewritten.get("alt").and_then(Value::as_f64);
+                    let (Some(lat), Some(lon), Some(alt)) = (lat, lon, alt) else {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":false,"error":"lat, lon, and alt are required"}),
+                        ));
+                    };
+                    match enqueue_session_command(
+                        &state,
+                        &user_id,
+                        &rewritten,
+                        json!({"type":"pan","lat":lat,"lon":lon,"alt":alt}),
+                    ) {
+                        Ok(_) => Ok(text_result(
+                            id,
+                            json!(format!("Flying to lat={lat}, lon={lon}, alt={alt}")),
+                        )),
+                        Err(error) => Ok(text_result(id, json!(error))),
+                    }
+                }
+                "find_nearby_entities" => {
+                    let (Some(lat), Some(lon), Some(radius_km)) = (
+                        args.get("lat").and_then(Value::as_f64),
+                        args.get("lon").and_then(Value::as_f64),
+                        args.get("radiusKm").and_then(Value::as_f64),
+                    ) else {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":false,"error":"lat, lon, and radiusKm are required"}),
+                        ));
+                    };
+                    let plugin = args.get("pluginId").and_then(Value::as_str);
+                    let limit = args
+                        .get("limit")
+                        .and_then(Value::as_u64)
+                        .unwrap_or(20)
+                        .clamp(1, 100) as usize;
+                    let mut entities = state
+                        .store
+                        .all_entities()
+                        .into_iter()
+                        .filter(|entity| plugin.is_none_or(|p| entity.plugin_id == p))
+                        .filter_map(|entity| {
+                            let dlat = (entity.latitude - lat).to_radians();
+                            let dlon = (entity.longitude - lon).to_radians();
+                            let a = (dlat / 2.0).sin().powi(2)
+                                + lat.to_radians().cos()
+                                    * entity.latitude.to_radians().cos()
+                                    * (dlon / 2.0).sin().powi(2);
+                            let distance = 6371.0 * 2.0 * a.sqrt().atan2((1.0 - a).sqrt());
+                            (distance <= radius_km).then(|| (distance, entity))
+                        })
+                        .collect::<Vec<_>>();
+                    entities.sort_by(|a, b| a.0.total_cmp(&b.0));
+                    let total = entities.len();
+                    let rows=entities.into_iter().take(limit).map(|(distance,entity)|json!({"id":entity.id,"pluginId":entity.plugin_id,"name":entity.label,"latitude":entity.latitude,"longitude":entity.longitude,"distanceKm":distance})).collect::<Vec<_>>();
+                    Ok(text_result(
+                        id,
+                        json!({"success":true,"entities":rows,"count":rows.len(),"totalMatches":total}),
+                    ))
+                }
+                "get_globe_context" => {
+                    let sessions=state.active_sessions(&user_id).into_iter().map(|(session_id,last_seen)|json!({"sessionId":session_id,"lastSeen":last_seen})).collect::<Vec<_>>();
+                    Ok(text_result(
+                        id,
+                        json!({"success":true,"activeSessionId":state.resolve_active_session_id(&user_id),"sessions":sessions,"layers":state.store.summary()}),
+                    ))
+                }
+                "get_regional_analytics" => {
+                    let vals = ["north", "south", "east", "west"]
+                        .map(|k| args.get(k).and_then(Value::as_f64));
+                    let (Some(north), Some(south), Some(east), Some(west)) =
+                        (vals[0], vals[1], vals[2], vals[3])
+                    else {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":false,"error":"Missing bounding box"}),
+                        ));
+                    };
+                    let entities = state.store.region(
+                        BoundingBox {
+                            min_latitude: south,
+                            min_longitude: west,
+                            max_latitude: north,
+                            max_longitude: east,
+                        },
+                        None,
+                    );
+                    let mut by_plugin: std::collections::BTreeMap<String, usize> =
+                        Default::default();
+                    let mut altitudes = Vec::new();
+                    for entity in &entities {
+                        *by_plugin.entry(entity.plugin_id.clone()).or_default() += 1;
+                        if let Some(alt) = entity.altitude {
+                            altitudes.push(alt);
+                        }
+                    }
+                    let avg = (!altitudes.is_empty())
+                        .then(|| altitudes.iter().sum::<f64>() / altitudes.len() as f64);
+                    Ok(text_result(
+                        id,
+                        json!({"success":true,"region":{"north":north,"south":south,"east":east,"west":west},"entityCount":entities.len(),"pluginCounts":by_plugin,"averageAltitude":avg}),
+                    ))
+                }
+                "list_favorites" => {
+                    let Some(db) = state.database.as_ref() else {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":false,"error":"database unavailable"}),
+                        ));
+                    };
+                    match wwv_persistence::list_favorites(db.pool(), &user_id, None).await {
+                        Ok(favorites) => Ok(text_result(
+                            id,
+                            json!({"success":true,"favorites":favorites,"count":favorites.len()}),
+                        )),
+                        Err(_) => Ok(text_result(
+                            id,
+                            json!({"success":false,"error":"failed to list favorites"}),
+                        )),
+                    }
+                }
+                "save_favorite" | "update_favorite" => {
+                    let (Some(entity_id), Some(plugin_id)) = (
+                        args.get("entityId").and_then(Value::as_str),
+                        args.get("pluginId").and_then(Value::as_str),
+                    ) else {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":false,"error":"entityId and pluginId are required"}),
+                        ));
+                    };
+                    let entity = state
+                        .store
+                        .all_entities()
+                        .into_iter()
+                        .find(|entity| entity.id == entity_id && entity.plugin_id == plugin_id);
+                    let label = args
+                        .get("label")
+                        .and_then(Value::as_str)
+                        .map(str::to_owned)
+                        .or_else(|| entity.as_ref().and_then(|e| e.label.clone()))
+                        .unwrap_or_else(|| entity_id.to_owned());
+                    let notes = args.get("notes").and_then(Value::as_str);
+                    let Some(db) = state.database.as_ref() else {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":false,"error":"database unavailable"}),
+                        ));
+                    };
+                    match wwv_persistence::upsert_favorite(
+                        db.pool(),
+                        &user_id,
+                        None,
+                        entity_id,
+                        plugin_id,
+                        &label,
+                        plugin_id,
+                        notes,
+                    )
+                    .await
+                    {
+                        Ok(favorite) => {
+                            Ok(text_result(id, json!({"success":true,"favorite":favorite})))
+                        }
+                        Err(_) => Ok(text_result(
+                            id,
+                            json!({"success":false,"error":"failed to save favorite"}),
+                        )),
+                    }
+                }
+                "remove_favorite" => {
+                    let Some(entity_id) = args.get("entityId").and_then(Value::as_str) else {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":false,"error":"entityId is required"}),
+                        ));
+                    };
+                    let Some(db) = state.database.as_ref() else {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":false,"error":"database unavailable"}),
+                        ));
+                    };
+                    match wwv_persistence::delete_favorite(db.pool(), &user_id, entity_id).await {
+                        Ok(rows) if rows > 0 => {
+                            Ok(text_result(id, json!({"success":true,"removed":entity_id})))
+                        }
+                        Ok(_) => Ok(text_result(
+                            id,
+                            json!({"success":false,"error":"favorite not found"}),
+                        )),
+                        Err(_) => Ok(text_result(
+                            id,
+                            json!({"success":false,"error":"failed to remove favorite"}),
+                        )),
+                    }
                 }
                 "list_available_plugins" => {
                     let plugins=state.manifests.iter().map(|m|json!({"id":m.id,"name":m.name,"streaming":state.store.has_layer(&m.id)})).collect::<Vec<_>>();

@@ -2899,6 +2899,105 @@ fn set_hidden(id: &str, hidden: bool) {
     }
 }
 
+fn js_string_value(value: &Value) -> String {
+    match value {
+        Value::String(raw) => raw.clone(),
+        Value::Bool(raw) => raw.to_string(),
+        Value::Number(raw) => raw.to_string(),
+        Value::Null => "null".into(),
+        Value::Array(rows) => rows
+            .iter()
+            .map(js_string_value)
+            .collect::<Vec<_>>()
+            .join(","),
+        Value::Object(_) => "[object Object]".into(),
+    }
+}
+
+fn intel_row(label: &str, value_html: &str) -> String {
+    format!(
+        r#"<div class="intel-prop"><span class="intel-prop__key">{}</span><span class="intel-prop__value">{}</span></div>"#,
+        escape_html(label),
+        value_html
+    )
+}
+
+fn dynamic_property_rows(entity: &GeoEntity) -> String {
+    let mut rows = String::new();
+    for (key, value) in &entity.properties {
+        if matches!(key.as_str(), "id" | "pluginId" | "history") || value.is_null() {
+            continue;
+        }
+        let label = key.replace('_', " ");
+        let string_value = js_string_value(value);
+        if let Some(raw) = value.as_str() {
+            if let Some(iso) = raw.strip_prefix("datetime:") {
+                rows.push_str(&intel_row(&label, &escape_html(iso)));
+                continue;
+            }
+            if let Some(url) = raw.strip_prefix("url:") {
+                rows.push_str(&format!(
+                    r#"<div class="intel-prop intel-prop--column"><span class="intel-prop__key">{}</span><div class="intel-url"><span>{}</span><a href="{}" target="_blank" rel="noopener noreferrer">Open</a></div></div>"#,
+                    escape_html(&label), escape_html(url), escape_html(url)
+                ));
+                continue;
+            }
+            if let Some(image) = raw.strip_prefix("image:") {
+                rows.push_str(&format!(
+                    r#"<div class="intel-prop intel-prop--column"><span class="intel-prop__key">{}</span><div class="intel-image"><img src="{}" alt="{}" loading="lazy" /><a href="{}" target="_blank" rel="noopener noreferrer">Popout</a></div></div>"#,
+                    escape_html(&label), escape_html(image), escape_html(&label), escape_html(image)
+                ));
+                continue;
+            }
+            if let Some(video) = raw.strip_prefix("video:") {
+                rows.push_str(&intel_row(
+                    &label,
+                    &format!(
+                        r#"<a href="{}" target="_blank" rel="noopener noreferrer">▶ Watch</a>"#,
+                        escape_html(video)
+                    ),
+                ));
+                continue;
+            }
+        }
+        let is_image = value.as_str().is_some_and(|raw| {
+            key.to_lowercase().contains("image") && raw.to_lowercase().starts_with("http")
+        });
+        let is_url = !is_image
+            && value
+                .as_str()
+                .is_some_and(|raw| raw.to_lowercase().starts_with("http"));
+        if is_image {
+            let image = value.as_str().unwrap_or_default();
+            rows.push_str(&format!(
+                r#"<div class="intel-prop intel-prop--column"><span class="intel-prop__key">{}</span><div class="intel-image"><img src="{}" alt="{}" loading="lazy" /><a href="{}" target="_blank" rel="noopener noreferrer">Popout</a></div></div>"#,
+                escape_html(&label), escape_html(image), escape_html(&label), escape_html(image)
+            ));
+        } else if is_url {
+            let url = value.as_str().unwrap_or_default();
+            rows.push_str(&format!(
+                r#"<div class="intel-prop intel-prop--column"><span class="intel-prop__key">{}</span><div class="intel-url"><span>{}</span><a href="{}" target="_blank" rel="noopener noreferrer">Open</a></div></div>"#,
+                escape_html(&label), escape_html(url), escape_html(url)
+            ));
+        } else if value.as_str().is_some_and(|raw| raw.len() > 20) || key == "summary" {
+            rows.push_str(&format!(
+                r#"<div class="intel-prop intel-prop--column"><span class="intel-prop__key">{}</span><div class="intel-longtext">{}</div></div>"#,
+                escape_html(&label), escape_html(&string_value)
+            ));
+        } else {
+            let display = if value.as_bool() == Some(true) {
+                "Yes".into()
+            } else if value.as_bool() == Some(false) {
+                "No".into()
+            } else {
+                string_value
+            };
+            rows.push_str(&intel_row(&label, &escape_html(&display)));
+        }
+    }
+    rows
+}
+
 fn render_hover_card(state: &FrontendState) {
     let Some(card) = document().get_element_by_id("entityHoverCard") else {
         return;
@@ -3029,18 +3128,25 @@ fn set_config_tab(tab: &str) {
 fn render_data_config(state: &FrontendState) {
     if let Some(intel) = document().get_element_by_id("configIntelContent") {
         if let Some(entity) = &state.store.selected_entity {
-            intel.set_text_content(Some(&format!(
-                "{}\n\nPlugin: {}\nLatitude: {:.5}\nLongitude: {:.5}\nAltitude: {}\nTimestamp: {}",
-                entity.label.as_deref().unwrap_or("Unnamed entity"),
-                entity.plugin_id,
-                entity.latitude,
-                entity.longitude,
-                entity
-                    .altitude
-                    .map(|value| format!("{value:.0} m"))
-                    .unwrap_or_else(|| "—".into()),
-                entity.timestamp.to_rfc3339(),
-            )));
+            let summary = format!(
+                r#"<div class="intel-entity-title">{}</div><div class="intel-entity-plugin">{}</div>{}{}{}{}"#,
+                escape_html(entity.label.as_deref().unwrap_or("Unnamed entity")),
+                escape_html(&entity.plugin_id),
+                intel_row(
+                    "Position",
+                    &format!("{:.5}, {:.5}", entity.latitude, entity.longitude)
+                ),
+                intel_row(
+                    "Altitude",
+                    &entity
+                        .altitude
+                        .map(|value| format!("{value:.0} m"))
+                        .unwrap_or_else(|| "—".into())
+                ),
+                intel_row("Timestamp", &escape_html(&entity.timestamp.to_rfc3339())),
+                dynamic_property_rows(entity),
+            );
+            intel.set_inner_html(&summary);
         } else {
             intel.set_inner_html(r#"<div class="config-empty">Select an entity on the globe to view intelligence details.</div>"#);
         }

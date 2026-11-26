@@ -2317,29 +2317,6 @@ fn render_panel_toggles(state: &FrontendState) {
             .toggle_with_force("sidebar-closed", !left_open)
             .ok();
     }
-    if let Some(window) = web_sys::window() {
-        let mut refresh_tick = 0u32;
-        let refresh = Closure::<dyn FnMut()>::new(move || {
-            refresh_tick += 1;
-            if let Ok(images) = document().query_selector_all("[data-image-stream]") {
-                for index in 0..images.length() {
-                    if let Some(image) = images
-                        .item(index)
-                        .and_then(|node| node.dyn_into::<web_sys::HtmlImageElement>().ok())
-                    {
-                        let src = image.src();
-                        let base = src.split("&_t=").next().unwrap_or(&src);
-                        image.set_src(&format!("{base}&_t={refresh_tick}"));
-                    }
-                }
-            }
-        });
-        let _ = window.set_interval_with_callback_and_timeout_and_arguments_0(
-            refresh.as_ref().unchecked_ref(),
-            10_000,
-        );
-        refresh.forget();
-    }
     if let Some(panel) = document().get_element_by_id("configPanel") {
         panel
             .class_list()
@@ -2351,12 +2328,31 @@ fn render_panel_toggles(state: &FrontendState) {
         ("rightPanelToggle", right_open, "‹", "›"),
     ] {
         if let Some(button) = document().get_element_by_id(id) {
-            button.set_text_content(Some(if open { open_text } else { closed_text }));
+            if id == "rightPanelToggle" {
+                if let Some(icon) = document().get_element_by_id("rightPanelToggleIcon") {
+                    icon.set_text_content(Some(if open { open_text } else { closed_text }));
+                }
+            } else {
+                button.set_text_content(Some(if open { open_text } else { closed_text }));
+            }
             button
                 .class_list()
                 .toggle_with_force("panel-toggle-btn--open", open)
                 .ok();
         }
+    }
+    if let Some(badge) = document().get_element_by_id("rightFilterBadge") {
+        let filter_count = state
+            .store
+            .filters
+            .values()
+            .map(BTreeMap::len)
+            .sum::<usize>();
+        badge.set_text_content(Some(&filter_count.to_string()));
+        badge
+            .class_list()
+            .toggle_with_force("hidden", filter_count == 0 || right_open)
+            .ok();
     }
     if let Some(button) = document().get_element_by_id("rightPanelToggle") {
         button
@@ -2367,6 +2363,33 @@ fn render_panel_toggles(state: &FrontendState) {
             )
             .ok();
     }
+}
+
+fn wire_floating_stream_refresh() {
+    let Some(window) = web_sys::window() else {
+        return;
+    };
+    let mut refresh_tick = 0u32;
+    let refresh = Closure::<dyn FnMut()>::new(move || {
+        refresh_tick += 1;
+        if let Ok(images) = document().query_selector_all("[data-image-stream]") {
+            for index in 0..images.length() {
+                if let Some(image) = images
+                    .item(index)
+                    .and_then(|node| node.dyn_into::<web_sys::HtmlImageElement>().ok())
+                {
+                    let src = image.src();
+                    let base = src.split("&_t=").next().unwrap_or(&src);
+                    image.set_src(&format!("{base}&_t={refresh_tick}"));
+                }
+            }
+        }
+    });
+    let _ = window.set_interval_with_callback_and_timeout_and_arguments_0(
+        refresh.as_ref().unchecked_ref(),
+        10_000,
+    );
+    refresh.forget();
 }
 
 fn wire_panel_toggles(state: &Rc<RefCell<FrontendState>>) {
@@ -7649,6 +7672,7 @@ pub fn start() {
     wire_plugin_management(&state);
     wire_data_config_panel(&state);
     wire_feedback(&state);
+    wire_floating_stream_refresh();
     wire_panel_toggles(&state);
     wire_service_keys(&state);
     wire_personal_api_keys(&state);

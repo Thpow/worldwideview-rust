@@ -6,7 +6,7 @@ use crate::marketplace_routes::marketplace_router;
 use crate::mcp_routes::mcp_router;
 use crate::proxy::{earthquake_feed, iss_position, iss_positions, iss_tle};
 use crate::public_data_routes::public_data_router;
-use crate::state::{AppState, GlobeCommand};
+use crate::state::AppState;
 use crate::user_routes::user_router;
 use crate::ws::stream_events;
 use axum::extract::{Query, State};
@@ -333,10 +333,52 @@ async fn globe_state(State(state): State<AppState>) -> Json<Value> {
     }))
 }
 
+fn valid_number(value: Option<&Value>, min: f64, max: f64) -> bool {
+    value
+        .and_then(Value::as_f64)
+        .is_some_and(|number| (min..=max).contains(&number))
+}
+
+fn valid_globe_command(command: &Value) -> bool {
+    let Some(kind) = command.get("type").and_then(Value::as_str) else {
+        return false;
+    };
+    match kind {
+        "flyTo" => {
+            valid_number(command.get("lat"), -90.0, 90.0)
+                && valid_number(command.get("lng"), -180.0, 180.0)
+        }
+        "pan" => {
+            valid_number(command.get("lat"), -90.0, 90.0)
+                && valid_number(command.get("lon"), -180.0, 180.0)
+                && command
+                    .get("alt")
+                    .and_then(Value::as_f64)
+                    .is_some_and(|alt| alt > 0.0)
+        }
+        "toggleLayer" => command
+            .get("layerId")
+            .and_then(Value::as_str)
+            .is_some_and(|id| !id.is_empty() && id.len() <= 64),
+        "setTimeline" | "focusEntity" | "clearFilter" => true,
+        "setFilter" => {
+            command.get("pluginId").and_then(Value::as_str).is_some()
+                && command.get("filters").is_some_and(Value::is_object)
+        }
+        _ => false,
+    }
+}
+
 async fn submit_command(
     State(state): State<AppState>,
-    Json(command): Json<GlobeCommand>,
+    Json(command): Json<Value>,
 ) -> (StatusCode, Json<Value>) {
+    if !valid_globe_command(&command) {
+        return (
+            StatusCode::UNPROCESSABLE_ENTITY,
+            Json(json!({"error": "invalid globe command"})),
+        );
+    }
     state.record_command(command);
     (StatusCode::ACCEPTED, Json(json!({"status": "accepted"})))
 }
@@ -406,15 +448,9 @@ async fn mcp_invoke(State(state): State<AppState>, Json(body): Json<Value>) -> J
             let longitude = arguments.get("longitude").and_then(Value::as_f64);
             match (latitude, longitude) {
                 (Some(latitude), Some(longitude)) => {
-                    if let Ok(position) = wwv_core::GeoPosition::new(latitude, longitude) {
-                        state.record_command(GlobeCommand::FlyTo {
-                            position,
-                            height_meters: arguments.get("height_meters").and_then(Value::as_f64),
-                        });
-                        Json(json!({"ok": true, "result": {"queued": true}}))
-                    } else {
-                        Json(json!({"ok": false, "error": "invalid coordinates"}))
-                    }
+                    let command = json!({"type":"flyTo","lat":latitude,"lng":longitude,"alt":arguments.get("height_meters").and_then(Value::as_f64)});
+                    state.record_command(command);
+                    Json(json!({"ok": true, "result": {"queued": true}}))
                 }
                 _ => Json(json!({"ok": false, "error": "latitude and longitude are required"})),
             }

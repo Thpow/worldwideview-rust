@@ -11,10 +11,10 @@ export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly selectEntity: (a: number, b: number) => void;
     readonly start: () => void;
-    readonly __wasm_bindgen_func_elem_805: (a: number, b: number, c: number, d: any) => void;
-    readonly __wasm_bindgen_func_elem_177: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_177_4: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_180: (a: number, b: number) => void;
+    readonly __wasm_bindgen_func_elem_817: (a: number, b: number, c: number, d: any) => void;
+    readonly __wasm_bindgen_func_elem_178: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_178_4: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_181: (a: number, b: number) => void;
     readonly __wbindgen_export: (a: number, b: number) => number;
     readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_export3: (a: number, b: number, c: number) => void;

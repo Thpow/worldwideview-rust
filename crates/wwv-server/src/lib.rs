@@ -12,4 +12,4 @@ pub mod user_routes;
 mod ws;
 
 pub use routes::router;
-pub use state::{AppState, GlobeCommand};
+pub use state::AppState;

@@ -313,6 +313,10 @@ window.WwvCesiumBridge = {
     upsertPrimitive(row);
     viewer.scene.requestRender();
   },
+  flyTo(lat, lng, alt) {
+    if (!viewer || !Number.isFinite(lat) || !Number.isFinite(lng)) return;
+    viewer.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(lng, lat, alt || 5_000_000), duration: 1.8 });
+  },
   setHighlight(nextSelectedKey, nextHoveredKey) {
     selectedKey = nextSelectedKey || null;
     hoveredKey = nextHoveredKey || null;

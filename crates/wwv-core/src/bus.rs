@@ -1,6 +1,7 @@
 use crate::GeoEntity;
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use tokio::sync::broadcast;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -25,6 +26,10 @@ pub enum LayerEvent {
         message: String,
         emitted_at: DateTime<Utc>,
     },
+    GlobeCommand {
+        command: Value,
+        emitted_at: DateTime<Utc>,
+    },
 }
 
 impl LayerEvent {
@@ -39,6 +44,13 @@ impl LayerEvent {
     pub fn upsert(entity: GeoEntity) -> Self {
         Self::Upsert {
             entity: Box::new(entity),
+            emitted_at: Utc::now(),
+        }
+    }
+
+    pub fn globe_command(command: Value) -> Self {
+        Self::GlobeCommand {
+            command,
             emitted_at: Utc::now(),
         }
     }

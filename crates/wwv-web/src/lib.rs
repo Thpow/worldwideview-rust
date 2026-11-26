@@ -38,6 +38,8 @@ extern "C" {
     fn clear_entities();
     #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = setHighlight)]
     fn set_highlight(selected: &str, hovered: &str);
+    #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = flyTo)]
+    fn fly_to(lat: f64, lng: f64, alt: f64);
     #[wasm_bindgen(js_namespace = console)]
     fn warn(value: &str);
 }
@@ -550,6 +552,113 @@ fn entities_from_value(value: Option<&Value>) -> Vec<GeoEntity> {
         .collect()
 }
 
+fn time_window_from_str(value: &str) -> Option<state::TimeWindow> {
+    match value {
+        "1h" => Some(state::TimeWindow::OneHour),
+        "6h" => Some(state::TimeWindow::SixHours),
+        "24h" => Some(state::TimeWindow::TwentyFourHours),
+        "48h" => Some(state::TimeWindow::FortyEightHours),
+        "7d" => Some(state::TimeWindow::SevenDays),
+        _ => None,
+    }
+}
+
+fn apply_globe_command(state: Rc<RefCell<FrontendState>>, command: &Value) {
+    let Some(kind) = command.get("type").and_then(Value::as_str) else {
+        return;
+    };
+    match kind {
+        "flyTo" => {
+            let lat = command.get("lat").and_then(Value::as_f64);
+            let lng = command.get("lng").and_then(Value::as_f64);
+            if let (Some(lat), Some(lng)) = (lat, lng) {
+                fly_to(
+                    lat,
+                    lng,
+                    command
+                        .get("alt")
+                        .and_then(Value::as_f64)
+                        .unwrap_or(5_000_000.0),
+                );
+            }
+        }
+        "pan" => {
+            let lat = command.get("lat").and_then(Value::as_f64);
+            let lon = command.get("lon").and_then(Value::as_f64);
+            if let (Some(lat), Some(lon)) = (lat, lon) {
+                fly_to(
+                    lat,
+                    lon,
+                    command
+                        .get("alt")
+                        .and_then(Value::as_f64)
+                        .unwrap_or(5_000_000.0),
+                );
+            }
+        }
+        "toggleLayer" => {
+            if let Some(layer) = command.get("layerId").and_then(Value::as_str) {
+                let enabled = command
+                    .get("enabled")
+                    .and_then(Value::as_bool)
+                    .unwrap_or_else(|| {
+                        !state
+                            .borrow()
+                            .store
+                            .layers
+                            .get(layer)
+                            .is_some_and(|layer| layer.enabled)
+                    });
+                state.borrow_mut().store.set_layer_active(layer, enabled);
+                sync(&state);
+            }
+        }
+        "setTimeline" => {
+            let mut borrowed = state.borrow_mut();
+            if let Some(window) = command
+                .get("timeWindow")
+                .and_then(Value::as_str)
+                .and_then(time_window_from_str)
+            {
+                borrowed.store.set_time_window(window);
+            }
+            if let Some(playback) = command.get("isPlaybackMode").and_then(Value::as_bool) {
+                borrowed.store.is_playback_mode = playback;
+            }
+            if let Some(time) = command
+                .get("currentTime")
+                .and_then(Value::as_str)
+                .and_then(|value| chrono::DateTime::parse_from_rfc3339(value).ok())
+            {
+                borrowed.store.current_time = time.with_timezone(&chrono::Utc);
+            }
+            drop(borrowed);
+            render_timeline(&state.borrow());
+        }
+        "focusEntity" => {
+            if let Some(entity_id) = command.get("entityId").and_then(Value::as_str) {
+                let selected = {
+                    let borrowed = state.borrow();
+                    borrowed
+                        .entities()
+                        .into_iter()
+                        .find(|entity| entity.id == entity_id)
+                        .cloned()
+                };
+                if let Some(entity) = selected {
+                    fly_to(
+                        entity.latitude,
+                        entity.longitude,
+                        entity.altitude.unwrap_or(0.0) + 500_000.0,
+                    );
+                    select_entity(FrontendState::key(&entity));
+                }
+            }
+        }
+        _ => {}
+    }
+}
+
 fn apply_stream_event(state: Rc<RefCell<FrontendState>>, event: Value) {
     let event_type = event
         .get("type")
@@ -573,6 +682,11 @@ fn apply_stream_event(state: Rc<RefCell<FrontendState>>, event: Value) {
                     .borrow_mut()
                     .replace_layer(layer, entities_from_value(event.get("entities")));
                 sync(&state);
+            }
+        }
+        "globe-command" => {
+            if let Some(command) = event.get("command") {
+                apply_globe_command(state.clone(), command);
             }
         }
         "upsert" => {

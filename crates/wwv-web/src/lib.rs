@@ -186,6 +186,7 @@ struct FrontendState {
     source_catalog_search_query: String,
     marketplace_plugins: Vec<Value>,
     active_config_tab: String,
+    floating_drag: Option<(String, bool, f64, f64)>,
 }
 
 impl FrontendState {
@@ -2129,6 +2130,7 @@ fn render_ui(state: &FrontendState) {
     render_plugin_management(state);
     render_data_config(state);
     render_hover_card(state);
+    render_floating_streams(state);
     if let Some(stack) = document().get_element_by_id("alertToastStack") {
         stack.set_inner_html("");
         for toast in &state.alert_toasts {
@@ -2922,6 +2924,253 @@ fn intel_row(label: &str, value_html: &str) -> String {
     )
 }
 
+fn render_floating_streams(state: &FrontendState) {
+    let Some(root) = document().get_element_by_id("floatingStreamRoot") else {
+        return;
+    };
+    let html = state.store.floating_streams.iter().map(|stream| {
+        let content = if stream.stream_type.as_deref() == Some("image") {
+            format!(r#"<img src="{}" alt="{}" draggable="false" />"#, escape_html(&stream.stream_url), escape_html(&stream.label))
+        } else if stream.is_iframe {
+            format!(r#"<iframe src="{}" title="{}"></iframe>"#, escape_html(&stream.stream_url), escape_html(&stream.label))
+        } else {
+            format!(r#"<video src="{}" title="{}" controls autoplay muted></video>"#, escape_html(&stream.stream_url), escape_html(&stream.label))
+        };
+        format!(
+            r#"<div class="floating-window" data-stream-window="{id}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"><div class="floating-window__header" data-stream-header="{id}"><span class="floating-window__title">{label}</span><button class="floating-window__close" data-close-stream="{id}" type="button">×</button></div><div class="floating-window__body">{content}</div><div class="floating-window__resize" data-resize-stream="{id}"></div></div>"#,
+            id=escape_html(&stream.id), x=stream.position.x, y=stream.position.y, w=stream.size.width, h=stream.size.height, label=escape_html(&stream.label), content=content
+        )
+    }).collect::<String>();
+    root.set_inner_html(&html);
+}
+
+fn open_image_stream(
+    state: &Rc<RefCell<FrontendState>>,
+    entity_id: String,
+    label: String,
+    url: String,
+) {
+    let stream_id = format!("image_{entity_id}_{}", label.replace(' ', "_"));
+    let entity_label = state
+        .borrow()
+        .store
+        .selected_entity
+        .as_ref()
+        .and_then(|entity| entity.label.clone())
+        .unwrap_or_else(|| entity_id.clone());
+    state
+        .borrow_mut()
+        .store
+        .add_floating_stream(state::FloatingStream {
+            id: stream_id,
+            stream_url: url,
+            is_iframe: false,
+            label: format!("{entity_label} - {label}"),
+            position: state::ScreenPosition { x: 100.0, y: 100.0 },
+            size: state::StreamSize {
+                width: 400.0,
+                height: 260.0,
+            },
+            is_minimized: None,
+            stream_type: Some("image".into()),
+        });
+    render_floating_streams(&state.borrow());
+}
+
+fn wire_floating_streams(state: &Rc<RefCell<FrontendState>>) {
+    if let Some(root) = document().get_element_by_id("floatingStreamRoot") {
+        let mouse_state = state.clone();
+        let onmousedown =
+            Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+                let Some(target) = event.target() else { return };
+                let Ok(element) = target.dyn_into::<web_sys::Element>() else {
+                    return;
+                };
+                if element
+                    .closest("[data-close-stream]")
+                    .ok()
+                    .flatten()
+                    .is_some()
+                {
+                    return;
+                }
+                if let Ok(Some(resize)) = element.closest("[data-resize-stream]") {
+                    if let Some(id) = resize.get_attribute("data-resize-stream") {
+                        event.prevent_default();
+                        event.stop_propagation();
+                        mouse_state.borrow_mut().floating_drag = Some((
+                            id.clone(),
+                            true,
+                            event.client_x() as f64,
+                            event.client_y() as f64,
+                        ));
+                    }
+                    return;
+                }
+                if let Ok(Some(header)) = element.closest("[data-stream-header]") {
+                    if let Some(id) = header.get_attribute("data-stream-header") {
+                        event.prevent_default();
+                        let position = mouse_state
+                            .borrow()
+                            .store
+                            .floating_streams
+                            .iter()
+                            .find(|stream| stream.id == id)
+                            .map(|stream| stream.position);
+                        if let Some(position) = position {
+                            mouse_state.borrow_mut().floating_drag = Some((
+                                id,
+                                false,
+                                event.client_x() as f64 - position.x,
+                                event.client_y() as f64 - position.y,
+                            ));
+                        }
+                    }
+                }
+            });
+        if let Some(element) = root.dyn_ref::<web_sys::HtmlElement>() {
+            element.set_onmousedown(Some(onmousedown.as_ref().unchecked_ref()));
+        }
+        onmousedown.forget();
+        let click_state = state.clone();
+        let onclick =
+            Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+                let Some(target) = event.target() else { return };
+                let Ok(element) = target.dyn_into::<web_sys::Element>() else {
+                    return;
+                };
+                let Ok(Some(button)) = element.closest("[data-close-stream]") else {
+                    return;
+                };
+                let Some(id) = button.get_attribute("data-close-stream") else {
+                    return;
+                };
+                click_state.borrow_mut().store.remove_floating_stream(&id);
+                render_floating_streams(&click_state.borrow());
+            });
+        if let Some(element) = root.dyn_ref::<web_sys::HtmlElement>() {
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        }
+        onclick.forget();
+    }
+    if let Some(window) = web_sys::window() {
+        let move_state = state.clone();
+        let onmousemove =
+            Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+                let drag = move_state.borrow().floating_drag.clone();
+                let Some((id, resizing, ox, oy)) = drag else {
+                    return;
+                };
+                {
+                    let mut borrowed = move_state.borrow_mut();
+                    if resizing {
+                        if let Some(stream) = borrowed
+                            .store
+                            .floating_streams
+                            .iter()
+                            .find(|stream| stream.id == id)
+                        {
+                            let width =
+                                (stream.size.width + event.client_x() as f64 - ox).max(300.0);
+                            let height =
+                                (stream.size.height + event.client_y() as f64 - oy).max(200.0);
+                            borrowed.store.update_floating_stream(
+                                &id,
+                                None,
+                                Some(state::StreamSize { width, height }),
+                            );
+                            borrowed.floating_drag = Some((
+                                id.clone(),
+                                true,
+                                event.client_x() as f64,
+                                event.client_y() as f64,
+                            ));
+                        }
+                    } else {
+                        borrowed.store.update_floating_stream(
+                            &id,
+                            Some(state::ScreenPosition {
+                                x: event.client_x() as f64 - ox,
+                                y: event.client_y() as f64 - oy,
+                            }),
+                            None,
+                        );
+                    }
+                }
+                if let Some(window_element) = document()
+                    .query_selector(&format!("[data-stream-window='{id}']"))
+                    .ok()
+                    .flatten()
+                    .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+                {
+                    let borrowed = move_state.borrow();
+                    if let Some(stream) = borrowed
+                        .store
+                        .floating_streams
+                        .iter()
+                        .find(|stream| stream.id == id)
+                    {
+                        window_element
+                            .style()
+                            .set_property("left", &format!("{}px", stream.position.x))
+                            .ok();
+                        window_element
+                            .style()
+                            .set_property("top", &format!("{}px", stream.position.y))
+                            .ok();
+                        window_element
+                            .style()
+                            .set_property("width", &format!("{}px", stream.size.width))
+                            .ok();
+                        window_element
+                            .style()
+                            .set_property("height", &format!("{}px", stream.size.height))
+                            .ok();
+                    }
+                }
+            });
+        window.set_onmousemove(Some(onmousemove.as_ref().unchecked_ref()));
+        onmousemove.forget();
+        let up_state = state.clone();
+        let onmouseup = Closure::<dyn FnMut()>::new(move || {
+            up_state.borrow_mut().floating_drag = None;
+        });
+        window.set_onmouseup(Some(onmouseup.as_ref().unchecked_ref()));
+        onmouseup.forget();
+    }
+    if let Some(panel) = document().get_element_by_id("configPanel") {
+        let click_state = state.clone();
+        let onclick =
+            Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+                let Some(target) = event.target() else { return };
+                let Ok(element) = target.dyn_into::<web_sys::Element>() else {
+                    return;
+                };
+                let Ok(Some(button)) = element.closest("[data-popout-image]") else {
+                    return;
+                };
+                let Some(url) = button.get_attribute("data-popout-image") else {
+                    return;
+                };
+                let label = button
+                    .get_attribute("data-popout-label")
+                    .unwrap_or_else(|| "image".into());
+                let entity_id = click_state
+                    .borrow()
+                    .store
+                    .selected_entity
+                    .as_ref()
+                    .map(|entity| entity.id.clone())
+                    .unwrap_or_else(|| "entity".into());
+                open_image_stream(&click_state, entity_id, label, url);
+            });
+        if let Some(element) = panel.dyn_ref::<web_sys::HtmlElement>() {
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        }
+        onclick.forget();
+    }
+}
+
 fn dynamic_property_rows(entity: &GeoEntity) -> String {
     let mut rows = String::new();
     for (key, value) in &entity.properties {
@@ -2944,8 +3193,8 @@ fn dynamic_property_rows(entity: &GeoEntity) -> String {
             }
             if let Some(image) = raw.strip_prefix("image:") {
                 rows.push_str(&format!(
-                    r#"<div class="intel-prop intel-prop--column"><span class="intel-prop__key">{}</span><div class="intel-image"><img src="{}" alt="{}" loading="lazy" /><a href="{}" target="_blank" rel="noopener noreferrer">Popout</a></div></div>"#,
-                    escape_html(&label), escape_html(image), escape_html(&label), escape_html(image)
+                    r#"<div class="intel-prop intel-prop--column"><span class="intel-prop__key">{}</span><div class="intel-image"><img src="{}" alt="{}" loading="lazy" /><button data-popout-image="{}" data-popout-label="{}" type="button">Popout</button></div></div>"#,
+                    escape_html(&label), escape_html(image), escape_html(&label), escape_html(image), escape_html(&label)
                 ));
                 continue;
             }
@@ -2970,8 +3219,8 @@ fn dynamic_property_rows(entity: &GeoEntity) -> String {
         if is_image {
             let image = value.as_str().unwrap_or_default();
             rows.push_str(&format!(
-                r#"<div class="intel-prop intel-prop--column"><span class="intel-prop__key">{}</span><div class="intel-image"><img src="{}" alt="{}" loading="lazy" /><a href="{}" target="_blank" rel="noopener noreferrer">Popout</a></div></div>"#,
-                escape_html(&label), escape_html(image), escape_html(&label), escape_html(image)
+                r#"<div class="intel-prop intel-prop--column"><span class="intel-prop__key">{}</span><div class="intel-image"><img src="{}" alt="{}" loading="lazy" /><button data-popout-image="{}" data-popout-label="{}" type="button">Popout</button></div></div>"#,
+                escape_html(&label), escape_html(image), escape_html(&label), escape_html(image), escape_html(&label)
             ));
         } else if is_url {
             let url = value.as_str().unwrap_or_default();
@@ -5714,6 +5963,7 @@ pub fn start() {
     wire_layer_search(&state);
     wire_plugin_management(&state);
     wire_data_config_panel(&state);
+    wire_floating_streams(&state);
     set_config_tab("intel");
     let plugins_state = state.clone();
     spawn_local(async move { refresh_plugin_management(plugins_state).await });

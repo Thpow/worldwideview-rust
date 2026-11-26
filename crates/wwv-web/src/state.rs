@@ -591,6 +591,30 @@ impl AppStore {
         self.floating_streams.push(stream);
     }
 
+    pub fn remove_floating_stream(&mut self, id: &str) {
+        self.floating_streams.retain(|stream| stream.id != id);
+    }
+
+    pub fn update_floating_stream(
+        &mut self,
+        id: &str,
+        position: Option<ScreenPosition>,
+        size: Option<StreamSize>,
+    ) {
+        if let Some(stream) = self
+            .floating_streams
+            .iter_mut()
+            .find(|stream| stream.id == id)
+        {
+            if let Some(position) = position {
+                stream.position = position;
+            }
+            if let Some(size) = size {
+                stream.size = size;
+            }
+        }
+    }
+
     pub fn set_open_mobile_panel(&mut self, panel: Option<MobilePanel>) {
         self.open_mobile_panel = if self.open_mobile_panel == panel {
             None

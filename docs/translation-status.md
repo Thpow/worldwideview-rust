@@ -15,6 +15,7 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - Camera adapter registry with caching plus Caltrans, GDOT, TfL, 511NY, WSDOT, NCDOT, and OSM surveillance adapters.
 - Stateless JSON-RPC MCP foundation with initialize/ping/tools-list/resources and server-side entity query tools.
 - Initial maximum-Rust browser shell: entity state, websocket reconciliation, layer counts/status UI, rendering decisions, and Cesium entity update orchestration now run in Rust/WASM; JavaScript is limited to Cesium viewer construction and primitive interop.
+- Floating image/video stream windows are now translated with Rust-owned stream state, image popouts from intelligence properties, draggable headers, resizable frames, close controls, and iframe/video/image container variants.
 - Selected-entity intelligence now uses the upstream heuristic dynamic property renderer in Rust, including tagged datetime/url/image/video values, URL detection, image previews, long-text blocks, and boolean formatting.
 - Hover intelligence cards are now translated with Rust-owned hover state, cursor clamping, plugin identity, position/time/motion/type fields, and synchronized Cesium hover highlighting.
 - The right-side Data Configuration panel is now structurally translated with Intel, Filters, Config/Overlay, and Alerts tabs; cache controls affect dynamic-plugin hydration/storage TTLs, polling overrides affect subsequent plugin schedules, and experimental/cache state is Rust-owned.

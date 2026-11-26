@@ -8,6 +8,7 @@ members = [
     "crates/wwv-plugin-geojson",
     "crates/wwv-plugin-runtime",
     "crates/wwv-persistence",
+    "crates/wwv-web",
 ]
 resolver = "2"
 
@@ -42,7 +43,12 @@ hex = "0.4"
 base64 = "0.22"
 bcrypt = "0.17"
 unicode-normalization = "0.1"
-uuid = { version = "1", features = ["serde", "v4"] }
+uuid = { version = "1", features = ["serde", "v4", "js"] }
+serde-wasm-bindgen = "0.6"
+web-sys = "0.3"
+js-sys = "0.3"
+wasm-bindgen-futures = "0.4"
+wasm-bindgen = "0.2"
 
 [profile.release]
 lto = "thin"

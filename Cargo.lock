@@ -1654,6 +1654,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "serde-wasm-bindgen"
+version = "0.6.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8302e169f0eddcc139c70f139d19d6467353af16f9fce27e8c30158036a1e16b"
+dependencies = [
+ "js-sys",
+ "serde",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "serde_core"
 version = "1.0.229"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2794,7 +2805,7 @@ checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 
 [[package]]
 name = "wwv-cli"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "clap",
  "serde_json",
@@ -2805,7 +2816,7 @@ dependencies = [
 
 [[package]]
 name = "wwv-core"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "chrono",
  "serde",
@@ -2818,7 +2829,7 @@ dependencies = [
 
 [[package]]
 name = "wwv-ingest"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -2834,7 +2845,7 @@ dependencies = [
 
 [[package]]
 name = "wwv-persistence"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -2856,7 +2867,7 @@ dependencies = [
 
 [[package]]
 name = "wwv-plugin-geojson"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -2869,7 +2880,7 @@ dependencies = [
 
 [[package]]
 name = "wwv-plugin-runtime"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -2884,7 +2895,7 @@ dependencies = [
 
 [[package]]
 name = "wwv-plugin-sdk"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -2898,7 +2909,7 @@ dependencies = [
 
 [[package]]
 name = "wwv-server"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "async-trait",
  "axum",
@@ -2917,6 +2928,21 @@ dependencies = [
  "wwv-core",
  "wwv-ingest",
  "wwv-persistence",
+]
+
+[[package]]
+name = "wwv-web"
+version = "0.16.0"
+dependencies = [
+ "chrono",
+ "js-sys",
+ "serde",
+ "serde-wasm-bindgen",
+ "serde_json",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+ "wwv-core",
 ]
 
 [[package]]

@@ -18,5 +18,11 @@ jobs:
         run: cargo fmt --all --check
       - name: Check
         run: cargo check --workspace
+      - name: Check Rust/WASM frontend target
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cargo check -p wwv-web --target wasm32-unknown-unknown
+          test -s web/wasm/wwv-web.js
+          test -s web/wasm/wwv-web_bg.wasm
       - name: Test
         run: cargo test --workspace

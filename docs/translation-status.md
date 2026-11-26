@@ -13,16 +13,18 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - Earthquake and ISS public proxies, Google Places proxy, OpenWeather layer/tile proxy, OSM search proxy, unpacked-plugin development route, build/service health routes.
 - Camera adapter registry with caching plus Caltrans, GDOT, TfL, 511NY, WSDOT, NCDOT, and OSM surveillance adapters.
 - Stateless JSON-RPC MCP foundation with initialize/ping/tools-list/resources and server-side entity query tools.
+- Initial maximum-Rust browser shell: entity state, websocket reconciliation, layer counts/status UI, rendering decisions, and Cesium entity update orchestration now run in Rust/WASM; JavaScript is limited to Cesium viewer construction and primitive interop.
 
 ## Validation performed
 
-- `cargo fmt --all --check`, `cargo check --workspace`, and `cargo test --workspace` pass locally; GitHub Rust CI has passed on recent pushes.
+- `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.
+- Browser smoke validation showed the Rust/WASM shell rendering 206 earthquake entities plus one ISS entity through the Cesium bridge with live websocket state.
 - PostgreSQL smoke validation performed against `postgres:17-alpine` in Docker: schema migration, sign-up/session lookup, API-key create/list/authentication, favorites persistence, entity-route 401s without auth, and MCP initialize/tools-list succeeded.
 
 ## Known parity gaps
 
 - Dynamic ES-module bundle plugin execution is not yet embedded in Rust; the runtime currently exposes Rust-native lifecycle contracts.
-- Browser IndexedDB persistence, Zustand slice behavior, timeline playback, filters, clustering, HUD/UI, and upstream React/Cesium interaction details are not yet translated.
+- Browser IndexedDB persistence, complete Zustand slice behavior, timeline playback, filters, clustering, HUD/UI, upstream React/Cesium interaction details, and plugin-specific frontend modules are not yet translated. The initial WASM shell preserves only the existing scaffold UX.
 - MCP browser relay, per-session catalogs, dynamic plugin tool execution, Redis-backed command queues, geocoding/proximity/regional analytics tools, prompts, and Streamable HTTP transport details remain incomplete.
 - Marketplace JWT grant/callback/PKCE/credential encryption, verified-registry trust stamping, sideload/update checks, and complete CORS behavior remain incomplete.
 - Cloud tenant provisioning, workspace/instance/tier synchronization, cross-service nonce validation, setup-token completion, JWT/JWKS ticket issuance, organization/admin Better Auth plugin surfaces, and rate limiting remain incomplete.

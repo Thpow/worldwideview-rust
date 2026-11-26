@@ -1,3 +1,4 @@
+#[cfg(not(target_arch = "wasm32"))]
 pub mod bus;
 pub mod entity;
 pub mod manifest;
@@ -5,6 +6,7 @@ pub mod spatial;
 pub mod store;
 pub mod validation;
 
+#[cfg(not(target_arch = "wasm32"))]
 pub use bus::{DataBus, LayerEvent};
 pub use entity::{Edition, GeoEntity, GeoPosition};
 pub use manifest::{

@@ -1,0 +1,360 @@
+//! Rust/WASM browser application for WorldWideView.
+//!
+//! Cesium itself remains a vendored JavaScript engine, but application state,
+//! stream handling, entity reconciliation, layer UI, and rendering decisions
+//! live in Rust. JavaScript is limited to a narrow Cesium bridge.
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use std::cell::RefCell;
+use std::collections::{BTreeMap, HashMap};
+use std::rc::Rc;
+use wasm_bindgen::prelude::*;
+use wasm_bindgen::JsCast;
+use wasm_bindgen_futures::spawn_local;
+use wwv_core::GeoEntity;
+
+#[wasm_bindgen]
+extern "C" {
+    #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = initGlobe)]
+    fn init_globe();
+    #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = upsertEntity)]
+    fn upsert_entity(entity: JsValue);
+    #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = removeEntity)]
+    fn remove_entity(key: &str);
+    #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = clearEntities)]
+    fn clear_entities();
+    #[wasm_bindgen(js_namespace = console)]
+    fn warn(value: &str);
+}
+
+#[derive(Debug, Deserialize)]
+struct ManifestSummary {
+    id: String,
+    name: String,
+}
+
+#[derive(Default)]
+struct FrontendState {
+    entities: HashMap<String, GeoEntity>,
+    layer_names: BTreeMap<String, String>,
+}
+
+impl FrontendState {
+    fn key(entity: &GeoEntity) -> String {
+        format!("{}/{}", entity.plugin_id, entity.id)
+    }
+
+    fn replace_all(&mut self, entities: Vec<GeoEntity>) {
+        self.entities.clear();
+        for entity in entities {
+            self.entities.insert(Self::key(&entity), entity);
+        }
+    }
+
+    fn replace_layer(&mut self, layer_id: &str, entities: Vec<GeoEntity>) {
+        self.entities
+            .retain(|_, entity| entity.plugin_id != layer_id);
+        for entity in entities {
+            self.entities.insert(Self::key(&entity), entity);
+        }
+    }
+
+    fn upsert(&mut self, entity: GeoEntity) {
+        self.entities.insert(Self::key(&entity), entity);
+    }
+
+    fn remove(&mut self, layer_id: &str, entity_id: &str) {
+        self.entities.remove(&format!("{layer_id}/{entity_id}"));
+    }
+
+    fn layer_counts(&self) -> BTreeMap<String, usize> {
+        let mut counts = BTreeMap::new();
+        for entity in self.entities.values() {
+            *counts.entry(entity.plugin_id.clone()).or_insert(0) += 1;
+        }
+        counts
+    }
+}
+
+fn document() -> web_sys::Document {
+    web_sys::window()
+        .expect("window")
+        .document()
+        .expect("document")
+}
+
+fn set_text(id: &str, text: &str) {
+    if let Some(element) = document().get_element_by_id(id) {
+        element.set_text_content(Some(text));
+    }
+}
+
+fn set_connection(online: bool) {
+    if let Some(dot) = document().get_element_by_id("connectionDot") {
+        let _ = dot.set_attribute("class", if online { "dot online" } else { "dot offline" });
+    }
+    set_text(
+        "connectionText",
+        if online { "live" } else { "reconnecting" },
+    );
+}
+
+fn entity_to_js(entity: &GeoEntity) -> JsValue {
+    let mut value = serde_json::to_value(entity).unwrap_or_else(|_| serde_json::json!({}));
+    let magnitude = entity
+        .properties
+        .get("magnitude")
+        .or_else(|| entity.properties.get("mag"))
+        .and_then(Value::as_f64)
+        .unwrap_or(0.0);
+    let (color, pixel_size) = if entity.plugin_id.contains("earthquake") {
+        ("#f97316", (5.0 + magnitude * 1.7).min(18.0))
+    } else if entity.plugin_id.contains("iss") {
+        ("#22d3ee", 10.0)
+    } else {
+        ("#ffffff", 8.0)
+    };
+    value["render"] = serde_json::json!({ "color": color, "pixelSize": pixel_size });
+    value
+        .serialize(&serde_wasm_bindgen::Serializer::json_compatible())
+        .unwrap_or(JsValue::NULL)
+}
+
+fn render_entities(state: &FrontendState, previous_keys: &[String]) {
+    let current_keys = state
+        .entities
+        .keys()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>();
+    for key in previous_keys {
+        if !current_keys.contains(key) {
+            remove_entity(key);
+        }
+    }
+    let mut entities = state.entities.values().collect::<Vec<_>>();
+    entities.sort_by(|a, b| FrontendState::key(a).cmp(&FrontendState::key(b)));
+    for entity in entities {
+        upsert_entity(entity_to_js(entity));
+    }
+}
+
+fn render_ui(state: &FrontendState) {
+    set_text("entityCount", &state.entities.len().to_string());
+    let Some(list) = document().get_element_by_id("layerList") else {
+        return;
+    };
+    list.set_inner_html("");
+    let counts = state.layer_counts();
+    let mut ids = state.layer_names.keys().cloned().collect::<Vec<_>>();
+    for id in counts.keys() {
+        if !ids.contains(id) {
+            ids.push(id.clone())
+        }
+    }
+    for id in ids {
+        let Ok(section) = document().create_element("section") else {
+            continue;
+        };
+        section.set_class_name("layer");
+        let Ok(title) = document().create_element("strong") else {
+            continue;
+        };
+        title.set_text_content(Some(
+            state
+                .layer_names
+                .get(&id)
+                .map(String::as_str)
+                .unwrap_or(&id),
+        ));
+        let Ok(count) = document().create_element("span") else {
+            continue;
+        };
+        count.set_text_content(Some(&format!(
+            "{} entities",
+            counts.get(&id).copied().unwrap_or(0)
+        )));
+        let _ = section.append_child(&title);
+        let _ = section.append_child(&count);
+        let _ = list.append_child(&section);
+    }
+}
+
+fn sync(state: &Rc<RefCell<FrontendState>>) {
+    thread_local! {
+        static PREVIOUS_KEYS: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+    }
+    let borrowed = state.borrow();
+    PREVIOUS_KEYS.with(|keys| {
+        render_entities(&borrowed, &keys.borrow());
+        *keys.borrow_mut() = borrowed.entities.keys().cloned().collect();
+    });
+    render_ui(&borrowed);
+}
+
+async fn fetch_json(url: &str) -> Result<Value, String> {
+    let window = web_sys::window().ok_or("missing window")?;
+    let response_value = wasm_bindgen_futures::JsFuture::from(window.fetch_with_str(url))
+        .await
+        .map_err(|_| "fetch failed".to_string())?;
+    let response: web_sys::Response = response_value.dyn_into().map_err(|_| "invalid response")?;
+    let json_promise = response.json().map_err(|_| "json unavailable")?;
+    let value = wasm_bindgen_futures::JsFuture::from(json_promise)
+        .await
+        .map_err(|_| "json parse failed")?;
+    serde_wasm_bindgen::from_value(value).map_err(|err| err.to_string())
+}
+
+async fn refresh_layers(state: Rc<RefCell<FrontendState>>) {
+    match fetch_json("/api/layers").await {
+        Ok(Value::Array(rows)) => {
+            for row in rows {
+                if let Ok(manifest) = serde_json::from_value::<ManifestSummary>(row) {
+                    state
+                        .borrow_mut()
+                        .layer_names
+                        .insert(manifest.id, manifest.name);
+                }
+            }
+            sync(&state);
+        }
+        Ok(_) => {}
+        Err(err) => warn(&format!("layer refresh failed: {err}")),
+    }
+}
+
+fn entities_from_value(value: Option<&Value>) -> Vec<GeoEntity> {
+    value
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default()
+        .into_iter()
+        .filter_map(|row| serde_json::from_value(row).ok())
+        .collect()
+}
+
+fn apply_stream_event(state: Rc<RefCell<FrontendState>>, event: Value) {
+    let event_type = event
+        .get("type")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    match event_type {
+        "ready" => {
+            state
+                .borrow_mut()
+                .replace_all(entities_from_value(event.get("entities")));
+            sync(&state);
+        }
+        "snapshot" => {
+            let layer = event
+                .get("layer_id")
+                .or_else(|| event.get("layerId"))
+                .and_then(Value::as_str)
+                .unwrap_or_default();
+            if !layer.is_empty() {
+                state
+                    .borrow_mut()
+                    .replace_layer(layer, entities_from_value(event.get("entities")));
+                sync(&state);
+            }
+        }
+        "upsert" => {
+            if let Some(row) = event.get("entity") {
+                if let Ok(entity) = serde_json::from_value::<GeoEntity>(row.clone()) {
+                    state.borrow_mut().upsert(entity);
+                    sync(&state);
+                }
+            }
+        }
+        "remove" => {
+            let layer = event
+                .get("layer_id")
+                .or_else(|| event.get("layerId"))
+                .and_then(Value::as_str)
+                .unwrap_or_default();
+            let entity = event
+                .get("entity_id")
+                .or_else(|| event.get("entityId"))
+                .and_then(Value::as_str)
+                .unwrap_or_default();
+            if !layer.is_empty() && !entity.is_empty() {
+                state.borrow_mut().remove(layer, entity);
+                sync(&state);
+            }
+        }
+        _ => {}
+    }
+}
+
+fn connect(state: Rc<RefCell<FrontendState>>) {
+    let Some(window) = web_sys::window() else {
+        return;
+    };
+    let protocol = window
+        .location()
+        .protocol()
+        .unwrap_or_else(|_| "http:".into());
+    let host = window
+        .location()
+        .host()
+        .unwrap_or_else(|_| "localhost".into());
+    let scheme = if protocol == "https:" { "wss" } else { "ws" };
+    let Ok(socket) = web_sys::WebSocket::new(&format!("{scheme}://{host}/api/stream")) else {
+        return;
+    };
+
+    let on_open = Closure::<dyn FnMut()>::new(move || set_connection(true));
+    socket.set_onopen(Some(on_open.as_ref().unchecked_ref()));
+    on_open.forget();
+
+    let message_state = state.clone();
+    let on_message =
+        Closure::<dyn FnMut(web_sys::MessageEvent)>::new(move |event: web_sys::MessageEvent| {
+            if let Some(text) = event.data().as_string() {
+                match serde_json::from_str::<Value>(&text) {
+                    Ok(value) => apply_stream_event(message_state.clone(), value),
+                    Err(err) => warn(&format!("invalid stream event: {err}")),
+                }
+            }
+        });
+    socket.set_onmessage(Some(on_message.as_ref().unchecked_ref()));
+    on_message.forget();
+
+    let reconnect_state = state.clone();
+    let on_close = Closure::<dyn FnMut()>::new(move || {
+        set_connection(false);
+        let retry_state = reconnect_state.clone();
+        let closure = Closure::<dyn FnMut()>::once(move || connect(retry_state));
+        let _ = web_sys::window()
+            .unwrap()
+            .set_timeout_with_callback_and_timeout_and_arguments_0(
+                closure.as_ref().unchecked_ref(),
+                2500,
+            );
+        closure.forget();
+    });
+    socket.set_onclose(Some(on_close.as_ref().unchecked_ref()));
+    on_close.forget();
+    Box::leak(Box::new(socket));
+}
+
+#[wasm_bindgen(start)]
+pub fn start() {
+    init_globe();
+    let state = Rc::new(RefCell::new(FrontendState::default()));
+    let refresh_state = state.clone();
+    spawn_local(async move { refresh_layers(refresh_state).await });
+    if let Some(button) = document().get_element_by_id("refreshButton") {
+        let click_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            let refresh_state = click_state.clone();
+            spawn_local(async move { refresh_layers(refresh_state).await });
+        });
+        button.set_attribute("onclick", "").ok();
+        let _ = button.dyn_ref::<web_sys::HtmlElement>().map(|element| {
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        });
+        onclick.forget();
+    }
+    connect(state);
+}

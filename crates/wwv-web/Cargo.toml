@@ -1,0 +1,25 @@
+[package]
+name = "wwv-web"
+version = "0.16.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+js-sys.workspace = true
+serde-wasm-bindgen.workspace = true
+web-sys = { workspace = true, features = [
+  "console", "Document", "DomTokenList", "Element", "Event", "HtmlButtonElement",
+  "HtmlElement", "Location", "MessageEvent", "Node", "Response", "WebSocket", "Window"
+] }
+
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+wwv-core = { path = "../wwv-core" }

@@ -14,6 +14,7 @@ pub mod public_data_routes;
 pub mod routes;
 pub mod safe_fetch;
 pub mod service_routes;
+pub mod setup_routes;
 pub mod state;
 pub mod system_routes;
 pub mod user_routes;

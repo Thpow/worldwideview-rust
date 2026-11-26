@@ -449,3 +449,103 @@ pub async fn provision_account(
     }
     Ok(None)
 }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SetupTokenRecord {
+    pub id: String,
+    #[serde(rename = "userId")]
+    pub user_id: String,
+    #[serde(rename = "organizationId")]
+    pub organization_id: Option<String>,
+}
+
+fn setup_token_hash(raw_token: &str) -> String {
+    hex::encode(Sha256::digest(raw_token.as_bytes()))
+}
+
+pub async fn validate_setup_token(
+    pool: &PgPool,
+    raw_token: &str,
+) -> Result<Option<SetupTokenRecord>, sqlx::Error> {
+    sqlx::query_as::<_, (String, String, Option<String>)>(
+        r#"SELECT id,"userId","organizationId" FROM setup_tokens WHERE "tokenHash"=$1 AND "usedAt" IS NULL AND "expiresAt" > now()"#,
+    )
+    .bind(setup_token_hash(raw_token))
+    .fetch_optional(pool)
+    .await
+    .map(|row| {
+        row.map(|(id, user_id, organization_id)| SetupTokenRecord {
+            id,
+            user_id,
+            organization_id,
+        })
+    })
+}
+
+pub async fn consume_setup_token(
+    pool: &PgPool,
+    raw_token: &str,
+) -> Result<Option<SetupTokenRecord>, sqlx::Error> {
+    sqlx::query_as::<_, (String, String, Option<String>)>(
+        r#"UPDATE setup_tokens SET "usedAt"=now() WHERE "tokenHash"=$1 AND "usedAt" IS NULL AND "expiresAt" > now() RETURNING id,"userId","organizationId""#,
+    )
+    .bind(setup_token_hash(raw_token))
+    .fetch_optional(pool)
+    .await
+    .map(|row| {
+        row.map(|(id, user_id, organization_id)| SetupTokenRecord {
+            id,
+            user_id,
+            organization_id,
+        })
+    })
+}
+
+pub async fn user_email_by_id(pool: &PgPool, user_id: &str) -> Result<Option<String>, sqlx::Error> {
+    sqlx::query_scalar(r#"SELECT email FROM "user" WHERE id=$1"#)
+        .bind(user_id)
+        .fetch_optional(pool)
+        .await
+}
+
+pub async fn organization_name_by_id(
+    pool: &PgPool,
+    organization_id: &str,
+) -> Result<Option<String>, sqlx::Error> {
+    sqlx::query_scalar("SELECT name FROM organization WHERE id=$1")
+        .bind(organization_id)
+        .fetch_optional(pool)
+        .await
+}
+
+pub async fn activate_credential_account(
+    pool: &PgPool,
+    user_id: &str,
+    email: &str,
+    password_hash: &str,
+) -> Result<(), sqlx::Error> {
+    let mut tx = pool.begin().await?;
+    let updated = sqlx::query(
+        r#"UPDATE account SET password=$3 WHERE "userId"=$1 AND "providerId"='credential'"#,
+    )
+    .bind(user_id)
+    .bind(email)
+    .bind(password_hash)
+    .execute(&mut *tx)
+    .await?
+    .rows_affected();
+    if updated == 0 {
+        sqlx::query(r#"INSERT INTO account (id,"userId","accountId","providerId",password) VALUES ($1,$2,$3,'credential',$4)"#)
+            .bind(Uuid::new_v4().to_string())
+            .bind(user_id)
+            .bind(email)
+            .bind(password_hash)
+            .execute(&mut *tx)
+            .await?;
+    }
+    sqlx::query(r#"UPDATE "user" SET "emailVerified"=true,"updatedAt"=now() WHERE id=$1"#)
+        .bind(user_id)
+        .execute(&mut *tx)
+        .await?;
+    tx.commit().await
+}

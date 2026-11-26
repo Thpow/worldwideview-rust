@@ -282,6 +282,16 @@ pub fn evaluate_password_strength(password: &str) -> (u8, String) {
     if password.is_empty() {
         return (0, "Password is empty.".into());
     }
+    let lowercase = password.to_ascii_lowercase();
+    if [
+        "password", "123456", "12345678", "qwerty", "letmein", "iloveyou", "admin", "welcome",
+        "monkey", "dragon",
+    ]
+    .iter()
+    .any(|weak| lowercase.contains(weak))
+    {
+        return (0, "Password is too weak.".into());
+    }
     let mut classes = 0;
     classes += password.bytes().any(|b| b.is_ascii_lowercase()) as u8;
     classes += password.bytes().any(|b| b.is_ascii_uppercase()) as u8;
@@ -289,9 +299,11 @@ pub fn evaluate_password_strength(password: &str) -> (u8, String) {
     classes += password.bytes().any(|b| !b.is_ascii_alphanumeric()) as u8;
     let score = if password.len() >= 16 && classes >= 3 {
         4
+    } else if password.len() >= 12 && classes >= 3 {
+        3
     } else if password.len() >= 10 && classes >= 2 {
         3
-    } else if password.len() >= 8 {
+    } else if password.len() >= 8 && classes >= 2 {
         2
     } else if password.len() >= 6 {
         1

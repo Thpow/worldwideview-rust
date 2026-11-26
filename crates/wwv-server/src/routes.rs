@@ -11,6 +11,7 @@ use crate::mcp_routes::mcp_router;
 use crate::proxy::{earthquake_feed, iss_position, iss_positions, iss_tle};
 use crate::public_data_routes::public_data_router;
 use crate::service_routes::service_router;
+use crate::setup_routes::setup_router;
 use crate::state::AppState;
 use crate::system_routes::system_router;
 use crate::user_routes::user_router;
@@ -51,6 +52,7 @@ pub fn router(state: AppState) -> Router {
         .merge(mcp_router())
         .merge(system_router())
         .merge(service_router())
+        .merge(setup_router())
         .merge(
             Router::new()
                 .route("/api/health", get(health))

@@ -48,6 +48,8 @@ extern "C" {
     fn fly_to_bbox(west: f64, south: f64, east: f64, north: f64);
     #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = flyTo)]
     fn fly_to(lat: f64, lng: f64, alt: f64, heading: f64, pitch: f64, duration: f64);
+    #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = applyMapConfig)]
+    fn apply_map_config_js(config: JsValue);
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = invokePluginTool)]
     fn invoke_plugin_tool(plugin_id: &str, raw_tool_name: &str, args: JsValue) -> js_sys::Promise;
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = loadPlugin)]
@@ -3392,6 +3394,391 @@ fn wire_marketplace_focus_sync(state: &Rc<RefCell<FrontendState>>) {
     onfocus.forget();
 }
 
+fn apply_current_map_config(map_config: &state::MapConfig) {
+    if let Ok(config) = map_config.serialize(&serde_wasm_bindgen::Serializer::json_compatible()) {
+        apply_map_config_js(config);
+    }
+}
+
+fn percent_encode(value: &str) -> String {
+    let mut output = String::new();
+    for byte in value.bytes() {
+        if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b'~') {
+            output.push(char::from(byte));
+        } else {
+            output.push_str(&format!("%{byte:02X}"));
+        }
+    }
+    output
+}
+
+fn percent_decode(value: &str) -> String {
+    let bytes = value.as_bytes();
+    let mut output = Vec::with_capacity(bytes.len());
+    let mut index = 0;
+    while index < bytes.len() {
+        if bytes[index] == b'%' && index + 2 < bytes.len() {
+            if let Ok(hex) = u8::from_str_radix(&value[index + 1..index + 3], 16) {
+                output.push(hex);
+                index += 3;
+                continue;
+            }
+        }
+        output.push(bytes[index]);
+        index += 1;
+    }
+    String::from_utf8_lossy(&output).into_owned()
+}
+
+fn read_cookie(name: &str) -> Option<String> {
+    let prefix = format!("{name}=");
+    document()
+        .unchecked_into::<web_sys::HtmlDocument>()
+        .cookie()
+        .ok()?
+        .split(';')
+        .map(str::trim)
+        .find_map(|entry| entry.strip_prefix(&prefix).map(str::to_owned))
+}
+
+fn persist_map_config(config: &state::MapConfig) {
+    if let Some(storage) = web_sys::window().unwrap().local_storage().ok().flatten() {
+        let _ = storage.set_item("wwv_map_layer", &config.base_layer_id);
+    }
+    let graphics = json!({
+        "resolutionScale": config.resolution_scale,
+        "antiAliasing": config.anti_aliasing,
+        "maxScreenSpaceError": config.max_screen_space_error,
+        "shadowsEnabled": config.shadows_enabled,
+        "enableLighting": config.enable_lighting,
+        "showFps": config.show_fps,
+        "showOsmBuildings": config.show_osm_buildings,
+        "weatherOverlay": config.weather_overlay,
+    });
+    document()
+        .unchecked_into::<web_sys::HtmlDocument>()
+        .set_cookie(&format!(
+            "wwv_graphics={}; path=/; max-age=31536000",
+            percent_encode(&graphics.to_string())
+        ));
+}
+
+fn load_persisted_map_config(state: &mut FrontendState) {
+    if let Some(storage) = web_sys::window().unwrap().local_storage().ok().flatten() {
+        if let Ok(Some(layer)) = storage.get_item("wwv_map_layer") {
+            if !layer.is_empty() {
+                state.store.map_config.base_layer_id = layer;
+            }
+        }
+    }
+    let Some(cookie) = read_cookie("wwv_graphics") else {
+        return;
+    };
+    let Ok(value) = serde_json::from_str::<Value>(&percent_decode(&cookie)) else {
+        return;
+    };
+    let config = &mut state.store.map_config;
+    if let Some(v) = value.get("resolutionScale").and_then(Value::as_f64) {
+        config.resolution_scale = v;
+    }
+    if let Some(v) = value.get("antiAliasing").and_then(Value::as_str) {
+        config.anti_aliasing = v.to_owned();
+    }
+    if let Some(v) = value.get("maxScreenSpaceError").and_then(Value::as_u64) {
+        config.max_screen_space_error = v as u32;
+    }
+    if let Some(v) = value.get("shadowsEnabled").and_then(Value::as_bool) {
+        config.shadows_enabled = v;
+    }
+    if let Some(v) = value.get("enableLighting").and_then(Value::as_bool) {
+        config.enable_lighting = v;
+    }
+    if let Some(v) = value.get("showFps").and_then(Value::as_bool) {
+        config.show_fps = v;
+    }
+    if let Some(v) = value.get("showOsmBuildings").and_then(Value::as_bool) {
+        config.show_osm_buildings = v;
+    }
+    if value.get("weatherOverlay").is_some() {
+        config.weather_overlay = value
+            .get("weatherOverlay")
+            .and_then(Value::as_str)
+            .filter(|v| !v.is_empty())
+            .map(str::to_owned);
+    }
+}
+
+fn update_map_config_with(
+    state: &Rc<RefCell<FrontendState>>,
+    update: impl FnOnce(&mut state::MapConfig),
+) {
+    {
+        let mut borrowed = state.borrow_mut();
+        update(&mut borrowed.store.map_config);
+        persist_map_config(&borrowed.store.map_config);
+    }
+    let map_config = state.borrow().store.map_config.clone();
+    apply_current_map_config(&map_config);
+    refresh_map_config_ui(&state.borrow());
+}
+
+fn selector_elements(selector: &str) -> Vec<web_sys::Element> {
+    let Ok(nodes) = document().query_selector_all(selector) else {
+        return Vec::new();
+    };
+    let mut output = Vec::new();
+    for index in 0..nodes.length() {
+        if let Some(node) = nodes.item(index) {
+            if let Ok(element) = node.dyn_into::<web_sys::Element>() {
+                output.push(element);
+            }
+        }
+    }
+    output
+}
+
+fn select_element(id: &str) -> Option<web_sys::HtmlSelectElement> {
+    document()
+        .get_element_by_id(id)
+        .and_then(|e| e.dyn_into::<web_sys::HtmlSelectElement>().ok())
+}
+
+fn refresh_map_config_ui(state: &FrontendState) {
+    let config = &state.store.map_config;
+    for element in selector_elements("[data-scene-mode]") {
+        let selected = element
+            .get_attribute("data-scene-mode")
+            .and_then(|v| v.parse::<u8>().ok())
+            == Some(config.scene_mode);
+        element
+            .class_list()
+            .toggle_with_force("mode-btn--active", selected)
+            .ok();
+    }
+    let active_layer = config
+        .fallback_layer_id
+        .as_deref()
+        .unwrap_or(&config.base_layer_id);
+    for element in selector_elements("[data-imagery-layer]") {
+        let Some(layer) = element.get_attribute("data-imagery-layer") else {
+            continue;
+        };
+        let selected_base = layer == config.base_layer_id;
+        let fallback = config.fallback_layer_id.as_deref() == Some(layer.as_str());
+        element
+            .class_list()
+            .toggle_with_force(
+                "imagery-item--active",
+                active_layer == layer && config.fallback_layer_id.is_none(),
+            )
+            .ok();
+        element
+            .class_list()
+            .toggle_with_force("imagery-item--fallback", fallback)
+            .ok();
+        element
+            .class_list()
+            .toggle_with_force(
+                "imagery-item--failed",
+                selected_base && config.fallback_layer_id.is_some(),
+            )
+            .ok();
+    }
+    if let Some(select) = select_element("gfxResolution") {
+        select.set_value(&config.resolution_scale.to_string());
+    }
+    if let Some(select) = select_element("gfxAntiAliasing") {
+        select.set_value(&config.anti_aliasing);
+    }
+    if let Some(input) = document()
+        .get_element_by_id("gfxTileDetail")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+    {
+        input.set_value(&config.max_screen_space_error.to_string());
+    }
+    if let Some(value) = document().get_element_by_id("gfxTileDetailValue") {
+        value.set_text_content(Some(&config.max_screen_space_error.to_string()));
+    }
+    if let Some(select) = select_element("gfxWeather") {
+        select.set_value(config.weather_overlay.as_deref().unwrap_or(""));
+    }
+    for element in selector_elements("[data-gfx-toggle]") {
+        let enabled = match element.get_attribute("data-gfx-toggle").as_deref() {
+            Some("shadowsEnabled") => config.shadows_enabled,
+            Some("enableLighting") => config.enable_lighting,
+            Some("showOsmBuildings") => config.show_osm_buildings,
+            Some("showFps") => config.show_fps,
+            _ => false,
+        };
+        element
+            .class_list()
+            .toggle_with_force("gfx-toggle--on", enabled)
+            .ok();
+    }
+}
+
+fn set_sidebar_tab(tab: &str) {
+    let layers = tab == "layers";
+    for (id, visible) in [("layersTab", layers), ("imageryTab", !layers)] {
+        if let Some(element) = document().get_element_by_id(id) {
+            element
+                .class_list()
+                .toggle_with_force("hidden", !visible)
+                .ok();
+        }
+    }
+    for (id, active) in [("tabLayers", layers), ("tabImagery", !layers)] {
+        if let Some(element) = document().get_element_by_id(id) {
+            element
+                .class_list()
+                .toggle_with_force("panel-tab--active", active)
+                .ok();
+        }
+    }
+}
+
+fn wire_imagery_panel(state: &Rc<RefCell<FrontendState>>) {
+    for (id, tab) in [("tabLayers", "layers"), ("tabImagery", "imagery")] {
+        if let Some(button) = document().get_element_by_id(id) {
+            let onclick = Closure::<dyn FnMut()>::new(move || set_sidebar_tab(tab));
+            if let Some(element) = button.dyn_ref::<web_sys::HtmlElement>() {
+                element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+            }
+            onclick.forget();
+        }
+    }
+    for element in selector_elements("[data-scene-mode]") {
+        let Some(mode) = element
+            .get_attribute("data-scene-mode")
+            .and_then(|v| v.parse::<u8>().ok())
+        else {
+            continue;
+        };
+        let click_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            update_map_config_with(&click_state, |config| config.scene_mode = mode);
+        });
+        if let Some(html) = element.dyn_ref::<web_sys::HtmlElement>() {
+            html.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        }
+        onclick.forget();
+    }
+    for element in selector_elements("[data-imagery-layer]") {
+        let Some(layer) = element.get_attribute("data-imagery-layer") else {
+            continue;
+        };
+        let click_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            update_map_config_with(&click_state, |config| {
+                config.base_layer_id = layer.clone();
+                config.fallback_layer_id = None;
+            });
+        });
+        if let Some(html) = element.dyn_ref::<web_sys::HtmlElement>() {
+            html.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        }
+        onclick.forget();
+    }
+    for element in selector_elements("[data-gfx-toggle]") {
+        let Some(key) = element.get_attribute("data-gfx-toggle") else {
+            continue;
+        };
+        let click_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            update_map_config_with(&click_state, |config| match key.as_str() {
+                "shadowsEnabled" => config.shadows_enabled = !config.shadows_enabled,
+                "enableLighting" => config.enable_lighting = !config.enable_lighting,
+                "showOsmBuildings" => config.show_osm_buildings = !config.show_osm_buildings,
+                "showFps" => config.show_fps = !config.show_fps,
+                _ => {}
+            });
+        });
+        if let Some(html) = element.dyn_ref::<web_sys::HtmlElement>() {
+            html.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        }
+        onclick.forget();
+    }
+    if let Some(select) = select_element("gfxResolution") {
+        let change_state = state.clone();
+        let select_ref = select.clone();
+        let onchange = Closure::<dyn FnMut()>::new(move || {
+            if let Ok(value) = select_ref.value().parse::<f64>() {
+                update_map_config_with(&change_state, |config| config.resolution_scale = value);
+            }
+        });
+        select.set_onchange(Some(onchange.as_ref().unchecked_ref()));
+        onchange.forget();
+    }
+    if let Some(select) = select_element("gfxAntiAliasing") {
+        let change_state = state.clone();
+        let select_ref = select.clone();
+        let onchange = Closure::<dyn FnMut()>::new(move || {
+            let value = select_ref.value();
+            update_map_config_with(&change_state, |config| config.anti_aliasing = value.clone());
+        });
+        select.set_onchange(Some(onchange.as_ref().unchecked_ref()));
+        onchange.forget();
+    }
+    if let Some(input) = document()
+        .get_element_by_id("gfxTileDetail")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+    {
+        let change_state = state.clone();
+        let input_ref = input.clone();
+        let oninput = Closure::<dyn FnMut()>::new(move || {
+            if let Ok(value) = input_ref.value().parse::<u32>() {
+                update_map_config_with(&change_state, |config| {
+                    config.max_screen_space_error = value
+                });
+            }
+        });
+        input.set_oninput(Some(oninput.as_ref().unchecked_ref()));
+        oninput.forget();
+    }
+    if let Some(select) = select_element("gfxWeather") {
+        let change_state = state.clone();
+        let select_ref = select.clone();
+        let onchange = Closure::<dyn FnMut()>::new(move || {
+            let value = select_ref.value();
+            update_map_config_with(&change_state, |config| {
+                config.weather_overlay = (!value.is_empty()).then(|| value.clone());
+            });
+        });
+        select.set_onchange(Some(onchange.as_ref().unchecked_ref()));
+        onchange.forget();
+    }
+    if let Some(button) = document().get_element_by_id("gfxReset") {
+        let click_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            update_map_config_with(&click_state, |config| {
+                config.resolution_scale = 1.0;
+                config.anti_aliasing = "fxaa".into();
+                config.max_screen_space_error = 16;
+                config.shadows_enabled = false;
+                config.enable_lighting = false;
+                config.show_fps = false;
+                config.show_osm_buildings = true;
+                config.weather_overlay = None;
+            });
+        });
+        if let Some(element) = button.dyn_ref::<web_sys::HtmlElement>() {
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        }
+        onclick.forget();
+    }
+}
+
+#[wasm_bindgen(js_name = setMapFallback)]
+pub fn set_map_fallback(layer: String) {
+    APP_STATE.with(|slot| {
+        if let Some(state) = slot.borrow().as_ref() {
+            update_map_config_with(state, |config| {
+                config.fallback_layer_id = Some(layer.clone())
+            });
+        }
+    });
+}
+
 fn render_source_catalog(state: &FrontendState) {
     let Some(select) = document().get_element_by_id("sourceCatalogSelect") else {
         return;
@@ -4126,7 +4513,12 @@ pub fn select_entity(key: String) {
 pub fn start() {
     init_globe();
     let state = Rc::new(RefCell::new(FrontendState::default()));
+    load_persisted_map_config(&mut state.borrow_mut());
     APP_STATE.with(|slot| *slot.borrow_mut() = Some(state.clone()));
+    wire_imagery_panel(&state);
+    refresh_map_config_ui(&state.borrow());
+    let initial_map_config = state.borrow().store.map_config.clone();
+    apply_current_map_config(&initial_map_config);
     let refresh_state = state.clone();
     spawn_local(async move { refresh_layers(refresh_state).await });
     let marketplace_state = state.clone();

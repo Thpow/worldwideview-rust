@@ -15,6 +15,7 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - Camera adapter registry with caching plus Caltrans, GDOT, TfL, 511NY, WSDOT, NCDOT, and OSM surveillance adapters.
 - Stateless JSON-RPC MCP foundation with initialize/ping/tools-list/resources and server-side entity query tools.
 - Initial maximum-Rust browser shell: entity state, websocket reconciliation, layer counts/status UI, rendering decisions, and Cesium entity update orchestration now run in Rust/WASM; JavaScript is limited to Cesium viewer construction and primitive interop.
+- Upstream-style layer/imagery sidebar tabs, view modes, imagery-provider fallback semantics, graphics settings, OSM-buildings lifecycle, weather overlay plumbing, cookie/localStorage persistence, and unified Rust-owned map configuration are implemented; runtime activation can start inactive source packages without a server restart.
 
 ## Validation performed
 

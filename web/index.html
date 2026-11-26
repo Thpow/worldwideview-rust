@@ -31,19 +31,60 @@
         </div>
       </header>
       <aside class="hud panel">
-        <div class="panel-header">
-          <p class="eyebrow">Live layers</p>
-          <button id="refreshButton" type="button">Refresh</button>
+        <div class="sidebar-title">Data Sources</div>
+        <div class="panel-tabs" role="tablist">
+          <button id="tabLayers" class="panel-tab panel-tab--active" type="button" title="Data Layers">Layers</button>
+          <button id="tabImagery" class="panel-tab" type="button" title="Imagery">Imagery</button>
         </div>
-        <div class="source-catalog"><select id="sourceCatalogSelect" aria-label="Inactive data sources"><option value="">Activate a data source…</option></select><button id="sourceActivateButton" type="button">Activate</button></div>
-        <div id="layerList" class="layer-list"></div>
-        <section class="filter-area" aria-label="Dynamic data filters">
-          <p class="eyebrow">Data filters</p>
-          <div id="filterPanel" class="filter-panel"></div>
-        </section>
-        <div class="summary">
-          <span>Entities</span>
-          <strong id="entityCount">0</strong>
+        <div id="layersTab" class="sidebar-tab">
+          <div class="panel-header">
+            <p class="eyebrow">Live layers</p>
+            <button id="refreshButton" type="button">Refresh</button>
+          </div>
+          <div class="source-catalog"><select id="sourceCatalogSelect" aria-label="Inactive data sources"><option value="">Activate a data source…</option></select><button id="sourceActivateButton" type="button">Activate</button></div>
+          <div id="layerList" class="layer-list"></div>
+          <section class="filter-area" aria-label="Dynamic data filters">
+            <p class="eyebrow">Data filters</p>
+            <div id="filterPanel" class="filter-panel"></div>
+          </section>
+          <div class="summary">
+            <span>Entities</span>
+            <strong id="entityCount">0</strong>
+          </div>
+        </div>
+        <div id="imageryTab" class="sidebar-tab hidden">
+          <div class="imagery-picker">
+            <div class="imagery-picker__title">View Mode</div>
+            <div class="imagery-picker__modes">
+              <button class="mode-btn" data-scene-mode="3" type="button" title="3D Globe">3D</button>
+              <button class="mode-btn" data-scene-mode="1" type="button" title="Columbus View (2.5D)">2.5D</button>
+              <button class="mode-btn" data-scene-mode="2" type="button" title="2D Map">2D</button>
+            </div>
+            <div class="imagery-picker__divider"></div>
+            <div class="imagery-picker__title">Imagery Layer</div>
+            <div class="imagery-picker__grid">
+              <button class="imagery-item" data-imagery-layer="google-3d" type="button"><span>▦</span>Google Maps 3D</button>
+              <button class="imagery-item" data-imagery-layer="bing-aerial" type="button"><span>▦</span>Bing Maps Aerial</button>
+              <button class="imagery-item" data-imagery-layer="bing-labels" type="button"><span>▦</span>Bing Maps Hybrid</button>
+              <button class="imagery-item" data-imagery-layer="bing-road" type="button"><span>▦</span>Bing Maps Roads</button>
+              <button class="imagery-item" data-imagery-layer="osm" type="button"><span>▦</span>OpenStreetMap</button>
+              <button class="imagery-item" data-imagery-layer="arcgis-world" type="button"><span>▦</span>ArcGIS World Imagery</button>
+              <button class="imagery-item" data-imagery-layer="blue-marble" type="button"><span>▦</span>Blue Marble</button>
+            </div>
+            <div class="imagery-picker__divider"></div>
+            <div class="imagery-picker__title">Graphics</div>
+            <div class="gfx-settings">
+              <label class="gfx-row"><span>Resolution</span><select id="gfxResolution"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1">1× (Native)</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2× (Super)</option></select></label>
+              <label class="gfx-row"><span>Anti-Aliasing</span><select id="gfxAntiAliasing"><option value="none">None (Fastest)</option><option value="fxaa">FXAA (Fast)</option><option value="msaa2x">MSAA 2× (Balanced)</option><option value="msaa4x">MSAA 4× (Quality)</option><option value="msaa8x">MSAA 8× (Ultra)</option></select></label>
+              <label class="gfx-row"><span>Tile Detail</span><input id="gfxTileDetail" type="range" min="1" max="64" step="1" /><strong id="gfxTileDetailValue">32</strong></label>
+              <div class="gfx-row"><span>Shadows</span><button class="gfx-toggle" data-gfx-toggle="shadowsEnabled" type="button" aria-label="Toggle Shadows"></button></div>
+              <div class="gfx-row"><span>Globe Lighting</span><button class="gfx-toggle" data-gfx-toggle="enableLighting" type="button" aria-label="Toggle Globe Lighting"></button></div>
+              <div class="gfx-row"><span>3D Buildings</span><button class="gfx-toggle" data-gfx-toggle="showOsmBuildings" type="button" aria-label="Toggle 3D Buildings"></button></div>
+              <label class="gfx-row"><span>Weather</span><select id="gfxWeather"><option value="">Off</option><option value="clouds_new">Clouds</option><option value="precipitation_new">Precipitation</option><option value="temp_new">Temperature</option><option value="wind_new">Wind Speed</option><option value="pressure_new">Pressure</option></select></label>
+              <div class="gfx-row"><span>Show FPS</span><button class="gfx-toggle" data-gfx-toggle="showFps" type="button" aria-label="Toggle FPS Counter"></button></div>
+              <button id="gfxReset" class="btn gfx-reset" type="button">Reset to Defaults</button>
+            </div>
+          </div>
         </div>
       </aside>
       <aside id="authPanel" class="hud auth-panel hidden" aria-label="Account sign in">
@@ -97,7 +138,7 @@
       </footer>
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
-    <script src="/cesium-bridge.js?v=0.67.0"></script>
-    <script type="module" src="/app.js?v=0.67.0"></script>
+    <script src="/cesium-bridge.js?v=0.68.0"></script>
+    <script type="module" src="/app.js?v=0.68.0"></script>
   </body>
 </html>

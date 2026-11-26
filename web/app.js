@@ -327,6 +327,7 @@ import init, {
   isPlaybackMode,
   currentTimeMillis,
   globeReady,
+  setMapFallback,
 } from "/wasm/wwv-web.js";
 
 init()
@@ -343,6 +344,7 @@ init()
         isPlaybackMode,
         currentTimeMillis,
         globeReady,
+        setMapFallback,
       };
   })
   .catch((error) => {

@@ -1078,8 +1078,209 @@ function cameraFlyToBbox(west, south, east, north) {
   }, 50);
 }
 
+
+let currentImageryLayer = null;
+let osmBuildingsTileset = null;
+let osmBuildingsLoadAttempted = false;
+let weatherImageryLayer = null;
+let activeImageryLayerId = null;
+let activeWeatherOverlay;
+let terrainConfigured = false;
+let imageryApplyGeneration = 0;
+
+function createOsmProvider() {
+  return new Cesium.UrlTemplateImageryProvider({
+    url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    subdomains: ["a", "b", "c"],
+  });
+}
+
+function createGoogleProvider(lyrs) {
+  return new Cesium.UrlTemplateImageryProvider({
+    url: `https://mt{s}.google.com/vt/lyrs=${lyrs}&hl=en&x={x}&y={y}&z={z}`,
+    subdomains: ["0", "1", "2", "3"],
+  });
+}
+
+async function createIonFallbackProvider(ionAssetId, googleLyrs) {
+  try {
+    return createGoogleProvider(googleLyrs);
+  } catch (googleError) {
+    console.warn("[imagery] Google tiles unavailable; trying Cesium ion", googleError);
+  }
+  try {
+    return await Cesium.IonImageryProvider.fromAssetId(ionAssetId);
+  } catch (ionError) {
+    console.warn("[imagery] ion imagery unavailable; falling back to OSM", ionError);
+  }
+  return createOsmProvider();
+}
+
+async function createImageryProvider(layerId) {
+  switch (layerId) {
+    case "bing-aerial":
+      return createIonFallbackProvider(2, "s");
+    case "bing-labels":
+      return createIonFallbackProvider(3, "y");
+    case "bing-road":
+      return createIonFallbackProvider(4, "m");
+    case "osm":
+      return createOsmProvider();
+    case "arcgis-world":
+      return Cesium.ArcGisMapServerImageryProvider.fromUrl("https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer");
+    case "blue-marble":
+      return createIonFallbackProvider(3845, "s");
+    default:
+      return createOsmProvider();
+  }
+}
+
+function applyGraphicsConfig(config) {
+  viewer.scene.debugShowFramesPerSecond = Boolean(config.showFps);
+  viewer.resolutionScale = config.resolutionScale || 1.0;
+  viewer.scene.postProcessStages.fxaa.enabled = config.antiAliasing === "fxaa";
+  switch (config.antiAliasing) {
+    case "msaa2x": viewer.scene.msaaSamples = 2; break;
+    case "msaa4x": viewer.scene.msaaSamples = 4; break;
+    case "msaa8x": viewer.scene.msaaSamples = 8; break;
+    default: viewer.scene.msaaSamples = 1;
+  }
+  viewer.shadowMap.enabled = Boolean(config.shadowsEnabled);
+  viewer.scene.globe.enableLighting = Boolean(config.enableLighting);
+  const primitives = viewer.scene.primitives;
+  for (let index = 0; index < primitives.length; index += 1) {
+    const primitive = primitives.get(index);
+    if (primitive?.maximumScreenSpaceError !== undefined) {
+      primitive.maximumScreenSpaceError = config.maxScreenSpaceError || 32;
+    }
+  }
+}
+
+async function updateBaseImagery(activeLayerId, generation) {
+  try {
+    const provider = await createImageryProvider(activeLayerId);
+    if (!viewer || viewer.isDestroyed() || generation !== imageryApplyGeneration) return;
+    const nextLayer = new Cesium.ImageryLayer(provider);
+    if (currentImageryLayer) viewer.imageryLayers.remove(currentImageryLayer);
+    else if (viewer.imageryLayers.length > 0) viewer.imageryLayers.remove(viewer.imageryLayers.get(0));
+    viewer.imageryLayers.add(nextLayer, 0);
+    currentImageryLayer = nextLayer;
+    activeImageryLayerId = activeLayerId;
+  } catch (error) {
+    console.warn("[imagery] failed to load imagery layer", activeLayerId, error);
+    try {
+      const fallbackLayer = new Cesium.ImageryLayer(createOsmProvider());
+      if (!viewer || viewer.isDestroyed() || generation !== imageryApplyGeneration) return;
+      if (currentImageryLayer) viewer.imageryLayers.remove(currentImageryLayer);
+      viewer.imageryLayers.add(fallbackLayer, 0);
+      currentImageryLayer = fallbackLayer;
+      activeImageryLayerId = "osm";
+    } catch (fallbackError) {
+      console.warn("[imagery] OSM fallback failed", fallbackError);
+    }
+  }
+  viewer?.scene?.requestRender?.();
+}
+
+function updateSceneMode(sceneMode) {
+  const targetMode = sceneMode === 1
+    ? Cesium.SceneMode.COLUMBUS_VIEW
+    : sceneMode === 2
+      ? Cesium.SceneMode.SCENE2D
+      : Cesium.SceneMode.SCENE3D;
+  if (viewer.scene.mode === targetMode) return;
+  if (targetMode === Cesium.SceneMode.SCENE2D) viewer.scene.morphTo2D(1.0);
+  else if (targetMode === Cesium.SceneMode.COLUMBUS_VIEW) viewer.scene.morphToColumbusView(1.0);
+  else viewer.scene.morphTo3D(1.0);
+}
+
+function updateOsmBuildings(shouldShow) {
+  if (shouldShow && !osmBuildingsTileset) {
+    if (osmBuildingsLoadAttempted) return;
+    osmBuildingsLoadAttempted = true;
+    Cesium.createOsmBuildingsAsync().then((tileset) => {
+      if (!viewer || viewer.isDestroyed()) {
+        tileset.destroy();
+        return;
+      }
+      tileset._wwvOsmBuildings = true;
+      tileset.maximumScreenSpaceError = 16;
+      tileset.style = new Cesium.Cesium3DTileStyle({ color: "color('#E0DDD5')" });
+      viewer.scene.primitives.add(tileset);
+      osmBuildingsTileset = tileset;
+      viewer.scene.requestRender();
+    }).catch((error) => console.warn("[imagery] failed to load OSM buildings", error));
+  } else if (!shouldShow && osmBuildingsTileset) {
+    viewer.scene.primitives.remove(osmBuildingsTileset);
+    osmBuildingsTileset = null;
+    osmBuildingsLoadAttempted = false;
+    viewer.scene.requestRender();
+  }
+}
+
+function updateWeatherOverlay(overlay) {
+  if (activeWeatherOverlay === overlay) return;
+  activeWeatherOverlay = overlay;
+  if (weatherImageryLayer) {
+    viewer.imageryLayers.remove(weatherImageryLayer);
+    weatherImageryLayer = null;
+  }
+  if (overlay) {
+    weatherImageryLayer = new Cesium.ImageryLayer(
+      new Cesium.UrlTemplateImageryProvider({ url: `/api/weather/tile/{z}/{x}/{y}?layer=${overlay}` }),
+      { alpha: 0.6 },
+    );
+    viewer.imageryLayers.add(weatherImageryLayer);
+  }
+  viewer.scene.requestRender();
+}
+
+function applyMapConfig(config) {
+  if (!viewer || viewer.isDestroyed() || !config) return;
+  imageryApplyGeneration += 1;
+  const generation = imageryApplyGeneration;
+  applyGraphicsConfig(config);
+  updateSceneMode(config.sceneMode || 3);
+  const activeLayerId = config.fallbackLayerId || config.baseLayerId || "bing-aerial";
+  const isGoogle3D = activeLayerId === "google-3d";
+  let googleTileset = null;
+  for (let index = 0; index < viewer.scene.primitives.length; index += 1) {
+    const primitive = viewer.scene.primitives.get(index);
+    if (primitive instanceof Cesium.Cesium3DTileset && !primitive._wwvOsmBuildings) {
+      googleTileset = primitive;
+      break;
+    }
+  }
+  if (isGoogle3D && !googleTileset) {
+    if (config.fallbackLayerId !== "bing-aerial") {
+      setTimeout(() => window.WwvWasmBridge?.setMapFallback?.("bing-aerial"), 0);
+    }
+    return;
+  }
+  if (googleTileset) googleTileset.show = isGoogle3D;
+  viewer.scene.globe.show = !isGoogle3D;
+  if (isGoogle3D) {
+    if (currentImageryLayer) {
+      viewer.imageryLayers.remove(currentImageryLayer);
+      currentImageryLayer = null;
+      activeImageryLayerId = null;
+    }
+  } else {
+    if (activeImageryLayerId !== activeLayerId || !currentImageryLayer) updateBaseImagery(activeLayerId, generation);
+  }
+  const is3DMode = (config.sceneMode || 3) === 3;
+  if (!isGoogle3D && is3DMode && !terrainConfigured) {
+    viewer.scene.setTerrain(new Cesium.Terrain(Promise.resolve(new Cesium.EllipsoidTerrainProvider())));
+    terrainConfigured = true;
+  }
+  updateOsmBuildings(Boolean(config.showOsmBuildings) && !isGoogle3D && is3DMode);
+  updateWeatherOverlay(config.weatherOverlay || null);
+  viewer.scene.requestRender();
+}
+
 window.WwvCesiumBridge = {
   renderSelectionTrail,
+  applyMapConfig,
   initGlobe() {
     if (viewer) return;
     viewer = new Cesium.Viewer("cesiumContainer", {

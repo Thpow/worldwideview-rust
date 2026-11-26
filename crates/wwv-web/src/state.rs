@@ -4,7 +4,7 @@
 //! the same combined state as `AppStore` and the same mutators as methods.
 
 use chrono::{DateTime, Duration, Utc};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use std::collections::BTreeMap;
 use wwv_core::GeoEntity;
@@ -194,7 +194,8 @@ impl Default for DataConfig {
     }
 }
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct MapConfig {
     pub show_fps: bool,
     pub resolution_scale: f64,

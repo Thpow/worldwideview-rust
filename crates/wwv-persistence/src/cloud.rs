@@ -549,3 +549,296 @@ pub async fn activate_credential_account(
         .await?;
     tx.commit().await
 }
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TierLockEffect {
+    Released,
+    Locked,
+    Unchanged,
+}
+
+#[derive(Debug, Clone)]
+pub struct TierLockDecision {
+    pub workspace_effect: TierLockEffect,
+    pub pending_lock_at: Option<DateTime<Utc>>,
+    pub pending_lock_reason: Option<String>,
+    pub locked_at: Option<DateTime<Utc>>,
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct PriorTierState {
+    pub tier: String,
+    pub status: String,
+    pub period_ends_at: Option<DateTime<Utc>>,
+    pub pending_lock_at: Option<DateTime<Utc>>,
+    pub pending_lock_reason: Option<String>,
+}
+
+#[derive(Debug, Clone)]
+pub struct IncomingTierState {
+    pub tier: String,
+    pub status: String,
+    pub period_ends_at: Option<Option<DateTime<Utc>>>,
+}
+
+pub fn tier_rank_for_lock(tier: &str, status: &str) -> i32 {
+    let effective = if matches!(status, "canceled" | "suspended") {
+        "free"
+    } else {
+        tier
+    };
+    match effective {
+        "beta_tester" => 1,
+        "early_access" => 2,
+        "pro" => 3,
+        "team" => 4,
+        "enterprise" => 5,
+        _ => 0,
+    }
+}
+
+pub fn decide_tier_lock(
+    previous: Option<&PriorTierState>,
+    incoming: &IncomingTierState,
+    now: DateTime<Utc>,
+) -> TierLockDecision {
+    let previous_tier = previous.map(|p| p.tier.as_str()).unwrap_or("free");
+    let previous_status = previous.map(|p| p.status.as_str()).unwrap_or("active");
+    let previous_rank = tier_rank_for_lock(previous_tier, previous_status);
+    let incoming_status = if incoming.status.is_empty() {
+        "active"
+    } else {
+        incoming.status.as_str()
+    };
+    let incoming_rank = tier_rank_for_lock(&incoming.tier, incoming_status);
+    if incoming_status == "past_due" || incoming_rank > previous_rank {
+        return TierLockDecision {
+            workspace_effect: TierLockEffect::Released,
+            pending_lock_at: None,
+            pending_lock_reason: None,
+            locked_at: None,
+        };
+    }
+    let paid_through = match incoming.period_ends_at {
+        None => previous.and_then(|p| p.period_ends_at),
+        Some(value) => value,
+    }
+    .filter(|value| *value > now);
+    if incoming_rank < previous_rank {
+        let grace_deadline = previous
+            .and_then(|p| p.pending_lock_at)
+            .unwrap_or_else(|| now + chrono::Duration::days(14));
+        let pending_lock_at = paid_through.map_or(grace_deadline, |p| p.max(grace_deadline));
+        let paid_note = paid_through
+            .map(|p| format!(" The subscription is paid through {}.", p.to_rfc3339()))
+            .unwrap_or_default();
+        return TierLockDecision {
+            workspace_effect: TierLockEffect::Released,
+            pending_lock_at: Some(pending_lock_at),
+            pending_lock_reason: Some(format!(
+                "Tier downgraded from {previous_tier} ({previous_status}) to {} ({incoming_status}).{paid_note} Workspaces lock after {} unless the tier is restored.",
+                incoming.tier,
+                pending_lock_at.to_rfc3339(),
+            )),
+            locked_at: None,
+        };
+    }
+    let Some(armed) = previous.and_then(|p| p.pending_lock_at) else {
+        return TierLockDecision {
+            workspace_effect: TierLockEffect::Unchanged,
+            pending_lock_at: None,
+            pending_lock_reason: previous.and_then(|p| p.pending_lock_reason.clone()),
+            locked_at: None,
+        };
+    };
+    let pending_lock_at = paid_through.map_or(armed, |p| p.max(armed));
+    if now < pending_lock_at {
+        return TierLockDecision {
+            workspace_effect: TierLockEffect::Unchanged,
+            pending_lock_at: Some(pending_lock_at),
+            pending_lock_reason: previous.and_then(|p| p.pending_lock_reason.clone()),
+            locked_at: None,
+        };
+    }
+    TierLockDecision {
+        workspace_effect: TierLockEffect::Locked,
+        pending_lock_at: None,
+        pending_lock_reason: previous
+            .and_then(|p| p.pending_lock_reason.clone())
+            .or_else(|| {
+                Some("Tier downgrade grace period expired. Re-upgrade to restore access.".into())
+            }),
+        locked_at: Some(now),
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct OrgTierRow {
+    pub tier: String,
+    pub status: String,
+    pub trial_ends_at: Option<DateTime<Utc>>,
+    pub period_ends_at: Option<DateTime<Utc>>,
+    pub pending_lock_at: Option<DateTime<Utc>>,
+    pub pending_lock_reason: Option<String>,
+}
+
+async fn org_tier_row_tx(
+    tx: &mut sqlx::Transaction<'_, sqlx::Postgres>,
+    organization_id: &str,
+) -> Result<Option<OrgTierRow>, sqlx::Error> {
+    sqlx::query_as::<_, (String, String, Option<DateTime<Utc>>, Option<DateTime<Utc>>, Option<DateTime<Utc>>, Option<String>)>(
+        r#"SELECT tier,status,"trialEndsAt","periodEndsAt","pendingLockAt","pendingLockReason" FROM org_tiers WHERE "organizationId"=$1 FOR UPDATE"#,
+    ).bind(organization_id).fetch_optional(&mut **tx).await.map(|row|row.map(|(tier,status,trial_ends_at,period_ends_at,pending_lock_at,pending_lock_reason)|OrgTierRow{tier,status,trial_ends_at,period_ends_at,pending_lock_at,pending_lock_reason}))
+}
+
+async fn apply_workspace_effect_tx(
+    tx: &mut sqlx::Transaction<'_, sqlx::Postgres>,
+    organization_id: &str,
+    decision: &TierLockDecision,
+) -> Result<(bool, u64), sqlx::Error> {
+    if decision.workspace_effect == TierLockEffect::Unchanged {
+        return Ok((true, 0));
+    }
+    let owner_ids = sqlx::query_scalar::<_, String>(
+        r#"SELECT "userId" FROM member WHERE "organizationId"=$1 AND role='owner'"#,
+    )
+    .bind(organization_id)
+    .fetch_all(&mut **tx)
+    .await?;
+    if owner_ids.is_empty() {
+        return Ok((false, 0));
+    }
+    let affected = if decision.workspace_effect == TierLockEffect::Locked {
+        sqlx::query(
+            r#"UPDATE workspaces SET locked=true,"lockedReason"=$2,"lockedAt"=$3,"updatedAt"=now() WHERE "ownerId"=ANY($1) AND locked=false"#,
+        )
+        .bind(&owner_ids)
+        .bind(decision.pending_lock_reason.clone())
+        .bind(decision.locked_at)
+        .execute(&mut **tx)
+        .await?
+        .rows_affected()
+    } else {
+        sqlx::query(
+            r#"UPDATE workspaces SET locked=false,"lockedReason"=NULL,"lockedAt"=NULL,"updatedAt"=now() WHERE "ownerId"=ANY($1)"#,
+        )
+        .bind(&owner_ids)
+        .execute(&mut **tx)
+        .await?
+        .rows_affected()
+    };
+    Ok((true, affected))
+}
+
+#[derive(Debug, Clone)]
+pub struct TierEvaluationResult {
+    pub decision: TierLockDecision,
+    pub affected: u64,
+    pub applied: bool,
+}
+
+pub async fn evaluate_org_tier(
+    pool: &PgPool,
+    organization_id: &str,
+    incoming: IncomingTierState,
+    trial_ends_at: Option<DateTime<Utc>>,
+) -> Result<TierEvaluationResult, sqlx::Error> {
+    let mut tx = pool.begin().await?;
+    sqlx::query("SET TRANSACTION ISOLATION LEVEL SERIALIZABLE")
+        .execute(&mut *tx)
+        .await?;
+    let stored = org_tier_row_tx(&mut tx, organization_id).await?;
+    let prior = stored.as_ref().map(|row| PriorTierState {
+        tier: row.tier.clone(),
+        status: row.status.clone(),
+        period_ends_at: row.period_ends_at,
+        pending_lock_at: row.pending_lock_at,
+        pending_lock_reason: row.pending_lock_reason.clone(),
+    });
+    let decision = decide_tier_lock(prior.as_ref(), &incoming, Utc::now());
+    let (applied, affected) =
+        apply_workspace_effect_tx(&mut tx, organization_id, &decision).await?;
+    let deadline_consumed = decision.workspace_effect != TierLockEffect::Locked || applied;
+    let persisted_pending_at = if deadline_consumed {
+        decision.pending_lock_at
+    } else {
+        prior.as_ref().and_then(|p| p.pending_lock_at)
+    };
+    let persisted_pending_reason = if deadline_consumed {
+        decision.pending_lock_reason.clone()
+    } else {
+        prior.as_ref().and_then(|p| p.pending_lock_reason.clone())
+    };
+    let period_end = match incoming.period_ends_at {
+        None => stored.as_ref().and_then(|row| row.period_ends_at),
+        Some(value) => value,
+    };
+    sqlx::query(
+        r#"INSERT INTO org_tiers (id,"organizationId",tier,status,"trialEndsAt","periodEndsAt","pendingLockAt","pendingLockReason")
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+        ON CONFLICT ("organizationId") DO UPDATE SET tier=$3,status=$4,"trialEndsAt"=$5,"periodEndsAt"=$6,"pendingLockAt"=$7,"pendingLockReason"=$8,"updatedAt"=now()"#,
+    )
+    .bind(Uuid::new_v4().to_string())
+    .bind(organization_id)
+    .bind(&incoming.tier)
+    .bind(if incoming.status.is_empty(){"active"}else{incoming.status.as_str()})
+    .bind(trial_ends_at)
+    .bind(period_end)
+    .bind(persisted_pending_at)
+    .bind(persisted_pending_reason)
+    .execute(&mut *tx)
+    .await?;
+    tx.commit().await?;
+    Ok(TierEvaluationResult {
+        decision,
+        affected,
+        applied,
+    })
+}
+
+pub async fn resolve_org_id_by_email(
+    pool: &PgPool,
+    email: &str,
+) -> Result<Option<String>, sqlx::Error> {
+    sqlx::query_scalar(
+        r#"SELECT m."organizationId" FROM member m JOIN "user" u ON u.id=m."userId" WHERE lower(u.email)=lower($1) ORDER BY m."createdAt" ASC LIMIT 1"#,
+    ).bind(email).fetch_optional(pool).await
+}
+
+pub async fn get_org_tier(pool: &PgPool, organization_id: &str) -> Result<OrgTierRow, sqlx::Error> {
+    let mut tx = pool.begin().await?;
+    let row = org_tier_row_tx(&mut tx, organization_id).await?;
+    tx.rollback().await?;
+    Ok(row.unwrap_or(OrgTierRow {
+        tier: "free".into(),
+        status: "active".into(),
+        trial_ends_at: None,
+        period_ends_at: None,
+        pending_lock_at: None,
+        pending_lock_reason: None,
+    }))
+}
+
+pub async fn count_org_instances(pool: &PgPool, organization_id: &str) -> Result<i64, sqlx::Error> {
+    sqlx::query_scalar(
+        r#"SELECT count(*) FROM workspaces WHERE "ownerId" IN (SELECT "userId" FROM member WHERE "organizationId"=$1 AND role='owner')"#,
+    ).bind(organization_id).fetch_one(pool).await
+}
+
+pub async fn due_tier_lock_organizations(
+    pool: &PgPool,
+    limit: i64,
+) -> Result<Vec<String>, sqlx::Error> {
+    sqlx::query_scalar(
+        r#"SELECT "organizationId" FROM org_tiers WHERE "pendingLockAt" <= now() ORDER BY "pendingLockAt" ASC LIMIT $1"#,
+    ).bind(limit).fetch_all(pool).await
+}
+
+pub async fn active_org_for_session_token(
+    pool: &PgPool,
+    token: &str,
+) -> Result<Option<String>, sqlx::Error> {
+    sqlx::query_scalar(
+        r#"SELECT COALESCE(s."activeOrganizationId",(SELECT m."organizationId" FROM member m WHERE m."userId"=s."userId" ORDER BY m."createdAt" ASC LIMIT 1)) FROM session s WHERE s.token=$1 AND s."expiresAt" > now()"#,
+    ).bind(token).fetch_optional(pool).await
+}

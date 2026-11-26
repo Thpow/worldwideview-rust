@@ -17,6 +17,7 @@ pub mod service_routes;
 pub mod setup_routes;
 pub mod state;
 pub mod system_routes;
+pub mod tier_routes;
 pub mod user_routes;
 mod ws;
 

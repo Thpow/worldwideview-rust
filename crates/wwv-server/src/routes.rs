@@ -14,6 +14,7 @@ use crate::service_routes::service_router;
 use crate::setup_routes::setup_router;
 use crate::state::AppState;
 use crate::system_routes::system_router;
+use crate::tier_routes::tier_router;
 use crate::user_routes::user_router;
 use crate::ws::stream_events;
 use axum::extract::{Path, Query, State};
@@ -51,6 +52,7 @@ pub fn router(state: AppState) -> Router {
         .merge(feedback_router())
         .merge(mcp_router())
         .merge(system_router())
+        .merge(tier_router())
         .merge(service_router())
         .merge(setup_router())
         .merge(

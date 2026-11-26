@@ -618,10 +618,16 @@ fn render_ui(state: &FrontendState) {
         let Ok(count) = document().create_element("span") else {
             continue;
         };
-        count.set_text_content(Some(&format!(
-            "{} entities",
-            counts.get(&id).copied().unwrap_or(0)
-        )));
+        let loading = state
+            .store
+            .layers
+            .get(&id)
+            .is_some_and(|layer| layer.loading);
+        count.set_text_content(Some(&if loading {
+            "loading…".into()
+        } else {
+            format!("{} entities", counts.get(&id).copied().unwrap_or(0))
+        }));
         let Ok(toggle) = document().create_element("button") else {
             continue;
         };
@@ -912,6 +918,7 @@ fn trigger_dynamic_plugin_fetch(state: Rc<RefCell<FrontendState>>, plugin_id: St
     if !state.borrow().dynamic_plugins.contains_key(&plugin_id) {
         return;
     }
+    state.borrow_mut().store.set_layer_loading(&plugin_id, true);
     spawn_local(async move {
         if let Ok(cached) = wasm_bindgen_futures::JsFuture::from(cache_plugin_get(&plugin_id)).await
         {
@@ -931,13 +938,26 @@ fn trigger_dynamic_plugin_fetch(state: Rc<RefCell<FrontendState>>, plugin_id: St
             Ok(value) => {
                 let entities =
                     serde_wasm_bindgen::from_value::<Vec<GeoEntity>>(value).unwrap_or_default();
-                state.borrow_mut().replace_layer(&plugin_id, entities);
+                {
+                    let mut borrowed = state.borrow_mut();
+                    borrowed.replace_layer(&plugin_id, entities);
+                    borrowed.store.set_layer_loading(&plugin_id, false);
+                    borrowed
+                        .store
+                        .set_layer_fetched_at(&plugin_id, Some(chrono::Utc::now().to_rfc3339()));
+                }
                 sync(&state);
             }
-            Err(error) => warn(&format!(
-                "plugin {plugin_id} fetch failed: {}",
-                js_error_message(error)
-            )),
+            Err(error) => {
+                state
+                    .borrow_mut()
+                    .store
+                    .set_layer_loading(&plugin_id, false);
+                warn(&format!(
+                    "plugin {plugin_id} fetch failed: {}",
+                    js_error_message(error)
+                ));
+            }
         }
     });
 }
@@ -994,20 +1014,36 @@ fn schedule_dynamic_plugin_fetch(
                 )
             };
             if enabled {
+                next_state
+                    .borrow_mut()
+                    .store
+                    .set_layer_loading(&next_plugin, true);
                 let promise = fetch_plugin(&next_plugin, time_range);
                 match wasm_bindgen_futures::JsFuture::from(promise).await {
                     Ok(value) => {
                         let entities = serde_wasm_bindgen::from_value::<Vec<GeoEntity>>(value)
                             .unwrap_or_default();
-                        next_state
-                            .borrow_mut()
-                            .replace_layer(&next_plugin, entities);
+                        {
+                            let mut borrowed = next_state.borrow_mut();
+                            borrowed.replace_layer(&next_plugin, entities);
+                            borrowed.store.set_layer_loading(&next_plugin, false);
+                            borrowed.store.set_layer_fetched_at(
+                                &next_plugin,
+                                Some(chrono::Utc::now().to_rfc3339()),
+                            );
+                        }
                         sync(&next_state);
                     }
-                    Err(error) => warn(&format!(
-                        "plugin {next_plugin} fetch failed: {}",
-                        js_error_message(error)
-                    )),
+                    Err(error) => {
+                        next_state
+                            .borrow_mut()
+                            .store
+                            .set_layer_loading(&next_plugin, false);
+                        warn(&format!(
+                            "plugin {next_plugin} fetch failed: {}",
+                            js_error_message(error)
+                        ));
+                    }
                 }
             }
             schedule_dynamic_plugin_fetch(next_state, next_plugin, interval_ms);

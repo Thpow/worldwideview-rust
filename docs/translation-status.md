@@ -1,0 +1,28 @@
+# Rust Translation Status
+
+This file tracks the current direct-translation state. It is a parity aid, not a completion claim.
+
+## Translated foundations
+
+- Flat upstream `GeoEntity` wire contract and compact entity search-result wrappers.
+- Plugin manifest wire types, unknown-value preservation, upstream validation, and WWV manifest safe hydration.
+- Declarative plugin loaders, JSON/GeoJSON mapping, polling-interval semantics, layer/render defaults, and the built-in GeoJSON importer.
+- Rust `WorldPlugin` lifecycle/context contract, registry, polling manager, memory cache tier, and runtime events.
+- PostgreSQL DDL mirroring the upstream Prisma tables, Better-Auth-compatible credential/session foundations, HMAC API-key generation/authentication, favorites/settings/installed-plugin/alert persistence helpers.
+- Better-Auth-compatible sign-up/sign-in/session endpoints, API-key management, user favorites, alert rules/events, marketplace install/load/status/enable/disable/uninstall foundations.
+- Earthquake and ISS public proxies, Google Places proxy, OpenWeather layer/tile proxy, OSM search proxy, unpacked-plugin development route, build/service health routes.
+- Camera adapter registry with caching plus Caltrans, GDOT, TfL, 511NY, WSDOT, NCDOT, and OSM surveillance adapters.
+- Stateless JSON-RPC MCP foundation with initialize/ping/tools-list/resources and server-side entity query tools.
+
+## Known parity gaps
+
+- Dynamic ES-module bundle plugin execution is not yet embedded in Rust; the runtime currently exposes Rust-native lifecycle contracts.
+- Browser IndexedDB persistence, Zustand slice behavior, timeline playback, filters, clustering, HUD/UI, and upstream React/Cesium interaction details are not yet translated.
+- MCP browser relay, per-session catalogs, dynamic plugin tool execution, Redis-backed command queues, geocoding/proximity/regional analytics tools, prompts, and Streamable HTTP transport details remain incomplete.
+- Marketplace JWT grant/callback/PKCE/credential encryption, verified-registry trust stamping, sideload/update checks, and complete CORS behavior remain incomplete.
+- Cloud tenant provisioning, workspace/instance/tier synchronization, cross-service nonce validation, setup-token completion, JWT/JWKS ticket issuance, organization/admin Better Auth plugin surfaces, and rate limiting remain incomplete.
+- Alert event read endpoints, auth revoke/keys verify/setup status, feedback, GlitchTip tunnel, agent publish/stream, camera extract/proxy/iframe/stream/test, and several system endpoints are absent or partial.
+- The scaffold still uses invented `core.earthquakes`/`core.iss` channel identifiers for live local ingestion; upstream production data channels are primarily external data-engine plugins.
+- PostgreSQL-backed integration tests, frontend parity tests, load tests, security tests, and end-to-end browser validation are not yet complete.
+
+Do not make this repository public until these gaps are closed or explicitly accepted and the full parity validation passes.

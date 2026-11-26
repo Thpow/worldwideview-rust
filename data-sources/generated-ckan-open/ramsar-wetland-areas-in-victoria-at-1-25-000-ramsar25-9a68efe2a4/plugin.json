@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Aramsar25&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Polygons defining Ramsar wetland areas in Victoria. The Ramsar Convention of Wetlands of International Importance, to which Australia is a signatory, requires contracting parties to designate wetlands of international significance within their territory for listing under the convention. This layer is based on RAMSAR100 but has been realigned and updated to improve its accuracy. It has been updated to match current VICMAP parcel, road, hydro and water area data as well as using high-resolution digital aerial photography to improve its precision to 1:25 000.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.9a68efe2a4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Ramsar Wetland Areas in Victoria at 1 \u2014 Ramsar25 WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "ramsar-wetland-areas-in-victoria-at-1-25-000",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:07:34.596233",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "7269feab-3974-47de-82e7-34b2ae49167f",
+    "resourceName": "RAMSAR25 WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

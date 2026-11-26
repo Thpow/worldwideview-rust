@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/property-level-energy-consumption-modelled-on-building-attributes-baseline-2011-/exports/geojson"
+  },
+  "description": "This dataset should be read alongside other energy consumption datasets on the City of Melbourne open data platform as well as the following report: http://imap.vic.gov.au/uploads/Meeting%20Agendas/2014%20August/Att%207a_IMAP_Energy_Map_-_CSIRO_-_Energy_Use_2011-2026_Report_-_2014June30_-Final_pdf_11.2MB.pdf The dataset outlines modelled energy consumption across the City of Melbourne municipality. It is not energy consumption data captured by a meter, but modelled data based on building attributes such as building age, floor area etc. This data was provided by the CSIRO as a result of a study commissioned by IMAP Councils. The study was governed by a Grant Agreement between Councils and the CSIRO, which stated an intent for the data to be published. This specific dataset is presented at a",
+  "format": "declarative",
+  "id": "ckan-open.victoria.74b45efc55",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Property level energy consumption (modelled on building attributes) - baseline 2011 and",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "property-level-energy-consumption-modelled-on-building-attributes-baseline-2011-and-b-2016-2026",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/property-level-energy-consumption-modelled-on-building-attributes-baseline-2011-",
+    "license": "other-open",
+    "modified": "2024-02-07T21:52:36.022056",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "a55cd667-d794-40b2-919a-ae1b5ae2d050",
+    "resourceName": "Property level energy consumption (modelled on building attributes) - baseline 2011 and business as usual projections 2016-2026 GEOJSON",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/property-level-energy-consumption-modelled-on-building-attributes-baseline-2011-/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

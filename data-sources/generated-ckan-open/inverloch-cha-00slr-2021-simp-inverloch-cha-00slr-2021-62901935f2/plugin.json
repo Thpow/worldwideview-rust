@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Ainverloch_cha_00slr_2021_simp&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The Inverloch Region Coastal Hazard Assessment is a modelled dataset assessing sea level rises, planning horizons and storm events to determine erosion hazard zones in the study area. The sea level rise components and subsequent planning horizons consisted of 0m (2020), 0.2m (2040), 0.5m (2070), 0.8m (2100). The design storm events modelled were 1%,5% and 10% AEP (annual exceedance probability). The study reports can be obtained by contacting vcmp@delwp.vic.gov.au. - some generalisation for publishing in CoastKit.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.62901935f2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Inverloch CHA 00SLR 2021 SIMP \u2014 Inverloch CHA 00SLR 2021 SIMP WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "inverloch_cha_00slr_2021_simp",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:53:19.910129",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "7aac2833-0cc9-4a88-bea3-4b1ea7adc153",
+    "resourceName": "INVERLOCH_CHA_00SLR_2021_SIMP WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

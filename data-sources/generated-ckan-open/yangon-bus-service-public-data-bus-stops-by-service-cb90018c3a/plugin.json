@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.opendevelopmentmekong.net/api/3/action/datastore_search?resource_id=f80465d1-fa71-4c17-b438-ad575dfc1761&limit=5000"
+  },
+  "description": "This is version 0.1.14 of the Yangon Bus Service Public Data shared by Yangon Regional Transport Authority (YRTA)",
+  "format": "declarative",
+  "id": "ckan-open.mekong.cb90018c3a",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Yangon Bus Service Public Data \u2014 Bus Stops by Service",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "yangon-bus-service-public-data",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.opendevelopmentmekong.net/dataset/11d605a1-7087-4001-841e-5a5341b38a7c/resource/f80465d1-fa71-4c17-b438-ad575dfc1761/download/busstopsbyservice000114.tsv",
+    "license": "Creative Commons Attribution",
+    "modified": "2017-01-14T02:29:37.823731",
+    "packageVersion": 1,
+    "portal": "mekong",
+    "resourceId": "f80465d1-fa71-4c17-b438-ad575dfc1761",
+    "resourceName": "Bus Stops by Service",
+    "resourceUrl": "https://data.opendevelopmentmekong.net/dataset/11d605a1-7087-4001-841e-5a5341b38a7c/resource/f80465d1-fa71-4c17-b438-ad575dfc1761/download/busstopsbyservice000114.tsv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

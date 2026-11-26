@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Aisc2010_large_trees&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The ISC2010_LARGE_TREES polygon features represent trees that exceed a predefined height and crown area criteria. These criteria can vary depending on the Ecological Vegetation Class (EVC). Large Trees are mapped within a 300m buffer of the ISC2010_STREAMBED_WIDTH feature but are assessed for Metrics within the 40m riparian zone (defined as 40m from Streambed Width) . This data set is derived from source Fractional Cover and Canopy Height raster data. The data set also contains additional polygon divisions created by the introduction of Side and 40m buffer boundaries. Small polygons (<10m2) that were created by the introduction of these boundaries have been removed. River condition in Victoria is assessed every 5 years using the Index of Stream Condition (ISC). The Department of Environmen",
+  "format": "declarative",
+  "id": "ckan-open.victoria.e23999ed49",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "2010 Index of Stream Condition - Large Trees polygon features \u2014 Isc2010 LARGE TREES WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "2010-index-of-stream-condition-large-trees-polygon-features",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:26:34.785003",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "7ada560a-7617-46a6-bd87-c3f58f111a10",
+    "resourceName": "ISC2010_LARGE_TREES WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

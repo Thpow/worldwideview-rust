@@ -1,4 +1,4 @@
-# Fire history overlay of most recent fires — FIRE History Lastburnt WFS
+# Fire history overlay of most recent fires — FIRE History Lastburnt WFS (australia)
 
 WorldWideView data-source package generated from a CKAN open-data resource.
 

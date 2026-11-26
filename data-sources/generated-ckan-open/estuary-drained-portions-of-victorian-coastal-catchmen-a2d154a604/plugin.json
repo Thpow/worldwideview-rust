@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Acoastal_acid_sulphate_soils&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Areas of catchments that drain directly to Victorian estuaries - i.e. not via major freshwater tributaries. The layer was derived by Deakin University as part of the project: \"Linking catchments to the sea: Understanding how human activities impact on Victorian estuaries\" funded by the National Heritage Trust and the Department of Sustainability and Environment.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.a2d154a604",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Estuary-drained portions of Victorian coastal catchments \u2014 EST CATCH WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "estuary-drained-portions-of-victorian-coastal-catchments",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:53:14.990846",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "310796f8-0ed3-4d5c-b429-6d8ba92bb166",
+    "resourceName": "EST_CATCH WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

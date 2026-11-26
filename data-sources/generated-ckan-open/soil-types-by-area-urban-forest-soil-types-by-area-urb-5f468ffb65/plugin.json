@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/soil-types-by-area-urban-forest/exports/geojson"
+  },
+  "description": "These polygons represent approximate native soil sub-bases and derived textures based on digitized maps from the Geological Survey of Victoria (c. 1956). Soils are expected to be extensively modified from these types throughout Melbourne due to extensive disturbance, and cut and fill associated with the city's development.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.5f468ffb65",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Soil types by area (Urban Forest) \u2014 Soil types by area (Urban Forest) Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "soil-types-by-area-urban-forest",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/soil-types-by-area-urban-forest",
+    "license": "other-open",
+    "modified": "2026-09-03T20:17:44.788543",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "3d8dfa55-f99a-5446-8f05-65fac4d9a271",
+    "resourceName": "Soil types by area (Urban Forest) GEOJSON",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/soil-types-by-area-urban-forest/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

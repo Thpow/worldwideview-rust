@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Avbioreg100&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This dataset delineates Victorian biogeographic regions (Victorian bioregions) that capture the patterns of ecological characteristics in the landscape, providing a natural framework for recognising and responding to biodiversity values. Victorian bioregions form part of the national framework for the terrestrial environment, the Interim Biogeographic Regionalisation for Australia (IBRA). The boundaries are aligned with pre-1750 ecological vegetation class boundaries mapped at 1:100,000. The dataset upgrades the VBIOREGION250 dataset which was primarily based in 1:250,000 landsystem boundaries.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.1df37a5190",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Victorian Bioregions - Mapped at 1 \u2014 Vbioreg100 WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "victorian-bioregions-mapped-at-1-100000-version-3-0-may2004",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:07:25.370621",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "9b19d1b0-e2e9-4bd5-a10e-ae5c944dc953",
+    "resourceName": "VBIOREG100 WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

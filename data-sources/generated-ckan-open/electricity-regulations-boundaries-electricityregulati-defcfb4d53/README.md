@@ -1,4 +1,4 @@
-# Electricity Regulations Boundaries — Electricity Regulation Boundaries.kmz
+# Electricity Regulations Boundaries — Electricity Regulation Boundaries.kmz (south-australia)
 
 WorldWideView data-source package generated from a CKAN open-data resource.
 

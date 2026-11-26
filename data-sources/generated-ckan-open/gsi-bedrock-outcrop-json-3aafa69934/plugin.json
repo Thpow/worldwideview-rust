@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gsi.geodata.gov.ie/server/rest/services/Bedrock/IE_GSI_Bedrock_Geology_Datasets_100K_IE26_ITM/MapServer/1?f=pjson"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.ireland.3aafa69934",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "gsi-bedrock-outcrop \u2014 JSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "gsi-bedrock-outcrop",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://dcenr.maps.arcgis.com/apps/webappviewer/index.html?id=de7012a99d2748ea9106e7ee1b6ab8d5&scale=0",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2024-09-24T12:07:24.839135",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "3465eb13-2c47-4546-b295-1ff55cd0e823",
+    "resourceName": "JSON",
+    "resourceUrl": "https://gsi.geodata.gov.ie/server/rest/services/Bedrock/IE_GSI_Bedrock_Geology_Datasets_100K_IE26_ITM/MapServer/1?f=pjson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=66cbd954-53f5-5d30-af7b-3c018afe498d&limit=5000"
+  },
+  "description": "Melbourne BioBlitz is one of the City of Melbourne\u2019s major citizen science programs, where experts and members of the community work together to discover, document, and learn about the species that call our city home. The 2014 BioBlitz was held between 31 October and 15 November 2014. Over 700 citizens participated in 53 events led by 90 volunteer ecologists and experts. It gave Melburnians the unique opportunity to work alongside professional and amateur naturalists to discover Melbourne's biodiversity and help to produce a list of species living in our city. The City of Melbourne has analysed the data collected in past BioBlitzes and is now building a baseline dataset against which future changes in biodiversity can be measured and evaluated.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.9a8fd76dbf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Wildlife Sightings (BioBlitz 2014) \u2014 Wildlife Sightings (BioBlitz 2014) CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "wildlife-sightings-bioblitz-2014",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/wildlife-sightings-bioblitz-2014",
+    "license": "other-open",
+    "modified": "2026-09-03T20:08:33.670090",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "66cbd954-53f5-5d30-af7b-3c018afe498d",
+    "resourceName": "Wildlife Sightings (BioBlitz 2014) CSV",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/wildlife-sightings-bioblitz-2014/exports/csv?delimiter=%2C",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

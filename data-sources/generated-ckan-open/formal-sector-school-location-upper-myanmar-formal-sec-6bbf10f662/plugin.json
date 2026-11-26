@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geonode.themimu.info/geoserver/geonode/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application%2Fjson&typeName=geonode:formal_sector_school_location_uppermyanmar_2019"
+  },
+  "description": "Formal Sector Schools for Basic Education in Myanmar. Location data was verified in October 2019 by the Ministry of Education (MoE) and compiled by MIMU. Some school locations have yet to be confirmed and some may not be included in this dataset. Original dataset title: Formal Sector School Location Upper Myanmar (2019)",
+  "format": "declarative",
+  "id": "ckan-open.hdx.6bbf10f662",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Formal Sector School Location Upper Myanmar \u2014 Formal Sector School Location Upper Myanmar",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "mimu-geonode-formal-sector-school-location-upper-myanmar",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geonode.themimu.info/geoserver/geonode/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application%2Fjson&typeName=geonode:formal_sector_school_location_uppermyanmar_2019",
+    "license": "Other",
+    "modified": "2019-12-16T05:01:00",
+    "packageVersion": 1,
+    "portal": "hdx",
+    "resourceId": "5c063c76-c401-4da3-bc74-6b241fce4850",
+    "resourceName": "Formal Sector School Location Upper Myanmar geojson",
+    "resourceUrl": "https://geonode.themimu.info/geoserver/geonode/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application%2Fjson&typeName=geonode:formal_sector_school_location_uppermyanmar_2019",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

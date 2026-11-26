@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.transport.vic.gov.au/dataset/e9036e5f-5569-4dda-8a76-4a196a64edc6/resource/931047d4-e291-4c4d-bc42-83f3132eb631/download/speed_signs_august_2026.geojson"
+  },
+  "description": "Speed Signs is a spatial dataset (point) that shows the location of every Speed Limit sign across Victoria including advisory 'Speed Limit Ahead' signs. The data includes attributes such as Road Name, Sign Size, Type, Speed Value, Bearing and Direction. Variable speed signs display the alternative speed limit during the times that limit is active. This is captured in the variable time and day fields in the dataset. A standard ('static') speed sign with the prevailing speed limit is provided at the end of the zone which serves to end the variable zone, or act as a reminder sign for times when the variable speed limit isn't active. **Data Quality** Whilst every effort has been made to ensure this information is up\\-to\\-date, there may be instances where signs are not yet recorded in this sys",
+  "format": "declarative",
+  "id": "ckan-open.victoria.9e3f4afaf1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Speed Signs \u2014 Speed Signs August 2026",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "speed-signs",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.transport.vic.gov.au/dataset/e9036e5f-5569-4dda-8a76-4a196a64edc6/resource/931047d4-e291-4c4d-bc42-83f3132eb631/download/speed_signs_august_2026.geojson",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-09-11T06:49:11.247283",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "931047d4-e291-4c4d-bc42-83f3132eb631",
+    "resourceName": "Speed Signs August 2026",
+    "resourceUrl": "https://opendata.transport.vic.gov.au/dataset/e9036e5f-5569-4dda-8a76-4a196a64edc6/resource/931047d4-e291-4c4d-bc42-83f3132eb631/download/speed_signs_august_2026.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=ba98a226-d5ed-4380-b3a0-8cefd9a26fa4&limit=5000"
+  },
+  "description": " This dataset provides information about different vegetation across the Casey region. Each site has unique flora and fauna associated with other relevant attributes. ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.a4d71c48ea",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Ecological Vegetation Classes \u2014 Ecological Vegetation Classes CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "ecological-vegetation-classes",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/ecological_vegetation_classes_ply",
+    "license": "other-open",
+    "modified": "2024-02-07T21:51:08.305965",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "ba98a226-d5ed-4380-b3a0-8cefd9a26fa4",
+    "resourceName": "Ecological Vegetation Classes CSV",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/ecological_vegetation_classes_ply/exports/csv?delimiter=%2C",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://production-raw-data-api.s3.amazonaws.com/ISO3/NPL_CORRIDOR/bridges/hot_flood_npl_corridor_bridges_osm.geojson"
+  },
+  "description": "OpenStreetMap and Overture Maps vector layers for the full Bhote Koshi and Trishuli river corridor in Bagmati and Gandaki Provinces, Nepal, for the 2026 flood response. The area of interest is a 1 km buffer around the river centrelines, running from Rasuwagadhi on the China border to the Narayani confluence at Devghat in Chitawan, across Rasuwa, Nuwakot, Dhading, Gorkha, Tanahu and Chitawan. It merges the original partner shapefile for the upper reach with OCHA's HPCS corridor downstream. This is the wide planning view, the whole corridor under assessment rather than the ground that flooded. For data limited to the flooded area, use [Nepal Flood 2026 Flood Affected Area](https://data.humdata.org/dataset/hot_flood_npl), which clips every layer to the observed inundation footprint of 27 Augu",
+  "format": "declarative",
+  "id": "ckan-open.hdx.ed1916daf8",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Nepal Flood 2026 River Corridor, Bhote Koshi and Trishuli \u2014 Bridges (OSM), GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "hot_flood_npl_corridor",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://production-raw-data-api.s3.amazonaws.com/ISO3/NPL_CORRIDOR/bridges/hot_flood_npl_corridor_bridges_osm.geojson",
+    "license": "Open Database License (ODC-ODbL)",
+    "modified": "2026-10-20T11:37:13.109605",
+    "packageVersion": 1,
+    "portal": "hdx",
+    "resourceId": "ebef4cdd-5c18-43c1-b6a8-65f2c5018af6",
+    "resourceName": "Bridges (OSM), GeoJSON",
+    "resourceUrl": "https://production-raw-data-api.s3.amazonaws.com/ISO3/NPL_CORRIDOR/bridges/hot_flood_npl_corridor_bridges_osm.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

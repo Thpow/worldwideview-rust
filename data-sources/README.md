@@ -8,7 +8,7 @@ Each subdirectory is a repo-ready source package. A package becomes a standalone
 - `generated-usgs-water/`: deterministic USGS water monitoring packages by state/territory and parameter.
 - `generated-opendatasoft/`: validated OpenDataSoft geospatial datasets from public portals.
 - `generated-ckan-arcgis/`: CKAN-catalogued ArcGIS services discovered outside the ArcGIS Online harvest.
-- `generated-ckan-open/`: validated CKAN open resources, including direct GeoJSON/CSV/JSON/KML/KMZ endpoints, CKAN DataStore tabular APIs, and WFS services rewritten to GeoJSON requests.
+- `generated-ckan-open/`: validated CKAN open resources, including direct GeoJSON/CSV/JSON/KML/KMZ endpoints, supported zipped CSV/JSON/GeoJSON files, CKAN DataStore tabular APIs, and WFS services rewritten to GeoJSON requests.
 - `generated-europa/`: validated data.europa.eu distributions spanning national and regional European open-data catalogs.
 - `community/`: optional mount point for independently maintained private source repositories.
 

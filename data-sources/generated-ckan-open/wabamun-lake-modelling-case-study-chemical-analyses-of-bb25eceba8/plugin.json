@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://static.ags.aer.ca/files/document/DIG/DIG_2006_0008.zip"
+  },
+  "description": "In November 2005, participants at the Workshop on Geological Storage of CO2 at Princeton University agreed on the need for a common test problem to assess various models to simulate the fate of CO2 injected into the subsurface. Alberta Geological Survey offered to make available the data for the Wabamun Lake area in Alberta, Canada, which were assembled to develop a comprehensive model for studying CO2 geological storage. The Wabamun Lake area, southwest of Edmonton in central Alberta, was selected as the test area because a variety of favourable conditions identified it as a potential site for future, large-scale CO2 injection. Several large, industrial CO2 point sources are in the area, resulting in short transportation distances of the captured gas. Various deep saline formations with s",
+  "fieldMapping": {
+    "id": "SITE_ID",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.alberta.bb25eceba8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Wabamun Lake Modelling Case Study - Chemical Analyses of Formation Waters (point features,",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "gda-dig_2006_0008",
+    "formatKind": "zip",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geodiscover.alberta.ca/geoportal/rest/metadata/item/f203124ce0c74dc5bb87209fb047898a",
+    "license": "Open Government Licence - Alberta",
+    "modified": "2026-10-04T04:01:29.159954",
+    "packageVersion": 1,
+    "portal": "alberta",
+    "resourceId": "f7139030-a169-4024-9d83-af90c2cf8d49",
+    "resourceName": "Wabamun Lake Modelling Case Study - Chemical Analyses of Formation Waters (point features, comma separated text file) (NTS 83G) - (ASCII GRID)",
+    "resourceUrl": "https://static.ags.aer.ca/files/document/DIG/DIG_2006_0008.zip",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

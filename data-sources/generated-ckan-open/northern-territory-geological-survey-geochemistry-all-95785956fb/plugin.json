@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoscience.nt.gov.au/contents/prod/Downloads/Geochemistry/GEOCHEMISTRY_ALLROCKS_csv.zip"
+  },
+  "description": "This Northern Territory Geological Survey (NTGS) Geochemistry dataset contains information on open file geochemical data from companies and/or the NTGS, collected for samples where the Sample Method may be described as a rockchip of an outcrop, or an undifferentiated rock sampled from surface. The data is captured by the NTGS via compulsory reporting from exploration companies or from sampling done by NTGS geologists. The geochemical dataset consists of major elemental oxides, trace and rare earth element abundances where available. Analyses are included in the dataset on a 'Best Assay' basis (per sample) and to common units. No repeat analyses are included in the dataset unless analysed with a different SampleID.",
+  "fieldMapping": {
+    "id": "ID",
+    "label": "TITLE",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.northernterritory.95785956fb",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Northern Territory Geological Survey - Geochemistry - All Rocks \u2014 Geochemistry - All Rocks (CSV)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "northern-territory-geological-survey-geochemistry-all-rocks",
+    "formatKind": "zip",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.ntlis.nt.gov.au/metadata/export_data?type=html&metadata_id=2DD39CE92EBEEF5DE0632144CD9BC2EE",
+    "license": "Creative Commons Attribution",
+    "modified": "2025-04-23T04:26:59.153876",
+    "packageVersion": 1,
+    "portal": "northern-territory",
+    "resourceId": "a0fc67b1-7115-41b7-9fa2-e22db34c4ff4",
+    "resourceName": "Geochemistry - All Rocks (CSV)",
+    "resourceUrl": "https://geoscience.nt.gov.au/contents/prod/Downloads/Geochemistry/GEOCHEMISTRY_ALLROCKS_csv.zip",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

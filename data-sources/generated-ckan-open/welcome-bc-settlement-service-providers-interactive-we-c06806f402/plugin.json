@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalogue.data.gov.bc.ca/dataset/5d544eb3-cb2c-4204-bd8d-452341e52c8b/resource/7770879c-b3b7-4d4a-9598-a892421b9284/download/welcomebcsettlementmap.csv"
+  },
+  "description": "The Province of B.C. offers services and programs that can help immigrants to settle into their new community and find work. New immigrants have access to free services at agencies across B.C. At a settlement agency, newcomers can learn English, learn how to find housing, enrol their children in school, and apply for government services. WelcomeBC's interactive online map allows the user to click on any settlement agency and access basic information -- such as the organization's name, address, business telephone number, service type, program name, and website URL. This information supports the Settlement Service Providers - Interactive Web Map.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Lat",
+    "longitude": "Long"
+  },
+  "format": "declarative",
+  "id": "ckan-open.britishcolumbia.c06806f402",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Welcome BC Settlement Service Providers - Interactive Data \u2014 WelcomeBC Settlement Map.csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "welcome-bc-settlement-service-providers-interactive-web-map-data",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/5d544eb3-cb2c-4204-bd8d-452341e52c8b/resource/7770879c-b3b7-4d4a-9598-a892421b9284/download/welcomebcsettlementmap.csv",
+    "license": "Open Government Licence - British Columbia",
+    "modified": "2014-12-10T19:34:49.989000",
+    "packageVersion": 1,
+    "portal": "british-columbia",
+    "resourceId": "7770879c-b3b7-4d4a-9598-a892421b9284",
+    "resourceName": "WelcomeBC_SettlementMap.csv",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/5d544eb3-cb2c-4204-bd8d-452341e52c8b/resource/7770879c-b3b7-4d4a-9598-a892421b9284/download/welcomebcsettlementmap.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

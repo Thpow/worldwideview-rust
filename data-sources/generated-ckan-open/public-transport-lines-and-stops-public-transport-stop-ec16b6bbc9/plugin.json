@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.transport.vic.gov.au/dataset/6d36dfd9-8693-4552-8a03-05eb29a391fd/resource/57022dfa-9807-43a5-b070-673d069e2d6a/download/public_transport_stops.geojson"
+  },
+  "description": "Location of public transport lines and stops per mode in Victoria.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.ec16b6bbc9",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Public Transport Lines and Stops \u2014 Public Transport Stops",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "public-transport-lines-and-stops",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.transport.vic.gov.au/dataset/6d36dfd9-8693-4552-8a03-05eb29a391fd/resource/57022dfa-9807-43a5-b070-673d069e2d6a/download/public_transport_stops.geojson",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-15T23:09:57.396630",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "57022dfa-9807-43a5-b070-673d069e2d6a",
+    "resourceName": "Public Transport Stops",
+    "resourceUrl": "https://opendata.transport.vic.gov.au/dataset/6d36dfd9-8693-4552-8a03-05eb29a391fd/resource/57022dfa-9807-43a5-b070-673d069e2d6a/download/public_transport_stops.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

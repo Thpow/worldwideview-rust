@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.africa/dataset/4aa14b9d-2c3c-4ca9-9c6d-b9c3d6eb40b1/resource/cbc08cec-4ff0-4c62-9147-705bf37baab1/download/cartodb-query.csv"
+  },
+  "description": "Kenyan forest-related data sets and analyses",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "lat",
+    "longitude": "lon",
+    "timestamp": "date"
+  },
+  "format": "declarative",
+  "id": "ckan-open.openafrica.0a2009d713",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Kenyan Forestry Datasets",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "kenyan-forests-datasets",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://www.globalforestwatch.org/country/KEN",
+    "license": "Creative Commons Attribution",
+    "modified": "2016-03-17T11:44:01.754744",
+    "packageVersion": 1,
+    "portal": "openafrica",
+    "resourceId": "cbc08cec-4ff0-4c62-9147-705bf37baab1",
+    "resourceName": "2001-2014 - Kenya Tree Cover and Tree Cover loss Data",
+    "resourceUrl": "https://open.africa/dataset/4aa14b9d-2c3c-4ca9-9c6d-b9c3d6eb40b1/resource/cbc08cec-4ff0-4c62-9147-705bf37baab1/download/cartodb-query.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

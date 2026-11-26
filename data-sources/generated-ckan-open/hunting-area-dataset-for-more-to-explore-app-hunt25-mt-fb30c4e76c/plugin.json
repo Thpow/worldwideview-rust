@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Aad_lga_area_polygon&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This dataset has been developed to support the More to Explore App. This data must be used with HUNT25_CLOSED. It contains A subset of the area of PLM25 along with key fields from PLM25 and hunting codes for the different game species and pests. These hunting codes link with the hunting code table. The PLM25 boundaries have been combined with supplementary data based on legislative restrictions on hunting. The hunting code for each species or pest needs to be linked with the hunting code table to determine the conditions under which hunting of a particular game species or pest animal group is permitted. The rules used to produce this product were developed by the legislation unit within the Land Management Division of the Department of Environment, Land, Water and Planning in consultation ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.fb30c4e76c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Hunting Area Dataset for More to Explore App \u2014 Hunt25 MTE APP WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "hunting-area-dataset-for-more-to-explore-app",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:08:20.437196",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "3220f5fe-a895-4ace-bd3e-e24f42b9c016",
+    "resourceName": "HUNT25_MTE_APP WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=EPA%3AIPPC_Boundary&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Boundaries of all IPPC (Integrated Pollution Prevention and Control) Facilities within Ireland that are, have been or are going to be licensed by the EPA. In terms of usage of this dataset please note that there is a period of time between when a facility is licensed and when it appears in this dataset.",
+  "format": "declarative",
+  "id": "ckan-open.ireland.85313e55a8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "IPPC Facility Boundaries \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "ippc-facility-boundaries",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gis.epa.ie/EPAMaps/default?easting=?&northing=?&lid=EPA:IPPC_Boundary",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T11:50:56.415817",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "bae8c665-9f50-480c-9e8f-4ad69cd6706e",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA:IPPC_Boundary&maxFeatures=50&outputFormat=application%2Fjson&srsName=EPSG:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "kmz",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sa.gov.au/data/dataset/8fdb86ff-d3d1-4f9e-85a5-bed4080d5ee1/resource/7bfcc168-215c-48d8-b5c9-55cceebe32b7/download/topo_epa_activities_kmz_gda2020.kmz"
+  },
+  "description": "The Environment Protection Authority (EPA) Licensed Activities dataset contains the approximate point locations of facilities licensed by the EPA, and activity codes as per Schedule 1 of the Environment Protection Act 1993. This data includes information from the EPA public register index, but might not include the latest information available. See https://www.epa.sa.gov.au/public_register for a downloadable csv of latest data available. This data should only be used as a guide, please contact the EPA to verify the information. ",
+  "format": "declarative",
+  "id": "ckan-open.southaustralia.78c6d83283",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-kmz"
+  ],
+  "name": "EPA Licensed Activities \u2014 EPA Licensed Activities (KMZ)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "https-www-waterconnect-sa-gov-au-content-downloads-dewnr-topo-epa-activities-sag-shp-zip",
+    "formatKind": "kmz",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.sa.gov.au/data/dataset/8fdb86ff-d3d1-4f9e-85a5-bed4080d5ee1/resource/7bfcc168-215c-48d8-b5c9-55cceebe32b7/download/topo_epa_activities_kmz_gda2020.kmz",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-09-28T00:00:38.992216",
+    "packageVersion": 1,
+    "portal": "south-australia",
+    "resourceId": "7bfcc168-215c-48d8-b5c9-55cceebe32b7",
+    "resourceName": "EPA Licensed Activities (KMZ)",
+    "resourceUrl": "https://data.sa.gov.au/data/dataset/8fdb86ff-d3d1-4f9e-85a5-bed4080d5ee1/resource/7bfcc168-215c-48d8-b5c9-55cceebe32b7/download/topo_epa_activities_kmz_gda2020.kmz",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

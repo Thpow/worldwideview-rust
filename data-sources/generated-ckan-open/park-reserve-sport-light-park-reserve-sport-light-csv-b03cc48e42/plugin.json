@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=303d872f-86a0-550e-8d14-c1ff9c37a526&limit=5000"
+  },
+  "description": " This dataset has been replaced by \" Casey_Asset_Lights_Pt_T1EAM \" on 8/12/2025 and will be removed on 19/12/2025. This dataset provides the information about Sport Light Assets in the City of Casey , extracted from the City of Casey's Asset Management System and GIS databases. This dataset has been replaced with the \"Casey maintained Lights\" for Park Reserve, Sport and Car Park lighting. ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.b03cc48e42",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Park Reserve Sport Light \u2014 Park Reserve Sport Light CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "park-reserve-sport-light",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/light-sport",
+    "license": "other-open",
+    "modified": "2025-12-10T04:40:15.795103",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "303d872f-86a0-550e-8d14-c1ff9c37a526",
+    "resourceName": "Park Reserve Sport Light CSV",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/light-sport/exports/csv?delimiter=%2C",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

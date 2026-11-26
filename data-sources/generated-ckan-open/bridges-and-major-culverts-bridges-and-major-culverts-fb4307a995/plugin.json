@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=c8cafd6d-7408-433f-b9c8-edc4f3f1e2e6&limit=5000"
+  },
+  "description": "This dataset contains information on bridge and major culvert assets managed by the Department of Transport and Planning across the Victorian arterial road network. It contains details including type, status, overall width, traffic width and what feature is being crossed. **Bridge \u2013** A structure designed to carry a road or path over an obstacle, with a minimum span or diameter of 1\\.8 metres or greater, or a waterway area of 3 square metres or greater. **Major Culvert \u2013** A structure comprising single or multiple cells that allows water to flow beneath a road, railway, trail, or similar obstruction from one side to the other, with a minimum single span or diameter of 1\\.8 metres or greater, or a single or combined waterway area of 3 square metres or greater. **NOTE:** For access to a more",
+  "format": "declarative",
+  "id": "ckan-open.victoria.fb4307a995",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Bridges and Major Culverts",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bridges-and-major-culverts",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.transport.vic.gov.au/dataset/3f0b321b-f296-4f02-8575-7ed7da5523e4/resource/c8cafd6d-7408-433f-b9c8-edc4f3f1e2e6/download/bridges_and_major_culverts.csv",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-10-19T00:11:17.425810",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "c8cafd6d-7408-433f-b9c8-edc4f3f1e2e6",
+    "resourceName": "Bridges and Major Culverts",
+    "resourceUrl": "https://opendata.transport.vic.gov.au/dataset/3f0b321b-f296-4f02-8575-7ed7da5523e4/resource/c8cafd6d-7408-433f-b9c8-edc4f3f1e2e6/download/bridges_and_major_culverts.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

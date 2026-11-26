@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=EPA%3ALEMA_Facilities_P_IPPC_IPC_IEL&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "This is a point dataset of emission site facility locations. These include Industrial Emissions (IE), Integrated Pollution Control (IPC) and Integrated Pollution Prevention Control (IPPC) EPA licenced facilities. The Environmental Protection Agency (EPA) is the competent authority for granting and enforcing IE and IPC licences for specified industrial and agricultural activities listed in the First Schedule to the Environmental Protection Agency Act 1992 as amended.",
+  "format": "declarative",
+  "id": "ckan-open.ireland.e95dcb4504",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Industrial Emissions (IE) and Integrated Pollution Control (IPC) Facilities \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "industrial-emissions-ie-and-integrated-pollution-control-ipc-facilities",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gis.epa.ie/GetData/Download",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T11:54:16.015934",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "b0197e8a-7ce7-4dde-bac5-ab35a5362ec9",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA:LEMA_Facilities_P_IPPC_IPC_IEL&maxFeatures=50&outputFormat=application%2Fjson&srsName=EPSG:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

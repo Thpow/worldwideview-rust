@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=b015a7e0-ac7e-4780-8d24-bd777a90cc9f&limit=5000"
+  },
+  "description": " The Roadside Slashing dataset for the City of Casey, and roads on the Local Government Boundary are shared with the neighbouring Council. On days of Total Fire Bans there will be no roadside slashing undertaken. ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.fcee290310",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Roadside Slashing \u2014 Roadside Slashing CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "roadside-slashing",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/roadside_slashing",
+    "license": "other-open",
+    "modified": "2024-10-04T21:05:05.492211",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "b015a7e0-ac7e-4780-8d24-bd777a90cc9f",
+    "resourceName": "Roadside Slashing CSV",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/roadside_slashing/exports/csv?delimiter=%2C",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "kml",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.dptiapps.com.au/dataportal/PedestrianCrossings_kml.zip"
+  },
+  "description": "South Australian intersections pedestrian crossing locations and information.",
+  "format": "declarative",
+  "id": "ckan-open.southaustralia.bced54852f",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-kml"
+  ],
+  "name": "Pedestrian Crossings \u2014 Pedestrian Crossings (kml)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "pedestrian-crossings",
+    "formatKind": "kml",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.dptiapps.com.au/dataportal/PedestrianCrossings_kml.zip",
+    "license": "Creative Commons Attribution",
+    "modified": "2023-07-15T01:57:22",
+    "packageVersion": 1,
+    "portal": "south-australia",
+    "resourceId": "a2d4f1b3-a821-4ee4-98e6-40f8921d7f91",
+    "resourceName": "Pedestrian Crossings (kml)",
+    "resourceUrl": "https://www.dptiapps.com.au/dataportal/PedestrianCrossings_kml.zip",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

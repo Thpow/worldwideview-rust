@@ -1,4 +1,4 @@
-# GeoJSON (ireland)
+# GeoJSON (a1175a)
 
 WorldWideView data-source package generated from a CKAN open-data resource.
 

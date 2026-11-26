@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Ageol_sed_goulburn_murray&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "This dataset consists of deepest sediment trendlines interpreted from bore-controlled residual gravity bedrock depth for the Goulburn-Murray area. The dataset was compiled by GHD to inform the report 'Potential Influences of Geological Structures on Groundwater Flow Systems' for DEPI's Secure Allocation Future Entitlements (SAFE) Project.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.883b4b99b1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Deepest Sediment Trendline, Goulburn Murray Area \u2014 GEOL SED Goulburn Murray WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "deepest-sediment-trendline-goulburn-murray-area",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:54:10.015127",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "0a7e482a-d22f-493a-a160-87f2f79114cd",
+    "resourceName": "GEOL_SED_GOULBURN_MURRAY WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

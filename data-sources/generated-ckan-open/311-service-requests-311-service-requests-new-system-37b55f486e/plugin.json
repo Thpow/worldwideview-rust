@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.boston.gov/api/3/action/datastore_search?resource_id=254adca6-64ab-4c5c-9fc0-a6da622be185&limit=5000"
+  },
+  "description": "This data set includes all channels of engagement in which a service request is created. Refer to this link to learn more about **BOS:311**: https://www.cityofboston.gov/311/ ### **LOOKING FOR CASE UPDATES?** - If your case number is a **12-digit number**, click [here](https://data.boston.gov/dataset/311-service-requests/resource/1a0b420d-99f1-4887-9851-990b2a5a6e17) to search for your case. - If your case number starts with **\"BCS-\"** click [here](https://data.boston.gov/dataset/311-service-requests/resource/254adca6-64ab-4c5c-9fc0-a6da622be185) to search for your case. ### NOTICE OF DATA TRANSITION **10/28/25 UPDATE:** Starting in October 2025, 311 service requests will begin transitioning to a new backend system; cases from the new system will populate a new and differently structured d",
+  "format": "declarative",
+  "id": "ckan-open.boston.37b55f486e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "311 Service Requests \u2014 311 Service Requests - NEW System",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "311-service-requests",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.boston.gov/dataset/8048697b-ad64-4bfc-b090-ee00169f2323/resource/254adca6-64ab-4c5c-9fc0-a6da622be185/download/tmp5a3j3yni.csv",
+    "license": "Open Data Commons Public Domain Dedication and License (PDDL)",
+    "modified": "2026-11-26T16:36:17.575106",
+    "packageVersion": 1,
+    "portal": "boston",
+    "resourceId": "254adca6-64ab-4c5c-9fc0-a6da622be185",
+    "resourceName": "311 Service Requests - NEW SYSTEM",
+    "resourceUrl": "https://data.boston.gov/dataset/8048697b-ad64-4bfc-b090-ee00169f2323/resource/254adca6-64ab-4c5c-9fc0-a6da622be185/download/tmp5a3j3yni.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

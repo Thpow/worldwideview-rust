@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=1dc247f0-d8ef-5289-afa0-7f79aa61787d&limit=5000"
+  },
+  "description": " This dataset has been replaced by \" Flood_Levee_Banks_Ln \" on 8/12/2025 and will be removed on 19/12/2025. This dataset shows the locations of Levee Banks within the City of Casey, extracted from the City of Casey's Asset Management System and GIS databases. ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.7af769a42c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Levee Banks \u2014 Levee Banks CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "levee-banks",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/levee-banks",
+    "license": "other-open",
+    "modified": "2025-12-10T04:39:42.423073",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "1dc247f0-d8ef-5289-afa0-7f79aa61787d",
+    "resourceName": "Levee Banks CSV",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/levee-banks/exports/csv?delimiter=%2C",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

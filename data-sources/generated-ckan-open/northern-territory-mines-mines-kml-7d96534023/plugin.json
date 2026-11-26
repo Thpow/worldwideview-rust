@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "kml",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoscience.nt.gov.au/contents/prod/Downloads/Mineral_Deposits/MINESITES_kml.zip"
+  },
+  "description": "Northern Territory Mines is a subset of the Mineral Occurrences Database (MODAT). MODAT provides information on metalliferous and non- metalliferous mineral occurrences and deposits within the Northern Territory. The data is captured by geologists from company reports and/or field work, and is stored in a Microsoft Access2010 database. Information includes deposit name, location, size, shape, origin, geological setting, host lithology, metamorphism, structure, mineralisation, wall rock alteration, past production and references",
+  "format": "declarative",
+  "id": "ckan-open.northernterritory.7d96534023",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-kml"
+  ],
+  "name": "Northern Territory Mines \u2014 Mines (KML)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "strike---northern-territory-mines",
+    "formatKind": "kml",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.ntlis.nt.gov.au/metadata/export_data?type=html&metadata_id=FA9808BABD9D2375E040CD9B21442B6C",
+    "license": "Creative Commons Attribution",
+    "modified": "2020-06-29T05:16:37.345369",
+    "packageVersion": 1,
+    "portal": "northern-territory",
+    "resourceId": "36586e35-58fe-4229-9f78-9a8b95d4074a",
+    "resourceName": "Mines (KML)",
+    "resourceUrl": "https://geoscience.nt.gov.au/contents/prod/Downloads/Mineral_Deposits/MINESITES_kml.zip",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

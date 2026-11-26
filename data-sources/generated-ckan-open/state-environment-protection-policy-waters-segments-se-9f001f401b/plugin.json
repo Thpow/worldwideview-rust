@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "kml",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://apps.epa.vic.gov.au/datavic/Data_Vic/SEPP/WaterSEPP.kml"
+  },
+  "description": "The State Environment Protection Policy (Waters) released in 2018 identifies the beneficial uses and environmental quality objectives that apply to different areas of Victoria. These areas are called segments. This data includes the spatial boundaries of these segments and can assist users of the policy identify which values apply in particular areas.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.9f001f401b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-kml"
+  ],
+  "name": "State Environment Protection Policy (Waters) segments \u2014 SEPP",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "state-environment-protection-policy-waters-segments",
+    "formatKind": "kml",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://apps.epa.vic.gov.au/datavic/Data_Vic/SEPP/WaterSEPP.kml",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2019-02-15T12:51:53.218855",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "03db1b12-b204-4752-b9e9-37b90a861d02",
+    "resourceName": "SEPP",
+    "resourceUrl": "https://apps.epa.vic.gov.au/datavic/Data_Vic/SEPP/WaterSEPP.kml",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

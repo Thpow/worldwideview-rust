@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata2.met.ie/opendata2/CAMP_docs/campStationLocations.geojson"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.ireland.7ea878be2b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "24 hours of climate station data \u2014 Location of Met \u00c9ireann climate stations.",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "raw-camp-station-data",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata2.met.ie/opendata2/CAMP_docs/campStationLocations.geojson",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2024-07-04T15:08:02.004620",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "82b9a54c-dbfa-4d38-a989-04bf7ba01183",
+    "resourceName": "Location of Met \u00c9ireann climate stations.",
+    "resourceUrl": "https://opendata2.met.ie/opendata2/CAMP_docs/campStationLocations.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

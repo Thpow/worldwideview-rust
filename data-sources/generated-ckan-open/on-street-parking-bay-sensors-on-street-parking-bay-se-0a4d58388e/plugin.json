@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/on-street-parking-bay-sensors/exports/geojson"
+  },
+  "description": "This dataset contains information from in-ground car parking bay sensors across the city with status indicating if a car is present or not present, the spatial coordinate of the sensor, and the Kerbside id. Additional information: Further information about City of Melbourne's parking sensors can be found here . Outages This dataset is updated through network relays and can be disrupted causing delays in data updates. Users of this data are encouraged to monitor the dataset's last updated timestamp (Lastupdated column) to check for delays in the data being updated. Disclaimer While all due care has been taken to ensure the data of this website is accurate, current and available please note: \u00b7 there may be errors or omission in it \u00b7 there may be occasions where the data is not available and/",
+  "format": "declarative",
+  "id": "ckan-open.victoria.0a4d58388e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "On-street Parking Bay Sensors \u2014 On-street Parking Bay Sensors Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "on-street-parking-bay-sensors",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/on-street-parking-bay-sensors",
+    "license": "other-open",
+    "modified": "2024-12-02T18:40:18.861441",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "4014744c-383a-5772-a7e2-98777fe61e0d",
+    "resourceName": "On-street Parking Bay Sensors GEOJSON",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/on-street-parking-bay-sensors/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

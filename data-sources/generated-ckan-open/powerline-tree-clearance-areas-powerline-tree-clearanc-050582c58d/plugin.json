@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=ec0b6752-ed0b-5c6e-838f-9f95c3746997&limit=5000"
+  },
+  "description": " This dataset shows the declared areas of responsibility for the Electric Line Clearance Management within the City of Casey. ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.050582c58d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Powerline Tree Clearance Areas \u2014 Powerline Tree Clearance Areas CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "powerline-tree-clearance-areas",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/powerline-tree-clearance-areas",
+    "license": "other-open",
+    "modified": "2026-09-10T00:38:44.294754",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "ec0b6752-ed0b-5c6e-838f-9f95c3746997",
+    "resourceName": "Powerline Tree Clearance Areas CSV",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/powerline-tree-clearance-areas/exports/csv?delimiter=%2C",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

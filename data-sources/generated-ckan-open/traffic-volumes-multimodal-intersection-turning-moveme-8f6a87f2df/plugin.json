@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=6afa3b1f-f6a5-4235-8bd6-7568411c19f4&limit=5000"
+  },
+  "description": "The City of Toronto's Transportation Services Division collects short-term traffic count data across the City on an ad-hoc basis to support a variety of safety initiatives and projects. The data available in this repository are a full collection of Turning Movement Counts (TMC) conducted across the City since 1984. The two most common types of short-term traffic counts are Turning Movement Counts and Speed / Volume / Classification Counts. *[Speed / Volume / Classification Count data, comprised of vehicle speeds and volumes broken down by vehicle type, can be found here](https://open.toronto.ca/dataset/traffic-volumes-midblock-vehicle-speed-volume-and-classification-counts/).* Turning Movement Counts include the movements of motor vehicles, bicycles, and pedestrians through intersections. ",
+  "format": "declarative",
+  "id": "ckan-open.toronto.8f6a87f2df",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Traffic Volumes - Multimodal Intersection Turning Movement Counts \u2014 tmc most recent summary data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "traffic-volumes-at-intersections-for-all-modes",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/6afa3b1f-f6a5-4235-8bd6-7568411c19f4",
+    "license": "open-government-licence-toronto",
+    "modified": "2025-06-30T18:13:53.436944",
+    "packageVersion": 1,
+    "portal": "toronto",
+    "resourceId": "6afa3b1f-f6a5-4235-8bd6-7568411c19f4",
+    "resourceName": "tmc_most_recent_summary_data",
+    "resourceUrl": "https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/6afa3b1f-f6a5-4235-8bd6-7568411c19f4",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

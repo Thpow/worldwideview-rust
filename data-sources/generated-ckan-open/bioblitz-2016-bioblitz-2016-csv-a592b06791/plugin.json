@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=f4d9cfd2-0486-54d4-a7ad-a0ca0b2a0123&limit=5000"
+  },
+  "description": "Melbourne BioBlitz is one of the City of Melbourne\u2019s major citizen science programs, where experts and members of the community work together to discover, document, and learn about the species that call our city home. The most recent Melbourne BioBlitz took place over 24 hours on 4 and 5 March 2016. During the BioBlitz 744 members of the public joined 27 activities which included spotting birds at Royal Park, identifying insects at Westgate Park, and searching for plants in the Fitzroy Gardens. The City of Melbourne has analysed the data collected in past BioBlitzes and is now building a baseline dataset against which future changes in biodiversity can be measured and evaluated.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.a592b06791",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "BioBlitz 2016 \u2014 BioBlitz 2016 CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bioblitz-2016",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/bioblitz-2016",
+    "license": "other-open",
+    "modified": "2026-09-03T20:17:39.103246",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "f4d9cfd2-0486-54d4-a7ad-a0ca0b2a0123",
+    "resourceName": "BioBlitz 2016 CSV",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/bioblitz-2016/exports/csv?delimiter=%2C",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

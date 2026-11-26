@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.boston.gov/api/3/action/datastore_search?resource_id=c97f6d9a-aee1-4f95-aea1-a47b74608506&limit=5000"
+  },
+  "description": " In 2016, we began a new annual bicycle count program using automated technology. We collect data at almost 90 locations across the City a few times per year. This dataset contains hourly traffic count observations collected by the Boston Transportation Department (BTD) at designated count locations across the street network. Each record represents the number of bicycles and multiple motor-vehicle classes observed in a specific direction during a single hour on a specific count date, along with summary totals and derived metrics (e.g., bike percentage, peak-period flag). To view the data interactively, visit the Boston Bike Counts Viewer . For more information, visit our Bike Data page or contact betterbikelanes@boston.gov. ",
+  "format": "declarative",
+  "id": "ckan-open.boston.c42146cad9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Streets Hourly Bike Counts \u2014 CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "streets-hourly-bike-counts",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://boston.maps.arcgis.com/home/item.html?id=b3d234937c594581ba85558dcbc3f91e",
+    "license": "Open Data Commons Public Domain Dedication and License (PDDL)",
+    "modified": "2026-11-08T15:16:45.325317",
+    "packageVersion": 1,
+    "portal": "boston",
+    "resourceId": "c97f6d9a-aee1-4f95-aea1-a47b74608506",
+    "resourceName": "CSV",
+    "resourceUrl": "https://data.boston.gov/dataset/51e791d3-7e44-4848-94aa-597d37c61b6b/resource/c97f6d9a-aee1-4f95-aea1-a47b74608506/download/streets_hourly_bike_counts.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -17,7 +17,7 @@ def main():
     parser.add_argument("--skip-socrata", action="store_true")
     parser.add_argument("--opendatasoft-target", type=int, default=2000)
     parser.add_argument("--ckan-arcgis-target", type=int, default=300)
-    parser.add_argument("--ckan-open-target", type=int, default=1000)
+    parser.add_argument("--ckan-open-target", type=int, default=1800)
     parser.add_argument("--europa-target", type=int, default=1000)
     parser.add_argument("--skip-opendatasoft", action="store_true")
     parser.add_argument("--skip-ckan-arcgis", action="store_true")

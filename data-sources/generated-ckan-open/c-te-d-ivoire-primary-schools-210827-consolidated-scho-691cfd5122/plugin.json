@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.humdata.org/dataset/f2094262-64ae-4a88-a931-42f05c6643ac/resource/b8855b91-5deb-4145-928a-8038752f452a/download/210827-consolidated_school_mapping-for-hdx.csv"
+  },
+  "description": "This dataset contains geolocations of **C\u00f4te d'Ivoire's primary schools** as identified by **Enveritas' satellite detection algorithm** in July 2019. Enveritas updates this dataset with on-the-ground observations, which consist of field agents going to the identified locations and confirming the presence of primary schools. The last update dates back from April 2021. For more information on the methodology, do not hesitate to [contact us](https://enveritas.org/).",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.hdx.691cfd5122",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "C\u00f4te d'Ivoire - Primary Schools \u2014 210827 - consolidated school mapping - for HDX.csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "cote-d-ivoire-primary-schools",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.humdata.org/dataset/f2094262-64ae-4a88-a931-42f05c6643ac/resource/b8855b91-5deb-4145-928a-8038752f452a/download/210827-consolidated_school_mapping-for-hdx.csv",
+    "license": "Creative Commons Attribution Share-Alike (CC BY-SA)",
+    "modified": "2021-08-27T07:53:47.211116",
+    "packageVersion": 1,
+    "portal": "hdx",
+    "resourceId": "b8855b91-5deb-4145-928a-8038752f452a",
+    "resourceName": "210827 - consolidated_school_mapping - for HDX.csv",
+    "resourceUrl": "https://data.humdata.org/dataset/f2094262-64ae-4a88-a931-42f05c6643ac/resource/b8855b91-5deb-4145-928a-8038752f452a/download/210827-consolidated_school_mapping-for-hdx.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

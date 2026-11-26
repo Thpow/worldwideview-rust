@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=449a5cf0-af7d-43cc-bff9-4330008f1bd4&limit=5000"
+  },
+  "description": "The Subsidized Housing Listings dataset represents the portfolio of subsidized buildings in the City of Toronto that use the Centralized Waiting List (CWL) to fill Rent-Geared-to-Income vacancies. At a building level the list includes: Complex Name, Provider Type, Building Address, Building Type, Unit Sizes, Accessibility and Amenities At a unit level the list includes: The number of subsidized units, The number of market rent units, The household income limit by unit size, Units available in the previous calendar year and Additional Considerations",
+  "format": "declarative",
+  "id": "ckan-open.toronto.1500d7b23b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Subsidized Housing Listings \u2014 Subsidized Housing",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "subsidized-housing-listings",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/449a5cf0-af7d-43cc-bff9-4330008f1bd4",
+    "license": "open-government-licence-toronto",
+    "modified": "2025-06-30T20:52:57.812544",
+    "packageVersion": 1,
+    "portal": "toronto",
+    "resourceId": "449a5cf0-af7d-43cc-bff9-4330008f1bd4",
+    "resourceName": "Subsidized Housing",
+    "resourceUrl": "https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/449a5cf0-af7d-43cc-bff9-4330008f1bd4",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

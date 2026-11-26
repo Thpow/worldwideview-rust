@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/bicycle-routes-including-informal-on-road-and-off-road-routes/exports/geojson"
+  },
+  "description": "This dataset represents the bicycle routes within the municipal boundary of the City of Melbourne.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.706370e522",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Bicycle routes, including informal, on-road and off-road routes. \u2014 Bicycle routes, including",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bicycle-routes-including-informal-on-road-and-off-road-routes",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/bicycle-routes-including-informal-on-road-and-off-road-routes",
+    "license": "other-open",
+    "modified": "2024-02-07T21:51:55.063346",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "6d6b296b-cd4c-49a2-a38d-f0451667fd91",
+    "resourceName": "Bicycle routes, including informal, on-road and off-road routes. GEOJSON",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/bicycle-routes-including-informal-on-road-and-off-road-routes/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

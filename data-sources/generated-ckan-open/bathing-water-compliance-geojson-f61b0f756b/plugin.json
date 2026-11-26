@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=EPA%3ABathingWaterQuality&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "This dataset shows the overall annual bathing water quality following monitoring carried out by Local Authorities over the bathing period which runs from 1st June to 15th September annually. The assessments are carried out on designated Bathing water locations as part of the legislation governing the quality of bathing waters that is set out in the Quality of Bathing Waters Regulations, 1992 (S.I 155 of 1992) and amendments, which transposed the EC Directive 76/160/EEC concerning the quality of bathing water.",
+  "format": "declarative",
+  "id": "ckan-open.ireland.f61b0f756b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Bathing Water Compliance \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bathing-water-compliance",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.beaches.ie/",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T11:55:39.654435",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "6df1744e-9d92-4f78-970a-706ccff3105f",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA:BathingWaterQuality&maxFeatures=50&outputFormat=application%2Fjson&srsName=EPSG:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

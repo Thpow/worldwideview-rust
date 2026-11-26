@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.boston.gov/api/3/action/datastore_search?resource_id=92f18923-d4ec-4c17-9405-4e0da63e1d6c&limit=5000"
+  },
+  "description": "_Vision Zero Boston is our commitment to focus the city\u2019s resources on proven strategies to eliminate fatal and serious traffic crashes in the city by 2030. We are inspired by the belief that even one fatality is too many. Learn more about about the Vision Zero Boston program at https://www.boston.gov/departments/transportation/vision-zero._ This dataset, provided as part of the Vision Zero Boston program, contains records of the date, time, location, and type of fatality for Vision Zero related crashes resulting in a fatality. All records are compiled by the Department of Innovation and Technology from the City's Computer-Aided Dispatch (911) system and verified by the Boston Police Department as being a Vision Zero related fatality. To protect the privacy of individuals involved in these",
+  "format": "declarative",
+  "id": "ckan-open.boston.5d2ff488a6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Vision Zero Fatality Records",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "vision-zero-fatality-records",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.boston.gov/dataset/d326a4e3-75f2-42ac-9b32-e2920566d04c/resource/92f18923-d4ec-4c17-9405-4e0da63e1d6c/download/tmp3mkd93ap.csv",
+    "license": "Open Data Commons Public Domain Dedication and License (PDDL)",
+    "modified": "2026-11-23T07:38:21.297451",
+    "packageVersion": 1,
+    "portal": "boston",
+    "resourceId": "92f18923-d4ec-4c17-9405-4e0da63e1d6c",
+    "resourceName": "Vision Zero Fatality Records",
+    "resourceUrl": "https://data.boston.gov/dataset/d326a4e3-75f2-42ac-9b32-e2920566d04c/resource/92f18923-d4ec-4c17-9405-4e0da63e1d6c/download/tmp3mkd93ap.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

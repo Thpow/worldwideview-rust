@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/cbea3a67-9168-4c6d-8186-16ac1a795b5b/resource/f6cdcd50-da7b-4ede-8e60-c3cdba70b559/download/parks-and-recreation-facilities-4326.geojson"
+  },
+  "description": "This data set, for each of the City of Toronto's parks and community recreation centres, provides location information and a select list of twenty amenities that could be found a location. Included in the list are sports facilities, playgrounds, picnic areas, dog off-leash areas, etc. There are over 1500 records in the dataset. Location information found in this data set include: * AssetID * AssetName * Address * Type - Community Recreation Centre or Park * Amenity * URL * Attribution (Future) The operational status of a community recreation centre is updated in near real-time by staff throughout the day. The most updated information can be found by accessing the JSON file linked below: https://www.toronto.ca/data/parks/live/centres.json Operational Statuses include: * 0 = closed * 1 = ope",
+  "format": "declarative",
+  "id": "ckan-open.toronto.f8916b265f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Parks and Recreation Facilities \u2014 Parks and Recreation Facilities - 4326.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "parks-and-recreation-facilities",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/cbea3a67-9168-4c6d-8186-16ac1a795b5b/resource/f6cdcd50-da7b-4ede-8e60-c3cdba70b559/download/parks-and-recreation-facilities-4326.geojson",
+    "license": "open-government-licence-toronto",
+    "modified": "2026-11-01T20:30:41.556965",
+    "packageVersion": 1,
+    "portal": "toronto",
+    "resourceId": "f6cdcd50-da7b-4ede-8e60-c3cdba70b559",
+    "resourceName": "Parks and Recreation Facilities - 4326.geojson",
+    "resourceUrl": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/cbea3a67-9168-4c6d-8186-16ac1a795b5b/resource/f6cdcd50-da7b-4ede-8e60-c3cdba70b559/download/parks-and-recreation-facilities-4326.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

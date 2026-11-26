@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=1f1753e5-c6aa-4904-b26e-a8f0573f80aa&limit=5000"
+  },
+  "description": "This dataset lists all properties participating in Doors Open Toronto on Saturday, May 26 and Sunday, May 27, 2018. The dataset includes 130 architecturally, historically, culturally and socially significant buildings across the city. Doors Open Toronto is presented by Great Gulf and produced by the City of Toronto in partnership with the broader community. The quality of the data has been reviewed. Although City staff make best efforts to review the accuracy of the data, we must rely on the properties themselves to provide accurate data. The data is considered accurate as of the date the JSON file is posted. Although it is not encouraged, it is possible for properties to change their data or remove themselves from the event right up to the event weekend. This data will not be maintained a",
+  "format": "declarative",
+  "id": "ckan-open.toronto.60676e530e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Doors Open Toronto 2018 \u2014 doors-open-2018-csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "doors-open-toronto-2018",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/1f1753e5-c6aa-4904-b26e-a8f0573f80aa",
+    "license": "open-government-licence-toronto",
+    "modified": "2019-07-23T17:04:29.474038",
+    "packageVersion": 1,
+    "portal": "toronto",
+    "resourceId": "1f1753e5-c6aa-4904-b26e-a8f0573f80aa",
+    "resourceName": "doors-open-2018-csv",
+    "resourceUrl": "https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/1f1753e5-c6aa-4904-b26e-a8f0573f80aa",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

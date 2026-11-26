@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/live-music-venues/exports/geojson"
+  },
+  "description": "Melbourne is widely known as one of the world\u2019s great music cities, and has more live music venues per capita than any other city in the world (Melbourne Live Music Census Report 2017). City of Melbourne is home to a large number of these venues and this dataset provides a list of dedicated live music venues, and other venues and spaces which present live music, in the municipality. It should be noted that the criteria for a live music venue, as determined by the Melbourne Live Music Census Report 2017, is a venue which presents live music two nights per week minimum. The census also identified that on an annual basis, 44% of regular venues feature live music on four nights per week, 28% on five nights and 10% on seven nights. Additionally according to the census and associated venue surve",
+  "format": "declarative",
+  "id": "ckan-open.victoria.4660bef416",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Live Music Venues \u2014 Live Music Venues Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "live-music-venues",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/live-music-venues",
+    "license": "other-open",
+    "modified": "2026-09-03T20:07:26.897024",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "c2a8a6cd-31ef-5ae4-8e5d-c70fe0f66525",
+    "resourceName": "Live Music Venues GEOJSON",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/live-music-venues/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

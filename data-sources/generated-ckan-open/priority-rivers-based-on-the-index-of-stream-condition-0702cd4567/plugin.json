@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Apriority_rivers&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "Priority Rivers was created from two primary input datasets: (1) Victorian Priority Rivers 2008 (DEPI); (2) Significant Rivers (Melbourne Water Corporation (MWC)). The Priority Rivers 2008 dataset indicates high priority rivers across Victoria and relates to a combination of environmental, social and economic values. This information was derived from the Regional River Health Strategies that were developed by the various Catchment Management Authorities (CMAs). The RRHSs use a tool called RiVERS to assess waterways, of which the Index of Stream Condition (ISC) is a significant information source. Given that the ISC was developed for rural rivers and creeks, it is not relevant to MWCs urban waterways and hence MWCs jurisdiction was not included in the Priority Rivers 2008 dataset. Instead, ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.0702cd4567",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Priority Rivers based on the Index of Stream Condition \u2014 Priority Rivers WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "priority-rivers-based-on-the-index-of-stream-condition",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:25:10.466152",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "4543ea91-4ca2-4037-b3cb-b98a087c1d49",
+    "resourceName": "PRIORITY_RIVERS WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

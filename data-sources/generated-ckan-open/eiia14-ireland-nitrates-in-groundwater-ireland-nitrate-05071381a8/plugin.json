@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/EIIA14/JSON-stat/1.0/en"
+  },
+  "description": "Ireland nitrates in groundwater",
+  "format": "declarative",
+  "id": "ckan-open.ireland.05071381a8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "EIIA14 - Ireland nitrates in groundwater",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "eiia14-ireland-nitrates-in-groundwater",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/EIIA14/JSON-stat/2.0/en",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T01:02:39.820765",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "574f675f-3d6a-4030-bc75-dac9951ac2d6",
+    "resourceName": "Ireland nitrates in groundwater",
+    "resourceUrl": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/EIIA14/JSON-stat/1.0/en",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

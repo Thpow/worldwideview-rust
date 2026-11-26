@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Aflows_river_reaches&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "The FLOWS method is used to determine environmental water requirements for rivers and streams in Victoria. It was developed by SKM, the Cooperative Research Centre for Freshwater Ecology, Freshwater Ecology (NRE) and Lloyd Environmental Consultants (2002) and is used primarily for Stream Flow Management Plans and some Bulk Entitlements. It is designed to assess the water requirements for the instream environment and overbank flows for floodplain wetting, it is not applicable to watering regimes for large wetlands or for estuaries.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.f2b8232555",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "FLOWS Assessed River Reaches \u2014 FLOWS RIVER Reaches WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "flows-assessed-river-reaches",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:26:45.309635",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "af0c3d0e-84dd-4d11-b038-ab7b01dd2314",
+    "resourceName": "FLOWS_RIVER_REACHES WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

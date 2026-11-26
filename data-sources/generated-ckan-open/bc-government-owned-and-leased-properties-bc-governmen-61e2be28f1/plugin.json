@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalogue.data.gov.bc.ca/api/3/action/datastore_search?resource_id=0622fa63-28ee-4cb7-9f8b-1c3c4f85ab5a&limit=5000"
+  },
+  "description": "On behalf of the Province of BC and as legislated by the Public Agency Accommodation Act, Real Property Division owns and leases approximately 1,000 buildings and 210 lands in 140 communities across BC. This list of properties (buildings and lands) includes properties outside of BC but does not include parking stalls and properties directly procured by individual ministries. These properties are owned or leased predominantly for occupancy by ministries to deliver a program to citizens or a headquarters administrative function. This listing is alphabetical by town and including address, area (m2/ha), tenure (owned/leased), latitude and longitude. Whenever available, the data set includes energy and water consumption statistics. This is sorted by electricity (kWh), natural gas (GJ), and wate",
+  "format": "declarative",
+  "id": "ckan-open.britishcolumbia.61e2be28f1",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "BC Government Owned and Leased Properties \u2014 BC Government Owned and Leased Buildings",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bc-government-owned-and-leased-properties",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/fa25ff2c-be2f-41a5-97d9-6d34afa74754/resource/0622fa63-28ee-4cb7-9f8b-1c3c4f85ab5a/download/pmr5975-2026-owned-and-leased-properties-extract-databc.csv",
+    "license": "Open Government Licence - British Columbia",
+    "modified": "2026-10-21T17:42:26.314923",
+    "packageVersion": 1,
+    "portal": "british-columbia",
+    "resourceId": "0622fa63-28ee-4cb7-9f8b-1c3c4f85ab5a",
+    "resourceName": "BC Government Owned and Leased Buildings",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/fa25ff2c-be2f-41a5-97d9-6d34afa74754/resource/0622fa63-28ee-4cb7-9f8b-1c3c4f85ab5a/download/pmr5975-2026-owned-and-leased-properties-extract-databc.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

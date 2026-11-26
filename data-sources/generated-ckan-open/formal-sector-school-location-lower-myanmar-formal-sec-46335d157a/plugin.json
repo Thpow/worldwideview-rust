@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geonode.themimu.info/geoserver/geonode/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application%2Fjson&typeName=geonode:formal_sector_school_location_lowermyanmar_2019"
+  },
+  "description": "Formal Sector Schools for Basic Education in Myanmar. Location data was verified in May 2019 by the Ministry of Education (MoE) and compiled by MIMU. Some school locations have yet to be confirmed and some may not be included in this dataset. Original dataset title: Formal Sector School Location Lower Myanmar (2019)",
+  "format": "declarative",
+  "id": "ckan-open.hdx.46335d157a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Formal Sector School Location Lower Myanmar \u2014 Formal Sector School Location Lower Myanmar",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "mimu-geonode-formal-sector-school-location-lower-myanmar",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geonode.themimu.info/geoserver/geonode/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application%2Fjson&typeName=geonode:formal_sector_school_location_lowermyanmar_2019",
+    "license": "Other",
+    "modified": "2019-12-16T04:54:00",
+    "packageVersion": 1,
+    "portal": "hdx",
+    "resourceId": "5d59c741-c732-4df7-a2b8-485a47eca325",
+    "resourceName": "Formal Sector School Location Lower Myanmar geojson",
+    "resourceUrl": "https://geonode.themimu.info/geoserver/geonode/ows?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application%2Fjson&typeName=geonode:formal_sector_school_location_lowermyanmar_2019",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

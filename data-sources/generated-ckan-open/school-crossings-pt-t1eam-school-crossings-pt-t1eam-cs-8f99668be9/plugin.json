@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=30d48221-846d-54ae-9cc1-37dd203ecbc9&limit=5000"
+  },
+  "description": " The locations and address details of school crossings in the City of Casey. Additional information will include times when crossings are supervised, speed zones of the relevant roads, the names of the relevant schools, extracted from the City of Casey's Asset Management System (OneCouncil) and GIS databases. ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.8f99668be9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "School Crossings Pt T1EAM \u2014 School Crossings Pt T1EAM CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "school-crossings-pt-t1eam",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/school_crossings_pt_t1eam",
+    "license": "other-open",
+    "modified": "2025-12-10T04:37:36.745802",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "30d48221-846d-54ae-9cc1-37dd203ecbc9",
+    "resourceName": "School Crossings Pt T1EAM CSV",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/school_crossings_pt_t1eam/exports/csv?delimiter=%2C",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

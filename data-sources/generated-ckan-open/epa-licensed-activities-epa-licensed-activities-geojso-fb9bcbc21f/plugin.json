@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sa.gov.au/data/dataset/8fdb86ff-d3d1-4f9e-85a5-bed4080d5ee1/resource/26e076f3-c37f-4089-8f28-3f7c9afd997e/download/topo_epa_activities_wgs84.geojson"
+  },
+  "description": "The Environment Protection Authority (EPA) Licensed Activities dataset contains the approximate point locations of facilities licensed by the EPA, and activity codes as per Schedule 1 of the Environment Protection Act 1993. This data includes information from the EPA public register index, but might not include the latest information available. See https://www.epa.sa.gov.au/public_register for a downloadable csv of latest data available. This data should only be used as a guide, please contact the EPA to verify the information. ",
+  "format": "declarative",
+  "id": "ckan-open.southaustralia.fb9bcbc21f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "EPA Licensed Activities \u2014 EPA Licensed Activities (GeoJSON)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "https-www-waterconnect-sa-gov-au-content-downloads-dewnr-topo-epa-activities-sag-shp-zip",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.sa.gov.au/data/dataset/8fdb86ff-d3d1-4f9e-85a5-bed4080d5ee1/resource/26e076f3-c37f-4089-8f28-3f7c9afd997e/download/topo_epa_activities_wgs84.geojson",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-09-28T00:01:04.498972",
+    "packageVersion": 1,
+    "portal": "south-australia",
+    "resourceId": "26e076f3-c37f-4089-8f28-3f7c9afd997e",
+    "resourceName": "EPA Licensed Activities (GeoJSON)",
+    "resourceUrl": "https://data.sa.gov.au/data/dataset/8fdb86ff-d3d1-4f9e-85a5-bed4080d5ee1/resource/26e076f3-c37f-4089-8f28-3f7c9afd997e/download/topo_epa_activities_wgs84.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

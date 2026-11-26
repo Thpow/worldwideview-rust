@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=003be902-ca19-5304-ae8b-8a4269ba777c&limit=5000"
+  },
+  "description": " This dataset has been replaced by \"Bike_Rack_Rails_Pt_T1EAM \" on 26/11/2025 and will be removed on 19/12/2025. The locations of public bike rail and rack locations in the City of Casey , extracted from the City of Casey's Asset Management System and GIS databases. ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.576e717288",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Public Bike Rail and Rack Locations \u2014 Public Bike Rail and Rack Locations CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "public-bike-rail-and-rack-locations",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/bike-rails-and-bike-racks",
+    "license": "other-open",
+    "modified": "2024-11-18T09:35:58.874737",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "003be902-ca19-5304-ae8b-8a4269ba777c",
+    "resourceName": "Public Bike Rail and Rack Locations CSV",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/bike-rails-and-bike-racks/exports/csv?delimiter=%2C",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

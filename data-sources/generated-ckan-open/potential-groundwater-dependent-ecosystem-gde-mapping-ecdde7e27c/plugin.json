@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Agde_terr_ppcma&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Potential Groundwater Dependent Ecosystems (GDE) are ecosystems identified within the landscape as likely to be at least partly dependent on groundwater. State-wide screening analysis was performed to identify locations of potential terrestrial GDEs, including wetland areas. The GDE mapping was developed utilising satellite remote sensing data, geological data and groundwater monitoring data in a GIS overlay model. Validation of the model through field assessment has not been performed. The method has been applied for all of Victoria and is the first step in identifying potential groundwater dependent ecosystems that may be threatened by activities such as drainage and groundwater pumping. The dataset specifically covers the Port Phillip and Westernport Catchment Management Authority (CMA)",
+  "format": "declarative",
+  "id": "ckan-open.victoria.ecdde7e27c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Potential Groundwater Dependent Ecosystem (GDE) Mapping for the Port Phillip and Westernport",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "potential-groundwater-dependent-ecosystem-gde-mapping-for-the-port-phillip-and-westernport-cma",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:06:09.970389",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "fd457792-1576-47ce-97fa-429314d0eae7",
+    "resourceName": "GDE_TERR_PPCMA WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

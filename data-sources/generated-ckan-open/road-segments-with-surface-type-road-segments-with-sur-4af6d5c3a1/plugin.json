@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/road-segments-with-surface-type/exports/geojson"
+  },
+  "description": "Polygons representing different types of surface information, i.e. - Carriageway, footpath, kerb, channel, median, nature strip and tramway. Polygons representing different types of surface information, i.e. - Carriageway, footpath, kerb, channel, median, nature strip and tramway. Field descriptions: assetno - unique council reference integer. material \u2013 description of polygon surface material. instaldate - installation date of surface. condition \u2013 visual condition of asset rated 1 to 5(1 failed and 5 good condition) area_sqm \u2013 Square meter area value of polygon. length \u2013 running length of asset in metres width \u2013 average width of asset in metres type \u2013 road surface type i.e. carriageway, footpath, median etc the_geom - A Well Known Text (WKT v1.1) representation of the geometry",
+  "format": "declarative",
+  "id": "ckan-open.victoria.4af6d5c3a1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Road segments, with surface type \u2014 Road segments, with surface type Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "road-segments-with-surface-type",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/road-segments-with-surface-type",
+    "license": "other-open",
+    "modified": "2026-09-03T20:18:06.737952",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "40d30dd3-dbef-54be-abab-28e6e5b72781",
+    "resourceName": "Road segments, with surface type GEOJSON",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/road-segments-with-surface-type/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

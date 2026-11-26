@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/street-names/exports/geojson"
+  },
+  "description": "This dataset shows all of the streets and laneways within the City of Melbourne. This dataset is used in order for people to create their own map of the city and can be used to label the streets with their names down the centre of the road as is the standard for labelling streets on maps.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.bed541f458",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Street names \u2014 Street names Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "street-names",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/street-names",
+    "license": "other-open",
+    "modified": "2024-02-07T21:54:32.173696",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "6fb84ac3-2536-4008-9571-cfc7ffd7715a",
+    "resourceName": "Street names GEOJSON",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/street-names/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

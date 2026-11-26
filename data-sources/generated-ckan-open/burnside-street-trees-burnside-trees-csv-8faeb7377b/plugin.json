@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sa.gov.au/data/api/3/action/datastore_search?resource_id=4b538707-18f4-411c-981a-6a1c8e9cded4&limit=5000"
+  },
+  "description": "The details and locations of the 38,000 street trees in the City of Burnside council.",
+  "format": "declarative",
+  "id": "ckan-open.southaustralia.8faeb7377b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Burnside Street Trees \u2014 Burnside Trees - CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "burnside-street-trees",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.sa.gov.au/data/dataset/b7e1c8f6-169c-41bd-b5d7-140395a41c38/resource/4b538707-18f4-411c-981a-6a1c8e9cded4/download/burnsidetrees2019.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2019-09-02T06:54:24.680751",
+    "packageVersion": 1,
+    "portal": "south-australia",
+    "resourceId": "4b538707-18f4-411c-981a-6a1c8e9cded4",
+    "resourceName": "Burnside Trees - CSV",
+    "resourceUrl": "https://data.sa.gov.au/data/dataset/b7e1c8f6-169c-41bd-b5d7-140395a41c38/resource/4b538707-18f4-411c-981a-6a1c8e9cded4/download/burnsidetrees2019.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

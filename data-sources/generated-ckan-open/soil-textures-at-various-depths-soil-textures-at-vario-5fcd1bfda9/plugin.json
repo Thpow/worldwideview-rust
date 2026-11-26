@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/soil-textures-at-various-depths/exports/geojson"
+  },
+  "description": "These are points in the city where soils have been sampled at different depths and a soil texture has been assigned. Location represents the park and sample number. 0_400 refers to the depth from surface (0) to 400 mm. 400_700 refers to depth from 400 mm to 700 mm. 700_1000 refers to depth from 700 mm to 1000 mm",
+  "format": "declarative",
+  "id": "ckan-open.victoria.5fcd1bfda9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Soil textures at various depths \u2014 Soil textures at various depths Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "soil-textures-at-various-depths",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/soil-textures-at-various-depths",
+    "license": "other-open",
+    "modified": "2026-09-03T20:22:16.294381",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "ca7b3e09-2c7b-5fda-a0a0-2c65b4d0c0d2",
+    "resourceName": "Soil textures at various depths GEOJSON",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/soil-textures-at-various-depths/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

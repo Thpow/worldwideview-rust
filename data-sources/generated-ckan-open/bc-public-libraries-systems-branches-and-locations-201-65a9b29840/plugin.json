@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalogue.data.gov.bc.ca/api/3/action/datastore_search?resource_id=ed17f111-fb39-46b3-89aa-5375592fbb01&limit=5000"
+  },
+  "description": "This dataset includes contact and location data for all library service points in BC. It also includes some primary data on library use and services from the most current year that data is available. The dataset is geolocational, and is available in XLSX, CSV, and KML formats. ",
+  "format": "declarative",
+  "id": "ckan-open.britishcolumbia.65a9b29840",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "BC Public Libraries Systems - Branches and Locations \u2014 2018 BC Public Library Systems",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bc-public-libraries-systems-branches-and-locations",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/3d2318d4-8f5d-4208-88f5-995420d7c58f/resource/ed17f111-fb39-46b3-89aa-5375592fbb01/download/2018-bc-public-library-systems-locations-and-branch-data-xlsx-v19.xlsx",
+    "license": "Open Government Licence - British Columbia",
+    "modified": "2021-10-19T18:15:36.829000",
+    "packageVersion": 1,
+    "portal": "british-columbia",
+    "resourceId": "ed17f111-fb39-46b3-89aa-5375592fbb01",
+    "resourceName": "2018 BC Public Library Systems - Locations and Branch Data (XLS) - v19",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/3d2318d4-8f5d-4208-88f5-995420d7c58f/resource/ed17f111-fb39-46b3-89aa-5375592fbb01/download/2018-bc-public-library-systems-locations-and-branch-data-xlsx-v19.xlsx",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

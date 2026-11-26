@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nsw.gov.au/data/dataset/bbdd2cbb-3052-47a5-85f5-99393d3c2618/resource/2b27e123-0564-479f-bf60-0e62af3d40bf/download/council-netvox-realtime.csv"
+  },
+  "description": "Lake Macquarie City Council through its Smart Cities program of works collects environmental monitoring data using sensors on Council\u2019s Community IoT Network. Data collected includes temperature, humidity, air quality (PM10, PM2.5, PM1, Carbon monoxide, Ozone, Nitrogen Dioxide), wind speed, wind direction, precipitation and solar radiation. This realtime dataset comes from Netvox R712 sensors that measure temperature and humidity. Data from these sensors is being collected via Council's Community IoT Network - The Things Network. ",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "timestamp": "Time"
+  },
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.61c64e299e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Council Netvox (Realtime)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "council-netvox-realtime",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.nsw.gov.au/data/dataset/bbdd2cbb-3052-47a5-85f5-99393d3c2618/resource/2b27e123-0564-479f-bf60-0e62af3d40bf/download/council-netvox-realtime.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2021-05-07T01:29:34.009122",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "2b27e123-0564-479f-bf60-0e62af3d40bf",
+    "resourceName": "Council Netvox (Realtime)",
+    "resourceUrl": "https://data.nsw.gov.au/data/dataset/bbdd2cbb-3052-47a5-85f5-99393d3c2618/resource/2b27e123-0564-479f-bf60-0e62af3d40bf/download/council-netvox-realtime.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

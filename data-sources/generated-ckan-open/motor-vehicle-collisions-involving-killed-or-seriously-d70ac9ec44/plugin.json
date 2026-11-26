@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=9c9a9b60-95c1-4541-ad44-15c4a643aff9&limit=5000"
+  },
+  "description": "The City of Toronto\u2019s Transportation Services Division receives collision data from the Toronto Police Service (TPS) for motor vehicle collisions that occur in the City of Toronto\u2019s right-of-way and involve a serious injury or fatality. This dataset includes collision data for all people involved in motor vehicle collisions where at least one person was killed or seriously injured (KSI), since 2006. Each record (row) in the table corresponds to one involved person. The collision data provided include several fields that describe the collision event and actions of people involved. Each data field is either relevant to the collision event and is consistent across all people involved in the collision, or is specific to the person involved. Data fields are described in detail in the data dicti",
+  "format": "declarative",
+  "id": "ckan-open.toronto.d70ac9ec44",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Motor Vehicle Collisions Involving Killed or Seriously Injured Persons \u2014 Motor Vehicle (toronto)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "motor-vehicle-collisions-involving-killed-or-seriously-injured-persons",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/9c9a9b60-95c1-4541-ad44-15c4a643aff9",
+    "license": "open-government-licence-toronto",
+    "modified": "2026-03-05T14:07:21.600561",
+    "packageVersion": 1,
+    "portal": "toronto",
+    "resourceId": "9c9a9b60-95c1-4541-ad44-15c4a643aff9",
+    "resourceName": "Motor Vehicle Collisions with KSI Data",
+    "resourceUrl": "https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/9c9a9b60-95c1-4541-ad44-15c4a643aff9",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

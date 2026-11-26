@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "http://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=EPA%3ANOISE_Rd3_Airport_Night&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This is a polygon dataset of the strategic noise mapping of airports, in the form of noise contours for the Lnight (night) period for Dublin and Cork agglomerations airports. The dB value represents the average decibel value during the Lnight time. Any direct comparison of the Round 3 versus Round 2 results should be carefully considered, as changes to the model input datasets used between these rounds may be significant. This may especially apply to the terrain model used, while there may be improved building height data, & improved traffic flow data with fewer assumed flows. There may also be some revisions to the actual road network modelled in Round 3. The noise maps are the product of assimilating a collection of digital datasets, and over the last 10 years there has been significant ",
+  "format": "declarative",
+  "id": "ckan-open.ireland.59c9cadb7f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Noise Round 3 Airport (Lnight) \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "noise-round-3-airport-lnight",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://rod.eionet.europa.eu/obligations/369",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T11:55:28.449483",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "cbbc2f74-2a72-4da2-9455-b0947962237b",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "http://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA:NOISE_Rd3_Airport_Night&maxFeatures=50&outputFormat=application%2Fjson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

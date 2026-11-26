@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Agqruz_point&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "A CYG area is an area or precinct where EPA knows groundwater has been contaminated by: \u2022 an activity \u2022 waste \u2022 pollution \u2022 contaminated land. CYG areas are where contaminant levels threaten one or more environmental values. The groundwater in a CYG area may not be suitable for some uses. It may be harmful to human health and the environment. It's important for anyone who wants to use groundwater in CYG areas to test it to make sure it's safe to use. Each CYG area has a status to help you understand how much groundwater investigation and clean-up has been done. EPA assigns a CYG area one of 3 statuses: 1. Post remediation \u2013 clean-up of groundwater has been done, but some groundwater contamination remains. All former groundwater quality restricted use zones (GQRUZs) have this status. 2. Und",
+  "format": "declarative",
+  "id": "ckan-open.victoria.ef690e13d0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "EPA Victoria Check Your Groundwater (CYG) area - Location Points \u2014 GQRUZ POINT WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "epa-victoria-check-your-groundwater-cyg-area-location-points",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:51:33.966714",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "e6d159de-c65a-45d8-8b38-dcbdb6ed7dbc",
+    "resourceName": "GQRUZ_POINT WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

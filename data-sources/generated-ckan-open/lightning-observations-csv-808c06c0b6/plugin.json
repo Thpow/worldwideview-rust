@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=fc974669-e595-51cf-bf41-6e399c2a23fa&limit=5000"
+  },
+  "description": "This dataset describes observations made of lightning by sensors distributed in Ballarat. The information was collected in real time by the sensors. The intended use of the information is to inform the public of the historical measured observations of lightning in Ballarat. The dataset is typically updated every 15 minutes. Observations are made as per the ATMOS41 manual: The lightning sensor acts much like an AM radio. During a thunderstorm, the crack of the lightning disrupts the AM signal. The integrated circuit inside the sensor listens for this disturbance and registers the time of and distance (intensity of signal) to the strike. The sensor outputs the total number of strikes and average distance to these strikes in the measurement period. The City of Ballarat is not an official sour",
+  "format": "declarative",
+  "id": "ckan-open.victoria.808c06c0b6",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Lightning Observations \u2014 CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "lightning-observations",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/lightning-observations",
+    "license": "other-open",
+    "modified": "2025-04-01T04:43:21.532675",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "fc974669-e595-51cf-bf41-6e399c2a23fa",
+    "resourceName": "CSV",
+    "resourceUrl": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/lightning-observations/exports/csv?delimiter=%2C",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

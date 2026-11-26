@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Akey_biodiversity_areas&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Key Biodiversity Areas dataset shows Victorian places of global significance for the conservation of birds and other wildlife which must meet strict, international scientific criteria. This dataset has been updated as of March 2022 to ensure all boundaries are clean of overlaps and slivers and all Key Biodiversity Areas are displayed as single features rather than multi-part polygons. There are 334 KBAs in this dataset. Visit https://www.birdlife.org.au/projects/KBA for more info.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.da5f6c9db7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Key Biodiversity Areas \u2014 KEY Biodiversity AREAS WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "key-biodiversity-areas",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:08:08.591121",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "c88c7b16-c4e6-4a01-a168-e9f257785a3d",
+    "resourceName": "KEY_BIODIVERSITY_AREAS WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

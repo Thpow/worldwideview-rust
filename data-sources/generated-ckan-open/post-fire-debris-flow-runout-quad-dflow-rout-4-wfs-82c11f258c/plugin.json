@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Adflow_rout_1&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This dataset represents modelled runout paths for post-fire debris flows generated using the HydroFire model, specifically simulating scenarios involving quadruple convergence. In these cases, a single debris flow\u2014linked to a specific headwater catchment via a unique pour point\u2014is modelled as if it were to converge with three additional flows. The model does not assume the origins of the other three flows, instead providing a generalised prediction of how far a debris flow may travel when influenced by quadruple convergence. This approach enables the assessment of increased runout potential where topographic and hydrological conditions support the interaction of multiple flows. The HydroFire model has been calibrated and validated using hundreds of observed post-fire debris flows, particul",
+  "format": "declarative",
+  "id": "ckan-open.victoria.82c11f258c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Post Fire Debris Flow Runout (quad) \u2014 DFLOW ROUT 4 WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "post-fire-debris-flow-runout-quad",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:05:41.444866",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "7cd8cbcd-0772-4f8e-bfc2-3409f91d3efb",
+    "resourceName": "DFLOW_ROUT_4 WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

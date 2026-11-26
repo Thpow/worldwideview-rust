@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Arecweb_tracks&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "A derived dataset of extracted features from Vicmap TR_ROAD dataset that represents the DELWP-managed recreation track network mainly in State Forest. Recreation Tracks within State Forest dataset represents walking/cycling tracks and touring routes within State Forest. This dataset will assist staff in their management roles and facilitate promotion to the public. All tracks are actively promoted to the public and maintained by the Department of Energy, Environment and Climate Action. This dataset was initially created as part of the 2004 Recreation Facilities Database project and is now actively maintained through Vicmap Roads and extracted for use with apps and asset management tools.It is regularly updated to reflect changes to our recreational tracks (including walking, mountain bikin",
+  "format": "declarative",
+  "id": "ckan-open.victoria.816e2b48a4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Recreation Tracks \u2014 Recweb Tracks WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "recreation-tracks",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:35:39.879366",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "f3cbb2ee-036b-4f07-bd71-85f5aaa57676",
+    "resourceName": "RECWEB_TRACKS WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

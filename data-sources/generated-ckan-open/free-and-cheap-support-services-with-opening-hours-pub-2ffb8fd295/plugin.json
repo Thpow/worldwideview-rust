@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=c334ed08-c956-5d52-b750-a61cba893b84&limit=5000"
+  },
+  "description": "The City of Melbourne's Helping Out booklet provides a list of free and cheap support services available from more than 70 organisations. The list includes food, accommodation, health services, drug and alcohol services, and legal advice.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.2ffb8fd295",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Free and cheap support services, with opening hours, public transport and parking options",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "free-and-cheap-support-services-with-opening-hours-public-transport-and-parking-options-helping",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/free-and-cheap-support-services-with-opening-hours-public-transport-and-parking-",
+    "license": "other-open",
+    "modified": "2026-09-03T20:07:44.807099",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "c334ed08-c956-5d52-b750-a61cba893b84",
+    "resourceName": "Free and cheap support services, with opening hours, public transport and parking options (Helping Out) CSV",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/free-and-cheap-support-services-with-opening-hours-public-transport-and-parking-/exports/csv?delimiter=%2C",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

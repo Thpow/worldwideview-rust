@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.boston.gov/api/3/action/datastore_search?resource_id=8054dd65-9d22-4e57-a58a-f568fe0e1f4c&limit=5000"
+  },
+  "description": " In addition to new precincts, new proposed polling locations were based off of the precinct realignment in October 2021. New voting locations will be added throughout the City as a result of new precincts being created. Following the 2020 U.S. Census, the City\u2019s Election Department worked with community groups and the state legislature on the adopted precinct changes. These changes focus on equity in the voting populations of each precinct to reduce wait times and increase voter access. ",
+  "format": "declarative",
+  "id": "ckan-open.boston.5b67133852",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Polling Locations (2022) \u2014 CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "polling-locations-20221",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://boston.maps.arcgis.com/home/item.html?id=50dd6a60908146959be67b7c89b424b9",
+    "license": "Open Data Commons Public Domain Dedication and License (PDDL)",
+    "modified": "2024-12-06T19:10:56.527590",
+    "packageVersion": 1,
+    "portal": "boston",
+    "resourceId": "8054dd65-9d22-4e57-a58a-f568fe0e1f4c",
+    "resourceName": "CSV",
+    "resourceUrl": "https://data.boston.gov/dataset/7dda3b4c-92ef-4f8c-bd33-65d3b4716890/resource/8054dd65-9d22-4e57-a58a-f568fe0e1f4c/download/polling_locations__2022_.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

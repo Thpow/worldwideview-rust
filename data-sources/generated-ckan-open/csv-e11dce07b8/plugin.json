@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=b7bfe395-a977-452a-8429-e258b71c5b10&limit=5000"
+  },
+  "description": "\u05d0\u05d9\u05ea\u05d5\u05e8\u05d9 \u05e2\u05e6\u05d9\u05dd \u05d1\u05d1\u05d0\u05e8 \u05e9\u05d1\u05e2",
+  "format": "declarative",
+  "id": "ckan-open.israel.e11dce07b8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "\u05e2\u05e6\u05d9\u05dd \u2014 CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "trees-br7",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.il/dataset/5944b454-751c-4604-94d6-e676d7d34612/resource/b7bfe395-a977-452a-8429-e258b71c5b10/download/trees.csv",
+    "license": "Other (Open)",
+    "modified": "2026-11-22T01:04:31.191048",
+    "packageVersion": 1,
+    "portal": "israel",
+    "resourceId": "b7bfe395-a977-452a-8429-e258b71c5b10",
+    "resourceName": "CSV",
+    "resourceUrl": "https://data.gov.il/dataset/5944b454-751c-4604-94d6-e676d7d34612/resource/b7bfe395-a977-452a-8429-e258b71c5b10/download/trees.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

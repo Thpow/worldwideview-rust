@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=d1a0ee42-1e50-54a8-9cfd-4766687d3cf1&limit=5000"
+  },
+  "description": "This dataset contains all the non parking sign panels, such as Stop signs, wayfinding, speed restrictions within the City of Melbourne. A sign panel is the part of the sign that display the information. This dataset also contains information regarding disabled access, as referenced in the data by the use of DDA acronym.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.1434115564",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Sign Panels (Non Parking) \u2014 Sign Panels (Non Parking) CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "sign-panels-non-parking",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/sign-panels-non-parking",
+    "license": "other-open",
+    "modified": "2026-09-03T20:11:29.734072",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "d1a0ee42-1e50-54a8-9cfd-4766687d3cf1",
+    "resourceName": "Sign Panels (Non Parking) CSV",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/sign-panels-non-parking/exports/csv?delimiter=%2C",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

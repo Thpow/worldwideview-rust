@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=8ab07053-5fe8-56d6-bdb8-6750c56afd65&limit=5000"
+  },
+  "description": " This dataset has been replaced by \" School Crossings Pt T1EAM \" on 8/12/2025 and will be removed on 19/12/2025. The locations and address details of school crossings in the City of Casey. Additional information will include times when crossings are supervised, speed zones of the relevant roads, the names of the relevant schools, extracted from the City of Casey's Asset Management System and GIS databases. ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.5f9267613a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "School Crossing Locations in City of Casey \u2014 School Crossing Locations in City of Casey CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "school-crossing-locations-in-city-of-casey",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/school-crossings",
+    "license": "other-open",
+    "modified": "2024-11-18T09:35:19.815617",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "8ab07053-5fe8-56d6-bdb8-6750c56afd65",
+    "resourceName": "School Crossing Locations in City of Casey CSV",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/school-crossings/exports/csv?delimiter=%2C",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

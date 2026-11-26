@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.opendevelopmentmekong.net/api/3/action/datastore_search?resource_id=6b7ed9a8-ec0a-48a4-900f-c90737b1c359&limit=5000"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.mekong.b24b71b5f7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Reserved hospitals for COVID-19 in capital city and provinces in Cambodia (mekong)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "reserved-hospitals-for-covid-19-by-capital-provinces-in-cambodia",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.opendevelopmentmekong.net/en/dataset/485f6459-b23c-4190-9d53-6c8720ee6661/resource/6b7ed9a8-ec0a-48a4-900f-c90737b1c359/download/location-of-hospitals-for-covid-19-khmer.csv",
+    "license": "Creative Commons Attribution Share-Alike",
+    "modified": "2020-04-09T06:44:19.930023",
+    "packageVersion": 1,
+    "portal": "mekong",
+    "resourceId": "6b7ed9a8-ec0a-48a4-900f-c90737b1c359",
+    "resourceName": "",
+    "resourceUrl": "https://data.opendevelopmentmekong.net/en/dataset/485f6459-b23c-4190-9d53-6c8720ee6661/resource/6b7ed9a8-ec0a-48a4-900f-c90737b1c359/download/location-of-hospitals-for-covid-19-khmer.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

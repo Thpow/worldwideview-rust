@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://apps.epa.vic.gov.au/datavic/Data_Vic/SEPP/WaterSEPP.geojson"
+  },
+  "description": "The State Environment Protection Policy (Waters) released in 2018 identifies the beneficial uses and environmental quality objectives that apply to different areas of Victoria. These areas are called segments. This data includes the spatial boundaries of these segments and can assist users of the policy identify which values apply in particular areas.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.ffa3f58aff",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "State Environment Protection Policy (Waters) segments \u2014 SEPP (victoria)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "state-environment-protection-policy-waters-segments",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://apps.epa.vic.gov.au/datavic/Data_Vic/SEPP/WaterSEPP.geojson",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2019-02-15T12:50:31.823211",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "59a471f2-229c-4892-8bb4-2b44ffbdd3bb",
+    "resourceName": "SEPP",
+    "resourceUrl": "https://apps.epa.vic.gov.au/datavic/Data_Vic/SEPP/WaterSEPP.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

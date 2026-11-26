@@ -1,4 +1,4 @@
-# Vicmap Vegetation - Tree Urban Point — TREE URBAN WFS
+# Vicmap Vegetation - Tree Urban Point — TREE URBAN WFS (australia)
 
 WorldWideView data-source package generated from a CKAN open-data resource.
 

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Agov_road_polygon&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Part of the Vicmap Crown Land Tenure (Basic) dataset series. This dataset plays a key role in the management of Victoria's Crown land. It is was created (June 2003 - Feb 2004) from migrating LCMP layers into the Vicmap structure. At this stage it does not cover Metropolitan Melbourne. The layer provides information about Crown Roads. The dataset is continually maintained, obtaining maintenance from authoritative sources within State Government. GOV_ROAD_POLYGON_DC is a polygon layer depicting Government Roads including roads as laid out on Parish Plans & proclaimed as Road in Government Gazettes.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.7e47476f04",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Vicmap Crown Land Tenure - Government Road Polygon with Decoded Road Attributes \u2014 V GOV ROAD",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "vicmap-crown-land-tenure-government-road-polygon-with-decoded-road-attributes",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:44:55.570556",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "92c081b7-b0bd-4ffc-b3e4-eeab8a5e7892",
+    "resourceName": "V_GOV_ROAD_POLYGON_DC WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

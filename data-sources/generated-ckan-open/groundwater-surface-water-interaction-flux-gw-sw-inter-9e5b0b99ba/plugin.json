@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Agw_sw_interaction_flux&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "Surface-groundwater interactions were mapped as part of the Murray-Darling Basin (MDB) Sustainable Yields Project. This mapping represents a snapshot in time of fluxes to or from major rivers across the Murray-Darling Basin. The regions where connectivity mapping was conducted were: Loddon-Avoca, Campaspe, Goulburn-Broken, Ovens, Murray, Murrumbidgee, Lachlan, Macquarie-Castlereagh, Namoi, Gwydir, Border Rivers, Condamine-Balonne and Barwon-Darling. This dataset includes the qualitative mapped results of the rivers within Victoria and indicates where river reaches are gaining/losing/seasonally varying in nature. An overview report that describes the method used to undertake the surface-groundwater interaction mapping can be found at http://www.clw.csiro.au/publications/waterforahealthycoun",
+  "format": "declarative",
+  "id": "ckan-open.victoria.9e5b0b99ba",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Groundwater-Surface Water Interaction Flux \u2014 GW SW Interaction FLUX WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "groundwater-surface-water-interaction-flux",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:35:29.243768",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "4f1914b0-1148-4f8e-9247-a16612ed0f00",
+    "resourceName": "GW_SW_INTERACTION_FLUX WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.humdata.org/dataset/87b5f205-e115-4664-8646-592ec921528b/resource/823fe9c2-7c11-4eab-9c5c-c9d3b84ff748/download/honduras-school-geolocation-connectivity-data.csv"
+  },
+  "description": "Location, name, education level, and connectivity status for 15,492 schools in Honduras, collected and validated by Giga. [Giga](https://giga.global/) is an ITU\u2013UNICEF joint initiative to connect every school to the internet and every young person to information, opportunity and choice. Data was sourced from Giga Maps, the largest open and live global map of schools and their connectivity status: [maps.giga.global](https://maps.giga.global)",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.hdx.a5b16d0a98",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Honduras \u2014 honduras-school-geolocation-connectivity-data.csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "honduras-school-geolocation-and-connectivity-status",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.humdata.org/dataset/87b5f205-e115-4664-8646-592ec921528b/resource/823fe9c2-7c11-4eab-9c5c-c9d3b84ff748/download/honduras-school-geolocation-connectivity-data.csv",
+    "license": "Creative Commons Attribution International (CC BY)",
+    "modified": "2026-08-06T10:19:15.364332",
+    "packageVersion": 1,
+    "portal": "hdx",
+    "resourceId": "823fe9c2-7c11-4eab-9c5c-c9d3b84ff748",
+    "resourceName": "honduras-school-geolocation-connectivity-data.csv",
+    "resourceUrl": "https://data.humdata.org/dataset/87b5f205-e115-4664-8646-592ec921528b/resource/823fe9c2-7c11-4eab-9c5c-c9d3b84ff748/download/honduras-school-geolocation-connectivity-data.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalogue.data.gov.bc.ca/api/3/action/datastore_search?resource_id=9a9f14e1-03ea-4a11-936a-6e77b15eeb39&limit=5000"
+  },
+  "description": "This dataset provides information which is currently displayed on the Child Care Programs Map. The intent of the Child Care Programs Map is to provide an online resource to assist families searching for ministry-funded licensed child care listed by city, address, licence type and services offered. New licensed child care facilities are added as they become operational. The dataset is updated daily. [Child Care Map Application](https://catalogue.data.gov.bc.ca/dataset/d9ea3a4c-08df-48af-9776-a34a34d46201)",
+  "format": "declarative",
+  "id": "ckan-open.britishcolumbia.1a8d971ce0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Child Care Map Data \u2014 childcare locations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "child-care-map-data",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/4cc207cc-ff03-44f8-8c5f-415af5224646/resource/9a9f14e1-03ea-4a11-936a-6e77b15eeb39/download/childcare_locations.csv",
+    "license": "Open Government Licence - British Columbia",
+    "modified": "2026-11-26T11:00:23.877596",
+    "packageVersion": 1,
+    "portal": "british-columbia",
+    "resourceId": "9a9f14e1-03ea-4a11-936a-6e77b15eeb39",
+    "resourceName": "childcare_locations",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/4cc207cc-ff03-44f8-8c5f-415af5224646/resource/9a9f14e1-03ea-4a11-936a-6e77b15eeb39/download/childcare_locations.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

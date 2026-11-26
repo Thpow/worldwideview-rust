@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Ahunt25_closed&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This dataset is a look up table that links the values in the different species code fields in the HUNT25_MTE_APP layer to the category of hunting that is permitted for each of the species at a particular location. Note : Hunters are personally responsible for acting in accordance with the Firearms Act 1996 (including informing themselves about any prohibited locations within the areas shown on this map) and other relevant laws; obtaining the required hunting licence; and for hunting only within season. More information can be obtained from the Game Management Authority's web site. Vicmap Basemap Services | State Government of Victoria | @DELWP",
+  "format": "declarative",
+  "id": "ckan-open.victoria.ea6a60272d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "LUT to relate species Code in HUNT25 MTE APP to permitted hunting category \u2014 Hunt25 MTE APP LUT",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "lut-to-relate-species-code-in-hunt25_mte_app-to-permitted-hunting-category",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:52:24.453542",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "ff8483af-c0cf-4d1d-8776-9293a4363ddf",
+    "resourceName": "HUNT25_MTE_APP_LUT WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

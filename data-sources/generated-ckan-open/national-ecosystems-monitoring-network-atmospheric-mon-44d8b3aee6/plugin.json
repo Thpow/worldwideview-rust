@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=EPA%3AMON_NEMN_AtmosphericSites&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Under the National Emission Reduction Commitments Directive member states are required to monitor (Article 9) air pollution pressures and impacts on sensitive ecosystems. Irelands response to these legislative requirements was the establishment of the National Ecosystems Monitoring Network (NEMN), over which the EPA has a coordination role on the oversight and implementation. This is a points dataset of locations of current atmospheric monitoring sites managed within the National Ecosystems Monitoring Network.",
+  "format": "declarative",
+  "id": "ckan-open.ireland.44d8b3aee6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "National Ecosystems Monitoring Network \u2013 Atmospheric Monitoring Sites \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "national-ecosystems-monitoring-network-atmospheric-monitoring-sites",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA:MON_NEMN_AtmosphericSites&maxFeatures=50&outputFormat=application%2Fjson",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T11:52:35.578524",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "cfc596e8-5fb6-41a4-ada4-7ad560c3ffab",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA:MON_NEMN_AtmosphericSites&maxFeatures=50&outputFormat=application%2Fjson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

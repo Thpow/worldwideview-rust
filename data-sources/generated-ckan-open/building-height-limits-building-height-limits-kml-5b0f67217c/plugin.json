@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "kml",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.dptiapps.com.au/dataportal/BuildingHeightLimits_kml.zip"
+  },
+  "description": "__IMPORTANT NOTE:__ This dataset is based on the _Development Act 1993_ zones and is now superseded by the Building Height datasets (found in [Planning and Design Code Variations][id]) under the _Planning, Development and Infrastructure Act 2016_. Building Height Limits shows the maximum building heights permitted under individual council Development Plans in areas with potential for medium to high density residential development. This includes the City of Adelaide, Urban Corridor Zones, Glenelg and Port Adelaide. [id]: https://data.sa.gov.au/data/dataset/planning-and-design-code-variations",
+  "format": "declarative",
+  "id": "ckan-open.southaustralia.5b0f67217c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-kml"
+  ],
+  "name": "Building Height Limits \u2014 Building Height Limits (kml)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "building-height-limits",
+    "formatKind": "kml",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.dptiapps.com.au/dataportal/BuildingHeightLimits_kml.zip",
+    "license": "Creative Commons Attribution",
+    "modified": "2023-07-15T01:50:17",
+    "packageVersion": 1,
+    "portal": "south-australia",
+    "resourceId": "29b6ab12-465c-4a7e-ad14-4ddd24e757fb",
+    "resourceName": "Building Height Limits (kml)",
+    "resourceUrl": "https://www.dptiapps.com.au/dataportal/BuildingHeightLimits_kml.zip",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

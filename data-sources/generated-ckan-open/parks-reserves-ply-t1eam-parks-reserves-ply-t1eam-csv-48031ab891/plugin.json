@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=acf840e5-a416-5f02-b5bc-03c87403adb4&limit=5000"
+  },
+  "description": " The locations and classifications of parks and reserves within City of Casey , extracted from the City of Casey's Asset Management System (OneCouncil) and GIS databases. ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.48031ab891",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Parks Reserves Ply T1EAM \u2014 Parks Reserves Ply T1EAM CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "parks-reserves-ply-t1eam",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/parks-reserves-ply-t1eam",
+    "license": "other-open",
+    "modified": "2025-12-10T04:41:20.102417",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "acf840e5-a416-5f02-b5bc-03c87403adb4",
+    "resourceName": "Parks Reserves Ply T1EAM CSV",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/parks-reserves-ply-t1eam/exports/csv?delimiter=%2C",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

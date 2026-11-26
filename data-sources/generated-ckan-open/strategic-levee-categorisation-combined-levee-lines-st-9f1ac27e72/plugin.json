@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Astrategicleveecategorisation_2025&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "The Strategic Levee Categorisation Project 2025 was commissioned to provide improved flood intelligence for managing levees located in Victoria, north of the Great Dividing Range. Specifically, the project aims to: - Identify and categorise levees based on the category definitions adopted for the project; - Identify those levees including temporary levees which require works ahead of an impending flood and the nature of those works; - Prepare additional content for Municipal Flood Emergency Plans in order to provide respondents with an improved understanding of flooding and possible actions in light of known levees. Project was completed November 2025, covering area of GBCMA, NCCMA, NECMA, and MCMA.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.9f1ac27e72",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Strategic Levee Categorisation Combined Levee Lines \u2014 Strategicleveecategorisation 2025 WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "strategic-levee-categorisation-combined-levee-lines",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:41:08.975323",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "b6b77c89-f5fd-470f-a7d3-56acab26623c",
+    "resourceName": "STRATEGICLEVEECATEGORISATION_2025 WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

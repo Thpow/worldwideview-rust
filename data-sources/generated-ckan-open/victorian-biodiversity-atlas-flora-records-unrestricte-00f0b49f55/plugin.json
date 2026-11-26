@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Avba_flora25&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "This layer contains a snapshot of flora taxa records from the Victorian Biodiversity Atlas (VBA) (including most threatened taxa). The main attributes in this layer are survey id, survey location, date, time, locational accuracy, taxa recorded, counts, observation type, survey type, collector, and reliability of the record. The VERS_DATE column identifies the currency of the data. Although this is a point layer, the actual accuracy of the site can range from +/- 1m to +/- 500m. The FFG field has been updated to reflect the 2021 FFG Act amendments, and the Victorian Advisory List (VICADV) is now obsolete. This layer excludes restricted taxa records. These records are contained in the related (but restricted) dataset VBA_FLORA_RESTRICTED. Public users wishing to view the general location of ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.00f0b49f55",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Victorian Biodiversity Atlas flora records (unrestricted) for sites with high spatial accuracy",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "victorian-biodiversity-atlas-flora-records-unrestricted-for-sites-with-high-spatial-accuracy",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:06:17.290338",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "095bebbe-7074-4994-a603-8a69f548ec55",
+    "resourceName": "VBA_FLORA25 WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

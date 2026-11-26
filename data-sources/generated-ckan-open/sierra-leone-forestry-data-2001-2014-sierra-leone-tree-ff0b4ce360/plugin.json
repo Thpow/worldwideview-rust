@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.africa/dataset/74f9f99d-8fc2-4f7a-85ea-445390c8f561/resource/2977c43a-5bea-4d8d-8ebd-95c845111b49/download/cartodb-query-2.csv"
+  },
+  "description": "Sierra Leone forest-related data sets and analyses",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "lat",
+    "longitude": "lon",
+    "timestamp": "date"
+  },
+  "format": "declarative",
+  "id": "ckan-open.openafrica.ff0b4ce360",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Sierra Leone Forestry Data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "sierra-leone-forestry-data",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://www.globalforestwatch.org/country/SLE",
+    "license": "Creative Commons Attribution",
+    "modified": "2016-03-17T11:49:08.854640",
+    "packageVersion": 1,
+    "portal": "openafrica",
+    "resourceId": "2977c43a-5bea-4d8d-8ebd-95c845111b49",
+    "resourceName": "2001-2014 - Sierra Leone Tree Cover and Tree Cover loss Data",
+    "resourceUrl": "https://open.africa/dataset/74f9f99d-8fc2-4f7a-85ea-445390c8f561/resource/2977c43a-5bea-4d8d-8ebd-95c845111b49/download/cartodb-query-2.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

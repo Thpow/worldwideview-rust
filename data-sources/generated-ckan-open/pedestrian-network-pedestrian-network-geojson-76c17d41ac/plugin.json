@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/pedestrian-network/exports/geojson"
+  },
+  "description": "This dataset contains a line network representing pedestrian walking routes throughout the City of Melbourne. It features links to additional land subdivisions and incorporates additional elements/attributes. The network has been created with the intent to assist interested stakeholder in multiple modelling tasks including catchment analysis and route analysis. The network emulates pedestrian behaviour, by allowing free movement in low traffic areas while penalising busy crossings with traffic lights. The network also connects to the City of Melbourne property layer through property centroids and connectors for all the different properties in the dataset. The download is a zip file containing compressed .json files. Please see the metadata attached for further information.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.76c17d41ac",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Pedestrian Network \u2014 Pedestrian Network Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "pedestrian-network",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/pedestrian-network",
+    "license": "other-open",
+    "modified": "2024-02-07T21:52:48.338438",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "179157c8-e0e0-4e27-9abb-8be2162f498d",
+    "resourceName": "Pedestrian Network GEOJSON",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/pedestrian-network/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

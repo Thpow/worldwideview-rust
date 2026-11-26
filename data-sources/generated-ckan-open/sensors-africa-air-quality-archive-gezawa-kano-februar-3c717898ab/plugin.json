@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://open.africa/dataset/c53b3ebb-4515-4163-b29f-e03819b01a31/resource/25ff1356-42bb-4ab4-8e0c-19a9dbe2e626/download/tmp72690dsd.csv"
+  },
+  "description": "This data set contains PM (particulate matter), temperature, and humidity readings taken with low-cost sensors. These sensors measure the concentration of PM in the air, including particles with diameters less than or equal to 1 micrometer (PM1), 2.5 micrometers (PM2.5), and particles with diameters less than or equal to 10 micrometers (PM10). The data set includes information on the sensor type, date, time, and location of the readings, as well as the sensor\u2019s specific measurement values for Temperature (C), Humidity (%), PM1, PM2.5, and PM10. The data set is ideal for researchers and individuals interested in studying air quality and low-cost sensors in PM measurement. The dataset is stored in CSV format and can be opened using editors like Microsoft Excel, Google Sheets, LibreOffice Cal",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "lat",
+    "longitude": "lon",
+    "timestamp": "timestamp"
+  },
+  "format": "declarative",
+  "id": "ckan-open.openafrica.3c717898ab",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "sensors.Africa Air Quality Archive Gezawa, Kano \u2014 February 2026 Sensor Data Archive",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "sensorsafrica-airquality-archive-gezawa-kano",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://open.africa/dataset/c53b3ebb-4515-4163-b29f-e03819b01a31/resource/25ff1356-42bb-4ab4-8e0c-19a9dbe2e626/download/tmp72690dsd.csv",
+    "license": "",
+    "modified": "2026-03-01T00:18:01.127776",
+    "packageVersion": 1,
+    "portal": "openafrica",
+    "resourceId": "25ff1356-42bb-4ab4-8e0c-19a9dbe2e626",
+    "resourceName": "February 2026 Sensor Data Archive",
+    "resourceUrl": "https://open.africa/dataset/c53b3ebb-4515-4163-b29f-e03819b01a31/resource/25ff1356-42bb-4ab4-8e0c-19a9dbe2e626/download/tmp72690dsd.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

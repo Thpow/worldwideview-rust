@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Abores&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Contains mineral, petroleum, coal & groundwater boreholes. Minerals boreholes (and, to a lesser extent, petroleum wells) are actively maintained in the dataset. The custodial role for groundwater and coal boreholes is in the private sector, and these parts of the dataset are not actively maintained. Mineral, petroleum and coal boreholes are updated on an irregular basis: Mineral borehole data are supplied by individual companies usually when their overlaying Exploration Licence expires; Coal borehole data have been updated from GHD Pty Ltd's (formerly GEO-ENG) data. Groundwater boreholes have not been updated since 1990 when the custodial role was given to Sinclair Knight Merz Pty Ltd (SKM) - refer to BORES100. The origin of data varies considerably. Prior to 1980 borehole data was recorde",
+  "format": "declarative",
+  "id": "ckan-open.victoria.6365a9bf7f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Boreholes (from Earth Resource's database) \u2014 BORES WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "boreholes-from-earth-resources-database",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:49:50.524085",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "50c9c0b5-7020-4277-aee1-5e531ce020bd",
+    "resourceName": "BORES WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

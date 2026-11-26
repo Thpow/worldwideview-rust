@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Afire_history&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This layer represents the spatial extent of fires recorded since 1903 primarily on public land. The layer includes bushfires and DELWP planned burn information. Since 2006 fire severity data has been included in the Fire History dataset. CFA data on fires occurring on private land has also been included since 2009. This data set was updated in August 2023 and includes season 22/23. No severity data for Gippsland for 18/19 and 19/20 is included in this current version. This dataset presents aggregated historic fire severity classification from 1998 onward for wildfires. It currently has all of the fire sev classification done from FIRE_SEV98 to FIRE_SEV09 as well as Grampians victoria valley complex 2013 and Grampians northern complex 2014 (additional years of severity mapping will be added",
+  "format": "declarative",
+  "id": "ckan-open.victoria.41bc75f7c1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Fire History Records of Fires across Victoria \u2014 FIRE History WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "fire-history-records-of-fires-across-victoria",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:52:21.581872",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "b7111d57-395b-480e-bec8-68b6ca757dce",
+    "resourceName": "FIRE_HISTORY WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

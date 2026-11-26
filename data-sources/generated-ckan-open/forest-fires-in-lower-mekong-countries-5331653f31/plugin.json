@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laos.opendevelopmentmekong.net/lo/dataset/7a2dd9e8-14a4-4527-9ba1-1c908cc9a3ca/resource/ffe2f869-8f45-4bf6-95c9-a196d5e86ed7/download/mekongforestfire.geojson"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.mekong.5331653f31",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Forest Fires in Lower Mekong Countries (mekong)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "viirs-fire-alerts-2016",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.laos.opendevelopmentmekong.net/lo/dataset/7a2dd9e8-14a4-4527-9ba1-1c908cc9a3ca/resource/ffe2f869-8f45-4bf6-95c9-a196d5e86ed7/download/mekongforestfire.geojson",
+    "license": "unspecified",
+    "modified": "2020-11-16T16:19:13.502110",
+    "packageVersion": 1,
+    "portal": "mekong",
+    "resourceId": "ffe2f869-8f45-4bf6-95c9-a196d5e86ed7",
+    "resourceName": "",
+    "resourceUrl": "https://data.laos.opendevelopmentmekong.net/lo/dataset/7a2dd9e8-14a4-4527-9ba1-1c908cc9a3ca/resource/ffe2f869-8f45-4bf6-95c9-a196d5e86ed7/download/mekongforestfire.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

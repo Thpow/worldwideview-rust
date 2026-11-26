@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "http://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=EPA%3AWFD_SalmonidWaters&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "This is a dataset of the protected rivers that are designated in the Salmonid Regulations (S.I. 293 / 1988). WFD River Network Routes designated as Designated Salmonid Waters under S.I. No. 293/1988 - European Communities (Quality of Salmonid Waters) Regulations 1988, 14th August 1988. The Council Directive 78/659/EEC of 18 July 1978 on the quality of fresh waters needing protection or improvement in order to support fish life and the Council Directive 92/42/EEC of the 21st May 1992 on the conservation of natural habitats and of wild fauna and flora was transposed into Irish law under the Fish Directive S.I. 293/1988 and Habitats Directive S.I. 477/2011. 1.http://eur-lex.europa.eu/smartapi/cgi/sga_doc?smartapi!celexapi!prod!CELEXnumdoc&numdoc=31978L0659&model=guichett 2.http://ec.europa.eu",
+  "format": "declarative",
+  "id": "ckan-open.ireland.fc415338bb",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Register of Protected Areas - Salmonid Water Regs Table \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "register-of-protected-areas-salmonid-water-regs-table",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gis.epa.ie/GetData/Download",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T11:50:56.989871",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "d3c1d6ca-cf3b-43cd-9bd2-50213b8f5bd3",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "http://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA:WFD_SalmonidWaters&maxFeatures=50&outputFormat=application%2Fjson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

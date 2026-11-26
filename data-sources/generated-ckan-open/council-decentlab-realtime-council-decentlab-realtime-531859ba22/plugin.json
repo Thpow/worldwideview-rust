@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nsw.gov.au/data/dataset/cfcb2e39-665d-4a83-902d-9fa55829ee6b/resource/e5882565-6812-4307-a18d-46bb5ff67cb8/download/council-decentlab-realtime.csv"
+  },
+  "description": "Lake Macquarie City Council through its Smart Cities program of works collects environmental monitoring data using sensors on Council\u2019s Community IoT Network. Data collected includes temperature, humidity, air quality (PM10, PM2.5, PM1, Carbon monoxide, Ozone, Nitrogen Dioxide), wind speed, wind direction, precipitation and solar radiation. This realtime dataset comes from Decentlab SHT35 sensors that measure temperature and humidity. Data from these sensors is being collected via Council's Community IoT Network - The Things Network.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "timestamp": "Time"
+  },
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.531859ba22",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Council Decentlab (Realtime)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "council-decentlab-realtime",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.nsw.gov.au/data/dataset/cfcb2e39-665d-4a83-902d-9fa55829ee6b/resource/e5882565-6812-4307-a18d-46bb5ff67cb8/download/council-decentlab-realtime.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2021-05-07T02:45:22.655182",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "e5882565-6812-4307-a18d-46bb5ff67cb8",
+    "resourceName": "Council Decentlab (Realtime)",
+    "resourceUrl": "https://data.nsw.gov.au/data/dataset/cfcb2e39-665d-4a83-902d-9fa55829ee6b/resource/e5882565-6812-4307-a18d-46bb5ff67cb8/download/council-decentlab-realtime.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

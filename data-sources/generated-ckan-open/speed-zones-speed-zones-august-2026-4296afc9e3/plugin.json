@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.transport.vic.gov.au/dataset/975b80b9-e530-46e2-80a5-54002765e81a/resource/5b8f56bf-eb5c-467c-aed6-e9b423b510c3/download/speed_zones_august_2026.geojson"
+  },
+  "description": "Speed Zones is a spatial dataset (polyline) of every road in Victoria. The data includes attributes such as the speed zone value for that road segment and the direction it applies to. **Considerations** The speed zone value is always the lowest value at any point in time throughout the 24 hour period. For example, if a shopping strip or school zone has 40km/hr applied for a portion of the time and the rest of the time is 60km/hr, then 40/km/hr is applied to that road segment. See the \u2018Speed Signs\u2019 dataset for more information. **Data Quality** Whilst every effort has been made to ensure this information is up\\-to\\-date, there may be instances where signs are not yet recorded in this system. **Disclaimer** No claim is made as to the accuracy or currency of the content on this site at any ti",
+  "format": "declarative",
+  "id": "ckan-open.victoria.4296afc9e3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Speed Zones \u2014 Speed Zones August 2026",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "speed-zones",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.transport.vic.gov.au/dataset/975b80b9-e530-46e2-80a5-54002765e81a/resource/5b8f56bf-eb5c-467c-aed6-e9b423b510c3/download/speed_zones_august_2026.geojson",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-09-11T06:54:26.276609",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "5b8f56bf-eb5c-467c-aed6-e9b423b510c3",
+    "resourceName": "Speed Zones August 2026",
+    "resourceUrl": "https://opendata.transport.vic.gov.au/dataset/975b80b9-e530-46e2-80a5-54002765e81a/resource/5b8f56bf-eb5c-467c-aed6-e9b423b510c3/download/speed_zones_august_2026.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

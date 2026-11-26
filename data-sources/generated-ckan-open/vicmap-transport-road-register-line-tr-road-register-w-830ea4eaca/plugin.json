@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Atr_road_register&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "TR_ROAD_REGISTER forms the basis of the road register for Victoria. Road segements (TR_ROAD) are grouped by road name, road type, road suffix and locality using the TR_ROAD_LOCALITY_SECTION and TR_ROAD_LOCALITY tables to create a single line feature for each unique combination of values. This dataset compliments TR_ROAD. Where a road segement has multiple names, TR_ROAD_REGISTER will have multiple overlappling road lines while TR_ROAD will have one road with multiple names. TR_ROAD_REGISTER facilitates road searching and efficent road name lablelling. In addition the dataset has an atttribute MIN_CLASS_CODE which is the the minimum CLASS_CODE for all TR_ROAD road lines that have the unique cominbination of identifer vaules. For example, if the road segments associated with the unique road ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.830ea4eaca",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Vicmap Transport - Road Register Line \u2014 TR ROAD Register WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "vicmap-transport-road-register-line",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:29:48.987289",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "f62d4675-ac28-4360-b904-a11735e76d9f",
+    "resourceName": "TR_ROAD_REGISTER WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

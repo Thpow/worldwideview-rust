@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nsw.gov.au/data/dataset/b8e00e99-cb6e-40f4-8c1b-98c53f94f200/resource/faacd646-9100-49d8-97e1-db3643cf5d7c/download/environmental-monitoring-system-historical-to-31-july-2020.csv"
+  },
+  "description": "Lake Macquarie City Council through its Smart Cities program of works collects environmental monitoring data using sensors on Council\u2019s Community IoT Network. Data collected includes temperature, humidity, air quality (PM10, PM2.5, PM1, Carbon monoxide, Ozone, Nitrogen Dioxide), wind speed, wind direction, precipitation and solar radiation. This historical dataset comes from Environmental Monitoring System (EMS) sensors. These sensors are built by an Australian company based in Perth, ARCS Group and were developed in partnership with the University of Technology, Sydney as part of the TULIP Project. Data from these sensors was collected using Council's Community IoT LoRaWAN Network - The Things Network. Note: These sensors were still going through in the field testing. Data provided by the",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "timestamp": "Time"
+  },
+  "format": "declarative",
+  "id": "ckan-open.newsouthwales.c3cb7ba3e1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Environmental Monitoring System (Historical to 31 July 2020) \u2014 Environmental Monitoring System",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "environmental-monitoring-system-historical-to-31-july-2020",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.nsw.gov.au/data/dataset/b8e00e99-cb6e-40f4-8c1b-98c53f94f200/resource/faacd646-9100-49d8-97e1-db3643cf5d7c/download/environmental-monitoring-system-historical-to-31-july-2020.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2021-05-07T05:18:21.886920",
+    "packageVersion": 1,
+    "portal": "new-south-wales",
+    "resourceId": "faacd646-9100-49d8-97e1-db3643cf5d7c",
+    "resourceName": "Environmental Monitoring System (Historical to 31 July 2020)",
+    "resourceUrl": "https://data.nsw.gov.au/data/dataset/b8e00e99-cb6e-40f4-8c1b-98c53f94f200/resource/faacd646-9100-49d8-97e1-db3643cf5d7c/download/environmental-monitoring-system-historical-to-31-july-2020.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

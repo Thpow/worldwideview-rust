@@ -1,6 +1,7 @@
 use crate::alert_routes::alert_router;
 use crate::auth_routes::{auth_router, authenticate_request};
 use crate::camera_routes::camera_router;
+use crate::dev_routes::dev_router;
 use crate::marketplace_routes::marketplace_router;
 use crate::mcp_routes::mcp_router;
 use crate::proxy::{earthquake_feed, iss_position, iss_positions, iss_tle};
@@ -28,6 +29,7 @@ pub fn router(state: AppState) -> Router {
         .merge(marketplace_router())
         .merge(public_data_router())
         .merge(camera_router())
+        .merge(dev_router())
         .merge(mcp_router())
         .merge(
             Router::new()

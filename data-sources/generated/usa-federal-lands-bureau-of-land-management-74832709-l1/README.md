@@ -1,4 +1,4 @@
-# USA Federal Lands: Bureau of Land Management
+# USA Federal Lands — Bureau of Land Management
 
 WorldWideView Rust data-source package for `arcgis.74832709da8d.l1`.
 

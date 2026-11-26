@@ -1,4 +1,4 @@
-# Stormwater_Inlet_Trench: Inlet Trench
+# Stormwater Inlet Trench
 
 WorldWideView Rust data-source package for `arcgis.5a0bf211537b.l0`.
 

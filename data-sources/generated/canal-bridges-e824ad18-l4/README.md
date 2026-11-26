@@ -1,4 +1,4 @@
-# Canal: Bridges
+# Canal — Bridges
 
 WorldWideView Rust data-source package for `arcgis.e824ad18da2d.l4`.
 

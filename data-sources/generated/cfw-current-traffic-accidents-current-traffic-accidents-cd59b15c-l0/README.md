@@ -1,4 +1,4 @@
-# CFW Current Traffic Accidents: Current Traffic Accidents
+# CFW Current Traffic Accidents
 
 WorldWideView Rust data-source package for `arcgis.cd59b15ca869.l0`.
 

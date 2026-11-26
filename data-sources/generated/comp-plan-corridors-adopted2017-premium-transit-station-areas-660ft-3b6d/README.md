@@ -1,4 +1,4 @@
-# Comp_Plan_Corridors_adopted2017: Premium Transit Station Areas 660ft
+# Comp Plan Corridors adopted2017 — Premium Transit Station Areas 660ft
 
 WorldWideView Rust data-source package for `arcgis.3b6d9d038cf3.l0`.
 

@@ -1,4 +1,4 @@
-# All Wetlands in King County: All Wetlands in King County
+# All Wetlands in King County
 
 WorldWideView Rust data-source package for `arcgis.298a79346b6f.l0`.
 

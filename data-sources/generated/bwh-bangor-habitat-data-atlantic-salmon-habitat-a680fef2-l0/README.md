@@ -1,4 +1,4 @@
-# BwH Bangor - Habitat Data: Atlantic_Salmon_Habitat
+# BwH Bangor - Habitat Data — Atlantic Salmon Habitat
 
 WorldWideView Rust data-source package for `arcgis.a680fef260f6.l0`.
 

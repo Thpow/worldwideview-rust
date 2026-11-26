@@ -1,4 +1,4 @@
-# Temporary Evacuation Centers: Temporary Evacuation Centers
+# Temporary Evacuation Centers
 
 WorldWideView Rust data-source package for `arcgis.702f513c266b.l0`.
 

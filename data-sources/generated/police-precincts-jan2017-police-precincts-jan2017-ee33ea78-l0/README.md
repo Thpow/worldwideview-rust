@@ -1,4 +1,4 @@
-# Police_Precincts_Jan2017: Police_Precincts_Jan2017
+# Police Precincts Jan2017
 
 WorldWideView Rust data-source package for `arcgis.ee33ea786144.l0`.
 

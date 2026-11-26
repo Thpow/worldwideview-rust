@@ -1,4 +1,4 @@
-# Service: Virginia Public Transportation: Virginia Transit Stops 2026
+# Virginia Transit Stops 2026
 
 WorldWideView Rust data-source package for `arcgis.52a9af0ebd79.l1`.
 

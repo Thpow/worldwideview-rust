@@ -1,4 +1,4 @@
-# Coastal_Range_Monument_Locations: Coastal_Range_Monument_Locations
+# Coastal Range Monument Locations
 
 WorldWideView Rust data-source package for `arcgis.d88001b74eb2.l0`.
 

@@ -1,4 +1,4 @@
-# Tectonic Plate Boundaries: PlateLn_Type
+# Tectonic Plate Boundaries — PlateLn Type
 
 WorldWideView Rust data-source package for `arcgis.5f01bc7f78d7.l0`.
 

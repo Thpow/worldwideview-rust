@@ -1,4 +1,4 @@
-# ACT Canopy Cover 2020 1m RENDEV: ACT Canopy Cover 2020 1m RENDEV
+# ACT Canopy Cover 2020 1m Rendev
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

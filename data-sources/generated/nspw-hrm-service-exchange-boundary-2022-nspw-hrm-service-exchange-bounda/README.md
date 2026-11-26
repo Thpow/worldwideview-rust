@@ -1,4 +1,4 @@
-# NSPW HRM Service Exchange Boundary 2022: NSPW HRM Service Exchange Boundary 2022
+# NSPW HRM Service Exchange Boundary 2022
 
 WorldWideView Rust data-source package for `arcgis.8584d22000a7.l0`.
 

@@ -1,4 +1,4 @@
-# ACTGOV Underpass Assets: ACTGOV Underpass Assets
+# ACTGOV Underpass Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

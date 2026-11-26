@@ -1,4 +1,4 @@
-# West Belconnen Future Conservation Area: West_Belconnen_Future_Conservation_Area
+# West Belconnen Future Conservation Area
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

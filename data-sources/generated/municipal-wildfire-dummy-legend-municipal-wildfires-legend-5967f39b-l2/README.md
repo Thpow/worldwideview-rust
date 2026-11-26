@@ -1,4 +1,4 @@
-# Municipal Wildfire Dummy Legend: Municipal Wildfires Legend
+# Municipal Wildfire Dummy Legend — Municipal Wildfires Legend
 
 WorldWideView Rust data-source package for `arcgis.5967f39bfcfb.l2`.
 

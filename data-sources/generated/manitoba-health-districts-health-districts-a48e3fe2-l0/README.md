@@ -1,4 +1,4 @@
-# Manitoba Health Districts: Health_Districts
+# Manitoba Health Districts
 
 WorldWideView Rust data-source package for `arcgis.a48e3fe291a5.l0`.
 

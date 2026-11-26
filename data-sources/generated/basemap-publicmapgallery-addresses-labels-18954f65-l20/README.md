@@ -1,4 +1,4 @@
-# Basemap_PublicMapGallery: Addresses (Labels)
+# Basemap Public Map Gallery — Addresses (Labels)
 
 WorldWideView Rust data-source package for `arcgis.18954f651b52.l20`.
 

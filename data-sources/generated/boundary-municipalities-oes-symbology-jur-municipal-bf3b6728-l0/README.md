@@ -1,4 +1,4 @@
-# Boundary - Municipalities (OES Symbology): JUR_MUNICIPAL
+# Boundary - Municipalities (OES Symbology) — JUR Municipal
 
 WorldWideView Rust data-source package for `arcgis.bf3b672858b1.l0`.
 

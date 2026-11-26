@@ -1,4 +1,4 @@
-# BC Gov - Wildfire Fire Perimeters Current: Fire Perimeters
+# BC Gov - Wildfire Fire Perimeters Current — Fire Perimeters
 
 WorldWideView Rust data-source package for `arcgis.cee93baacb07.l0`.
 

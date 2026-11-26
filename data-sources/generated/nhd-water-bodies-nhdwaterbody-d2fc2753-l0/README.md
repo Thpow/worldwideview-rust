@@ -1,4 +1,4 @@
-# NHD Water Bodies: NHDWaterBody
+# NHD Water Bodies — NHD Water Body
 
 WorldWideView Rust data-source package for `arcgis.d2fc2753d6a3.l0`.
 

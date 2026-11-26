@@ -1,4 +1,4 @@
-# USA Census 2020 Redistricting Block Groups: Block_Groups
+# USA Census 2020 Redistricting Block Groups
 
 WorldWideView Rust data-source package for `arcgis.d1105f1e65a7.l0`.
 

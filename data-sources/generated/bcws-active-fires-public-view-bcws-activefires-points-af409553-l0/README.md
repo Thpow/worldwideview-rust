@@ -1,4 +1,4 @@
-# BCWS Active Fires Public View: BCWS_ActiveFires_Points
+# BCWS Active Fires Public View — BCWS ActiveFires Points
 
 WorldWideView Rust data-source package for `arcgis.af409553c685.l0`.
 

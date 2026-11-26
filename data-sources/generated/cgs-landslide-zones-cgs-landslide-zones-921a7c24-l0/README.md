@@ -1,4 +1,4 @@
-# CGS Landslide Zones: CGS Landslide Zones
+# CGS Landslide Zones
 
 WorldWideView Rust data-source package for `arcgis.921a7c243d07.l0`.
 

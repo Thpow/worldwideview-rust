@@ -1,4 +1,4 @@
-# Deer and Elk Hunting Districts (2026 and 2027 Seasons): Deer and Elk Hunting Districts (2026 and 2027 Seasons)
+# Deer and Elk Hunting Districts (2026 and 2027 Seasons)
 
 WorldWideView Rust data-source package for `arcgis.d148ae5ae237.l0`.
 

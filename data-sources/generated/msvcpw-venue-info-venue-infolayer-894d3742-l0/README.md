@@ -1,4 +1,4 @@
-# msvcPW_Venue_Info: Venue_InfoLayer
+# msvcPW Venue Info — Venue InfoLayer
 
 WorldWideView Rust data-source package for `arcgis.894d37426709.l0`.
 

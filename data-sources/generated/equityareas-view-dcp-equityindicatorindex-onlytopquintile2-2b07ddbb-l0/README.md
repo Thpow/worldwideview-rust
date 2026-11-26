@@ -1,4 +1,4 @@
-# EquityAreas view: DCP_EquityIndicatorIndex_onlytopquintile2
+# EquityAreas view — DCP Equity Indicator Index onlytopquintile2
 
 WorldWideView Rust data-source package for `arcgis.2b07ddbbc4fe.l0`.
 

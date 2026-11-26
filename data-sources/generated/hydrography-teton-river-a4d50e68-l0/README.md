@@ -1,4 +1,4 @@
-# HYDROGRAPHY: Teton River
+# Hydrography — Teton River
 
 WorldWideView Rust data-source package for `arcgis.a4d50e68ac3a.l0`.
 

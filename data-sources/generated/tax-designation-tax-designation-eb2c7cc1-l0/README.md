@@ -1,4 +1,4 @@
-# Tax Designation: Tax Designation
+# Tax Designation
 
 WorldWideView Rust data-source package for `arcgis.eb2c7cc136f1.l0`.
 

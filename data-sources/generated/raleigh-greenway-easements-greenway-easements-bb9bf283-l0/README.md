@@ -1,4 +1,4 @@
-# Raleigh Greenway Easements: Greenway Easements
+# Raleigh Greenway Easements
 
 WorldWideView Rust data-source package for `arcgis.bb9bf283ffb7.l0`.
 

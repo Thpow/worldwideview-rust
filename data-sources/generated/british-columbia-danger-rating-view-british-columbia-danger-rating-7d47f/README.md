@@ -1,4 +1,4 @@
-# British Columbia Danger Rating - View: British Columbia Danger Rating
+# British Columbia Danger Rating - View — British Columbia Danger Rating
 
 WorldWideView Rust data-source package for `arcgis.7d47f47e781f.l7`.
 

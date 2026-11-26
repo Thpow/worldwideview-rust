@@ -1,4 +1,4 @@
-# USA Weather Local Storm Reports - Deprecated : lsr_24hour
+# USA Weather Local Storm Reports — lsr 24hour
 
 WorldWideView Rust data-source package for `arcgis.7470fc53ace3.l0`.
 

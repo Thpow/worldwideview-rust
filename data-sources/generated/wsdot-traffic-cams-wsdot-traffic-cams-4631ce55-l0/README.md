@@ -1,4 +1,4 @@
-# WSDOT_Traffic_Cams: WSDOT_Traffic_Cams
+# WSDOT Traffic Cams
 
 WorldWideView Rust data-source package for `arcgis.4631ce556cd4.l0`.
 

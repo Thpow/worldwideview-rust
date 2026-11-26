@@ -1,4 +1,4 @@
-# ACT Hydrogeological Wetland Classification: ACT Hydrogeological Wetland Classification
+# ACT Hydrogeological Wetland Classification
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

@@ -1,4 +1,4 @@
-# King County Hydrological Monitoring Gauges: King County Hydrological Monitoring Gauges
+# King County Hydrological Monitoring Gauges
 
 WorldWideView Rust data-source package for `arcgis.443aee9d8ca2.l0`.
 

@@ -1,4 +1,4 @@
-# New Jersey Smartgrowth Areas: sgareas
+# New Jersey Smartgrowth Areas — sgareas
 
 WorldWideView Rust data-source package for `arcgis.9d6c7539b9de.l0`.
 

@@ -1,4 +1,4 @@
-# CovidInfographics: IL_BusAnlyst
+# Covid Infographics — IL BusAnlyst
 
 WorldWideView Rust data-source package for `arcgis.956deca29ecd.l0`.
 

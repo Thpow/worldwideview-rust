@@ -1,4 +1,4 @@
-# Pocatello Current Campus Map: EV Charging Station
+# Pocatello Current Campus Map — EV Charging Station
 
 WorldWideView Rust data-source package for `arcgis.afbfb593aabe.l0`.
 

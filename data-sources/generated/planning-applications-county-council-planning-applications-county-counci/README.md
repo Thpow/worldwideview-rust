@@ -1,4 +1,4 @@
-# Planning Applications County Council: Planning Applications County Council
+# Planning Applications County Council
 
 WorldWideView Rust data-source package for `arcgis.df0768da6408.l0`.
 

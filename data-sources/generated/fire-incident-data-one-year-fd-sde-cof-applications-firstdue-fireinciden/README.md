@@ -1,4 +1,4 @@
-# Fire Incident Data One Year FD: sde.COF_APPLICATIONS.FirstDue_FireIncident
+# Fire Incident Data One Year FD
 
 WorldWideView Rust data-source package for `arcgis.5cdc11c9f084.l1`.
 

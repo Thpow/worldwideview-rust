@@ -1,4 +1,4 @@
-# KYTC - Road Closures: kytc-road-closures
+# KYTC - Road Closures
 
 WorldWideView Rust data-source package for `arcgis.794e6e19a441.l0`.
 

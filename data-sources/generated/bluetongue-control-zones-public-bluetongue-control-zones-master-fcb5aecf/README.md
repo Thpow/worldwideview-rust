@@ -1,4 +1,4 @@
-# Bluetongue Control Zones (Public): Bluetongue Control Zones Master
+# Bluetongue Control Zones (Public) — Bluetongue Control Zones Master
 
 WorldWideView Rust data-source package for `arcgis.fcb5aecf2b4d.l0`.
 

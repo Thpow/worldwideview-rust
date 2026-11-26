@@ -1,4 +1,4 @@
-# PikeMS_Service: PLSS_QUARTER_POINTS
+# PikeMS Service — PLSS Quarter Points
 
 WorldWideView Rust data-source package for `arcgis.463cefd23bba.l4`.
 

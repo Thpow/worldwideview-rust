@@ -1,4 +1,4 @@
-# HealthRegions_Covid: HealthRegions_Covid
+# Health Regions Covid
 
 WorldWideView Rust data-source package for `arcgis.a255a08ea3b1.l0`.
 

@@ -1,4 +1,4 @@
-# WorldClimateZonesSimp: climate3
+# World Climate Zones Simp — climate3
 
 WorldWideView Rust data-source package for `arcgis.4d5c5b9d4e69.l0`.
 

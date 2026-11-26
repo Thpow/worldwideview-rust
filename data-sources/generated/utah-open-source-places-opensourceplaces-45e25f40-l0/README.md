@@ -1,4 +1,4 @@
-# Utah Open Source Places: OpenSourcePlaces
+# Utah Open Source Places
 
 WorldWideView Rust data-source package for `arcgis.45e25f406226.l0`.
 

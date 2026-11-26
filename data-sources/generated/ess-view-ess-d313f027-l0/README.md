@@ -1,4 +1,4 @@
-# ESS_View: ESS
+# ESS View — ESS
 
 WorldWideView Rust data-source package for `arcgis.d313f027a4e1.l0`.
 

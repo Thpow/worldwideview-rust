@@ -1,4 +1,4 @@
-# Resource Centers (Public): ResourceCentersPublic
+# Resource Centers (Public)
 
 WorldWideView Rust data-source package for `arcgis.718d7c502004.l0`.
 

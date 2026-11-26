@@ -1,4 +1,4 @@
-# VT Data - Town Boundaries: FS_VCGI_OPENDATA_Boundary_BNDHASH_poly_towns_SP_v1
+# VT Data - Town Boundaries — FS VCGI Opendata Boundary Bndhash poly towns SP
 
 WorldWideView Rust data-source package for `arcgis.3f464b0e1980.l0`.
 

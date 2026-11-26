@@ -1,4 +1,4 @@
-# British Columbia Wildlife Management Areas - View: British Columbia Wildlife Management Areas
+# British Columbia Wildlife Management Areas - View — British Columbia Wildlife Management Areas
 
 WorldWideView Rust data-source package for `arcgis.ae02d442533a.l9`.
 

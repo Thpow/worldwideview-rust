@@ -1,4 +1,4 @@
-# Illinois Rivers: Illinois Rivers
+# Illinois Rivers
 
 WorldWideView Rust data-source package for `arcgis.bd6325235cd4.l0`.
 

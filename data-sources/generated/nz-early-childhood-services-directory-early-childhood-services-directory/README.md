@@ -1,4 +1,4 @@
-# NZ Early Childhood Services Directory: Early Childhood Services Directory New Zealand
+# NZ Early Childhood Services Directory — Early Childhood Services Directory New Zealand
 
 WorldWideView Rust data-source package for `arcgis.250b76590c99.l0`.
 

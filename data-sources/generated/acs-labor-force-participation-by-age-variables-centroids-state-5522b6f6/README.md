@@ -1,4 +1,4 @@
-# ACS Labor Force Participation by Age Variables - Centroids: State
+# ACS Labor Force Participation by Age Variables - Centroids — State
 
 WorldWideView Rust data-source package for `arcgis.5522b6f6d6eb.l0`.
 

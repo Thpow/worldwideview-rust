@@ -1,4 +1,4 @@
-# Other Violent Crime: Other Violent Crime
+# Other Violent Crime
 
 WorldWideView Rust data-source package for `arcgis.ade14812f759.l0`.
 

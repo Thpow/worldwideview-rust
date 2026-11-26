@@ -1,4 +1,4 @@
-# Plan d'accès - Châteaux et Musée Lorris - Points de localisation: Point layer
+# Plan d'accès - Châteaux et Musée Lorris - Points de localisation — Point layer
 
 WorldWideView Rust data-source package for `arcgis.442059aad9a1.l0`.
 

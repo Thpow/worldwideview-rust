@@ -1,4 +1,4 @@
-# Lindsay Secondary Plan G1 Env Const AppID_0000: Closed Waste Disposal Site
+# Lindsay Secondary Plan G1 Env Const AppID 0000 — Closed Waste Disposal Site
 
 WorldWideView Rust data-source package for `arcgis.94838530fa11.l1`.
 

@@ -1,4 +1,4 @@
-# Nova Scotia Current and Wave Data: Deployment Information
+# Nova Scotia Current and Wave Data — Deployment Information
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

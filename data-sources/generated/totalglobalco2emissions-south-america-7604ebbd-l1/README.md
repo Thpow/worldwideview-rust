@@ -1,4 +1,4 @@
-# TotalGlobalCo2Emissions: South America
+# Total Global Co2 Emissions — South America
 
 WorldWideView Rust data-source package for `arcgis.7604ebbdb2a6.l1`.
 

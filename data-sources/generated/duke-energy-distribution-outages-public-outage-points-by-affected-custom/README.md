@@ -1,4 +1,4 @@
-# Duke Energy Distribution Outages Public: Outage Points by Affected Customers
+# Duke Energy Distribution Outages Public — Outage Points by Affected Customers
 
 WorldWideView Rust data-source package for `arcgis.33c9d0a12251.l0`.
 

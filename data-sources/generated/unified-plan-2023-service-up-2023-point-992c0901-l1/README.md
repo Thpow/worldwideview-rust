@@ -1,4 +1,4 @@
-# Unified Plan 2023 Service: UP_2023_Point
+# Unified Plan 2023 Service — UP 2023 Point
 
 WorldWideView Rust data-source package for `arcgis.992c09014ac1.l1`.
 

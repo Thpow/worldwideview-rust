@@ -1,4 +1,4 @@
-# Friends of the Chicago River Explore Chicago River System Map_WFL1: MWRD Wastewater Structures
+# Friends of the Chicago River Explore Chicago River System Map — MWRD Wastewater Structures
 
 WorldWideView Rust data-source package for `arcgis.1ebd857fd976.l1`.
 

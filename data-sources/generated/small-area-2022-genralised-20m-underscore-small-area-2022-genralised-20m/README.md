@@ -1,4 +1,4 @@
-# SMALL_AREA_2022_Genralised_20m_UnderScore: SMALL_AREA_2022_Genralised_20m_UnderScore
+# SMALL AREA 2022 Genralised 20m UnderScore
 
 WorldWideView Rust data-source package for `arcgis.77650010eebe.l0`.
 

@@ -1,4 +1,4 @@
-# Qualified Census Tracts 2025: QUALIFIED_CENSUS_TRACTS_2025
+# Qualified Census Tracts 2025
 
 WorldWideView Rust data-source package for `arcgis.778bd77740e3.l0`.
 

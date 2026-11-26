@@ -1,4 +1,4 @@
-# Hog Farm Buildings: Hog Farm Buildings
+# Hog Farm Buildings
 
 WorldWideView Rust data-source package for `arcgis.efb1f5a30f27.l98`.
 

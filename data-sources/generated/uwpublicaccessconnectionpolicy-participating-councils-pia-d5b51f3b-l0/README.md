@@ -1,4 +1,4 @@
-# UWPublicAccessConnectionPolicy: Participating Councils PIA
+# UW Public Access Connection Policy — Participating Councils PIA
 
 WorldWideView Rust data-source package for `arcgis.d5b51f3bcbd2.l0`.
 

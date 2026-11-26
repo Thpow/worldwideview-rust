@@ -1,4 +1,4 @@
-# Stations (NS): Stations NS
+# Stations (NS)
 
 WorldWideView Rust data-source package for `arcgis.822b7e9ad10e.l0`.
 

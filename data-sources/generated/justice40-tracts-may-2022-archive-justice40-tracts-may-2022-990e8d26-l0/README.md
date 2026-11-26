@@ -1,4 +1,4 @@
-# Justice40 Tracts May 2022 (Archive): Justice40_Tracts_May_2022
+# Justice40 Tracts May 2022 (Archive) — Justice40 Tracts May 2022
 
 WorldWideView Rust data-source package for `arcgis.990e8d269a03.l0`.
 

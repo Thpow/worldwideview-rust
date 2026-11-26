@@ -1,4 +1,4 @@
-# COVID-19 Vaccine Demographics: COVID-19 Vaccine Demographics
+# COVID-19 Vaccine Demographics
 
 WorldWideView Rust data-source package for `arcgis.78b5b24cb951.l0`.
 

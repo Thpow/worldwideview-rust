@@ -1,4 +1,4 @@
-# EPS_STATIONS: EPS_STATIONS
+# EPS Stations
 
 WorldWideView Rust data-source package for `arcgis.314f5e0c8d6d.l0`.
 

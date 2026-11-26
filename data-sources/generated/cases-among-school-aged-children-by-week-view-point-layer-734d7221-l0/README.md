@@ -1,4 +1,4 @@
-# Cases_Among_School_Aged_Children_by_Week_View: Point layer
+# Cases Among School Aged Children by Week View — Point layer
 
 WorldWideView Rust data-source package for `arcgis.734d72213fe5.l0`.
 

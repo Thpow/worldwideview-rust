@@ -1,4 +1,4 @@
-# Hospital Districts: Hospital Districts
+# Hospital Districts
 
 WorldWideView Rust data-source package for `arcgis.1e38059e23ae.l0`.
 

@@ -1,4 +1,4 @@
-# EMCR Tsunami Notifications: Tsunami_Notification_Zones
+# EMCR Tsunami Notifications — Tsunami Notification Zones
 
 WorldWideView Rust data-source package for `arcgis.6a4f1b0ed65f.l0`.
 

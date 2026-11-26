@@ -1,4 +1,4 @@
-# MajorCities_WebMercator: MajorCities_WebMercator
+# MajorCities WebMercator
 
 WorldWideView Rust data-source package for `arcgis.dc4b15d340e9.l0`.
 

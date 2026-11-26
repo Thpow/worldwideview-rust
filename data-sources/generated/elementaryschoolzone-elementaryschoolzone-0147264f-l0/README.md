@@ -1,4 +1,4 @@
-# ElementarySchoolZone: ElementarySchoolZone
+# Elementary School Zone
 
 WorldWideView Rust data-source package for `arcgis.0147264f69ba.l0`.
 

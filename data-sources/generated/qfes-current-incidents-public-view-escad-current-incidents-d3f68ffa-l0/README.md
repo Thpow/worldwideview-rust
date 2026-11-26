@@ -1,4 +1,4 @@
-# QFES Current Incidents Public View: ESCAD Current Incidents
+# QFES Current Incidents Public View — ESCAD Current Incidents
 
 WorldWideView Rust data-source package for `arcgis.d3f68ffad1b8.l0`.
 

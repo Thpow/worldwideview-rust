@@ -1,4 +1,4 @@
-# Sewer Main: Sewer_Main
+# Sewer Main
 
 WorldWideView Rust data-source package for `arcgis.ba123c126535.l0`.
 

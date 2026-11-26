@@ -1,4 +1,4 @@
-# Stormwater End Structure: End Structure
+# Stormwater End Structure
 
 WorldWideView Rust data-source package for `arcgis.43a47565198f.l0`.
 

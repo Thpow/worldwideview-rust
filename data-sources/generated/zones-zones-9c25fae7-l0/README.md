@@ -1,4 +1,4 @@
-# Zones: Zones
+# Zones
 
 WorldWideView Rust data-source package for `arcgis.9c25fae70549.l0`.
 

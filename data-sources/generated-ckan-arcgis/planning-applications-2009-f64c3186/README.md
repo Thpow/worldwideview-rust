@@ -1,4 +1,4 @@
-# Planning Applications 2009: Planning Applications 2009
+# Planning Applications 2009
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

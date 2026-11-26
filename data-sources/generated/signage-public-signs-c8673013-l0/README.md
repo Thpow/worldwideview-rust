@@ -1,4 +1,4 @@
-# Signage Public: Signs
+# Signage Public — Signs
 
 WorldWideView Rust data-source package for `arcgis.c8673013c46d.l0`.
 

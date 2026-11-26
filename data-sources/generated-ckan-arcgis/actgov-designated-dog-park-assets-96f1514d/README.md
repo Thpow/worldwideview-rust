@@ -1,4 +1,4 @@
-# ACTGOV Designated Dog Park Assets: ACTGOV Designated Dog Park Assets
+# ACTGOV Designated Dog Park Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

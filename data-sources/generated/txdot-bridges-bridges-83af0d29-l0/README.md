@@ -1,4 +1,4 @@
-# TxDOT Bridges: Bridges
+# TxDOT Bridges
 
 WorldWideView Rust data-source package for `arcgis.83af0d2957ca.l0`.
 

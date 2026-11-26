@@ -1,4 +1,4 @@
-# Municipal Service Districts: Municipal Service Districts
+# Municipal Service Districts
 
 WorldWideView Rust data-source package for `arcgis.73ebf9a6cf2f.l0`.
 

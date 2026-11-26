@@ -1,4 +1,4 @@
-# PSEG_MPRP_public_comment_basedata: Project Endpoint
+# PSEG MPRP public comment basedata — Project Endpoint
 
 WorldWideView Rust data-source package for `arcgis.8565544f1fc5.l117`.
 

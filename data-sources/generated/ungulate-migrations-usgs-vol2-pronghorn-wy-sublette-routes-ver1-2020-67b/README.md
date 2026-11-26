@@ -1,4 +1,4 @@
-# Ungulate_Migrations_USGS_Vol2: Pronghorn_WY_Sublette_Routes_Ver1_2020
+# Ungulate Migrations USGS Vol2 — Pronghorn WY Sublette Routes Ver1 2020
 
 WorldWideView Rust data-source package for `arcgis.67b6e58c8ee5.l0`.
 

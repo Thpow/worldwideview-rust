@@ -1,4 +1,4 @@
-# LVMPD Reported NIBRS Aggravated Assault: Aggravated Assault
+# LVMPD Reported NIBRS Aggravated Assault
 
 WorldWideView Rust data-source package for `arcgis.cef2798f49d3.l0`.
 

@@ -1,4 +1,4 @@
-# U.S. Counties & Equivalent Entities: Counties
+# U.S. Counties & Equivalent Entities — Counties
 
 WorldWideView Rust data-source package for `arcgis.1b63e857b959.l0`.
 

@@ -1,4 +1,4 @@
-# Postes publics des bibliothèques: logiciels disponibles
+# Postes publics des bibliothèques — logiciels disponibles
 
 WorldWideView data-source package generated from an OpenDataSoft portal.
 

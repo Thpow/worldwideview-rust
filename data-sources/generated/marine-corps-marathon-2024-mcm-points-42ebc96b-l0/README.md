@@ -1,4 +1,4 @@
-# Marine Corps Marathon 2024: MCM Points
+# Marine Corps Marathon 2024 — MCM Points
 
 WorldWideView Rust data-source package for `arcgis.42ebc96bfdc6.l0`.
 

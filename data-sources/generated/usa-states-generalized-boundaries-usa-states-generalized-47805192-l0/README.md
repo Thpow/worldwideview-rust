@@ -1,4 +1,4 @@
-# USA States Generalized Boundaries: USA States Generalized
+# USA States Generalized Boundaries — USA States Generalized
 
 WorldWideView Rust data-source package for `arcgis.47805192fdcc.l0`.
 

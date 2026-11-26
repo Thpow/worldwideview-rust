@@ -1,4 +1,4 @@
-# Israeli Closed Military Zone: Israeli Closed Military Zone
+# Israeli Closed Military Zone
 
 WorldWideView Rust data-source package for `arcgis.48995331891f.l0`.
 

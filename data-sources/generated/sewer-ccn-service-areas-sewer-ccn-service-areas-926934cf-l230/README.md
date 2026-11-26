@@ -1,4 +1,4 @@
-# Sewer CCN Service Areas: Sewer CCN Service Areas
+# Sewer CCN Service Areas
 
 WorldWideView Rust data-source package for `arcgis.926934cfc14d.l230`.
 

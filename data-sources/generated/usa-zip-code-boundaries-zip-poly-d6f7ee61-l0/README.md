@@ -1,4 +1,4 @@
-# USA ZIP Code Boundaries: zip_poly
+# USA ZIP Code Boundaries — zip poly
 
 WorldWideView Rust data-source package for `arcgis.d6f7ee6129e2.l0`.
 

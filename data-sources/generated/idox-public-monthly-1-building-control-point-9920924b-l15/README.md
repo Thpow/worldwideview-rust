@@ -1,4 +1,4 @@
-# IDOX_Public_Monthly_1: Building_Control_Point
+# IDOX Public Monthly 1 — Building Control Point
 
 WorldWideView Rust data-source package for `arcgis.9920924bcd16.l15`.
 

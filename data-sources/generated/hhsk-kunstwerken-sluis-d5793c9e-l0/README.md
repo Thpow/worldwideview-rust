@@ -1,4 +1,4 @@
-# HHSK Kunstwerken: Sluis
+# HHSK Kunstwerken — Sluis
 
 WorldWideView Rust data-source package for `arcgis.d5793c9ebdfa.l0`.
 

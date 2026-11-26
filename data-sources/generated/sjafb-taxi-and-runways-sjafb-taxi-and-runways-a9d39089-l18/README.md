@@ -1,4 +1,4 @@
-# SJAFB Taxi and Runways: SJAFB Taxi and Runways
+# SJAFB Taxi and Runways
 
 WorldWideView Rust data-source package for `arcgis.a9d39089a1ef.l18`.
 

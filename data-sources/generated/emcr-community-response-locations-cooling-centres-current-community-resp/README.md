@@ -1,4 +1,4 @@
-# EMCR - Community Response Locations - Cooling Centres - Current: Community Response Locations
+# EMCR - Community Response Locations - Cooling Centres - Current — Community Response Locations
 
 WorldWideView Rust data-source package for `arcgis.a2ab4c6ef1a3.l0`.
 

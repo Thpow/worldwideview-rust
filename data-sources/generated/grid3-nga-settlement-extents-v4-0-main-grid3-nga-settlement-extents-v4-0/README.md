@@ -1,4 +1,4 @@
-# GRID3 NGA - Settlement Extents v4.0: main.GRID3_NGA_settlement_extents_v4_0
+# GRID3 NGA - Settlement Extents — main.GRID3 NGA settlement extents 0
 
 WorldWideView Rust data-source package for `arcgis.e6917b92f6f2.l0`.
 

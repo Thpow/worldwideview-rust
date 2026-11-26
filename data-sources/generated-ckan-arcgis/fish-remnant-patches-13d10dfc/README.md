@@ -1,4 +1,4 @@
-# Fish Remnant Patches: Fish Remnant Patches
+# Fish Remnant Patches
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

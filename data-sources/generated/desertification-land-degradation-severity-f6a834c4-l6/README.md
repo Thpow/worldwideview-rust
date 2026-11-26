@@ -1,4 +1,4 @@
-# Desertification: Land Degradation Severity
+# Desertification — Land Degradation Severity
 
 WorldWideView Rust data-source package for `arcgis.f6a834c41b6f.l6`.
 

@@ -1,4 +1,4 @@
-# Public Fiber Outages: Point layer
+# Public Fiber Outages — Point layer
 
 WorldWideView Rust data-source package for `arcgis.a1ac4e262dc4.l0`.
 

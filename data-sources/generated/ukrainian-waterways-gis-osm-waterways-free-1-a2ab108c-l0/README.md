@@ -1,4 +1,4 @@
-# Ukrainian Waterways: gis_osm_waterways_free_1
+# Ukrainian Waterways — gis osm waterways free 1
 
 WorldWideView Rust data-source package for `arcgis.a2ab108c91e9.l0`.
 

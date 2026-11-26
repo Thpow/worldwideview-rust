@@ -1,4 +1,4 @@
-# HFD Dashboard Incidents Layer: Fire_Incidents
+# HFD Dashboard Incidents Layer — Fire Incidents
 
 WorldWideView Rust data-source package for `arcgis.bebb9923e0b8.l0`.
 

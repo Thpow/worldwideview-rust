@@ -1,4 +1,4 @@
-# Planimetrics Map 2025 WGS84: Utility Pole
+# Planimetrics Map 2025 WGS84 — Utility Pole
 
 WorldWideView Rust data-source package for `arcgis.fd27f0e8a62b.l0`.
 

@@ -1,4 +1,4 @@
-# MassDEP Wellhead Protection Areas Zone II IWPA (Feature Service): Approved Wellhead Protection Areas (Zone II)
+# MassDEP Wellhead Protection Areas Zone II IWPA (Feature Service) — Approved Wellhead Protection
 
 WorldWideView Rust data-source package for `arcgis.12f659688d59.l0`.
 

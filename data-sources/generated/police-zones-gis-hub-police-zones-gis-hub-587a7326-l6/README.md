@@ -1,4 +1,4 @@
-# Police Zones GIS Hub: Police Zones GIS Hub
+# Police Zones GIS Hub
 
 WorldWideView Rust data-source package for `arcgis.587a73269063.l6`.
 

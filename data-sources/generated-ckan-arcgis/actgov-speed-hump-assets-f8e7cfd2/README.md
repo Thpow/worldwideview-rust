@@ -1,4 +1,4 @@
-# ACTGOV Speed Hump Assets: ACTGOV Speed Hump Assets
+# ACTGOV Speed Hump Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

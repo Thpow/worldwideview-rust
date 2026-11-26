@@ -1,4 +1,4 @@
-# Global Earthquakes 07/12/2017-07/12/2018: world20170712_20180712_date
+# Global Earthquakes 07/12/2017-07/12/2018 — world20170712 20180712 date
 
 WorldWideView Rust data-source package for `arcgis.9a6f0a75f6f4.l0`.
 

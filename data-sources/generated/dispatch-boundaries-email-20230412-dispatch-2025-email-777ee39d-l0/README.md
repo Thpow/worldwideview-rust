@@ -1,4 +1,4 @@
-# Dispatch_Boundaries_Email_20230412: Dispatch_2025_Email
+# Dispatch 2025 Email
 
 WorldWideView Rust data-source package for `arcgis.777ee39d7cda.l0`.
 

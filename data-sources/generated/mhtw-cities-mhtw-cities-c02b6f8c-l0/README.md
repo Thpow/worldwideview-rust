@@ -1,4 +1,4 @@
-# MHTW_Cities: MHTW_Cities
+# MHTW Cities
 
 WorldWideView Rust data-source package for `arcgis.c02b6f8c7511.l0`.
 

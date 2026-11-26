@@ -1,4 +1,4 @@
-# City Plan 2014 — LGIP — PFTI — Parks and Community Facilities — Future: City Plan 2014 — LGIP — PFTI — Parks and Communi
+# City Plan 2014 — LGIP — PFTI — Parks and Community Facilities — Future — City Plan 2014 — LGIP
 
 WorldWideView Rust data-source package for `arcgis.d2404c6a0835.l0`.
 

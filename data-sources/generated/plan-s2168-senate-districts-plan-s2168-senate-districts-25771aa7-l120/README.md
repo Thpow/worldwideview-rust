@@ -1,4 +1,4 @@
-# PLAN S2168 Senate Districts: PLAN S2168 Senate Districts
+# PLAN S2168 Senate Districts
 
 WorldWideView Rust data-source package for `arcgis.25771aa73415.l120`.
 

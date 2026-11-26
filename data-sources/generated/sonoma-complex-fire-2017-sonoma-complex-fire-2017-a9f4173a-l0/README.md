@@ -1,4 +1,4 @@
-# Sonoma_Complex_Fire_2017: Sonoma Complex Fire 2017
+# Sonoma Complex Fire 2017
 
 WorldWideView Rust data-source package for `arcgis.a9f4173a2808.l0`.
 

@@ -1,4 +1,4 @@
-# WuhanFlights: WuhanFlights_Bezier
+# Wuhan Flights — Wuhan Flights Bezier
 
 WorldWideView Rust data-source package for `arcgis.f8bd10813bb9.l0`.
 

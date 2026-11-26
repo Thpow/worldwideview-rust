@@ -1,4 +1,4 @@
-# SWTrails_Network_Update: SWTrails Network
+# SWTrails Network Update — SWTrails Network
 
 WorldWideView Rust data-source package for `arcgis.8c1c0d94bc70.l0`.
 

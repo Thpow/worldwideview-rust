@@ -1,4 +1,4 @@
-# Smoke Coverage: Smoke Forecast
+# Smoke Coverage — Smoke Forecast
 
 WorldWideView Rust data-source package for `arcgis.e93ae5999eff.l0`.
 

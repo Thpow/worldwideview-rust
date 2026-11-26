@@ -1,4 +1,4 @@
-# MD Local Transit Stops_PublicView: Point layer
+# MD Local Transit Stops PublicView — Point layer
 
 WorldWideView Rust data-source package for `arcgis.19e945d65910.l0`.
 

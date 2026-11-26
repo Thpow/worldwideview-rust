@@ -1,4 +1,4 @@
-# GEOGLAM Crop Monitor Map Layers: Disputed Borders
+# Geoglam Crop Monitor Map Layers — Disputed Borders
 
 WorldWideView Rust data-source package for `arcgis.89fe31040861.l0`.
 

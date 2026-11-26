@@ -1,4 +1,4 @@
-# Panama Health Institutions: Instalaciones Salud
+# Panama Health Institutions — Instalaciones Salud
 
 WorldWideView Rust data-source package for `arcgis.2756b65e65cc.l0`.
 

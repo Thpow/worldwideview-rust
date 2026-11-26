@@ -1,4 +1,4 @@
-# MDTA Maintained Roads: MDTA Maintained Roads
+# MDTA Maintained Roads
 
 WorldWideView Rust data-source package for `arcgis.607771ad042b.l0`.
 

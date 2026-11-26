@@ -1,4 +1,4 @@
-# OS OpenMap Local Buildings: OS OpenMap Local Important Buildings
+# OS OpenMap Local Buildings — OS OpenMap Local Important Buildings
 
 WorldWideView Rust data-source package for `arcgis.e0df7f3ac3a6.l0`.
 

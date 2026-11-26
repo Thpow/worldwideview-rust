@@ -1,4 +1,4 @@
-# Village Green: Village Green
+# Village Green
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

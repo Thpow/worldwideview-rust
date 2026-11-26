@@ -1,4 +1,4 @@
-# ACTGOV Connectivity Regional Linkages: ACT Connectivity Regional Linkages
+# ACTGOV Connectivity Regional Linkages — ACT Connectivity Regional Linkages
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

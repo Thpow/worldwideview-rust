@@ -1,4 +1,4 @@
-# Surface and Underground Coal Mines in the U.S.: CoalMines_US_EIA
+# Surface and Underground Coal Mines in the U.S. — CoalMines US EIA
 
 WorldWideView Rust data-source package for `arcgis.03b7a02fb9c2.l0`.
 

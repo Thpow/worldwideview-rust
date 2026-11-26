@@ -1,4 +1,4 @@
-# Country Boundaries: World_Countries_Generalized
+# Country Boundaries — World Countries Generalized
 
 WorldWideView Rust data-source package for `arcgis.8ae9d064d705.l0`.
 

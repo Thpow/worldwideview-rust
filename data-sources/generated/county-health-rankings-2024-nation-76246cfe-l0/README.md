@@ -1,4 +1,4 @@
-# County Health Rankings 2024: Nation
+# County Health Rankings 2024 — Nation
 
 WorldWideView Rust data-source package for `arcgis.76246cfea2f3.l0`.
 

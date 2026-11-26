@@ -1,4 +1,4 @@
-# Member Utilities: CHELCO Substations
+# Member Utilities — Chelco Substations
 
 WorldWideView Rust data-source package for `arcgis.96fa4b997797.l7`.
 

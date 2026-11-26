@@ -1,4 +1,4 @@
-# OS Open Rivers: OS Open Rivers
+# OS Open Rivers
 
 WorldWideView Rust data-source package for `arcgis.6048e8a5e29b.l0`.
 

@@ -1,4 +1,4 @@
-# Other: Bridges_GCS
+# Other — Bridges GCS
 
 WorldWideView Rust data-source package for `arcgis.a02226fa1620.l0`.
 

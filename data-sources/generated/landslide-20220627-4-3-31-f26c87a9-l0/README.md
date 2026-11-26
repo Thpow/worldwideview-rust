@@ -1,4 +1,4 @@
-# landslide_20220627: 砂防三法 急傾斜地崩壊危険区域｜令和4年3月31日
+# 砂防三法 急傾斜地崩壊危険区域｜令和4年3月31日
 
 WorldWideView Rust data-source package for `arcgis.f26c87a9f895.l0`.
 

@@ -1,4 +1,4 @@
-# West Lake Landfill OU 1 Project Schedule, Bridgeton Mo, EPA 2022 Region 7 (Public Service): West Lake Landfill Site Boun
+# West Lake Landfill OU 1 Project Schedule, Bridgeton Mo, EPA 2022 Region 7 (Public Service)
 
 WorldWideView Rust data-source package for `arcgis.f034b20b0a04.l0`.
 

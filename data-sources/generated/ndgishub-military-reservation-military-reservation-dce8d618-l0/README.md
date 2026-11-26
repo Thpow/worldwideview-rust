@@ -1,4 +1,4 @@
-# NDGISHUB Military Reservation: Military Reservation
+# Ndgishub Military Reservation
 
 WorldWideView Rust data-source package for `arcgis.dce8d6189be3.l0`.
 

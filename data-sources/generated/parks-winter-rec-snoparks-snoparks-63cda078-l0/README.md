@@ -1,4 +1,4 @@
-# PARKS - Winter Rec SnoParks: SnoParks
+# PARKS - Winter Rec SnoParks
 
 WorldWideView Rust data-source package for `arcgis.63cda07872cd.l0`.
 

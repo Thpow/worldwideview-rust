@@ -1,4 +1,4 @@
-# ALL_SCHOOLS_2023: All_Schools_2022
+# ALL Schools 2023 — All Schools 2022
 
 WorldWideView Rust data-source package for `arcgis.31d856fc2398.l0`.
 

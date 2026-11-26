@@ -1,4 +1,4 @@
-# Current Wildfires from IRWIN Public View: Incidents
+# Current Wildfires from IRWIN Public View — Incidents
 
 WorldWideView Rust data-source package for `arcgis.8fd6f547e905.l0`.
 

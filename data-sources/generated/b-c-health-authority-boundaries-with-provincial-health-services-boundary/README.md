@@ -1,4 +1,4 @@
-# B.C. Health Authority Boundaries (with Provincial Health Services Boundary): BC_Health_Authority_Boundary
+# B.C. Health Authority Boundaries (with Provincial Health Services Boundary) — BC Health
 
 WorldWideView Rust data-source package for `arcgis.4fb3c6354b36.l0`.
 

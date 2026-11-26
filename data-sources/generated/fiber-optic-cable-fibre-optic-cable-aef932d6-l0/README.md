@@ -1,4 +1,4 @@
-# Fiber Optic Cable: Fibre Optic Cable
+# Fiber Optic Cable — Fibre Optic Cable
 
 WorldWideView Rust data-source package for `arcgis.aef932d6b3fd.l0`.
 

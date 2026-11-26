@@ -1,4 +1,4 @@
-# KYTC - Traffic Cameras: Traffic Cameras
+# KYTC - Traffic Cameras
 
 WorldWideView Rust data-source package for `arcgis.00715d24d2bf.l0`.
 

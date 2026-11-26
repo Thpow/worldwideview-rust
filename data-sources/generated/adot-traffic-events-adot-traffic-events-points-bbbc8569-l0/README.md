@@ -1,4 +1,4 @@
-# ADOT Traffic Events: ADOT_Traffic_Events_points
+# ADOT Traffic Events — ADOT Traffic Events points
 
 WorldWideView Rust data-source package for `arcgis.bbbc85691610.l0`.
 

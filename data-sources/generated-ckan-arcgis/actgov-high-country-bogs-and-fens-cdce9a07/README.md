@@ -1,4 +1,4 @@
-# ACTGOV High Country Bogs and Fens: ACT High Country Bogs and Fens
+# ACTGOV High Country Bogs and Fens — ACT High Country Bogs and Fens
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

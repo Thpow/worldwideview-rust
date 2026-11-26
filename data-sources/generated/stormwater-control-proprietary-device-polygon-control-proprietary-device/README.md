@@ -1,4 +1,4 @@
-# Stormwater Control Proprietary Device Polygon: Control Proprietary Device Polygon
+# Stormwater Control Proprietary Device Polygon
 
 WorldWideView Rust data-source package for `arcgis.99cd29199baf.l0`.
 

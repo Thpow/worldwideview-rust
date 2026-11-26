@@ -1,4 +1,4 @@
-# United States Border Patrol Sectors: United States Border Patrol Sectors
+# United States Border Patrol Sectors
 
 WorldWideView Rust data-source package for `arcgis.325a78edbc50.l17`.
 

@@ -1,4 +1,4 @@
-# CTX - Condensed Measures (20200504): Drainage_Structure
+# Drainage Structure
 
 WorldWideView Rust data-source package for `arcgis.8f7293b98f1c.l9`.
 

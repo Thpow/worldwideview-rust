@@ -1,4 +1,4 @@
-# View_CurrentSOTrafficIncidents_Update: CurrentSOTrafficIncidents_Update
+# View Current SO Traffic Incidents Update
 
 WorldWideView Rust data-source package for `arcgis.f6b92c84d94f.l0`.
 

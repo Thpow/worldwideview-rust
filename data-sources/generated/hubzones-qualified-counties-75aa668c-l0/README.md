@@ -1,4 +1,4 @@
-# HUBZones: Qualified Counties
+# HUBZones — Qualified Counties
 
 WorldWideView Rust data-source package for `arcgis.75aa668c05e7.l0`.
 

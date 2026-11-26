@@ -1,4 +1,4 @@
-# COVID-19 Weekly Surveillance Data Public: survey
+# COVID-19 Weekly Surveillance Data Public — survey
 
 WorldWideView Rust data-source package for `arcgis.d4ae05fe721c.l0`.
 

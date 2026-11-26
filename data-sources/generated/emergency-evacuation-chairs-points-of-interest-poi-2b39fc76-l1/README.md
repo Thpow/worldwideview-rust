@@ -1,4 +1,4 @@
-# Emergency Evacuation Chairs: Points Of Interest (POI)
+# Emergency Evacuation Chairs — Points Of Interest (POI)
 
 WorldWideView Rust data-source package for `arcgis.2b39fc76dc7a.l1`.
 

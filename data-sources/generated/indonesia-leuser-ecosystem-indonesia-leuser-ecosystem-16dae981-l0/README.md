@@ -1,4 +1,4 @@
-# Indonesia Leuser Ecosystem: Indonesia_Leuser_Ecosystem
+# Indonesia Leuser Ecosystem
 
 WorldWideView Rust data-source package for `arcgis.16dae9816726.l0`.
 

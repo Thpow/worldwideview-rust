@@ -1,4 +1,4 @@
-# City of Santa Rosa Evacuation Zones: City_of_Santa_Rosa_Evacuation_Zones
+# City of Santa Rosa Evacuation Zones
 
 WorldWideView Rust data-source package for `arcgis.ec8f81ac7880.l0`.
 

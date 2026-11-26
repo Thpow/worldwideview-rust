@@ -1,4 +1,4 @@
-# Sheriff Incident Previous Day Response Data (Public Use): Incident Responses - Previous Day
+# Sheriff Incident Previous Day Response Data (Public Use) — Incident Responses - Previous Day
 
 WorldWideView Rust data-source package for `arcgis.bad05f70dee3.l0`.
 

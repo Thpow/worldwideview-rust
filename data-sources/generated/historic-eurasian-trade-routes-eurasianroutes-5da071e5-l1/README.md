@@ -1,4 +1,4 @@
-# Historic_Eurasian_Trade_Routes: EurasianRoutes
+# Historic Eurasian Trade Routes — Eurasian Routes
 
 WorldWideView Rust data-source package for `arcgis.5da071e57814.l1`.
 

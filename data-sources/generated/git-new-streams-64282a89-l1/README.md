@@ -1,4 +1,4 @@
-# GIT_New: Streams
+# GIT New — Streams
 
 WorldWideView Rust data-source package for `arcgis.64282a89e0bb.l1`.
 

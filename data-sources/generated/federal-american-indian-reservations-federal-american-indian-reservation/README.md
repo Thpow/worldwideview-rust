@@ -1,4 +1,4 @@
-# Federal American Indian Reservations: Federal_American_Indian_Reservations
+# Federal American Indian Reservations
 
 WorldWideView Rust data-source package for `arcgis.41a17452810f.l0`.
 

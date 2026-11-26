@@ -1,4 +1,4 @@
-# FSO No Shooting: FSO_No_Shooting
+# FSO No Shooting
 
 WorldWideView Rust data-source package for `arcgis.91c98abc74ac.l0`.
 

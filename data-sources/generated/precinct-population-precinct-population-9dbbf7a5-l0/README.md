@@ -1,4 +1,4 @@
-# Precinct Population : Precinct Population
+# Precinct Population
 
 WorldWideView Rust data-source package for `arcgis.9dbbf7a55cb7.l0`.
 

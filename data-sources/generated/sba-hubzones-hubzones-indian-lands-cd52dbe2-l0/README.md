@@ -1,4 +1,4 @@
-# SBA HUBZones: HUBZones - Indian Lands
+# SBA HUBZones — HUBZones - Indian Lands
 
 WorldWideView Rust data-source package for `arcgis.cd52dbe241b2.l0`.
 

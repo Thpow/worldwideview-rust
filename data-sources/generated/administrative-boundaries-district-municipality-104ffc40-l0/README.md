@@ -1,4 +1,4 @@
-# Administrative Boundaries: District Municipality
+# Administrative Boundaries — District Municipality
 
 WorldWideView Rust data-source package for `arcgis.104ffc404126.l0`.
 

@@ -1,4 +1,4 @@
-# County Health Rankings 2018: County Health Rankings 2018
+# County Health Rankings 2018
 
 WorldWideView Rust data-source package for `arcgis.c2d611adace9.l0`.
 

@@ -1,4 +1,4 @@
-# IDOT Waterway Ferries: Waterway Ferries
+# IDOT Waterway Ferries
 
 WorldWideView Rust data-source package for `arcgis.70dd381f42b0.l0`.
 

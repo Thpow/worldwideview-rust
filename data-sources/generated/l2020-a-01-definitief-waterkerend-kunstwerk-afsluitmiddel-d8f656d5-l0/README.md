@@ -1,4 +1,4 @@
-# L2020-A-01 definitief: Waterkerend kunstwerk: afsluitmiddel
+# L2020-A-01 definitief — afsluitmiddel
 
 WorldWideView Rust data-source package for `arcgis.d8f656d5f98b.l0`.
 

@@ -1,4 +1,4 @@
-# BEAR CONFLICT ZONE: Bear Conflict Zone [Title 4, Ch. 7]
+# BEAR Conflict ZONE — Bear Conflict Zone [Title 4, Ch. 7]
 
 WorldWideView Rust data-source package for `arcgis.9a4cf55407ce.l0`.
 

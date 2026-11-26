@@ -1,4 +1,4 @@
-# DGCOLocations_PollingPlaces: American Legion
+# DGCO Locations Polling Places — American Legion
 
 WorldWideView Rust data-source package for `arcgis.ca1db821fee5.l0`.
 

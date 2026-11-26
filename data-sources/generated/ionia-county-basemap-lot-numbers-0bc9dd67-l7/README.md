@@ -1,4 +1,4 @@
-# Ionia_County_Basemap: Lot Numbers
+# Ionia County Basemap — Lot Numbers
 
 WorldWideView Rust data-source package for `arcgis.0bc9dd672cb0.l7`.
 

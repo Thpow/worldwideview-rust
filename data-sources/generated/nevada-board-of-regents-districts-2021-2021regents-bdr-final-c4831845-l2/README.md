@@ -1,4 +1,4 @@
-# Nevada Board of Regents Districts (2021): 2021Regents_BDR_Final
+# Nevada Board of Regents Districts (2021) — 2021Regents BDR Final
 
 WorldWideView Rust data-source package for `arcgis.c483184551ab.l2`.
 

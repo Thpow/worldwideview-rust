@@ -1,4 +1,4 @@
-# Fontana City Boundary: City Boundary
+# Fontana City Boundary
 
 WorldWideView Rust data-source package for `arcgis.f56618b9a002.l0`.
 

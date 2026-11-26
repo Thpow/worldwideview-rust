@@ -1,4 +1,4 @@
-# erie_zip_codes_confirmed_counts: erie_zip_codes_confirmed_counts
+# erie zip codes confirmed counts
 
 WorldWideView Rust data-source package for `arcgis.9d6e1e1747f3.l0`.
 

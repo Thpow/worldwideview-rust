@@ -1,4 +1,4 @@
-# UWPublicAccessWaterInfrastructureLayers: Water WTP and Reservoirs
+# UW Public Access Water Infrastructure Layers — Water WTP and Reservoirs
 
 WorldWideView Rust data-source package for `arcgis.f3e5e035af28.l1`.
 

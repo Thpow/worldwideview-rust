@@ -1,4 +1,4 @@
-# NZ Volcano Status : val
+# NZ Volcano Status — val
 
 WorldWideView Rust data-source package for `arcgis.4e97c08e8b27.l0`.
 

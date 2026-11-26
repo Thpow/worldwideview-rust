@@ -1,4 +1,4 @@
-# Recreational Routes: RecreationalRoutes
+# Recreational Routes
 
 WorldWideView Rust data-source package for `arcgis.45fa4fba9dde.l0`.
 

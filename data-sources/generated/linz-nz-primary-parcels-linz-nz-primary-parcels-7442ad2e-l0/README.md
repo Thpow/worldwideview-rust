@@ -1,4 +1,4 @@
-# LINZ NZ Primary Parcels: LINZ NZ Primary Parcels
+# LINZ NZ Primary Parcels
 
 WorldWideView Rust data-source package for `arcgis.7442ad2e9853.l0`.
 

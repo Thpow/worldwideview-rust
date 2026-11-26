@@ -1,4 +1,4 @@
-# Type Wells: Type Wells
+# Type Wells
 
 WorldWideView Rust data-source package for `arcgis.7889d5d368f1.l3`.
 

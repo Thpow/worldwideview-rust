@@ -1,4 +1,4 @@
-# Supervisorial Districts  2020 Census: Supervisorial_Districts_2020_Census
+# Supervisorial Districts 2020 Census
 
 WorldWideView Rust data-source package for `arcgis.8791c2b538d0.l0`.
 

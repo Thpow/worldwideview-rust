@@ -1,4 +1,4 @@
-# Smoke_Control_Orders: Smoke Control Orders
+# Smoke Control Orders
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

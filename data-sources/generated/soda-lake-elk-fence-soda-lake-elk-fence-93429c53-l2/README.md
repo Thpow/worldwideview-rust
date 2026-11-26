@@ -1,4 +1,4 @@
-# Soda_Lake_Elk_Fence: Soda_Lake_Elk_Fence
+# Soda Lake Elk Fence
 
 WorldWideView Rust data-source package for `arcgis.93429c5329f1.l2`.
 

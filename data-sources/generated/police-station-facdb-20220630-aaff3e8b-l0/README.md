@@ -1,4 +1,4 @@
-# Police Station: FacDB_20220630
+# Police Station
 
 WorldWideView Rust data-source package for `arcgis.aaff3e8b131a.l0`.
 

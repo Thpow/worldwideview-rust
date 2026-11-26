@@ -1,4 +1,4 @@
-# GIM 2 Parks Biodiversity Nature Development Areas: GIM 2  Parks Biodiversity Nature Development Areas
+# GIM 2 Parks Biodiversity Nature Development Areas
 
 WorldWideView Rust data-source package for `arcgis.3a03de99ce02.l0`.
 

@@ -1,4 +1,4 @@
-# Forest Current Use Parcels: Forest Current Use Parcels
+# Forest Current Use Parcels
 
 WorldWideView Rust data-source package for `arcgis.126ef3148b6d.l0`.
 

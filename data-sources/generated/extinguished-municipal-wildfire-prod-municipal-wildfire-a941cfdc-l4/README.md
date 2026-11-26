@@ -1,4 +1,4 @@
-# Extinguished Municipal Wildfire Prod: Municipal Wildfire
+# Extinguished Municipal Wildfire Prod — Municipal Wildfire
 
 WorldWideView Rust data-source package for `arcgis.a941cfdc6d84.l4`.
 

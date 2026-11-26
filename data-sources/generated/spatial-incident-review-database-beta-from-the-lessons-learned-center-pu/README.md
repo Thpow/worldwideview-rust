@@ -1,4 +1,4 @@
-# Spatial Incident Review Database (beta) from the Lessons Learned Center PublicView: Histomap_Data_Entry
+# Spatial Incident Review Database (beta) from the Lessons Learned Center PublicView — Histomap
 
 WorldWideView Rust data-source package for `arcgis.cd67398cdf5d.l0`.
 

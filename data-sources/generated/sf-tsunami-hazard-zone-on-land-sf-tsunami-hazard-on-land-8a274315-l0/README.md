@@ -1,4 +1,4 @@
-# SF Tsunami Hazard Zone on Land: SF Tsunami Hazard on Land
+# SF Tsunami Hazard Zone on Land — SF Tsunami Hazard on Land
 
 WorldWideView Rust data-source package for `arcgis.8a27431533d7.l0`.
 

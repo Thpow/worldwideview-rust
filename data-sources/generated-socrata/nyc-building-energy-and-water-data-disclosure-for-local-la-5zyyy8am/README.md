@@ -1,4 +1,4 @@
-# NYC Building Energy and Water Data Disclosure for Local Law 84 2023 to Present (Data for Calendar Year 2022-Present)
+# NYC Building Energy and Water Data Disclosure for Local Law 84 2023 to Present (Data for
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

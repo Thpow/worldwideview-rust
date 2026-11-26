@@ -1,4 +1,4 @@
-# WKO_Aandachtsgebieden_service_public_view: Aandachtsgebied Natuur
+# WKO Aandachtsgebieden service public view — Aandachtsgebied Natuur
 
 WorldWideView Rust data-source package for `arcgis.0cd177c41da7.l0`.
 

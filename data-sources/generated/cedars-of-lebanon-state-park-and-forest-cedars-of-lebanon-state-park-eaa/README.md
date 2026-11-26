@@ -1,4 +1,4 @@
-# Cedars of Lebanon State Park and Forest: Cedars of Lebanon State Park
+# Cedars of Lebanon State Park and Forest — Cedars of Lebanon State Park
 
 WorldWideView Rust data-source package for `arcgis.eaa532fea9ee.l0`.
 

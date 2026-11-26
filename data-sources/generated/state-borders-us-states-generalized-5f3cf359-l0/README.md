@@ -1,4 +1,4 @@
-# State_Borders: US_States_Generalized
+# State Borders — US States Generalized
 
 WorldWideView Rust data-source package for `arcgis.5f3cf3598dcf.l0`.
 

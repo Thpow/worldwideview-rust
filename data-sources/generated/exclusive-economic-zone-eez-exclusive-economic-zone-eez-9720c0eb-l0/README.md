@@ -1,4 +1,4 @@
-# Exclusive Economic Zone (EEZ) : Exclusive Economic Zone (EEZ) 
+# Exclusive Economic Zone (EEZ)
 
 WorldWideView Rust data-source package for `arcgis.9720c0ebaa7a.l0`.
 

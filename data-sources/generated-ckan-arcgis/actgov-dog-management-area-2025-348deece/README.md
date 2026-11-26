@@ -1,4 +1,4 @@
-# ACTGOV Dog Management Area 2025: ACTGOV Dog Management Area 2025
+# ACTGOV Dog Management Area 2025
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

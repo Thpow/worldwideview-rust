@@ -1,4 +1,4 @@
-# Bristol Township GIS Data: Address_Points
+# Bristol Township GIS Data — Address Points
 
 WorldWideView Rust data-source package for `arcgis.bc500ac60816.l0`.
 

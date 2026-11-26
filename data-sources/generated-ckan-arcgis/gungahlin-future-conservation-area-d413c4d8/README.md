@@ -1,4 +1,4 @@
-# Gungahlin Future Conservation Area: Gungahlin_Future_Conservation_Area
+# Gungahlin Future Conservation Area
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

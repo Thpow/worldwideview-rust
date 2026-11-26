@@ -1,4 +1,4 @@
-# VDOT Bidirectional Traffic Volume 2022: Traffic Volume ADT
+# VDOT Bidirectional Traffic Volume 2022 — Traffic Volume ADT
 
 WorldWideView Rust data-source package for `arcgis.a8da35dd9ce5.l0`.
 

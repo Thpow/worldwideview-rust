@@ -1,4 +1,4 @@
-# Power Plants in the U.S.: PowerPlants_US_EIA
+# Power Plants in the U.S. — PowerPlants US EIA
 
 WorldWideView Rust data-source package for `arcgis.b063316fac73.l0`.
 

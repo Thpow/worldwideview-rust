@@ -1,4 +1,4 @@
-# Water body labels: Water course labels
+# Water body labels — Water course labels
 
 WorldWideView Rust data-source package for `arcgis.c9b50d36fd1c.l0`.
 

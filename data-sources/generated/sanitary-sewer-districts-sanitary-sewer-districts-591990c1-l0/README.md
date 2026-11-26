@@ -1,4 +1,4 @@
-# Sanitary Sewer Districts: Sanitary Sewer Districts
+# Sanitary Sewer Districts
 
 WorldWideView Rust data-source package for `arcgis.591990c106f5.l0`.
 

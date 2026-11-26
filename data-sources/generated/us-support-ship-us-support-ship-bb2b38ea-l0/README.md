@@ -1,4 +1,4 @@
-# US_Support_Ship: US_Support_Ship
+# US Support Ship
 
 WorldWideView Rust data-source package for `arcgis.bb2b38ea0e75.l0`.
 

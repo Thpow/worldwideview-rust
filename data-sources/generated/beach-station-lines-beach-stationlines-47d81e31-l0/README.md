@@ -1,4 +1,4 @@
-# Beach Station Lines: Beach_StationLines
+# Beach Station Lines
 
 WorldWideView Rust data-source package for `arcgis.47d81e312f57.l0`.
 

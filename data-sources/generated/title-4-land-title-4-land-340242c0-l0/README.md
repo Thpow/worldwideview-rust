@@ -1,4 +1,4 @@
-# Title 4 Land: Title 4 Land
+# Title 4 Land
 
 WorldWideView Rust data-source package for `arcgis.340242c05757.l0`.
 

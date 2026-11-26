@@ -1,4 +1,4 @@
-# National Cycle Network (Public): National_Cycle_Network_Public
+# National Cycle Network (Public)
 
 WorldWideView Rust data-source package for `arcgis.5defd254e787.l0`.
 

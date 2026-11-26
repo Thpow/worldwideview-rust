@@ -1,4 +1,4 @@
-# ODOT Traffic Construction: TripCheck_Construction_Data_Upload
+# ODOT Traffic Construction — TripCheck Construction Data Upload
 
 WorldWideView Rust data-source package for `arcgis.3acbc4f948ea.l0`.
 

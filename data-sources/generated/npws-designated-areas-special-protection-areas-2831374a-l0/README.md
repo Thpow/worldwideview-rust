@@ -1,4 +1,4 @@
-# NPWS Designated Areas: Special Protection Areas
+# NPWS Designated Areas — Special Protection Areas
 
 WorldWideView Rust data-source package for `arcgis.2831374a4450.l0`.
 

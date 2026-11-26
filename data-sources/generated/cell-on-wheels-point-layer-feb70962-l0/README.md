@@ -1,4 +1,4 @@
-# Cell On Wheels: Point layer
+# Cell On Wheels — Point layer
 
 WorldWideView Rust data-source package for `arcgis.feb709626e0b.l0`.
 

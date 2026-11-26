@@ -1,4 +1,4 @@
-# Camping Public: Public Camping
+# Camping Public — Public Camping
 
 WorldWideView Rust data-source package for `arcgis.fb16ff7c51d1.l0`.
 

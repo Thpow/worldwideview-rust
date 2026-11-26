@@ -1,4 +1,4 @@
-# Other Designations: Air Quality Management Area SD54
+# Other Designations — Air Quality Management Area SD54
 
 WorldWideView Rust data-source package for `arcgis.2133dc360279.l1`.
 

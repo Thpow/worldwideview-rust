@@ -1,4 +1,4 @@
-# CityFacilities: City Facilities
+# City Facilities
 
 WorldWideView Rust data-source package for `arcgis.ad57d5bfc7a5.l1`.
 

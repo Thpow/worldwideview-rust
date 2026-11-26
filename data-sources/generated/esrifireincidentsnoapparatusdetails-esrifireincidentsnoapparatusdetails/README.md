@@ -1,4 +1,4 @@
-# ESRIFireIncidentsnoapparatusdetails: ESRIFireIncidentsnoapparatusdetails
+# ESRI Fire Incidentsnoapparatusdetails
 
 WorldWideView Rust data-source package for `arcgis.d82b9997cfa9.l0`.
 

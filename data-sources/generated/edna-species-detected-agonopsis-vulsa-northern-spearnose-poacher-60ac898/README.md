@@ -1,4 +1,4 @@
-# eDNA Species Detected: Agonopsis vulsa (Northern spearnose poacher)
+# eDNA Species Detected — Agonopsis vulsa (Northern spearnose poacher)
 
 WorldWideView Rust data-source package for `arcgis.60ac898e938e.l0`.
 

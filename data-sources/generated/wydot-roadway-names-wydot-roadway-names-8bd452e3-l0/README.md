@@ -1,4 +1,4 @@
-# WYDOT_Roadway_Names: WYDOT_Roadway_Names
+# WYDOT Roadway Names
 
 WorldWideView Rust data-source package for `arcgis.8bd452e3dfa0.l0`.
 

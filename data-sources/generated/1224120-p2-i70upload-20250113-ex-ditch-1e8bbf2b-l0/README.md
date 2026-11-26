@@ -1,4 +1,4 @@
-# _1224120_P2_I70Upload_20250113: EX Ditch
+# EX Ditch
 
 WorldWideView Rust data-source package for `arcgis.1e8bbf2be6c4.l0`.
 

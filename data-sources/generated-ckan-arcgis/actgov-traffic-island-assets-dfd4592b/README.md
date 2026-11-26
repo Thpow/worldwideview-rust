@@ -1,4 +1,4 @@
-# ACTGOV Traffic Island Assets: ACTGOV Traffic Island Assets
+# ACTGOV Traffic Island Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

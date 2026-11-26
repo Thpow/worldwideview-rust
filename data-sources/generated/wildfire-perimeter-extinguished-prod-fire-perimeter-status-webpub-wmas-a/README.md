@@ -1,4 +1,4 @@
-# Wildfire Perimeter Extinguished (PROD): FIRE_PERIMETER_STATUS_WEBPUB_WMAS
+# Wildfire Perimeter Extinguished (PROD) — FIRE Perimeter Status Webpub WMAS
 
 WorldWideView Rust data-source package for `arcgis.a36e0c9e7276.l3`.
 

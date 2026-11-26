@@ -1,4 +1,4 @@
-# Qualified Opportunity Zones: Opportunity_Zones
+# Qualified Opportunity Zones
 
 WorldWideView Rust data-source package for `arcgis.c28056bb1d37.l0`.
 

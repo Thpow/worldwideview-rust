@@ -1,4 +1,4 @@
-# NCCR_Boundary_stpl83ft: NCCR_Boundary_stpl83ft
+# NCCR Boundary stpl83ft
 
 WorldWideView Rust data-source package for `arcgis.cf621289f3ed.l0`.
 

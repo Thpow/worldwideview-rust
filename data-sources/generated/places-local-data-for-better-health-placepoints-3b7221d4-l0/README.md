@@ -1,4 +1,4 @@
-# PLACES: Local Data for Better Health: PlacePoints
+# Places — PlacePoints
 
 WorldWideView Rust data-source package for `arcgis.3b7221d4e477.l0`.
 

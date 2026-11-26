@@ -1,4 +1,4 @@
-# Low to Moderate Income Population by Tract: Low to Moderate Income Population by Tract
+# Low to Moderate Income Population by Tract
 
 WorldWideView Rust data-source package for `arcgis.3bd6767dcc5e.l4`.
 

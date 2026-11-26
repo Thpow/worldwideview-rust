@@ -1,4 +1,4 @@
-# Indigenous Peoples and European Settlement in Canada, 1630-1823: Indigenous peoples in 1630
+# Indigenous peoples in 1630
 
 WorldWideView Rust data-source package for `arcgis.4e3027644a0e.l0`.
 

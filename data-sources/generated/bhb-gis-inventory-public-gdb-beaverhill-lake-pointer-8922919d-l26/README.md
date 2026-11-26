@@ -1,4 +1,4 @@
-# BHB_GIS_Inventory_Public_gdb: Beaverhill_Lake_Pointer
+# BHB GIS Inventory Public — Beaverhill Lake Pointer
 
 WorldWideView Rust data-source package for `arcgis.8922919d902f.l26`.
 

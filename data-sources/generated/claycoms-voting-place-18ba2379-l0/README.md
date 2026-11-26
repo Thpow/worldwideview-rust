@@ -1,4 +1,4 @@
-# ClayCoMS: Voting Place
+# ClayCoMS — Voting Place
 
 WorldWideView Rust data-source package for `arcgis.18ba23796131.l0`.
 

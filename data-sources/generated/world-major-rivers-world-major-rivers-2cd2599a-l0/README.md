@@ -1,4 +1,4 @@
-# World Major Rivers: World Major Rivers
+# World Major Rivers
 
 WorldWideView Rust data-source package for `arcgis.2cd2599a66d8.l0`.
 

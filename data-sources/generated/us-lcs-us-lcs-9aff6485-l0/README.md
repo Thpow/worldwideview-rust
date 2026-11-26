@@ -1,4 +1,4 @@
-# US_LCS: US_LCS
+# US LCS
 
 WorldWideView Rust data-source package for `arcgis.9aff64856201.l0`.
 

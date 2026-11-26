@@ -1,4 +1,4 @@
-# Pittsburgh Wards: pghdb.sde.Ward
+# Pittsburgh Wards
 
 WorldWideView Rust data-source package for `arcgis.dff605f73fe2.l0`.
 

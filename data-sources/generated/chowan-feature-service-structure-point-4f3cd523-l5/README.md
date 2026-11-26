@@ -1,4 +1,4 @@
-# Chowan_Feature_Service: Structure_Point
+# Chowan Feature Service — Structure Point
 
 WorldWideView Rust data-source package for `arcgis.4f3cd52340dd.l5`.
 

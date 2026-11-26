@@ -1,4 +1,4 @@
-# Natural Events in Canada: Earthquakes 2012
+# Natural Events in Canada — Earthquakes 2012
 
 WorldWideView Rust data-source package for `arcgis.fb8390b4eb31.l0`.
 

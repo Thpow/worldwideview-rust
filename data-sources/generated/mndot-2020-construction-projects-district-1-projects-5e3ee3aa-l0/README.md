@@ -1,4 +1,4 @@
-# MnDOT 2020 Construction Projects: District 1 Projects 
+# MnDOT 2020 Construction Projects — District 1 Projects
 
 WorldWideView Rust data-source package for `arcgis.5e3ee3aa5459.l0`.
 

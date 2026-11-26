@@ -1,4 +1,4 @@
-# GEO1_POLY_PREP_ACTIVE: GEO1_POLY_PREP_ACTIVE
+# GEO1 POLY PREP Active
 
 WorldWideView Rust data-source package for `arcgis.232a535f1e44.l7`.
 

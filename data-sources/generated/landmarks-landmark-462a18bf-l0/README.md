@@ -1,4 +1,4 @@
-# Landmarks: Landmark
+# Landmarks — Landmark
 
 WorldWideView Rust data-source package for `arcgis.462a18bf1f9f.l0`.
 

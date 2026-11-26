@@ -1,4 +1,4 @@
-# Power Plants: Power Plants
+# Power Plants
 
 WorldWideView Rust data-source package for `arcgis.84d8dd8fdb20.l0`.
 

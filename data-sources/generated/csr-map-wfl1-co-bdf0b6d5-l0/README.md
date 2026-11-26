@@ -1,4 +1,4 @@
-# CSR MAP_WFL1: CO
+# CSR MAP
 
 WorldWideView Rust data-source package for `arcgis.bdf0b6d5c739.l0`.
 

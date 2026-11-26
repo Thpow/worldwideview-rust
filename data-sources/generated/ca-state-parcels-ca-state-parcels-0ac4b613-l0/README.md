@@ -1,4 +1,4 @@
-# CA State Parcels: CA State Parcels
+# CA State Parcels
 
 WorldWideView Rust data-source package for `arcgis.0ac4b613e8e2.l0`.
 

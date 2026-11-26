@@ -1,4 +1,4 @@
-# ACTGOV WATER BODY POLY: ACTGOV WATER BODY POLY
+# ACTGOV WATER BODY POLY
 
 WorldWideView Rust data-source package for `arcgis.0466cc9915e0.l0`.
 

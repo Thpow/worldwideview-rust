@@ -1,4 +1,4 @@
-# CDEM Localities: Marae Location
+# CDEM Localities — Marae Location
 
 WorldWideView Rust data-source package for `arcgis.34ececdc3dc7.l1`.
 

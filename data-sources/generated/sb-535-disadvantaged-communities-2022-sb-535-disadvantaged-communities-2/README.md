@@ -1,4 +1,4 @@
-# SB 535 Disadvantaged Communities 2022: SB 535 Disadvantaged Communities 2022 (Census Tracts and Tribal Areas)
+# SB 535 Disadvantaged Communities 2022 — SB 535 Disadvantaged Communities 2022 (Census Tracts
 
 WorldWideView Rust data-source package for `arcgis.3e35e54e2f2c.l0`.
 

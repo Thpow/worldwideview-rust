@@ -1,4 +1,4 @@
-# Travel Sensors: travel_sensors
+# Travel Sensors
 
 WorldWideView Rust data-source package for `arcgis.9776d3e894a7.l0`.
 

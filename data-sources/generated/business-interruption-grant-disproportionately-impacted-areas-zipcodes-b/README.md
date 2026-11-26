@@ -1,4 +1,4 @@
-# Business Interruption Grant Disproportionately Impacted Areas: ZipCodes
+# Business Interruption Grant Disproportionately Impacted Areas — ZipCodes
 
 WorldWideView Rust data-source package for `arcgis.bd238b869c47.l0`.
 

@@ -1,4 +1,4 @@
-# InciWeb Wildfires: Incidents
+# InciWeb Wildfires — Incidents
 
 WorldWideView Rust data-source package for `arcgis.bb21c6fd9394.l0`.
 

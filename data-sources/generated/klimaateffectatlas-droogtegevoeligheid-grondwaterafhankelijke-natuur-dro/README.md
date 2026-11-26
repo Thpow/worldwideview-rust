@@ -1,4 +1,4 @@
-# Klimaateffectatlas - Droogtegevoeligheid grondwaterafhankelijke natuur: Droogtegevoeligheid grondwaterafhankelijke natuu
+# Klimaateffectatlas - Droogtegevoeligheid grondwaterafhankelijke natuur — Droogtegevoeligheid
 
 WorldWideView Rust data-source package for `arcgis.e217d370bb62.l0`.
 

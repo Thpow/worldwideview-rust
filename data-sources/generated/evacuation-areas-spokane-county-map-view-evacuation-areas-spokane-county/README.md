@@ -1,4 +1,4 @@
-# Evacuation Areas Spokane County Map View: Evacuation Areas Spokane County
+# Evacuation Areas Spokane County Map View — Evacuation Areas Spokane County
 
 WorldWideView Rust data-source package for `arcgis.9226c1e6d003.l0`.
 

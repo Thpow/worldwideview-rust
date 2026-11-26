@@ -1,4 +1,4 @@
-# Public Schools: Public Schools
+# Public Schools
 
 WorldWideView Rust data-source package for `arcgis.12776bba9ad3.l4`.
 

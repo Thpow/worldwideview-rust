@@ -1,4 +1,4 @@
-# Calls to Police on Anti Social Behaviour: Calls to Police on Anti Social Behaviour
+# Calls to Police on Anti Social Behaviour
 
 WorldWideView Rust data-source package for `arcgis.b5f7144e1a59.l0`.
 

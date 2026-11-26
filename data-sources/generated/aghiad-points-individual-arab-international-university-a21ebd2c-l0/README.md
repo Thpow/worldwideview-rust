@@ -1,4 +1,4 @@
-# Aghiad_Points_Individual: Arab_International_University
+# Aghiad Points Individual — Arab International University
 
 WorldWideView Rust data-source package for `arcgis.a21ebd2c2934.l0`.
 

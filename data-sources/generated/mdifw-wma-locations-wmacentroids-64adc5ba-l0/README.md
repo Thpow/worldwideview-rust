@@ -1,4 +1,4 @@
-# MDIFW_WMA_Locations: WMACentroids
+# MDIFW WMA Locations — WMA Centroids
 
 WorldWideView Rust data-source package for `arcgis.64adc5ba0add.l0`.
 

@@ -1,4 +1,4 @@
-# EPIC-LA Fire Recovery Cases: EPIC_LA_Case_History_Locations
+# EPIC-LA Fire Recovery Cases — EPIC LA Case History Locations
 
 WorldWideView Rust data-source package for `arcgis.e87c8fcf5a2c.l0`.
 

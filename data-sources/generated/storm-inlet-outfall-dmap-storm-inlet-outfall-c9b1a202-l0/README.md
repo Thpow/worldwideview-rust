@@ -1,4 +1,4 @@
-# Storm Inlet Outfall DMAP: STORM_INLET_OUTFALL
+# Storm Inlet Outfall DMAP — STORM INLET Outfall
 
 WorldWideView Rust data-source package for `arcgis.c9b1a2026933.l0`.
 

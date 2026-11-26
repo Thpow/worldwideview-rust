@@ -1,4 +1,4 @@
-# colorado_municipal_boundaries_wwcovid: colorado_municipal_boundaries_wwcovid
+# colorado municipal boundaries wwcovid
 
 WorldWideView Rust data-source package for `arcgis.31cb1b869ae6.l0`.
 

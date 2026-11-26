@@ -1,4 +1,4 @@
-# E-Rate Open Competitive Bidding: Basic Information (FCC Form 470 and Related Information)
+# E-Rate Open Competitive Bidding — Basic Information (FCC Form 470 and Related Information)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

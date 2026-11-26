@@ -1,4 +1,4 @@
-# Mineral_Static: NewAddress
+# Mineral Static — NewAddress
 
 WorldWideView Rust data-source package for `arcgis.78b299337b05.l0`.
 

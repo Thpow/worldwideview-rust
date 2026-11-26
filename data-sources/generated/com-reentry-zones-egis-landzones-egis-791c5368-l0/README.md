@@ -1,4 +1,4 @@
-# CoM Reentry Zones EGIS: LandZones_EGIS
+# CoM Reentry Zones EGIS — LandZones EGIS
 
 WorldWideView Rust data-source package for `arcgis.791c5368b7f3.l0`.
 

@@ -1,4 +1,4 @@
-# Generations of the United States: Country
+# Generations of the United States — Country
 
 WorldWideView Rust data-source package for `arcgis.c2f4f9ecde3f.l0`.
 

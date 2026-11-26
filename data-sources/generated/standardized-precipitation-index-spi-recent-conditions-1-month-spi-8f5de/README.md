@@ -1,4 +1,4 @@
-# Standardized Precipitation Index (SPI) Recent Conditions: 1-month SPI
+# Standardized Precipitation Index (SPI) Recent Conditions — 1-month SPI
 
 WorldWideView Rust data-source package for `arcgis.8f5deec9956e.l0`.
 

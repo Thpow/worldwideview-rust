@@ -1,4 +1,4 @@
-# LakeRoosevelt: 1160_1290
+# Lake Roosevelt
 
 WorldWideView Rust data-source package for `arcgis.89e450de8990.l0`.
 

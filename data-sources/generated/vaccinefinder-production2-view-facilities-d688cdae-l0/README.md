@@ -1,4 +1,4 @@
-# VaccineFinder_Production2_View: Facilities
+# Vaccine Finder Production2 View — Facilities
 
 WorldWideView Rust data-source package for `arcgis.d688cdae960f.l0`.
 

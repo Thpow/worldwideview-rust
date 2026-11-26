@@ -1,4 +1,4 @@
-# Welsh Unmonitored CSOs 2020: Welsh Unmonitored CSOs 2020
+# Welsh Unmonitored CSOs 2020
 
 WorldWideView Rust data-source package for `arcgis.9cb72655a709.l0`.
 

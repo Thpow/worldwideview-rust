@@ -1,4 +1,4 @@
-# eclipse2024_TemperatureClim: eclipse2024_3hrClimatology
+# eclipse2024 Temperature Clim — eclipse2024 3hr Climatology
 
 WorldWideView Rust data-source package for `arcgis.1a0185bc6b49.l0`.
 

@@ -1,4 +1,4 @@
-# Weekly COVID Testing Site Update 1: Weekly_COVID_Testing_Site_Update
+# Weekly COVID Testing Site Update 1 — Weekly COVID Testing Site Update
 
 WorldWideView Rust data-source package for `arcgis.5beba29aa455.l0`.
 

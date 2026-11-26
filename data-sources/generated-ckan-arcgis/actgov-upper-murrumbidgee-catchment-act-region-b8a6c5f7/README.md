@@ -1,4 +1,4 @@
-# ACTGOV Upper Murrumbidgee Catchment ACT Region: UpperMurrumbidgeeCatchmentBoundary_GDA2020
+# ACTGOV Upper Murrumbidgee Catchment ACT Region — Upper Murrumbidgee Catchment Boundary GDA2020
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

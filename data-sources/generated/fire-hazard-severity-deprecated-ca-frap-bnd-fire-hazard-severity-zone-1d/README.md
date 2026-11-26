@@ -1,4 +1,4 @@
-# Fire Hazard Severity (Deprecated): CA_FRAP_BND_FIRE_HAZARD_SEVERITY_ZONE
+# Fire Hazard Severity ( ) — CA FRAP BND FIRE Hazard Severity ZONE
 
 WorldWideView Rust data-source package for `arcgis.1d227635f044.l0`.
 

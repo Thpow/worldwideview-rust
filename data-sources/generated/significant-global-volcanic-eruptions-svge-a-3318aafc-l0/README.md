@@ -1,4 +1,4 @@
-# Significant Global Volcanic Eruptions: SVGE_A
+# Significant Global Volcanic Eruptions — SVGE A
 
 WorldWideView Rust data-source package for `arcgis.3318aafcd304.l0`.
 

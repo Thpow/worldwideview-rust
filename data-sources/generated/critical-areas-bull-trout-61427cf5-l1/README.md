@@ -1,4 +1,4 @@
-# Critical Areas: Bull Trout
+# Critical Areas — Bull Trout
 
 WorldWideView Rust data-source package for `arcgis.61427cf57f16.l1`.
 

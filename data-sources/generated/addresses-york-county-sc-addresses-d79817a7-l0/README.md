@@ -1,4 +1,4 @@
-# Addresses (York County, SC): Addresses
+# Addresses (York County, SC) — Addresses
 
 WorldWideView Rust data-source package for `arcgis.d79817a71b4d.l0`.
 

@@ -1,4 +1,4 @@
-# Vaccination Dashboard AGOL v4 PUBLIC_VIEW: Providers
+# Vaccination Dashboard AGOL Public VIEW — Providers
 
 WorldWideView Rust data-source package for `arcgis.51d4c310f1fe.l0`.
 

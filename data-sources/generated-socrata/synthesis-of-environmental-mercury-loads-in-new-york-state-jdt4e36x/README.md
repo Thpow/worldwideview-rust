@@ -1,4 +1,4 @@
-# Synthesis of Environmental Mercury Loads in New York State (1969-2017): Sample Events
+# Sample Events
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

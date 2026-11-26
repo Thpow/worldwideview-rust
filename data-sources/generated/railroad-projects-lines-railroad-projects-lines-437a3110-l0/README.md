@@ -1,4 +1,4 @@
-# Railroad Projects Lines: Railroad Projects Lines
+# Railroad Projects Lines
 
 WorldWideView Rust data-source package for `arcgis.437a3110ef55.l0`.
 

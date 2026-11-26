@@ -1,4 +1,4 @@
-# High Cost: Connect America Fund Broadband Map (CAF Map)
+# High Cost — Connect America Fund Broadband Map (CAF Map)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

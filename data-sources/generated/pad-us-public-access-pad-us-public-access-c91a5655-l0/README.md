@@ -1,4 +1,4 @@
-# PAD-US Public Access: PAD-US Public Access
+# PAD-US Public Access
 
 WorldWideView Rust data-source package for `arcgis.c91a5655a1be.l0`.
 

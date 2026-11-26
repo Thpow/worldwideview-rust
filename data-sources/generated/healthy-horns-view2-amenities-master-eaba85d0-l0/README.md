@@ -1,4 +1,4 @@
-# Healthy_Horns_view2: Amenities_MASTER
+# Healthy Horns view2 — Amenities Master
 
 WorldWideView Rust data-source package for `arcgis.eaba85d015fb.l0`.
 

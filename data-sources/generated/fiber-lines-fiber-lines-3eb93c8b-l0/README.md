@@ -1,4 +1,4 @@
-# Fiber Lines: Fiber_Lines
+# Fiber Lines
 
 WorldWideView Rust data-source package for `arcgis.3eb93c8bcda0.l0`.
 

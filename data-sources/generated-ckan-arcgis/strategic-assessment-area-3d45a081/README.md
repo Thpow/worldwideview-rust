@@ -1,4 +1,4 @@
-# Strategic Assessment Area: Strategic_Assessment_Area
+# Strategic Assessment Area
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

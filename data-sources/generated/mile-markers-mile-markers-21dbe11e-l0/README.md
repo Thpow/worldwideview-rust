@@ -1,4 +1,4 @@
-# Mile Markers: Mile Markers
+# Mile Markers
 
 WorldWideView Rust data-source package for `arcgis.21dbe11e5bd7.l0`.
 

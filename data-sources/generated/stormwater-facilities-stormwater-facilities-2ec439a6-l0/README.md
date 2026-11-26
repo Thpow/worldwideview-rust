@@ -1,4 +1,4 @@
-# Stormwater Facilities: Stormwater Facilities
+# Stormwater Facilities
 
 WorldWideView Rust data-source package for `arcgis.2ec439a62f6f.l0`.
 

@@ -1,4 +1,4 @@
-# Température annuelle moyenne en °C 1960-1990: WorldTempC
+# WorldTempC
 
 WorldWideView Rust data-source package for `arcgis.585a2f35bf37.l0`.
 

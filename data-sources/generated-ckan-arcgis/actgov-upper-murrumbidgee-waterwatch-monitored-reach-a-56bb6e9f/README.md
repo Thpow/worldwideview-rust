@@ -1,4 +1,4 @@
-# ACTGOV Upper Murrumbidgee Waterwatch Monitored Reach - Annual Data Waterbodies: Waterwatch_reach_data_poly_20250212
+# ACTGOV Upper Murrumbidgee Waterwatch Monitored Reach - Annual Data Waterbodies
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

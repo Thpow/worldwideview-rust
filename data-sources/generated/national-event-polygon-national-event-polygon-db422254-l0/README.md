@@ -1,4 +1,4 @@
-# National_Event_Polygon: National_Event_Polygon
+# National Event Polygon
 
 WorldWideView Rust data-source package for `arcgis.db422254ca82.l0`.
 

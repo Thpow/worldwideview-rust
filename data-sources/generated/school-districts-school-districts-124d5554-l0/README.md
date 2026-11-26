@@ -1,4 +1,4 @@
-# School Districts: School Districts
+# School Districts
 
 WorldWideView Rust data-source package for `arcgis.124d555485e3.l0`.
 

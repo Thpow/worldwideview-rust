@@ -1,4 +1,4 @@
-# ACTGOV Irrigation Control Box Assets: ACTGOV Irrigation Control Box Assets
+# ACTGOV Irrigation Control Box Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

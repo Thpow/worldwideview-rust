@@ -1,4 +1,4 @@
-# LVMPD Calls For Service - Last 30 Days: Calls For Service - Last 30 Days
+# LVMPD Calls For Service - Last 30 Days
 
 WorldWideView Rust data-source package for `arcgis.6a371d1a491a.l0`.
 

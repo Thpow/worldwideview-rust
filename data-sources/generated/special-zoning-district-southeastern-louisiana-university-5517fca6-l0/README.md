@@ -1,4 +1,4 @@
-# Special Zoning District: Southeastern Louisiana University
+# Special Zoning District — Southeastern Louisiana University
 
 WorldWideView Rust data-source package for `arcgis.5517fca6be92.l0`.
 

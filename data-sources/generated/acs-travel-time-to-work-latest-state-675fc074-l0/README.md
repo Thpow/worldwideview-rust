@@ -1,4 +1,4 @@
-# ACS Travel Time To Work (Latest): State
+# ACS Travel Time To Work (Latest) — State
 
 WorldWideView Rust data-source package for `arcgis.675fc074d038.l0`.
 

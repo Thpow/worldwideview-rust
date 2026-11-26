@@ -1,4 +1,4 @@
-# Ponds: Ponds
+# Ponds
 
 WorldWideView Rust data-source package for `arcgis.d301485de58e.l0`.
 

@@ -1,4 +1,4 @@
-# Archeology and Forests: Archeological Point
+# Archeology and Forests — Archeological Point
 
 WorldWideView Rust data-source package for `arcgis.d1fcda942187.l1`.
 

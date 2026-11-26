@@ -1,4 +1,4 @@
-# nynta_acs2015_5yrsPoverty: nynta_acs2015_5yrsPoverty
+# nynta acs2015 5yrsPoverty
 
 WorldWideView Rust data-source package for `arcgis.73f617aad242.l0`.
 

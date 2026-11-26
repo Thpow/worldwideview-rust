@@ -1,4 +1,4 @@
-# Global Water Stores_WFL1: World Major Rivers
+# Global Water Stores — World Major Rivers
 
 WorldWideView Rust data-source package for `arcgis.a94ee3d4da53.l2`.
 

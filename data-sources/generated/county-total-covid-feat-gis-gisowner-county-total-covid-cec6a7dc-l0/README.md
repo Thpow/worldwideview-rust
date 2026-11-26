@@ -1,4 +1,4 @@
-# County_Total_COVID_Feat: GIS.GISOWNER.County_Total_Covid
+# County Total COVID Feat — GIS.Gisowner.County Total Covid
 
 WorldWideView Rust data-source package for `arcgis.cec6a7dcd054.l0`.
 

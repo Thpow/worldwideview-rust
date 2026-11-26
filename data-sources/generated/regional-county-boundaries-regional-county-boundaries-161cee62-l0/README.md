@@ -1,4 +1,4 @@
-# Regional County Boundaries: Regional County Boundaries
+# Regional County Boundaries
 
 WorldWideView Rust data-source package for `arcgis.161cee6222f8.l0`.
 

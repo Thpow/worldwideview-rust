@@ -1,4 +1,4 @@
-# Northern Turnpike Connector Layers: County Seats
+# Northern Turnpike Connector Layers — County Seats
 
 WorldWideView Rust data-source package for `arcgis.3c66de9844fc.l3`.
 

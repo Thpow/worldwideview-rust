@@ -1,4 +1,4 @@
-# ImpactedArea_dashboard: Impacted Area
+# Impacted Area dashboard — Impacted Area
 
 WorldWideView Rust data-source package for `arcgis.ed78bd5b13c9.l0`.
 

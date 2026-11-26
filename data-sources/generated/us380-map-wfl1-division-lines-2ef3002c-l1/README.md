@@ -1,4 +1,4 @@
-# US380 Map_WFL1: Division_Lines
+# US380 Map — Division Lines
 
 WorldWideView Rust data-source package for `arcgis.2ef3002c35ec.l1`.
 

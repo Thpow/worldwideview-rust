@@ -1,4 +1,4 @@
-# USDA 2023 Plant Hardiness Zones: USDA 2023 Plant Hardiness Full Zones
+# USDA 2023 Plant Hardiness Zones — USDA 2023 Plant Hardiness Full Zones
 
 WorldWideView Rust data-source package for `arcgis.a3a368ba05f2.l0`.
 

@@ -1,4 +1,4 @@
-# Police Zone: Police Zone
+# Police Zone
 
 WorldWideView Rust data-source package for `arcgis.f876f3dde603.l0`.
 

@@ -1,4 +1,4 @@
-# ArcOnlineNvStateClaims: Nevada Active, Pending, Submitted, and Filed Mining Claims Listings Points
+# Arc Online Nv State Claims — Nevada Active, Pending, Submitted, and Filed Mining Claims
 
 WorldWideView Rust data-source package for `arcgis.b41e9d24ab78.l1`.
 

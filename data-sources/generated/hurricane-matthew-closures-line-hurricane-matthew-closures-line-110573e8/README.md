@@ -1,4 +1,4 @@
-# Hurricane Matthew Closures Line: Hurricane_Matthew_Closures_Line
+# Hurricane Matthew Closures Line
 
 WorldWideView Rust data-source package for `arcgis.110573e81b86.l0`.
 

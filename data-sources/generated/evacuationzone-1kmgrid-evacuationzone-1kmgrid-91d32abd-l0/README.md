@@ -1,4 +1,4 @@
-# EvacuationZone_1kmGRID: EvacuationZone_1kmGRID
+# Evacuation Zone 1kmGRID
 
 WorldWideView Rust data-source package for `arcgis.91d32abd95eb.l0`.
 

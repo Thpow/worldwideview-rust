@@ -1,4 +1,4 @@
-# Los Angeles County - Augmented Cooling Centers (View): LA_County_Regional_Cooling_Centers_Augmented
+# Los Angeles County - Augmented Cooling Centers (View) — LA County Regional Cooling Centers
 
 WorldWideView Rust data-source package for `arcgis.924fa733c10c.l0`.
 

@@ -1,4 +1,4 @@
-# SB County Supervisor Districts: SBC Supervisor_Districts
+# SB County Supervisor Districts — SBC Supervisor Districts
 
 WorldWideView Rust data-source package for `arcgis.e170ae3cb084.l0`.
 

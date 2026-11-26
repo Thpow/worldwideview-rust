@@ -1,4 +1,4 @@
-# British Columbia Parks Ecological Reserves and Protected Areas: BC Parks EcoRes and PAs
+# British Columbia Parks Ecological Reserves and Protected Areas — BC Parks EcoRes and PAs
 
 WorldWideView Rust data-source package for `arcgis.6773e6a38f27.l0`.
 

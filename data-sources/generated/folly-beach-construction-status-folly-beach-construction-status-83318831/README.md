@@ -1,4 +1,4 @@
-# Folly Beach Construction Status: Folly Beach Construction Status
+# Folly Beach Construction Status
 
 WorldWideView Rust data-source package for `arcgis.833188316bfd.l6`.
 

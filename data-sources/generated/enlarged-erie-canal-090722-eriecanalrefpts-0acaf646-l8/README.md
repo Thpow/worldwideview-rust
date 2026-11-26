@@ -1,4 +1,4 @@
-# Enlarged Erie Canal 090722: ErieCanalRefPts
+# Enlarged Erie Canal 090722 — Erie Canal Ref Pts
 
 WorldWideView Rust data-source package for `arcgis.0acaf646470d.l8`.
 

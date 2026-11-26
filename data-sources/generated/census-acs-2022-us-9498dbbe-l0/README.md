@@ -1,4 +1,4 @@
-# CENSUS_ACS_2022: US
+# CENSUS ACS 2022
 
 WorldWideView Rust data-source package for `arcgis.9498dbbe14c2.l0`.
 

@@ -1,4 +1,4 @@
-# Mask for Marin County: dtl_cnty
+# Mask for Marin County — dtl cnty
 
 WorldWideView Rust data-source package for `arcgis.8ec141c61f14.l0`.
 

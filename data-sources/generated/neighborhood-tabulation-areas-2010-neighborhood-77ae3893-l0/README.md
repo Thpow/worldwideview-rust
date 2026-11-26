@@ -1,4 +1,4 @@
-# Neighborhood Tabulation Areas (2010): Neighborhood
+# Neighborhood Tabulation Areas (2010) — Neighborhood
 
 WorldWideView Rust data-source package for `arcgis.77ae38931459.l0`.
 

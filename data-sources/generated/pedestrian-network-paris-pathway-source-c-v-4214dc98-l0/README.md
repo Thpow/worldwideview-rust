@@ -1,4 +1,4 @@
-# Pedestrian Network: PARIS_PATHWAY_SOURCE_C_V
+# Pedestrian Network — PARIS Pathway Source C V
 
 WorldWideView Rust data-source package for `arcgis.4214dc986573.l0`.
 

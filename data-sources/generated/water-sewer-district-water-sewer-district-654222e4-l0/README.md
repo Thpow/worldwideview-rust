@@ -1,4 +1,4 @@
-# Water Sewer District: Water Sewer District
+# Water Sewer District
 
 WorldWideView Rust data-source package for `arcgis.654222e4fa97.l0`.
 

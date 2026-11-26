@@ -1,4 +1,4 @@
-# ACTGOV Traffic Signal Site Assets: ACTGOV Traffic Signal Site Assets
+# ACTGOV Traffic Signal Site Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

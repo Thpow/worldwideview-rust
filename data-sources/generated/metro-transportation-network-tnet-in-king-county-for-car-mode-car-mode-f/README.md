@@ -1,4 +1,4 @@
-# Metro Transportation Network (TNET) in King County for Car Mode: CAR Mode from Transportation Network
+# Metro Transportation Network (TNET) in King County for Car Mode — CAR Mode from Transportation
 
 WorldWideView Rust data-source package for `arcgis.7ba684b9a011.l0`.
 

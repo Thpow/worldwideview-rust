@@ -1,4 +1,4 @@
-# Universal Pre-K: FacDB_20220630
+# Universal Pre-K
 
 WorldWideView Rust data-source package for `arcgis.c4bc50319130.l0`.
 

@@ -1,4 +1,4 @@
-# ESSIL_Data_Model_Electricity: Electricity_Pole
+# ESSIL Data Model Electricity — Electricity Pole
 
 WorldWideView Rust data-source package for `arcgis.a7ff37ade436.l8`.
 

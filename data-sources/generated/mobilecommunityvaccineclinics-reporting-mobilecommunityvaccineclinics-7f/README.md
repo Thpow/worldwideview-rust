@@ -1,4 +1,4 @@
-# MobileCommunityVaccineClinics_Reporting: MobileCommunityVaccineClinics
+# Mobile Community Vaccine Clinics Reporting — Mobile Community Vaccine Clinics
 
 WorldWideView Rust data-source package for `arcgis.7f8e3d386075.l0`.
 

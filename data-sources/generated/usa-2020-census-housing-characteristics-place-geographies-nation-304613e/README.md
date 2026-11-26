@@ -1,4 +1,4 @@
-# USA 2020 Census Housing Characteristics - Place Geographies: Nation
+# USA 2020 Census Housing Characteristics - Place Geographies — Nation
 
 WorldWideView Rust data-source package for `arcgis.304613e0a170.l0`.
 

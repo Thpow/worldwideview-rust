@@ -1,4 +1,4 @@
-# public_features_v2 public view AlertSanDiego: Localized Hazards
+# public features public view Alert San Diego — Localized Hazards
 
 WorldWideView Rust data-source package for `arcgis.521e82fb258e.l0`.
 

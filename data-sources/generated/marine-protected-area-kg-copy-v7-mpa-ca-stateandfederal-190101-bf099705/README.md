@@ -1,4 +1,4 @@
-# Marine Protected Area KG copy: V7_MPA_CA_StateAndFederal_190101
+# Marine Protected Area KG — MPA CA State And Federal 190101
 
 WorldWideView Rust data-source package for `arcgis.bf099705528b.l0`.
 

@@ -461,6 +461,8 @@ fn fallback_render_options(entity: &GeoEntity, rendering: Option<&RenderingConfi
         "color": color,
         "size": size,
         "iconUrl": rendering.and_then(|config| config.icon.clone()),
+        "iconColor": rendering.and_then(|config| config.icon_color.clone()),
+        "iconScale": rendering.and_then(|config| config.icon_scale),
         "modelUrl": rendering.and_then(|config| config.model_url.clone()),
         "labelText": entity.label,
     })
@@ -6178,6 +6180,8 @@ fn confirm_geojson_import(state: Rc<RefCell<FrontendState>>) {
                 entity_type: "point".into(),
                 color: Some(color),
                 icon: None,
+                icon_color: None,
+                icon_scale: None,
                 size_field: None,
                 label_field: None,
                 model_url: None,

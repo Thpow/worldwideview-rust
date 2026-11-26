@@ -1,4 +1,4 @@
-# Hospitals_public: Hospitals
+# Hospitals public — Hospitals
 
 WorldWideView Rust data-source package for `arcgis.a445f86cf354.l0`.
 

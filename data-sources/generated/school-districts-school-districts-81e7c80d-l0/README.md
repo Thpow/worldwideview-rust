@@ -1,4 +1,4 @@
-# School Districts: School Districts
+# School Districts (SCGISAdmin)
 
 WorldWideView Rust data-source package for `arcgis.81e7c80da1fa.l0`.
 

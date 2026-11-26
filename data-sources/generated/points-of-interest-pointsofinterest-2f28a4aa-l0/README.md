@@ -1,4 +1,4 @@
-# Points of Interest: PointsOfInterest
+# Points of Interest
 
 WorldWideView Rust data-source package for `arcgis.2f28a4aa168e.l0`.
 

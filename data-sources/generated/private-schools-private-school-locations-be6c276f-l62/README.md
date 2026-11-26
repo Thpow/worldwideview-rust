@@ -1,4 +1,4 @@
-# Private Schools: Private School Locations
+# Private Schools — Private School Locations
 
 WorldWideView Rust data-source package for `arcgis.be6c276f2021.l62`.
 

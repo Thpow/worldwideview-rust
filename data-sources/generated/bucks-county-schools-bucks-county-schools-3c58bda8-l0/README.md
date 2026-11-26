@@ -1,4 +1,4 @@
-# Bucks County Schools: Bucks County Schools
+# Bucks County Schools
 
 WorldWideView Rust data-source package for `arcgis.3c58bda85e8c.l0`.
 

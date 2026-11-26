@@ -1,4 +1,4 @@
-# Highways: Highways
+# Highways
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

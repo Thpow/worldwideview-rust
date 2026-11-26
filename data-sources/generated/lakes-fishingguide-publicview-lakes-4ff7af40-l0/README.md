@@ -1,4 +1,4 @@
-# Lakes_FishingGuide_PublicView: Lakes
+# Lakes Fishing Guide PublicView — Lakes
 
 WorldWideView Rust data-source package for `arcgis.4ff7af402780.l0`.
 

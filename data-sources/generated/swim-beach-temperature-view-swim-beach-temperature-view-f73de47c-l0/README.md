@@ -1,4 +1,4 @@
-# Swim beach temperature view: Swim_beach_temperature_view
+# Swim beach temperature view
 
 WorldWideView Rust data-source package for `arcgis.f73de47c3a9a.l0`.
 

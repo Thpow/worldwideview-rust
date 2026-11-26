@@ -1,4 +1,4 @@
-# Coral Bleaching Heat Stress: Stations
+# Coral Bleaching Heat Stress — Stations
 
 WorldWideView Rust data-source package for `arcgis.69d0acc52982.l0`.
 

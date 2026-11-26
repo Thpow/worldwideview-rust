@@ -1,4 +1,4 @@
-# Incidents_public: Points
+# Incidents public — Points (Coconino County GIS)
 
 WorldWideView Rust data-source package for `arcgis.aec629704bd3.l0`.
 

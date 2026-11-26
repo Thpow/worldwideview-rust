@@ -1,4 +1,4 @@
-# Landscape Sensitivity to Wind Energy Development: Landscape Sensitivity to Wind Energy Development
+# Landscape Sensitivity to Wind Energy Development
 
 WorldWideView Rust data-source package for `arcgis.547173c2c0f0.l0`.
 

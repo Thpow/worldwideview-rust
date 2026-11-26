@@ -1,4 +1,4 @@
-# -: Fires
+# Fires
 
 WorldWideView Rust data-source package for `arcgis.13fb586f7c0e.l23`.
 

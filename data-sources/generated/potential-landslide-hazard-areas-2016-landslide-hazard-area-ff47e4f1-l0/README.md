@@ -1,4 +1,4 @@
-# Potential landslide hazard areas 2016: Landslide Hazard Area
+# Potential landslide hazard areas 2016 — Landslide Hazard Area
 
 WorldWideView Rust data-source package for `arcgis.ff47e4f12acd.l0`.
 

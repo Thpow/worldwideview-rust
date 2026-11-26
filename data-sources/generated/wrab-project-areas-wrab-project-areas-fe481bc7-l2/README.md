@@ -1,4 +1,4 @@
-# WRAB Project Areas: WRAB_Project_Areas
+# WRAB Project Areas
 
 WorldWideView Rust data-source package for `arcgis.fe481bc7c78d.l2`.
 

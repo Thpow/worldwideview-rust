@@ -1,4 +1,4 @@
-# Utah City and Town Locations: CitiesTownsLocations
+# Utah City and Town Locations — Cities Towns Locations
 
 WorldWideView Rust data-source package for `arcgis.62a6b78d53a9.l0`.
 

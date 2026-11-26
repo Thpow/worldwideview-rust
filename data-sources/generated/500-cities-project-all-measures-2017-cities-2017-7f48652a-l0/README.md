@@ -1,4 +1,4 @@
-# 500 Cities Project All Measures 2017: Cities_2017
+# 500 Cities Project All Measures 2017 — Cities 2017
 
 WorldWideView Rust data-source package for `arcgis.7f48652a3542.l0`.
 

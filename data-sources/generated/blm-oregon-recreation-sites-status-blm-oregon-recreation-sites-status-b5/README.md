@@ -1,4 +1,4 @@
-# BLM Oregon Recreation Sites Status: BLM Oregon Recreation Sites Status
+# BLM Oregon Recreation Sites Status
 
 WorldWideView Rust data-source package for `arcgis.b5ef3fb2f312.l0`.
 

@@ -1,4 +1,4 @@
-# Shellfish: Shellfish Sample Stations
+# Shellfish — Shellfish Sample Stations
 
 WorldWideView Rust data-source package for `arcgis.f0468fb69aed.l6`.
 

@@ -1,4 +1,4 @@
-# 2021 Census - General Community Profile: Australia
+# 2021 Census - General Community Profile — Australia
 
 WorldWideView Rust data-source package for `arcgis.f09f5e102b36.l0`.
 

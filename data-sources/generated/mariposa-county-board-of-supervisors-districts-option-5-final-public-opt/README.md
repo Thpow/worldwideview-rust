@@ -1,4 +1,4 @@
-# Mariposa County Board of Supervisors Districts- Option 5 Final PUBLIC: Option 5 FINAL
+# Mariposa County Board of Supervisors Districts- Option 5 Final Public — Option 5 FINAL
 
 WorldWideView Rust data-source package for `arcgis.16390f73ab5e.l0`.
 

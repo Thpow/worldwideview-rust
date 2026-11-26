@@ -1,4 +1,4 @@
-# EvacZoneLegend: EvacZoneLegend
+# Evac Zone Legend
 
 WorldWideView Rust data-source package for `arcgis.03357ee99af5.l0`.
 

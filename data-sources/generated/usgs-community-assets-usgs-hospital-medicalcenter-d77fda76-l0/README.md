@@ -1,4 +1,4 @@
-# USGS_Community_Assets: USGS_Hospital_MedicalCenter
+# USGS Community Assets — USGS Hospital Medical Center
 
 WorldWideView Rust data-source package for `arcgis.d77fda76ae80.l0`.
 

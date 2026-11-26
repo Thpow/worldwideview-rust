@@ -1,4 +1,4 @@
-# MEMR_Data_August2022: OilShale_Open_Blocks_BH
+# MEMR Data August2022 — OilShale Open Blocks BH
 
 WorldWideView Rust data-source package for `arcgis.17080a2c2345.l1`.
 

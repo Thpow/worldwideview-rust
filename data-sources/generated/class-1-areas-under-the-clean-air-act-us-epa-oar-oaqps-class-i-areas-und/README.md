@@ -1,4 +1,4 @@
-# Class 1 Areas under the Clean Air Act, US EPA, OAR, OAQPS: Class_I_areas_under_the_Clean_Air_Act
+# Class 1 Areas under the Clean Air Act, US EPA, OAR, OAQPS — Class I areas under the Clean Air
 
 WorldWideView Rust data-source package for `arcgis.86b6748fb995.l0`.
 

@@ -1,4 +1,4 @@
-# COVID-19 Vaccination: survey
+# COVID-19 Vaccination — survey
 
 WorldWideView Rust data-source package for `arcgis.805d48c634bc.l0`.
 

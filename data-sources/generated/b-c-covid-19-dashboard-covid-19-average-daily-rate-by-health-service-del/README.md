@@ -1,4 +1,4 @@
-# B.C. COVID-19 Dashboard - COVID-19 Average Daily Rate by Health Service Delivery Area (Retired): HSDA_2018
+# B.C. COVID-19 Dashboard - COVID-19 Average Daily Rate by Health Service Delivery Area (Retired)
 
 WorldWideView Rust data-source package for `arcgis.4519b7e4d93a.l0`.
 

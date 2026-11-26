@@ -1,4 +1,4 @@
-# California Geographic Names: California Geographic Names 2023
+# California Geographic Names — California Geographic Names 2023
 
 WorldWideView Rust data-source package for `arcgis.e7b5180e6577.l0`.
 

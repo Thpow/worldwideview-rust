@@ -1,4 +1,4 @@
-# 2022 Fish Consumption Unit Assessment for New Jersey: 2022 Fish Consumption Unit Assessment
+# 2022 Fish Consumption Unit Assessment for New Jersey — 2022 Fish Consumption Unit Assessment
 
 WorldWideView Rust data-source package for `arcgis.362466f0e5d6.l73`.
 

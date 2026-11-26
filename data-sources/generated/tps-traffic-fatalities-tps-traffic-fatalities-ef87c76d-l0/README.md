@@ -1,4 +1,4 @@
-# tps_traffic_fatalities: tps_traffic_fatalities
+# tps traffic fatalities
 
 WorldWideView Rust data-source package for `arcgis.ef87c76d72a8.l0`.
 

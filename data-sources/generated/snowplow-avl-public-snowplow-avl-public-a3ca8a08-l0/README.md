@@ -1,4 +1,4 @@
-# SnowPlow_AVL_Public: SnowPlow_AVL_Public
+# SnowPlow AVL Public
 
 WorldWideView Rust data-source package for `arcgis.a3ca8a086bbb.l0`.
 

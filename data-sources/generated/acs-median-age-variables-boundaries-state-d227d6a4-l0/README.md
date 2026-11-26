@@ -1,4 +1,4 @@
-# ACS Median Age Variables - Boundaries: State
+# ACS Median Age Variables - Boundaries — State
 
 WorldWideView Rust data-source package for `arcgis.d227d6a4ee3e.l0`.
 

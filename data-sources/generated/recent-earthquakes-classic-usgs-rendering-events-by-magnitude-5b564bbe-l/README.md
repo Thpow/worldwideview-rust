@@ -1,4 +1,4 @@
-# Recent Earthquakes - Classic USGS Rendering: Events by Magnitude
+# Recent Earthquakes - Classic USGS Rendering — Events by Magnitude
 
 WorldWideView Rust data-source package for `arcgis.5b564bbefa2c.l0`.
 

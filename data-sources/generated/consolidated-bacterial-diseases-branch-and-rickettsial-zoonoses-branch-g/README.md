@@ -1,4 +1,4 @@
-# Consolidated Bacterial Diseases Branch and Rickettsial Zoonoses Branch Geodata, 2019-2022: BDB_2022_Update
+# BDB 2022 Update
 
 WorldWideView Rust data-source package for `arcgis.a630273e98c9.l0`.
 

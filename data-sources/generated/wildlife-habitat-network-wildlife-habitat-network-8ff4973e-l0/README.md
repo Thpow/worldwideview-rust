@@ -1,4 +1,4 @@
-# Wildlife Habitat Network: Wildlife Habitat Network
+# Wildlife Habitat Network
 
 WorldWideView Rust data-source package for `arcgis.8ff4973e7893.l0`.
 

@@ -1,4 +1,4 @@
-# Town Boundary: WhitbyTownBoundary
+# Whitby Town Boundary
 
 WorldWideView Rust data-source package for `arcgis.a313560a2dae.l0`.
 

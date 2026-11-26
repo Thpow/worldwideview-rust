@@ -1,4 +1,4 @@
-# City: City
+# City
 
 WorldWideView Rust data-source package for `arcgis.b668ec6b053c.l3`.
 

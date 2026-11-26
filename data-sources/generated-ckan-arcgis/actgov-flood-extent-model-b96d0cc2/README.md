@@ -1,4 +1,4 @@
-# ACTGOV FLOOD EXTENT MODEL: 1 in 100 year Flood model extent (1% AEP)
+# ACTGOV FLOOD Extent MODEL — 1 in 100 year Flood model extent (1% AEP)
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

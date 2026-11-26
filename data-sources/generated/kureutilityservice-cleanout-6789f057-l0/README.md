@@ -1,4 +1,4 @@
-# KureUtilityService: Cleanout
+# Kure Utility Service — Cleanout
 
 WorldWideView Rust data-source package for `arcgis.6789f0572d2e.l0`.
 

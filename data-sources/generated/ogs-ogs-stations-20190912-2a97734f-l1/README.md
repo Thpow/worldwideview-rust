@@ -1,4 +1,4 @@
-# OGS: OGS_Stations_20190912
+# OGS
 
 WorldWideView Rust data-source package for `arcgis.2a97734f0bea.l1`.
 

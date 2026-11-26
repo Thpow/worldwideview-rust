@@ -1,4 +1,4 @@
-# CPWSpeciesData: Bighorn Migration Patterns
+# CPW Species Data — Bighorn Migration Patterns
 
 WorldWideView Rust data-source package for `arcgis.50322b83e815.l8`.
 

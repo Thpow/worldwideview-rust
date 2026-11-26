@@ -1,4 +1,4 @@
-# Farm and Agricultural Current Use Parcels: Farm and Agricultural Current Use Parcels
+# Farm and Agricultural Current Use Parcels
 
 WorldWideView Rust data-source package for `arcgis.e89037ca2b69.l0`.
 

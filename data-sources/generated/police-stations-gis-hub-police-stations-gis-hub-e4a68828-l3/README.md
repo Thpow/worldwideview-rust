@@ -1,4 +1,4 @@
-# Police Stations GIS Hub: Police Stations GIS Hub
+# Police Stations GIS Hub
 
 WorldWideView Rust data-source package for `arcgis.e4a68828b2da.l3`.
 

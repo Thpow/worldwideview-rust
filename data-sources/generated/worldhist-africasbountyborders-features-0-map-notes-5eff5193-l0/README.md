@@ -1,4 +1,4 @@
-# WorldHist_AfricasBountyBorders_features: 0_Map_Notes
+# WorldHist Africas Bounty Borders features — 0 Map Notes
 
 WorldWideView Rust data-source package for `arcgis.5eff5193e453.l0`.
 

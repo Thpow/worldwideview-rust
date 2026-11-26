@@ -1,4 +1,4 @@
-# Non-acute Care Hospitals: Non-acute Care Hospitals
+# Non-acute Care Hospitals
 
 WorldWideView Rust data-source package for `arcgis.6f53cf7e9873.l11`.
 

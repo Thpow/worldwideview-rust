@@ -1,4 +1,4 @@
-# Natural Gas Storage Regions: Natural_Gas_Storage_Regions
+# Natural Gas Storage Regions
 
 WorldWideView Rust data-source package for `arcgis.1175d62a1b35.l0`.
 

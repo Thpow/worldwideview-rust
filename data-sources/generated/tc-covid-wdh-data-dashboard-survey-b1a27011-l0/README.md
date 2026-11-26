@@ -1,4 +1,4 @@
-# TC COVID WDH Data_dashboard: survey
+# TC COVID WDH Data dashboard — survey
 
 WorldWideView Rust data-source package for `arcgis.b1a2701118d1.l0`.
 

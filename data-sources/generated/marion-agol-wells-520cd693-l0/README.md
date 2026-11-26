@@ -1,4 +1,4 @@
-# Marion_AGOL: Wells
+# Marion AGOL — Wells
 
 WorldWideView Rust data-source package for `arcgis.520cd6932efe.l0`.
 

@@ -1,4 +1,4 @@
-# COVID-19 Laboratory Testing Time Series: LabTimeSeries
+# COVID-19 Laboratory Testing Time Series — Lab Time Series
 
 WorldWideView Rust data-source package for `arcgis.f6d6332820ca.l0`.
 

@@ -1,4 +1,4 @@
-# NHD Plus High Res Line Features: Sinks
+# NHD Plus High Res Line Features — Sinks
 
 WorldWideView Rust data-source package for `arcgis.01432d9c3213.l2`.
 

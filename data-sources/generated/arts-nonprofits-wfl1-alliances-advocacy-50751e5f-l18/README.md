@@ -1,4 +1,4 @@
-# Arts Nonprofits_WFL1: Alliances & Advocacy
+# Arts Nonprofits — Alliances & Advocacy
 
 WorldWideView Rust data-source package for `arcgis.50751e5f8e60.l18`.
 

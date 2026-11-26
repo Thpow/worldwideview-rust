@@ -1,4 +1,4 @@
-# Green Market: Greenmarket
+# Green Market
 
 WorldWideView Rust data-source package for `arcgis.be3ec26ae8f6.l0`.
 

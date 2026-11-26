@@ -1,4 +1,4 @@
-# Stormwater Control Other Point: Stormwater: Control Other Point Component
+# Stormwater Control Other Point — Control Other Point Component
 
 WorldWideView Rust data-source package for `arcgis.793573486946.l0`.
 

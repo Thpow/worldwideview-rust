@@ -1,4 +1,4 @@
-# Updated Trash Route Sections with pickup days_WFL1: UD road centerline
+# Updated Trash Route Sections with pickup days — UD road centerline
 
 WorldWideView Rust data-source package for `arcgis.08ad65b3b094.l0`.
 

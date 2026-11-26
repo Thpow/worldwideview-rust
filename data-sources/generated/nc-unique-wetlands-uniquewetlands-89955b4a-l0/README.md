@@ -1,4 +1,4 @@
-# NC Unique Wetlands: uniquewetlands
+# NC Unique Wetlands
 
 WorldWideView Rust data-source package for `arcgis.89955b4a8a66.l0`.
 

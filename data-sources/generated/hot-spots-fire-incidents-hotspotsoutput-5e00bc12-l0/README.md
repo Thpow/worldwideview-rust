@@ -1,4 +1,4 @@
-# Hot_Spots_Fire_Incidents: HotSpotsOutput
+# Hot Spots Fire Incidents — Hot Spots Output
 
 WorldWideView Rust data-source package for `arcgis.5e00bc129957.l0`.
 

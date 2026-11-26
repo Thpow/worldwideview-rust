@@ -1,4 +1,4 @@
-# Near Real-Time Bushfire Extents: Location Points
+# Near Real-Time Bushfire Extents — Location Points
 
 WorldWideView Rust data-source package for `arcgis.8b28109ce26b.l4`.
 

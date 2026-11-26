@@ -1,4 +1,4 @@
-# PublicMapT_v18_View_ShiminKokaiJitsusaigai: T_Headquarter
+# PublicMapT View Shimin Kokai Jitsusaigai — T Headquarter (hamamatsu kikikanrika)
 
 WorldWideView Rust data-source package for `arcgis.6603edd5d51f.l0`.
 

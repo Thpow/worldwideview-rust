@@ -1,4 +1,4 @@
-# RUST: RUST
+# RUST
 
 WorldWideView Rust data-source package for `arcgis.3303d70d2c97.l0`.
 

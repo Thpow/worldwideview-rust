@@ -1,4 +1,4 @@
-# Countries of the world for Year 9 DIs incl economic sector share AND DTM stage UPD2021: Countries_of_the_world_for_Year_
+# Countries of the world for Year 9 DIs incl economic sector share AND DTM stage UPD2021
 
 WorldWideView Rust data-source package for `arcgis.ee063b26949f.l0`.
 

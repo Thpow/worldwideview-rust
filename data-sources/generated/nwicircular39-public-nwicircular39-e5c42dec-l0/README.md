@@ -1,4 +1,4 @@
-# NWICircular39_Public: NWICircular39
+# NWI Circular39 Public — NWI Circular39
 
 WorldWideView Rust data-source package for `arcgis.e5c42dec3a78.l0`.
 

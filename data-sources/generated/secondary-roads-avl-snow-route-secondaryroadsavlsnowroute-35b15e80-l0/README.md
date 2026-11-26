@@ -1,4 +1,4 @@
-# Secondary Roads AVL Snow Route: SecondaryRoadsAVLSnowRoute
+# Secondary Roads AVL Snow Route
 
 WorldWideView Rust data-source package for `arcgis.35b15e806c8d.l0`.
 

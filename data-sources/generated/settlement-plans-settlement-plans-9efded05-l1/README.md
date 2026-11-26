@@ -1,4 +1,4 @@
-# Settlement Plans: Settlement Plans
+# Settlement Plans
 
 WorldWideView Rust data-source package for `arcgis.9efded05a105.l1`.
 

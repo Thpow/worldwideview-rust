@@ -1,4 +1,4 @@
-# V2_CDP_LUZ: County Overview - RSES Settlement Hierarchy
+# CDP LUZ — County Overview - RSES Settlement Hierarchy
 
 WorldWideView Rust data-source package for `arcgis.bd906a7aaafc.l2`.
 

@@ -1,4 +1,4 @@
-# Wetland Covertypes of the Adirondack Park (Features): Linear Wetland Covertypes
+# Wetland Covertypes of the Adirondack Park (Features) — Linear Wetland Covertypes
 
 WorldWideView Rust data-source package for `arcgis.d1cdf49d4e06.l0`.
 

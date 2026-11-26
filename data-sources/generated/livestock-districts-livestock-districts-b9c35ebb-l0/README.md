@@ -1,4 +1,4 @@
-# Livestock Districts: Livestock_Districts
+# Livestock Districts
 
 WorldWideView Rust data-source package for `arcgis.b9c35ebb74fc.l0`.
 

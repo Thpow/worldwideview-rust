@@ -1,4 +1,4 @@
-# RESTRICT_20220718_FFSL_BearRiver: State_Private_Unincorporated_MuniClip0722
+# State Private Unincorporated Muni Clip0722
 
 WorldWideView Rust data-source package for `arcgis.fb8e60b71ab3.l50`.
 

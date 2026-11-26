@@ -1,4 +1,4 @@
-# Heat Index: eclipse2024_3hrClimatology
+# Heat Index — eclipse2024 3hr Climatology
 
 WorldWideView Rust data-source package for `arcgis.6de9d58da761.l0`.
 

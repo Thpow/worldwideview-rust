@@ -1,4 +1,4 @@
-# City of Ely Zones (Evacuation Zone Symbology): Notices And Evacuations
+# City of Ely Zones (Evacuation Zone Symbology) — Notices And Evacuations
 
 WorldWideView Rust data-source package for `arcgis.d1c8eee6a8bd.l0`.
 

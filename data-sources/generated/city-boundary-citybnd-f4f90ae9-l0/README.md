@@ -1,4 +1,4 @@
-# City Boundary: CityBnd
+# City Boundary — CityBnd
 
 WorldWideView Rust data-source package for `arcgis.f4f90ae99c83.l0`.
 

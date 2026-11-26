@@ -1,4 +1,4 @@
-# ADH_CDC_Immunization_Sites: CDCImmunizationSitesGC
+# ADH CDC Immunization Sites — CDC Immunization Sites GC
 
 WorldWideView Rust data-source package for `arcgis.e3d559dbb904.l0`.
 

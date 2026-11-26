@@ -1,4 +1,4 @@
-# EducationalFacilities_public: Educational Facilities
+# Educational Facilities public — Educational Facilities
 
 WorldWideView Rust data-source package for `arcgis.13f27aeaae20.l0`.
 

@@ -1,4 +1,4 @@
-# Synthese_Covid19_France: Departements_Donnees_Hopitalieres
+# Synthese Covid19 France — Departements Donnees Hopitalieres
 
 WorldWideView Rust data-source package for `arcgis.292adbd6c620.l0`.
 

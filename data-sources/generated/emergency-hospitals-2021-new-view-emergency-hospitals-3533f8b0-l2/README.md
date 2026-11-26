@@ -1,4 +1,4 @@
-# Emergency_Hospitals_2021 (NEW VIEW): Emergency_Hospitals
+# Emergency Hospitals 2021 (NEW VIEW) — Emergency Hospitals
 
 WorldWideView Rust data-source package for `arcgis.3533f8b02bfd.l2`.
 

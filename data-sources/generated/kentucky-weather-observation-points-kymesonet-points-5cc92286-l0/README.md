@@ -1,4 +1,4 @@
-# Kentucky Weather Observation Points: kymesonet_points
+# Kentucky Weather Observation Points — kymesonet points
 
 WorldWideView Rust data-source package for `arcgis.5cc922869f00.l0`.
 

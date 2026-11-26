@@ -1,4 +1,4 @@
-# Cleveland Heights Boundary: Cleveland_Heights_Boundary
+# Cleveland Heights Boundary
 
 WorldWideView Rust data-source package for `arcgis.bc8f50b36c75.l0`.
 

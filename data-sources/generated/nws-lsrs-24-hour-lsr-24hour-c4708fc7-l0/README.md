@@ -1,4 +1,4 @@
-# NWS_LSRs_24_Hour: lsr_24hour
+# NWS LSRs 24 Hour — lsr 24hour
 
 WorldWideView Rust data-source package for `arcgis.c4708fc7f36c.l0`.
 

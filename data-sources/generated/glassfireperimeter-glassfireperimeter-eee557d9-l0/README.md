@@ -1,4 +1,4 @@
-# GlassFirePerimeter: GlassFirePerimeter
+# Glass Fire Perimeter
 
 WorldWideView Rust data-source package for `arcgis.eee557d908a3.l0`.
 

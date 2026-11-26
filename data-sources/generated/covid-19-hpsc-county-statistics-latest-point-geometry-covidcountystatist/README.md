@@ -1,4 +1,4 @@
-# COVID-19 HPSC County Statistics Latest Point Geometry: CovidCountyStatisticsHPSCIre
+# COVID-19 HPSC County Statistics Latest Point Geometry — Covid County Statistics HPSC Ire
 
 WorldWideView Rust data-source package for `arcgis.4779c505c43c.l0`.
 

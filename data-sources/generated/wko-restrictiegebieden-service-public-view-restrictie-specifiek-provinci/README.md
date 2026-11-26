@@ -1,4 +1,4 @@
-# WKO_Restrictiegebieden_service_public_view: Restrictie Specifiek Provinciaal Beleid
+# WKO Restrictiegebieden service public view — Restrictie Specifiek Provinciaal Beleid
 
 WorldWideView Rust data-source package for `arcgis.abc4a0dfc539.l0`.
 

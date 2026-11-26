@@ -1,4 +1,4 @@
-# Great Park Navigator Web Map_WFL1: Bathrooms
+# Great Park Navigator — Bathrooms
 
 WorldWideView Rust data-source package for `arcgis.0a453153710f.l0`.
 

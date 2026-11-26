@@ -1,4 +1,4 @@
-# Bushfire Prone Area Overview 2026: Bushfire Prone Area Overview 2026
+# Bushfire Prone Area Overview 2026
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

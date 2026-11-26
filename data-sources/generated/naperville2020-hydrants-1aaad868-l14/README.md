@@ -1,4 +1,4 @@
-# Naperville2020: Hydrants
+# Naperville2020 — Hydrants
 
 WorldWideView Rust data-source package for `arcgis.1aaad868ac23.l14`.
 

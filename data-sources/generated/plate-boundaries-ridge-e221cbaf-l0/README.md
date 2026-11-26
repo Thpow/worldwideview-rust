@@ -1,4 +1,4 @@
-# Plate Boundaries: Ridge
+# Plate Boundaries — Ridge
 
 WorldWideView Rust data-source package for `arcgis.e221cbaf69d1.l0`.
 

@@ -1,4 +1,4 @@
-# DNR State Sponsored Developed Boating Access Sites Public View: Michigan Boating Access Sites
+# DNR State Sponsored Developed Boating Access Sites Public View — Michigan Boating Access Sites
 
 WorldWideView Rust data-source package for `arcgis.b51a7d25c790.l0`.
 

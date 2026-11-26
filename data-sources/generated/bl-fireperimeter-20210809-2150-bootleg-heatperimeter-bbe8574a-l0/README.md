@@ -1,4 +1,4 @@
-# BL_FirePerimeter: 20210809_2150_Bootleg_HeatPerimeter
+# BL Fire Perimeter
 
 WorldWideView Rust data-source package for `arcgis.bbe8574a43bc.l0`.
 

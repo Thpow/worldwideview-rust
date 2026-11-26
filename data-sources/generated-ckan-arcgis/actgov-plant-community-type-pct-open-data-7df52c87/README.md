@@ -1,4 +1,4 @@
-# ACTGOV Plant Community Type PCT Open Data: ACT Plant Community Type PCT Zone Map
+# ACTGOV Plant Community Type PCT Open Data — ACT Plant Community Type PCT Zone Map
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

@@ -1,4 +1,4 @@
-# NewYorkCity_StreetTreeCensus_2005
+# NewYorkCity Street Tree Census 2005
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

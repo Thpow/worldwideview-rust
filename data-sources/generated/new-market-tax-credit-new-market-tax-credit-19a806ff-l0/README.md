@@ -1,4 +1,4 @@
-# New Market Tax Credit: New Market Tax Credit
+# New Market Tax Credit
 
 WorldWideView Rust data-source package for `arcgis.19a806ff98e1.l0`.
 

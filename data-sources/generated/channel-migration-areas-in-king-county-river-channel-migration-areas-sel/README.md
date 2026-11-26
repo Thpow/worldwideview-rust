@@ -1,4 +1,4 @@
-# Channel Migration Areas in King County: River Channel Migration Areas (selected)
+# Channel Migration Areas in King County — River Channel Migration Areas (selected)
 
 WorldWideView Rust data-source package for `arcgis.0d0701f75208.l0`.
 

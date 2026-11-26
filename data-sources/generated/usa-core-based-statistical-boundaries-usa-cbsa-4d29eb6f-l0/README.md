@@ -1,4 +1,4 @@
-# USA Core Based Statistical Boundaries: usa_cbsa
+# USA Core Based Statistical Boundaries — usa cbsa
 
 WorldWideView Rust data-source package for `arcgis.4d29eb6f07e9.l0`.
 

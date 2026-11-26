@@ -1,4 +1,4 @@
-# Cochise County Facilities : Fac_Airport
+# Cochise County Facilities — Fac Airport
 
 WorldWideView Rust data-source package for `arcgis.9733de055d1d.l0`.
 

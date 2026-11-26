@@ -1,4 +1,4 @@
-# CUPD_Call_Log_Past_28_Days: CUPD_Call_Log_Past_28_Days
+# CUPD Call Log Past 28 Days
 
 WorldWideView Rust data-source package for `arcgis.619b11f703f7.l0`.
 

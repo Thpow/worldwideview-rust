@@ -1,4 +1,4 @@
-# ACT Hydrogeological Management Areas (HGL): ACT Hydrogeological Management Areas (HGL)
+# ACT Hydrogeological Management Areas (HGL)
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

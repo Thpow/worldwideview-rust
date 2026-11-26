@@ -1,4 +1,4 @@
-# Nebraska_Hospitals_V: Nebraska_Hospitals
+# Nebraska Hospitals V — Nebraska Hospitals
 
 WorldWideView Rust data-source package for `arcgis.1116776b58b9.l0`.
 

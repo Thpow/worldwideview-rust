@@ -1,4 +1,4 @@
-# Police_Incidents_2017: Police_Incidents_2017
+# Police Incidents 2017
 
 WorldWideView Rust data-source package for `arcgis.3d33a4f94a00.l0`.
 

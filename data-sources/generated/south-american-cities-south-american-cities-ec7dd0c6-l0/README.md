@@ -1,4 +1,4 @@
-# South American Cities: South_American_Cities
+# South American Cities
 
 WorldWideView Rust data-source package for `arcgis.ec7dd0c6fc20.l0`.
 

@@ -1,4 +1,4 @@
-# Transitional_Surface__AHR2_: Transitional Surface (AHR2)
+# Transitional Surface (AHR2)
 
 WorldWideView Rust data-source package for `arcgis.1b6e2246a0f8.l0`.
 

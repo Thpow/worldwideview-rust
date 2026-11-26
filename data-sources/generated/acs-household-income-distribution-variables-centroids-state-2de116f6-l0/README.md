@@ -1,4 +1,4 @@
-# ACS Household Income Distribution Variables - Centroids: State
+# ACS Household Income Distribution Variables - Centroids — State
 
 WorldWideView Rust data-source package for `arcgis.2de116f62be5.l0`.
 

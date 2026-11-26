@@ -1,4 +1,4 @@
-# PaceStops: Pace Stops
+# Pace Stops
 
 WorldWideView Rust data-source package for `arcgis.be27bc1e9ca6.l0`.
 

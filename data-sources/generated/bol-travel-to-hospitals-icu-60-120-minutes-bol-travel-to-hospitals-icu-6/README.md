@@ -1,4 +1,4 @@
-# BOL_Travel_to_Hospitals_ICU_(60_120_Minutes): BOL_Travel_to_Hospitals_ICU_(60_120_Minutes)
+# BOL Travel to Hospitals ICU (60 120 Minutes)
 
 WorldWideView Rust data-source package for `arcgis.78c3306e6df2.l0`.
 

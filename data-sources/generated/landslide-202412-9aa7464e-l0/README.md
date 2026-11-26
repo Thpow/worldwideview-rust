@@ -1,4 +1,4 @@
-# landslide_202412: 砂防三法_急傾斜地崩壊危険区域
+# landslide 202412 — 砂防三法 急傾斜地崩壊危険区域
 
 WorldWideView Rust data-source package for `arcgis.9aa7464e4e0f.l0`.
 

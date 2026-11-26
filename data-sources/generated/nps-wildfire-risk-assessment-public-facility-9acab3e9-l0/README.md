@@ -1,4 +1,4 @@
-# NPS Wildfire Risk Assessment (Public): Facility
+# NPS Wildfire Risk Assessment (Public) — Facility
 
 WorldWideView Rust data-source package for `arcgis.9acab3e9a58f.l0`.
 

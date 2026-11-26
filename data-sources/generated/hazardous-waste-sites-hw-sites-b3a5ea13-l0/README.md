@@ -1,4 +1,4 @@
-# Hazardous Waste Sites: HW_Sites
+# Hazardous Waste Sites — HW Sites
 
 WorldWideView Rust data-source package for `arcgis.b3a5ea13c719.l0`.
 

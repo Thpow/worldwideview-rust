@@ -1,4 +1,4 @@
-# Tishomingo_Service: Parcel_Centroid
+# Tishomingo Service — Parcel Centroid
 
 WorldWideView Rust data-source package for `arcgis.c823951fbb68.l13`.
 

@@ -1,4 +1,4 @@
-# DCSO_Training_071326_WFL1: Address Points
+# DCSO Training 071326 — Address Points
 
 WorldWideView Rust data-source package for `arcgis.8f8d83eb61e0.l1`.
 

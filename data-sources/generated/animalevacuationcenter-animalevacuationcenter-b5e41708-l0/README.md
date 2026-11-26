@@ -1,4 +1,4 @@
-# AnimalEvacuationCenter: AnimalEvacuationCenter
+# Animal Evacuation Center
 
 WorldWideView Rust data-source package for `arcgis.b5e41708e229.l0`.
 

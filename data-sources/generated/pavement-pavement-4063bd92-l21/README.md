@@ -1,4 +1,4 @@
-# Pavement: Pavement
+# Pavement
 
 WorldWideView Rust data-source package for `arcgis.4063bd92f2d4.l21`.
 

@@ -1,4 +1,4 @@
-# Demographic Transition Model NEW: Demographic_Transition_Model_NEW
+# Demographic Transition Model NEW
 
 WorldWideView Rust data-source package for `arcgis.d25ee8004aac.l0`.
 

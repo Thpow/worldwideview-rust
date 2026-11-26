@@ -1,4 +1,4 @@
-# Cyanobacteria Bloom Report _ 2025 HSM VIEW: survey
+# Cyanobacteria Bloom Report 2025 HSM VIEW — survey
 
 WorldWideView Rust data-source package for `arcgis.b58e0b47caa0.l0`.
 

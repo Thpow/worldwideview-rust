@@ -1,4 +1,4 @@
-# TRC EXTERNAL LOCAL MAPS TaranakiLandCapability: TaranakiLandCapability
+# TRC External LOCAL MAPS Taranaki Land Capability
 
 WorldWideView Rust data-source package for `arcgis.8c61d5cc353f.l2`.
 

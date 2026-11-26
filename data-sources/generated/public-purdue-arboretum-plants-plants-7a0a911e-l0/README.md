@@ -1,4 +1,4 @@
-# Public Purdue Arboretum Plants: Plants
+# Public Purdue Arboretum Plants
 
 WorldWideView Rust data-source package for `arcgis.7a0a911ea48d.l0`.
 

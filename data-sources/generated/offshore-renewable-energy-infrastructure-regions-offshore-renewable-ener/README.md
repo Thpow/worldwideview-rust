@@ -1,4 +1,4 @@
-# Offshore Renewable Energy Infrastructure Regions: Offshore Renewable Energy Infrastructure Regions
+# Offshore Renewable Energy Infrastructure Regions
 
 WorldWideView Rust data-source package for `arcgis.cfa22dc401f7.l7`.
 

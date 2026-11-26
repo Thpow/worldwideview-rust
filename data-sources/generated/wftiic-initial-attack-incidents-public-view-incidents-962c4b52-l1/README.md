@@ -1,4 +1,4 @@
-# WFTIIC Initial Attack Incidents - Public View: Incidents
+# Wftiic Initial Attack Incidents - Public View — Incidents
 
 WorldWideView Rust data-source package for `arcgis.962c4b52be00.l1`.
 

@@ -1,4 +1,4 @@
-# MDOT SHA Maintained Roads: MDOT SHA Maintained Roads
+# MDOT SHA Maintained Roads
 
 WorldWideView Rust data-source package for `arcgis.dd6f6373f8ae.l0`.
 

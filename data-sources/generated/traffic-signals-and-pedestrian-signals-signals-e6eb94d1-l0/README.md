@@ -1,4 +1,4 @@
-# Traffic Signals and Pedestrian Signals: signals
+# Traffic Signals and Pedestrian Signals
 
 WorldWideView Rust data-source package for `arcgis.e6eb94d1e7cc.l0`.
 

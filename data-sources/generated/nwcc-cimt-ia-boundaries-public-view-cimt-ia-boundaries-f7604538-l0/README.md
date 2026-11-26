@@ -1,4 +1,4 @@
-# NWCC CIMT IA Boundaries public view: CIMT IA Boundaries
+# NWCC CIMT IA Boundaries public view — CIMT IA Boundaries
 
 WorldWideView Rust data-source package for `arcgis.f7604538af52.l0`.
 

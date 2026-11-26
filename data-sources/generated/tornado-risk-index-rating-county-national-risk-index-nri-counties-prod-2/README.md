@@ -1,4 +1,4 @@
-# Tornado Risk Index Rating, County, National Risk Index: NRI_Counties_Prod
+# Tornado Risk Index Rating, County, National Risk Index — NRI Counties Prod
 
 WorldWideView Rust data-source package for `arcgis.25b26b5ed194.l0`.
 

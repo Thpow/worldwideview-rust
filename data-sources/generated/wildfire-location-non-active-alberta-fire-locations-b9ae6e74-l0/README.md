@@ -1,4 +1,4 @@
-# Wildfire Location - Non Active: Alberta Fire Locations
+# Wildfire Location - Non Active — Alberta Fire Locations
 
 WorldWideView Rust data-source package for `arcgis.b9ae6e74a752.l0`.
 

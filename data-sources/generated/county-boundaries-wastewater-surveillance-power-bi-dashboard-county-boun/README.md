@@ -1,4 +1,4 @@
-# County Boundaries (Wastewater Surveillance Power BI Dashboard): County Boundaries
+# County Boundaries (Wastewater Surveillance Power BI Dashboard) — County Boundaries
 
 WorldWideView Rust data-source package for `arcgis.72053ca57994.l0`.
 

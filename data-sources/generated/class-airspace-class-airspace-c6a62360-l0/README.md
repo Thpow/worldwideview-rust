@@ -1,4 +1,4 @@
-# Class_Airspace: Class_Airspace
+# Class Airspace
 
 WorldWideView Rust data-source package for `arcgis.c6a62360338e.l0`.
 

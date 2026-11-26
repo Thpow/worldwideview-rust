@@ -1,4 +1,4 @@
-# Wastewater Collection System: Clean Outs
+# Wastewater Collection System — Clean Outs
 
 WorldWideView Rust data-source package for `arcgis.2580206aa2a6.l22`.
 

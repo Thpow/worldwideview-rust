@@ -1,4 +1,4 @@
-# Major Mines 2023 - (Aggregates 2022): Aggregates 2022
+# Major Mines 2023 - (Aggregates 2022)
 
 WorldWideView Rust data-source package for `arcgis.ec2fd139859e.l2`.
 

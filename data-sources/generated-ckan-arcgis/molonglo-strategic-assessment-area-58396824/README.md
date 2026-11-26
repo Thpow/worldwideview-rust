@@ -1,4 +1,4 @@
-# Molonglo Strategic Assessment Area: Molonglo_Strategic_Assessment_Area
+# Molonglo Strategic Assessment Area
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

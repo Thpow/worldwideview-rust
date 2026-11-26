@@ -1,4 +1,4 @@
-# JH Walk Zones 2024: Walquist_JH_Walkzone_2024
+# JH Walk Zones 2024 — Walquist JH Walkzone 2024
 
 WorldWideView Rust data-source package for `arcgis.af8ab3f58994.l8`.
 

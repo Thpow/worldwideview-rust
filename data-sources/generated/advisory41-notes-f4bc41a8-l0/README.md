@@ -1,4 +1,4 @@
-# Advisory41: Notes
+# Advisory41 — Notes
 
 WorldWideView Rust data-source package for `arcgis.f4bc41a836a5.l0`.
 

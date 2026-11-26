@@ -1,4 +1,4 @@
-# HIFLD Electric Power Transmission Lines: HIFLD_US_Electric_Power_Transmission_Lines
+# HIFLD Electric Power Transmission Lines — HIFLD US Electric Power Transmission Lines
 
 WorldWideView Rust data-source package for `arcgis.4d47d9dd308b.l0`.
 

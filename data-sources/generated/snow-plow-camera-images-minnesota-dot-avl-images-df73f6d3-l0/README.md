@@ -1,4 +1,4 @@
-# Snow Plow Camera Images - Minnesota DOT: AVL_Images
+# Snow Plow Camera Images - Minnesota DOT — AVL Images
 
 WorldWideView Rust data-source package for `arcgis.df73f6d3533d.l0`.
 

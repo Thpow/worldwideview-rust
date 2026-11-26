@@ -1,4 +1,4 @@
-# Sandbox v10 Structural Hazards Edit View - adf9cc: Structural Hazards Evaluation Form
+# Sandbox Structural Hazards Edit View - adf9cc — Structural Hazards Evaluation Form
 
 WorldWideView Rust data-source package for `arcgis.24d82a5f1437.l0`.
 

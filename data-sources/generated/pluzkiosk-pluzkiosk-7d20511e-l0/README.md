@@ -1,4 +1,4 @@
-# PLUZKiosk: PluzKiosk
+# PLUZKiosk
 
 WorldWideView Rust data-source package for `arcgis.7d20511e71fa.l0`.
 

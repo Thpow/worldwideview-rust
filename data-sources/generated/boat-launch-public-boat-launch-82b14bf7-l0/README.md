@@ -1,4 +1,4 @@
-# Boat Launch Public: Boat Launch
+# Boat Launch Public — Boat Launch
 
 WorldWideView Rust data-source package for `arcgis.82b14bf76324.l0`.
 

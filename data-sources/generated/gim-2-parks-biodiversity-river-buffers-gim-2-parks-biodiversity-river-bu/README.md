@@ -1,4 +1,4 @@
-# GIM 2 Parks Biodiversity River Buffers: GIM 2  Parks Biodiversity River Buffers
+# GIM 2 Parks Biodiversity River Buffers
 
 WorldWideView Rust data-source package for `arcgis.9324f78923f3.l0`.
 

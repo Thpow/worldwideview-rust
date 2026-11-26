@@ -1,4 +1,4 @@
-# SRA for FHSZ in LRA: SRA for FHSZ in LRA
+# SRA for FHSZ in LRA
 
 WorldWideView Rust data-source package for `arcgis.22aed043f1b0.l0`.
 

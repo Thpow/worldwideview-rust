@@ -1,4 +1,4 @@
-# Municipal Hydrant Updates: Municipal Hydrants
+# Municipal Hydrant Updates — Municipal Hydrants
 
 WorldWideView Rust data-source package for `arcgis.88d87adfd9f7.l0`.
 

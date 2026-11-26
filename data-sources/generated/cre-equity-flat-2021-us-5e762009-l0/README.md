@@ -1,4 +1,4 @@
-# CRE Equity Flat 2021: US
+# CRE Equity Flat 2021
 
 WorldWideView Rust data-source package for `arcgis.5e762009ba54.l0`.
 

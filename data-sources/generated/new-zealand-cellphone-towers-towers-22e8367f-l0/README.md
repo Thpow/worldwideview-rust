@@ -1,4 +1,4 @@
-# New Zealand Cellphone Towers : Towers
+# New Zealand Cellphone Towers
 
 WorldWideView Rust data-source package for `arcgis.22e8367f456b.l0`.
 

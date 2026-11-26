@@ -1,4 +1,4 @@
-# Kennesaw Mountain Trails July 2015 FS: KEMO_Trails_Update_20150727
+# Kennesaw Mountain Trails July 2015 FS
 
 WorldWideView Rust data-source package for `arcgis.254052bc5f94.l0`.
 

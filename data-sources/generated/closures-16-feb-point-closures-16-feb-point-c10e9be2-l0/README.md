@@ -1,4 +1,4 @@
-# CLOSURES_16_FEB_POINT: CLOSURES_16_FEB_POINT
+# Closures 16 FEB POINT
 
 WorldWideView Rust data-source package for `arcgis.c10e9be2799d.l0`.
 

@@ -1,4 +1,4 @@
-# Shots_Fired_2022: Shots_Fired_2022
+# Shots Fired 2022
 
 WorldWideView Rust data-source package for `arcgis.d819b539ab73.l0`.
 

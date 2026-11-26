@@ -1,4 +1,4 @@
-# Military Map Index: Defence_Zone
+# Military Map Index — Defence Zone
 
 WorldWideView Rust data-source package for `arcgis.b870145b7844.l4`.
 

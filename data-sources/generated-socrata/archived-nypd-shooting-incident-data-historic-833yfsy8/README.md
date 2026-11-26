@@ -1,4 +1,4 @@
-# ARCHIVED_NYPD Shooting Incident Data (Historic)
+# Archived NYPD Shooting Incident Data (Historic)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

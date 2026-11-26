@@ -1,4 +1,4 @@
-# Protecting Areas of Borneo_1: Protected Areas
+# Protecting Areas of Borneo 1 — Protected Areas
 
 WorldWideView Rust data-source package for `arcgis.d636ce8ac905.l0`.
 

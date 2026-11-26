@@ -1,4 +1,4 @@
-# NYC Neighborhood Tabulation Areas: Neighborhood tabulation area
+# NYC Neighborhood Tabulation Areas — Neighborhood tabulation area
 
 WorldWideView Rust data-source package for `arcgis.e33605930967.l0`.
 

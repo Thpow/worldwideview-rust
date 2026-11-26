@@ -1,4 +1,4 @@
-# National Park Service Trails: NPS_Trails_A
+# National Park Service Trails — NPS Trails A (layermanager)
 
 WorldWideView Rust data-source package for `arcgis.06c1d1d0e47d.l0`.
 

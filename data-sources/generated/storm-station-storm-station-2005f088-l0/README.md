@@ -1,4 +1,4 @@
-# Storm Station: STORM_STATION
+# Storm Station
 
 WorldWideView Rust data-source package for `arcgis.2005f088fd7f.l0`.
 

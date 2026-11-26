@@ -1,4 +1,4 @@
-# Order_04_19_82_GreenCanyonandLoganCanyon: USFS_Restricted_Use_Areas
+# Order 04 19 82 Green Canyonand Logan Canyon — USFS Restricted Use Areas
 
 WorldWideView Rust data-source package for `arcgis.5647ffa9206c.l0`.
 

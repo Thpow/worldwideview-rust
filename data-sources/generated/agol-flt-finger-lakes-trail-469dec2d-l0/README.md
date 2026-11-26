@@ -1,4 +1,4 @@
-# agol_flt: Finger Lakes Trail
+# agol flt — Finger Lakes Trail
 
 WorldWideView Rust data-source package for `arcgis.469dec2de028.l0`.
 

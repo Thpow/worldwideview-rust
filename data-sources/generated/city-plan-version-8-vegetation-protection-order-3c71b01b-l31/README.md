@@ -1,4 +1,4 @@
-# City Plan Version 8: Vegetation protection order
+# City Plan Version 8 — Vegetation protection order
 
 WorldWideView Rust data-source package for `arcgis.3c71b01b492d.l31`.
 

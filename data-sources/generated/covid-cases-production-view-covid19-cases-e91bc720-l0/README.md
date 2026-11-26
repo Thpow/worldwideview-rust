@@ -1,4 +1,4 @@
-# COVID_Cases_Production_View: COVID19_Cases
+# COVID Cases Production View — COVID19 Cases
 
 WorldWideView Rust data-source package for `arcgis.e91bc720de59.l0`.
 

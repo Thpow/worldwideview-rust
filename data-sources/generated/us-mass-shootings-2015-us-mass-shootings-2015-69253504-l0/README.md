@@ -1,4 +1,4 @@
-# US_Mass_Shootings_2015: US_Mass_Shootings_2015
+# US Mass Shootings 2015
 
 WorldWideView Rust data-source package for `arcgis.69253504dd0b.l0`.
 

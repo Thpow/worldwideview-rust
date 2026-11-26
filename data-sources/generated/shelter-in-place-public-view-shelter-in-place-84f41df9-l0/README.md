@@ -1,4 +1,4 @@
-# Shelter In Place (Public View): Shelter In Place
+# Shelter In Place (Public View) — Shelter In Place
 
 WorldWideView Rust data-source package for `arcgis.84f41df98a7d.l0`.
 

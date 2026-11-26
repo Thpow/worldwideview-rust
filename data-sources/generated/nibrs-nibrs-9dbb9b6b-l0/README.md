@@ -1,4 +1,4 @@
-# NIBRS: nibrs
+# NIBRS
 
 WorldWideView Rust data-source package for `arcgis.9dbb9b6bd53c.l0`.
 

@@ -1,4 +1,4 @@
-# CGS Alquist Priolo Fault Zones: CGS Alquist Priolo Fault Zones
+# CGS Alquist Priolo Fault Zones
 
 WorldWideView Rust data-source package for `arcgis.29d2f0e22292.l0`.
 

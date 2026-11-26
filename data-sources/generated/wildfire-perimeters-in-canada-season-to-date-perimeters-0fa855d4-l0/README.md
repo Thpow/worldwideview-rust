@@ -1,4 +1,4 @@
-# Wildfire Perimeters in Canada - Season-to-date: perimeters
+# Wildfire Perimeters in Canada - Season-to-date — perimeters
 
 WorldWideView Rust data-source package for `arcgis.0fa855d41cfd.l0`.
 

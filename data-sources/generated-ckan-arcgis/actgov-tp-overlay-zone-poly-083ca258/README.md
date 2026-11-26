@@ -1,4 +1,4 @@
-# ACTGOV TP OVERLAY ZONE POLY: Overlay Zone - Polygon
+# ACTGOV TP Overlay ZONE POLY — Overlay Zone - Polygon
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

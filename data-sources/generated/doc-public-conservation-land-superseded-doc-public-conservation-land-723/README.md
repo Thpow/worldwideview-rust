@@ -1,4 +1,4 @@
-# DOC Public Conservation Land - Superseded: DOC Public Conservation Land
+# DOC Public Conservation Land - Superseded — DOC Public Conservation Land
 
 WorldWideView Rust data-source package for `arcgis.72354ba9bf7a.l0`.
 

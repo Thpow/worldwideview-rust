@@ -1,4 +1,4 @@
-# Post-Fire Debris Flow Hazards View (Public Use): Phase 1 Impacted Properties
+# Post-Fire Debris Flow Hazards View (Public Use) — Phase 1 Impacted Properties
 
 WorldWideView Rust data-source package for `arcgis.c940b2937a7e.l4`.
 

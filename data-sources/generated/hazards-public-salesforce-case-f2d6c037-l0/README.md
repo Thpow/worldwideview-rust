@@ -1,4 +1,4 @@
-# Hazards (Public): Salesforce_Case
+# Hazards (Public) — Salesforce Case
 
 WorldWideView Rust data-source package for `arcgis.f2d6c03766c3.l0`.
 

@@ -1,4 +1,4 @@
-# Bikeway Inventory System (BIS): Council_McHenry_2007_BikewayPlan
+# Bikeway Inventory System (BIS) — Council McHenry 2007 BikewayPlan
 
 WorldWideView Rust data-source package for `arcgis.4c75874452ab.l0`.
 

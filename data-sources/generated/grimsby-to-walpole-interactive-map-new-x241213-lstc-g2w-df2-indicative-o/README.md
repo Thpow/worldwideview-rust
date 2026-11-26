@@ -1,4 +1,4 @@
-# Grimsby to Walpole Interactive Map (new): x241213_LSTC_G2W_DF2_INDICATIVE_OUTFALL_LOCATIONS_GL
+# Grimsby to Walpole Interactive Map (new)
 
 WorldWideView Rust data-source package for `arcgis.8651dbf35d6c.l0`.
 

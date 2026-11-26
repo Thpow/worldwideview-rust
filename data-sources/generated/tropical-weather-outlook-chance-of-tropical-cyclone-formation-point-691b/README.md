@@ -1,4 +1,4 @@
-# Tropical Weather Outlook: Chance of Tropical Cyclone Formation - Point
+# Tropical Weather Outlook — Chance of Tropical Cyclone Formation - Point
 
 WorldWideView Rust data-source package for `arcgis.691b959041a0.l0`.
 

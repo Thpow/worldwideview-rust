@@ -1,4 +1,4 @@
-# Polling Districts: Polling District
+# Polling Districts — Polling District
 
 WorldWideView Rust data-source package for `arcgis.04c5bee564f8.l0`.
 

@@ -1,4 +1,4 @@
-# Country Population Totals (2019, point): worldPopTot_reloaded
+# Country Population Totals (2019, point) — worldPopTot reloaded
 
 WorldWideView Rust data-source package for `arcgis.73f2ded86284.l0`.
 

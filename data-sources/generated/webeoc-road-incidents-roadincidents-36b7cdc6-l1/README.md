@@ -1,4 +1,4 @@
-# WebEOC Road Incidents: RoadIncidents
+# WebEOC Road Incidents
 
 WorldWideView Rust data-source package for `arcgis.36b7cdc610b4.l1`.
 

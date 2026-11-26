@@ -1,4 +1,4 @@
-# Business Licenses
+# Business Licenses (data.cityofchicago.org)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

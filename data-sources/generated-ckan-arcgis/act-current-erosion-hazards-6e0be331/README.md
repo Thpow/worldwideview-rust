@@ -1,4 +1,4 @@
-# ACT Current Erosion Hazards: ACT Current Erosion Hazards
+# ACT Current Erosion Hazards
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

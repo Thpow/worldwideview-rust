@@ -1,4 +1,4 @@
-# UK Sewerage companies: UK_Sewerage_companies
+# UK Sewerage companies
 
 WorldWideView Rust data-source package for `arcgis.63f1b20af386.l0`.
 

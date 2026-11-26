@@ -1,4 +1,4 @@
-# NJ Ambient Groundwater Quality Monitoring Network, Pesticides, 2020-2022: Ambient Groundwater Pesticides
+# Ambient Groundwater Pesticides
 
 WorldWideView Rust data-source package for `arcgis.d1e74b30292a.l7`.
 

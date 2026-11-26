@@ -1,4 +1,4 @@
-# LVMPD Reported NIBRS Fraud: Fraud
+# LVMPD Reported NIBRS Fraud
 
 WorldWideView Rust data-source package for `arcgis.b3a97cacf168.l0`.
 

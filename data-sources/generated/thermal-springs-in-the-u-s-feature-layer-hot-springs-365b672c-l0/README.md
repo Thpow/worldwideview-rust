@@ -1,4 +1,4 @@
-# Thermal Springs in the U.S. (feature layer): hot_springs
+# Thermal Springs in the U.S. ( ) — hot springs
 
 WorldWideView Rust data-source package for `arcgis.365b672c6afe.l0`.
 

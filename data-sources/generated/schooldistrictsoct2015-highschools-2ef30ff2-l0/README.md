@@ -1,4 +1,4 @@
-# SchoolDistrictsOct2015: HighSchools
+# School Districts Oct2015 — HighSchools
 
 WorldWideView Rust data-source package for `arcgis.2ef30ff2e707.l0`.
 

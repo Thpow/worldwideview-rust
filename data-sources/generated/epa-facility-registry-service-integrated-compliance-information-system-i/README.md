@@ -1,4 +1,4 @@
-# EPA Facility Registry Service - Integrated Compliance Information System (ICIS) Wastewater Treatment Plants: Integrated 
+# EPA Facility Registry Service - Integrated Compliance Information System (ICIS) Wastewater
 
 WorldWideView Rust data-source package for `arcgis.0895b107f918.l0`.
 

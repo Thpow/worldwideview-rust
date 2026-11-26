@@ -1,4 +1,4 @@
-# Storm Drain Network Symbology Layers: Inlets/Outlets
+# Storm Drain Network Symbology Layers — Inlets/Outlets
 
 WorldWideView Rust data-source package for `arcgis.54c6d8e0b500.l1`.
 

@@ -1,4 +1,4 @@
-# PUBLIC_CTSST_2020_gdb: PUBLIC_Trailheads_2020
+# Public CTSST 2020 — Public Trailheads 2020
 
 WorldWideView Rust data-source package for `arcgis.eadf76924f96.l1`.
 

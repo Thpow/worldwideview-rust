@@ -1,4 +1,4 @@
-# Subdivision_Settlements: Settlements
+# Subdivision Settlements
 
 WorldWideView Rust data-source package for `arcgis.f5c5004efcb9.l0`.
 

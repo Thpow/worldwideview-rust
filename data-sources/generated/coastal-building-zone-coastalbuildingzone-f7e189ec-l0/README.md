@@ -1,4 +1,4 @@
-# Coastal Building Zone: CoastalBuildingZone
+# Coastal Building Zone
 
 WorldWideView Rust data-source package for `arcgis.f7e189ec03a4.l0`.
 

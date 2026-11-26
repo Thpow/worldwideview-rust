@@ -1,4 +1,4 @@
-# Incorporated areas of King; Snohomish; and Pierce Counties; plus Unincorporated Areas: Incorporated areas of King, Snoho
+# Incorporated areas of King; Snohomish; and Pierce Counties; plus Unincorporated Areas
 
 WorldWideView Rust data-source package for `arcgis.fa25985422f3.l0`.
 

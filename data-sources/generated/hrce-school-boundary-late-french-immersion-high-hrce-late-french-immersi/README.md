@@ -1,4 +1,4 @@
-# HRCE School Boundary - Late French Immersion High: HRCE_Late_French_Immersion_High
+# HRCE School Boundary - Late French Immersion High — HRCE Late French Immersion High
 
 WorldWideView Rust data-source package for `arcgis.629444af3dc7.l0`.
 

@@ -1,4 +1,4 @@
-# Mesozoic: Belly River Structure
+# Mesozoic — Belly River Structure
 
 WorldWideView Rust data-source package for `arcgis.647158e89809.l1`.
 

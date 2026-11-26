@@ -1,4 +1,4 @@
-# ACS Poverty Status (Latest): State
+# ACS Poverty Status (Latest) — State
 
 WorldWideView Rust data-source package for `arcgis.abec2f1c3277.l0`.
 

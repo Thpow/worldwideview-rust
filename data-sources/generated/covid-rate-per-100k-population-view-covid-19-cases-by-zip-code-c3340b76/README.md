@@ -1,4 +1,4 @@
-# COVID_Rate_Per_100K_Population_View: COVID-19 Cases by Zip Code
+# COVID Rate Per 100K Population View — COVID-19 Cases by Zip Code
 
 WorldWideView Rust data-source package for `arcgis.c3340b76bb20.l0`.
 

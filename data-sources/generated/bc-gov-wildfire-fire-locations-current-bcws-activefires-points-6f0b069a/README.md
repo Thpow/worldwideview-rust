@@ -1,4 +1,4 @@
-# BC Gov Wildfire Fire_Locations_Current: BCWS_ActiveFires_Points
+# BC Gov Wildfire Fire Locations Current — BCWS ActiveFires Points
 
 WorldWideView Rust data-source package for `arcgis.6f0b069a3b15.l0`.
 

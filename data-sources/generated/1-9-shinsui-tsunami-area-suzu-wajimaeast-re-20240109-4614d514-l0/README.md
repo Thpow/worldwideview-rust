@@ -1,4 +1,4 @@
-# 浸水域 空中写真判読による津波浸水域推定 [珠洲・輪島東] (国土地理院, 1/9公開): shinsui_tsunami_area_suzu_wajimaEAST_Re_20240109
+# 浸水域 空中写真判読による津波浸水域推定 [珠洲・輪島東] (国土地理院, 1/9公開)
 
 WorldWideView Rust data-source package for `arcgis.4614d514549c.l0`.
 

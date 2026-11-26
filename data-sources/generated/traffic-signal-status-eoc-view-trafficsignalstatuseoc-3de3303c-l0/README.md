@@ -1,4 +1,4 @@
-# Traffic Signal Status EOC view: TrafficSignalStatusEOC
+# Traffic Signal Status EOC view — Traffic Signal Status EOC
 
 WorldWideView Rust data-source package for `arcgis.3de3303cde21.l0`.
 

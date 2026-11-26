@@ -1,4 +1,4 @@
-# Population density Yorkshires East Riding: Population_density_Yorkshires_East_Riding
+# Population density Yorkshires East Riding
 
 WorldWideView Rust data-source package for `arcgis.f1fe912bb34b.l0`.
 

@@ -1,4 +1,4 @@
-# General_Info: Historical Lots
+# General Info — Historical Lots
 
 WorldWideView Rust data-source package for `arcgis.57d69f8b2d25.l2`.
 

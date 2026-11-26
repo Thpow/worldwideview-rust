@@ -1,4 +1,4 @@
-# Maryland Bridge Structures (External): Bridge Structures (Points)
+# Maryland Bridge Structures (External) — Bridge Structures (Points)
 
 WorldWideView Rust data-source package for `arcgis.9136edfaef35.l0`.
 

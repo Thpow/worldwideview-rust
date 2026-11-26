@@ -1,4 +1,4 @@
-# VECTOR1028: LOT_TEXT
+# Vector1028 — LOT TEXT
 
 WorldWideView Rust data-source package for `arcgis.39602fe5a9b8.l24`.
 

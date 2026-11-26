@@ -1,4 +1,4 @@
-# Store and Club Vaccine Full Upload April 9: c4_ExcelToTable_Geocoded
+# Store and Club Vaccine Full Upload April 9 — c4 Excel To Table Geocoded
 
 WorldWideView Rust data-source package for `arcgis.499940659257.l0`.
 

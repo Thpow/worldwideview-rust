@@ -1,4 +1,4 @@
-# NOAA Coral Reef Watch (CRW) Virtual Stations: Stations
+# NOAA Coral Reef Watch (CRW) Virtual Stations
 
 WorldWideView Rust data-source package for `arcgis.26e71d14067c.l0`.
 

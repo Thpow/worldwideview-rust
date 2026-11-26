@@ -1,4 +1,4 @@
-# BRITICE glacial landforms (large scale): Crag_and_tails_polylines
+# Britice glacial landforms (large scale) — Crag and tails polylines
 
 WorldWideView Rust data-source package for `arcgis.f1490ad923e4.l0`.
 

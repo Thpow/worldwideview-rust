@@ -1,4 +1,4 @@
-# Weather_Readiness_Features: Military Installations, Ranges, and Training Areas
+# Weather Readiness Features — Military Installations, Ranges, and Training Areas
 
 WorldWideView Rust data-source package for `arcgis.6f38132e7228.l0`.
 

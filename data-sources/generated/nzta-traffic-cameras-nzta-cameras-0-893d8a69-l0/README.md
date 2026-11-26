@@ -1,4 +1,4 @@
-# NZTA Traffic Cameras: nzta_cameras_0
+# NZTA Traffic Cameras — nzta cameras 0 (Open.Data NZTA)
 
 WorldWideView Rust data-source package for `arcgis.893d8a697d7f.l0`.
 

@@ -1,4 +1,4 @@
-# ACTGOV_ACCESS_RESTRICTIONS: ACTGOV_ACCESS_RESTRICTIONS
+# ACTGOV Access Restrictions
 
 WorldWideView Rust data-source package for `arcgis.c682e6170358.l0`.
 

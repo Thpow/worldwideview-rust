@@ -1,4 +1,4 @@
-# Vaccination Rate by Zip code last Saturday in Jefferson County, KY Public: Vax_dose_rates_zip_LastSat
+# Vaccination Rate by Zip code last Saturday in Jefferson County, KY Public — Vax dose rates zip
 
 WorldWideView Rust data-source package for `arcgis.572ef775b1ae.l0`.
 

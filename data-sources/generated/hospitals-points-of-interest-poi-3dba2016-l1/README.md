@@ -1,4 +1,4 @@
-# Hospitals: Points Of Interest (POI)
+# Hospitals — Points Of Interest (POI)
 
 WorldWideView Rust data-source package for `arcgis.3dba2016f1be.l1`.
 

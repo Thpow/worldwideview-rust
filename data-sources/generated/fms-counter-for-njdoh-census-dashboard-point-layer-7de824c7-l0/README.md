@@ -1,4 +1,4 @@
-# FMS Counter for NJDOH Census Dashboard: Point layer
+# FMS Counter for NJDOH Census Dashboard — Point layer
 
 WorldWideView Rust data-source package for `arcgis.7de824c7ffbd.l0`.
 

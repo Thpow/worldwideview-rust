@@ -1,4 +1,4 @@
-# Deforestation Fronts 2020: Deforestation Fronts
+# Deforestation Fronts 2020 — Deforestation Fronts
 
 WorldWideView Rust data-source package for `arcgis.49eac25e3b39.l0`.
 

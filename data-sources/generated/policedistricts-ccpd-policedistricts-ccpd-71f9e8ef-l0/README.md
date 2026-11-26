@@ -1,4 +1,4 @@
-# PoliceDistricts CCPD: PoliceDistricts_CCPD
+# Police Districts CCPD
 
 WorldWideView Rust data-source package for `arcgis.71f9e8ef97bd.l0`.
 

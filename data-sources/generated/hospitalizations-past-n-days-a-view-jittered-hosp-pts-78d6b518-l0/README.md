@@ -1,4 +1,4 @@
-# Hospitalizations Past N Days A_View: Jittered_Hosp_Pts
+# Hospitalizations Past N Days A View — Jittered Hosp Pts
 
 WorldWideView Rust data-source package for `arcgis.78d6b5182a43.l0`.
 

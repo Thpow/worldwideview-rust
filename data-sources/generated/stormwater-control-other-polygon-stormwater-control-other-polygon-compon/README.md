@@ -1,4 +1,4 @@
-# Stormwater Control Other Polygon: Stormwater: Control Other Polygon Component
+# Stormwater Control Other Polygon — Control Other Polygon Component
 
 WorldWideView Rust data-source package for `arcgis.d0737df17f3a.l0`.
 

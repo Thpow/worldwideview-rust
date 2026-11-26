@@ -1,4 +1,4 @@
-# WestCovina_121323_WFL1: Hydrants (2023)
+# WestCovina 121323 — Hydrants (2023)
 
 WorldWideView Rust data-source package for `arcgis.43426e41feb1.l1`.
 

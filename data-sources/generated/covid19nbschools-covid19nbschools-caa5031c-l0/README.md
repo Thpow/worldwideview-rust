@@ -1,4 +1,4 @@
-# Covid19NBSchools: Covid19NBSchools
+# Covid19 NB Schools
 
 WorldWideView Rust data-source package for `arcgis.caa5031c1cae.l0`.
 

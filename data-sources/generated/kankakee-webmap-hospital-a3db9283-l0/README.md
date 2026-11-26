@@ -1,4 +1,4 @@
-# KANKAKEE_WEBMAP: HOSPITAL
+# Kankakee Webmap — Hospital
 
 WorldWideView Rust data-source package for `arcgis.a3db9283fad2.l0`.
 

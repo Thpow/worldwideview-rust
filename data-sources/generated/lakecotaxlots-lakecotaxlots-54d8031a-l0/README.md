@@ -1,4 +1,4 @@
-# LakeCoTaxlots: LakeCoTaxlots
+# Lake Co Taxlots
 
 WorldWideView Rust data-source package for `arcgis.54d8031a856c.l0`.
 

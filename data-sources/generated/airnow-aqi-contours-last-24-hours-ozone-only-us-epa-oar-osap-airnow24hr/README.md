@@ -1,4 +1,4 @@
-# AirNow – AQI Contours (Last 24 hours, Ozone only), US EPA, OAR, OSAP: AirNow24Hr_Ozone
+# AirNow – AQI Contours (Last 24 hours, Ozone only), US EPA, OAR, OSAP — AirNow24Hr Ozone
 
 WorldWideView Rust data-source package for `arcgis.865da054330a.l0`.
 

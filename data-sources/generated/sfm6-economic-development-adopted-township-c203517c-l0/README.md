@@ -1,4 +1,4 @@
-# SFM6_Economic_Development_Adopted: Township
+# SFM6 Economic Development Adopted — Township
 
 WorldWideView Rust data-source package for `arcgis.c203517c06e8.l0`.
 

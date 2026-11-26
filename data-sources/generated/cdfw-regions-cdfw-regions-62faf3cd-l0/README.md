@@ -1,4 +1,4 @@
-# CDFW Regions: CDFW Regions
+# CDFW Regions
 
 WorldWideView Rust data-source package for `arcgis.62faf3cdf574.l0`.
 

@@ -1,4 +1,4 @@
-# Massachusetts Climate and Hydrologic Risk Project (Phase 1) – Stochastic Weather Generator Climate Projections Dataset: 
+# Massachusetts Climate and Hydrologic Risk Project (Phase 1) – Stochastic Weather Generator
 
 WorldWideView Rust data-source package for `arcgis.1ce2fd14191b.l27`.
 

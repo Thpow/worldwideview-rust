@@ -1,4 +1,4 @@
-# Tiger 2010 County Boundaries: KS_CountyBoundaries
+# Tiger 2010 County Boundaries — KS County Boundaries
 
 WorldWideView Rust data-source package for `arcgis.0cb37b3bb9e7.l0`.
 

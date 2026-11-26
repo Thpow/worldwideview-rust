@@ -1,4 +1,4 @@
-# Global earthquakes, Greater Than Magnitude 5.7, from 1997-2007 : BigQuakes10Yr57
+# Big Quakes10 Yr57
 
 WorldWideView Rust data-source package for `arcgis.47da9f0a9c92.l0`.
 

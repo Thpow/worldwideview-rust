@@ -1,4 +1,4 @@
-# Settlements: Settlements
+# Settlements
 
 WorldWideView Rust data-source package for `arcgis.94224db8f09b.l0`.
 

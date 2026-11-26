@@ -1,4 +1,4 @@
-# Illinois Roadway Incidents: IllinoisRoadwayIncidents
+# Illinois Roadway Incidents
 
 WorldWideView Rust data-source package for `arcgis.f048f7130390.l0`.
 

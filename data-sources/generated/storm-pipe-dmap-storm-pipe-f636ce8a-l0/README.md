@@ -1,4 +1,4 @@
-# Storm pipe DMAP: STORM_PIPE
+# Storm pipe DMAP — STORM PIPE
 
 WorldWideView Rust data-source package for `arcgis.f636ce8aac31.l0`.
 

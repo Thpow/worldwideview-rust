@@ -1,4 +1,4 @@
-# Watershed Boundary Dataset HUC 6s: HU06
+# Watershed Boundary Dataset HUC 6s — HU06
 
 WorldWideView Rust data-source package for `arcgis.53a9a02a7e93.l0`.
 

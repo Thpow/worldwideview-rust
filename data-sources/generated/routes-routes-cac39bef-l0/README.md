@@ -1,4 +1,4 @@
-# Routes: Routes
+# Routes
 
 WorldWideView Rust data-source package for `arcgis.cac39bef197b.l0`.
 

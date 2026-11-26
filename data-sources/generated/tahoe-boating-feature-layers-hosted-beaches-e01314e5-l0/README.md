@@ -1,4 +1,4 @@
-# Tahoe Boating Feature Layers (Hosted): Beaches
+# Tahoe Boating Feature Layers (Hosted) — Beaches
 
 WorldWideView Rust data-source package for `arcgis.e01314e5c0eb.l0`.
 

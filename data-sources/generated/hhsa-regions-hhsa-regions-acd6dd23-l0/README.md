@@ -1,4 +1,4 @@
-# HHSA_Regions: HHSA_Regions
+# HHSA Regions
 
 WorldWideView Rust data-source package for `arcgis.acd6dd23f1a7.l0`.
 

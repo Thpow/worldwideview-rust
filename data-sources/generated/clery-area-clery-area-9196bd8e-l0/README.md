@@ -1,4 +1,4 @@
-# Clery_Area: Clery_Area
+# Clery Area
 
 WorldWideView Rust data-source package for `arcgis.9196bd8e5e6c.l0`.
 

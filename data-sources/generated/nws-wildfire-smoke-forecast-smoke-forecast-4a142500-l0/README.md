@@ -1,4 +1,4 @@
-# NWS Wildfire Smoke Forecast: Smoke Forecast
+# NWS Wildfire Smoke Forecast
 
 WorldWideView Rust data-source package for `arcgis.4a14250005cf.l0`.
 

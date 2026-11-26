@@ -1,4 +1,4 @@
-# Oregon Traffic Cameras: TripCheck_Cameras_Data_Upload
+# Oregon Traffic Cameras — TripCheck Cameras Data Upload
 
 WorldWideView Rust data-source package for `arcgis.1e3fb7169cd7.l0`.
 

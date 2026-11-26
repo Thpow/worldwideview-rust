@@ -1,4 +1,4 @@
-# 2021 SWDM Landslide Hazard Drainage Areas Designations for stormwater projects: 2005 SWDM Landslide Hazard Drainage Area
+# 2021 SWDM Landslide Hazard Drainage Areas Designations for stormwater projects — 2005 SWDM
 
 WorldWideView Rust data-source package for `arcgis.37b0ba0630ec.l0`.
 

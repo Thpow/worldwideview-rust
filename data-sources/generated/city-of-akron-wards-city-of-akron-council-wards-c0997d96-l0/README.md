@@ -1,4 +1,4 @@
-# City of Akron Wards: City of Akron Council Wards
+# City of Akron Wards — City of Akron Council Wards
 
 WorldWideView Rust data-source package for `arcgis.c0997d9669b6.l0`.
 

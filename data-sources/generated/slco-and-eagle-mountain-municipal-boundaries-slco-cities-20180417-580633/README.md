@@ -1,4 +1,4 @@
-# SLCo and Eagle Mountain Municipal Boundaries: SLCo_Cities_20180417
+# SLCo and Eagle Mountain Municipal Boundaries
 
 WorldWideView Rust data-source package for `arcgis.58063384dfdf.l0`.
 

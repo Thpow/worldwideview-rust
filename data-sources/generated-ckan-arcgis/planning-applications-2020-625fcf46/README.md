@@ -1,4 +1,4 @@
-# Planning Applications 2020: Planning Applications 2020
+# Planning Applications 2020
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

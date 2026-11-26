@@ -1,4 +1,4 @@
-# USDA Census of Agriculture 2022 - All: USDA_Census_of_Agriculture_2022
+# USDA Census of Agriculture 2022 - All — USDA Census of Agriculture 2022
 
 WorldWideView Rust data-source package for `arcgis.577668e9dbf1.l0`.
 

@@ -1,4 +1,4 @@
-# QFES State of Fire Emergency Nov 2019 Fires (View): StateOfEmergency
+# QFES State of Fire Emergency Nov 2019 Fires (View) — State Of Emergency
 
 WorldWideView Rust data-source package for `arcgis.295fe83c8e41.l0`.
 

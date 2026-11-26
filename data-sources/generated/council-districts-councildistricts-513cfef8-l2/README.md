@@ -1,4 +1,4 @@
-# Council Districts: CouncilDistricts
+# Council Districts
 
 WorldWideView Rust data-source package for `arcgis.513cfef832df.l2`.
 

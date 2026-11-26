@@ -1,4 +1,4 @@
-# Utah Railroad Mileposts: Railroad_Mileposts
+# Utah Railroad Mileposts
 
 WorldWideView Rust data-source package for `arcgis.894928d3d26b.l0`.
 

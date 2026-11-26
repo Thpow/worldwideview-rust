@@ -1,4 +1,4 @@
-# Pontotoc_Service: COUNTY_LN
+# Pontotoc Service — County LN
 
 WorldWideView Rust data-source package for `arcgis.497b5fbf135d.l0`.
 

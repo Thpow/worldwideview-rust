@@ -1,4 +1,4 @@
-# NYPD Precinct: NYPDPrecinct
+# NYPD Precinct
 
 WorldWideView Rust data-source package for `arcgis.85f4857029eb.l0`.
 

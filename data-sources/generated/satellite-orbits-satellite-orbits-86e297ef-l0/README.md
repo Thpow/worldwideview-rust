@@ -1,4 +1,4 @@
-# Satellite Orbits: satellite_orbits
+# Satellite Orbits
 
 WorldWideView Rust data-source package for `arcgis.86e297ef8b19.l0`.
 

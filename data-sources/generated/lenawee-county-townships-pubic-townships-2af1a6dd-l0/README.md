@@ -1,4 +1,4 @@
-# Lenawee County Townships Pubic: Townships
+# Lenawee County Townships Pubic — Townships
 
 WorldWideView Rust data-source package for `arcgis.2af1a6dd2848.l0`.
 

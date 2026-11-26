@@ -1,4 +1,4 @@
-# EXTERNAL LOCAL MAPS TR Urban Area: TRC Urban Area
+# External LOCAL MAPS TR Urban Area — TRC Urban Area
 
 WorldWideView Rust data-source package for `arcgis.0b16be7a8c9f.l17`.
 

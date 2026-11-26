@@ -1,4 +1,4 @@
-# COVID Vaccinations PRD: COVID_Vaccinations_PRD
+# COVID Vaccinations PRD
 
 WorldWideView Rust data-source package for `arcgis.cba5b18cfc82.l0`.
 

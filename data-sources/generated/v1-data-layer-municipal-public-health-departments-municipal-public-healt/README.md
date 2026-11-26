@@ -1,4 +1,4 @@
-# V1 - Data Layer - Municipal Public Health Departments: Municipal_Public_Health_Departments
+# Data Layer - Municipal Public Health Departments
 
 WorldWideView Rust data-source package for `arcgis.a2417fc1c209.l0`.
 

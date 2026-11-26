@@ -1,4 +1,4 @@
-# AirNow Monitoring Site Data (Latest hour – Ozone and PM only), US EPA, OAR, OAQPS: Air_Now_Current_Site_Data
+# AirNow Monitoring Site Data (Latest hour – Ozone and PM only), US EPA, OAR, OAQPS — Air Now
 
 WorldWideView Rust data-source package for `arcgis.e610745cfbd9.l0`.
 

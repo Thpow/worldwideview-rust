@@ -1,4 +1,4 @@
-# ACTGOV Water Filter Assets: ACTGOV Water Filter Assets
+# ACTGOV Water Filter Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

@@ -1,4 +1,4 @@
-# AirNow – AQI Contours (Latest hour, PM2.5 only), US EPA, OAR, OAQPS: AirNowLatest_PM25
+# AirNow – AQI Contours (Latest hour, PM2.5 only), US EPA, OAR, OAQPS — Air Now Latest PM25
 
 WorldWideView Rust data-source package for `arcgis.47d857fe6dae.l0`.
 

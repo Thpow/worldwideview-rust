@@ -1,4 +1,4 @@
-# Stormwater GPT Simple: GPT Simple
+# Stormwater GPT Simple
 
 WorldWideView Rust data-source package for `arcgis.368f2d39b904.l0`.
 

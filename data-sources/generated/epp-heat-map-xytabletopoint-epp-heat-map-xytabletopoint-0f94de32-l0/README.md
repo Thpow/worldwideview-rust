@@ -1,4 +1,4 @@
-# EPP_heat_map_XYTableToPoint: EPP_heat_map_XYTableToPoint
+# EPP heat map XY Table To Point
 
 WorldWideView Rust data-source package for `arcgis.0f94de32008e.l0`.
 

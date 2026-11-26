@@ -1,4 +1,4 @@
-# Earthquake Expected Annual Loss Rating, County, National Risk Index: NRI_Counties_Prod
+# Earthquake Expected Annual Loss Rating, County, National Risk Index — NRI Counties Prod
 
 WorldWideView Rust data-source package for `arcgis.a0c802182a66.l0`.
 

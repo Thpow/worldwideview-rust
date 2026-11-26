@@ -1,4 +1,4 @@
-# 03_The1900GalvestonHurricane_1900: Hurricane Points
+# Hurricane Points
 
 WorldWideView Rust data-source package for `arcgis.71699a93a1f0.l0`.
 

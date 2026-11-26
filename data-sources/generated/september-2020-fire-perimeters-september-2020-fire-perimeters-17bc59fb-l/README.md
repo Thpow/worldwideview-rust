@@ -1,4 +1,4 @@
-# September 2020 Fire Perimeters: September_2020_Fire_Perimeters
+# September 2020 Fire Perimeters
 
 WorldWideView Rust data-source package for `arcgis.17bc59fb9b31.l0`.
 

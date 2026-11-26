@@ -1,4 +1,4 @@
-# COVID_Map_Data: Map_Update_3_4
+# COVID Map Data — Map Update 3 4
 
 WorldWideView Rust data-source package for `arcgis.61388aba8769.l0`.
 

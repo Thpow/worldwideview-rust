@@ -1,4 +1,4 @@
-# MDIFWWildlifeManagementAreas: WMA_Boundaries
+# MDIFW Wildlife Management Areas — WMA Boundaries
 
 WorldWideView Rust data-source package for `arcgis.784a67e83459.l0`.
 

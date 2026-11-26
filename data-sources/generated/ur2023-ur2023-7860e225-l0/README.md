@@ -1,4 +1,4 @@
-# UR2023: UR2023
+# Ur2023
 
 WorldWideView Rust data-source package for `arcgis.7860e225ca4c.l0`.
 

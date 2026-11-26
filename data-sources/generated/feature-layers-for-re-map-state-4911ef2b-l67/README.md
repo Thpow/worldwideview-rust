@@ -1,4 +1,4 @@
-# Feature layers for RE map: State
+# Feature layers for RE map — State
 
 WorldWideView Rust data-source package for `arcgis.4911ef2b4a27.l67`.
 

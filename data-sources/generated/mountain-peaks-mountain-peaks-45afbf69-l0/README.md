@@ -1,4 +1,4 @@
-# Mountain Peaks: Mountain_Peaks
+# Mountain Peaks
 
 WorldWideView Rust data-source package for `arcgis.45afbf69d765.l0`.
 

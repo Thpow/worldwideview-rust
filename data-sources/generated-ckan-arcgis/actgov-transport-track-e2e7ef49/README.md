@@ -1,4 +1,4 @@
-# ACTGOV TRANSPORT TRACK: ACTGOV TRANSPORT TRACK
+# ACTGOV Transport TRACK
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

@@ -1,4 +1,4 @@
-# SnohomishCountyHazardViewerLayers: Earthquake Fault
+# Snohomish County Hazard Viewer Layers — Earthquake Fault
 
 WorldWideView Rust data-source package for `arcgis.625894c80796.l0`.
 

@@ -1,4 +1,4 @@
-# MFCRules_view: Military Danger Zones & Restricted Areas
+# MFCRules view — Military Danger Zones & Restricted Areas
 
 WorldWideView Rust data-source package for `arcgis.3699c55bb4b5.l8`.
 

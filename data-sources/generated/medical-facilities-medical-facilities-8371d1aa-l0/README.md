@@ -1,4 +1,4 @@
-# Medical_Facilities: Medical Facilities
+# Medical Facilities
 
 WorldWideView Rust data-source package for `arcgis.8371d1aa1d58.l0`.
 

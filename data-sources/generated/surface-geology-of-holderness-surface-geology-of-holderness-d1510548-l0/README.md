@@ -1,4 +1,4 @@
-# Surface Geology of Holderness: Surface_Geology_of_Holderness
+# Surface Geology of Holderness
 
 WorldWideView Rust data-source package for `arcgis.d15105482a2a.l0`.
 

@@ -1,4 +1,4 @@
-# COVID-19 HSE Daily Booster Vaccination Figures: DailyCovid19AdditionalBoosters
+# COVID-19 HSE Daily Booster Vaccination Figures — Daily Covid19 Additional Boosters
 
 WorldWideView Rust data-source package for `arcgis.e6a258664392.l0`.
 

@@ -1,4 +1,4 @@
-# California Historical Fire Perimeters: California Fire Perimeters (1950+)
+# California Historical Fire Perimeters — California Fire Perimeters (1950+)
 
 WorldWideView Rust data-source package for `arcgis.c3c10388e3b2.l2`.
 

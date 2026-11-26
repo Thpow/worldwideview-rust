@@ -1,4 +1,4 @@
-# National Air Quality Advisories - Weather Alerts (ECCC): Environment Canada Live Weather Alerts
+# National Air Quality Advisories - Weather Alerts (ECCC) — Environment Canada Live Weather Alerts
 
 WorldWideView Rust data-source package for `arcgis.f1ccf3c1842d.l0`.
 

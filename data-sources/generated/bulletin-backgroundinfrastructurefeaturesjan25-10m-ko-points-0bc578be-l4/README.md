@@ -1,4 +1,4 @@
-# Bulletin_BackgroundInfrastructureFeaturesJan25: 10m KO Points
+# Bulletin Background Infrastructure Features Jan25 — 10m KO Points
 
 WorldWideView Rust data-source package for `arcgis.0bc578be20b4.l4`.
 

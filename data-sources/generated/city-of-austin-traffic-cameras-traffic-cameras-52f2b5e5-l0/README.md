@@ -1,4 +1,4 @@
-# City of Austin Traffic Cameras: traffic_cameras
+# City of Austin Traffic Cameras
 
 WorldWideView Rust data-source package for `arcgis.52f2b5e51b9a.l0`.
 

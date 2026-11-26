@@ -1,4 +1,4 @@
-# State Senate District: StateSenateDistrict
+# State Senate District
 
 WorldWideView Rust data-source package for `arcgis.6a20b5b42f32.l0`.
 

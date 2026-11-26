@@ -1,4 +1,4 @@
-# County Online: Private Wells
+# County Online — Private Wells
 
 WorldWideView Rust data-source package for `arcgis.dc5811df7df5.l24`.
 

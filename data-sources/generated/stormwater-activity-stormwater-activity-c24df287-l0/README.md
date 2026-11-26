@@ -1,4 +1,4 @@
-# Stormwater Activity: Stormwater Activity
+# Stormwater Activity
 
 WorldWideView Rust data-source package for `arcgis.c24df2870424.l0`.
 

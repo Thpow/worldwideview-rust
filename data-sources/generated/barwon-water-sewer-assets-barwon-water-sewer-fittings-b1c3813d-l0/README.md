@@ -1,4 +1,4 @@
-# Barwon Water Sewer Assets: Barwon Water Sewer Fittings
+# Barwon Water Sewer Assets — Barwon Water Sewer Fittings
 
 WorldWideView Rust data-source package for `arcgis.b1c3813db02f.l0`.
 

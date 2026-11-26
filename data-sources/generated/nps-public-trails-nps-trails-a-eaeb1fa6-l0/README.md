@@ -1,4 +1,4 @@
-# NPS Public Trails: NPS_Trails_A
+# NPS Public Trails — NPS Trails A
 
 WorldWideView Rust data-source package for `arcgis.eaeb1fa6d8d9.l0`.
 

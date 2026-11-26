@@ -1,4 +1,4 @@
-# MaritimeBoundaries: Designated Maritime Boundary Continental Shelf
+# Maritime Boundaries — Designated Maritime Boundary Continental Shelf
 
 WorldWideView Rust data-source package for `arcgis.f1846206d7d8.l0`.
 

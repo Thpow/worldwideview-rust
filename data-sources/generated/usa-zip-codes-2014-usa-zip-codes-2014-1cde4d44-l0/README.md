@@ -1,4 +1,4 @@
-# USA ZIP Codes (2014): USA ZIP Codes (2014)
+# USA ZIP Codes (2014)
 
 WorldWideView Rust data-source package for `arcgis.1cde4d444c07.l0`.
 

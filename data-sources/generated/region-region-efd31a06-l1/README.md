@@ -1,4 +1,4 @@
-# Region: Region
+# Region
 
 WorldWideView Rust data-source package for `arcgis.efd31a061c1c.l1`.
 

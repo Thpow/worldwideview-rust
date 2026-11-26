@@ -1,4 +1,4 @@
-# Consolidated Cities: Consolidated_Cities
+# Consolidated Cities
 
 WorldWideView Rust data-source package for `arcgis.c15709334a5c.l0`.
 

@@ -1,4 +1,4 @@
-# UB campus map_WFL1: Trees
+# UB campus map — Trees
 
 WorldWideView Rust data-source package for `arcgis.2acbd93ba6dd.l1`.
 

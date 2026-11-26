@@ -1,4 +1,4 @@
-# Infrastructure: Infrastructure
+# Infrastructure
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

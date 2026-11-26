@@ -1,4 +1,4 @@
-# American Indian, Alaska Native, and Native Hawaiian Areas: American_Indian_Alaska_Native_and_Native_Hawaiian_Areas
+# American Indian, Alaska Native, and Native Hawaiian Areas
 
 WorldWideView Rust data-source package for `arcgis.70c973c7e489.l0`.
 

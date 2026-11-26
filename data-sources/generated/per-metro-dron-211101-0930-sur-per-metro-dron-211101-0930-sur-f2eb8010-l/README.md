@@ -1,4 +1,4 @@
-# perímetro dron 211101 0930 sur: perímetro dron 211101 0930 sur
+# perímetro dron 211101 0930 sur
 
 WorldWideView Rust data-source package for `arcgis.f2eb80109421.l0`.
 

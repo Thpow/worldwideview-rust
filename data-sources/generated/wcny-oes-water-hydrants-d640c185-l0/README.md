@@ -1,4 +1,4 @@
-# WCNY OES : Water_Hydrants
+# WCNY OES — Water Hydrants
 
 WorldWideView Rust data-source package for `arcgis.d640c1857607.l0`.
 

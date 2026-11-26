@@ -1,4 +1,4 @@
-# MS County Boundaries: MS_CountyBoundaries_2015
+# MS County Boundaries — MS County Boundaries 2015
 
 WorldWideView Rust data-source package for `arcgis.6995af7b8df6.l0`.
 

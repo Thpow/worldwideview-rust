@@ -1,4 +1,4 @@
-# CDTFA_Jurisdictions_options_gdb: CDTFA_SalesandUseTaxRates
+# CDTFA Jurisdictions options — CDTFA Salesand Use Tax Rates
 
 WorldWideView Rust data-source package for `arcgis.04c8c7d4b677.l0`.
 

@@ -1,4 +1,4 @@
-# Sanitary Sewer Gravity Main: Sanitary Sewer Gravity Main
+# Sanitary Sewer Gravity Main
 
 WorldWideView Rust data-source package for `arcgis.af2a4c3f677b.l0`.
 

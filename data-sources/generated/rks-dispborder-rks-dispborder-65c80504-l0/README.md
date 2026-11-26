@@ -1,4 +1,4 @@
-# RKS_DispBorder: RKS_DispBorder
+# RKS DispBorder
 
 WorldWideView Rust data-source package for `arcgis.65c80504c454.l0`.
 

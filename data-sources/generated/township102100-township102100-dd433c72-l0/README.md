@@ -1,4 +1,4 @@
-# Township102100: Township102100
+# Township102100
 
 WorldWideView Rust data-source package for `arcgis.dd433c72107c.l0`.
 

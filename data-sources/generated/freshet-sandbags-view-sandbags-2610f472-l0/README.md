@@ -1,4 +1,4 @@
-# Freshet Sandbags (view): Sandbags
+# Freshet Sandbags (view) — Sandbags
 
 WorldWideView Rust data-source package for `arcgis.2610f47270b1.l0`.
 

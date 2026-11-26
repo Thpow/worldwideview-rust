@@ -1,4 +1,4 @@
-# Tompkins County Natural Resources Inventory : Protected Streams
+# Tompkins County Natural Resources Inventory — Protected Streams
 
 WorldWideView Rust data-source package for `arcgis.2a81810c773c.l0`.
 

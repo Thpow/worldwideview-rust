@@ -1,4 +1,4 @@
-# Police Departments: Police Departments
+# Police Departments
 
 WorldWideView Rust data-source package for `arcgis.23094dc3a7b8.l0`.
 

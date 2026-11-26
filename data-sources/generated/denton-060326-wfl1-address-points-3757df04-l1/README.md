@@ -1,4 +1,4 @@
-# Denton_060326_WFL1: Address Points
+# Denton 060326 — Address Points
 
 WorldWideView Rust data-source package for `arcgis.3757df049f32.l1`.
 

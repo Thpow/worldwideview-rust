@@ -1,4 +1,4 @@
-# Jeffco_ZipCodes: Jeffco_ZipCodes
+# Jeffco ZipCodes
 
 WorldWideView Rust data-source package for `arcgis.31ed08cb837d.l0`.
 

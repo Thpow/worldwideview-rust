@@ -1,4 +1,4 @@
-# NCEI Historic Christmas Snow Stats CONUS (1981-2010): NCEI_historic_Christmas_Snow_Stats_CONUS
+# NCEI historic Christmas Snow Stats CONUS
 
 WorldWideView Rust data-source package for `arcgis.5054991a4220.l0`.
 

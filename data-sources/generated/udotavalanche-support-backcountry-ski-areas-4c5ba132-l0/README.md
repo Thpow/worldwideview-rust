@@ -1,4 +1,4 @@
-# UDOTAvalanche_Support: Backcountry Ski Areas
+# UDOT Avalanche Support — Backcountry Ski Areas
 
 WorldWideView Rust data-source package for `arcgis.4c5ba13268cf.l0`.
 

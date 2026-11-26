@@ -1,4 +1,4 @@
-# Electoral boundaries — Local Government Areas: Electoral boundaries — Local Government Areas
+# Electoral boundaries — Local Government Areas
 
 WorldWideView Rust data-source package for `arcgis.5b105674ce83.l0`.
 

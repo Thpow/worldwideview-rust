@@ -1,4 +1,4 @@
-# ACT Canopy Cover 2020 1m HALL: ACT Canopy Cover 2020 1m HALL
+# ACT Canopy Cover 2020 1m HALL
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

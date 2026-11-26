@@ -1,4 +1,4 @@
-# US Counties and States Agricultural Census (USDA): US States Agriculture Census (USDA)
+# US Counties and States Agricultural Census (USDA) — US States Agriculture Census (USDA)
 
 WorldWideView Rust data-source package for `arcgis.5cef506b3d16.l0`.
 

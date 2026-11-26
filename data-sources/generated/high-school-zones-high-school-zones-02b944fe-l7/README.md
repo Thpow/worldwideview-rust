@@ -1,4 +1,4 @@
-# High School Zones: High School Zones
+# High School Zones
 
 WorldWideView Rust data-source package for `arcgis.02b944febd30.l7`.
 

@@ -1,4 +1,4 @@
-# Calgary Developed and Developing Areas: CITYWIDE_DEVELOPED
+# Calgary Developed and Developing Areas — Citywide Developed
 
 WorldWideView Rust data-source package for `arcgis.c115e0771432.l0`.
 

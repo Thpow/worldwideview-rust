@@ -1,4 +1,4 @@
-# SnowZones CalAmp View for SWAS 2: GIS_DATA.SDE_VDOT_SNOW_NGHBRH_BNDRY_LL
+# SnowZones CalAmp View for SWAS 2 — GIS DATA. VDOT SNOW Nghbrh BNDRY LL
 
 WorldWideView Rust data-source package for `arcgis.fc7e368c40fd.l0`.
 

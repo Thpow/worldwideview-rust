@@ -1,4 +1,4 @@
-# ACTGOV Urban Open Space Asset: ACTGOV Urban Open Space Asset
+# ACTGOV Urban Open Space Asset
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

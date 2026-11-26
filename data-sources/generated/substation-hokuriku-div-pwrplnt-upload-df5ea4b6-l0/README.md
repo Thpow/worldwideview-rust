@@ -1,4 +1,4 @@
-# Substation_Hokuriku_div: PwrPlnt_Upload
+# Substation Hokuriku div — PwrPlnt Upload
 
 WorldWideView Rust data-source package for `arcgis.df5ea4b6f3c6.l0`.
 

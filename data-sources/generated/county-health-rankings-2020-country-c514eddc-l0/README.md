@@ -1,4 +1,4 @@
-# County Health Rankings 2020: Country
+# County Health Rankings 2020 — Country
 
 WorldWideView Rust data-source package for `arcgis.c514eddc6d58.l0`.
 

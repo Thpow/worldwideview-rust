@@ -1,4 +1,4 @@
-# Farmers Markets and Farm Stands  2026
+# Farmers Markets and Farm Stands 2026
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

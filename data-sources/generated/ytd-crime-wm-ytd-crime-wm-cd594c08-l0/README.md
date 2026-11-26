@@ -1,4 +1,4 @@
-# YTD_CRIME_WM: YTD_CRIME_WM
+# YTD CRIME WM
 
 WorldWideView Rust data-source package for `arcgis.cd594c082591.l0`.
 

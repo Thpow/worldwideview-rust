@@ -1,4 +1,4 @@
-# Stormwater — Pipe — Existing: Stormwater_Pipe_Existing
+# Stormwater — Pipe — Existing
 
 WorldWideView Rust data-source package for `arcgis.7dd8aea20e1e.l0`.
 

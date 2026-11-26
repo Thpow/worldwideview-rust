@@ -1,4 +1,4 @@
-# United States County Boundaries: USA_Country
+# United States County Boundaries — USA Country
 
 WorldWideView Rust data-source package for `arcgis.36a7fa832aea.l0`.
 

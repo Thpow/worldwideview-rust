@@ -1,4 +1,4 @@
-# Sewer CCN Facility Lines: Sewer CCN Facility Lines
+# Sewer CCN Facility Lines
 
 WorldWideView Rust data-source package for `arcgis.a95ec100ab9e.l220`.
 

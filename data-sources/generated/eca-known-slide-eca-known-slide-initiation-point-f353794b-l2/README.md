@@ -1,4 +1,4 @@
-# ECA - Known Slide: ECA - Known Slide (Initiation Point)
+# ECA - Known Slide — ECA - Known Slide (Initiation Point)
 
 WorldWideView Rust data-source package for `arcgis.f353794bcd1e.l2`.
 

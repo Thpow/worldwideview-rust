@@ -1,4 +1,4 @@
-# CT Transit New Haven Bus Routes: CT Transit New Haven Bus Routes
+# CT Transit New Haven Bus Routes
 
 WorldWideView Rust data-source package for `arcgis.29d5be5c13b0.l0`.
 

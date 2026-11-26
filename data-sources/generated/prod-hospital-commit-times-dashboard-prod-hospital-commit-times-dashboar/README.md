@@ -1,4 +1,4 @@
-# PROD Hospital Commit Times DASHBOARD: PROD Hospital Commit Times DASHBOARD
+# PROD Hospital Commit Times Dashboard
 
 WorldWideView Rust data-source package for `arcgis.81e0417b7eca.l0`.
 

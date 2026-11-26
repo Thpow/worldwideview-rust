@@ -1,4 +1,4 @@
-# NaturalDisasters_view: Earthquakes
+# Natural Disasters view — Earthquakes
 
 WorldWideView Rust data-source package for `arcgis.658a067f958b.l1`.
 

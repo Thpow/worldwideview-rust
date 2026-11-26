@@ -1,4 +1,4 @@
-# Signs maintained by King County Road Services: Traffic Signs
+# Signs maintained by King County Road Services — Traffic Signs
 
 WorldWideView Rust data-source package for `arcgis.421ce9f0c49b.l0`.
 

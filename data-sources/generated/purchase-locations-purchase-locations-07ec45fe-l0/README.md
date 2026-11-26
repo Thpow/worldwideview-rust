@@ -1,4 +1,4 @@
-# Purchase_locations: Purchase_locations
+# Purchase locations
 
 WorldWideView Rust data-source package for `arcgis.07ec45feb32a.l0`.
 

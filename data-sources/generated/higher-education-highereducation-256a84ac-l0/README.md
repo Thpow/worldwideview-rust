@@ -1,4 +1,4 @@
-# Higher Education: HigherEducation
+# Higher Education
 
 WorldWideView Rust data-source package for `arcgis.256a84acb493.l0`.
 

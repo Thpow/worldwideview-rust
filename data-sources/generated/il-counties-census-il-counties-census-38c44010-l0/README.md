@@ -1,4 +1,4 @@
-# IL_Counties_Census: IL_Counties_Census
+# IL Counties Census
 
 WorldWideView Rust data-source package for `arcgis.38c4401079c5.l0`.
 

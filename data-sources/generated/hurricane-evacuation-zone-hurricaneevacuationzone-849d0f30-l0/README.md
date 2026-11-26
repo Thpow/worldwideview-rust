@@ -1,4 +1,4 @@
-# Hurricane Evacuation Zone: HurricaneEvacuationZone
+# Hurricane Evacuation Zone
 
 WorldWideView Rust data-source package for `arcgis.849d0f30f999.l0`.
 

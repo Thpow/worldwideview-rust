@@ -1,4 +1,4 @@
-# *NO LONGER CURRENT*WLMapSymbols: Cell Towers
+# *NO Longer Current*WL Map Symbols — Cell Towers
 
 WorldWideView Rust data-source package for `arcgis.a6b26c6e8d5d.l1`.
 

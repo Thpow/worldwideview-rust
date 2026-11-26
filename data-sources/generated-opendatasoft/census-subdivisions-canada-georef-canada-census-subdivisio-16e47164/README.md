@@ -1,4 +1,4 @@
-# Census subdivisions  - Canada
+# Census subdivisions - Canada
 
 WorldWideView data-source package generated from an OpenDataSoft portal.
 

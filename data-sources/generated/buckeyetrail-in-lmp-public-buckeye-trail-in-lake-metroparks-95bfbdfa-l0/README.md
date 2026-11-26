@@ -1,4 +1,4 @@
-# BuckeyeTrail in LMP Public: Buckeye Trail in Lake Metroparks
+# Buckeye Trail in LMP Public — Buckeye Trail in Lake Metroparks
 
 WorldWideView Rust data-source package for `arcgis.95bfbdfa50df.l0`.
 

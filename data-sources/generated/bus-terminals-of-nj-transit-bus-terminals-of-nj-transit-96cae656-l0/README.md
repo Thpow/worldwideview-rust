@@ -1,4 +1,4 @@
-# Bus Terminals of NJ Transit: Bus Terminals of NJ Transit
+# Bus Terminals of NJ Transit
 
 WorldWideView Rust data-source package for `arcgis.96cae656a37a.l0`.
 

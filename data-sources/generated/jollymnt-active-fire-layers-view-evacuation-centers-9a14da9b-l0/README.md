@@ -1,4 +1,4 @@
-# JollyMnt_Active_Fire_Layers_view: Evacuation Centers
+# JollyMnt Active Fire Layers view — Evacuation Centers
 
 WorldWideView Rust data-source package for `arcgis.9a14da9b392e.l0`.
 

@@ -1,4 +1,4 @@
-# _1222110_69UPLOADS062325_cd20250624: 2025.06.23 ATTENUATOR
+# 1222110 69 UPLOADS062325 cd20250624 — 2025.06.23 Attenuator
 
 WorldWideView Rust data-source package for `arcgis.426d4e1987fd.l0`.
 

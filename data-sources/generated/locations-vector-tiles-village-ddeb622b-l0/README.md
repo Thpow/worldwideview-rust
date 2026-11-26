@@ -1,4 +1,4 @@
-# Locations_Vector_Tiles: Village
+# Locations Vector Tiles — Village
 
 WorldWideView Rust data-source package for `arcgis.ddeb622b4cb0.l0`.
 

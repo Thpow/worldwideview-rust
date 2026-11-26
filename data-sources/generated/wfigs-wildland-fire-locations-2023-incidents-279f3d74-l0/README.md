@@ -1,4 +1,4 @@
-# WFIGS - Wildland Fire Locations 2023: Incidents
+# WFIGS - Wildland Fire Locations 2023 — Incidents
 
 WorldWideView Rust data-source package for `arcgis.279f3d74a3d1.l0`.
 

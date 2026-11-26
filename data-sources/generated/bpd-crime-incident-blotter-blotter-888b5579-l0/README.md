@@ -1,4 +1,4 @@
-# BPD Crime Incident Blotter: blotter
+# BPD Crime Incident Blotter
 
 WorldWideView Rust data-source package for `arcgis.888b5579b9a0.l0`.
 

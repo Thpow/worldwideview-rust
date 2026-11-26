@@ -1,4 +1,4 @@
-# Theft from a Vehicle: Theft from a Vehicle
+# Theft from a Vehicle
 
 WorldWideView Rust data-source package for `arcgis.755e4610a8f1.l0`.
 

@@ -1,4 +1,4 @@
-# KakhovkaReservoirLandMass: Emerging land in the Kakhovka Reservoir
+# Kakhovka Reservoir Land Mass — Emerging land in the Kakhovka Reservoir
 
 WorldWideView Rust data-source package for `arcgis.0a1bb433e876.l0`.
 

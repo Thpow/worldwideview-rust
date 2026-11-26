@@ -1,4 +1,4 @@
-# ACT Canopy Cover 2020 1m KOWEN: ACT Canopy Cover 2020 1m KOWEN
+# ACT Canopy Cover 2020 1m KOWEN
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

@@ -1,4 +1,4 @@
-# hwys: hwys
+# hwys
 
 WorldWideView Rust data-source package for `arcgis.698b51c9db86.l0`.
 

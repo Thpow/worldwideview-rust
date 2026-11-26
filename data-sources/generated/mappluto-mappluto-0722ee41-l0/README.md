@@ -1,4 +1,4 @@
-# MapPLUTO: MAPPLUTO
+# MapPLUTO
 
 WorldWideView Rust data-source package for `arcgis.0722ee41c725.l0`.
 

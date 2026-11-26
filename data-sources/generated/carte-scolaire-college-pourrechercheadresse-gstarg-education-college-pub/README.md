@@ -1,4 +1,4 @@
-# carte_scolaire_college_pourRechercheAdresse: gstarg.education.college_public_pourRechercheAdresse
+# carte scolaire college pour Recherche Adresse — gstarg.education.college public pour Recherche
 
 WorldWideView Rust data-source package for `arcgis.3fd73a2b6464.l0`.
 

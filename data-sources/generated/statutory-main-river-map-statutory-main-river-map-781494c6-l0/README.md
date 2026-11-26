@@ -1,4 +1,4 @@
-# Statutory Main River Map: Statutory_Main_River_Map
+# Statutory Main River Map
 
 WorldWideView Rust data-source package for `arcgis.781494c6b6ce.l0`.
 

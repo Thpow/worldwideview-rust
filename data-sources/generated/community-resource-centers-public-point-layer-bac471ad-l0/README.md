@@ -1,4 +1,4 @@
-# Community Resource Centers (Public): Point layer
+# Community Resource Centers (Public) — Point layer
 
 WorldWideView Rust data-source package for `arcgis.bac471ad525a.l0`.
 

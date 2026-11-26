@@ -1,4 +1,4 @@
-# CCT_TT2019: Wenatchi
+# CCT Tt2019 — Wenatchi
 
 WorldWideView Rust data-source package for `arcgis.d03ec9bd847a.l0`.
 

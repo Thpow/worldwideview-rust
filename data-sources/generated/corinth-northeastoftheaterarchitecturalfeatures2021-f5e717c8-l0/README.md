@@ -1,4 +1,4 @@
-# Corinth: NortheastOfTheaterArchitecturalFeatures2021
+# Corinth — Northeast Of Theater Architectural Features2021
 
 WorldWideView Rust data-source package for `arcgis.f5e717c83413.l0`.
 

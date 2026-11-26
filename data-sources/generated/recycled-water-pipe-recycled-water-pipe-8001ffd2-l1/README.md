@@ -1,4 +1,4 @@
-# Recycled_Water_Pipe: Recycled Water Pipe
+# Recycled Water Pipe
 
 WorldWideView Rust data-source package for `arcgis.8001ffd22151.l1`.
 

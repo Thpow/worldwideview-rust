@@ -1,4 +1,4 @@
-# Vernal Pools and Vernal Habitats (Landscape Project v3.4): Vernal_Pools_Landscape_v3_4
+# Vernal Pools and Vernal Habitats (Landscape Project ) — Vernal Pools Landscape 4
 
 WorldWideView Rust data-source package for `arcgis.205cbaa6ddc1.l30`.
 

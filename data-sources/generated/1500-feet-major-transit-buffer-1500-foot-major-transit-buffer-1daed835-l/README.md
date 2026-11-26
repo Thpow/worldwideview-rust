@@ -1,4 +1,4 @@
-# 1500 Feet Major Transit Buffer: 1500 Foot Major Transit Buffer
+# 1500 Feet Major Transit Buffer — 1500 Foot Major Transit Buffer
 
 WorldWideView Rust data-source package for `arcgis.1daed835d8b7.l0`.
 

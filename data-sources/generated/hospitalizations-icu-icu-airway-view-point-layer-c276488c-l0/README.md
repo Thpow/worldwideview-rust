@@ -1,4 +1,4 @@
-# Hospitalizations_ICU_ICU_Airway_View: Point layer
+# Hospitalizations ICU ICU Airway View — Point layer
 
 WorldWideView Rust data-source package for `arcgis.c276488ca730.l0`.
 

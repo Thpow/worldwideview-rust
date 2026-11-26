@@ -1,4 +1,4 @@
-# Madison County School Districts: Madison_County_School_Districts
+# Madison County School Districts
 
 WorldWideView Rust data-source package for `arcgis.2dd38f486153.l0`.
 

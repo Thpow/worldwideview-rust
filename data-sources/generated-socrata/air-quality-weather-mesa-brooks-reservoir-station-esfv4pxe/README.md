@@ -1,4 +1,4 @@
-# Air Quality Weather: Mesa - Brooks Reservoir Station
+# Air Quality Weather — Mesa - Brooks Reservoir Station
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

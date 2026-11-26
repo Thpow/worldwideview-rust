@@ -1,4 +1,4 @@
-# 食品等営業許可・届出一覧: 131130_food_businesses_list
+# 食品等営業許可・届出一覧 — 131130 food businesses list
 
 WorldWideView Rust data-source package for `arcgis.e68f41ebfa5f.l0`.
 

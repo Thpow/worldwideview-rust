@@ -1,4 +1,4 @@
-# GFC Boundaries and Offices: GFC Office Locations
+# GFC Boundaries and Offices — GFC Office Locations
 
 WorldWideView Rust data-source package for `arcgis.3d6704586ce8.l1`.
 

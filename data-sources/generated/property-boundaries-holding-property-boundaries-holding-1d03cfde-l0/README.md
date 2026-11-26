@@ -1,4 +1,4 @@
-# Property boundaries — Holding: property_boundaries_holding
+# Property boundaries — Holding
 
 WorldWideView Rust data-source package for `arcgis.1d03cfde5dfb.l0`.
 

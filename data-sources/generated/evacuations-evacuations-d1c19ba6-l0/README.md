@@ -1,4 +1,4 @@
-# Evacuations: Evacuations
+# Evacuations
 
 WorldWideView Rust data-source package for `arcgis.d1c19ba6721c.l0`.
 

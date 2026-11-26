@@ -1,4 +1,4 @@
-# WAP Layer Buffers_WFL1: Septic_Tank_Buffer_1000ft
+# WAP Layer Buffers — Septic Tank Buffer 1000ft
 
 WorldWideView Rust data-source package for `arcgis.7478158c1727.l28`.
 

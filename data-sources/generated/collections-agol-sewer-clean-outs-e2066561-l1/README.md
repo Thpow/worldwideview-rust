@@ -1,4 +1,4 @@
-# Collections_AGOL: Sewer Clean Outs
+# Collections AGOL — Sewer Clean Outs
 
 WorldWideView Rust data-source package for `arcgis.e2066561d487.l1`.
 

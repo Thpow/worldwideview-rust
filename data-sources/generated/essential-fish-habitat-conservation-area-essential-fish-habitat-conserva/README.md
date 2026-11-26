@@ -1,4 +1,4 @@
-# Essential Fish Habitat Conservation Area: Essential Fish Habitat Conservation Area
+# Essential Fish Habitat Conservation Area
 
 WorldWideView Rust data-source package for `arcgis.5d70e61c3111.l1`.
 

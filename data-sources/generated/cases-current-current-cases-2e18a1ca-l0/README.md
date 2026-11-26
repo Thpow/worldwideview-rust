@@ -1,4 +1,4 @@
-# Cases_current: Current Cases
+# Cases current — Current Cases
 
 WorldWideView Rust data-source package for `arcgis.2e18a1ca8816.l0`.
 

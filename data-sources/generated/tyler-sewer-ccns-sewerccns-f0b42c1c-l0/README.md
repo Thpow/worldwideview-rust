@@ -1,4 +1,4 @@
-# Tyler Sewer CCNs: SewerCCNs
+# Tyler Sewer CCNs
 
 WorldWideView Rust data-source package for `arcgis.f0b42c1c3c87.l0`.
 

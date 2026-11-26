@@ -1,4 +1,4 @@
-# Critical Raw Materials in Ukraine: Critical Raw Materials
+# Critical Raw Materials in Ukraine — Critical Raw Materials
 
 WorldWideView Rust data-source package for `arcgis.801a14ffd978.l0`.
 

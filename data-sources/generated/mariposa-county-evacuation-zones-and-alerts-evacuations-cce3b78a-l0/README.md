@@ -1,4 +1,4 @@
-# Mariposa County Evacuation Zones and Alerts: Evacuations
+# Mariposa County Evacuation Zones and Alerts — Evacuations
 
 WorldWideView Rust data-source package for `arcgis.cce3b78a50a4.l0`.
 

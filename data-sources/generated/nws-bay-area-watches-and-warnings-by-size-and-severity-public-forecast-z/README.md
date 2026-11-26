@@ -1,4 +1,4 @@
-# NWS Bay Area Watches and Warnings by Size and Severity: Public Forecast Zones
+# NWS Bay Area Watches and Warnings by Size and Severity — Public Forecast Zones
 
 WorldWideView Rust data-source package for `arcgis.806e494073cf.l1`.
 

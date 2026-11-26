@@ -1,4 +1,4 @@
-# TOP Tornadoes: Tornado
+# TOP Tornadoes — Tornado
 
 WorldWideView Rust data-source package for `arcgis.cc9147e10248.l1`.
 

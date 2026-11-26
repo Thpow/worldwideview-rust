@@ -1,4 +1,4 @@
-# Badger Pass Ski and Snowboard Area: Point layer
+# Badger Pass Ski and Snowboard Area — Point layer
 
 WorldWideView Rust data-source package for `arcgis.dee2f21aa4ba.l0`.
 

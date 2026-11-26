@@ -1,4 +1,4 @@
-# Critical Areas Map: Rivers and Streams
+# Critical Areas Map — Rivers and Streams
 
 WorldWideView Rust data-source package for `arcgis.8a94cc5f28b6.l1`.
 

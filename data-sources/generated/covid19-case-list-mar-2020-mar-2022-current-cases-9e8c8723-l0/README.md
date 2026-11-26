@@ -1,4 +1,4 @@
-# COVID19 Case List (Mar 2020-Mar 2022): Current Cases
+# Current Cases
 
 WorldWideView Rust data-source package for `arcgis.9e8c87232305.l0`.
 

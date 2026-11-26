@@ -1,4 +1,4 @@
-# Port of Entry Locations: Port of Entry Locations
+# Port of Entry Locations
 
 WorldWideView Rust data-source package for `arcgis.8af40c17bfbc.l0`.
 

@@ -1,4 +1,4 @@
-# NZ Ward boundaries 2020 (Mature Support): NZ Ward boundaries 2020 - generalised
+# NZ Ward boundaries 2020 (Mature Support) — NZ Ward boundaries 2020 - generalised
 
 WorldWideView Rust data-source package for `arcgis.f6eddd7f8e6a.l0`.
 

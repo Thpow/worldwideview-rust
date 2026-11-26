@@ -1,4 +1,4 @@
-# Sanitary Sewer: Sanitary - Lift Stations & Grinders
+# Sanitary Sewer — Sanitary - Lift Stations & Grinders
 
 WorldWideView Rust data-source package for `arcgis.4097bc193932.l1`.
 

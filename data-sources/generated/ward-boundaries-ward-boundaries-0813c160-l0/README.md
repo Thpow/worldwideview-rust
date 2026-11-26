@@ -1,4 +1,4 @@
-# Ward boundaries: Ward boundaries
+# Ward boundaries
 
 WorldWideView Rust data-source package for `arcgis.0813c16013a4.l0`.
 

@@ -1,4 +1,4 @@
-# Fire Locations - Current - View: BCWS_ActiveFires_Points
+# Fire Locations - Current - View — BCWS ActiveFires Points
 
 WorldWideView Rust data-source package for `arcgis.397a1defe7f0.l0`.
 

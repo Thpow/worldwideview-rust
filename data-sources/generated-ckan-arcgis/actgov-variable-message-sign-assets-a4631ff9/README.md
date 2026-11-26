@@ -1,4 +1,4 @@
-# ACTGOV Variable Message Sign Assets: ACTGOV Variable Message Sign Assets
+# ACTGOV Variable Message Sign Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

@@ -1,4 +1,4 @@
-# Statutory Main River Map Variations Pre2021: Statutory_Main_River_Map_Variations_pre2021
+# Statutory Main River Map Variations Pre2021
 
 WorldWideView Rust data-source package for `arcgis.0198db463022.l0`.
 

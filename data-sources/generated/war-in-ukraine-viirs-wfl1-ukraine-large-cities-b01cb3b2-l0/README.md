@@ -1,4 +1,4 @@
-# War in Ukraine _ VIIRS_WFL1: Ukraine_Large_Cities
+# War in Ukraine VIIRS — Ukraine Large Cities
 
 WorldWideView Rust data-source package for `arcgis.b01cb3b2aa17.l0`.
 

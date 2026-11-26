@@ -1,4 +1,4 @@
-# U.S. Electric Power Transmission Lines (Archive): Electric_Power_Transmission_Lines_A
+# U.S. Electric Power Transmission Lines (Archive) — Electric Power Transmission Lines A
 
 WorldWideView Rust data-source package for `arcgis.d4090758322c.l0`.
 

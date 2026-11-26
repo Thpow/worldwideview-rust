@@ -1,4 +1,4 @@
-# Guindon Park Trail Network: BMX_Track
+# Guindon Park Trail Network — BMX Track
 
 WorldWideView Rust data-source package for `arcgis.6f700902da13.l0`.
 

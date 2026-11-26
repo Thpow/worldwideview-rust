@@ -1,4 +1,4 @@
-# Maine Wildlife Management Districts Layer: Wildlife Management Districts
+# Maine Wildlife Management Districts Layer — Wildlife Management Districts
 
 WorldWideView Rust data-source package for `arcgis.23d48d9e3229.l0`.
 

@@ -1,4 +1,4 @@
-# Landslide Hazards along River Corridors - Landslide outline (polygon contains all features of a  deep-seated landslide):
+# Landslide Hazards along River Corridors - Landslide outline (polygon contains all features of a
 
 WorldWideView Rust data-source package for `arcgis.c8fd6c4ab619.l0`.
 

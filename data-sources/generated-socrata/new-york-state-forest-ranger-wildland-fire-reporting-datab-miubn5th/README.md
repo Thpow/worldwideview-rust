@@ -1,4 +1,4 @@
-# New York State Forest Ranger Wildland Fire Reporting Database: Beginning 2008
+# New York State Forest Ranger Wildland Fire Reporting Database — Beginning 2008
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

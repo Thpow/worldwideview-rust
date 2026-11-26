@@ -1,4 +1,4 @@
-# Catholic Schools: Catholic_Schools_0
+# Catholic Schools — Catholic Schools 0
 
 WorldWideView Rust data-source package for `arcgis.f0e6c7e3739b.l0`.
 

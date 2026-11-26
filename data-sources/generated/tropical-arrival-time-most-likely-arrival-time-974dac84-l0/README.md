@@ -1,4 +1,4 @@
-# Tropical Arrival Time: Most Likely Arrival Time
+# Tropical Arrival Time — Most Likely Arrival Time
 
 WorldWideView Rust data-source package for `arcgis.974dac84a3f7.l0`.
 

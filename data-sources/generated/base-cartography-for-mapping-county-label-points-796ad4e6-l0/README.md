@@ -1,4 +1,4 @@
-# Base Cartography For Mapping: County_Label_Points
+# Base Cartography For Mapping — County Label Points
 
 WorldWideView Rust data-source package for `arcgis.796ad4e626c4.l0`.
 

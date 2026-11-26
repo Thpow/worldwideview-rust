@@ -1,4 +1,4 @@
-# Educational Structures: Colleges_Universities
+# Educational Structures — Colleges Universities
 
 WorldWideView Rust data-source package for `arcgis.e559566d2c1e.l0`.
 

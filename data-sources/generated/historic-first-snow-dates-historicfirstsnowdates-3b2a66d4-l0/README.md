@@ -1,4 +1,4 @@
-# Historic First Snow Dates: HistoricFirstSnowDates
+# Historic First Snow Dates
 
 WorldWideView Rust data-source package for `arcgis.3b2a66d4433f.l0`.
 

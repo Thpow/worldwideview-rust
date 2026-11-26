@@ -1,4 +1,4 @@
-# Disaster Response - Global Earthquakes and Shake Intensity: Events by Magnitude
+# Disaster Response - Global Earthquakes and Shake Intensity — Events by Magnitude
 
 WorldWideView Rust data-source package for `arcgis.8d84f5564b61.l0`.
 

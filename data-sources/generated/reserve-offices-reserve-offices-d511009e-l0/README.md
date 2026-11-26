@@ -1,4 +1,4 @@
-# reserve_offices: reserve_offices
+# reserve offices
 
 WorldWideView Rust data-source package for `arcgis.d511009ea72f.l0`.
 

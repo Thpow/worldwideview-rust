@@ -1,4 +1,4 @@
-# EGP - WildFireSA - MODIS Satellite IR Detects: Modis_Centroids
+# EGP - WildFireSA - MODIS Satellite IR Detects — Modis Centroids
 
 WorldWideView Rust data-source package for `arcgis.a55dadd1d672.l0`.
 

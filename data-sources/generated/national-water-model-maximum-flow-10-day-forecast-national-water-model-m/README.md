@@ -1,4 +1,4 @@
-# National Water Model Maximum Flow (10 Day Forecast): National Water Model Maximum Flow (10 Day Forecast)
+# National Water Model Maximum Flow (10 Day Forecast)
 
 WorldWideView Rust data-source package for `arcgis.50500544fa93.l0`.
 

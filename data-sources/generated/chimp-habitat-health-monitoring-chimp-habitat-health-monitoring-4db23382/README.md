@@ -1,4 +1,4 @@
-# Chimp_Habitat_Health_Monitoring: Chimp_Habitat_Health_Monitoring
+# Chimp Habitat Health Monitoring
 
 WorldWideView Rust data-source package for `arcgis.4db2338201bf.l0`.
 

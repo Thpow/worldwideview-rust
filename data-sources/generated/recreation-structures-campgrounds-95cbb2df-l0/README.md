@@ -1,4 +1,4 @@
-# Recreation Structures: Campgrounds
+# Recreation Structures — Campgrounds
 
 WorldWideView Rust data-source package for `arcgis.95cbb2dfda7e.l0`.
 

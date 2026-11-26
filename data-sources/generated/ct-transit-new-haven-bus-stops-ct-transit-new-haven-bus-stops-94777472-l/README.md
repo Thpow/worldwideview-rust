@@ -1,4 +1,4 @@
-# CT Transit New Haven Bus Stops: CT Transit New Haven Bus Stops
+# CT Transit New Haven Bus Stops
 
 WorldWideView Rust data-source package for `arcgis.947774725211.l0`.
 

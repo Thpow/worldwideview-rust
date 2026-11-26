@@ -1,4 +1,4 @@
-# Water Company: Water_Company
+# Water Company
 
 WorldWideView Rust data-source package for `arcgis.bcc8bab52cdb.l0`.
 

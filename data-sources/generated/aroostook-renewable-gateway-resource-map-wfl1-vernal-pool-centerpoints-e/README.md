@@ -1,4 +1,4 @@
-# Aroostook Renewable Gateway Resource Map_WFL1: Vernal Pool Centerpoints
+# Aroostook Renewable Gateway Resource Map — Vernal Pool Centerpoints
 
 WorldWideView Rust data-source package for `arcgis.eb978d6da7bb.l8`.
 

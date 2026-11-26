@@ -1,4 +1,4 @@
-# Marine Litter and Plastic Pollution Country Summary (MLPP_RES_CS_GPML_FS): Marine Litter and Plastic Pollution Country S
+# Marine Litter and Plastic Pollution Country Summary (MLPP RES CS GPML FS) — Marine Litter and
 
 WorldWideView Rust data-source package for `arcgis.4fdaa6842d07.l0`.
 

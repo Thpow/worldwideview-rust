@@ -1,4 +1,4 @@
-# Illinois Coal Mines (ILMines): Coal Mine Entries
+# Illinois Coal Mines (ILMines) — Coal Mine Entries
 
 WorldWideView Rust data-source package for `arcgis.99e37e95d46e.l0`.
 

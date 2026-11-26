@@ -1,4 +1,4 @@
-# COVID19 Case Statistics (Mar 2020-Mar 2022): Reporting Areas
+# Reporting Areas
 
 WorldWideView Rust data-source package for `arcgis.68a54939a341.l0`.
 

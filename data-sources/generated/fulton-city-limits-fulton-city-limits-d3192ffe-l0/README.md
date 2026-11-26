@@ -1,4 +1,4 @@
-# Fulton City Limits: Fulton City Limits
+# Fulton City Limits
 
 WorldWideView Rust data-source package for `arcgis.d3192ffe8d9b.l0`.
 

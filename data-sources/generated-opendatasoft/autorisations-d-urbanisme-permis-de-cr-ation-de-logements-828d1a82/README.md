@@ -1,4 +1,4 @@
-# Autorisations d'urbanisme - Permis de création de logements résidentiels (base Sitadel) - Millésimé - France
+# Autorisations d'urbanisme - Permis de création de logements résidentiels (base Sitadel)
 
 WorldWideView data-source package generated from an OpenDataSoft portal.
 

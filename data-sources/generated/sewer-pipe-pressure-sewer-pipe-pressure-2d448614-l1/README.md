@@ -1,4 +1,4 @@
-# Sewer Pipe Pressure: Sewer Pipe Pressure
+# Sewer Pipe Pressure
 
 WorldWideView Rust data-source package for `arcgis.2d448614ede7.l1`.
 

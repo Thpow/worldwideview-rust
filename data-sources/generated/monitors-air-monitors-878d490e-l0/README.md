@@ -1,4 +1,4 @@
-# Monitors: Air Monitors
+# Air Monitors
 
 WorldWideView Rust data-source package for `arcgis.878d490e2c68.l0`.
 

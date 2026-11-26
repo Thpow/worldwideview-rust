@@ -1,4 +1,4 @@
-# Current_Rainfall_Totals: Current Rainfall Totals
+# Current Rainfall Totals
 
 WorldWideView Rust data-source package for `arcgis.a22bb25e996c.l0`.
 

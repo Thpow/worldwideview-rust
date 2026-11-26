@@ -1,4 +1,4 @@
-# Economic Development Corridors: Economic Development Corridors
+# Economic Development Corridors
 
 WorldWideView Rust data-source package for `arcgis.3de9036ba20b.l0`.
 

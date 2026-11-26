@@ -1,4 +1,4 @@
-# Streams: GISDATA.DBO.HYDR_Streams
+# HYDR Streams
 
 WorldWideView Rust data-source package for `arcgis.34074d8eafe7.l0`.
 

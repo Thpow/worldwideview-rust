@@ -1,4 +1,4 @@
-# USA 2020 Census Population Characteristics: Nation
+# USA 2020 Census Population Characteristics — Nation
 
 WorldWideView Rust data-source package for `arcgis.ebeb65deb5c1.l0`.
 

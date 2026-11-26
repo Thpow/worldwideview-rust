@@ -1,4 +1,4 @@
-# SEKI_ParkAtlas2_4_HikingandBackpacking_MASTER: Wilderness Permit Stations
+# SEKI ParkAtlas2 4 Hikingand Backpacking Master — Wilderness Permit Stations
 
 WorldWideView Rust data-source package for `arcgis.61f8856fa0a3.l0`.
 

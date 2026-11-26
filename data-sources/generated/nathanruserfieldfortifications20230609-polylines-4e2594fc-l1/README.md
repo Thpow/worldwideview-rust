@@ -1,4 +1,4 @@
-# NathanRuserFieldFortifications20230609: Polylines
+# Polylines
 
 WorldWideView Rust data-source package for `arcgis.4e2594fc80d8.l1`.
 

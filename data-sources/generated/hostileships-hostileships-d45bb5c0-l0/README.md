@@ -1,4 +1,4 @@
-# HostileShips: HostileShips
+# Hostile Ships
 
 WorldWideView Rust data-source package for `arcgis.d45bb5c0b396.l0`.
 

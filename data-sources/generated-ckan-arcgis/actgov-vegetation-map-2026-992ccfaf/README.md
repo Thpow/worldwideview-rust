@@ -1,4 +1,4 @@
-# ACTGOV Vegetation Map 2026: ACT Vegetation Map 2026
+# ACTGOV Vegetation Map 2026 — ACT Vegetation Map 2026
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

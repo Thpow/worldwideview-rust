@@ -1,4 +1,4 @@
-# SCFC Wildfire Activity_CountiesRegions: Counties
+# SCFC Wildfire Activity Counties Regions — Counties
 
 WorldWideView Rust data-source package for `arcgis.d4c95d1367b5.l0`.
 

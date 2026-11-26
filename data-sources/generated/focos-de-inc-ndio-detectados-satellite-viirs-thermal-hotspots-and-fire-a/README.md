@@ -1,4 +1,4 @@
-# Focos de incêndio detectados: Satellite (VIIRS) Thermal Hotspots and Fire Activity
+# Focos de incêndio detectados — Satellite (VIIRS) Thermal Hotspots and Fire Activity
 
 WorldWideView Rust data-source package for `arcgis.7e81ac12676e.l0`.
 

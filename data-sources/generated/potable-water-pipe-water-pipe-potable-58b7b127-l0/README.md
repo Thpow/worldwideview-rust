@@ -1,4 +1,4 @@
-# Potable_Water_Pipe: WATER_PIPE_POTABLE
+# Potable Water Pipe — WATER PIPE Potable
 
 WorldWideView Rust data-source package for `arcgis.58b7b12741f2.l0`.
 

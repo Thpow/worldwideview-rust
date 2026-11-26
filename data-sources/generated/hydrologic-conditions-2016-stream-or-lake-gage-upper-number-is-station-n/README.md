@@ -1,4 +1,4 @@
-# Hydrologic Conditions 2016: Stream or Lake Gage (upper number is station name; lower number is water-surface altitude, i
+# Hydrologic Conditions 2016 — Stream or Lake Gage (upper number is station name; lower number is
 
 WorldWideView Rust data-source package for `arcgis.ade199008d31.l2`.
 

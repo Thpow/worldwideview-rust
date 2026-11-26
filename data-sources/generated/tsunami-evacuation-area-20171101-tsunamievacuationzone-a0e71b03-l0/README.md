@@ -1,4 +1,4 @@
-# Tsunami_Evacuation_Area_20171101: TsunamiEvacuationZone
+# Tsunami Evacuation Zone
 
 WorldWideView Rust data-source package for `arcgis.a0e71b03db97.l0`.
 

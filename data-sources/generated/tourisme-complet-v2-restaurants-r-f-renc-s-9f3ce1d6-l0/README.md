@@ -1,4 +1,4 @@
-# Tourisme_Complet_V2: Restaurants référencés
+# Tourisme Complet — Restaurants référencés
 
 WorldWideView Rust data-source package for `arcgis.9f3ce1d62673.l0`.
 

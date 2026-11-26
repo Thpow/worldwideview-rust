@@ -1,4 +1,4 @@
-# Public Emergency Map Alert and Warning Notification Area (View)  : Alert and Warning Notification Area
+# Public Emergency Map Alert and Warning Notification Area (View) — Alert and Warning
 
 WorldWideView Rust data-source package for `arcgis.c5407d4caec5.l6`.
 

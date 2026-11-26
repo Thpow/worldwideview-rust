@@ -1,4 +1,4 @@
-# Canadian Residential Schools: Canadian_Residential_Schools
+# Canadian Residential Schools
 
 WorldWideView Rust data-source package for `arcgis.171a07924b58.l0`.
 

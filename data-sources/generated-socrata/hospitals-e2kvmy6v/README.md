@@ -1,4 +1,4 @@
-# Hospitals
+# Hospitals (data.sccgov.org)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

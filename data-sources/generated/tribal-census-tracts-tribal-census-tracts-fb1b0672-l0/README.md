@@ -1,4 +1,4 @@
-# Tribal Census Tracts: Tribal_Census_Tracts
+# Tribal Census Tracts
 
 WorldWideView Rust data-source package for `arcgis.fb1b06723231.l0`.
 

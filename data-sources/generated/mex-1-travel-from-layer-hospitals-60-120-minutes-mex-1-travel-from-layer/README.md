@@ -1,4 +1,4 @@
-# MEX_1_Travel_from_LAYER_Hospitals_(60_120_Minutes): MEX_1_Travel_from_LAYER_Hospitals_(60_120_Minutes)
+# MEX 1 Travel from LAYER Hospitals (60 120 Minutes)
 
 WorldWideView Rust data-source package for `arcgis.91097498ace0.l0`.
 

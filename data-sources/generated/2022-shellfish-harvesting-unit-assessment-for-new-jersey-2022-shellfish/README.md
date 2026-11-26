@@ -1,4 +1,4 @@
-# 2022 Shellfish Harvesting Unit Assessment for New Jersey: 2022 Shellfish Harvesting Unit Assessment
+# 2022 Shellfish Harvesting Unit Assessment for New Jersey — 2022 Shellfish Harvesting Unit
 
 WorldWideView Rust data-source package for `arcgis.0a04246cedde.l76`.
 

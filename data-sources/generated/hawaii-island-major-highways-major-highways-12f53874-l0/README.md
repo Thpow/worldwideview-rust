@@ -1,4 +1,4 @@
-# Hawaii Island Major Highways: Major Highways
+# Hawaii Island Major Highways
 
 WorldWideView Rust data-source package for `arcgis.12f53874b5cc.l0`.
 

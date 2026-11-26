@@ -1,4 +1,4 @@
-# Wards and Precincts 2024: Precincts_2022
+# Wards and Precincts 2024 — Precincts 2022
 
 WorldWideView Rust data-source package for `arcgis.9c2c70d5431a.l1`.
 

@@ -1,4 +1,4 @@
-# Census Designated Places 2020: CDP 2020
+# Census Designated Places 2020 — CDP 2020
 
 WorldWideView Rust data-source package for `arcgis.2ed7af73f5f7.l0`.
 

@@ -1,4 +1,4 @@
-# Nevada Fire Restrictions Layer: Nevada_Fire_Restrictions
+# Nevada Fire Restrictions Layer — Nevada Fire Restrictions
 
 WorldWideView Rust data-source package for `arcgis.25306f53fab4.l0`.
 

@@ -1,4 +1,4 @@
-# Wessex Water Storm Overflow Activity: Wessex Water Storm Overflow Activity
+# Wessex Water Storm Overflow Activity
 
 WorldWideView Rust data-source package for `arcgis.632885799ff9.l0`.
 

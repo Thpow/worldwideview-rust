@@ -1,4 +1,4 @@
-# COVID-19 Chile: Situación por Comunas: Casos por Comuna
+# COVID-19 Chile — Casos por Comuna
 
 WorldWideView Rust data-source package for `arcgis.af921e75ed29.l0`.
 

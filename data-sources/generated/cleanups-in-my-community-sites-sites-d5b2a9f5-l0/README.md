@@ -1,4 +1,4 @@
-# Cleanups in my Community Sites: Sites
+# Cleanups in my Community Sites
 
 WorldWideView Rust data-source package for `arcgis.d5b2a9f54e01.l0`.
 

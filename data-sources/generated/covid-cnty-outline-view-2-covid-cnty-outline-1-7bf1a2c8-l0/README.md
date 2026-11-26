@@ -1,4 +1,4 @@
-# COVID_CNTY_Outline_VIEW_2: COVID_CNTY_Outline_1
+# COVID CNTY Outline VIEW 2 — COVID CNTY Outline 1
 
 WorldWideView Rust data-source package for `arcgis.7bf1a2c872a7.l0`.
 

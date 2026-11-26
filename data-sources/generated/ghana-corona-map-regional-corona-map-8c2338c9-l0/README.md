@@ -1,4 +1,4 @@
-# GHANA_CORONA_MAP: Regional_Corona_map
+# GHANA Corona MAP — Regional Corona map
 
 WorldWideView Rust data-source package for `arcgis.8c2338c9b4e8.l0`.
 

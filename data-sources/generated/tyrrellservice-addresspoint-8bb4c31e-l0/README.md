@@ -1,4 +1,4 @@
-# TyrrellService: AddressPoint
+# Tyrrell Service — Address Point
 
 WorldWideView Rust data-source package for `arcgis.8bb4c31e9c34.l0`.
 

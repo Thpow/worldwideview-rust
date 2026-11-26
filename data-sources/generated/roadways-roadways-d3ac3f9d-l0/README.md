@@ -1,4 +1,4 @@
-# Roadways: Roadways
+# Roadways
 
 WorldWideView Rust data-source package for `arcgis.d3ac3f9d411a.l0`.
 

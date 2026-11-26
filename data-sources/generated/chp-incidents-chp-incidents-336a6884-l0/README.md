@@ -1,4 +1,4 @@
-# CHP_Incidents: CHP_incidents
+# CHP Incidents
 
 WorldWideView Rust data-source package for `arcgis.336a68846935.l0`.
 

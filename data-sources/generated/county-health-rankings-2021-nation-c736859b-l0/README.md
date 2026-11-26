@@ -1,4 +1,4 @@
-# County Health Rankings 2021: Nation
+# County Health Rankings 2021 — Nation
 
 WorldWideView Rust data-source package for `arcgis.c736859b2e08.l0`.
 

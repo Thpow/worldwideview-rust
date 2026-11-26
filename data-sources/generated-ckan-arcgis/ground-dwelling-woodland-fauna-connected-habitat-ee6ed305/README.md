@@ -1,4 +1,4 @@
-# Ground-dwelling Woodland Fauna Connected Habitat: Ground-dwelling Woodland Fauna Connected Habitat
+# Ground-dwelling Woodland Fauna Connected Habitat
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

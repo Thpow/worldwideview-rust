@@ -1,4 +1,4 @@
-# Restrooms Public: Building Points
+# Restrooms Public — Building Points
 
 WorldWideView Rust data-source package for `arcgis.9dfa578ece06.l0`.
 

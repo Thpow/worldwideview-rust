@@ -1,4 +1,4 @@
-# Ferguson Fire Event Polygon August 05 2018: EventPolygon_August05
+# Ferguson Fire Event Polygon August 05 2018 — Event Polygon August05
 
 WorldWideView Rust data-source package for `arcgis.4f26126c19b2.l0`.
 

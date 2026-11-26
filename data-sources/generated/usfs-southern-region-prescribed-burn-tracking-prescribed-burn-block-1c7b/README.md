@@ -1,4 +1,4 @@
-# USFS Southern Region Prescribed Burn Tracking: Prescribed Burn Block
+# USFS Southern Region Prescribed Burn Tracking — Prescribed Burn Block
 
 WorldWideView Rust data-source package for `arcgis.1c7b2e5131bc.l0`.
 

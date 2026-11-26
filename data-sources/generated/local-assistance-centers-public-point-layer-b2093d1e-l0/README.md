@@ -1,4 +1,4 @@
-# Local Assistance Centers (Public): Point layer
+# Local Assistance Centers (Public) — Point layer
 
 WorldWideView Rust data-source package for `arcgis.b2093d1ecae9.l0`.
 

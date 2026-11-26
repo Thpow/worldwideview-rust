@@ -1,4 +1,4 @@
-# HurricaneBerylBWN_WFL1: Hurricane Beryl BWN
+# Hurricane Beryl BWN
 
 WorldWideView Rust data-source package for `arcgis.cdd8647b6705.l0`.
 

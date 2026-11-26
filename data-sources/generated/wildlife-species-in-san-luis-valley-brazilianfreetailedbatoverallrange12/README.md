@@ -1,4 +1,4 @@
-# Wildlife Species in San Luis Valley: BrazilianFreeTailedBatOverallRange12032020
+# Wildlife Species in San Luis Valley
 
 WorldWideView Rust data-source package for `arcgis.97d559783ea2.l2`.
 

@@ -1,4 +1,4 @@
-# Riparian Remnant Patches: Riparian Remnant Patches
+# Riparian Remnant Patches
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

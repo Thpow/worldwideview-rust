@@ -1,4 +1,4 @@
-# ECU_Travel_from_LAYER_Hospitals_(60_120_Minutes): ECU_Travel_from_LAYER_Hospitals_(60_120_Minutes)
+# ECU Travel from LAYER Hospitals (60 120 Minutes)
 
 WorldWideView Rust data-source package for `arcgis.03a0b3b0b752.l0`.
 

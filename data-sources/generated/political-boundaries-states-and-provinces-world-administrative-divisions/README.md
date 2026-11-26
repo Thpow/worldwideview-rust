@@ -1,4 +1,4 @@
-# Political Boundaries - States and Provinces: World_Administrative_Divisions
+# Political Boundaries - States and Provinces — World Administrative Divisions
 
 WorldWideView Rust data-source package for `arcgis.cccd798cdd64.l0`.
 

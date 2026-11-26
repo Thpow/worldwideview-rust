@@ -1,4 +1,4 @@
-# Electric Company: Electric
+# Electric Company — Electric
 
 WorldWideView Rust data-source package for `arcgis.71816fe3d352.l52`.
 

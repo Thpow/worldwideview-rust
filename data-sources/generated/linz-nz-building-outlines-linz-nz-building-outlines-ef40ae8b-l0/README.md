@@ -1,4 +1,4 @@
-# LINZ NZ Building Outlines: LINZ NZ Building Outlines
+# LINZ NZ Building Outlines
 
 WorldWideView Rust data-source package for `arcgis.ef40ae8beaff.l0`.
 

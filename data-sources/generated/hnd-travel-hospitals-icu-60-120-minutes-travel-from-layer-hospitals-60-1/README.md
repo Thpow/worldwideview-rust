@@ -1,4 +1,4 @@
-# HND Travel_Hospitals_ICU (60_120_Minutes): Travel_from_LAYER_Hospitals_(60_120_Minutes)
+# HND Travel Hospitals ICU (60 120 Minutes) — Travel from LAYER Hospitals (60 120 Minutes)
 
 WorldWideView Rust data-source package for `arcgis.b8b140e5acdc.l0`.
 

@@ -1,4 +1,4 @@
-# Hazards: Hazards
+# Hazards (TabletCMD 0)
 
 WorldWideView Rust data-source package for `arcgis.3ab5ad758bd5.l0`.
 

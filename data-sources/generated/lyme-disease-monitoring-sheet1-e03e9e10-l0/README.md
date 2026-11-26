@@ -1,4 +1,4 @@
-# Lyme Disease Monitoring: Sheet1
+# Lyme Disease Monitoring — Sheet1
 
 WorldWideView Rust data-source package for `arcgis.e03e9e10df64.l0`.
 

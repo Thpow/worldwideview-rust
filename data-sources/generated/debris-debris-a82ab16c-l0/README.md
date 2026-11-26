@@ -1,4 +1,4 @@
-# Debris: Debris
+# Debris
 
 WorldWideView Rust data-source package for `arcgis.a82ab16ce066.l0`.
 

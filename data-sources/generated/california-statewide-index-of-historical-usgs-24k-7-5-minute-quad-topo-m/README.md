@@ -1,4 +1,4 @@
-# California Statewide Index of Historical USGS 24K/7.5-Minute Quad/Topo Maps: California Statewide Index of Historical US
+# California Statewide Index of Historical USGS 24K/7.5-Minute Quad/Topo Maps — California
 
 WorldWideView Rust data-source package for `arcgis.29fb35a2a3f4.l0`.
 

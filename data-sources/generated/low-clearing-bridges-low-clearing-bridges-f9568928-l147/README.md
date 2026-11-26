@@ -1,4 +1,4 @@
-# Low Clearing Bridges: Low Clearing Bridges
+# Low Clearing Bridges
 
 WorldWideView Rust data-source package for `arcgis.f9568928e039.l147`.
 

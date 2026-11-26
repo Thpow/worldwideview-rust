@@ -1,4 +1,4 @@
-# Urban Separators under King County Countywide Planning Policies: Urban Separators under King County Countywide Planning 
+# Urban Separators under King County Countywide Planning Policies — Urban Separators under King
 
 WorldWideView Rust data-source package for `arcgis.996634680254.l0`.
 

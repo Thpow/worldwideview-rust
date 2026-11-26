@@ -1,4 +1,4 @@
-# Sierra Nevada Snow and Ice Climbs: Peaks
+# Sierra Nevada Snow and Ice Climbs — Peaks
 
 WorldWideView Rust data-source package for `arcgis.f17763b9bcf9.l0`.
 

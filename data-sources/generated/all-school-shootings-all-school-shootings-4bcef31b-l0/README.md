@@ -1,4 +1,4 @@
-# All School Shootings: All_School_Shootings
+# All School Shootings
 
 WorldWideView Rust data-source package for `arcgis.4bcef31b9a0a.l0`.
 

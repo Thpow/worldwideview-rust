@@ -1,4 +1,4 @@
-# Upper Delaware Scenic and Recreational River: Upper_Delaware_Scenic_and_Recreational_River
+# Upper Delaware Scenic and Recreational River
 
 WorldWideView Rust data-source package for `arcgis.c7a0d905217e.l0`.
 

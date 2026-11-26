@@ -1,4 +1,4 @@
-# Nursing Home Quality Initiative: Beginning 2012
+# Nursing Home Quality Initiative — Beginning 2012
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

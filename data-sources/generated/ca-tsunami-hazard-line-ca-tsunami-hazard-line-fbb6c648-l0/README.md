@@ -1,4 +1,4 @@
-# CA Tsunami Hazard Line: CA_Tsunami_Hazard_Line
+# CA Tsunami Hazard Line
 
 WorldWideView Rust data-source package for `arcgis.fbb6c6483ddf.l0`.
 

@@ -1,4 +1,4 @@
-# Development Activity Projects: Development Activity Projects
+# Development Activity Projects
 
 WorldWideView Rust data-source package for `arcgis.bbd3320ee1a5.l0`.
 

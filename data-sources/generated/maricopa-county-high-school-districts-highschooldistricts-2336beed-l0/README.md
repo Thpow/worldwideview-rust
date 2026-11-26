@@ -1,4 +1,4 @@
-# Maricopa County High School Districts: HighSchoolDistricts
+# Maricopa County High School Districts
 
 WorldWideView Rust data-source package for `arcgis.2336beed8578.l0`.
 

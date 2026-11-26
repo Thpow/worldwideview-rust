@@ -1,4 +1,4 @@
-# WFD Cycle 3 Lake water body classifications: WFD Cycle 3 Lake water body classifications
+# WFD Cycle 3 Lake water body classifications
 
 WorldWideView Rust data-source package for `arcgis.c8ff8ffeb658.l18`.
 

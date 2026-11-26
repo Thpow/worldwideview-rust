@@ -1,4 +1,4 @@
-# SuperBowlTrafficClosures: Super Bowl Traffic Closures
+# Super Bowl Traffic Closures
 
 WorldWideView Rust data-source package for `arcgis.b9a639683acf.l35`.
 

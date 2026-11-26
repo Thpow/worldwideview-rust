@@ -1,4 +1,4 @@
-# Silk Road and Other Trade Routes: Silk Road Cities
+# Silk Road and Other Trade Routes — Silk Road Cities
 
 WorldWideView Rust data-source package for `arcgis.131d311b611a.l1`.
 

@@ -1,4 +1,4 @@
-# Substation_Kyushu_div: PwrPlnt_Upload
+# Substation Kyushu div — PwrPlnt Upload
 
 WorldWideView Rust data-source package for `arcgis.832066f8d919.l90`.
 

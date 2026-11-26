@@ -1,4 +1,4 @@
-# National Wetlands Inventory - NWI: National Wetlands Inventory NWI
+# National Wetlands Inventory - NWI
 
 WorldWideView Rust data-source package for `arcgis.64e72a3bc8a4.l0`.
 

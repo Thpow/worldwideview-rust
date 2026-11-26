@@ -1,4 +1,4 @@
-# US_Counties_Pop: US_Counties_Pop
+# US Counties Pop
 
 WorldWideView Rust data-source package for `arcgis.7aec905c2599.l0`.
 

@@ -1,4 +1,4 @@
-# COVID-19 Weekly Lab Testing Public: survey
+# COVID-19 Weekly Lab Testing Public — survey
 
 WorldWideView Rust data-source package for `arcgis.6fd4d7a7d0db.l0`.
 

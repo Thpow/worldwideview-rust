@@ -1,4 +1,4 @@
-# WIParks_PUBLIC_READ_view: WIParks
+# WIParks Public READ view — WIParks
 
 WorldWideView Rust data-source package for `arcgis.6bb9a57d3ad4.l0`.
 

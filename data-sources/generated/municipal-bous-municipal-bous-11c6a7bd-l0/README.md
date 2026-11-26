@@ -1,4 +1,4 @@
-# municipal_bous: municipal_bous
+# municipal bous
 
 WorldWideView Rust data-source package for `arcgis.11c6a7bd9995.l0`.
 

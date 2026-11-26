@@ -1,4 +1,4 @@
-# ACTGOV WATER BODY LINE: ACTGOV WATER BODY LINE
+# ACTGOV WATER BODY LINE (au-gov)
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

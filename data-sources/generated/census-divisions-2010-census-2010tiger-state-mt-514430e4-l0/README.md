@@ -1,4 +1,4 @@
-# Census Divisions 2010: Census_2010TIGER_State_MT
+# Census Divisions 2010 — Census 2010TIGER State MT
 
 WorldWideView Rust data-source package for `arcgis.514430e48bc0.l0`.
 

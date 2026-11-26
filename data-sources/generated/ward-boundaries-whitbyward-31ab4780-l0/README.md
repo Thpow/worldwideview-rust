@@ -1,4 +1,4 @@
-# Ward Boundaries: WhitbyWard
+# Ward Boundaries — WhitbyWard
 
 WorldWideView Rust data-source package for `arcgis.31ab4780b412.l0`.
 

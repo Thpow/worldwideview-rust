@@ -1,4 +1,4 @@
-# Minerals and Waste: Minerals - Relic Building Stone Quarries
+# Minerals and Waste — Minerals - Relic Building Stone Quarries
 
 WorldWideView Rust data-source package for `arcgis.93bf1340d4d2.l48`.
 

@@ -1,4 +1,4 @@
-# OCSE: OtherUtilityPoint
+# OCSE — Other Utility Point
 
 WorldWideView Rust data-source package for `arcgis.b1d37acc4ca6.l50`.
 

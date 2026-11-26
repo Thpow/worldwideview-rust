@@ -1,4 +1,4 @@
-# ACT Canopy Cover 2020 1m WODEN: ACT Canopy Cover 2020 1m WODEN
+# ACT Canopy Cover 2020 1m WODEN
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

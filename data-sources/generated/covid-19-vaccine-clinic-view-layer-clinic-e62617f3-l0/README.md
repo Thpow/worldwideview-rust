@@ -1,4 +1,4 @@
-# COVID_19_Vaccine_Clinic_View Layer: Clinic
+# COVID 19 Vaccine Clinic View Layer — Clinic
 
 WorldWideView Rust data-source package for `arcgis.e62617f36d41.l0`.
 

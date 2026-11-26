@@ -1,4 +1,4 @@
-# Hospitals, Wake County and Surrounding: Hospitals
+# Hospitals, Wake County and Surrounding — Hospitals
 
 WorldWideView Rust data-source package for `arcgis.673dadf47905.l0`.
 

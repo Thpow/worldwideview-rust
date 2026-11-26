@@ -1,4 +1,4 @@
-# ACTGOV Pavement Assets: ACTGOV Pavement Assets
+# ACTGOV Pavement Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

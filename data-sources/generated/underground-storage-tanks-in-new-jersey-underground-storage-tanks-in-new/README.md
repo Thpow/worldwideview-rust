@@ -1,4 +1,4 @@
-# Underground Storage Tanks in New Jersey: Underground Storage Tanks in New Jersey
+# Underground Storage Tanks in New Jersey
 
 WorldWideView Rust data-source package for `arcgis.aafebce1ecb3.l45`.
 

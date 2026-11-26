@@ -1,4 +1,4 @@
-# T_P Farms Updated 2026 _Projected_ Map_WFL1: Arrow Smith 4-6 Box Drops
+# T P Farms Updated 2026 Projected Map — Arrow Smith 4-6 Box Drops
 
 WorldWideView Rust data-source package for `arcgis.8acc14fdd70d.l149`.
 

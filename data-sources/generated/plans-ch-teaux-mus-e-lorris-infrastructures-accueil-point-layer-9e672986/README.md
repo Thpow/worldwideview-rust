@@ -1,4 +1,4 @@
-# Plans Châteaux & Musée Lorris - Infrastructures accueil: Point layer
+# Plans Châteaux & Musée Lorris - Infrastructures accueil — Point layer
 
 WorldWideView Rust data-source package for `arcgis.9e6729869ea4.l0`.
 

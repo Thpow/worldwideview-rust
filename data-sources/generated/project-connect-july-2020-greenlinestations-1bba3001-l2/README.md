@@ -1,4 +1,4 @@
-# Project Connect - July 2020: GreenLineStations
+# Project Connect - July 2020 — Green Line Stations
 
 WorldWideView Rust data-source package for `arcgis.1bba3001298e.l2`.
 

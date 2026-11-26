@@ -1,4 +1,4 @@
-# Total COVID Second and Third Dose Vaccines Distributed  _stakeholder: survey
+# Total COVID Second and Third Dose Vaccines Distributed stakeholder — survey
 
 WorldWideView Rust data-source package for `arcgis.ac1896492d57.l0`.
 

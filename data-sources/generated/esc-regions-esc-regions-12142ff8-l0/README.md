@@ -1,4 +1,4 @@
-# ESC_Regions: ESC_Regions
+# ESC Regions
 
 WorldWideView Rust data-source package for `arcgis.12142ff8beec.l0`.
 

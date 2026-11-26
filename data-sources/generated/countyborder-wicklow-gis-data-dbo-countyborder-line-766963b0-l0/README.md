@@ -1,4 +1,4 @@
-# CountyBorder: Wicklow_GIS_Data.DBO.CountyBorder_Line
+# County Border
 
 WorldWideView Rust data-source package for `arcgis.766963b08f5b.l0`.
 

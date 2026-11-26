@@ -1,4 +1,4 @@
-# WKO_service_public_view: Installaties
+# WKO service public view — Installaties
 
 WorldWideView Rust data-source package for `arcgis.76a31d8c77fb.l0`.
 

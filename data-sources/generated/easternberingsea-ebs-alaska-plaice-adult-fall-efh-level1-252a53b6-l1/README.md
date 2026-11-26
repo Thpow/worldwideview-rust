@@ -1,4 +1,4 @@
-# EasternBeringSea: _EBS_Alaska_plaice_adult_fall_EFH_Level1
+# Eastern Bering Sea — EBS Alaska plaice adult fall EFH Level1
 
 WorldWideView Rust data-source package for `arcgis.252a53b6ed68.l1`.
 

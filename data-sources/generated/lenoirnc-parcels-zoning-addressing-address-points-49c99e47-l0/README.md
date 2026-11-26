@@ -1,4 +1,4 @@
-# LenoirNC_Parcels_Zoning_Addressing: Address_Points
+# LenoirNC Parcels Zoning Addressing — Address Points
 
 WorldWideView Rust data-source package for `arcgis.49c99e47ec3c.l0`.
 

@@ -1,4 +1,4 @@
-# IDF_US_Strikes_2026: IDF_US_Strikes
+# IDF US Strikes 2026 — IDF US Strikes
 
 WorldWideView Rust data-source package for `arcgis.3cc492587aac.l0`.
 

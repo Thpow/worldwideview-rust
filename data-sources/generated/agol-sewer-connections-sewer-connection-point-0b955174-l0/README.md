@@ -1,4 +1,4 @@
-# AGOL_Sewer_Connections: Sewer Connection Point
+# AGOL Sewer Connections — Sewer Connection Point
 
 WorldWideView Rust data-source package for `arcgis.0b9551747651.l0`.
 

@@ -1,4 +1,4 @@
-# Local Environmental Plan LEP 2014: Additional Permitted Use (non Deferred Matter areas)
+# Local Environmental Plan LEP 2014 — Additional Permitted Use (non Deferred Matter areas)
 
 WorldWideView Rust data-source package for `arcgis.12758e1c9069.l130`.
 

@@ -1,4 +1,4 @@
-# BCCP Geologic Hazards: Landslide Inventory
+# BCCP Geologic Hazards — Landslide Inventory
 
 WorldWideView Rust data-source package for `arcgis.588039731dce.l1`.
 

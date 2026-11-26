@@ -1,4 +1,4 @@
-# Districts and Boundaries: Town Boundaries
+# Districts and Boundaries — Town Boundaries
 
 WorldWideView Rust data-source package for `arcgis.118c72682e98.l0`.
 

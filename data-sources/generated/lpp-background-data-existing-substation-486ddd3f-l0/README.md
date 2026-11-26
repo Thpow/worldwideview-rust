@@ -1,4 +1,4 @@
-# LPP Background Data: Existing Substation
+# LPP Background Data — Existing Substation
 
 WorldWideView Rust data-source package for `arcgis.486ddd3f278c.l0`.
 

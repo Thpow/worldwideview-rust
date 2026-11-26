@@ -1,4 +1,4 @@
-# 浸水範囲 令和6年能登半島地震による津波浸水範囲図 (第四報) (令和6年能登半島地震変動地形調査グループ, 2024/1/14): Noto_EQ_Tsunami_mapping_Ver4_polygons
+# Noto EQ Tsunami mapping Ver4 polygons
 
 WorldWideView Rust data-source package for `arcgis.f92e022c4436.l0`.
 

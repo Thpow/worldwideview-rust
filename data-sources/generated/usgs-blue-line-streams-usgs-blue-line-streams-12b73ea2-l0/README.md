@@ -1,4 +1,4 @@
-# USGS Blue Line Streams: USGS Blue Line Streams
+# USGS Blue Line Streams
 
 WorldWideView Rust data-source package for `arcgis.12b73ea284d5.l0`.
 

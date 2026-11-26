@@ -1,4 +1,4 @@
-# Arizona_National_Scenic_Trail_Feature_Layers_view: AZT Water Source Locations
+# Arizona National Scenic Trail Feature Layers view — AZT Water Source Locations
 
 WorldWideView Rust data-source package for `arcgis.4ce205e6acff.l0`.
 

@@ -1,4 +1,4 @@
-# Enterprise Zones: Enterprise Zones
+# Enterprise Zones
 
 WorldWideView Rust data-source package for `arcgis.0e4a545e1aa0.l1`.
 

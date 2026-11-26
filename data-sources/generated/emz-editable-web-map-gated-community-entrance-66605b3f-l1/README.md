@@ -1,4 +1,4 @@
-# EMZ Editable Web Map: Gated Community Entrance
+# EMZ Editable — Gated Community Entrance
 
 WorldWideView Rust data-source package for `arcgis.66605b3f46a2.l1`.
 

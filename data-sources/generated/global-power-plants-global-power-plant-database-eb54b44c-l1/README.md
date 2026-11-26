@@ -1,4 +1,4 @@
-# Global Power Plants: global_power_plant_database
+# Global Power Plants — global power plant database
 
 WorldWideView Rust data-source package for `arcgis.eb54b44c65b8.l1`.
 

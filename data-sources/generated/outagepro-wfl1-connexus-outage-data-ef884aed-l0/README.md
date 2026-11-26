@@ -1,4 +1,4 @@
-# OutagePro_WFL1: Connexus Outage Data
+# OutagePro — Connexus Outage Data
 
 WorldWideView Rust data-source package for `arcgis.ef884aed073c.l0`.
 

@@ -1,4 +1,4 @@
-# River Bridges: RiverBridges
+# River Bridges
 
 WorldWideView Rust data-source package for `arcgis.2e009f7a1449.l0`.
 

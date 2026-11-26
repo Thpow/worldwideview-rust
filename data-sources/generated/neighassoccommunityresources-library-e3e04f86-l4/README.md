@@ -1,4 +1,4 @@
-# NeighAssocCommunityResources: Library
+# Neigh Assoc Community Resources — Library
 
 WorldWideView Rust data-source package for `arcgis.e3e04f86a5a2.l4`.
 

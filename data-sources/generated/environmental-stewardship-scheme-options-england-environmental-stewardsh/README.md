@@ -1,4 +1,4 @@
-# Environmental Stewardship Scheme Options (England): Environmental Stewardship Scheme Options (England) © Rural Payments 
+# Environmental Stewardship Scheme Options (England) — Environmental Stewardship Scheme Options
 
 WorldWideView Rust data-source package for `arcgis.20b24e747bc3.l0`.
 

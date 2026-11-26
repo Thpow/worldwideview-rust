@@ -1,4 +1,4 @@
-# ACTGOV SURVEY CONTROL MARK: ACTGOV SURVEY CONTROL MARK
+# ACTGOV Survey Control MARK
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

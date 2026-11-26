@@ -1,4 +1,4 @@
-# Annuaire Santé : Liste, localisation et tarifs des professionnels de santé
+# Annuaire Santé — Liste, localisation et tarifs des professionnels de santé
 
 WorldWideView data-source package generated from an OpenDataSoft portal.
 

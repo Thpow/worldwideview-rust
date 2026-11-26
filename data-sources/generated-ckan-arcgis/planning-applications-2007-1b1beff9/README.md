@@ -1,4 +1,4 @@
-# Planning Applications 2007: Planning Applications 2007
+# Planning Applications 2007
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

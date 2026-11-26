@@ -1,4 +1,4 @@
-# City of Princeton Feature Layers: Culleoka WSC Existing Fire Hydrants
+# City of Princeton Feature Layers — Culleoka WSC Existing Fire Hydrants
 
 WorldWideView Rust data-source package for `arcgis.5c6fbf4d28b4.l17`.
 

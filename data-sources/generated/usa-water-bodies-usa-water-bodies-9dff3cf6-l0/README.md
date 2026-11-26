@@ -1,4 +1,4 @@
-# USA Water Bodies: USA Water Bodies
+# USA Water Bodies
 
 WorldWideView Rust data-source package for `arcgis.9dff3cf64670.l0`.
 

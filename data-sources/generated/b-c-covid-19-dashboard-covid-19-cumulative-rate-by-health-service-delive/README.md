@@ -1,4 +1,4 @@
-# B.C. COVID-19 Dashboard - COVID-19 Cumulative Rate by Health Service Delivery Area (Retired): HSDA_2018
+# B.C. COVID-19 Dashboard - COVID-19 Cumulative Rate by Health Service Delivery Area (Retired)
 
 WorldWideView Rust data-source package for `arcgis.8a6e9a3e3991.l0`.
 

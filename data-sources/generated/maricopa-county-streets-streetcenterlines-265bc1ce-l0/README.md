@@ -1,4 +1,4 @@
-# Maricopa County Streets: StreetCenterlines
+# Maricopa County Streets — Street Centerlines
 
 WorldWideView Rust data-source package for `arcgis.265bc1ce4120.l0`.
 

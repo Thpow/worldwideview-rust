@@ -1,4 +1,4 @@
-# Burn Ban: Burn Ban
+# Burn Ban
 
 WorldWideView Rust data-source package for `arcgis.363fa05d91ee.l3`.
 

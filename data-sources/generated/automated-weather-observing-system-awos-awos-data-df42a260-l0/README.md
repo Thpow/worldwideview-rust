@@ -1,4 +1,4 @@
-# Automated Weather Observing System (AWOS): AWOS Data
+# Automated Weather Observing System (AWOS) — AWOS Data
 
 WorldWideView Rust data-source package for `arcgis.df42a260342f.l0`.
 

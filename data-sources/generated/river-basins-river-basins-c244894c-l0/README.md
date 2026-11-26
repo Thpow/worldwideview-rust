@@ -1,4 +1,4 @@
-# river_basins: river_basins
+# river basins
 
 WorldWideView Rust data-source package for `arcgis.c244894ca3f6.l0`.
 

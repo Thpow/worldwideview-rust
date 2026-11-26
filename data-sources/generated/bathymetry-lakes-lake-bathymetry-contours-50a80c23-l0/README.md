@@ -1,4 +1,4 @@
-# Bathymetry Lakes: Lake Bathymetry Contours
+# Bathymetry Lakes — Lake Bathymetry Contours
 
 WorldWideView Rust data-source package for `arcgis.50a80c23228e.l0`.
 

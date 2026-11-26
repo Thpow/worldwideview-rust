@@ -1,4 +1,4 @@
-# Transformed Normalized Difference Chlorophyll Index (TNDCI) Maps: s3_tndci_manilabay_20170104
+# Transformed Normalized Difference Chlorophyll Index (TNDCI) Maps
 
 WorldWideView Rust data-source package for `arcgis.50c6eea20b31.l0`.
 

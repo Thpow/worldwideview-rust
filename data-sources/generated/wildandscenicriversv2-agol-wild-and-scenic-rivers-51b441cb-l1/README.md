@@ -1,4 +1,4 @@
-# WildandScenicRiversV2_AGOL: Wild And Scenic Rivers
+# Wildand Scenic Rivers V2 AGOL — Wild And Scenic Rivers
 
 WorldWideView Rust data-source package for `arcgis.51b441cbfef6.l1`.
 

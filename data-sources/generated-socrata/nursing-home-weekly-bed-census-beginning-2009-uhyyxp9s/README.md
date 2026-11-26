@@ -1,4 +1,4 @@
-# Nursing Home Weekly Bed Census: Beginning 2009
+# Nursing Home Weekly Bed Census — Beginning 2009
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

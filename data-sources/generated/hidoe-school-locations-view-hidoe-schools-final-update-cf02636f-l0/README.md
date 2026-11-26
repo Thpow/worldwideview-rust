@@ -1,4 +1,4 @@
-# HIDOE-School Locations View: HIDOE - Schools FINAL UPDATE
+# HIDOE-School Locations View — HIDOE - Schools FINAL Update
 
 WorldWideView Rust data-source package for `arcgis.cf02636f337a.l0`.
 

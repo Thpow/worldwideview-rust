@@ -1,4 +1,4 @@
-# Vaccine Distribution Reporter_New: survey
+# Vaccine Distribution Reporter New — survey
 
 WorldWideView Rust data-source package for `arcgis.553bb8da1f79.l0`.
 

@@ -1,4 +1,4 @@
-# ArtsCultureandHeritage_PUBLIC: Record Protected Structures
+# Arts Cultureand Heritage Public — Record Protected Structures
 
 WorldWideView Rust data-source package for `arcgis.9e43ae8890ec.l0`.
 

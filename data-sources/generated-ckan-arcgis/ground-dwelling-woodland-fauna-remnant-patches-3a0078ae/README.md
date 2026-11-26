@@ -1,4 +1,4 @@
-# Ground-dwelling Woodland Fauna Remnant Patches: Ground-dwelling Woodland Fauna Remnant Patches
+# Ground-dwelling Woodland Fauna Remnant Patches
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

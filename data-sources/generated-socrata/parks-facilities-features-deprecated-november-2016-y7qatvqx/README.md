@@ -1,4 +1,4 @@
-# Parks - Facilities & Features (deprecated November 2016)
+# Parks - Facilities & Features ( November 2016)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

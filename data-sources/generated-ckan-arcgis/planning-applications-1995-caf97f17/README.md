@@ -1,4 +1,4 @@
-# Planning Applications 1995: Planning Applications 1995
+# Planning Applications 1995
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

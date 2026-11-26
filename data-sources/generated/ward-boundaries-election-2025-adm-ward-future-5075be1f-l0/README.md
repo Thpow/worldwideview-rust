@@ -1,4 +1,4 @@
-# Ward Boundaries Election 2025: ADM_WARD_FUTURE
+# Ward Boundaries Election 2025 — ADM WARD Future
 
 WorldWideView Rust data-source package for `arcgis.5075be1fe8d7.l0`.
 

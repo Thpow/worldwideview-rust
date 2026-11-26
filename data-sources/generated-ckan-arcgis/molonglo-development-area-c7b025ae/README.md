@@ -1,4 +1,4 @@
-# Molonglo Development Area: Molonglo_Development_Area
+# Molonglo Development Area
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

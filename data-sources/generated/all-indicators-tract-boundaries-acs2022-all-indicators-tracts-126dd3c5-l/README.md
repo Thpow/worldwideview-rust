@@ -1,4 +1,4 @@
-# All_Indicators_Tract_Boundaries_ACS2022: All_Indicators_Tracts
+# All Indicators Tract Boundaries ACS2022 — All Indicators Tracts
 
 WorldWideView Rust data-source package for `arcgis.126dd3c55368.l23`.
 

@@ -1,4 +1,4 @@
-# National Transit Map Routes: National Transit Map Routes
+# National Transit Map Routes
 
 WorldWideView Rust data-source package for `arcgis.985bf490e9fa.l0`.
 

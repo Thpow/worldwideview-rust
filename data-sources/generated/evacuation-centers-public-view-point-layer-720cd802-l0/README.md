@@ -1,4 +1,4 @@
-# Evacuation Centers public view: Point layer
+# Evacuation Centers public view — Point layer
 
 WorldWideView Rust data-source package for `arcgis.720cd8027dc4.l0`.
 

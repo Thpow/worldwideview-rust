@@ -1,4 +1,4 @@
-# Great Fishing Close to Home (Waterbodies) in New Jersey (Hosted): Great Fishing Close to Home (Waterbodies) in New Jerse
+# Great Fishing Close to Home (Waterbodies) in New Jersey (Hosted) — Great Fishing Close to Home
 
 WorldWideView Rust data-source package for `arcgis.7a79a95c0c3b.l0`.
 

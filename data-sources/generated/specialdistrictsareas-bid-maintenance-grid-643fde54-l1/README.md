@@ -1,4 +1,4 @@
-# SpecialDistrictsAreas: BID Maintenance Grid
+# Special Districts Areas — BID Maintenance Grid
 
 WorldWideView Rust data-source package for `arcgis.643fde54f21d.l1`.
 

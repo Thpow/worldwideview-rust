@@ -1,4 +1,4 @@
-# Valley Oak Habitat VOH: Valley Oak Habitat VOH
+# Valley Oak Habitat VOH
 
 WorldWideView Rust data-source package for `arcgis.817d0d9ad376.l0`.
 

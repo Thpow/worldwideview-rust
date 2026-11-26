@@ -1,4 +1,4 @@
-# AICC Dashboards Data: AICC_Dashboard
+# AICC Dashboards Data — AICC Dashboard
 
 WorldWideView Rust data-source package for `arcgis.9dc249c51308.l0`.
 

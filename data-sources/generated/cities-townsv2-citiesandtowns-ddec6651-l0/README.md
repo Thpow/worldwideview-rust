@@ -1,4 +1,4 @@
-# Cities_TownsV2: CitiesAndTowns
+# Cities TownsV2 — Cities And Towns
 
 WorldWideView Rust data-source package for `arcgis.ddec6651c4d7.l0`.
 

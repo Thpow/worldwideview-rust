@@ -1,4 +1,4 @@
-# Stormwater Pipe: Stormwater Pipe
+# Stormwater Pipe
 
 WorldWideView Rust data-source package for `arcgis.cdea334c7ba9.l0`.
 

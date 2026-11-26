@@ -1,4 +1,4 @@
-# GR_Boundary: GR_Boundary
+# GR Boundary
 
 WorldWideView Rust data-source package for `arcgis.5bae792bcfec.l0`.
 

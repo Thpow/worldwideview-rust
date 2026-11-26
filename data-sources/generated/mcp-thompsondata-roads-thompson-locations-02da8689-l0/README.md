@@ -1,4 +1,4 @@
-# MCP_ThompsonData_Roads: Thompson_Locations
+# MCP Thompson Data Roads — Thompson Locations
 
 WorldWideView Rust data-source package for `arcgis.02da8689ceeb.l0`.
 

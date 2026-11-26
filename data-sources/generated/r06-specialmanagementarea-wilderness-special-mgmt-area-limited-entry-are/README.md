@@ -1,4 +1,4 @@
-# r06_SpecialManagementArea: Wilderness Special Mgmt Area - Limited Entry Area
+# r06 Special Management Area — Wilderness Special Mgmt Area - Limited Entry Area
 
 WorldWideView Rust data-source package for `arcgis.3c95d2ad86b6.l0`.
 

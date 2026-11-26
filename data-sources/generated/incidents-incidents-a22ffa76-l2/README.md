@@ -1,4 +1,4 @@
-# Incidents: Incidents
+# Incidents
 
 WorldWideView Rust data-source package for `arcgis.a22ffa76a4dd.l2`.
 

@@ -1,4 +1,4 @@
-# Zones climatiques simplifiées: climate3
+# Zones climatiques simplifiées — climate3
 
 WorldWideView Rust data-source package for `arcgis.2e6d80cd6fbd.l0`.
 

@@ -1,4 +1,4 @@
-# Hospitals RAPT: Hospitals
+# Hospitals RAPT — Hospitals
 
 WorldWideView Rust data-source package for `arcgis.c4b621eb03ca.l6`.
 

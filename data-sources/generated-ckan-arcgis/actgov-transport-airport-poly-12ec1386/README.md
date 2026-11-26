@@ -1,4 +1,4 @@
-# ACTGOV TRANSPORT AIRPORT POLY: ACTGOV TRANSPORT AIRPORT POLY
+# ACTGOV Transport Airport POLY
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

@@ -1,4 +1,4 @@
-# Freezers_view: Freezers
+# Freezers view — Freezers
 
 WorldWideView Rust data-source package for `arcgis.4cc8adfe8cbb.l0`.
 

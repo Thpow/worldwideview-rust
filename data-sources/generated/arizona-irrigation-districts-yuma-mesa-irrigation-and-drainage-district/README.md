@@ -1,4 +1,4 @@
-# Arizona Irrigation Districts: Yuma_Mesa_Irrigation_And_Drainage_District
+# Arizona Irrigation Districts — Yuma Mesa Irrigation And Drainage District
 
 WorldWideView Rust data-source package for `arcgis.0d36f29ab9b8.l1`.
 

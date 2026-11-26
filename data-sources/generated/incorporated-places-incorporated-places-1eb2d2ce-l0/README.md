@@ -1,4 +1,4 @@
-# Incorporated Places: Incorporated_Places
+# Incorporated Places
 
 WorldWideView Rust data-source package for `arcgis.1eb2d2ce3349.l0`.
 

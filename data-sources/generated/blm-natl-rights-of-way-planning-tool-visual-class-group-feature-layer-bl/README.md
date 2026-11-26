@@ -1,4 +1,4 @@
-# BLM Natl Rights-of-Way Planning Tool Visual Class Group Feature Layer: BLM VRM Class I 
+# BLM Natl Rights-of-Way Planning Tool Visual Class Group — BLM VRM Class I
 
 WorldWideView Rust data-source package for `arcgis.9b0cbdc35ea8.l1`.
 

@@ -1,4 +1,4 @@
-# Missouri Soil Moisture Stations: Missouri Soil Moisture Stations
+# Missouri Soil Moisture Stations
 
 WorldWideView Rust data-source package for `arcgis.0e605587d837.l0`.
 

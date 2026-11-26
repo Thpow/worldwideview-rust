@@ -1,4 +1,4 @@
-# LandslideBuildings: TLM_GEBAEUDE_FOOTPRINT_Clip
+# Landslide Buildings — TLM Gebaeude Footprint Clip
 
 WorldWideView Rust data-source package for `arcgis.ec6ce862d7ef.l0`.
 

@@ -1,4 +1,4 @@
-# State Licensed Medical & Child Care Providers, & Healthcare Facilities in Arizona: Hospitals
+# State Licensed Medical & Child Care Providers, & Healthcare Facilities in Arizona — Hospitals
 
 WorldWideView Rust data-source package for `arcgis.5e764d6e640b.l8`.
 

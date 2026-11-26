@@ -1,4 +1,4 @@
-# ACTGOV UNIT: ACTGOV UNIT
+# ACTGOV UNIT
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

@@ -1,4 +1,4 @@
-# Ski_Resorts: snowbasin
+# Ski Resorts — snowbasin
 
 WorldWideView Rust data-source package for `arcgis.6eb111db4228.l0`.
 

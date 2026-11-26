@@ -1,4 +1,4 @@
-# 2022_Dependable_2_view: Man Hole
+# 2022 Dependable 2 view — Man Hole
 
 WorldWideView Rust data-source package for `arcgis.ebb893227acc.l2`.
 

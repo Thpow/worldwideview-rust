@@ -1,4 +1,4 @@
-# InFORM Fire Occurrence Data Records: Incidents
+# InFORM Fire Occurrence Data Records — Incidents
 
 WorldWideView Rust data-source package for `arcgis.60a94840152b.l0`.
 

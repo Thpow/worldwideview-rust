@@ -1,4 +1,4 @@
-# CopHub.AC Knowledge Landscape dataset: Academy_members_final
+# CopHub.AC Knowledge Landscape dataset — Academy members final
 
 WorldWideView Rust data-source package for `arcgis.1a9b35e18c17.l0`.
 

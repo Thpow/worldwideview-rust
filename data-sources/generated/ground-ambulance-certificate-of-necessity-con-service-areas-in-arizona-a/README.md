@@ -1,4 +1,4 @@
-# Ground Ambulance Certificate of Necessity (CON) Service Areas in Arizona: ABC Ambulance (139)
+# Ground Ambulance Certificate of Necessity (CON) Service Areas in Arizona — ABC Ambulance (139)
 
 WorldWideView Rust data-source package for `arcgis.9e9cb4c4b4b8.l139`.
 

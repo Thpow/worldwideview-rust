@@ -1,4 +1,4 @@
-# Grassland Reptiles Remnant Patches: Grassland Reptiles Remnant Patches
+# Grassland Reptiles Remnant Patches
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

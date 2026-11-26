@@ -1,4 +1,4 @@
-# GRIPRelProd: EDSubstations
+# GRIPRelProd — ED Substations
 
 WorldWideView Rust data-source package for `arcgis.8d22bd56a8a6.l0`.
 

@@ -1,4 +1,4 @@
-# OS Open Rivers with CaBA Partnership ID: OS Open Rivers
+# OS Open Rivers with CaBA Partnership ID — OS Open Rivers
 
 WorldWideView Rust data-source package for `arcgis.6416a6f3d61a.l0`.
 

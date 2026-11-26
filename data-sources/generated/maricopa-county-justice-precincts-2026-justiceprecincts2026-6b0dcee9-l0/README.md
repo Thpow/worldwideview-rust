@@ -1,4 +1,4 @@
-# Maricopa County Justice Precincts (2026-): JusticePrecincts2026
+# Maricopa County Justice Precincts (2026-)
 
 WorldWideView Rust data-source package for `arcgis.6b0dcee9bd47.l0`.
 

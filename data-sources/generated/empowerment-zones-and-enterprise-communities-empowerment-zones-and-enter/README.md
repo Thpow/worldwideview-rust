@@ -1,4 +1,4 @@
-# Empowerment Zones and Enterprise Communities: Empowerment Zones and Enterprise Communities
+# Empowerment Zones and Enterprise Communities
 
 WorldWideView Rust data-source package for `arcgis.1101a6c1e236.l3`.
 

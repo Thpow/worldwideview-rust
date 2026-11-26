@@ -1,4 +1,4 @@
-# ACS Race and Hispanic Origin Variables - Boundaries: State
+# ACS Race and Hispanic Origin Variables - Boundaries — State
 
 WorldWideView Rust data-source package for `arcgis.23ab8028f178.l0`.
 

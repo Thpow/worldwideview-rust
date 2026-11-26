@@ -1,4 +1,4 @@
-# Canadian Population Places: Canada Major Cities 
+# Canadian Population Places — Canada Major Cities
 
 WorldWideView Rust data-source package for `arcgis.71894d6f0095.l0`.
 

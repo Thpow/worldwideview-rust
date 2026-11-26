@@ -1,4 +1,4 @@
-# Cultural Crime Tracker: CulturalCrime
+# Cultural Crime Tracker — Cultural Crime
 
 WorldWideView Rust data-source package for `arcgis.894e84a967ee.l20`.
 

@@ -1,4 +1,4 @@
-# The Worldwide Teach-In on Climate and Justice: survey
+# The Worldwide Teach-In on Climate and Justice — survey
 
 WorldWideView Rust data-source package for `arcgis.79ecfd95e600.l0`.
 

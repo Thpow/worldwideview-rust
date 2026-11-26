@@ -1,4 +1,4 @@
-# Laboratoires d'analyses médicales VIHTEST
+# Laboratoires d'analyses médicales Vihtest
 
 WorldWideView data-source package generated from an OpenDataSoft portal.
 

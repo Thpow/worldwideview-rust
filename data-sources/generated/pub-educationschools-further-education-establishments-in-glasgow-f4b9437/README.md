@@ -1,4 +1,4 @@
-# Pub_EducationSchools: Further Education Establishments in Glasgow
+# Pub Education Schools — Further Education Establishments in Glasgow
 
 WorldWideView Rust data-source package for `arcgis.f4b9437e685b.l0`.
 

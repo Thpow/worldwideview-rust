@@ -1,4 +1,4 @@
-# Community Assets: Access_to_Benefits
+# Community Assets — Access to Benefits
 
 WorldWideView Rust data-source package for `arcgis.64e3cb559895.l0`.
 

@@ -1,4 +1,4 @@
-# ACS Educational Attainment (Latest): State
+# ACS Educational Attainment (Latest) — State
 
 WorldWideView Rust data-source package for `arcgis.5906be82cfc3.l0`.
 

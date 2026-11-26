@@ -1,4 +1,4 @@
-# Detwiler Fire 2017 (Public): DetwilerFirePerimeter
+# Detwiler Fire 2017 (Public) — Detwiler Fire Perimeter
 
 WorldWideView Rust data-source package for `arcgis.4c66d3fe7566.l0`.
 

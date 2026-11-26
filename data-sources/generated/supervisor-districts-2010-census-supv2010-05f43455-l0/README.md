@@ -1,4 +1,4 @@
-# Supervisor Districts - 2010 Census: Supv2010
+# Supervisor Districts - 2010 Census — Supv2010
 
 WorldWideView Rust data-source package for `arcgis.05f434554ebb.l0`.
 

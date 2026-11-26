@@ -1,4 +1,4 @@
-# Legacy Polling Districts: Legacy Polling Districts
+# Polling Districts
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

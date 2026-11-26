@@ -1,4 +1,4 @@
-# LakeFire_20240706_09_WebMap_WFL1: Santa Barbara County Boundary
+# Santa Barbara County Boundary
 
 WorldWideView Rust data-source package for `arcgis.85c785013186.l5`.
 

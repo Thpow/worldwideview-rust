@@ -1,4 +1,4 @@
-# CalEnviroScreen 3.0 Results: CES3_0June2018update
+# Cal Enviro Screen 3.0 Results — CES3 0 June2018update
 
 WorldWideView Rust data-source package for `arcgis.98b9a819a670.l1`.
 

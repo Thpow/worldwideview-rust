@@ -1,4 +1,4 @@
-# Census 2016: 2016 Census Tract
+# Census 2016 — 2016 Census Tract
 
 WorldWideView Rust data-source package for `arcgis.e66387bfc43e.l0`.
 

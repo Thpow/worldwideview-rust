@@ -1,4 +1,4 @@
-# VMS: VMS
+# Virginia Military Survey Boundaries
 
 WorldWideView Rust data-source package for `arcgis.9d1f97a979dc.l0`.
 

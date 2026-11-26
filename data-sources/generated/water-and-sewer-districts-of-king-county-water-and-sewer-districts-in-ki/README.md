@@ -1,4 +1,4 @@
-# Water and Sewer Districts of King County: Water and Sewer Districts in King County
+# Water and Sewer Districts of King County — Water and Sewer Districts in King County
 
 WorldWideView Rust data-source package for `arcgis.16953462dca2.l0`.
 

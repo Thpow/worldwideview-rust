@@ -1,4 +1,4 @@
-# USA Census Tract Boundaries: USA Census Tract Boundaries
+# USA Census Tract Boundaries
 
 WorldWideView Rust data-source package for `arcgis.20f5d275113e.l0`.
 

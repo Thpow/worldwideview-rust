@@ -1,4 +1,4 @@
-# Massachusetts Municipalities with Generalized Coast (polygons only) (Hosted Feature Layer): Municipalities (Multi-part w
+# Massachusetts Municipalities with Generalized Coast (polygons only) (Hosted ) — Municipalities
 
 WorldWideView Rust data-source package for `arcgis.54538f2f92d0.l0`.
 

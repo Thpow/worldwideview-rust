@@ -1,4 +1,4 @@
-# Snow Plow Camera Images - Nebraska DOT: AVL_Images
+# Snow Plow Camera Images - Nebraska DOT — AVL Images
 
 WorldWideView Rust data-source package for `arcgis.e254de3a5ced.l0`.
 

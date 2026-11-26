@@ -1,4 +1,4 @@
-# Speed Humps: Speed Humps
+# Speed Humps
 
 WorldWideView Rust data-source package for `arcgis.21c2904b85cf.l0`.
 

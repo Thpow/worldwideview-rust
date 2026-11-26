@@ -1,4 +1,4 @@
-# Ada County R2R Interactive App Layers: Amenities
+# Ada County R2R Interactive App Layers — Amenities
 
 WorldWideView Rust data-source package for `arcgis.0fee607a47e6.l0`.
 

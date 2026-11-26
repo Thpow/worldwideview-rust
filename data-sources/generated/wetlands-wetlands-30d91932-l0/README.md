@@ -1,4 +1,4 @@
-# Wetlands: Wetlands
+# Wetlands
 
 WorldWideView Rust data-source package for `arcgis.30d91932b781.l0`.
 

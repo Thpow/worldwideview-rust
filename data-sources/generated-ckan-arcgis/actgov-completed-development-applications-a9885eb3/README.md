@@ -1,4 +1,4 @@
-# ACTGOV COMPLETED DEVELOPMENT APPLICATIONS: ACTGOV_COMPLETED_DEVELOPMENT_APPLICATIONS
+# ACTGOV Completed Development Applications
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

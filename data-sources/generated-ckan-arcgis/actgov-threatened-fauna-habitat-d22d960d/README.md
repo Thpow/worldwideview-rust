@@ -1,4 +1,4 @@
-# ACTGOV Threatened Fauna Habitat: ACT Threatened Fauna Habitat
+# ACTGOV Threatened Fauna Habitat — ACT Threatened Fauna Habitat
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

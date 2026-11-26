@@ -1,4 +1,4 @@
-# COVID_clusters_VIEW: COVID_clusters
+# COVID clusters VIEW — COVID clusters
 
 WorldWideView Rust data-source package for `arcgis.5e5899a328e9.l0`.
 

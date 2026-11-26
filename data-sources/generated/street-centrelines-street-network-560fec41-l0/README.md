@@ -1,4 +1,4 @@
-# Street Centrelines: Street Network
+# Street Centrelines — Street Network
 
 WorldWideView Rust data-source package for `arcgis.560fec412dd0.l0`.
 

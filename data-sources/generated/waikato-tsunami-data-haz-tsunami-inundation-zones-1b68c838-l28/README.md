@@ -1,4 +1,4 @@
-# Waikato Tsunami Data: HAZ_TSUNAMI_INUNDATION_ZONES
+# Waikato Tsunami Data — HAZ Tsunami Inundation ZONES
 
 WorldWideView Rust data-source package for `arcgis.1b68c838fa4c.l28`.
 

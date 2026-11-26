@@ -1,4 +1,4 @@
-# Unique Crime Types FS: Unique_Crime_Types_FS
+# Unique Crime Types FS
 
 WorldWideView Rust data-source package for `arcgis.3532d7731cf7.l0`.
 

@@ -1,4 +1,4 @@
-# PlanningCompPlan: SnowLoadIsoline
+# Planning Comp Plan — Snow Load Isoline
 
 WorldWideView Rust data-source package for `arcgis.2cab42dbae9e.l1`.
 

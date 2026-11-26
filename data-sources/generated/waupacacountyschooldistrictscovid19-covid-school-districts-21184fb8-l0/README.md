@@ -1,4 +1,4 @@
-# WaupacaCountySchoolDistrictsCovid19: covid_school_districts
+# Waupaca County School Districts Covid19 — covid school districts
 
 WorldWideView Rust data-source package for `arcgis.21184fb8c2d1.l0`.
 

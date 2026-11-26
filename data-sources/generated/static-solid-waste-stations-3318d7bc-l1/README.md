@@ -1,4 +1,4 @@
-# Static: Solid_Waste_Stations
+# Static — Solid Waste Stations
 
 WorldWideView Rust data-source package for `arcgis.3318d7bc4772.l1`.
 

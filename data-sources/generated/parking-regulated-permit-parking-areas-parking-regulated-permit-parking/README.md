@@ -1,4 +1,4 @@
-# Parking — Regulated Permit Parking areas: Parking — Regulated Permit Parking areas
+# Parking — Regulated Permit Parking areas
 
 WorldWideView Rust data-source package for `arcgis.5e0bb121dd43.l0`.
 

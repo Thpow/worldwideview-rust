@@ -1,4 +1,4 @@
-# ACT Canopy Cover 2020 1m COREE: ACT Canopy Cover 2020 1m COREE
+# ACT Canopy Cover 2020 1m COREE
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

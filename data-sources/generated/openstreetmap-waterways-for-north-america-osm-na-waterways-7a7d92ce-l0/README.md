@@ -1,4 +1,4 @@
-# OpenStreetMap Waterways for North America: OSM_NA_Waterways
+# Open Street Map Waterways for North America — OSM NA Waterways
 
 WorldWideView Rust data-source package for `arcgis.7a7d92cef2c4.l0`.
 

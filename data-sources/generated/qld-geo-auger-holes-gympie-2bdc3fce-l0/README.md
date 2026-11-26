@@ -1,4 +1,4 @@
-# Qld_Geo: AUGER HOLES GYMPIE
+# Qld Geo — AUGER HOLES Gympie
 
 WorldWideView Rust data-source package for `arcgis.2bdc3fced408.l0`.
 

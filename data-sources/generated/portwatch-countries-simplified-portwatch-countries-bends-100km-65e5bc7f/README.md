@@ -1,4 +1,4 @@
-# PortWatch - Countries (Simplified): PortWatch_countries_bends_100km
+# PortWatch - Countries (Simplified) — PortWatch countries bends 100km
 
 WorldWideView Rust data-source package for `arcgis.65e5bc7fd502.l5`.
 

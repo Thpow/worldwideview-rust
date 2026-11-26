@@ -1,4 +1,4 @@
-# Vehicle Detectors: traffic detectors
+# Vehicle Detectors — traffic detectors
 
 WorldWideView Rust data-source package for `arcgis.47d17ff3ce66.l0`.
 

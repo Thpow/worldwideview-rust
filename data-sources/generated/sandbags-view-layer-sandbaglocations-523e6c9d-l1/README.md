@@ -1,4 +1,4 @@
-# Sandbags View Layer: SandbagLocations
+# Sandbags View Layer — Sandbag Locations
 
 WorldWideView Rust data-source package for `arcgis.523e6c9d54c5.l1`.
 

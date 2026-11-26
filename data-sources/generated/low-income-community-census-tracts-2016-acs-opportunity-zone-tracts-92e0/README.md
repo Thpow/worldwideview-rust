@@ -1,4 +1,4 @@
-# Low Income Community Census Tracts - 2016 ACS: Opportunity_Zone_Tracts
+# Low Income Community Census Tracts - 2016 ACS — Opportunity Zone Tracts
 
 WorldWideView Rust data-source package for `arcgis.92e085b09533.l0`.
 

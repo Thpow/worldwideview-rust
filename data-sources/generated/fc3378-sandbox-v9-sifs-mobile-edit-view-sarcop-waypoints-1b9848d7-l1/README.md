@@ -1,4 +1,4 @@
-# fc3378 Sandbox v9 SIFS Mobile Edit View: SARCOP Waypoints
+# fc3378 Sandbox SIFS Mobile Edit View — Sarcop Waypoints
 
 WorldWideView Rust data-source package for `arcgis.1b9848d7e2af.l1`.
 

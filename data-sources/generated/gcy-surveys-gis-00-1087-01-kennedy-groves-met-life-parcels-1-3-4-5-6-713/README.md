@@ -1,4 +1,4 @@
-# GCY _Surveys_GIS: 00-1087-01  Kennedy Groves Met Life - Parcels 1-3-4-5 & 6
+# GCY Surveys GIS
 
 WorldWideView Rust data-source package for `arcgis.7132c20c662b.l0`.
 

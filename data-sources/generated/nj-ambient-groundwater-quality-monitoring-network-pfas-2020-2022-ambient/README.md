@@ -1,4 +1,4 @@
-# NJ Ambient Groundwater Quality Monitoring Network, PFAS, 2020-2022: Ambient Groundwater PFAS
+# Ambient Groundwater PFAS
 
 WorldWideView Rust data-source package for `arcgis.4714eafaa450.l132`.
 

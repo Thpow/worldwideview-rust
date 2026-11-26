@@ -1,4 +1,4 @@
-# Regional Economic Development Councils: REDCs
+# Regional Economic Development Councils — Redcs
 
 WorldWideView Rust data-source package for `arcgis.96dded24d9fb.l0`.
 

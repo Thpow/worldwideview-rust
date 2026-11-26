@@ -1,4 +1,4 @@
-# Red de ferrocarriles de España: estaciones
+# Red de ferrocarriles de España — estaciones
 
 WorldWideView Rust data-source package for `arcgis.c68d7c5e350c.l1`.
 

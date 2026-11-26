@@ -1,4 +1,4 @@
-# NJ Fish and Wildlife Habitat Patches Within Wildlife Management Areas in New Jersey (View): NJ Fish and Wildlife Habitat
+# NJ Fish and Wildlife Habitat Patches Within Wildlife Management Areas in New Jersey (View) — NJ
 
 WorldWideView Rust data-source package for `arcgis.caf5bb5370a5.l0`.
 

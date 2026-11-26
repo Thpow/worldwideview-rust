@@ -1,4 +1,4 @@
-# Kiosks Public: Kiosk Information
+# Kiosks Public — Kiosk Information
 
 WorldWideView Rust data-source package for `arcgis.0fd4e4941e8a.l0`.
 

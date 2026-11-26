@@ -1,4 +1,4 @@
-# Municipal Boundaries of NJ, Hosted, 3857: NJ Municipalities 3857 
+# Municipal Boundaries of NJ, Hosted, 3857 — NJ Municipalities 3857
 
 WorldWideView Rust data-source package for `arcgis.a1b13541f048.l0`.
 

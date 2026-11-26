@@ -1,4 +1,4 @@
-# LRL_OPS_PublicWaterInfo: LRL_PublicWaterInfo_DailyLakeReport
+# LRL OPS Public Water Info — LRL Public Water Info Daily Lake Report
 
 WorldWideView Rust data-source package for `arcgis.e77fa9b3e036.l0`.
 

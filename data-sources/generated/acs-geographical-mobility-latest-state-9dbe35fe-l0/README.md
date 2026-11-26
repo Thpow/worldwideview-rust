@@ -1,4 +1,4 @@
-# ACS Geographical Mobility (Latest): State
+# ACS Geographical Mobility (Latest) — State
 
 WorldWideView Rust data-source package for `arcgis.9dbe35fea0f0.l0`.
 

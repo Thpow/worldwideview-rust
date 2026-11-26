@@ -1,4 +1,4 @@
-# Business Revitalization Zones: ADM_BUS_REV_ZONE
+# Business Revitalization Zones — ADM BUS REV ZONE
 
 WorldWideView Rust data-source package for `arcgis.ea43a3fcb95b.l0`.
 

@@ -1,4 +1,4 @@
-# HANTAVIRUS_W1: HANTAVIRUS_W1
+# Hantavirus W1
 
 WorldWideView Rust data-source package for `arcgis.9d50e05788eb.l0`.
 

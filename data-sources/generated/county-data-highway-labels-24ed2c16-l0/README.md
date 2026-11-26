@@ -1,4 +1,4 @@
-# County Data: Highway Labels
+# County Data — Highway Labels
 
 WorldWideView Rust data-source package for `arcgis.24ed2c16aef3.l0`.
 

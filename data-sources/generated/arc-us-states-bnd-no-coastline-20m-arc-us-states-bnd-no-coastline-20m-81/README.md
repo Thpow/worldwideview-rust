@@ -1,4 +1,4 @@
-# arc_us_states_bnd_no_coastline_20m: arc_us_states_bnd_no_coastline_20m
+# arc us states bnd no coastline 20m
 
 WorldWideView Rust data-source package for `arcgis.8186d6474a00.l0`.
 

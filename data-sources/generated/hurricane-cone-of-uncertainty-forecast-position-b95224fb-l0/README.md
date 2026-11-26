@@ -1,4 +1,4 @@
-# Hurricane Cone of Uncertainty: Forecast Position
+# Hurricane Cone of Uncertainty — Forecast Position
 
 WorldWideView Rust data-source package for `arcgis.b95224fb719b.l0`.
 

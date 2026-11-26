@@ -1,4 +1,4 @@
-# Sampson County Viewer: Address Points
+# Sampson County Viewer — Address Points
 
 WorldWideView Rust data-source package for `arcgis.969b0e9dfa2f.l0`.
 

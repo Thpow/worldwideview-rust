@@ -1,4 +1,4 @@
-# Tax_gdb: Property_Sales
+# Tax — Property Sales
 
 WorldWideView Rust data-source package for `arcgis.4986150b8abc.l9`.
 

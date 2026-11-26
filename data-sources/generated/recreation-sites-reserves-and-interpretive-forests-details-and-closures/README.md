@@ -1,4 +1,4 @@
-# Recreation Sites, Reserves, and Interpretive Forests Details and Closures - View: Recreation Sites, Reserves, and Interp
+# Recreation Sites, Reserves, and Interpretive Forests Details and Closures - View — Recreation
 
 WorldWideView Rust data-source package for `arcgis.d6281a4d6a20.l0`.
 

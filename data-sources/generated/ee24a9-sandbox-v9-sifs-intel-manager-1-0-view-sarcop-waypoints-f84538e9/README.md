@@ -1,4 +1,4 @@
-# ee24a9 Sandbox v9 SIFS Intel Manager 1.0 View: SARCOP Waypoints
+# ee24a9 Sandbox SIFS Intel Manager 1.0 View — Sarcop Waypoints
 
 WorldWideView Rust data-source package for `arcgis.f84538e9cc0f.l1`.
 

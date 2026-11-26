@@ -1,4 +1,4 @@
-# greenway_amenities: Trail Amenities
+# greenway amenities — Trail Amenities
 
 WorldWideView Rust data-source package for `arcgis.2202770ee8ee.l0`.
 

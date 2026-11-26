@@ -1,4 +1,4 @@
-# Property boundaries — Parcel: property_boundaries_parcel
+# Property boundaries — Parcel
 
 WorldWideView Rust data-source package for `arcgis.fb05500e13c0.l0`.
 

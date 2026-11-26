@@ -1,4 +1,4 @@
-# COVID19_VaccinationsDashboard: Zip Codes
+# COVID19 Vaccinations Dashboard — Zip Codes
 
 WorldWideView Rust data-source package for `arcgis.2ad0efc8d8c9.l0`.
 

@@ -1,4 +1,4 @@
-# LIVE_NPAD Webmap _ Launch v1_WFL1: An Bord Pleanála Strategic Housing Developments (2017-2022)
+# LIVE NPAD Webmap Launch
 
 WorldWideView Rust data-source package for `arcgis.efe1445040c7.l0`.
 

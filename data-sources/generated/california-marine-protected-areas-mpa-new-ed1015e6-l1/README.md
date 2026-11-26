@@ -1,4 +1,4 @@
-# California Marine Protected Areas: MPA_NEW
+# California Marine Protected Areas — MPA NEW
 
 WorldWideView Rust data-source package for `arcgis.ed1015e6c511.l1`.
 

@@ -1,4 +1,4 @@
-# Wards_simplify100m: Wards_simplify100m
+# Wards simplify100m
 
 WorldWideView Rust data-source package for `arcgis.c89a509df995.l0`.
 

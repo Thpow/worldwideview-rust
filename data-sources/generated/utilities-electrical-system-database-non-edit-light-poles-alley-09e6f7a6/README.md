@@ -1,4 +1,4 @@
-# Utilities Electrical System Database Non Edit: Light Poles (Alley)
+# Utilities Electrical System Database Non Edit — Light Poles (Alley)
 
 WorldWideView Rust data-source package for `arcgis.09e6f7a6f633.l3`.
 

@@ -1,4 +1,4 @@
-#   England Unmonitored CSOs 2020:   England Unmonitored CSOs 2020
+# England Unmonitored CSOs 2020
 
 WorldWideView Rust data-source package for `arcgis.fa5b125d73dc.l0`.
 

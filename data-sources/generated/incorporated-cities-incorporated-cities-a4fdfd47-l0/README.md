@@ -1,4 +1,4 @@
-# Incorporated Cities: Incorporated Cities
+# Incorporated Cities
 
 WorldWideView Rust data-source package for `arcgis.a4fdfd47e9eb.l0`.
 

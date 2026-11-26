@@ -1,4 +1,4 @@
-# Transit Bus Routes: Transit Bus Routes
+# Transit Bus Routes
 
 WorldWideView Rust data-source package for `arcgis.69adb7a88a4e.l0`.
 

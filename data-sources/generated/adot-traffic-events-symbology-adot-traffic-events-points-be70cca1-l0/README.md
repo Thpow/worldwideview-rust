@@ -1,4 +1,4 @@
-# ADOT Traffic Events Symbology: ADOT_Traffic_Events_points
+# ADOT Traffic Events Symbology — ADOT Traffic Events points
 
 WorldWideView Rust data-source package for `arcgis.be70cca1a4a9.l0`.
 

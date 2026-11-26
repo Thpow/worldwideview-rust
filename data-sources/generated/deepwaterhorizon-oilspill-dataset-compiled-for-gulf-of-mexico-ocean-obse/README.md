@@ -1,4 +1,4 @@
-# Deepwaterhorizon Oilspill dataset compiled for Gulf of Mexico Ocean Observation (GCOOS): DWH Wellhead
+# Deepwaterhorizon Oilspill dataset compiled for Gulf of Mexico Ocean Observation (GCOOS) — DWH
 
 WorldWideView Rust data-source package for `arcgis.afafd2255f9d.l0`.
 

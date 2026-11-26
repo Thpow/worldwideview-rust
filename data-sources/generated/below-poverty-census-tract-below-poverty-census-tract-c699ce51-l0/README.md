@@ -1,4 +1,4 @@
-# Below Poverty (census tract): Below Poverty (census tract)
+# Below Poverty (census tract)
 
 WorldWideView Rust data-source package for `arcgis.c699ce510986.l0`.
 

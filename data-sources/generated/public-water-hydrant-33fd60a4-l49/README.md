@@ -1,4 +1,4 @@
-# PUBLIC: Water Hydrant
+# Water Hydrant
 
 WorldWideView Rust data-source package for `arcgis.33fd60a49ae0.l49`.
 

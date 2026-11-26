@@ -1,4 +1,4 @@
-# Winter Street Parking Normal View: Snow Emergency Parking
+# Winter Street Parking Normal View — Snow Emergency Parking
 
 WorldWideView Rust data-source package for `arcgis.4b62b64d9cf6.l0`.
 

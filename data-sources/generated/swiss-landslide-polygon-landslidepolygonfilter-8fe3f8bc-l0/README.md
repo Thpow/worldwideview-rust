@@ -1,4 +1,4 @@
-# Swiss Landslide Polygon: LandslidePolygonFilter
+# Swiss Landslide Polygon — Landslide Polygon Filter
 
 WorldWideView Rust data-source package for `arcgis.8fe3f8bcf5a0.l0`.
 

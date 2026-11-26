@@ -1,4 +1,4 @@
-# National Hydrography Dataset Plus High Resolution: Sinks
+# National Hydrography Dataset Plus High Resolution — Sinks
 
 WorldWideView Rust data-source package for `arcgis.f1f45a3ba37a.l2`.
 

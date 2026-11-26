@@ -1,4 +1,4 @@
-# GIM 3 SFRA Flood Zone B: GIM 3 - SFRA Flood Zone B
+# GIM 3 - SFRA Flood Zone B
 
 WorldWideView Rust data-source package for `arcgis.f51e1888152f.l0`.
 

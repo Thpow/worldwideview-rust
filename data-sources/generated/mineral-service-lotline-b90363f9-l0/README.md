@@ -1,4 +1,4 @@
-# Mineral_Service: Lotline
+# Mineral Service — Lotline
 
 WorldWideView Rust data-source package for `arcgis.b90363f99ce8.l0`.
 

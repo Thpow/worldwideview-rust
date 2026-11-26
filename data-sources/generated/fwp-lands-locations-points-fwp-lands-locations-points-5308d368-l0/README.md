@@ -1,4 +1,4 @@
-# FWP Lands Locations - Points: FWP Lands Locations - Points
+# FWP Lands Locations - Points
 
 WorldWideView Rust data-source package for `arcgis.5308d3685360.l0`.
 

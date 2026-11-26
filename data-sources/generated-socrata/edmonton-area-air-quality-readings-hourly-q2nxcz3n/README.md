@@ -1,4 +1,4 @@
-# Edmonton Area Air Quality Readings -  Hourly
+# Edmonton Area Air Quality Readings - Hourly
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

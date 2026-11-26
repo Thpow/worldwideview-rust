@@ -1,4 +1,4 @@
-# CoronavirusCases_public: Reporting Areas
+# Coronavirus Cases public — Reporting Areas
 
 WorldWideView Rust data-source package for `arcgis.7484f2216fb7.l0`.
 

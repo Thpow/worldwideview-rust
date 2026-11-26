@@ -1,4 +1,4 @@
-# Equity Focus Areas 2022: DSHA Locations
+# Equity Focus Areas 2022 — DSHA Locations
 
 WorldWideView Rust data-source package for `arcgis.af779b162f42.l4`.
 

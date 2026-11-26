@@ -1,4 +1,4 @@
-# EPA American Indian Reservations (AIR): American Indian Reservations
+# EPA American Indian Reservations (AIR) — American Indian Reservations
 
 WorldWideView Rust data-source package for `arcgis.b04b580b3e5e.l1`.
 

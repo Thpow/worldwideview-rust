@@ -1,4 +1,4 @@
-# parks_protected_areas_alberta: Protected Area Designations
+# parks protected areas alberta — Protected Area Designations
 
 WorldWideView Rust data-source package for `arcgis.478c3bd0ad9f.l0`.
 

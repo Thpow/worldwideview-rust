@@ -1,4 +1,4 @@
-# Riverside County Reference Layers: Counties
+# Riverside County Reference Layers — Counties
 
 WorldWideView Rust data-source package for `arcgis.27639b0af611.l0`.
 

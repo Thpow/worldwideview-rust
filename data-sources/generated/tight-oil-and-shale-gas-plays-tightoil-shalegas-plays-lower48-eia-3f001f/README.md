@@ -1,4 +1,4 @@
-# Tight Oil and Shale Gas Plays: TightOil_ShaleGas_Plays_Lower48_EIA
+# Tight Oil and Shale Gas Plays — TightOil ShaleGas Plays Lower48 EIA
 
 WorldWideView Rust data-source package for `arcgis.3f001fba00dc.l0`.
 

@@ -1,4 +1,4 @@
-# PRY_Travel_to_Hospitals_(60_120_Minutes): PRY_Travel_to_Hospitals_(60_120_Minutes)
+# PRY Travel to Hospitals (60 120 Minutes)
 
 WorldWideView Rust data-source package for `arcgis.e7ceb4491b5f.l0`.
 

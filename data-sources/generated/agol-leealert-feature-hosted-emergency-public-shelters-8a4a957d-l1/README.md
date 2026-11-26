@@ -1,4 +1,4 @@
-# AGOL_LeeAlert_FEATURE_Hosted: Emergency Public Shelters
+# AGOL LeeAlert Feature Hosted — Emergency Public Shelters
 
 WorldWideView Rust data-source package for `arcgis.8a4a957d82dc.l1`.
 

@@ -1,4 +1,4 @@
-# Avrupa fay hatları: a4013257-88d6-4a68-b916-234180811b2d202034-1-1fw6kym.nqo
+# Avrupa fay hatları
 
 WorldWideView Rust data-source package for `arcgis.ab7ae79ed648.l0`.
 

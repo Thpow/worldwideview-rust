@@ -1,4 +1,4 @@
-# Foreign Trade Zones 2025 (Intl. Trade Assn): FTZ_2023
+# Foreign Trade Zones 2025 (Intl. Trade Assn) — FTZ 2023
 
 WorldWideView Rust data-source package for `arcgis.259ddb8860b7.l0`.
 

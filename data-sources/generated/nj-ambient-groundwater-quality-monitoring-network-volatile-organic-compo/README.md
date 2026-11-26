@@ -1,4 +1,4 @@
-# NJ Ambient Groundwater Quality Monitoring Network, Volatile Organic Compounds, 2020-2022: Ambient Groundwater Volatile O
+# Ambient Groundwater Volatile O
 
 WorldWideView Rust data-source package for `arcgis.e58c3bff5a9a.l6`.
 

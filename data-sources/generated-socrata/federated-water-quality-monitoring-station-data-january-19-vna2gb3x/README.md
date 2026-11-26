@@ -1,4 +1,4 @@
-# Federated Water Quality Monitoring Station Data January 1998 - Current Annual County Environmental Protection
+# Federated Water Quality Monitoring Station Data January 1998 - Current Annual County
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

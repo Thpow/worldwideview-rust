@@ -1,4 +1,4 @@
-# USA Current Wildfires: Current_Incidents
+# USA Current Wildfires — Current Incidents (Frontier Regional)
 
 WorldWideView Rust data-source package for `arcgis.e980e3536cab.l0`.
 

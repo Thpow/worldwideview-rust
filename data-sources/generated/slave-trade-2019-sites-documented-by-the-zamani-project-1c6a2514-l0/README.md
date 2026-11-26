@@ -1,4 +1,4 @@
-# Slave_Trade_2019: Sites documented by the Zamani Project
+# Slave Trade 2019 — Sites documented by the Zamani Project
 
 WorldWideView Rust data-source package for `arcgis.1c6a251499df.l0`.
 

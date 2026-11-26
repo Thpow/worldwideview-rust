@@ -1,4 +1,4 @@
-# Water Waves2: Water_Waves2
+# Water Waves2
 
 WorldWideView Rust data-source package for `arcgis.d1fc5fc98995.l0`.
 

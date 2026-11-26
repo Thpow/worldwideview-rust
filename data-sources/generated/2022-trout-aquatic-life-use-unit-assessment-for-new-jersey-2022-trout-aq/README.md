@@ -1,4 +1,4 @@
-# 2022 Trout Aquatic Life Use Unit Assessment for New Jersey: 2022 Trout Aquatic Life Use Unit Assessment
+# 2022 Trout Aquatic Life Use Unit Assessment for New Jersey — 2022 Trout Aquatic Life Use Unit
 
 WorldWideView Rust data-source package for `arcgis.eb44706acbd7.l77`.
 

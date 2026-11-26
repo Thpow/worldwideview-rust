@@ -1,4 +1,4 @@
-# City of Kingston Boundary: City of Kingston Boundary
+# City of Kingston Boundary
 
 WorldWideView Rust data-source package for `arcgis.6d728c87cd6f.l0`.
 

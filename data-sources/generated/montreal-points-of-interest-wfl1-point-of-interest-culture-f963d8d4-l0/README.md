@@ -1,4 +1,4 @@
-# Montreal Points of Interest_WFL1: Point of interest (culture)
+# Montreal Points of Interest — Point of interest (culture)
 
 WorldWideView Rust data-source package for `arcgis.f963d8d40500.l0`.
 

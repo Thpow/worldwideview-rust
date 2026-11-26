@@ -1,4 +1,4 @@
-# SkyBest_Fiber_2_4: Skybest FTTP
+# SkyBest Fiber 2 4 — Skybest FTTP
 
 WorldWideView Rust data-source package for `arcgis.7f3034a0e420.l0`.
 

@@ -1,4 +1,4 @@
-# Private School Locations - Current: EDGE_GEOCODE_PRIVATESCH_CURRENT
+# Private School Locations - Current — EDGE Geocode Privatesch Current
 
 WorldWideView Rust data-source package for `arcgis.1c004a108b18.l0`.
 

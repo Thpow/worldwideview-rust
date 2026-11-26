@@ -1,4 +1,4 @@
-# NHD Streams: NHD_Streams
+# NHD Streams
 
 WorldWideView Rust data-source package for `arcgis.cf9cc7715117.l0`.
 

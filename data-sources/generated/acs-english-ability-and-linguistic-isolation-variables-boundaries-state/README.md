@@ -1,4 +1,4 @@
-# ACS English Ability and Linguistic Isolation Variables - Boundaries: State
+# ACS English Ability and Linguistic Isolation Variables - Boundaries — State
 
 WorldWideView Rust data-source package for `arcgis.0c4d1027de6b.l0`.
 

@@ -1,4 +1,4 @@
-# CEC Warm and Welcoming Spaces: Community Facilities
+# CEC Warm and Welcoming Spaces — Community Facilities
 
 WorldWideView Rust data-source package for `arcgis.c1d196b305d5.l0`.
 

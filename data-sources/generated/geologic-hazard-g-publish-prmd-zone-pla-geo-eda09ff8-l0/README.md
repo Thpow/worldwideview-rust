@@ -1,4 +1,4 @@
-# Geologic Hazard G: PUBLISH_PRMD_ZONE_PLA_GEO
+# Geologic Hazard G — Publish PRMD ZONE PLA GEO
 
 WorldWideView Rust data-source package for `arcgis.eda09ff854de.l0`.
 

@@ -1,4 +1,4 @@
-# U.S. EPA Recyclable Materials by Zip Code : Wood
+# U.S. EPA Recyclable Materials by Zip Code — Wood
 
 WorldWideView Rust data-source package for `arcgis.dfe00be02653.l0`.
 

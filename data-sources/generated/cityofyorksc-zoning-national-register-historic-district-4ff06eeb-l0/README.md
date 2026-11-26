@@ -1,4 +1,4 @@
-# CityofYorkSC_Zoning: National Register Historic District
+# Cityof York SC Zoning — National Register Historic District
 
 WorldWideView Rust data-source package for `arcgis.4ff06eeba0a0.l0`.
 

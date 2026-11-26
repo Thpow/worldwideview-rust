@@ -1,4 +1,4 @@
-# RV - Land Border Office: Land border office
+# RV - Land Border Office
 
 WorldWideView Rust data-source package for `arcgis.7d99821ad643.l0`.
 

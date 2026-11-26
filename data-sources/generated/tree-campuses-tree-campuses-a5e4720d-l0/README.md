@@ -1,4 +1,4 @@
-# Tree Campuses: Tree Campuses
+# Tree Campuses
 
 WorldWideView Rust data-source package for `arcgis.a5e4720da535.l0`.
 

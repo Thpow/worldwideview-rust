@@ -1,4 +1,4 @@
-# ACS Disability Status Variables - Boundaries: State
+# ACS Disability Status Variables - Boundaries — State
 
 WorldWideView Rust data-source package for `arcgis.ef1492a82067.l0`.
 

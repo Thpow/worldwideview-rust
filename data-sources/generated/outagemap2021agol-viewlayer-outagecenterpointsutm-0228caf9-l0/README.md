@@ -1,4 +1,4 @@
-# OutageMap2021AGOL_viewLayer: OutageCenterPointsUTM
+# Outage Map2021 AGOL viewLayer — Outage Center Points UTM
 
 WorldWideView Rust data-source package for `arcgis.0228caf9db4c.l0`.
 

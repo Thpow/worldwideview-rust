@@ -1,4 +1,4 @@
-# Stormwater Network: swInlet
+# Stormwater Network — swInlet
 
 WorldWideView Rust data-source package for `arcgis.25df29ab22a2.l0`.
 

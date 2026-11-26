@@ -1,4 +1,4 @@
-# DWD Wetterwarnungen in Deutschland: Warngebiete_Kreise
+# DWD Wetterwarnungen in Deutschland — Warngebiete Kreise
 
 WorldWideView Rust data-source package for `arcgis.e7e416431928.l0`.
 

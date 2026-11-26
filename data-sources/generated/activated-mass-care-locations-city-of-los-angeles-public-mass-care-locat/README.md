@@ -1,4 +1,4 @@
-# Activated Mass Care Locations (City of Los Angeles) - Public: Mass Care Locations
+# Activated Mass Care Locations (City of Los Angeles) - Public — Mass Care Locations
 
 WorldWideView Rust data-source package for `arcgis.18c2ee5376f1.l0`.
 

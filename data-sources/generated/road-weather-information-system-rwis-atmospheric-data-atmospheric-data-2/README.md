@@ -1,4 +1,4 @@
-# Road Weather Information System (RWIS) - Atmospheric Data: Atmospheric Data
+# Road Weather Information System (RWIS) - Atmospheric Data
 
 WorldWideView Rust data-source package for `arcgis.2d9da2992e86.l0`.
 

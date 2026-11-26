@@ -1,4 +1,4 @@
-# ESS Reception Centre (View): ESSReceptionCentre
+# ESS Reception Centre (View) — ESS Reception Centre
 
 WorldWideView Rust data-source package for `arcgis.803ec60a4ba8.l0`.
 

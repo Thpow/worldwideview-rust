@@ -1,4 +1,4 @@
-# VAD: VAD Buffer
+# VAD — VAD Buffer
 
 WorldWideView Rust data-source package for `arcgis.eb7ba0580b39.l1`.
 

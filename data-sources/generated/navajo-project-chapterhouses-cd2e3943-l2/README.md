@@ -1,4 +1,4 @@
-# Navajo Project: Chapterhouses
+# Navajo Project — Chapterhouses
 
 WorldWideView Rust data-source package for `arcgis.cd2e3943b310.l2`.
 

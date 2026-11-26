@@ -1,4 +1,4 @@
-# Salt Lake County Event Tracker_results: survey
+# Salt Lake County Event Tracker results — survey
 
 WorldWideView Rust data-source package for `arcgis.be2d846f3673.l0`.
 

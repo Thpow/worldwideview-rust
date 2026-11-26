@@ -1,4 +1,4 @@
-# Antiquities Layers: Monument Points
+# Antiquities Layers — Monument Points
 
 WorldWideView Rust data-source package for `arcgis.938c704bd453.l1`.
 

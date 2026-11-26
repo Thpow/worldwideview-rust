@@ -1,4 +1,4 @@
-# SRA22_2: SRA22_2
+# SRA22 2
 
 WorldWideView Rust data-source package for `arcgis.a1ea062dff59.l0`.
 

@@ -1,4 +1,4 @@
-# Beach Water Quality Monitoring Sample Results view: Beach_Water_Quality_Monitoring_Sample_Results
+# Beach Water Quality Monitoring Sample Results view — Beach Water Quality Monitoring Sample
 
 WorldWideView Rust data-source package for `arcgis.cc2d2b8ebac6.l0`.
 

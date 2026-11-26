@@ -1,4 +1,4 @@
-# Ohio County Boundaries: oh_county_boundaries_2000
+# Ohio County Boundaries — oh county boundaries 2000
 
 WorldWideView Rust data-source package for `arcgis.2fa7d02a92cd.l0`.
 

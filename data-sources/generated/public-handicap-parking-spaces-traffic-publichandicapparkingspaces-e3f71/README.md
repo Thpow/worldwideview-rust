@@ -1,4 +1,4 @@
-# Public Handicap Parking Spaces: TRAFFIC_PublicHandicapParkingSpaces
+# Traffic Public Handicap Parking Spaces
 
 WorldWideView Rust data-source package for `arcgis.e3f7195ee6b5.l0`.
 

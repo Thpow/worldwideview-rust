@@ -1,4 +1,4 @@
-# swBMPs: swBMPs
+# swBMPs
 
 WorldWideView Rust data-source package for `arcgis.a43f5e7c8cce.l1`.
 

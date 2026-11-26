@@ -1,4 +1,4 @@
-# FireIncidents_dashboard: Fire Incidents
+# Fire Incidents dashboard — Fire Incidents
 
 WorldWideView Rust data-source package for `arcgis.1b198b75c1cc.l0`.
 

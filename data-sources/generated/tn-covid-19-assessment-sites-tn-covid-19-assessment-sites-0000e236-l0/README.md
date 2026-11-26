@@ -1,4 +1,4 @@
-# TN_COVID_19_Assessment_Sites: TN_COVID_19_Assessment_Sites
+# TN COVID 19 Assessment Sites
 
 WorldWideView Rust data-source package for `arcgis.0000e236dfae.l0`.
 

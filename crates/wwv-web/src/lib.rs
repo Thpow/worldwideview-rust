@@ -5884,6 +5884,106 @@ fn wire_marketplace_focus_sync(state: &Rc<RefCell<FrontendState>>) {
     onfocus.forget();
 }
 
+fn wire_sidebar_resizer(
+    handle_id: &str,
+    panel_id: &str,
+    css_var: &str,
+    direction: &str,
+    initial_width: f64,
+    min_width: f64,
+    max_width: f64,
+) {
+    if let Some(root) = document().document_element() {
+        root.dyn_ref::<web_sys::HtmlElement>().map(|element| {
+            element
+                .style()
+                .set_property(css_var, &format!("{initial_width}px"))
+                .ok()
+        });
+    }
+    let Some(handle) = document()
+        .get_element_by_id(handle_id)
+        .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+    else {
+        return;
+    };
+    let resizing = Rc::new(Cell::new(false));
+    let down_resizing = resizing.clone();
+    let ondown =
+        Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+            event.prevent_default();
+            down_resizing.set(true);
+            if let Some(body) = document().body() {
+                body.style().set_property("cursor", "col-resize").ok();
+                body.style().set_property("user-select", "none").ok();
+                body.class_list().add_1("is-resizing-sidebar").ok();
+            }
+        });
+    handle.set_onmousedown(Some(ondown.as_ref().unchecked_ref()));
+    ondown.forget();
+
+    let Some(window) = web_sys::window() else {
+        return;
+    };
+    let move_resizing = resizing.clone();
+    let panel_id = panel_id.to_owned();
+    let css_var = css_var.to_owned();
+    let direction = direction.to_owned();
+    let onmove =
+        Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+            if !move_resizing.get() {
+                return;
+            }
+            let viewport = web_sys::window()
+                .and_then(|window| window.inner_width().ok())
+                .and_then(|value| value.as_f64())
+                .unwrap_or(1024.0);
+            let raw_width = if direction == "left" {
+                f64::from(event.client_x())
+            } else {
+                viewport - f64::from(event.client_x())
+            };
+            let width = raw_width.clamp(min_width, max_width);
+            if let Some(panel) = document()
+                .get_element_by_id(&panel_id)
+                .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+            {
+                panel
+                    .style()
+                    .set_property("width", &format!("{width}px"))
+                    .ok();
+            }
+            if let Some(root) = document().document_element() {
+                root.dyn_ref::<web_sys::HtmlElement>().map(|element| {
+                    element
+                        .style()
+                        .set_property(&css_var, &format!("{width}px"))
+                        .ok()
+                });
+            }
+        });
+    window
+        .add_event_listener_with_callback("mousemove", onmove.as_ref().unchecked_ref())
+        .ok();
+    onmove.forget();
+
+    let up_resizing = resizing.clone();
+    let onup = Closure::<dyn FnMut()>::new(move || {
+        if !up_resizing.replace(false) {
+            return;
+        }
+        if let Some(body) = document().body() {
+            body.style().set_property("cursor", "default").ok();
+            body.style().set_property("user-select", "auto").ok();
+            body.class_list().remove_1("is-resizing-sidebar").ok();
+        }
+    });
+    window
+        .add_event_listener_with_callback("mouseup", onup.as_ref().unchecked_ref())
+        .ok();
+    onup.forget();
+}
+
 fn apply_current_map_config(map_config: &state::MapConfig) {
     if let Ok(config) = map_config.serialize(&serde_wasm_bindgen::Serializer::json_compatible()) {
         apply_map_config_js(config);
@@ -8244,6 +8344,24 @@ pub fn start() {
     wire_reload_toast(&state);
     wire_floating_stream_refresh();
     wire_panel_toggles(&state);
+    wire_sidebar_resizer(
+        "leftPanelResizeHandle",
+        "leftPanel",
+        "--left-sidebar-width",
+        "left",
+        280.0,
+        260.0,
+        800.0,
+    );
+    wire_sidebar_resizer(
+        "rightPanelResizeHandle",
+        "configPanel",
+        "--right-sidebar-width",
+        "right",
+        320.0,
+        260.0,
+        800.0,
+    );
     wire_service_keys(&state);
     wire_personal_api_keys(&state);
     wire_floating_streams(&state);

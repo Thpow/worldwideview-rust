@@ -36,7 +36,8 @@
         <button data-time-window="1h" type="button">1h</button><button data-time-window="6h" type="button">6h</button><button data-time-window="24h" type="button">24h</button><button data-time-window="48h" type="button">48h</button><button data-time-window="7d" type="button">7d</button>
       </div></nav>
 
-      <aside class="hud panel">
+      <aside id="leftPanel" class="hud panel">
+        <div id="leftPanelResizeHandle" class="sidebar-resize-handle sidebar-resize-handle--left"></div>
         <div class="sidebar-title">Data Sources</div>
         <div class="panel-tabs" role="tablist">
           <button id="tabLayers" class="panel-tab panel-tab--active" type="button" title="Data Layers">Layers</button>
@@ -119,6 +120,7 @@
       <button id="leftPanelToggle" class="panel-toggle-btn panel-toggle-btn--left" type="button" title="Toggle Layers Panel">‹</button>
       <button id="rightPanelToggle" class="panel-toggle-btn panel-toggle-btn--right" type="button" title="Toggle Data Configuration"><span id="rightPanelToggleIcon">‹</span><span id="rightFilterBadge" class="filter-badge filter-badge--toggle hidden"></span></button>
       <aside id="configPanel" class="hud config-panel" aria-label="Data configuration">
+        <div id="rightPanelResizeHandle" class="sidebar-resize-handle sidebar-resize-handle--right"></div>
         <div class="sidebar-title">Data Configuration</div>
         <div class="panel-tabs config-tabs" role="tablist">
           <button id="configTabIntel" class="panel-tab panel-tab--active" type="button" title="Intel">Intel</button>
@@ -226,8 +228,8 @@
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
     <script src="/vendor/hls/hls.min.js"></script>
-    <script src="/cesium-bridge.js?v=0.111.1"></script>
+    <script src="/cesium-bridge.js?v=0.112.0"></script>
     <script src="/api/public-config.js"></script>
-    <script type="module" src="/app.js?v=0.111.1"></script>
+    <script type="module" src="/app.js?v=0.112.0"></script>
   </body>
 </html>

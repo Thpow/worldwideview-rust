@@ -14,6 +14,11 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - Camera adapter registry with caching plus Caltrans, GDOT, TfL, 511NY, WSDOT, NCDOT, and OSM surveillance adapters.
 - Stateless JSON-RPC MCP foundation with initialize/ping/tools-list/resources and server-side entity query tools.
 
+## Validation performed
+
+- `cargo fmt --all --check`, `cargo check --workspace`, and `cargo test --workspace` pass locally; GitHub Rust CI has passed on recent pushes.
+- PostgreSQL smoke validation performed against `postgres:17-alpine` in Docker: schema migration, sign-up/session lookup, API-key create/list/authentication, favorites persistence, entity-route 401s without auth, and MCP initialize/tools-list succeeded.
+
 ## Known parity gaps
 
 - Dynamic ES-module bundle plugin execution is not yet embedded in Rust; the runtime currently exposes Rust-native lifecycle contracts.

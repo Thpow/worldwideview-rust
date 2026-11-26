@@ -163,6 +163,7 @@ impl FrontendState {
 
 thread_local! {
     static APP_STATE: RefCell<Option<Rc<RefCell<FrontendState>>>> = const { RefCell::new(None) };
+    static STREAM_RECONNECT_ATTEMPTS: RefCell<u32> = const { RefCell::new(0) };
 }
 
 fn document() -> web_sys::Document {
@@ -734,7 +735,19 @@ fn connect(state: Rc<RefCell<FrontendState>>) {
         return;
     };
 
-    let on_open = Closure::<dyn FnMut()>::new(move || set_connection(true));
+    let on_open = Closure::<dyn FnMut()>::new(move || {
+        set_connection(true);
+        let reset = Closure::<dyn FnMut()>::once(move || {
+            STREAM_RECONNECT_ATTEMPTS.with(|attempts| *attempts.borrow_mut() = 0);
+        });
+        let _ = web_sys::window()
+            .expect("window")
+            .set_timeout_with_callback_and_timeout_and_arguments_0(
+                reset.as_ref().unchecked_ref(),
+                ws_protocol::STABLE_CONNECTION_MS as i32,
+            );
+        reset.forget();
+    });
     socket.set_onopen(Some(on_open.as_ref().unchecked_ref()));
     on_open.forget();
 
@@ -756,11 +769,17 @@ fn connect(state: Rc<RefCell<FrontendState>>) {
         set_connection(false);
         let retry_state = reconnect_state.clone();
         let closure = Closure::<dyn FnMut()>::once(move || connect(retry_state));
+        let attempts = STREAM_RECONNECT_ATTEMPTS.with(|attempts| {
+            let mut attempts = attempts.borrow_mut();
+            *attempts += 1;
+            *attempts
+        });
+        let delay = ws_protocol::reconnect_delay_ms(attempts, js_sys::Math::random());
         let _ = web_sys::window()
             .unwrap()
             .set_timeout_with_callback_and_timeout_and_arguments_0(
                 closure.as_ref().unchecked_ref(),
-                2500,
+                delay as i32,
             );
         closure.forget();
     });

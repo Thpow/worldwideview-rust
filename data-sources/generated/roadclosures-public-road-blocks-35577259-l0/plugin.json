@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/HYLRafMc4Ux6DA8c/arcgis/rest/services/RoadClosures_c05582234b6f4b3f982d0ae879c93db5_public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Road Blocks' from 'RoadClosures_public'. A public feature layer view used to share current and planned road blocks, road closures with location affected, and detour routes.",
+  "format": "declarative",
+  "id": "arcgis.355772591d84.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "RoadClosures_public: Road Blocks",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "355772591d844fabbb20d7a647f39935",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=355772591d844fabbb20d7a647f39935",
+    "layerName": "Road Blocks",
+    "license": "see upstream item/service terms",
+    "modified": 1678892574000,
+    "numViews": 496000,
+    "owner": "zhangc019616",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/HYLRafMc4Ux6DA8c/arcgis/rest/services/RoadClosures_c05582234b6f4b3f982d0ae879c93db5_public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

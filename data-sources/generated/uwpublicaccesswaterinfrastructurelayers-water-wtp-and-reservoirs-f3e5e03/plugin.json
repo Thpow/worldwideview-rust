@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/tQg86iShPXJPWQWw/arcgis/rest/services/UWPublicAccessWaterInfrastructureLayers/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water WTP and Reservoirs' from 'UWPublicAccessWaterInfrastructureLayers'.",
+  "format": "declarative",
+  "id": "arcgis.f3e5e035af28.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "UWPublicAccessWaterInfrastructureLayers: Water WTP and Reservoirs",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f3e5e035af284265a97ada3af99f4e35",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f3e5e035af284265a97ada3af99f4e35",
+    "layerName": "Water WTP and Reservoirs",
+    "license": "see upstream item/service terms",
+    "modified": 1795283312000,
+    "numViews": 273178,
+    "owner": "UW-GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/tQg86iShPXJPWQWw/arcgis/rest/services/UWPublicAccessWaterInfrastructureLayers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

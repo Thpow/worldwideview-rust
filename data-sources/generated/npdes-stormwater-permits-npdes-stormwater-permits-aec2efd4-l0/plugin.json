@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/NPDES_Stormwater_Permits/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NPDES_Stormwater_Permits' from 'NPDES_Stormwater_Permits'. Locations of active and expired NPDES Stormwater Industrial Permits",
+  "format": "declarative",
+  "id": "arcgis.aec2efd41f84.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "NPDES_Stormwater_Permits: NPDES_Stormwater_Permits",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aec2efd41f844be499db8adef43f9fd3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aec2efd41f844be499db8adef43f9fd3",
+    "layerName": "NPDES_Stormwater_Permits",
+    "license": "see upstream item/service terms",
+    "modified": 1794838193000,
+    "numViews": 332498,
+    "owner": "bageorgoulias_ncdenr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/NPDES_Stormwater_Permits/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

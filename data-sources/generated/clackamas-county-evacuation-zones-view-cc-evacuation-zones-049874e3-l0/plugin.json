@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/I2eWXOndpF9m8oKC/arcgis/rest/services/Clackamas_County_Evacuation_Zones_View_New/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CC_Evacuation_Zones' from 'Clackamas County Evacuation Zones View'. Active evacuation zones in Clackamas County.",
+  "format": "declarative",
+  "id": "arcgis.049874e39811.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Clackamas County Evacuation Zones View: CC_Evacuation_Zones",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "049874e398114f05b7a969113143a261",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=049874e398114f05b7a969113143a261",
+    "layerName": "CC_Evacuation_Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1786663442000,
+    "numViews": 488927,
+    "owner": "Jon@CCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/I2eWXOndpF9m8oKC/arcgis/rest/services/Clackamas_County_Evacuation_Zones_View_New/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

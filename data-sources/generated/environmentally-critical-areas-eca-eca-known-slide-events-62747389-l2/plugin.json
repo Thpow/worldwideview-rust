@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Environmentally_Critical_Areas_ECA/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ECA Known Slide Events' from 'Environmentally Critical Areas ECA'. THIS LAYER HAS BEEN DEPRECATED. IT WILL BE DELETED SOON. PLEASE USE THE FOLLOWING LAYER INSTEAD: https://seattlecitygis.maps.arcgis.com/home/item.html?id=24f879b022504fc082c7eb45cc5a7f70",
+  "format": "declarative",
+  "id": "arcgis.627473890555.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Environmentally Critical Areas ECA: ECA Known Slide Events",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6274738905554bef8e2afa536466b01f",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6274738905554bef8e2afa536466b01f",
+    "layerName": "ECA Known Slide Events",
+    "license": "see upstream item/service terms",
+    "modified": 1771440430000,
+    "numViews": 418579,
+    "owner": "SDCI_SeattleCityGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Environmentally_Critical_Areas_ECA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

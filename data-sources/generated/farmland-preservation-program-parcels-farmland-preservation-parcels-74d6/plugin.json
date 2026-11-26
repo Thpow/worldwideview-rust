@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/FPP_PARCEL_AREA_2862/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Farmland Preservation Parcels' from 'Farmland Preservation Program Parcels'. Contains individual parcels within the Farmland Preservation Program for which the development rights have been sold and the property is restricted to agricultural use.",
+  "format": "declarative",
+  "id": "arcgis.74d6ff7ad8a0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Farmland Preservation Program Parcels: Farmland Preservation Parcels",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "74d6ff7ad8a048ccbcf15bfc3664d311",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=74d6ff7ad8a048ccbcf15bfc3664d311",
+    "layerName": "Farmland Preservation Parcels",
+    "license": "see upstream item/service terms",
+    "modified": 1795624717000,
+    "numViews": 385414,
+    "owner": "KingCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/FPP_PARCEL_AREA_2862/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/Cj2HGLAAprJTsy8b/arcgis/rest/services/City_of_Lufkin/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Valves' from 'City_of_Lufkin'. City of Lufkin General Map",
+  "format": "declarative",
+  "id": "arcgis.63725f0bcae1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "City_of_Lufkin: Valves",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "63725f0bcae14e01959051aeed283f86",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=63725f0bcae14e01959051aeed283f86",
+    "layerName": "Valves",
+    "license": "see upstream item/service terms",
+    "modified": 1658936114000,
+    "numViews": 238751,
+    "owner": "jjcollins",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/Cj2HGLAAprJTsy8b/arcgis/rest/services/City_of_Lufkin/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

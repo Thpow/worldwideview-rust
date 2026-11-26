@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/WLhB60Nqwp4NnHz3/arcgis/rest/services/IdahoGeologyStateMap2012/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ContactView' from 'IdahoGeologyStateMap2012'. Geologic map of Idaho: map unit polygons. From \"Geologic Map of Idaho\" by Reed S. Lewis, Paul K. Link, Loudon R. Stanford, and Sean P. Long, Idaho Geological Survey Map 9, 2012, Scale, 1:750,000.",
+  "format": "declarative",
+  "id": "arcgis.e9adf073ac98.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "IdahoGeologyStateMap2012: ContactView",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e9adf073ac984e7eb11fdf112e8ddcba",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e9adf073ac984e7eb11fdf112e8ddcba",
+    "layerName": "ContactView",
+    "license": "see upstream item/service terms",
+    "modified": 1678923379000,
+    "numViews": 422362,
+    "owner": "idgeosurvey_ui_uidaho",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/WLhB60Nqwp4NnHz3/arcgis/rest/services/IdahoGeologyStateMap2012/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

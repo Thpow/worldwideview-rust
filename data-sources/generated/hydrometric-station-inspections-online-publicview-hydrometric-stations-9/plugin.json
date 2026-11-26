@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/Hydrometric_Station_Inspections_Online_PublicView/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hydrometric Stations' from 'Hydrometric_Station_Inspections_Online_PublicView'. Hydrometric Station Inspections Online",
+  "format": "declarative",
+  "id": "arcgis.91b0098ca6ee.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Hydrometric_Station_Inspections_Online_PublicView: Hydrometric Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "91b0098ca6ee43f582ad609b253e6b28",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=91b0098ca6ee43f582ad609b253e6b28",
+    "layerName": "Hydrometric Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1780067688000,
+    "numViews": 227323,
+    "owner": "npca.dmccullagh",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/d0ZCwU7eGKVeNiEE/arcgis/rest/services/Hydrometric_Station_Inspections_Online_PublicView/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

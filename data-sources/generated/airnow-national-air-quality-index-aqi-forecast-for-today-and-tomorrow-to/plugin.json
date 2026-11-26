@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/AirNow_National_Air_Quality_Index_(AQI)_Forecast/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Today's AQI Forecast' from 'AirNow National Air Quality Index (AQI) Forecast for Today and Tomorrow'. This layer shows features representing the latest predictions for Air Quality Index (AQI) values within reporting area boundaries in the US for today and tomorrow.",
+  "format": "declarative",
+  "id": "arcgis.ec63f6f7f7b4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "AirNow National Air Quality Index (AQI) Forecast for Today and Tomorrow: Today's AQI Forecast",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ec63f6f7f7b4460792ce83764c131c7a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ec63f6f7f7b4460792ce83764c131c7a",
+    "layerName": "Today's AQI Forecast",
+    "license": "see upstream item/service terms",
+    "modified": 1791306111000,
+    "numViews": 280503,
+    "owner": "OAR_OSAP_EPA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/AirNow_National_Air_Quality_Index_(AQI)_Forecast/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

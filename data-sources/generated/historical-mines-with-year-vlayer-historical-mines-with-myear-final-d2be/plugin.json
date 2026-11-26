@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/s6OKoKSAZqsNBCMJ/arcgis/rest/services/Historical_Mines_with_Year_Vlayer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Historical_Mines_with_MYear_Final' from 'Historical_Mines_with_Year_Vlayer'. mine",
+  "format": "declarative",
+  "id": "arcgis.d2bed4268c67.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Historical_Mines_with_Year_Vlayer: Historical_Mines_with_MYear_Final",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d2bed4268c674a72990c4b827e9fdba6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d2bed4268c674a72990c4b827e9fdba6",
+    "layerName": "Historical_Mines_with_MYear_Final",
+    "license": "see upstream item/service terms",
+    "modified": 1694581386000,
+    "numViews": 279611,
+    "owner": "tis607_spatialsk",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/s6OKoKSAZqsNBCMJ/arcgis/rest/services/Historical_Mines_with_Year_Vlayer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/rgOADON5HWwafQzd/arcgis/rest/services/EastTroublesomeFireEvacZones/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Evacuation Zones' from 'EastTroublesomeFireEvacZones'. East Troublesome Creek Fire - Evacuation Routes per Grand County Sheriff's Office - Updated 10/22/2020 12:55 pm MST",
+  "format": "declarative",
+  "id": "arcgis.7adba83e8ba2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "EastTroublesomeFireEvacZones: Evacuation Zones",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7adba83e8ba24ced8e4a3190da73d246",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7adba83e8ba24ced8e4a3190da73d246",
+    "layerName": "Evacuation Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1603457735000,
+    "numViews": 490102,
+    "owner": "frwpGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/rgOADON5HWwafQzd/arcgis/rest/services/EastTroublesomeFireEvacZones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

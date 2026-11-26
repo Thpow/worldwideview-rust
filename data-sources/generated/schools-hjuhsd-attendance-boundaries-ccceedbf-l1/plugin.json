@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/24gLq1DBBzDfd0cZ/arcgis/rest/services/Schools/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HJUHSD Attendance Boundaries' from 'Schools'. Kings County Community Development Agency hosts this data for Departmental and Community use. ",
+  "format": "declarative",
+  "id": "arcgis.ccceedbfca39.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Schools: HJUHSD Attendance Boundaries",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ccceedbfca394ad8b248b1926599fc02",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ccceedbfca394ad8b248b1926599fc02",
+    "layerName": "HJUHSD Attendance Boundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1632258656000,
+    "numViews": 258435,
+    "owner": "CKinney21",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/24gLq1DBBzDfd0cZ/arcgis/rest/services/Schools/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

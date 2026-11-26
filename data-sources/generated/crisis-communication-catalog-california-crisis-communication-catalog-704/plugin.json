@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/0ZRg6WRC7mxSLyKX/arcgis/rest/services/Crisis_Communication_Catalog_California/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'crisis_communication_catalog' from 'Crisis Communication Catalog - California'. The Crisis Communication Catalog is a curated inventory of official public safety websites, alert websites, and social media pages for jurisdictions within the United States and its territories. This layer contains all counties and cities with a population of 100,000 people or more within, and bordering, the state of California.",
+  "format": "declarative",
+  "id": "arcgis.70447b47a3ee.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Crisis Communication Catalog - California: crisis_communication_catalog",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "70447b47a3ee472a816981208735fe54",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=70447b47a3ee472a816981208735fe54",
+    "layerName": "crisis_communication_catalog",
+    "license": "see upstream item/service terms",
+    "modified": 1664200839000,
+    "numViews": 303834,
+    "owner": "afackler_napsg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/0ZRg6WRC7mxSLyKX/arcgis/rest/services/Crisis_Communication_Catalog_California/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

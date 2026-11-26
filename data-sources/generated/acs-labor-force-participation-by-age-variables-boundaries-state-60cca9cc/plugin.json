@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Labor_Force_Participation_by_Age_Boundaries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=100"
+  },
+  "description": "ArcGIS FeatureServer layer 'State' from 'ACS Labor Force Participation by Age Variables - Boundaries'. This layer contains the 2019-2023 data from the American Community Survey (ACS) about full-time, year-round vs. part-time employment by age. These are 5-year estimates by the U.S. Census Bureau shown by tract, county, and state boundaries. (Retiring)",
+  "format": "declarative",
+  "id": "arcgis.60cca9ccc99f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "ACS Labor Force Participation by Age Variables - Boundaries: State",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "60cca9ccc99f4ecfb42c6f2e79f2ec66",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=60cca9ccc99f4ecfb42c6f2e79f2ec66",
+    "layerName": "State",
+    "license": "see upstream item/service terms",
+    "modified": 1778968859000,
+    "numViews": 492845,
+    "owner": "esri_demographics",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/ACS_Labor_Force_Participation_by_Age_Boundaries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

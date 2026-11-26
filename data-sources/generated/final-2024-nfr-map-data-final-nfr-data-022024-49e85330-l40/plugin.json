@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/HRPe58bUyBqyyiCt/arcgis/rest/services/Draft_2_2024_NFR_Map_Data/FeatureServer/40/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'final_nfr_data_022024' from 'Final 2024 NFR Map Data'. Symbolized with a bivariate map of information environment -the number of media outlets and broadband access at the county level in the U.S. Created with 2021 Cartographic Boundary county boundaries.",
+  "format": "declarative",
+  "id": "arcgis.49e85330562c.l40",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Final 2024 NFR Map Data: final_nfr_data_022024",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "49e85330562c4f92a150f5f49b50da66",
+    "arcgisLayerId": 40,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=49e85330562c4f92a150f5f49b50da66",
+    "layerName": "final_nfr_data_022024",
+    "license": "see upstream item/service terms",
+    "modified": 1710180392000,
+    "numViews": 346663,
+    "owner": "UWPHI_CountyHealthRankings",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/HRPe58bUyBqyyiCt/arcgis/rest/services/Draft_2_2024_NFR_Map_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

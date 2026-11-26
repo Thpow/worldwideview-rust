@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/xceBU1EBOYJuoBKl/arcgis/rest/services/Geology_1_250_1_50/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GeolUnit_50k_py' from 'Victoria Geology (Geology_1_250_1_50)'. Geology for VIC State at scales1:250,000 and 1:50,000",
+  "format": "declarative",
+  "id": "arcgis.7eec39e79956.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Victoria Geology (Geology_1_250_1_50): GeolUnit_50k_py",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7eec39e79956443889e9b78a2597bea6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7eec39e79956443889e9b78a2597bea6",
+    "layerName": "GeolUnit_50k_py",
+    "license": "see upstream item/service terms",
+    "modified": 1720702317000,
+    "numViews": 323137,
+    "owner": "scott.emmett",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/xceBU1EBOYJuoBKl/arcgis/rest/services/Geology_1_250_1_50/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

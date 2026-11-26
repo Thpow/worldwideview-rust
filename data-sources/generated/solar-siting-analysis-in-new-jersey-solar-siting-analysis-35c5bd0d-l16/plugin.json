@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/QWdNfRs7lkPq4g4Q/arcgis/rest/services/Solar_Siting_Analysis/FeatureServer/16/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Solar Siting Analysis' from 'Solar Siting Analysis in New Jersey'. The purpose of this analysis is to aid the New Jersey Department of Environmental Protection (NJDEP or the Department), local communities and potential solar developers in planning for solar installations by distinguishing between lands where the Department encourages solar development from those where the Department discourages solar development. ",
+  "format": "declarative",
+  "id": "arcgis.35c5bd0daa70.l16",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Solar Siting Analysis in New Jersey: Solar Siting Analysis",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "35c5bd0daa7042208a5edbff74ca39ba",
+    "arcgisLayerId": 16,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=35c5bd0daa7042208a5edbff74ca39ba",
+    "layerName": "Solar Siting Analysis",
+    "license": "see upstream item/service terms",
+    "modified": 1774554005000,
+    "numViews": 287532,
+    "owner": "NJDEPBGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/QWdNfRs7lkPq4g4Q/arcgis/rest/services/Solar_Siting_Analysis/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

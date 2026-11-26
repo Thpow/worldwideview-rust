@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/rLkpFp1GxgPDr9HL/arcgis/rest/services/eDNA_Species_Detected/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Agonopsis vulsa (Northern spearnose poacher)' from 'eDNA Species Detected'. Vertebrate species detected by eDNA samping at 4 locations in Howe Sound, collected in 2023 by UBC researchers Loic Jacquemot and Briant Hunt. To read full report: https://conbio.onlinelibrary.wiley.com/doi/full/10.1111/con4.70058 ",
+  "format": "declarative",
+  "id": "arcgis.60ac898e938e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "eDNA Species Detected: Agonopsis vulsa (Northern spearnose poacher)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "60ac898e938e4d00929a2d1fbe6c10a1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=60ac898e938e4d00929a2d1fbe6c10a1",
+    "layerName": "Agonopsis vulsa (Northern spearnose poacher)",
+    "license": "see upstream item/service terms",
+    "modified": 1786572416000,
+    "numViews": 224016,
+    "owner": "dsfgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/rLkpFp1GxgPDr9HL/arcgis/rest/services/eDNA_Species_Detected/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

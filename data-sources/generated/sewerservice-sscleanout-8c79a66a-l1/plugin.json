@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/fo4p3O1xXIiFqk9X/arcgis/rest/services/SewerService/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ssCleanOut' from 'SewerService'. Oakland Park Sewer Service for City Works",
+  "format": "declarative",
+  "id": "arcgis.8c79a66a56ea.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "SewerService: ssCleanOut",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8c79a66a56ea42abacd9e1cf3801492c",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8c79a66a56ea42abacd9e1cf3801492c",
+    "layerName": "ssCleanOut",
+    "license": "see upstream item/service terms",
+    "modified": 1787595355000,
+    "numViews": 404403,
+    "owner": "violetta.filippova@oaklandparkfl.gov_oaklandpark",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/fo4p3O1xXIiFqk9X/arcgis/rest/services/SewerService/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

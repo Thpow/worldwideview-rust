@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--target", type=int, default=3000)
+    parser.add_argument("--target", type=int, default=5000)
     parser.add_argument("--skip-generated", action="store_true")
     parser.add_argument("--pages-per-term", type=int, default=2)
     parser.add_argument("--socrata-target", type=int, default=1000)

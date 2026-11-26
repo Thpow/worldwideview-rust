@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/z3I4HxFCWafiHSiG/arcgis/rest/services/COE_SANITARY_SEWER_COLLECTION_SYSTEM/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SANITARY SEWER MANHOLES' from 'COE_SANITARY_SEWER_COLLECTION_SYSTEM'. City of Edinburg Sanitary Sewer Collection System",
+  "format": "declarative",
+  "id": "arcgis.26c22b6242d5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "COE_SANITARY_SEWER_COLLECTION_SYSTEM: SANITARY SEWER MANHOLES",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "26c22b6242d5447495ea7b93e5f8fac8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=26c22b6242d5447495ea7b93e5f8fac8",
+    "layerName": "SANITARY SEWER MANHOLES",
+    "license": "see upstream item/service terms",
+    "modified": 1748616394000,
+    "numViews": 480032,
+    "owner": "CityofEdinburg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/z3I4HxFCWafiHSiG/arcgis/rest/services/COE_SANITARY_SEWER_COLLECTION_SYSTEM/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

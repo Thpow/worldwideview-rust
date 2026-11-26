@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/wy9XuByAzgoxTXZK/arcgis/rest/services/KANKAKEE_WEBMAP/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HOSPITAL' from 'KANKAKEE_WEBMAP'. City of Kankakee information for residents",
+  "format": "declarative",
+  "id": "arcgis.a3db9283fad2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "KANKAKEE_WEBMAP: HOSPITAL",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a3db9283fad242409e004b7b9dc0c000",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a3db9283fad242409e004b7b9dc0c000",
+    "layerName": "HOSPITAL",
+    "license": "see upstream item/service terms",
+    "modified": 1783431618000,
+    "numViews": 310828,
+    "owner": "cityofkankakeeillinois",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/wy9XuByAzgoxTXZK/arcgis/rest/services/KANKAKEE_WEBMAP/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

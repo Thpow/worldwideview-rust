@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/F7DSX1DSNSiWmOqh/arcgis/rest/services/Coastal_and_Marine/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Oil Seeps (USGS 2009)' from 'Coastal and Marine Data'. Marine data in the region surrounding the Dangermond Preserve, Santa Barbara (and adjacent) county.",
+  "format": "declarative",
+  "id": "arcgis.d5ac4b816ec0.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Coastal and Marine Data: Oil Seeps (USGS 2009)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d5ac4b816ec0466aabb04b2f5f53c87c",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d5ac4b816ec0466aabb04b2f5f53c87c",
+    "layerName": "Oil Seeps (USGS 2009)",
+    "license": "see upstream item/service terms",
+    "modified": 1795045269000,
+    "numViews": 238002,
+    "owner": "dangermond_preserve@tnc.org_TNC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/F7DSX1DSNSiWmOqh/arcgis/rest/services/Coastal_and_Marine/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

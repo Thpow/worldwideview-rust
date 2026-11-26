@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/ANNEXED_LANDSLIDE_SAO1990_AREA_2527/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Landslide Risk - 1990 Sensitive Areas Ordinance' from 'Landslide hazards, incorporated KC 1990'. This area was categorized as within a potential landslide hazard by the 1990 King County Sensitive Area Ordinance and has been incorporated into a city. http://www5.kingcounty.gov/sdc/NoLayer.aspx?layer=ANNEXED_LANDSLIDE_SAO1990_area",
+  "format": "declarative",
+  "id": "arcgis.8edd63147ae5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Landslide hazards, incorporated KC 1990: Landslide Risk - 1990 Sensitive Areas Ordinance",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8edd63147ae54033a0cd1b06094292da",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8edd63147ae54033a0cd1b06094292da",
+    "layerName": "Landslide Risk - 1990 Sensitive Areas Ordinance",
+    "license": "see upstream item/service terms",
+    "modified": 1785791388000,
+    "numViews": 414825,
+    "owner": "KingCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/ANNEXED_LANDSLIDE_SAO1990_AREA_2527/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

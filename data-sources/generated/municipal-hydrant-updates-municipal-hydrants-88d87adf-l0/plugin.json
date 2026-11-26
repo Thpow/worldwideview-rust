@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/icrWMv7eBkctFu1f/arcgis/rest/services/Municipal_Hydrant_Updates/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Municipal Hydrants' from 'Municipal Hydrant Updates'. A collection of fire hydrants owned by the Town of Longboat Key, City of Venice, City of North Port, Englewood Water District or other private water suppliers that fall outside of the Sarasota County Utilities Department maintenance area. This layer excludes the City of Sarasota hydrants and is updated once a year.",
+  "format": "declarative",
+  "id": "arcgis.88d87adfd9f7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Municipal Hydrant Updates: Municipal Hydrants",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "88d87adfd9f74932a1bdb86f004e781b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=88d87adfd9f74932a1bdb86f004e781b",
+    "layerName": "Municipal Hydrants",
+    "license": "see upstream item/service terms",
+    "modified": 1768145492000,
+    "numViews": 266248,
+    "owner": "jgrimes@scgov.net",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/icrWMv7eBkctFu1f/arcgis/rest/services/Municipal_Hydrant_Updates/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

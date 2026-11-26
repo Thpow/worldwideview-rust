@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/LSR_DS_TOPOFINTERNALSCARP_LINE_2556/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Landslide Hazards along River Corridors-Top of internal landslides (steep slopes on top of a smaller slide within a larger slide)' from 'Landslide Hazards along River Corridors - Top of internal landslides (steep slopes on top of a smaller slide within a larger slide)'. Suitable for general reference and analyses. Identifies only the top of the internal landslides (steep slopes on top of a smaller slide within a larger slide) identified on deep seated landslides mapped within the river corridor study limits in King County. ",
+  "format": "declarative",
+  "id": "arcgis.caf71ea4f75b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Landslide Hazards along River Corridors - Top of internal landslides (steep slopes on top of a smaller slide within a la",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "caf71ea4f75b402b83aa4acd2cde135d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=caf71ea4f75b402b83aa4acd2cde135d",
+    "layerName": "Landslide Hazards along River Corridors-Top of internal landslides (steep slopes on top of a smaller slide within a larger slide)",
+    "license": "see upstream item/service terms",
+    "modified": 1785791388000,
+    "numViews": 413832,
+    "owner": "KingCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/LSR_DS_TOPOFINTERNALSCARP_LINE_2556/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

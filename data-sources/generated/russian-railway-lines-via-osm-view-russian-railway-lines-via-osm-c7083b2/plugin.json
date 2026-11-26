@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/SaBe5HMtmnbqSWlu/arcgis/rest/services/Russian_Railway_Lines_via_OSM_view/FeatureServer/1225/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Russian Railway Lines via OSM' from 'Russian Railway Lines via OSM view'. Railway Lines via Open Street Map data download.",
+  "format": "declarative",
+  "id": "arcgis.c7083b2e1373.l1225",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Russian Railway Lines via OSM view: Russian Railway Lines via OSM",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c7083b2e137344928c854a697d46ce0d",
+    "arcgisLayerId": 1225,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c7083b2e137344928c854a697d46ce0d",
+    "layerName": "Russian Railway Lines via OSM",
+    "license": "see upstream item/service terms",
+    "modified": 1723663477000,
+    "numViews": 326407,
+    "owner": "dmealie_understandingwar",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/SaBe5HMtmnbqSWlu/arcgis/rest/services/Russian_Railway_Lines_via_OSM_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

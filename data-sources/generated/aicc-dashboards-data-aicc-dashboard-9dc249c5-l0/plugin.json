@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/AICC_Dashboards_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AICC_Dashboard' from 'AICC Dashboards Data'. This feature service is used for the Alaska Interagency Coordination Center Dashboards. It was developed specifically for use in the Alaska Interagency Coordination Center Dashboards and may not suit other needs.",
+  "format": "declarative",
+  "id": "arcgis.9dc249c51308.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "AICC Dashboards Data: AICC_Dashboard",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9dc249c5130845b29e96e4474c045978",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9dc249c5130845b29e96e4474c045978",
+    "layerName": "AICC_Dashboard",
+    "license": "see upstream item/service terms",
+    "modified": 1795543357000,
+    "numViews": 484147,
+    "owner": "USWFS_AK_Authoritative",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/AICC_Dashboards_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

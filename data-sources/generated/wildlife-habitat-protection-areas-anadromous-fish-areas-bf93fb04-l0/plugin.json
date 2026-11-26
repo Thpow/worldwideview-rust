@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/yqhlYKSnzjiOzQig/arcgis/rest/services/Wildlife_Habitat_Protection_Areas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Anadromous Fish Areas' from 'Wildlife Habitat Protection Areas'. References protected wildlife areas",
+  "format": "declarative",
+  "id": "arcgis.bf93fb04a49e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Wildlife Habitat Protection Areas: Anadromous Fish Areas",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bf93fb04a49e4b21933735d0f45b1076",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bf93fb04a49e4b21933735d0f45b1076",
+    "layerName": "Anadromous Fish Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1659832192000,
+    "numViews": 225645,
+    "owner": "DoCoGo_PZ_1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/yqhlYKSnzjiOzQig/arcgis/rest/services/Wildlife_Habitat_Protection_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

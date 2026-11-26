@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/Maryland_Bridge_External/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bridge Structures (Points)' from 'Maryland Bridge Structures (External)'. Maryland Bridge / Structures data consists of point & linear geometric features which represent the geographic location & extent of bridge / structures along roadways throughout the State of Maryland. Maryland Bridge / Structures data is owned & maintained by the MDOT SHA Office of Structures (OOS).",
+  "format": "declarative",
+  "id": "arcgis.9136edfaef35.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Maryland Bridge Structures (External): Bridge Structures (Points)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9136edfaef354936a611402eea45731f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9136edfaef354936a611402eea45731f",
+    "layerName": "Bridge Structures (Points)",
+    "license": "see upstream item/service terms",
+    "modified": 1793400333000,
+    "numViews": 315628,
+    "owner": "MDOTSHA.GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/Maryland_Bridge_External/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

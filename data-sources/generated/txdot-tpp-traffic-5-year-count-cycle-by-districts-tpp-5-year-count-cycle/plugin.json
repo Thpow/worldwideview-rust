@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/TPP_5_Year_Count_Cycle_by_Districts/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TPP 5-Year Count Cycle by Districts' from 'TxDOT TPP Traffic 5 Year Count Cycle by Districts'. This is a reference layer of TxDOT District Polygons that contains information about what years each District is collected on the 5-Year short term count cycle.",
+  "format": "declarative",
+  "id": "arcgis.333f5d406626.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "TxDOT TPP Traffic 5 Year Count Cycle by Districts: TPP 5-Year Count Cycle by Districts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "333f5d406626481cab240179335335b5",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=333f5d406626481cab240179335335b5",
+    "layerName": "TPP 5-Year Count Cycle by Districts",
+    "license": "see upstream item/service terms",
+    "modified": 1736181992000,
+    "numViews": 314821,
+    "owner": "TPP_TRAF_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/TPP_5_Year_Count_Cycle_by_Districts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

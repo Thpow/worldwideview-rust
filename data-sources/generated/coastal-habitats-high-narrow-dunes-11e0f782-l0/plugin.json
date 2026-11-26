@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/7vyJMxlH6ODgjFtB/arcgis/rest/services/CEI_habitats/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'High_narrow_dunes' from 'Coastal Habitats'. Coastal habitats utilised in Ireland's Coastal Exposure Index",
+  "format": "declarative",
+  "id": "arcgis.11e0f782a33e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Coastal Habitats: High_narrow_dunes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "11e0f782a33e4426984b8057484442f2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=11e0f782a33e4426984b8057484442f2",
+    "layerName": "High_narrow_dunes",
+    "license": "see upstream item/service terms",
+    "modified": 1789467836000,
+    "numViews": 465404,
+    "owner": "109569375_UCC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/7vyJMxlH6ODgjFtB/arcgis/rest/services/CEI_habitats/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

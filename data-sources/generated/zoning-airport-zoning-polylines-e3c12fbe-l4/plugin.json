@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/3t8a8pNihhGS6bDO/arcgis/rest/services/Zoning/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Airport Zoning Polylines' from 'Zoning'. County of Somerset Zoning",
+  "format": "declarative",
+  "id": "arcgis.e3c12fbe9770.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Zoning: Airport Zoning Polylines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e3c12fbe9770471c9667435bf9acd3d8",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e3c12fbe9770471c9667435bf9acd3d8",
+    "layerName": "Airport Zoning Polylines",
+    "license": "see upstream item/service terms",
+    "modified": 1643202797000,
+    "numViews": 429373,
+    "owner": "ChaddASines",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/3t8a8pNihhGS6bDO/arcgis/rest/services/Zoning/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

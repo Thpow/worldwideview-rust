@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/neT9SoYxizqTHZPH/arcgis/rest/services/Washington_DC_Street_Parking_Zones/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ward 1 Parking Zones' from 'Washington DC Street Parking Zones'. This map shows the different parking zones located throughout the District of Columbia. Zones can be displayed based on Ward Number or on their presence in a Business Improvement District. ",
+  "format": "declarative",
+  "id": "arcgis.bed05297de2b.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polyline"
+  ],
+  "name": "Washington DC Street Parking Zones: Ward 1 Parking Zones",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bed05297de2b44e8a23459c9b7037412",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bed05297de2b44e8a23459c9b7037412",
+    "layerName": "Ward 1 Parking Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1783957073000,
+    "numViews": 289695,
+    "owner": "samuelm.brooks@dc.gov_DCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/neT9SoYxizqTHZPH/arcgis/rest/services/Washington_DC_Street_Parking_Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

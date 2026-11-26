@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/PbnvqazCuoNZ4rzO/arcgis/rest/services/Back_Office_Map_2023/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Full_Address_Data' from 'Back_Office_Map_2023'. Content for Authorized Greenville Staff",
+  "format": "declarative",
+  "id": "arcgis.85e67b2dea22.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Back_Office_Map_2023: Full_Address_Data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "85e67b2dea224de2bf13060a51fe387b",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=85e67b2dea224de2bf13060a51fe387b",
+    "layerName": "Full_Address_Data",
+    "license": "see upstream item/service terms",
+    "modified": 1682107319000,
+    "numViews": 300892,
+    "owner": "jcondry_greenvilletx",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/PbnvqazCuoNZ4rzO/arcgis/rest/services/Back_Office_Map_2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

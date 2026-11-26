@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/AVP60cs0Q9PEA8rH/arcgis/rest/services/River_Bridges/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RiverBridges' from 'River Bridges'. All bridges that cross the Bow River, Elbow River, Fish Creek, Nose Creek, West Nose Creek, Irrigation Canal and the Glenmore Reservoir.",
+  "format": "declarative",
+  "id": "arcgis.2e009f7a1449.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "River Bridges: RiverBridges",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2e009f7a1449413db5a569f5c0a21ddf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2e009f7a1449413db5a569f5c0a21ddf",
+    "layerName": "RiverBridges",
+    "license": "see upstream item/service terms",
+    "modified": 1685630849000,
+    "numViews": 235524,
+    "owner": "calgary.ca",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/AVP60cs0Q9PEA8rH/arcgis/rest/services/River_Bridges/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

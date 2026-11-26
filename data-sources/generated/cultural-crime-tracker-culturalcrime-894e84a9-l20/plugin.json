@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/OeCRCKr7XFYQNdyJ/arcgis/rest/services/Cultural_Crime_Tracker/FeatureServer/20/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CulturalCrime' from 'Cultural Crime Tracker'. This working document is intended to geolocate and log various high-profile crimes/incidents that normally would not be cataloged by traditional media sources. As this endeavor is highly subjective, choosing which data gets added to this layer will be challenging. However, first and foremost the main goal of this project will be to provide importan",
+  "format": "declarative",
+  "id": "arcgis.894e84a967ee.l20",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Cultural Crime Tracker: CulturalCrime",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "894e84a967ee45dcae0b3db277949b68",
+    "arcgisLayerId": 20,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=894e84a967ee45dcae0b3db277949b68",
+    "layerName": "CulturalCrime",
+    "license": "see upstream item/service terms",
+    "modified": 1784808481000,
+    "numViews": 312794,
+    "owner": "s2underground_2",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/OeCRCKr7XFYQNdyJ/arcgis/rest/services/Cultural_Crime_Tracker/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

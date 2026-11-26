@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/CNPdEkvnGl65jCX8/arcgis/rest/services/Idaho_Recreation_Trails/FeatureServer/130/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Points of Interest' from 'Idaho Recreation Trails'. Geographic data service underlying Idaho Trails Experience web app, & consumable REST endpoint service. Comprehensive, unified presentation of geodata for trail opportunities throughout the State of Idaho irrespective of land manager jurisdiction and authoritative data source. Core layer of this Feature Service is the Idaho Routes layer of roads an",
+  "format": "declarative",
+  "id": "arcgis.5a08280a853b.l130",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Idaho Recreation Trails: Points of Interest",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5a08280a853b41b69115a3fc0abbd2bc",
+    "arcgisLayerId": 130,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5a08280a853b41b69115a3fc0abbd2bc",
+    "layerName": "Points of Interest",
+    "license": "see upstream item/service terms",
+    "modified": 1795478227000,
+    "numViews": 472292,
+    "owner": "aernst_idpr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/CNPdEkvnGl65jCX8/arcgis/rest/services/Idaho_Recreation_Trails/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

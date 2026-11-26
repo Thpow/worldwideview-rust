@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/SzoH1oFM2apCSkx3/arcgis/rest/services/Monitors/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Air Monitors' from 'Monitors'. Air quality monitor locations in Arizona. The intention with which the data set was developed is for general reference only. It is representative only presenting a single point in time for air quality monitor locations. It is not the final or authoritative legal documentation for air quality monitor locations located in Arizona.",
+  "format": "declarative",
+  "id": "arcgis.878d490e2c68.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Monitors: Air Monitors",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "878d490e2c684f45adec8cbddeb3b882",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=878d490e2c684f45adec8cbddeb3b882",
+    "layerName": "Air Monitors",
+    "license": "see upstream item/service terms",
+    "modified": 1770747181000,
+    "numViews": 269527,
+    "owner": "adeq_gisnp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/SzoH1oFM2apCSkx3/arcgis/rest/services/Monitors/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

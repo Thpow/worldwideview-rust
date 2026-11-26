@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/CcI36Pduqd0OR4W9/arcgis/rest/services/districtInfo_2020/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'districtInfo_2020' from 'KYTC - District Information'. KYTC - District Information - Updated every 2 minutes from GCP",
+  "format": "declarative",
+  "id": "arcgis.89d7108a7bda.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "KYTC - District Information: districtInfo_2020",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "89d7108a7bda48ea950c40641778e153",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=89d7108a7bda48ea950c40641778e153",
+    "layerName": "districtInfo_2020",
+    "license": "see upstream item/service terms",
+    "modified": 1689684144000,
+    "numViews": 465082,
+    "owner": "KYTCBigData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/CcI36Pduqd0OR4W9/arcgis/rest/services/districtInfo_2020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

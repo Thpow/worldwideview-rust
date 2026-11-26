@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/zr3KAIbsRSUyARHG/arcgis/rest/services/IW_SMARA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SMARA Petitions' from 'CGS Information Warehouse: Mineral Land Classification Maps'. A spatial index for Mineral Land Classification studies and petitions",
+  "format": "declarative",
+  "id": "arcgis.58f2971975cd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "CGS Information Warehouse: Mineral Land Classification Maps: SMARA Petitions",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "58f2971975cd4fcd98300c7c233d4f99",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=58f2971975cd4fcd98300c7c233d4f99",
+    "layerName": "SMARA Petitions",
+    "license": "see upstream item/service terms",
+    "modified": 1665769579000,
+    "numViews": 444019,
+    "owner": "gis_cadoc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/zr3KAIbsRSUyARHG/arcgis/rest/services/IW_SMARA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

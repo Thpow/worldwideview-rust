@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/RCPJF8Z8BrfjscvL/arcgis/rest/services/FGS_Climatic_Site_Suitability/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FGS_Climatic_Site_Suitability_Native_W4' from 'FGS Climatic Site Suitability'. In order to be considered for SRDP grant support the overall suitability for your chosen species must be either 'very suitable' or 'suitable'. The polygons in this dataset represent the climatic suitability of the chosen tree species to the site. ",
+  "format": "declarative",
+  "id": "arcgis.7a0982d7729a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "FGS Climatic Site Suitability: FGS_Climatic_Site_Suitability_Native_W4",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7a0982d7729a46549aa465aba3ff4c6d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7a0982d7729a46549aa465aba3ff4c6d",
+    "layerName": "FGS_Climatic_Site_Suitability_Native_W4",
+    "license": "see upstream item/service terms",
+    "modified": 1784718614000,
+    "numViews": 348352,
+    "owner": "Scottish.Forestry",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/RCPJF8Z8BrfjscvL/arcgis/rest/services/FGS_Climatic_Site_Suitability/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

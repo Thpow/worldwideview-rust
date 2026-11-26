@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/DN2fPfpggEPlLhP6/arcgis/rest/services/LPP_Background_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Existing Substation' from 'LPP Background Data'. Lake Powell Pipeline Notice of Intent Background Data Uploaded 20191211 ",
+  "format": "declarative",
+  "id": "arcgis.486ddd3f278c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "LPP Background Data: Existing Substation",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "486ddd3f278c46e6823376882377e4e4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=486ddd3f278c46e6823376882377e4e4",
+    "layerName": "Existing Substation",
+    "license": "see upstream item/service terms",
+    "modified": 1767038591000,
+    "numViews": 267367,
+    "owner": "cory.bolen@stantec.com_stantec",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/DN2fPfpggEPlLhP6/arcgis/rest/services/LPP_Background_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

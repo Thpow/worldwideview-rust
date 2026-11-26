@@ -370,8 +370,8 @@ mod tests {
             );
         }
         assert!(
-            loaded.len() >= 3_000,
-            "expected generated ArcGIS catalog to remain at 3000+ packages, got {}",
+            loaded.len() >= 5_000,
+            "expected generated ArcGIS catalog to remain at 5000+ packages, got {}",
             loaded.len()
         );
     }

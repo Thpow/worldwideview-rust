@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/BLN4oKB0N1YSgvY8/arcgis/rest/services/IRWIN_Alerts_Public_View/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Incidents' from 'WFTIIC Initial Attack Incidents - Public View'. Public view of point locations for all California reported wildland fires in the last 24 hours. Data is sourced from IRWIN and Pulsepoint.",
+  "format": "declarative",
+  "id": "arcgis.962c4b52be00.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "WFTIIC Initial Attack Incidents - Public View: Incidents",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "962c4b52be004e34a88b28fbfae5684a",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=962c4b52be004e34a88b28fbfae5684a",
+    "layerName": "Incidents",
+    "license": "see upstream item/service terms",
+    "modified": 1760734002000,
+    "numViews": 433748,
+    "owner": "WFTIIC_DM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/BLN4oKB0N1YSgvY8/arcgis/rest/services/IRWIN_Alerts_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

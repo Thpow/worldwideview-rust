@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/04HiymDgLlsbhaV4/arcgis/rest/services/MVCFuturePhase2022Update/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'P3_StreetCrossing' from 'MVCFuturePhase2022Update'. Phase 3 Roadway for Mountain View Corridor",
+  "format": "declarative",
+  "id": "arcgis.ed7fa8e07348.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "MVCFuturePhase2022Update: P3_StreetCrossing",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ed7fa8e073484a74aa219145e4450d1a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ed7fa8e073484a74aa219145e4450d1a",
+    "layerName": "P3_StreetCrossing",
+    "license": "see upstream item/service terms",
+    "modified": 1670011869000,
+    "numViews": 428460,
+    "owner": "Adrian.Sellars@hdrinc.com_HDR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/04HiymDgLlsbhaV4/arcgis/rest/services/MVCFuturePhase2022Update/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/Lpf5uekGKCMMIEUK/arcgis/rest/services/survey123_cdda5d93a9984c2e903fc0719e156b8f/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'COVID-19 Vaccination'.",
+  "format": "declarative",
+  "id": "arcgis.805d48c634bc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "COVID-19 Vaccination: survey",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "805d48c634bc4afcbc090581363b6809",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=805d48c634bc4afcbc090581363b6809",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1611102409000,
+    "numViews": 447938,
+    "owner": "ds_hhsgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/Lpf5uekGKCMMIEUK/arcgis/rest/services/survey123_cdda5d93a9984c2e903fc0719e156b8f/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

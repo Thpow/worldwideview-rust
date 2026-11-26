@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/PMTtzuTB6WiPuNSv/arcgis/rest/services/CPW_Wildlife_Movement_Data/FeatureServer/11/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bighorn Migration Patterns' from 'All Colorado Wildlife Movement Data'. CPW wildlife habitat areas and migration patterns",
+  "format": "declarative",
+  "id": "arcgis.ca6d2802d7b3.l11",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "All Colorado Wildlife Movement Data: Bighorn Migration Patterns",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ca6d2802d7b34212986676d85ca9cd18",
+    "arcgisLayerId": 11,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ca6d2802d7b34212986676d85ca9cd18",
+    "layerName": "Bighorn Migration Patterns",
+    "license": "see upstream item/service terms",
+    "modified": 1506960489000,
+    "numViews": 337234,
+    "owner": "NMatthews_retail",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/PMTtzuTB6WiPuNSv/arcgis/rest/services/CPW_Wildlife_Movement_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

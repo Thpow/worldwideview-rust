@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XTtANUDT8Va4DLwI/arcgis/rest/services/Towers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Towers' from 'New Zealand Cellphone Towers '. Deprecated: New Zealand Cellphone Tower Layer Updated 11th January 2018.",
+  "format": "declarative",
+  "id": "arcgis.22e8367f456b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "New Zealand Cellphone Towers : Towers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "22e8367f456b4642b6708e030e54c1ff",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=22e8367f456b4642b6708e030e54c1ff",
+    "layerName": "Towers",
+    "license": "see upstream item/service terms",
+    "modified": 1791511651000,
+    "numViews": 510983,
+    "owner": "nzemgeo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XTtANUDT8Va4DLwI/arcgis/rest/services/Towers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

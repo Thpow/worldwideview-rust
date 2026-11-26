@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://arcgis.netl.doe.gov/server/rest/services/Hosted/Eligiblefor48C_EC_April2024Update/FeatureServer/72/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Eligiblefor48C_EC_April2024Update' from 'Section 48C Tax Credits for Energy Designation'. The 48C credit is a tax credit for investments in advanced energy projects, as defined in 26 USC \u00a7 48C(c)(1). The IRA provided $10 billion in funding for the expanded 48C(e) Qualifying Advanced Energy Project Credit Allocation Program (48C(e) program). To receive the full value of a 48C credit, projects must meet prevailing wage and registered appr",
+  "format": "declarative",
+  "id": "arcgis.29462f30a123.l72",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Section 48C Tax Credits for Energy Designation: Eligiblefor48C_EC_April2024Update",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "29462f30a1234dbaa7f95494f00cd716",
+    "arcgisLayerId": 72,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=29462f30a1234dbaa7f95494f00cd716",
+    "layerName": "Eligiblefor48C_EC_April2024Update",
+    "license": "see upstream item/service terms",
+    "modified": 1715622919000,
+    "numViews": 508868,
+    "owner": "layermanager",
+    "packageVersion": 1,
+    "serviceUrl": "https://arcgis.netl.doe.gov/server/rest/services/Hosted/Eligiblefor48C_EC_April2024Update/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

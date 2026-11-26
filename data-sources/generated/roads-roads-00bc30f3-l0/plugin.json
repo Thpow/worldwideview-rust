@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Vf718JZV3goJ8GJT/arcgis/rest/services/Roads/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Roads' from 'Roads'. Consolidated layer of road arcs with classifications and more. Based on Pierce County Roads layer with additional local data.",
+  "format": "declarative",
+  "id": "arcgis.00bc30f320e5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Roads: Roads",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "00bc30f320e54b0ca4eb6b015621fbc0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=00bc30f320e54b0ca4eb6b015621fbc0",
+    "layerName": "Roads",
+    "license": "see upstream item/service terms",
+    "modified": 1728589659000,
+    "numViews": 470567,
+    "owner": "Edgewood1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Vf718JZV3goJ8GJT/arcgis/rest/services/Roads/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/jeNmEr1R5dgAmDnZ/arcgis/rest/services/Plant_City_Zoning_WFL1/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Airport Height Zones (in feet)' from 'Plant City Zoning_WFL1'. Map showing City of Plant City's Zoning, Future Land Use, as well as several other districts in the City.",
+  "format": "declarative",
+  "id": "arcgis.37130f9dcc9b.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Plant City Zoning_WFL1: Airport Height Zones (in feet)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "37130f9dcc9b44fd9c0869e254029329",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=37130f9dcc9b44fd9c0869e254029329",
+    "layerName": "Airport Height Zones (in feet)",
+    "license": "see upstream item/service terms",
+    "modified": 1767384146000,
+    "numViews": 320239,
+    "owner": "tesladaman",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/jeNmEr1R5dgAmDnZ/arcgis/rest/services/Plant_City_Zoning_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

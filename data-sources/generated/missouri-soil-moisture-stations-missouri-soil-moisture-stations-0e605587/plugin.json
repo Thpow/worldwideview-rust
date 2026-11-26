@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/SGaxfv2yz6XahOw9/arcgis/rest/services/Missouri_Soil_Moisture_Sensors/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Missouri Soil Moisture Stations' from 'Missouri Soil Moisture Stations'. Multi-agency soil monitoring stations across the state of Missouri measuring soil water content and soil temperature at various depths.",
+  "format": "declarative",
+  "id": "arcgis.0e605587d837.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Missouri Soil Moisture Stations: Missouri Soil Moisture Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0e605587d8374b048b190e9e49283ac9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0e605587d8374b048b190e9e49283ac9",
+    "layerName": "Missouri Soil Moisture Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1771626843000,
+    "numViews": 308582,
+    "owner": "MoHIC_Open_Data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/SGaxfv2yz6XahOw9/arcgis/rest/services/Missouri_Soil_Moisture_Sensors/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/s1wgJQKbKJihhhaT/arcgis/rest/services/Milwaukee_County_Park_Trails_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Milwaukee County Park Trails_Source' from 'Milwaukee County Park Trails Retiring'. Layer to retire end of 2026 see details about replacement! Public Milwaukee County Park Trails Hosted Feature Layer. To show locations of known existing trails open to the public in Milwaukee County.",
+  "format": "declarative",
+  "id": "arcgis.a6fcbb9fcbac.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Milwaukee County Park Trails Retiring: Milwaukee County Park Trails_Source",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a6fcbb9fcbac477e9afb00bde3ae4b34",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a6fcbb9fcbac477e9afb00bde3ae4b34",
+    "layerName": "Milwaukee County Park Trails_Source",
+    "license": "see upstream item/service terms",
+    "modified": 1792613088000,
+    "numViews": 300007,
+    "owner": "ParksPamNooyen",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/s1wgJQKbKJihhhaT/arcgis/rest/services/Milwaukee_County_Park_Trails_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

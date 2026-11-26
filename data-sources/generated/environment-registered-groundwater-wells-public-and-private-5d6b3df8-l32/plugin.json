@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/rkAlbNTwhepotWQn/arcgis/rest/services/Environment/FeatureServer/32/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Registered Groundwater Wells (Public and Private)' from 'Environment'. One of the top level groups of public web map",
+  "format": "declarative",
+  "id": "arcgis.5d6b3df83d37.l32",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Environment: Registered Groundwater Wells (Public and Private)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5d6b3df83d374f4aaff9b8d8eef8d6f0",
+    "arcgisLayerId": 32,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5d6b3df83d374f4aaff9b8d8eef8d6f0",
+    "layerName": "Registered Groundwater Wells (Public and Private)",
+    "license": "see upstream item/service terms",
+    "modified": 1759427202000,
+    "numViews": 407811,
+    "owner": "MNC_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/rkAlbNTwhepotWQn/arcgis/rest/services/Environment/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

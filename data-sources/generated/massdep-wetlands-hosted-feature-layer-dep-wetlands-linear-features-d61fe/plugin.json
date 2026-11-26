@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/DEP_Wetlands/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DEP Wetlands Linear Features' from 'MassDEP Wetlands (Hosted Feature Layer)'. MassDEP Wetlands displayed using generalized type codes for both area and line features. Hosted feature layer from MassGIS.",
+  "format": "declarative",
+  "id": "arcgis.d61fe64bd582.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "MassDEP Wetlands (Hosted Feature Layer): DEP Wetlands Linear Features",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d61fe64bd5824eb3a678294e419a2597",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d61fe64bd5824eb3a678294e419a2597",
+    "layerName": "DEP Wetlands Linear Features",
+    "license": "see upstream item/service terms",
+    "modified": 1782151885000,
+    "numViews": 277057,
+    "owner": "MassGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/DEP_Wetlands/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

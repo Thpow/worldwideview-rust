@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/sHqbS37vOcgCANsO/arcgis/rest/services/fishery_right_all/FeatureServer/103/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'fishery_right_all' from '\u6f01\u696d\u6a29(Fishery Right)'. \u6f01\u696d\u6a29(Fishery Right)",
+  "format": "declarative",
+  "id": "arcgis.4ed3c71dfdb8.l103",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "\u6f01\u696d\u6a29(Fishery Right): fishery_right_all",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4ed3c71dfdb84a7786fc937c9295952c",
+    "arcgisLayerId": 103,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4ed3c71dfdb84a7786fc937c9295952c",
+    "layerName": "fishery_right_all",
+    "license": "see upstream item/service terms",
+    "modified": 1747623430000,
+    "numViews": 416666,
+    "owner": "Renewable_EI",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/sHqbS37vOcgCANsO/arcgis/rest/services/fishery_right_all/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

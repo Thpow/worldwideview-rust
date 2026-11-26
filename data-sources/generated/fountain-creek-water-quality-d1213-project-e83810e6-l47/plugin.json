@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/kfmqp6kwSeDnDKNY/arcgis/rest/services/AveragesExport/FeatureServer/47/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'D1213_Project' from 'Fountain Creek Water Quality'. Select monthly, yearly and decade water quality averages for monitoring stations in the Fountain Creek Watershed",
+  "format": "declarative",
+  "id": "arcgis.e83810e672c6.l47",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Fountain Creek Water Quality: D1213_Project",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e83810e672c64fba93f86b2da987673a",
+    "arcgisLayerId": 47,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e83810e672c64fba93f86b2da987673a",
+    "layerName": "D1213_Project",
+    "license": "see upstream item/service terms",
+    "modified": 1437090778000,
+    "numViews": 234703,
+    "owner": "CCGY_lexie",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/kfmqp6kwSeDnDKNY/arcgis/rest/services/AveragesExport/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

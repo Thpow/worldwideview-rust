@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/yG5s3afENB5iO9fj/arcgis/rest/services/Railroad_Structure_2022/FeatureServer/18/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RAILROAD_STRUCTURE' from 'Railroad Structure 2022'. Please see the following link for additional documentation and contact information. https://github.com/CityOfNewYork/nyc-planimetrics/blob/planimetrics-2022/Capture_Rules.md ",
+  "format": "declarative",
+  "id": "arcgis.ac9238ad6820.l18",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Railroad Structure 2022: RAILROAD_STRUCTURE",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ac9238ad682045afb9d9fd7c8b253a1d",
+    "arcgisLayerId": 18,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ac9238ad682045afb9d9fd7c8b253a1d",
+    "layerName": "RAILROAD_STRUCTURE",
+    "license": "see upstream item/service terms",
+    "modified": 1779696394000,
+    "numViews": 448968,
+    "owner": "maps.nyc.data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/yG5s3afENB5iO9fj/arcgis/rest/services/Railroad_Structure_2022/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/yG5s3afENB5iO9fj/arcgis/rest/services/Railroad_2022/FeatureServer/17/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RAILROAD' from 'Railroad 2022'. Please see the following link for additional documentation and contact information. https://github.com/CityOfNewYork/nyc-planimetrics/blob/planimetrics-2022/Capture_Rules.md ",
+  "format": "declarative",
+  "id": "arcgis.a7e109680660.l17",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Railroad 2022: RAILROAD",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a7e1096806604d4290b8b14c389ca89a",
+    "arcgisLayerId": 17,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a7e1096806604d4290b8b14c389ca89a",
+    "layerName": "RAILROAD",
+    "license": "see upstream item/service terms",
+    "modified": 1779696383000,
+    "numViews": 449311,
+    "owner": "maps.nyc.data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/yG5s3afENB5iO9fj/arcgis/rest/services/Railroad_2022/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

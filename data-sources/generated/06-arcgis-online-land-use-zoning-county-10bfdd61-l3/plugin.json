@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/e3KSI9Py4B7m3xu6/arcgis/rest/services/06_arcgis_online_Land_Use/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Zoning County' from '06_arcgis_online_Land_Use'. Harney County 2016",
+  "format": "declarative",
+  "id": "arcgis.10bfdd61a98f.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "06_arcgis_online_Land_Use: Zoning County",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "10bfdd61a98f4130a3e67a11e0635cf4",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=10bfdd61a98f4130a3e67a11e0635cf4",
+    "layerName": "Zoning County",
+    "license": "see upstream item/service terms",
+    "modified": 1777496918000,
+    "numViews": 396734,
+    "owner": "harneycounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/e3KSI9Py4B7m3xu6/arcgis/rest/services/06_arcgis_online_Land_Use/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

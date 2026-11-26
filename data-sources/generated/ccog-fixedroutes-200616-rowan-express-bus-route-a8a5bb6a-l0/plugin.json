@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/04HiymDgLlsbhaV4/arcgis/rest/services/CCOG_FixedRoutes_200616/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Rowan Express Bus Route' from 'CCOG_FixedRoutes_200616'. CCOG Fixed Transit Routes, Published 200616",
+  "format": "declarative",
+  "id": "arcgis.a8a5bb6a682b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "CCOG_FixedRoutes_200616: Rowan Express Bus Route",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a8a5bb6a682b4a4f8d03a1a40304c494",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a8a5bb6a682b4a4f8d03a1a40304c494",
+    "layerName": "Rowan Express Bus Route",
+    "license": "see upstream item/service terms",
+    "modified": 1638475764000,
+    "numViews": 284053,
+    "owner": "Bridget.Wagner@hdrinc.com_HDR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/04HiymDgLlsbhaV4/arcgis/rest/services/CCOG_FixedRoutes_200616/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

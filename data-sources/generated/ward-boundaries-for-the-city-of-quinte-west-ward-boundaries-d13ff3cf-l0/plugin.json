@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/cpi3xYswHz1VWunb/arcgis/rest/services/ward_boundary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ward Boundaries' from 'Ward Boundaries for the City of Quinte West'. Ward boundaries for the City of Quinte West - line.",
+  "format": "declarative",
+  "id": "arcgis.d13ff3cf3f43.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polyline"
+  ],
+  "name": "Ward Boundaries for the City of Quinte West: Ward Boundaries",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d13ff3cf3f4344849a149cf920f2ce04",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d13ff3cf3f4344849a149cf920f2ce04",
+    "layerName": "Ward Boundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1511533727000,
+    "numViews": 307587,
+    "owner": "QW_GISAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/cpi3xYswHz1VWunb/arcgis/rest/services/ward_boundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

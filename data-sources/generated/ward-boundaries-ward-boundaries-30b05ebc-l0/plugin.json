@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/q3mIlR87lZlZsds3/arcgis/rest/services/Ward_Boundaries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ward Boundaries' from 'Ward_Boundaries'. City of Greater Sudbury municipal Ward Boundaries",
+  "format": "declarative",
+  "id": "arcgis.30b05ebcb378.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Ward_Boundaries: Ward Boundaries",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "30b05ebcb3784d73a05744bc4935c9ef",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=30b05ebcb3784d73a05744bc4935c9ef",
+    "layerName": "Ward Boundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1678216031000,
+    "numViews": 266518,
+    "owner": "tek04pla",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/q3mIlR87lZlZsds3/arcgis/rest/services/Ward_Boundaries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/MD_COVID19_VaccineDataMart_CDC_CountyPercent/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'COVID19_MD_Vaccinations_County' from 'MD_COVID19_VaccineDataMart_CDC_CountyPercent'. The percent of COVID-19 vaccinations by County among Maryland residents.",
+  "format": "declarative",
+  "id": "arcgis.cbdcb70d36d8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "MD_COVID19_VaccineDataMart_CDC_CountyPercent: COVID19_MD_Vaccinations_County",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cbdcb70d36d84b02b21693728fcc2f55",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cbdcb70d36d84b02b21693728fcc2f55",
+    "layerName": "COVID19_MD_Vaccinations_County",
+    "license": "see upstream item/service terms",
+    "modified": 1683753600000,
+    "numViews": 267821,
+    "owner": "mdimapdatacatalog",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/MD_COVID19_VaccineDataMart_CDC_CountyPercent/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

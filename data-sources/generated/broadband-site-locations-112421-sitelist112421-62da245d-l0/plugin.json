@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/Broadband_Site_Locations_112421/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SiteList112421' from 'Broadband Site Locations 112421'. This is a complete list of all broadband locations in Harris County.",
+  "format": "declarative",
+  "id": "arcgis.62da245d3b75.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Broadband Site Locations 112421: SiteList112421",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "62da245d3b75494db3cf433d1fb9f7b6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=62da245d3b75494db3cf433d1fb9f7b6",
+    "layerName": "SiteList112421",
+    "license": "see upstream item/service terms",
+    "modified": 1738950946000,
+    "numViews": 502799,
+    "owner": "not_jimmy",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/Broadband_Site_Locations_112421/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

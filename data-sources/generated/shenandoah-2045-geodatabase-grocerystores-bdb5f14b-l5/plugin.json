@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/Go03KwgyEiqQLKju/arcgis/rest/services/Shenandoah_2045_Geodatabase/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GroceryStores' from 'Shenandoah 2045 Geodatabase'. File geodatabase of files associated with Official Maps from the fourth comprehensive plan of Shenandoah County, Virginia: Shenandoah 2045: A Future Together. Read the plan at: shenandoahcountyva.us/future",
+  "format": "declarative",
+  "id": "arcgis.bdb5f14b902d.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Shenandoah 2045 Geodatabase: GroceryStores",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bdb5f14b902d4311804a02dd8e622b46",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bdb5f14b902d4311804a02dd8e622b46",
+    "layerName": "GroceryStores",
+    "license": "see upstream item/service terms",
+    "modified": 1724687745000,
+    "numViews": 226481,
+    "owner": "Tyler_ShenCoGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/Go03KwgyEiqQLKju/arcgis/rest/services/Shenandoah_2045_Geodatabase/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

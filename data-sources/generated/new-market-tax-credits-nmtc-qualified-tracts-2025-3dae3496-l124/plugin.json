@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/BAJNi3EgCdtQ1BCG/arcgis/rest/services/NMTC_Qualified_Tracts_2025/FeatureServer/124/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NMTC Qualified Tracts 2025' from 'New Market Tax Credits'. Spatial data representing US census tracts qualified under the 2025 New Markets Tax Credit program with the August 2025 Update, including socioeconomic indicators and geographic boundaries for economic development analysis.",
+  "format": "declarative",
+  "id": "arcgis.3dae3496bd9d.l124",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "New Market Tax Credits: NMTC Qualified Tracts 2025",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3dae3496bd9d4007b339a0dcfa3fffbf",
+    "arcgisLayerId": 124,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3dae3496bd9d4007b339a0dcfa3fffbf",
+    "layerName": "NMTC Qualified Tracts 2025",
+    "license": "see upstream item/service terms",
+    "modified": 1780941389000,
+    "numViews": 254085,
+    "owner": "layermanager",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/BAJNi3EgCdtQ1BCG/arcgis/rest/services/NMTC_Qualified_Tracts_2025/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

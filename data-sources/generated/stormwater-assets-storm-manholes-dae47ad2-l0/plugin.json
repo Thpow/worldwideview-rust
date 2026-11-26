@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.ocalafl.org/arcgis/rest/services/Public/StormWater_Assets/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Storm Manholes' from 'StormWater_Assets'. The City of Ocala's stormwater system.",
+  "format": "declarative",
+  "id": "arcgis.dae47ad2e0aa.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "StormWater_Assets: Storm Manholes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dae47ad2e0aa4f3392e135317c1834b7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dae47ad2e0aa4f3392e135317c1834b7",
+    "layerName": "Storm Manholes",
+    "license": "see upstream item/service terms",
+    "modified": 1738862972000,
+    "numViews": 478257,
+    "owner": "Ocala_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.ocalafl.org/arcgis/rest/services/Public/StormWater_Assets/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

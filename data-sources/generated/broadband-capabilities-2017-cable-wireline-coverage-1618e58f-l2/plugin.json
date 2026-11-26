@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/hPGyuBCaFm583AVs/arcgis/rest/services/Broadband_Capabilities__2017/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cable Wireline Coverage' from 'Broadband Capabilities (2017)'. This data represents the Virginia Broadband Publication model, created and updated by VITA in partnership with CGIT and CIT. The data is created for publication over REST service via the CGIT Integrated Toolbox, which allows Virginia residents to evaluate broadband service across the commonwealth. Clipped to Essex County",
+  "format": "declarative",
+  "id": "arcgis.1618e58f2f2c.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Broadband Capabilities (2017): Cable Wireline Coverage",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1618e58f2f2c4bac8004418f54200c36",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1618e58f2f2c4bac8004418f54200c36",
+    "layerName": "Cable Wireline Coverage",
+    "license": "see upstream item/service terms",
+    "modified": 1569520843000,
+    "numViews": 280224,
+    "owner": "susanne.joy",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/hPGyuBCaFm583AVs/arcgis/rest/services/Broadband_Capabilities__2017/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

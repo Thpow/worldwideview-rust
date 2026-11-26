@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/yzB9WM8W0BO3Ql7d/arcgis/rest/services/Bridge_Weight_Limit/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Structure_Bridge_Weight_Limit_8_16_24' from 'Bridge Weight Limit Restrictions'. This layer consists of points and represents bridge weight limit restrictions throughout Colorado. ",
+  "format": "declarative",
+  "id": "arcgis.075c2fc8e2da.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Bridge Weight Limit Restrictions: Structure_Bridge_Weight_Limit_8_16_24",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "075c2fc8e2da4ac5ad4b31733c6736f7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=075c2fc8e2da4ac5ad4b31733c6736f7",
+    "layerName": "Structure_Bridge_Weight_Limit_8_16_24",
+    "license": "see upstream item/service terms",
+    "modified": 1726248982000,
+    "numViews": 342894,
+    "owner": "Freight_GIS_CDOT",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/yzB9WM8W0BO3Ql7d/arcgis/rest/services/Bridge_Weight_Limit/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

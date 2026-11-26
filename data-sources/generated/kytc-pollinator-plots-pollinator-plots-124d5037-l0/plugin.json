@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/CcI36Pduqd0OR4W9/arcgis/rest/services/Pollinator_Plots/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Pollinator Plots' from 'KYTC - Pollinator Plots'. The Kentucky Pollinator Plots interactive map displays all tracts of land that have been designated by KYTC and state legislation as environmentally significant in an effort to promote pollinator habitat across the Commonwealth of Kentucky.",
+  "format": "declarative",
+  "id": "arcgis.124d5037c628.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "KYTC - Pollinator Plots: Pollinator Plots",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "124d5037c62844e380f90bb64e9293d1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=124d5037c62844e380f90bb64e9293d1",
+    "layerName": "Pollinator Plots",
+    "license": "see upstream item/service terms",
+    "modified": 1716471117000,
+    "numViews": 273245,
+    "owner": "KYTCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/CcI36Pduqd0OR4W9/arcgis/rest/services/Pollinator_Plots/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

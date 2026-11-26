@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/iZpPZ9CLUQLpRZ4B/arcgis/rest/services/Zones_ViewLayer_OpenAreas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Zones_BaseLayer_MasterDB' from 'Zones_ViewLayer_OpenAreas'. View layer to show open areas on several maps",
+  "format": "declarative",
+  "id": "arcgis.4991cc27cc9f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Zones_ViewLayer_OpenAreas: Zones_BaseLayer_MasterDB",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4991cc27cc9f4d289a14b4eb0d312fd9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4991cc27cc9f4d289a14b4eb0d312fd9",
+    "layerName": "Zones_BaseLayer_MasterDB",
+    "license": "see upstream item/service terms",
+    "modified": 1667918394000,
+    "numViews": 244412,
+    "owner": "Morgan.Ederer_okcoop",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/iZpPZ9CLUQLpRZ4B/arcgis/rest/services/Zones_ViewLayer_OpenAreas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

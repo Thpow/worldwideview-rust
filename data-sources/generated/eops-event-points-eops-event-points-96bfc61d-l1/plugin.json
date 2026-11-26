@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/f4rR7WnIfGBdVYFd/arcgis/rest/services/EOPS_EVENT_POINTS/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EOPS_EVENT_POINTS' from 'EOPS_EVENT_POINTS'. Point data related to Emergency Operations and EOC events.",
+  "format": "declarative",
+  "id": "arcgis.96bfc61d03b4.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "EOPS_EVENT_POINTS: EOPS_EVENT_POINTS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "96bfc61d03b4477ba546be29fe33b3a2",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=96bfc61d03b4477ba546be29fe33b3a2",
+    "layerName": "EOPS_EVENT_POINTS",
+    "license": "see upstream item/service terms",
+    "modified": 1776449609000,
+    "numViews": 227862,
+    "owner": "kim.streeter@fnsb.gov_FNSB",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/f4rR7WnIfGBdVYFd/arcgis/rest/services/EOPS_EVENT_POINTS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

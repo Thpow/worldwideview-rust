@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/rMlsWo8szOzlrpCq/arcgis/rest/services/Zones_agricoles/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Zones_agricoles_OFAG' from 'Zones_agricoles'. Limites des zones agricoles / Landwirtschaftliche Zonengrenzen Les p\u00e9rim\u00e8tres des zones agricoles, d\u00e9terminant pour le calcul des paiements directs",
+  "format": "declarative",
+  "id": "arcgis.04165292d9e8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Zones_agricoles: Zones_agricoles_OFAG",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "04165292d9e84b09872d4edcd0d9980b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=04165292d9e84b09872d4edcd0d9980b",
+    "layerName": "Zones_agricoles_OFAG",
+    "license": "see upstream item/service terms",
+    "modified": 1781168117000,
+    "numViews": 260511,
+    "owner": "CC_GEO_Publisher",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/rMlsWo8szOzlrpCq/arcgis/rest/services/Zones_agricoles/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

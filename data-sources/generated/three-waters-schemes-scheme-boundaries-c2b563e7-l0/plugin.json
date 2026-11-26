@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/9YyqaQtDdDR8tupG/arcgis/rest/services/Three_Waters_Schemes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Scheme Boundaries' from 'Three Waters Schemes'. Boundaries and attributes of the Watersupply, Wastewater, and Stormwater schemes in the Queenstown-Lakes District",
+  "format": "declarative",
+  "id": "arcgis.c2b563e7c41f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Three Waters Schemes: Scheme Boundaries",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c2b563e7c41f44a6ad5d04efd337d118",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c2b563e7c41f44a6ad5d04efd337d118",
+    "layerName": "Scheme Boundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1795647619000,
+    "numViews": 250265,
+    "owner": "QLDCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/9YyqaQtDdDR8tupG/arcgis/rest/services/Three_Waters_Schemes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

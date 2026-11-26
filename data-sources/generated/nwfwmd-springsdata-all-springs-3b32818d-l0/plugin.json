@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/4S31IuHan7toVWys/arcgis/rest/services/NWFWMD_SpringsData/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ALL_SPRINGS' from 'NWFWMD_SpringsData'. Springs in the Northwest Florida Water Management District",
+  "format": "declarative",
+  "id": "arcgis.3b32818d578c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "NWFWMD_SpringsData: ALL_SPRINGS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3b32818d578c4a20912840be8eb21c38",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3b32818d578c4a20912840be8eb21c38",
+    "layerName": "ALL_SPRINGS",
+    "license": "see upstream item/service terms",
+    "modified": 1755717842000,
+    "numViews": 241701,
+    "owner": "GISAdmin_Nwfwmd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/4S31IuHan7toVWys/arcgis/rest/services/NWFWMD_SpringsData/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

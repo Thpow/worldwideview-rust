@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/HistoricFirstSnowDates/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HistoricFirstSnowDates' from 'Historic First Snow Dates'. This data show the historic date by which there\u2019s a 50% chance of at least 0.1\u201d of snow on the ground, based on each location\u2019s snowfall history from 1981-2010, calculated from the latest U.S. Climate Normals from NOAA NCEI",
+  "format": "declarative",
+  "id": "arcgis.3b2a66d4433f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Historic First Snow Dates: HistoricFirstSnowDates",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3b2a66d4433f4e91bbea64b965ab6d55",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3b2a66d4433f4e91bbea64b965ab6d55",
+    "layerName": "HistoricFirstSnowDates",
+    "license": "see upstream item/service terms",
+    "modified": 1648758281000,
+    "numViews": 300122,
+    "owner": "oar.cee_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/HistoricFirstSnowDates/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

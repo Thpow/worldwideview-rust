@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/VAI453sU9tG9rSmh/arcgis/rest/services/Climate_Zones_features/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ClimateZones_P' from 'Climate_Zones_features'. Climate Zones of the world",
+  "format": "declarative",
+  "id": "arcgis.09e98a791c7c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Climate_Zones_features: ClimateZones_P",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "09e98a791c7c49e786fb8a500c5437b3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=09e98a791c7c49e786fb8a500c5437b3",
+    "layerName": "ClimateZones_P",
+    "license": "see upstream item/service terms",
+    "modified": 1441984346000,
+    "numViews": 240179,
+    "owner": "Maps.com_carto",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/VAI453sU9tG9rSmh/arcgis/rest/services/Climate_Zones_features/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/neT9SoYxizqTHZPH/arcgis/rest/services/MPD_Event_Road_Closures/FeatureServer/16/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Traffic Closures' from 'MPD Event Road Restrictions'. Running list of MPD road closures for events occurring in DC. Last updated on 03/06/2024 for the 2024 State of the Union Address March 7th from the road closures posted by US Capitol Police: https://www.uscp.gov/media-center/press-releases/2024-state-union-road-closures",
+  "format": "declarative",
+  "id": "arcgis.73757912c634.l16",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "MPD Event Road Restrictions: Traffic Closures",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "73757912c6344c17932b535fd0b0f2ec",
+    "arcgisLayerId": 16,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=73757912c6344c17932b535fd0b0f2ec",
+    "layerName": "Traffic Closures",
+    "license": "see upstream item/service terms",
+    "modified": 1709816645000,
+    "numViews": 380278,
+    "owner": "Timothy.Hutchison@dc.gov_DCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/neT9SoYxizqTHZPH/arcgis/rest/services/MPD_Event_Road_Closures/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

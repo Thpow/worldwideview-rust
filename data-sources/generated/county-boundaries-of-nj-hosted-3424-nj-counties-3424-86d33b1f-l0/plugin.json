@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/NJ_Counties_3424/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NJ Counties 3424' from 'County Boundaries of NJ, Hosted, 3424'. To provide basic jurisdictional information. This data set was developed to produce the most accurate delineation of county boundaries achievable from existing data sources. Any service user who would like to be notified of future layer definition changes or outages should register with the New Jersey Geospatial Forum Email listserv.",
+  "format": "declarative",
+  "id": "arcgis.86d33b1f5398.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "County Boundaries of NJ, Hosted, 3424: NJ Counties 3424",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "86d33b1f539843268de673825ebd47ec",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=86d33b1f539843268de673825ebd47ec",
+    "layerName": "NJ Counties 3424",
+    "license": "see upstream item/service terms",
+    "modified": 1744311277000,
+    "numViews": 449376,
+    "owner": "NJOGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/NJ_Counties_3424/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.ocgis.com/arcpub/rest/services/Environmental_Resources/Current_Rainfall_Totals/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Current Rainfall Totals' from 'Current_Rainfall_Totals'. Near real time rainfall accumulations. The data provided by the ALERT telemetry system is automatically updated every 8 to 12 minutes.",
+  "format": "declarative",
+  "id": "arcgis.a22bb25e996c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Current_Rainfall_Totals: Current Rainfall Totals",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a22bb25e996c4a2bb67fff04e1fdaf57",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a22bb25e996c4a2bb67fff04e1fdaf57",
+    "layerName": "Current Rainfall Totals",
+    "license": "see upstream item/service terms",
+    "modified": 1692950285000,
+    "numViews": 317961,
+    "owner": "ktalexan",
+    "packageVersion": 1,
+    "serviceUrl": "https://www.ocgis.com/arcpub/rest/services/Environmental_Resources/Current_Rainfall_Totals/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

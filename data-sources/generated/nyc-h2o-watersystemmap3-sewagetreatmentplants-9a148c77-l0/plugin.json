@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/jzHsRPm3d1aMJuBp/arcgis/rest/services/NYC_H2O_WaterSystemMap3/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'sewagetreatmentplants' from 'NYC_H2O_WaterSystemMap3'. NYC H2O Water System Map ",
+  "format": "declarative",
+  "id": "arcgis.9a148c777002.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "NYC_H2O_WaterSystemMap3: sewagetreatmentplants",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9a148c7770024af8859b5933382e1217",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9a148c7770024af8859b5933382e1217",
+    "layerName": "sewagetreatmentplants",
+    "license": "see upstream item/service terms",
+    "modified": 1760548004000,
+    "numViews": 368888,
+    "owner": "staff.H2O",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/jzHsRPm3d1aMJuBp/arcgis/rest/services/NYC_H2O_WaterSystemMap3/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://utility.arcgis.com/usrsvcs/servers/15fc5a6c6ec14b6985d936dcc4a6c5b2/rest/services/EHP_Site_Visits/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Site Visits NPA Point' from 'EHP_Site_Visits_Secure'. EHP Site Visit Base Map for DR-4332-TX and other disasters.",
+  "format": "declarative",
+  "id": "arcgis.15fc5a6c6ec1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "EHP_Site_Visits_Secure: Site Visits NPA Point",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "15fc5a6c6ec14b6985d936dcc4a6c5b2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=15fc5a6c6ec14b6985d936dcc4a6c5b2",
+    "layerName": "Site Visits NPA Point",
+    "license": "see upstream item/service terms",
+    "modified": 1754069161000,
+    "numViews": 386730,
+    "owner": "kchesla",
+    "packageVersion": 1,
+    "serviceUrl": "https://utility.arcgis.com/usrsvcs/servers/15fc5a6c6ec14b6985d936dcc4a6c5b2/rest/services/EHP_Site_Visits/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

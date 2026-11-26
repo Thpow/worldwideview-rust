@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/LvWGAAhHwbCJ2GMP/arcgis/rest/services/FIRMFloodway/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FIRMFloodway' from 'FIRM Floodways'. FEMA Flood Insurance Rate Map (FIRM) Floodways in unincorporated Lee County, Florida",
+  "format": "declarative",
+  "id": "arcgis.08b109844c92.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "FIRM Floodways: FIRMFloodway",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "08b109844c924d67a56dd8129801c8df",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=08b109844c924d67a56dd8129801c8df",
+    "layerName": "FIRMFloodway",
+    "license": "see upstream item/service terms",
+    "modified": 1794509502000,
+    "numViews": 301515,
+    "owner": "LeeCountyFLGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/LvWGAAhHwbCJ2GMP/arcgis/rest/services/FIRMFloodway/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/JisFYcK2mIVg9ueP/arcgis/rest/services/ServiceAreas_456f9c19ac4b4b3ea759b7671f931314/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Parking Restrictions' from 'ServiceAreas'. A feature layer used to store parking restrictions and service district information.",
+  "format": "declarative",
+  "id": "arcgis.3be696086744.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "ServiceAreas: Parking Restrictions",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3be6960867444bf48af4ed2f5b6686f3",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3be6960867444bf48af4ed2f5b6686f3",
+    "layerName": "Parking Restrictions",
+    "license": "see upstream item/service terms",
+    "modified": 1703191431000,
+    "numViews": 251650,
+    "owner": "jvalen@bendoregon.gov_bendoregon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/JisFYcK2mIVg9ueP/arcgis/rest/services/ServiceAreas_456f9c19ac4b4b3ea759b7671f931314/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

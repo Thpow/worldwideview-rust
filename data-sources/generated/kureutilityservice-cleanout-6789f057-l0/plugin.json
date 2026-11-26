@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/FZXMbeNU6M1BTHki/arcgis/rest/services/KureUtilityService/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cleanout' from 'KureUtilityService'. Kure Utility Service",
+  "format": "declarative",
+  "id": "arcgis.6789f0572d2e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "KureUtilityService: Cleanout",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6789f0572d2e4d108c1ba7410db2f206",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6789f0572d2e4d108c1ba7410db2f206",
+    "layerName": "Cleanout",
+    "license": "see upstream item/service terms",
+    "modified": 1629212180000,
+    "numViews": 328743,
+    "owner": "kurebeachnc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/FZXMbeNU6M1BTHki/arcgis/rest/services/KureUtilityService/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

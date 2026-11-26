@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/THPojmskbjppDwMt/arcgis/rest/services/InciWeb_Wildfires/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Incidents' from 'InciWeb Wildfires'. Combines InciWeb RSS feed and tabular data in a single point feature layer.",
+  "format": "declarative",
+  "id": "arcgis.bb21c6fd9394.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "InciWeb Wildfires: Incidents",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bb21c6fd93944398acacd537e44b433f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bb21c6fd93944398acacd537e44b433f",
+    "layerName": "Incidents",
+    "license": "see upstream item/service terms",
+    "modified": 1568833595000,
+    "numViews": 512595,
+    "owner": "rcarril_PNM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/THPojmskbjppDwMt/arcgis/rest/services/InciWeb_Wildfires/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/MDOT_SHA_Traffic_Barriers_(Read_Only)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MDOT SHA Traffic Barriers' from 'MDOT SHA Traffic Barriers (Read Only)'. MDOT SHA Traffic Barriers consists of linear geometric features which represent the geographic locations of guardrails, cable barriers, bridge parapets, concrete barriers, and delineator posts.",
+  "format": "declarative",
+  "id": "arcgis.d40bdf0c02fe.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "MDOT SHA Traffic Barriers (Read Only): MDOT SHA Traffic Barriers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d40bdf0c02fe478b99c4caa701724a0c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d40bdf0c02fe478b99c4caa701724a0c",
+    "layerName": "MDOT SHA Traffic Barriers",
+    "license": "see upstream item/service terms",
+    "modified": 1790709552000,
+    "numViews": 339758,
+    "owner": "MDOTSHA.GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/MDOT_SHA_Traffic_Barriers_(Read_Only)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

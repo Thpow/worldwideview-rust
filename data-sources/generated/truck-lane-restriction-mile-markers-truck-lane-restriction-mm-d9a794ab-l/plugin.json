@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/O1JpcwDW8sjYuddV/arcgis/rest/services/Truck_Lane_Restriction_MM/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Truck Lane Restriction MM' from 'Truck Lane Restriction - Mile Markers'. Mile markers for roads with trucking lane restrictions.",
+  "format": "declarative",
+  "id": "arcgis.d9a794ab42dc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Truck Lane Restriction - Mile Markers: Truck Lane Restriction MM",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d9a794ab42dc4b72a259685356abc8ef",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d9a794ab42dc4b72a259685356abc8ef",
+    "layerName": "Truck Lane Restriction MM",
+    "license": "see upstream item/service terms",
+    "modified": 1676668684000,
+    "numViews": 340852,
+    "owner": "Garrett.Herrin_fdot9",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/O1JpcwDW8sjYuddV/arcgis/rest/services/Truck_Lane_Restriction_MM/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

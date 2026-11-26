@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/JisFYcK2mIVg9ueP/arcgis/rest/services/SnowRoutes_456f9c19ac4b4b3ea759b7671f931314/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SnowRoutes' from 'SnowRoutes'. A feature layer used to store and display snow route information and route status updates.",
+  "format": "declarative",
+  "id": "arcgis.baae53691cc6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "SnowRoutes: SnowRoutes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "baae53691cc64e319b12d90abb59c975",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=baae53691cc64e319b12d90abb59c975",
+    "layerName": "SnowRoutes",
+    "license": "see upstream item/service terms",
+    "modified": 1760129249000,
+    "numViews": 250090,
+    "owner": "jvalen@bendoregon.gov_bendoregon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/JisFYcK2mIVg9ueP/arcgis/rest/services/SnowRoutes_456f9c19ac4b4b3ea759b7671f931314/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

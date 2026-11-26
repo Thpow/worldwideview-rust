@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/zq1Ay6bxXC1T1CBk/arcgis/rest/services/PlanningCompPlan/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SnowLoadIsoline' from 'PlanningCompPlan'. 2019 Comprehensive Plan deliverable from White Bluffs",
+  "format": "declarative",
+  "id": "arcgis.2cab42dbae9e.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "PlanningCompPlan: SnowLoadIsoline",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#60a5fa",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2cab42dbae9e4af0a77eda8ad2548ec9",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2cab42dbae9e4af0a77eda8ad2548ec9",
+    "layerName": "SnowLoadIsoline",
+    "license": "see upstream item/service terms",
+    "modified": 1617126392000,
+    "numViews": 241485,
+    "owner": "John_ccpwd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/zq1Ay6bxXC1T1CBk/arcgis/rest/services/PlanningCompPlan/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

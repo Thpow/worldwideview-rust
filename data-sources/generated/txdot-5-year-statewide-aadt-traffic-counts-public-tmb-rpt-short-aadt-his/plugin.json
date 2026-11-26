@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/TxDOT_5_Year_Statewide_AADT_Traffic_Counts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TMB_RPT_SHORT_AADT_HIST' from 'TxDOT 5-Year Statewide AADT Traffic Counts (Public)'. Point layer of AADT traffic count data that includes current and historical AADT on local and county roads. 5 year traffic counts are collected by TxDOT TPP once every 5 years. This point layer contains the latest available AADT data for each TxDOT District.",
+  "format": "declarative",
+  "id": "arcgis.9963b424fc55.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "TxDOT 5-Year Statewide AADT Traffic Counts (Public): TMB_RPT_SHORT_AADT_HIST",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9963b424fc554fea90787aadb44a3fba",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9963b424fc554fea90787aadb44a3fba",
+    "layerName": "TMB_RPT_SHORT_AADT_HIST",
+    "license": "see upstream item/service terms",
+    "modified": 1782760249000,
+    "numViews": 284189,
+    "owner": "TPP_TRAF_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/TxDOT_5_Year_Statewide_AADT_Traffic_Counts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

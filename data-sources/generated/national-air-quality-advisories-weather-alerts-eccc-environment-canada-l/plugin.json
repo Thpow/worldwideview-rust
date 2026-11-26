@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/Environment_Canada_Weather_Alerts___Test/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Environment Canada Live Weather Alerts' from 'National Air Quality Advisories - Weather Alerts (ECCC)'. Live weather alerts from Environment and Climate Change Canada (ECCC) updated every 15 minutes.",
+  "format": "declarative",
+  "id": "arcgis.f1ccf3c1842d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "National Air Quality Advisories - Weather Alerts (ECCC): Environment Canada Live Weather Alerts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f1ccf3c1842d4b449bd355071576765d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f1ccf3c1842d4b449bd355071576765d",
+    "layerName": "Environment Canada Live Weather Alerts",
+    "license": "see upstream item/service terms",
+    "modified": 1747750426000,
+    "numViews": 226760,
+    "owner": "cbouchar",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/Environment_Canada_Weather_Alerts___Test/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

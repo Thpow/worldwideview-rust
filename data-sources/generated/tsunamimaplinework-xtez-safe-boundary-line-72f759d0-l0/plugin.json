@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/tNJpAOha4mODLkXz/arcgis/rest/services/TsunamiMapLineWork/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'XTEZ_SAFE_Boundary_Line' from 'TsunamiMapLineWork'. Updates to allow the publi tsunami web map more closely match the printed maps",
+  "format": "declarative",
+  "id": "arcgis.72f759d0550a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "TsunamiMapLineWork: XTEZ_SAFE_Boundary_Line",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "72f759d0550a4fad914b24d17d6e1ddd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=72f759d0550a4fad914b24d17d6e1ddd",
+    "layerName": "XTEZ_SAFE_Boundary_Line",
+    "license": "see upstream item/service terms",
+    "modified": 1643052955000,
+    "numViews": 375311,
+    "owner": "jhayden",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/tNJpAOha4mODLkXz/arcgis/rest/services/TsunamiMapLineWork/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

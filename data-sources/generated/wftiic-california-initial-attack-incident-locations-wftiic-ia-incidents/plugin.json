@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/BLN4oKB0N1YSgvY8/arcgis/rest/services/WFTIIC_Initial_Attack_Incident_Locations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WFTIIC_IA_INCIDENTS_V1' from 'WFTIIC California Initial Attack Incident Locations'. Public point locations for recently reported California wildland fire incidents. Data is sourced from IRWIN, PulsePoint, NOAA NGFS and California Highway Patrol alerts.",
+  "format": "declarative",
+  "id": "arcgis.dfebf11773d0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "WFTIIC California Initial Attack Incident Locations: WFTIIC_IA_INCIDENTS_V1",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dfebf11773d04ef3ab393e68dc6db401",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dfebf11773d04ef3ab393e68dc6db401",
+    "layerName": "WFTIIC_IA_INCIDENTS_V1",
+    "license": "see upstream item/service terms",
+    "modified": 1787178319000,
+    "numViews": 401607,
+    "owner": "WFTIIC_DM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/BLN4oKB0N1YSgvY8/arcgis/rest/services/WFTIIC_Initial_Attack_Incident_Locations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

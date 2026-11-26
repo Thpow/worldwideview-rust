@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/TLH_Referral_Agencies_auto/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TLH_Referral_Agencies_auto' from 'TLH Referral Agencies  auto'. This Layer includes all Referral Agencies for TLH, BRIDGE, APPTE,... This layer is updated directly by a script in the google sheets https://docs.google.com/spreadsheets/d/1658pDYcsiQeKP4WKEcxwLnI2RAKDuUekvfy-fw5_zP0/edit#gid=0",
+  "format": "declarative",
+  "id": "arcgis.b21f00a2f782.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "TLH Referral Agencies  auto: TLH_Referral_Agencies_auto",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b21f00a2f78243c9a5a84ade5ed18076",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b21f00a2f78243c9a5a84ade5ed18076",
+    "layerName": "TLH_Referral_Agencies_auto",
+    "license": "see upstream item/service terms",
+    "modified": 1716326825000,
+    "numViews": 263344,
+    "owner": "lahub_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/arcgis/rest/services/TLH_Referral_Agencies_auto/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

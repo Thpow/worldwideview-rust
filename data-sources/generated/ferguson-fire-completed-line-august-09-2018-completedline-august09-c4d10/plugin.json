@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/wEula7SYiezXcdRv/arcgis/rest/services/CompletedLine_August09/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CompletedLine_August09' from 'Ferguson Fire Completed Line August 09 2018'. Ferguson Fire Completed Line August 09 2018",
+  "format": "declarative",
+  "id": "arcgis.c4d109a8b4e4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Ferguson Fire Completed Line August 09 2018: CompletedLine_August09",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c4d109a8b4e441088ca73ba8fab840ac",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c4d109a8b4e441088ca73ba8fab840ac",
+    "layerName": "CompletedLine_August09",
+    "license": "see upstream item/service terms",
+    "modified": 1743027964000,
+    "numViews": 228261,
+    "owner": "bogren_MariposaCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/wEula7SYiezXcdRv/arcgis/rest/services/CompletedLine_August09/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

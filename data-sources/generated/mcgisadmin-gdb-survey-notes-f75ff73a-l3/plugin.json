@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/CT2Zj7xubqvzu3yJ/arcgis/rest/services/MCGISAdmin_gdb/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Survey_Notes' from 'MCGISAdmin_gdb'. This Feature Service is the master source of property data, work flow is to reference this Feature Service via Pro to keep data updated as a single source to facilitate the development of the online mapping, Feature Service contains many relationship classes and R.P 5/10/23, file uploaded name MCGISAdmin.gdb",
+  "format": "declarative",
+  "id": "arcgis.f75ff73a3de7.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "MCGISAdmin_gdb: Survey_Notes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f75ff73a3de74b49907cd33fbe74f1bb",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f75ff73a3de74b49907cd33fbe74f1bb",
+    "layerName": "Survey_Notes",
+    "license": "see upstream item/service terms",
+    "modified": 1795081160000,
+    "numViews": 344763,
+    "owner": "Prentice",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/CT2Zj7xubqvzu3yJ/arcgis/rest/services/MCGISAdmin_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/92eAwgwxT695e6Ed/arcgis/rest/services/SkyBest_Fiber_2_4/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Skybest FTTP' from 'SkyBest_Fiber_2_4'.",
+  "format": "declarative",
+  "id": "arcgis.7f3034a0e420.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "SkyBest_Fiber_2_4: Skybest FTTP",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7f3034a0e420485e983f5fc7fb850aa4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7f3034a0e420485e983f5fc7fb850aa4",
+    "layerName": "Skybest FTTP",
+    "license": "see upstream item/service terms",
+    "modified": 1622128768000,
+    "numViews": 232016,
+    "owner": "KalaJ1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/92eAwgwxT695e6Ed/arcgis/rest/services/SkyBest_Fiber_2_4/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/mpVYz37anSdrK4d8/arcgis/rest/services/AZLicensedFacilities/FeatureServer/8/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hospitals' from 'State Licensed Medical & Child Care Providers, & Healthcare Facilities in Arizona'. This map service consists of medical and childcare providers, and healthcare facilities licensed by the Arizona Department of Health Services. Data is for general reference purposes only. Last updated on February 2025. ",
+  "format": "declarative",
+  "id": "arcgis.5e764d6e640b.l8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "State Licensed Medical & Child Care Providers, & Healthcare Facilities in Arizona: Hospitals",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5e764d6e640b4226ae7c0bba27f7b9f0",
+    "arcgisLayerId": 8,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5e764d6e640b4226ae7c0bba27f7b9f0",
+    "layerName": "Hospitals",
+    "license": "see upstream item/service terms",
+    "modified": 1795627639000,
+    "numViews": 510888,
+    "owner": "AZ_DeptHealthServices_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/mpVYz37anSdrK4d8/arcgis/rest/services/AZLicensedFacilities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

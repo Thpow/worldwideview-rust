@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/rGKxabTU9mcXMw7k/arcgis/rest/services/Damage_Locations_(Open_Data)/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Downburst Worst Damage Point' from 'Damage Tracks (Open Data)'. This feature layer contains centrelines, including start and end points, and worst points of damage for tornado events, and extents of damage and worst points of damage for downburst events.",
+  "format": "declarative",
+  "id": "arcgis.3c401a84ff86.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Damage Tracks (Open Data): Downburst Worst Damage Point",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3c401a84ff864d42adcb1ec6fcc79698",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3c401a84ff864d42adcb1ec6fcc79698",
+    "layerName": "Downburst Worst Damage Point",
+    "license": "see upstream item/service terms",
+    "modified": 1737475180000,
+    "numViews": 355582,
+    "owner": "ajaffe22_eng",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/rGKxabTU9mcXMw7k/arcgis/rest/services/Damage_Locations_(Open_Data)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

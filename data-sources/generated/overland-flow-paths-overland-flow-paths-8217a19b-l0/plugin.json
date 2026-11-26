@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/n4yPwebTjJCmXB6W/arcgis/rest/services/Overland_Flow_Paths/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Overland Flow Paths' from 'Overland Flow Paths'. This dataset is derived from the Overland Flow Paths and has been dissolved to create a simplified featureclass to be used for the Auckland Councils Geomaps Data Extract output. Overland flow paths predict the natural flow of water over the ground when the stormwater network is overloaded. The OverlandFlowPaths layer is based on Auckland Council\u2019s ",
+  "format": "declarative",
+  "id": "arcgis.8217a19b1079.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Overland Flow Paths: Overland Flow Paths",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8217a19b1079402bbd026f5a869e8eed",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8217a19b1079402bbd026f5a869e8eed",
+    "layerName": "Overland Flow Paths",
+    "license": "see upstream item/service terms",
+    "modified": 1778479407000,
+    "numViews": 237830,
+    "owner": "OpenDataUser",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/n4yPwebTjJCmXB6W/arcgis/rest/services/Overland_Flow_Paths/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

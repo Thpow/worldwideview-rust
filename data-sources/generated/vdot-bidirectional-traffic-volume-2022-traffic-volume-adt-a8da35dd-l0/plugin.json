@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/p5v98VHDX9Atv3l7/arcgis/rest/services/VDOTTrafficVolume/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Traffic Volume ADT' from 'VDOT Bidirectional Traffic Volume 2022'. This service displays Average Daily Traffic Volume on Virginia roads. This feature service will be updated annually to display the latest official available data. Please note that traffic volume data here are bidirectional volume. The latest directional and bidirectional traffic volume data are also available in TMPD\u2019s Pathways for Planning (P4P), ",
+  "format": "declarative",
+  "id": "arcgis.a8da35dd9ce5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "VDOT Bidirectional Traffic Volume 2022: Traffic Volume ADT",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a8da35dd9ce54993b25f64487c3717ec",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a8da35dd9ce54993b25f64487c3717ec",
+    "layerName": "Traffic Volume ADT",
+    "license": "see upstream item/service terms",
+    "modified": 1794346134000,
+    "numViews": 338469,
+    "owner": "vdot",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/p5v98VHDX9Atv3l7/arcgis/rest/services/VDOTTrafficVolume/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

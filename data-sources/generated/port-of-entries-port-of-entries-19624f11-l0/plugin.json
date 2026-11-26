@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/XAiBIVuto7zeZj1B/arcgis/rest/services/Port_of_Entries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Port_of_Entries' from 'Port_of_Entries'. Feature class of all ports of entry in Arizona. Shows operational status.",
+  "format": "declarative",
+  "id": "arcgis.19624f11e0dc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Port_of_Entries: Port_of_Entries",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "19624f11e0dc49ba9cd6bab276c174f9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=19624f11e0dc49ba9cd6bab276c174f9",
+    "layerName": "Port_of_Entries",
+    "license": "see upstream item/service terms",
+    "modified": 1711638804000,
+    "numViews": 286198,
+    "owner": "SThompson@azdot.gov_adot",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/XAiBIVuto7zeZj1B/arcgis/rest/services/Port_of_Entries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/n1QQsnAVBkeegRxs/arcgis/rest/services/Road_Base/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LapeerCRC-Roads' from 'Road_Base'. Act 51 Lengths of Roadway",
+  "format": "declarative",
+  "id": "arcgis.a10b201bd035.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Road_Base: LapeerCRC-Roads",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a10b201bd0354a18a0af9cc2b4206b2c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a10b201bd0354a18a0af9cc2b4206b2c",
+    "layerName": "LapeerCRC-Roads",
+    "license": "see upstream item/service terms",
+    "modified": 1793735685000,
+    "numViews": 233823,
+    "owner": "Lapeer_CRC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/n1QQsnAVBkeegRxs/arcgis/rest/services/Road_Base/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/BSAI_Groundfish/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AI_adult_Alaska_skate_efh_level1_distribution_fall' from 'BSAI_Groundfish'. Layers depicting BSAI Groundfish EFH",
+  "format": "declarative",
+  "id": "arcgis.f10a1ad97d7a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "BSAI_Groundfish: AI_adult_Alaska_skate_efh_level1_distribution_fall",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f10a1ad97d7a4f068a7324fa42e923a1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f10a1ad97d7a4f068a7324fa42e923a1",
+    "layerName": "AI_adult_Alaska_skate_efh_level1_distribution_fall",
+    "license": "see upstream item/service terms",
+    "modified": 1756917744000,
+    "numViews": 347832,
+    "owner": "noyuk.peacock_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/BSAI_Groundfish/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

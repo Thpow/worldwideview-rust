@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.co.isanti.mn.us/arcgis/rest/services/Zoning/NationalWetlandInventory_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NationalWetlandInventory' from 'NationalWetlandInventory_Public'. The present goal of the Service is to provide the citizens of the United States and its Trust Territories with current geospatially referenced information on the status, extent, characteristics and functions of wetlands, riparian, deepwater and related aquatic habitats in priority areas to promote the understanding and conservation of these resourc",
+  "format": "declarative",
+  "id": "arcgis.6482d8a79a06.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NationalWetlandInventory_Public: NationalWetlandInventory",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6482d8a79a06486c89bbb2ae73e97bd4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6482d8a79a06486c89bbb2ae73e97bd4",
+    "layerName": "NationalWetlandInventory",
+    "license": "see upstream item/service terms",
+    "modified": 1682438612000,
+    "numViews": 249719,
+    "owner": "IC.GIS.Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.co.isanti.mn.us/arcgis/rest/services/Zoning/NationalWetlandInventory_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/XBUaJ9z59sKeDhyY/arcgis/rest/services/Bridges_Structures/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bridges' from 'Dickinson County Bridges and Structures Inventory'. Inventory of bridges and addressed structures maintained by Dickinson County Road and Bridge Department including township assets within Kansas.",
+  "format": "declarative",
+  "id": "arcgis.8a5c0af8226c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Dickinson County Bridges and Structures Inventory: Bridges",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8a5c0af8226c44f9a1e721b0bfde38de",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8a5c0af8226c44f9a1e721b0bfde38de",
+    "layerName": "Bridges",
+    "license": "see upstream item/service terms",
+    "modified": 1773857834000,
+    "numViews": 347415,
+    "owner": "SekulichR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/XBUaJ9z59sKeDhyY/arcgis/rest/services/Bridges_Structures/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/YmmKxwNVvLQW5zcm/arcgis/rest/services/LA_Roads_(View)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LA_Road_Centreline' from 'Road Centreline (Public View)'. Authoritative source for official road name and civic address informaiton for the County of Lennox and Addington and its Member Municipalities. ROADS SHOWN RELATE TO ADDRESSING ONLY - NO DETERMINATION OF MUNICIPAL MAINTENANCE",
+  "format": "declarative",
+  "id": "arcgis.18ed5b365fcc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polyline"
+  ],
+  "name": "Road Centreline (Public View): LA_Road_Centreline",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "18ed5b365fcc4559ac134cf0e6231ce3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=18ed5b365fcc4559ac134cf0e6231ce3",
+    "layerName": "LA_Road_Centreline",
+    "license": "see upstream item/service terms",
+    "modified": 1729786646000,
+    "numViews": 456162,
+    "owner": "LA_County_RB",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/YmmKxwNVvLQW5zcm/arcgis/rest/services/LA_Roads_(View)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

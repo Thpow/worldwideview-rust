@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/b3fMqPOmotX6SV4k/arcgis/rest/services/University_of_Colorado_Boulder_Campus_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'UCB Points of Interest' from 'University of Colorado Boulder Campus Map'. The University of Colorado Boulder campus map is created, updated and published by the CU CAD/GIS Office. It consists of twenty feature classes that make up the campus basic geography and is published primarily for use by the campus community. ",
+  "format": "declarative",
+  "id": "arcgis.42f234d08d87.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "University of Colorado Boulder Campus Map: UCB Points of Interest",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "42f234d08d874cada6e93a419c78ab0a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=42f234d08d874cada6e93a419c78ab0a",
+    "layerName": "UCB Points of Interest",
+    "license": "see upstream item/service terms",
+    "modified": 1716915725000,
+    "numViews": 230332,
+    "owner": "fmcad_ucboulder",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/b3fMqPOmotX6SV4k/arcgis/rest/services/University_of_Colorado_Boulder_Campus_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

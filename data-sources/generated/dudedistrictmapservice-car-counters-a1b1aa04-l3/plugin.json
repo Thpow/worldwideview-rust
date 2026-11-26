@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/fui97fnwp2uOvw2J/arcgis/rest/services/DudeDistrictMap/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Car Counters' from 'DudeDistrictMapService'. Service used with Asset Essentials for displaying assets",
+  "format": "declarative",
+  "id": "arcgis.a1b1aa04d7f1.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "DudeDistrictMapService: Car Counters",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a1b1aa04d7f140988a3fe0faa7d57b88",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a1b1aa04d7f140988a3fe0faa7d57b88",
+    "layerName": "Car Counters",
+    "license": "see upstream item/service terms",
+    "modified": 1749054298000,
+    "numViews": 253126,
+    "owner": "dweeden",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/fui97fnwp2uOvw2J/arcgis/rest/services/DudeDistrictMap/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

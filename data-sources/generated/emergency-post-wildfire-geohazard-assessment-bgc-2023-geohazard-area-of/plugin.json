@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/wjH30HL7rqC55zVw/arcgis/rest/services/Emergency_Post_Wildfire_Geohazard_Assessment_BGC_2023/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Geohazard Area of Interest \u2013 Rockfall and Shallow Landslide' from 'Emergency Post Wildfire Geohazard Assessment BGC 2023'. BGC completed a preliminary emergency post-wildfire assessment of potential post-wildfire hazards in the area including debris flow, debris flood, rockfall, and shallow landslides.",
+  "format": "declarative",
+  "id": "arcgis.33e7042d41f6.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Emergency Post Wildfire Geohazard Assessment BGC 2023: Geohazard Area of Interest \u2013 Rockfall and Shallow Landslide",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "33e7042d41f64ea6b4aabd3546b8e7d5",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=33e7042d41f64ea6b4aabd3546b8e7d5",
+    "layerName": "Geohazard Area of Interest \u2013 Rockfall and Shallow Landslide",
+    "license": "see upstream item/service terms",
+    "modified": 1756919432000,
+    "numViews": 272412,
+    "owner": "ColumbiaShuswap_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/wjH30HL7rqC55zVw/arcgis/rest/services/Emergency_Post_Wildfire_Geohazard_Assessment_BGC_2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

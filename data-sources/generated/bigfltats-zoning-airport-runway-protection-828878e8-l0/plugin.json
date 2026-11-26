@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Zuw6weNBpZX2wFbS/arcgis/rest/services/Bigfltats_zoning/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Airport Runway Protection' from 'Bigfltats_zoning'. BigFlats Zoning Districts",
+  "format": "declarative",
+  "id": "arcgis.828878e8baa3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Bigfltats_zoning: Airport Runway Protection",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "828878e8baa34dd2b0be10e3e563d3d2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=828878e8baa34dd2b0be10e3e563d3d2",
+    "layerName": "Airport Runway Protection",
+    "license": "see upstream item/service terms",
+    "modified": 1582317413000,
+    "numViews": 261274,
+    "owner": "ccornell6",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Zuw6weNBpZX2wFbS/arcgis/rest/services/Bigfltats_zoning/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

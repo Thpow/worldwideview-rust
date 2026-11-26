@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/FoNeaE7T0zfL3Ub1/arcgis/rest/services/Zoning_And_Districts/FeatureServer/8/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Springfield Boundary Agreement' from 'Zoning And Districts'. City of Republic Zoning, Census Blocks, and Rentals",
+  "format": "declarative",
+  "id": "arcgis.c49ad6cfdf0a.l8",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Zoning And Districts: Springfield Boundary Agreement",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c49ad6cfdf0a44f3b5ae89c441f2d99a",
+    "arcgisLayerId": 8,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c49ad6cfdf0a44f3b5ae89c441f2d99a",
+    "layerName": "Springfield Boundary Agreement",
+    "license": "see upstream item/service terms",
+    "modified": 1753967908000,
+    "numViews": 294395,
+    "owner": "JCJones@RepublicGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/FoNeaE7T0zfL3Ub1/arcgis/rest/services/Zoning_And_Districts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

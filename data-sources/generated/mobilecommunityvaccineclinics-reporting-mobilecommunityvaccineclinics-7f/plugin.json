@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/MobileCommunityVaccineClinics_Reporting/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MobileCommunityVaccineClinics' from 'MobileCommunityVaccineClinics_Reporting'. CoVID-19 Mobile-Community Vaccine Clinics",
+  "format": "declarative",
+  "id": "arcgis.7f8e3d386075.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "MobileCommunityVaccineClinics_Reporting: MobileCommunityVaccineClinics",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7f8e3d3860754def8c8c5eaca0397dbf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7f8e3d3860754def8c8c5eaca0397dbf",
+    "layerName": "MobileCommunityVaccineClinics",
+    "license": "see upstream item/service terms",
+    "modified": 1629471796000,
+    "numViews": 303996,
+    "owner": "psgisdata_CoSAGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/MobileCommunityVaccineClinics_Reporting/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

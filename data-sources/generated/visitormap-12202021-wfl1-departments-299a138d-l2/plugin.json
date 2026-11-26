@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/KxvkyFpq8EYElDIk/arcgis/rest/services/VisitorMap_12202021_WFL1/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Departments' from 'VisitorMap_12202021_WFL1'. Visitor Web Map for the Indiana State Capitol Site",
+  "format": "declarative",
+  "id": "arcgis.299a138d7c94.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "VisitorMap_12202021_WFL1: Departments",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "299a138d7c94467aae0432158df9e834",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=299a138d7c94467aae0432158df9e834",
+    "layerName": "Departments",
+    "license": "see upstream item/service terms",
+    "modified": 1669174102000,
+    "numViews": 372053,
+    "owner": "prem_Ingov_indoor",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/KxvkyFpq8EYElDIk/arcgis/rest/services/VisitorMap_12202021_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

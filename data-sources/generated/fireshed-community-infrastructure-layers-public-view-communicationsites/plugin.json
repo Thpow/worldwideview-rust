@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/Fireshed_Community_Infrastructure_Layers_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CommunicationSites' from 'Fireshed Community Infrastructure Layers Public View'. Fireshed Community Infrastructure Data derived from HVRA_NWRA geodatabase - Highly Valued Resources and Asset (HVRA) National Wildfire Risk Assessment (NWRA)",
+  "format": "declarative",
+  "id": "arcgis.81b90ca87b54.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Fireshed Community Infrastructure Layers Public View: CommunicationSites",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "81b90ca87b544b4fa50b9651ef66758f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=81b90ca87b544b4fa50b9651ef66758f",
+    "layerName": "CommunicationSites",
+    "license": "see upstream item/service terms",
+    "modified": 1744229543000,
+    "numViews": 366797,
+    "owner": "USFSMapsandApps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/Fireshed_Community_Infrastructure_Layers_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

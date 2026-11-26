@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/FMMKUgitF67uKfgb/arcgis/rest/services/transportation_p/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TxDOT Traffic Counts' from 'transportation_p'. THIS WORK CONTAINS VALUABLE AND PROPRIETARY INFORMATION AND IS THE EXCLUSIVE PROPERTY OF THE CITY OF SAN ANGELO. DISCLOSURE WITHOUT THE WRITTEN AUTHORIZATION OF THE CITY OF SAN ANGELO IS PROHIBITED. THIS WORK BY CITY OF SAN ANGELO IS PROTECTED BY THE LAWS OF THE UNITED STATES AND OTHER COUNTRIES. NO PART OF THIS WORK MAY BE REPRODUCED OR TRANSMITTE",
+  "format": "declarative",
+  "id": "arcgis.0853c2822278.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "transportation_p: TxDOT Traffic Counts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0853c28222784140a3e43b4dbc59b39a",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0853c28222784140a3e43b4dbc59b39a",
+    "layerName": "TxDOT Traffic Counts",
+    "license": "see upstream item/service terms",
+    "modified": 1786653078000,
+    "numViews": 503755,
+    "owner": "COSAGISDivision",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/FMMKUgitF67uKfgb/arcgis/rest/services/transportation_p/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/T2graiaSQnlmwwmp/arcgis/rest/services/2022_Pipetek_2_view/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Man Hole' from '2022_Pipetek_2_view'. Layer for all Pipetek Sewer Locates for 2022",
+  "format": "declarative",
+  "id": "arcgis.b7ff16efa71f.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "2022_Pipetek_2_view: Man Hole",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b7ff16efa71f4318abd69cfc729ac4a1",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b7ff16efa71f4318abd69cfc729ac4a1",
+    "layerName": "Man Hole",
+    "license": "see upstream item/service terms",
+    "modified": 1692118078000,
+    "numViews": 309526,
+    "owner": "Chase.Hanson@cmsenergy.com_CMS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/T2graiaSQnlmwwmp/arcgis/rest/services/2022_Pipetek_2_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Z7YhSKLuj0a3XHN6/arcgis/rest/services/service_8b799b38e8a942fca9647e462af3e3d5/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'septictank' from 'Field Collection Visits for Wells and Septic Systems'. A hosted collection of parcel, well, and septic system records used for field visits, inspections, permitting, and work order tracking.",
+  "format": "declarative",
+  "id": "arcgis.0114dfc73d7f.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Field Collection Visits for Wells and Septic Systems: septictank",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0114dfc73d7f43b8b6a7b2e140795dc9",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0114dfc73d7f43b8b6a7b2e140795dc9",
+    "layerName": "septictank",
+    "license": "see upstream item/service terms",
+    "modified": 1789139353000,
+    "numViews": 383448,
+    "owner": "kbullock1213",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Z7YhSKLuj0a3XHN6/arcgis/rest/services/service_8b799b38e8a942fca9647e462af3e3d5/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/2HXAtOKdBRSMj8is/arcgis/rest/services/Mooring_Fields_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Mooring' from 'Mooring Fields_WFL1'. This is a general location map of the City's Mooring Fields as well as Moorings, Markers, and Buoys with in.",
+  "format": "declarative",
+  "id": "arcgis.42f3168c4ab4.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Mooring Fields_WFL1: Mooring",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "42f3168c4ab44401b65dbe0e0dfe85a0",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=42f3168c4ab44401b65dbe0e0dfe85a0",
+    "layerName": "Mooring",
+    "license": "see upstream item/service terms",
+    "modified": 1589207785000,
+    "numViews": 259903,
+    "owner": "CityofStAugustine",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/2HXAtOKdBRSMj8is/arcgis/rest/services/Mooring_Fields_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

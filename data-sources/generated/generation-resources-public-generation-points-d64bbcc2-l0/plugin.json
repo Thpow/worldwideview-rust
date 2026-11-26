@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/THPojmskbjppDwMt/arcgis/rest/services/Generation_Resources_(March_2021)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Generation Points' from 'Generation Resources - Public'. PROD - This feature layer consists of all PNM Generation Resources. Updates provided by Generation Department via a separate layer and editor tool. ",
+  "format": "declarative",
+  "id": "arcgis.d64bbcc2cb19.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Generation Resources - Public: Generation Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d64bbcc2cb194fcc8230615ffe86e295",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d64bbcc2cb194fcc8230615ffe86e295",
+    "layerName": "Generation Points",
+    "license": "see upstream item/service terms",
+    "modified": 1755791619000,
+    "numViews": 407210,
+    "owner": "KRUPP@pnmresources.com_PNM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/THPojmskbjppDwMt/arcgis/rest/services/Generation_Resources_(March_2021)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

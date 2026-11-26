@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/z3I4HxFCWafiHSiG/arcgis/rest/services/RAILROADS/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HC_RAILROADS_201207' from 'RAILROADS'. Layer containing railroad system in Hidalgo County",
+  "format": "declarative",
+  "id": "arcgis.bf573b67b51f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "RAILROADS: HC_RAILROADS_201207",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bf573b67b51f4dc0acfe7a1683e65776",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bf573b67b51f4dc0acfe7a1683e65776",
+    "layerName": "HC_RAILROADS_201207",
+    "license": "see upstream item/service terms",
+    "modified": 1607364009000,
+    "numViews": 297838,
+    "owner": "CityofEdinburg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/z3I4HxFCWafiHSiG/arcgis/rest/services/RAILROADS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

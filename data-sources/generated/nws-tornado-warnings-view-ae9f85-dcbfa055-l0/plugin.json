@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/0HvWfm6i99NZFHqu/arcgis/rest/services/NWS_Tornado_Warnings_View1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ae9f85' from 'NWS Tornado Warnings (View)'. This feature service contains an archive of National Weather Service (NWS) issued tornado warning polygons. This layer is used by Team Rubicon to help identify communities that may require assistance in recovering from tornado related disasters.",
+  "format": "declarative",
+  "id": "arcgis.dcbfa055cf7c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "NWS Tornado Warnings (View): ae9f85",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dcbfa055cf7c4658958be9f18cdfd707",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dcbfa055cf7c4658958be9f18cdfd707",
+    "layerName": "ae9f85",
+    "license": "see upstream item/service terms",
+    "modified": 1743194995000,
+    "numViews": 237633,
+    "owner": "Ed.Amrhein_TeamRubiconUsa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/0HvWfm6i99NZFHqu/arcgis/rest/services/NWS_Tornado_Warnings_View1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

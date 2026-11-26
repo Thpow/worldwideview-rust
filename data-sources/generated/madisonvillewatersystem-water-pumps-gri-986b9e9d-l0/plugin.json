@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/lAqJpKyNFqVS8Cwg/arcgis/rest/services/MadisonvilleWaterSystem/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Pumps_GRI' from 'MadisonvilleWaterSystem'. Madisonville, KY Water Utility",
+  "format": "declarative",
+  "id": "arcgis.986b9e9d42b3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "MadisonvilleWaterSystem: Water Pumps_GRI",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "986b9e9d42b34f499a3323f50701455d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=986b9e9d42b34f499a3323f50701455d",
+    "layerName": "Water Pumps_GRI",
+    "license": "see upstream item/service terms",
+    "modified": 1660744939000,
+    "numViews": 236296,
+    "owner": "jakharri",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/lAqJpKyNFqVS8Cwg/arcgis/rest/services/MadisonvilleWaterSystem/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/b6kciy3dYoQmo0t3/arcgis/rest/services/2020_Town_Projects_Online_Data/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Transportation / Pedestrian' from '2020_Town_Projects_Online_Data'. Transportation Bond Projects, U & I Dept",
+  "format": "declarative",
+  "id": "arcgis.6054d11959d0.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "2020_Town_Projects_Online_Data: Transportation / Pedestrian",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6054d11959d044f4b7a86cd7456cc7bd",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6054d11959d044f4b7a86cd7456cc7bd",
+    "layerName": "Transportation / Pedestrian",
+    "license": "see upstream item/service terms",
+    "modified": 1691077722000,
+    "numViews": 405912,
+    "owner": "alec.weide_tohs",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/b6kciy3dYoQmo0t3/arcgis/rest/services/2020_Town_Projects_Online_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

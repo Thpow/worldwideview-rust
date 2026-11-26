@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/q46HhR81JRr5Sz5m/arcgis/rest/services/French_Fire_Evacuation_Zone_Map_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'KERN_EVACUATIONS' from 'Kern Evacuation Zones Old'. Map Showing the Evacuation Zones for the French Fire",
+  "format": "declarative",
+  "id": "arcgis.3e155cb901c7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Kern Evacuation Zones Old: KERN_EVACUATIONS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3e155cb901c74878a8578999df2b2560",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3e155cb901c74878a8578999df2b2560",
+    "layerName": "KERN_EVACUATIONS",
+    "license": "see upstream item/service terms",
+    "modified": 1679696539000,
+    "numViews": 355690,
+    "owner": "KERNFIRE",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/q46HhR81JRr5Sz5m/arcgis/rest/services/French_Fire_Evacuation_Zone_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

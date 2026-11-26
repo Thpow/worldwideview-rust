@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/1PhDbUrDTOM4lipn/arcgis/rest/services/Planning_CriticalAreas/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bull Trout' from 'Critical Areas'. Critical Areas",
+  "format": "declarative",
+  "id": "arcgis.61427cf57f16.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Critical Areas: Bull Trout",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "61427cf57f164711b3169d3c9e2b0776",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=61427cf57f164711b3169d3c9e2b0776",
+    "layerName": "Bull Trout",
+    "license": "see upstream item/service terms",
+    "modified": 1787346735000,
+    "numViews": 249783,
+    "owner": "CP-MMaret",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/1PhDbUrDTOM4lipn/arcgis/rest/services/Planning_CriticalAreas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

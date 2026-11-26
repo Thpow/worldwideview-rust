@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/baoUryRiOxhCY0yb/arcgis/rest/services/Zoning_MapService/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Zoning' from 'Zoning_MapService'. Zoning Information - City of Lawton Planning Division. Updated 07/22/2024.",
+  "format": "declarative",
+  "id": "arcgis.765fbce7da11.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Zoning_MapService: Zoning",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "765fbce7da1140edb8c236066253d73f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=765fbce7da1140edb8c236066253d73f",
+    "layerName": "Zoning",
+    "license": "see upstream item/service terms",
+    "modified": 1721686479000,
+    "numViews": 510531,
+    "owner": "jfranco33",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/baoUryRiOxhCY0yb/arcgis/rest/services/Zoning_MapService/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/6E99CuinVlFZ3R03/arcgis/rest/services/RoadClosures_EM_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Blocks' from 'EM Road Closures (View)'. Stevens County Emergency Management Road Closure Data For public use.",
+  "format": "declarative",
+  "id": "arcgis.b67755ef7849.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "EM Road Closures (View): Blocks",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b67755ef78494564bb56565c1f606be3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b67755ef78494564bb56565c1f606be3",
+    "layerName": "Blocks",
+    "license": "see upstream item/service terms",
+    "modified": 1793647095000,
+    "numViews": 366773,
+    "owner": "asellars@stevenscountywa.gov_stevenscounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/6E99CuinVlFZ3R03/arcgis/rest/services/RoadClosures_EM_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

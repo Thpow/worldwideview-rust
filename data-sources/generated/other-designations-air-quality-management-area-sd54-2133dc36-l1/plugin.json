@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/LBG1Lnci7jBl9O0t/arcgis/rest/services/Air_Coastal_Designations_Layers/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Air Quality Management Area SD54' from 'Other Designations'. Air and coastal designations",
+  "format": "declarative",
+  "id": "arcgis.2133dc360279.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Other Designations: Air Quality Management Area SD54",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2133dc360279494a97890c8f74383512",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2133dc360279494a97890c8f74383512",
+    "layerName": "Air Quality Management Area SD54",
+    "license": "see upstream item/service terms",
+    "modified": 1661851938000,
+    "numViews": 273857,
+    "owner": "evidence_SDNPA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/LBG1Lnci7jBl9O0t/arcgis/rest/services/Air_Coastal_Designations_Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

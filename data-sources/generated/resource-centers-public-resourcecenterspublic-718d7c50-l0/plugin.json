@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/T8eS7sop5hLmgRRH/arcgis/rest/services/ResourceCentersPublic/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ResourceCentersPublic' from 'Resource Centers (Public)'. This feature service is for the Resource Centers in Marin County which includes TEPs / temporary evacuation points, charging centers, warming / cooling / clean air centers, etc. The data is fed realtime from the Marin OEM WebEOC Resource Center board. The layer is filtered to show only activated resource centers (even if they're not open at the tim",
+  "format": "declarative",
+  "id": "arcgis.718d7c502004.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Resource Centers (Public): ResourceCentersPublic",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "718d7c5020044ba3bba36e4a651f0a5a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=718d7c5020044ba3bba36e4a651f0a5a",
+    "layerName": "ResourceCentersPublic",
+    "license": "see upstream item/service terms",
+    "modified": 1690333726000,
+    "numViews": 347635,
+    "owner": "OEM_MarinCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/T8eS7sop5hLmgRRH/arcgis/rest/services/ResourceCentersPublic/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

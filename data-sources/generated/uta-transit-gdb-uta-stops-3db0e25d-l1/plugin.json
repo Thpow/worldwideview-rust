@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/MzDTvcMx2K6Svy8O/arcgis/rest/services/UTA_Transit_gdb/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'UTA_Stops' from 'UTA_Transit_gdb'.",
+  "format": "declarative",
+  "id": "arcgis.3db0e25d0ed4.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "UTA_Transit_gdb: UTA_Stops",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3db0e25d0ed44d5bb04b2a43058f5bf5",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3db0e25d0ed44d5bb04b2a43058f5bf5",
+    "layerName": "UTA_Stops",
+    "license": "see upstream item/service terms",
+    "modified": 1733200833000,
+    "numViews": 223481,
+    "owner": "micarraher",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/MzDTvcMx2K6Svy8O/arcgis/rest/services/UTA_Transit_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

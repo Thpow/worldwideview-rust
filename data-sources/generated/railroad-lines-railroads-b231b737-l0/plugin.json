@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/S8zMJrpz61FbvL5t/arcgis/rest/services/Railroads/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Railroads' from 'Railroad Lines'. A line layer showing active and inactive railroad lines in King George County.",
+  "format": "declarative",
+  "id": "arcgis.b231b7370bbc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Railroad Lines: Railroads",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b231b7370bbc4b0e9a7687a7b338d92e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b231b7370bbc4b0e9a7687a7b338d92e",
+    "layerName": "Railroads",
+    "license": "see upstream item/service terms",
+    "modified": 1780666934000,
+    "numViews": 304741,
+    "owner": "KingGeorge",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/S8zMJrpz61FbvL5t/arcgis/rest/services/Railroads/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

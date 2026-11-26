@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/bqNk8Qgxn824YvRI/arcgis/rest/services/National_Event_Polygon/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'National_Event_Polygon' from 'National_Event_Polygon'. National Event Polygon for all Disaster events.",
+  "format": "declarative",
+  "id": "arcgis.db422254ca82.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "National_Event_Polygon: National_Event_Polygon",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "db422254ca82447ea47c99250e763ac8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=db422254ca82447ea47c99250e763ac8",
+    "layerName": "National_Event_Polygon",
+    "license": "see upstream item/service terms",
+    "modified": 1792620425000,
+    "numViews": 390506,
+    "owner": "servau",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/bqNk8Qgxn824YvRI/arcgis/rest/services/National_Event_Polygon/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

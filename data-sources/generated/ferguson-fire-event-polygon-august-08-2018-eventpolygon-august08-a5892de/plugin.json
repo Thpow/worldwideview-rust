@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/wEula7SYiezXcdRv/arcgis/rest/services/EventPolygon_August08/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EventPolygon_August08' from 'Ferguson Fire Event Polygon August 08 2018'. Ferguson Fire Event Polygon August 08 2018",
+  "format": "declarative",
+  "id": "arcgis.a5892dedf35c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Ferguson Fire Event Polygon August 08 2018: EventPolygon_August08",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a5892dedf35c474abb695c88c8b3ec59",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a5892dedf35c474abb695c88c8b3ec59",
+    "layerName": "EventPolygon_August08",
+    "license": "see upstream item/service terms",
+    "modified": 1743027955000,
+    "numViews": 232553,
+    "owner": "bogren_MariposaCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/wEula7SYiezXcdRv/arcgis/rest/services/EventPolygon_August08/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,19 @@
+# UWPublicAccessWaterInfrastructureLayers: Water WTP and Reservoirs
+
+WorldWideView Rust data-source package for `arcgis.f3e5e035af28.l1`.
+
+ArcGIS FeatureServer layer 'Water WTP and Reservoirs' from 'UWPublicAccessWaterInfrastructureLayers'.
+
+- ArcGIS item: https://www.arcgis.com/home/item.html?id=f3e5e035af284265a97ada3af99f4e35
+- Service: https://services2.arcgis.com/tQg86iShPXJPWQWw/arcgis/rest/services/UWPublicAccessWaterInfrastructureLayers/FeatureServer
+- Layer: `Water WTP and Reservoirs` (`esriGeometryPoint`)
+- Owner: `UW-GIS`
+- Runtime contract: `plugin.json`
+- Format adapter: `arcgis-json`
+- License/terms: see the upstream ArcGIS item and service metadata
+
+This generated directory is repo-ready. It can be split or copied into its own
+private git repository and cloned under `data-sources/`; WorldWideView Rust
+loads any directory containing `plugin.json` through `WWV_DATA_SOURCE_DIRS`.
+Re-run `tools/harvest_arcgis_sources.py` in the monorepo to refresh generated
+metadata and query settings when upstream services change.

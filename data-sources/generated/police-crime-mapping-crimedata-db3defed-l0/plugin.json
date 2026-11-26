@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/yCArG7wGXGyWLqav/arcgis/rest/services/Police_Crime_Mapping/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CrimeData' from 'Police_Crime_Mapping'. The source of the Crime data is derived from the Long Beach Police department - Records Management System (RMS) during the past six months and is updated on a weekly basis. Crime records are categorized by the UCR code or 'Crime Type' that can be filtered by Reported Date, Day of Week, Hour of Day, or Crime Type category. For more information, plea",
+  "format": "declarative",
+  "id": "arcgis.db3defed7a89.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Police_Crime_Mapping: CrimeData",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "db3defed7a894a6088b98ec16b4b5dfa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=db3defed7a894a6088b98ec16b4b5dfa",
+    "layerName": "CrimeData",
+    "license": "see upstream item/service terms",
+    "modified": 1781102845000,
+    "numViews": 403401,
+    "owner": "arcgis_clb",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/yCArG7wGXGyWLqav/arcgis/rest/services/Police_Crime_Mapping/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

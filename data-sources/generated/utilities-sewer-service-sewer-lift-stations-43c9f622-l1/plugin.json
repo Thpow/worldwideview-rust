@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/z3I4HxFCWafiHSiG/arcgis/rest/services/Utilities_Sewer_Service/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sewer Lift Stations' from 'Utilities_Sewer_Service'. City of Edinburg Sewer",
+  "format": "declarative",
+  "id": "arcgis.43c9f622be76.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Utilities_Sewer_Service: Sewer Lift Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "43c9f622be7647c99c4f8ddad78f415e",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=43c9f622be7647c99c4f8ddad78f415e",
+    "layerName": "Sewer Lift Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1530797402000,
+    "numViews": 362373,
+    "owner": "CityofEdinburg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/z3I4HxFCWafiHSiG/arcgis/rest/services/Utilities_Sewer_Service/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

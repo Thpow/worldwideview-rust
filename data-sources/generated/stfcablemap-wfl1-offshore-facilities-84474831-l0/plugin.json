@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/eQokUDmReWyB8og0/arcgis/rest/services/STFCableMap_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Offshore Facilities' from 'STFCableMap_WFL1'. STF Cable Map",
+  "format": "declarative",
+  "id": "arcgis.844748314a59.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "STFCableMap_WFL1: Offshore Facilities",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "844748314a59460ebf369cd29e057125",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=844748314a59460ebf369cd29e057125",
+    "layerName": "Offshore Facilities",
+    "license": "see upstream item/service terms",
+    "modified": 1631118175000,
+    "numViews": 424760,
+    "owner": "SubTelForum",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/eQokUDmReWyB8og0/arcgis/rest/services/STFCableMap_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

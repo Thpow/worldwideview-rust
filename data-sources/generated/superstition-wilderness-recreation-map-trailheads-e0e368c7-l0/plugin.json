@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Superstition_Wilderness_Recreation_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Trailheads' from 'Superstition_Wilderness_Recreation_Map'. This web layer displays various recreation opportuniteis and activites in and around the Superstition Wilderness area. This information in intended to be used for reference and informational purposes only, not for navigation.",
+  "format": "declarative",
+  "id": "arcgis.e0e368c7703e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Superstition_Wilderness_Recreation_Map: Trailheads",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e0e368c7703e418abade46cf09425b25",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e0e368c7703e418abade46cf09425b25",
+    "layerName": "Trailheads",
+    "license": "see upstream item/service terms",
+    "modified": 1532210886000,
+    "numViews": 324224,
+    "owner": "bmforman_asu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Superstition_Wilderness_Recreation_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

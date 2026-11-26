@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/abFPHwx7aKqKURgi/arcgis/rest/services/BHB_GIS_Inventory_Public_gdb/FeatureServer/26/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Beaverhill_Lake_Pointer' from 'BHB_GIS_Inventory_Public_gdb'.",
+  "format": "declarative",
+  "id": "arcgis.8922919d902f.l26",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "BHB_GIS_Inventory_Public_gdb: Beaverhill_Lake_Pointer",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8922919d902f49689cb37d324ef4f1a7",
+    "arcgisLayerId": 26,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8922919d902f49689cb37d324ef4f1a7",
+    "layerName": "Beaverhill_Lake_Pointer",
+    "license": "see upstream item/service terms",
+    "modified": 1683499970000,
+    "numViews": 411522,
+    "owner": "BeaverHillsBiosphere_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/abFPHwx7aKqKURgi/arcgis/rest/services/BHB_GIS_Inventory_Public_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

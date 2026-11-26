@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/p5v98VHDX9Atv3l7/arcgis/rest/services/VDOT_RAIL_GIS/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GIS_DATA.SDE_VDOT_RAIL_GIS' from 'VDOT Railroad Crossings'. This linear referenced data layer provides point geometry that is used for inventory and analysis of all public at-grade railroad tracks that cross Virginia Department of Transportation maintained roadways.",
+  "format": "declarative",
+  "id": "arcgis.93dfe47bd2a3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "VDOT Railroad Crossings: GIS_DATA.SDE_VDOT_RAIL_GIS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "93dfe47bd2a34a319a01864b3f3878a7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=93dfe47bd2a34a319a01864b3f3878a7",
+    "layerName": "GIS_DATA.SDE_VDOT_RAIL_GIS",
+    "license": "see upstream item/service terms",
+    "modified": 1794346198000,
+    "numViews": 372334,
+    "owner": "vdot",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/p5v98VHDX9Atv3l7/arcgis/rest/services/VDOT_RAIL_GIS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

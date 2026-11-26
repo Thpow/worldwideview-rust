@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/NoticesAndEvacuations_publicAllzones/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Notices And Evacuations' from 'Coconino County Notices and Evacuations_public'. Public view of all preplanned evac zones in Coconino County",
+  "format": "declarative",
+  "id": "arcgis.d6039172d366.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Coconino County Notices and Evacuations_public: Notices And Evacuations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d6039172d3664b2e9d969cbbf3bba5bb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d6039172d3664b2e9d969cbbf3bba5bb",
+    "layerName": "Notices And Evacuations",
+    "license": "see upstream item/service terms",
+    "modified": 1747428357000,
+    "numViews": 494332,
+    "owner": "CoconinoCountyGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/NoticesAndEvacuations_publicAllzones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/X7s3vonljYk6kgvJ/arcgis/rest/services/TxDOT_Bridges/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TxDOT_Bridges' from 'TxDOT Bridges'.",
+  "format": "declarative",
+  "id": "arcgis.5a2085b9401c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "TxDOT Bridges: TxDOT_Bridges",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5a2085b9401c4916bf5300a299a655c0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5a2085b9401c4916bf5300a299a655c0",
+    "layerName": "TxDOT_Bridges",
+    "license": "see upstream item/service terms",
+    "modified": 1780354372000,
+    "numViews": 348128,
+    "owner": "mbernard_mapx",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/X7s3vonljYk6kgvJ/arcgis/rest/services/TxDOT_Bridges/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

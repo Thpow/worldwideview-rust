@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/rp0R3ANPwsAdELpS/arcgis/rest/services/Bus_Stops_LYNX/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LYNX_DBO_BusStops_Apr2026' from 'Bus Stops'. Local bus service stops with coordinates, street name, address, and amenities information.",
+  "format": "declarative",
+  "id": "arcgis.f5df19950c8d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Bus Stops: LYNX_DBO_BusStops_Apr2026",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f5df19950c8d406ea970087a670163e5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f5df19950c8d406ea970087a670163e5",
+    "layerName": "LYNX_DBO_BusStops_Apr2026",
+    "license": "see upstream item/service terms",
+    "modified": 1788549261000,
+    "numViews": 418983,
+    "owner": "LYNX_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/rp0R3ANPwsAdELpS/arcgis/rest/services/Bus_Stops_LYNX/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

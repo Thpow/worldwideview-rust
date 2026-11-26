@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/T8YQJgvRBuOztSrZ/arcgis/rest/services/Costliest_Hurricanes_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Matthew' from 'Costliest_Hurricanes_WFL1'. 5 Most costliest hurricanes to impact the US since 2008.",
+  "format": "declarative",
+  "id": "arcgis.7a2e139517f7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Costliest_Hurricanes_WFL1: Matthew",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7a2e139517f7400585df72ecffd473c3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7a2e139517f7400585df72ecffd473c3",
+    "layerName": "Matthew",
+    "license": "see upstream item/service terms",
+    "modified": 1713885134000,
+    "numViews": 424384,
+    "owner": "emily.marino_macmillan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/T8YQJgvRBuOztSrZ/arcgis/rest/services/Costliest_Hurricanes_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

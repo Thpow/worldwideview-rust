@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/Kr1baS89p5maegub/arcgis/rest/services/AGOL_CRZoningDistricts/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'UPD Subdistrict Boundary' from 'AGOL_CRZoningDistricts'. Zoning Districts of the Centre Region",
+  "format": "declarative",
+  "id": "arcgis.adf023aa72df.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "AGOL_CRZoningDistricts: UPD Subdistrict Boundary",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "adf023aa72df490293e76ac35a6acb80",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=adf023aa72df490293e76ac35a6acb80",
+    "layerName": "UPD Subdistrict Boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1666118311000,
+    "numViews": 245662,
+    "owner": "CRCOG_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/Kr1baS89p5maegub/arcgis/rest/services/AGOL_CRZoningDistricts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

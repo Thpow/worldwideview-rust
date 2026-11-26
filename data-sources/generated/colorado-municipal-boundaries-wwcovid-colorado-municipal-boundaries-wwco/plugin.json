@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/66aUo8zsujfVXRIT/arcgis/rest/services/colorado_municipal_boundaries_wwcovid/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'colorado_municipal_boundaries_wwcovid' from 'colorado_municipal_boundaries_wwcovid'. Colorado Municipal City Boundaries - Colorado COVID19 Wastewater Monitoring Data Trends",
+  "format": "declarative",
+  "id": "arcgis.31cb1b869ae6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "colorado_municipal_boundaries_wwcovid: colorado_municipal_boundaries_wwcovid",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "31cb1b869ae64f6a92b66307c965fe97",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=31cb1b869ae64f6a92b66307c965fe97",
+    "layerName": "colorado_municipal_boundaries_wwcovid",
+    "license": "see upstream item/service terms",
+    "modified": 1652455296000,
+    "numViews": 327076,
+    "owner": "CDPHE_wastewater_surv",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/66aUo8zsujfVXRIT/arcgis/rest/services/colorado_municipal_boundaries_wwcovid/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/6rJKAjBRDRSfjCzV/arcgis/rest/services/BNSF_Railway/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BNSF_Railway' from 'BNSF Railway'. BNSF Railway network from the National Transportation Atlas Database",
+  "format": "declarative",
+  "id": "arcgis.79e94d20b99e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "BNSF Railway: BNSF_Railway",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "79e94d20b99e486b9f8c78336a21ba8b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=79e94d20b99e486b9f8c78336a21ba8b",
+    "layerName": "BNSF_Railway",
+    "license": "see upstream item/service terms",
+    "modified": 1716221524000,
+    "numViews": 395242,
+    "owner": "adam.assenza",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/6rJKAjBRDRSfjCzV/arcgis/rest/services/BNSF_Railway/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

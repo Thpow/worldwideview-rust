@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/4yjifSiIG17X0gW4/arcgis/rest/services/CountyHealthRankings_2018/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'County Health Rankings 2018' from 'County Health Rankings 2018'. This layer displays data from the County Health Rankings 2018 report. Includes measures of health factors (e.g., uninsured, child poverty, physical inactivity) & health outcomes (e.g., life expectancy, low birth weight) for counties in the United States. ",
+  "format": "declarative",
+  "id": "arcgis.c2d611adace9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "County Health Rankings 2018: County Health Rankings 2018",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c2d611adace94b488bfbf280dd591a7c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c2d611adace94b488bfbf280dd591a7c",
+    "layerName": "County Health Rankings 2018",
+    "license": "see upstream item/service terms",
+    "modified": 1794012075000,
+    "numViews": 253219,
+    "owner": "esri_policy_maps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/4yjifSiIG17X0gW4/arcgis/rest/services/CountyHealthRankings_2018/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

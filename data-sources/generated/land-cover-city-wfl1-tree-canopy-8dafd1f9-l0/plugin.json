@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/T3FSmui8zLfsD6P1/arcgis/rest/services/Land_Cover_City_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tree Canopy' from 'Land Cover City_WFL1'. This feature layer maps land cover types for Los Angeles County at the City level. Land cover types include Tree Canopy, Shrub, Grass, Bare Soil, Building, Road/Railway, Other Paved Surface, and Water.",
+  "format": "declarative",
+  "id": "arcgis.8dafd1f9ed1f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Land Cover City_WFL1: Tree Canopy",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8dafd1f9ed1f4c02916b41a043371711",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8dafd1f9ed1f4c02916b41a043371711",
+    "layerName": "Tree Canopy",
+    "license": "see upstream item/service terms",
+    "modified": 1593572853000,
+    "numViews": 274284,
+    "owner": "CURes@lmu.edu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/T3FSmui8zLfsD6P1/arcgis/rest/services/Land_Cover_City_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

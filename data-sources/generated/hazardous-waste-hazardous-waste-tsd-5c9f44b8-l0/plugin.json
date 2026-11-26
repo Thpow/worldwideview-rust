@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/SzoH1oFM2apCSkx3/arcgis/rest/services/Hazardous_Waste/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hazardous Waste TSD' from 'Hazardous Waste'. The intention with which the data set was developed is for general reference only. It is representative only presenting a single point in time for hazardous waste - trasnsport, storage, and disposal locations. It is not the final or authoritative legal documentation for hazardous waste - trasnsport, storage, and disposal locations in Arizona.",
+  "format": "declarative",
+  "id": "arcgis.5c9f44b88c0a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Hazardous Waste: Hazardous Waste TSD",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5c9f44b88c0a452b80bd49dfaf8e6251",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5c9f44b88c0a452b80bd49dfaf8e6251",
+    "layerName": "Hazardous Waste TSD",
+    "license": "see upstream item/service terms",
+    "modified": 1746293325000,
+    "numViews": 491745,
+    "owner": "adeq_gisnp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/SzoH1oFM2apCSkx3/arcgis/rest/services/Hazardous_Waste/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

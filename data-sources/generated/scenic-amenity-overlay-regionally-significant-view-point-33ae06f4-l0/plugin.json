@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/YQyt7djuXN7rQyg4/arcgis/rest/services/Scenic_Amenity_Overlay/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Regionally Significant View Point' from 'Scenic Amenity Overlay'. Proposed Sunshine Coast Planning Scheme - Public Consultation 2025",
+  "format": "declarative",
+  "id": "arcgis.33ae06f4c88e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Scenic Amenity Overlay: Regionally Significant View Point",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "33ae06f4c88e47ff9716d809ab5f39f7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=33ae06f4c88e47ff9716d809ab5f39f7",
+    "layerName": "Regionally Significant View Point",
+    "license": "see upstream item/service terms",
+    "modified": 1758687292000,
+    "numViews": 515362,
+    "owner": "PlanningScheme_scrcpublic",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/YQyt7djuXN7rQyg4/arcgis/rest/services/Scenic_Amenity_Overlay/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

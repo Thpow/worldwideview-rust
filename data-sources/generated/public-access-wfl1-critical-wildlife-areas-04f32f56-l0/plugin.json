@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/nRHtyn3uE1kyzoYc/arcgis/rest/services/Public_Access_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Critical Wildlife Areas' from 'Public Access_WFL1'. Public access locations near the Reserve",
+  "format": "declarative",
+  "id": "arcgis.04f32f56e45e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Public Access_WFL1: Critical Wildlife Areas",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a855f7",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "04f32f56e45e4af4aa3f727eb2fd854c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=04f32f56e45e4af4aa3f727eb2fd854c",
+    "layerName": "Critical Wildlife Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1705001170000,
+    "numViews": 355924,
+    "owner": "Jill.Schmid@FloridaDEP.gov_FDEP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/nRHtyn3uE1kyzoYc/arcgis/rest/services/Public_Access_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

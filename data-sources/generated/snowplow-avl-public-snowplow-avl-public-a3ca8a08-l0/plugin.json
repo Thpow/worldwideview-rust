@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/SnowPlow_AVL_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SnowPlow_AVL_Public' from 'SnowPlow_AVL_Public'. GPS tracking data of snow plows in Utah for monitoring and managing winter road maintenance operations.",
+  "format": "declarative",
+  "id": "arcgis.a3ca8a086bbb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "SnowPlow_AVL_Public: SnowPlow_AVL_Public",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a3ca8a086bbb4febb92f5b1508922eb5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a3ca8a086bbb4febb92f5b1508922eb5",
+    "layerName": "SnowPlow_AVL_Public",
+    "license": "see upstream item/service terms",
+    "modified": 1791995245000,
+    "numViews": 364051,
+    "owner": "bteran@utah.gov_uplan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/SnowPlow_AVL_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

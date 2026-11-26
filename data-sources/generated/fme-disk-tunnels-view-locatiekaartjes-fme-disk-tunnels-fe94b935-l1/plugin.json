@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/4D1GBrbE6xp1T4YG/arcgis/rest/services/FME_DISK_tunnels_view_locatiekaartjes/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FME_DISK_tunnels' from 'FME_DISK_tunnels_view_locatiekaartjes'. Selectie van tunnels voor de communicatiekaartjes op rijkswaterstaat.nl, incl. benodigde extra informatie voor pop-ups",
+  "format": "declarative",
+  "id": "arcgis.fe94b935752b.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "FME_DISK_tunnels_view_locatiekaartjes: FME_DISK_tunnels",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fe94b935752b4be7bf944d5d9068bc57",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fe94b935752b4be7bf944d5d9068bc57",
+    "layerName": "FME_DISK_tunnels",
+    "license": "see upstream item/service terms",
+    "modified": 1736097238000,
+    "numViews": 249075,
+    "owner": "CIV-IGA-GCC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/4D1GBrbE6xp1T4YG/arcgis/rest/services/FME_DISK_tunnels_view_locatiekaartjes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

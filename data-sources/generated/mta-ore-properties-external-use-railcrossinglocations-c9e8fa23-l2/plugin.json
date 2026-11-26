@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/MTA_ORE_Properties_-_External_Use/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RailCrossingLocations' from 'MTA_ORE_Properties_-_External_Use'. Map and layers displaying new (draft) MTA ORE layers - includes easements, drainage, rights-of-way, franchise, grade crossings, and MTA-owned areas. Updated 11/4/22 to include modification to the Hagerstown P&R parcel/lease",
+  "format": "declarative",
+  "id": "arcgis.c9e8fa234c54.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "MTA_ORE_Properties_-_External_Use: RailCrossingLocations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c9e8fa234c544547a3f5f41f13102468",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c9e8fa234c544547a3f5f41f13102468",
+    "layerName": "RailCrossingLocations",
+    "license": "see upstream item/service terms",
+    "modified": 1673618556000,
+    "numViews": 337312,
+    "owner": "joseph.gann",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/MTA_ORE_Properties_-_External_Use/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

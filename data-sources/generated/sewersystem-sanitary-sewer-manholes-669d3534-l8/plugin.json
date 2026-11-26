@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geocortex.rwsg.org/arcgis/rest/services/ElementsXS/SewerStormwater/FeatureServer/8/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sanitary Sewer Manholes' from 'SewerSystem'.",
+  "format": "declarative",
+  "id": "arcgis.669d35341a08.l8",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "SewerSystem: Sanitary Sewer Manholes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "669d35341a084956b23c5cdb7012f8fb",
+    "arcgisLayerId": 8,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=669d35341a084956b23c5cdb7012f8fb",
+    "layerName": "Sanitary Sewer Manholes",
+    "license": "see upstream item/service terms",
+    "modified": 1673887083000,
+    "numViews": 333281,
+    "owner": "RWSG116",
+    "packageVersion": 1,
+    "serviceUrl": "https://geocortex.rwsg.org/arcgis/rest/services/ElementsXS/SewerStormwater/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

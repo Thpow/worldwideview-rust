@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/Sidewalks_Snow_Removal_ReadOnly/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sidewalks_Snow_Removal' from 'Sidewalks_Snow_Removal_ReadOnly'. Sidewalks_Snow_Removal_ReadOnly",
+  "format": "declarative",
+  "id": "arcgis.225e799e3777.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Sidewalks_Snow_Removal_ReadOnly: Sidewalks_Snow_Removal",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "225e799e377742ac88f20fe876cb8df4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=225e799e377742ac88f20fe876cb8df4",
+    "layerName": "Sidewalks_Snow_Removal",
+    "license": "see upstream item/service terms",
+    "modified": 1761683328000,
+    "numViews": 486413,
+    "owner": "MOAGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/Sidewalks_Snow_Removal_ReadOnly/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

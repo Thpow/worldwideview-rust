@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/ZoningMap/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Interstate 25' from 'ZoningMapBook'. Online zoning map book",
+  "format": "declarative",
+  "id": "arcgis.7f7b6c48c049.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "ZoningMapBook: Interstate 25",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7f7b6c48c04940bd88e3ed04d9627130",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7f7b6c48c04940bd88e3ed04d9627130",
+    "layerName": "Interstate 25",
+    "license": "see upstream item/service terms",
+    "modified": 1779392849000,
+    "numViews": 400018,
+    "owner": "evanokeefe_elpasoco",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/ZoningMap/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

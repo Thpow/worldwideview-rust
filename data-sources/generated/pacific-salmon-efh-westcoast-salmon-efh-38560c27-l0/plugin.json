@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/Pacific_salmon_efh/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'westcoast_salmon_efh' from 'Pacific_salmon_EFH'. This file represents salmon freshwater and estuarine essential fish habitat (EFH) for the Pacific Coast Salmon. Congress, through the Magnuson-Stevens Act, defined EFH as \"those waters and substrate necessary to fish for spawning, breeding, feeding, or growth to maturity.\" This dataset follows the federal codification of delineating EFH using 4th f",
+  "format": "declarative",
+  "id": "arcgis.38560c27996b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Pacific_salmon_EFH: westcoast_salmon_efh",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "38560c27996b4a37ae1c4f52241b0d50",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=38560c27996b4a37ae1c4f52241b0d50",
+    "layerName": "westcoast_salmon_efh",
+    "license": "see upstream item/service terms",
+    "modified": 1671723763000,
+    "numViews": 243413,
+    "owner": "renee.eaton_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/Pacific_salmon_efh/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

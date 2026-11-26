@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/jzHsRPm3d1aMJuBp/arcgis/rest/services/NYC_H2O_Coastal_Ecology/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'City Hall' from 'NYC_H2O_Coastal_Ecology'. NYC H2O's coastal ecology lessons map for K-12 grade.",
+  "format": "declarative",
+  "id": "arcgis.67c1c0d0c32c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "NYC_H2O_Coastal_Ecology: City Hall",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "67c1c0d0c32c437f9c3d4aa588571d59",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=67c1c0d0c32c437f9c3d4aa588571d59",
+    "layerName": "City Hall",
+    "license": "see upstream item/service terms",
+    "modified": 1760548095000,
+    "numViews": 253843,
+    "owner": "staff.H2O",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/jzHsRPm3d1aMJuBp/arcgis/rest/services/NYC_H2O_Coastal_Ecology/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

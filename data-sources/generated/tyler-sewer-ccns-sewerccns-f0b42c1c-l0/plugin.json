@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/RmXXW3PwBZGOxlSe/arcgis/rest/services/Tyler_Sewer_CCNs/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SewerCCNs' from 'Tyler Sewer CCNs'. Sewer CCNs in Smith County",
+  "format": "declarative",
+  "id": "arcgis.f0b42c1c3c87.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Tyler Sewer CCNs: SewerCCNs",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f0b42c1c3c874481b1c27f98d2356aaa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f0b42c1c3c874481b1c27f98d2356aaa",
+    "layerName": "SewerCCNs",
+    "license": "see upstream item/service terms",
+    "modified": 1704650448000,
+    "numViews": 457655,
+    "owner": "gisAGOL_CityofTylerTexas",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/RmXXW3PwBZGOxlSe/arcgis/rest/services/Tyler_Sewer_CCNs/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

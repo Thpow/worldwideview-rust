@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/AmgnhNUQOhIscOKJ/arcgis/rest/services/Friends_of_the_Chicago_River_Explore_Chicago_River_System_Map_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MWRD Wastewater Structures' from 'Friends of the Chicago River Explore Chicago River System Map_WFL1'. Map of the Chicago River System and Friends of the Chicago River's service area for public viewing on the Friends of the Chicago River website.",
+  "format": "declarative",
+  "id": "arcgis.1ebd857fd976.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Friends of the Chicago River Explore Chicago River System Map_WFL1: MWRD Wastewater Structures",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1ebd857fd9764e2c9973c2d3c4c459ca",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1ebd857fd9764e2c9973c2d3c4c459ca",
+    "layerName": "MWRD Wastewater Structures",
+    "license": "see upstream item/service terms",
+    "modified": 1725310386000,
+    "numViews": 233467,
+    "owner": "aflickinger_FoCR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/AmgnhNUQOhIscOKJ/arcgis/rest/services/Friends_of_the_Chicago_River_Explore_Chicago_River_System_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

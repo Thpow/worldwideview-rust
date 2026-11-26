@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/7kZ9ejBkXzDTCStF/arcgis/rest/services/Dearborn__MI__RC_L0412_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer ' Fire Stations' from 'Dearborn_ MI_ RC L0412_WFL1'. Dearborn Fire Department current and proposed response capabilities. Census demographic at risk data",
+  "format": "declarative",
+  "id": "arcgis.bf73e9e53640.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Dearborn_ MI_ RC L0412_WFL1:  Fire Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bf73e9e5364040e88f6b674ddcf97f83",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bf73e9e5364040e88f6b674ddcf97f83",
+    "layerName": " Fire Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1656421377000,
+    "numViews": 493339,
+    "owner": "analyst8_IAFF",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/7kZ9ejBkXzDTCStF/arcgis/rest/services/Dearborn__MI__RC_L0412_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

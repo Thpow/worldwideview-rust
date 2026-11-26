@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ttNGmDvKQA7oeDQ3/ArcGIS/rest/services/CPWSpeciesData/FeatureServer/8/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bighorn Migration Patterns' from 'EXTERNAL CDPW Wildlife Species Data'. Colorado Parks and Wildlife information on wildlife distributions provided to public and private agencies and individuals, for environmental assessment, proprietary land management resource planning and general scientific reference.",
+  "format": "declarative",
+  "id": "arcgis.488584f0c130.l8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "EXTERNAL CDPW Wildlife Species Data: Bighorn Migration Patterns",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "488584f0c1304018a39294b90449bafd",
+    "arcgisLayerId": 8,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=488584f0c1304018a39294b90449bafd",
+    "layerName": "Bighorn Migration Patterns",
+    "license": "see upstream item/service terms",
+    "modified": 1734539882000,
+    "numViews": 354835,
+    "owner": "HeatherW",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ttNGmDvKQA7oeDQ3/ArcGIS/rest/services/CPWSpeciesData/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

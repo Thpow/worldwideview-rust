@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/p44fQSGBTnSRR4hh/arcgis/rest/services/Ward_Designation_Q42018R1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wards' from 'Ward 2020'. Ward boundaries for the City of Saint Chalres. Ward boundaries were updated in 2022 and this is now depreciatied. File name: Ward_Designation_Authoritative",
+  "format": "declarative",
+  "id": "arcgis.3b9a29f49e32.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Ward 2020: Wards",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3b9a29f49e324aeaa89cf2b86962da66",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3b9a29f49e324aeaa89cf2b86962da66",
+    "layerName": "Wards",
+    "license": "see upstream item/service terms",
+    "modified": 1732138012000,
+    "numViews": 420973,
+    "owner": "Chuckwl",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/p44fQSGBTnSRR4hh/arcgis/rest/services/Ward_Designation_Q42018R1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

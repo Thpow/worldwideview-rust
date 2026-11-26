@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/2021_ADOT_HPMS_Data/FeatureServer/19/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EngineeringStation' from 'ADOT 2021 Highway Performance Monitoring System (HPMS) Roadway Data'. This is a file geodatabase containing the public facing 2021 ADOT Highway Performance Monitoring System HPMS data accepted by FHWA.",
+  "format": "declarative",
+  "id": "arcgis.d2afcd06d1e4.l19",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "ADOT 2021 Highway Performance Monitoring System (HPMS) Roadway Data: EngineeringStation",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d2afcd06d1e4471a86af6c775b807cf1",
+    "arcgisLayerId": 19,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d2afcd06d1e4471a86af6c775b807cf1",
+    "layerName": "EngineeringStation",
+    "license": "see upstream item/service terms",
+    "modified": 1759849590000,
+    "numViews": 435973,
+    "owner": "mpdgisazgeo_azgeo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/2021_ADOT_HPMS_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

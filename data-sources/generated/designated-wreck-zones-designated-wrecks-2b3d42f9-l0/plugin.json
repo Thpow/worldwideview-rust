@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/BdBkthNLO9mzGAMO/arcgis/rest/services/Designated_Wreck_Zones/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Designated_Wrecks' from 'Designated_Wreck_Zones'. Marine archaeological designation and protection",
+  "format": "declarative",
+  "id": "arcgis.2b3d42f9135a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Designated_Wreck_Zones: Designated_Wrecks",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2b3d42f9135a448e886b2aed8cd67f50",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2b3d42f9135a448e886b2aed8cd67f50",
+    "layerName": "Designated_Wrecks",
+    "license": "see upstream item/service terms",
+    "modified": 1687444879000,
+    "numViews": 452379,
+    "owner": "John.Murphy_DFCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/BdBkthNLO9mzGAMO/arcgis/rest/services/Designated_Wreck_Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

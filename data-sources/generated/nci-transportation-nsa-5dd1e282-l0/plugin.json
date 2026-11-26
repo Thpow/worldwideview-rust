@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/XkZ90iCdbTJ9oNXl/arcgis/rest/services/NCI/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Transportation_NSA' from 'NCI'. NCI data by category for the NCI Data Point Explorer Storymap Collection. ",
+  "format": "declarative",
+  "id": "arcgis.5dd1e282c09a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "NCI: Transportation_NSA",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5dd1e282c09a4bbe856d9d948e06baa7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5dd1e282c09a4bbe856d9d948e06baa7",
+    "layerName": "Transportation_NSA",
+    "license": "see upstream item/service terms",
+    "modified": 1793116834000,
+    "numViews": 315308,
+    "owner": "CityofTulsaGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/XkZ90iCdbTJ9oNXl/arcgis/rest/services/NCI/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

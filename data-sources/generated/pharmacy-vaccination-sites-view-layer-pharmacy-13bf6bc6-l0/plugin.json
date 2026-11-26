@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/rYz782eMbySr2srL/arcgis/rest/services/Pharmacy_Vaccination_Sites_View_Layer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Pharmacy' from 'Pharmacy_Vaccination_Sites_View Layer'.",
+  "format": "declarative",
+  "id": "arcgis.13bf6bc6e4d8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Pharmacy_Vaccination_Sites_View Layer: Pharmacy",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "13bf6bc6e4d847c7a033b7d2173540d0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=13bf6bc6e4d847c7a033b7d2173540d0",
+    "layerName": "Pharmacy",
+    "license": "see upstream item/service terms",
+    "modified": 1626114385000,
+    "numViews": 232902,
+    "owner": "SSS_Coordinator",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/rYz782eMbySr2srL/arcgis/rest/services/Pharmacy_Vaccination_Sites_View_Layer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

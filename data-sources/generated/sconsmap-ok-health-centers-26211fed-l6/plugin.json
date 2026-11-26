@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/g8yz6WFPMjUDoxKn/arcgis/rest/services/sconsmap_ok/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Health_Centers' from 'sconsmap_ok'. Map required to Calculate area as Differential GPS System,check Land titles and update data and the overview of the GIS Office. It can be accessed by the authority to have a clear view about the tea farms planted by SCON(S) Years by Years.",
+  "format": "declarative",
+  "id": "arcgis.26211fed2af5.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "sconsmap_ok: Health_Centers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "26211fed2af5463295550182a68cf077",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=26211fed2af5463295550182a68cf077",
+    "layerName": "Health_Centers",
+    "license": "see upstream item/service terms",
+    "modified": 1777388009000,
+    "numViews": 312597,
+    "owner": "scon@twfa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/g8yz6WFPMjUDoxKn/arcgis/rest/services/sconsmap_ok/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

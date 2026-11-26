@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/USaXRc3mZF0nhsUu/arcgis/rest/services/PropertyViewerLayers_AWTEST/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Offsite Levy Zones - Property Viewer' from 'Property Viewer Layers'. Layers for the Town of Canmore property viewer application.",
+  "format": "declarative",
+  "id": "arcgis.288a77d71615.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Property Viewer Layers: Offsite Levy Zones - Property Viewer",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "288a77d7161540f2a4173bd7e57d0464",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=288a77d7161540f2a4173bd7e57d0464",
+    "layerName": "Offsite Levy Zones - Property Viewer",
+    "license": "see upstream item/service terms",
+    "modified": 1755554673000,
+    "numViews": 364345,
+    "owner": "Canmore",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/USaXRc3mZF0nhsUu/arcgis/rest/services/PropertyViewerLayers_AWTEST/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

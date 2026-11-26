@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Priority_Wildlife_Connectivity_Areas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Designated Wilderness Areas and Crater Lake NP' from 'Priority Wildlife Connectivity Areas'. This layer highlights ODFW Priority Wildlife Connectivity Areas. Priority Wildlife Connectivity Areas (PWCAs) represent the parts of the landscape with the highest overall value for facilitating wildlife movement. This interconnected network of PWCAs was developed by extracting the top 1% of priority connectivity areas for 54 surrogate species eval",
+  "format": "declarative",
+  "id": "arcgis.f25ec2be0213.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Priority Wildlife Connectivity Areas: Designated Wilderness Areas and Crater Lake NP",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f25ec2be02134274beab92c2aeb29bdc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f25ec2be02134274beab92c2aeb29bdc",
+    "layerName": "Designated Wilderness Areas and Crater Lake NP",
+    "license": "see upstream item/service terms",
+    "modified": 1759358903000,
+    "numViews": 328400,
+    "owner": "rachel.wheat_ODFW",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Priority_Wildlife_Connectivity_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

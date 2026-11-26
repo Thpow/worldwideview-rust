@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ICybsLmBXrZCZV3x/arcgis/rest/services/Transit_Routes_and_Stops_view/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bus Stops' from 'Transit Routes and Stops Open Data'. Sarnia Transit Routes, Stops and Schedules",
+  "format": "declarative",
+  "id": "arcgis.e5f7069b7774.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Transit Routes and Stops Open Data: Bus Stops",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e5f7069b77744446b1deeda263483055",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e5f7069b77744446b1deeda263483055",
+    "layerName": "Bus Stops",
+    "license": "see upstream item/service terms",
+    "modified": 1750252789000,
+    "numViews": 405398,
+    "owner": "troy.fox",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ICybsLmBXrZCZV3x/arcgis/rest/services/Transit_Routes_and_Stops_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

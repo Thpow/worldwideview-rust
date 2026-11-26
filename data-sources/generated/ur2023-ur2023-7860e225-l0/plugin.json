@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/arcgis/rest/services/UR2023/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'UR2023' from 'UR2023'. This dataset is the definitive version of the annually released urban rural (UR) boundaries as at 1 January 2023 as defined by Stats NZ (the custodian),... For use in the Place Summaries app",
+  "format": "declarative",
+  "id": "arcgis.7860e225ca4c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "UR2023: UR2023",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7860e225ca4c467196e072eb9076b871",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7860e225ca4c467196e072eb9076b871",
+    "layerName": "UR2023",
+    "license": "see upstream item/service terms",
+    "modified": 1707263485000,
+    "numViews": 314529,
+    "owner": "StatsNZGeospatial",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/arcgis/rest/services/UR2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

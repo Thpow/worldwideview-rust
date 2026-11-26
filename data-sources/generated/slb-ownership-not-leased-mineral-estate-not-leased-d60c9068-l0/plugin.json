@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/rqsYvPKZmvSrSWbw/arcgis/rest/services/SLB_Ownership_Not_Leased/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Mineral_Estate_Not_Leased' from 'SLB_Ownership_Not_Leased'. Not Leased assets for SLB",
+  "format": "declarative",
+  "id": "arcgis.d60c906876a6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "SLB_Ownership_Not_Leased: Mineral_Estate_Not_Leased",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d60c906876a64e318e893bff39ac14fd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d60c906876a64e318e893bff39ac14fd",
+    "layerName": "Mineral_Estate_Not_Leased",
+    "license": "see upstream item/service terms",
+    "modified": 1609881227000,
+    "numViews": 439193,
+    "owner": "martinwi",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/rqsYvPKZmvSrSWbw/arcgis/rest/services/SLB_Ownership_Not_Leased/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

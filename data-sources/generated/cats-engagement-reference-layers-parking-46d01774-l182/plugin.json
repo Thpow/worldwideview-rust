@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/wSm2WPSjrBOeUEWU/arcgis/rest/services/CATS_Engagement_Reference_Layers/FeatureServer/182/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Parking' from 'CATS Engagement_Reference Layers'.",
+  "format": "declarative",
+  "id": "arcgis.46d017741f33.l182",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "CATS Engagement_Reference Layers: Parking",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "46d017741f3348a690645a847e422b73",
+    "arcgisLayerId": 182,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=46d017741f3348a690645a847e422b73",
+    "layerName": "Parking",
+    "license": "see upstream item/service terms",
+    "modified": 1764722965000,
+    "numViews": 265792,
+    "owner": "logan_strong",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/wSm2WPSjrBOeUEWU/arcgis/rest/services/CATS_Engagement_Reference_Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

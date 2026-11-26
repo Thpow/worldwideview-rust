@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/8PAo5HGmvRMlF2eU/arcgis/rest/services/Oregon_Wetlands_NWI/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'I_LWI_Wetlands' from 'Oregon Wetland Database'. The Oregon Wetlands Database is a key component of the Oregon Wetland Explorer data portal, and is intended to (1) serve as a framework for storing and disseminating information on the state's wetlands, and (2) promote comprehensive monitoring, assessment, conservation, and restoration of Oregon's greatest wetlands. The 2019 release is an update to",
+  "format": "declarative",
+  "id": "arcgis.c2f5f74b4e6a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Oregon Wetland Database: I_LWI_Wetlands",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c2f5f74b4e6a4d4f86b4e2bd9f6fe872",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c2f5f74b4e6a4d4f86b4e2bd9f6fe872",
+    "layerName": "I_LWI_Wetlands",
+    "license": "see upstream item/service terms",
+    "modified": 1714517671000,
+    "numViews": 403623,
+    "owner": "OR_FRAMEWORK",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/8PAo5HGmvRMlF2eU/arcgis/rest/services/Oregon_Wetlands_NWI/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

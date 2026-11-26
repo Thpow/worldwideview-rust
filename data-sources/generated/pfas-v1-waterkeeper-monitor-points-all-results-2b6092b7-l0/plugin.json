@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/hEkStteCvWjRBrR0/arcgis/rest/services/CyclopureResults_4Oct2022_(view)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'All_Results' from 'PFAS V1 - Waterkeeper Monitor Points'. This is a view layer of source data. These data are a subset of the Cyclopure Sampling results showing only the analytes that are above detection thresholds. The data are used in a web map and web app summarizing PFAS concerns in US waterways.",
+  "format": "declarative",
+  "id": "arcgis.2b6092b78728.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "PFAS V1 - Waterkeeper Monitor Points: All_Results",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2b6092b787284e7098911eecbcb78f3e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2b6092b787284e7098911eecbcb78f3e",
+    "layerName": "All_Results",
+    "license": "see upstream item/service terms",
+    "modified": 1774457458000,
+    "numViews": 375338,
+    "owner": "WaterkeeperDatabase",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/hEkStteCvWjRBrR0/arcgis/rest/services/CyclopureResults_4Oct2022_(view)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/uknczv4rpevve42E/arcgis/rest/services/California_County_Boundaries_and_Identifiers_Blue_Version_view/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'California County Boundaries and Identifiers' from 'California County Boundaries and Identifiers'. County boundaries along with third party identifiers used to join in external data. Boundaries are from the the California Department of Tax and Fee Administration (CDTFA), which receives updates from Local Agency Formation Commissions and other local authorities. Identifiers are joined in from the US Census Bureau and US Board on Geographic Names ",
+  "format": "declarative",
+  "id": "arcgis.60b7e0f3d33b.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "California County Boundaries and Identifiers: California County Boundaries and Identifiers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "60b7e0f3d33b4064a4b43bf14589bfe3",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=60b7e0f3d33b4064a4b43bf14589bfe3",
+    "layerName": "California County Boundaries and Identifiers",
+    "license": "see upstream item/service terms",
+    "modified": 1777582353000,
+    "numViews": 232645,
+    "owner": "CDT_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/uknczv4rpevve42E/arcgis/rest/services/California_County_Boundaries_and_Identifiers_Blue_Version_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/bEBzwDKTNCpqDs9I/arcgis/rest/services/CalSTA_Freight_Policy_Map_Viewer/FeatureServer/67/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PFIP Projects Components' from 'CalSTA_Freight_Policy_Map_Viewer'. CalSTA Freight Policy Viewer with Ports and Freight Infrastructure Program (PFIP) layers.",
+  "format": "declarative",
+  "id": "arcgis.e5b49ef558d7.l67",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "CalSTA_Freight_Policy_Map_Viewer: PFIP Projects Components",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e5b49ef558d7427ea78d580638b118eb",
+    "arcgisLayerId": 67,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e5b49ef558d7427ea78d580638b118eb",
+    "layerName": "PFIP Projects Components",
+    "license": "see upstream item/service terms",
+    "modified": 1752620303000,
+    "numViews": 226472,
+    "owner": "NguessanAffi",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/bEBzwDKTNCpqDs9I/arcgis/rest/services/CalSTA_Freight_Policy_Map_Viewer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/nGsguNiHLn7MU4R4/arcgis/rest/services/Labels/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Building Address' from 'Labels'. Labels",
+  "format": "declarative",
+  "id": "arcgis.c29ffc69f4ae.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Labels: Building Address",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c29ffc69f4ae43e280b1bd963e4f9309",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c29ffc69f4ae43e280b1bd963e4f9309",
+    "layerName": "Building Address",
+    "license": "see upstream item/service terms",
+    "modified": 1660225661000,
+    "numViews": 400561,
+    "owner": "winzah",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/nGsguNiHLn7MU4R4/arcgis/rest/services/Labels/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

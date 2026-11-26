@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/LM9GyVFsughzHdbO/arcgis/rest/services/Habitat_Map_of_Scotland/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Habitat Map of Scotland' from 'Habitat_Map_of_Scotland'. These data provide an initial release of combined NVC conversion data with data from the Saltmarsh survey, Sand Dune survey, Coastal Vegetated Shingle survey and extracts from the Native Woodland Survey. Different sources are referenced by the habmos_source field - NVC conversion data / Saltmarsh Survey 2013 / Sand Dune Vegetation Survey 2012 / Coa",
+  "format": "declarative",
+  "id": "arcgis.a3e4f1f2eb2b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Habitat_Map_of_Scotland: Habitat Map of Scotland",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a3e4f1f2eb2b481fa15c58d831b96250",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a3e4f1f2eb2b481fa15c58d831b96250",
+    "layerName": "Habitat Map of Scotland",
+    "license": "see upstream item/service terms",
+    "modified": 1727780556000,
+    "numViews": 420049,
+    "owner": "SNH_Maps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/LM9GyVFsughzHdbO/arcgis/rest/services/Habitat_Map_of_Scotland/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

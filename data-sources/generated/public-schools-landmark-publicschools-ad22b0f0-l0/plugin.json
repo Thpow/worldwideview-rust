@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/WnzC35krSYGuYov4/arcgis/rest/services/LANDMARK_PublicSchools_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LANDMARK_PublicSchools' from 'Public Schools'. Created for general use by City staff. Used for both mapping and specific identification of buildings with a similar use. Also used by emergency responders for evacuation and if the school is a designated shelter.",
+  "format": "declarative",
+  "id": "arcgis.ad22b0f0b9d2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Public Schools: LANDMARK_PublicSchools",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ad22b0f0b9d24f5ebb89460bfdd23e10",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ad22b0f0b9d24f5ebb89460bfdd23e10",
+    "layerName": "LANDMARK_PublicSchools",
+    "license": "see upstream item/service terms",
+    "modified": 1770130076000,
+    "numViews": 321479,
+    "owner": "Cambridge_Data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/WnzC35krSYGuYov4/arcgis/rest/services/LANDMARK_PublicSchools_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

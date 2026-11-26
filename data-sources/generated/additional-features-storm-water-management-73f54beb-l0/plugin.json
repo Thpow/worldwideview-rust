@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/o6plJdaG225lwC4T/arcgis/rest/services/Additional_Features/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Storm Water Management' from 'Additional_Features'. Features that were not included in the original 66 feature layer upload.",
+  "format": "declarative",
+  "id": "arcgis.73f54bebfcbd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Additional_Features: Storm Water Management",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "73f54bebfcbd485d80268a27cd95d1fd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=73f54bebfcbd485d80268a27cd95d1fd",
+    "layerName": "Storm Water Management",
+    "license": "see upstream item/service terms",
+    "modified": 1596210862000,
+    "numViews": 342400,
+    "owner": "dhouseal_atcsplc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/o6plJdaG225lwC4T/arcgis/rest/services/Additional_Features/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

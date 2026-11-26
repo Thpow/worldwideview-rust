@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Rh3p6jlaIKVa2VfP/arcgis/rest/services/Region/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Region' from 'Region'. Guyana Region Boundaries provides a 2021 boundary with a total population count. The 2021 boundaries are provided by Michael Bauer Research GmbH.",
+  "format": "declarative",
+  "id": "arcgis.efd31a061c1c.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Region: Region",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "efd31a061c1c400da780cedebe8e3173",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=efd31a061c1c400da780cedebe8e3173",
+    "layerName": "Region",
+    "license": "see upstream item/service terms",
+    "modified": 1794497913000,
+    "numViews": 375743,
+    "owner": "EnetAthenaAli",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Rh3p6jlaIKVa2VfP/arcgis/rest/services/Region/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

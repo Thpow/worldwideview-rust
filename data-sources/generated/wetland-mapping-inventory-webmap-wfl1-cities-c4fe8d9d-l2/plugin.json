@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/6lCKYNJLvwTXqrmp/arcgis/rest/services/Wetland_Mapping_Inventory_Webmap_WFL1/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cities' from 'Wetland Mapping Inventory Webmap_WFL1'. A map of participants in the wetland mapping inventory survey, and the extent of their wetland mapping involvement. ",
+  "format": "declarative",
+  "id": "arcgis.c4fe8d9d9c26.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Wetland Mapping Inventory Webmap_WFL1: Cities",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c4fe8d9d9c264723a01b7e3ea889a7dc",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c4fe8d9d9c264723a01b7e3ea889a7dc",
+    "layerName": "Cities",
+    "license": "see upstream item/service terms",
+    "modified": 1699288906000,
+    "numViews": 229311,
+    "owner": "crac461@ecy.wa.gov_waecy",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/6lCKYNJLvwTXqrmp/arcgis/rest/services/Wetland_Mapping_Inventory_Webmap_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

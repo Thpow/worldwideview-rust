@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/Evacuation_Areas_public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Evacuation Areas' from 'Evacuation Areas_public'. Evacuation Areas",
+  "format": "declarative",
+  "id": "arcgis.c5a7cc3f4d78.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Evacuation Areas_public: Evacuation Areas",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c5a7cc3f4d784952b9bb8ab5b81a25f7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c5a7cc3f4d784952b9bb8ab5b81a25f7",
+    "layerName": "Evacuation Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1690998400000,
+    "numViews": 365648,
+    "owner": "SiskiyouGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/Evacuation_Areas_public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

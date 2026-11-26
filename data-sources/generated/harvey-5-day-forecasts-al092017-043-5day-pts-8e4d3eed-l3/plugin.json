@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/M1GdIfrBNFtdTD7r/arcgis/rest/services/Harvey_5_day_Forecasts/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'al092017-043_5day_pts' from 'Harvey_5_day_Forecasts'. Harvey 5-day forecasts from Aug 16 - Sep 2, with points, line, ensemble envelope, and impacted shoreline where applicable (CAUTION: 43 forecast datasets, ~100 map layers)",
+  "format": "declarative",
+  "id": "arcgis.8e4d3eed52cb.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Harvey_5_day_Forecasts: al092017-043_5day_pts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8e4d3eed52cb450c9535e996e189dce1",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8e4d3eed52cb450c9535e996e189dce1",
+    "layerName": "al092017-043_5day_pts",
+    "license": "see upstream item/service terms",
+    "modified": 1755106169000,
+    "numViews": 262406,
+    "owner": "CUAHSI",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/M1GdIfrBNFtdTD7r/arcgis/rest/services/Harvey_5_day_Forecasts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

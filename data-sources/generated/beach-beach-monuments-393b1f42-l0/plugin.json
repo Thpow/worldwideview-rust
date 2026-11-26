@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/d53H8HWVL7iicQLS/arcgis/rest/services/Beach/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Beach Monuments' from 'Beach'. Beach Monuments, CCL, and Mean High Tile Line",
+  "format": "declarative",
+  "id": "arcgis.393b1f427cc2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Beach: Beach Monuments",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "393b1f427cc246b485226c6e3d1820fb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=393b1f427cc246b485226c6e3d1820fb",
+    "layerName": "Beach Monuments",
+    "license": "see upstream item/service terms",
+    "modified": 1538598052000,
+    "numViews": 257953,
+    "owner": "sdhenderson",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/d53H8HWVL7iicQLS/arcgis/rest/services/Beach/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/LD3i16TenysvoOyS/arcgis/rest/services/Critical_Areas_Map_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Rivers and Streams' from 'Critical Areas Map'. A map of the critical areas within and around the city of Lake Forest Park. ",
+  "format": "declarative",
+  "id": "arcgis.8a94cc5f28b6.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Critical Areas Map: Rivers and Streams",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8a94cc5f28b64ede9f84fa36d78f5abe",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8a94cc5f28b64ede9f84fa36d78f5abe",
+    "layerName": "Rivers and Streams",
+    "license": "see upstream item/service terms",
+    "modified": 1574121540000,
+    "numViews": 277260,
+    "owner": "gisintern_LFP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/LD3i16TenysvoOyS/arcgis/rest/services/Critical_Areas_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

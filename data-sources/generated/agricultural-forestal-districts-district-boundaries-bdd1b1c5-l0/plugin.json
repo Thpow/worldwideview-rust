@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/agricultural_forestal_districts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'District Boundaries' from 'Agricultural Forestal Districts'. Agricultural/Forestal District parcels and district boundaries.",
+  "format": "declarative",
+  "id": "arcgis.bdd1b1c54045.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Agricultural Forestal Districts: District Boundaries",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bdd1b1c540454399ae9f23b1b1a2a6d6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bdd1b1c540454399ae9f23b1b1a2a6d6",
+    "layerName": "District Boundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1794326415000,
+    "numViews": 478223,
+    "owner": "AGOL_Data_Publisher",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/agricultural_forestal_districts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

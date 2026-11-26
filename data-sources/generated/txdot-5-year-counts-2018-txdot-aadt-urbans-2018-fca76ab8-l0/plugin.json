@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/TxDOT_AADT_Urbans_2018/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TxDOT_AADT_Urbans_2018' from 'TxDOT 5-Year Counts 2018'. Point layer of AADT traffic count data on local and county roads. 5 year traffic counts are collected by TxDOT TPP once every 5 years. This point layer contains the AADT data for TxDOT Districts that were collected in this year's cycle.",
+  "format": "declarative",
+  "id": "arcgis.fca76ab8ab20.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "TxDOT 5-Year Counts 2018: TxDOT_AADT_Urbans_2018",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fca76ab8ab204b0f9c70913a1a85f731",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fca76ab8ab204b0f9c70913a1a85f731",
+    "layerName": "TxDOT_AADT_Urbans_2018",
+    "license": "see upstream item/service terms",
+    "modified": 1750105738000,
+    "numViews": 276478,
+    "owner": "TPP_TRAF_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/arcgis/rest/services/TxDOT_AADT_Urbans_2018/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/NWCC_CIMT_IA_Boundaries_public_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CIMT IA Boundaries' from 'NWCC CIMT IA Boundaries public view'.  IA boundaries for CIMTs and Complexes assigned to the NW GACC. Updated daily. This service will be updated to match the NWCC Daily Briefing for large fires with CIMTs. Contact nwccmedia@gmail.com for more information on these fires.",
+  "format": "declarative",
+  "id": "arcgis.f7604538af52.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "NWCC CIMT IA Boundaries public view: CIMT IA Boundaries",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f7604538af524cddbb37131605c9800d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f7604538af524cddbb37131605c9800d",
+    "layerName": "CIMT IA Boundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1786209834000,
+    "numViews": 417660,
+    "owner": "nwcc.gis_nifc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/NWCC_CIMT_IA_Boundaries_public_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/U7kxTIxKEKeXs30y/arcgis/rest/services/geologicHazards/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'G.G. Runka - Soil Stability Ratings - South Okanagan' from 'geologicHazards'. Geologic hazard zones in the Regional District of Okanagan-Similkameen",
+  "format": "declarative",
+  "id": "arcgis.347b3d2fb9fe.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "geologicHazards: G.G. Runka - Soil Stability Ratings - South Okanagan",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "347b3d2fb9fe46a5bbc6e653f4219ed9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=347b3d2fb9fe46a5bbc6e653f4219ed9",
+    "layerName": "G.G. Runka - Soil Stability Ratings - South Okanagan",
+    "license": "see upstream item/service terms",
+    "modified": 1792711345000,
+    "numViews": 365386,
+    "owner": "RDOS_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/U7kxTIxKEKeXs30y/arcgis/rest/services/geologicHazards/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

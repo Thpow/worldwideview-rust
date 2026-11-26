@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/PW0geBbVeg8Hr8dn/arcgis/rest/services/Roads/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Apple Bowl' from 'Roads'. Campground Roads",
+  "format": "declarative",
+  "id": "arcgis.cd2bbc15732f.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Roads: Apple Bowl",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cd2bbc15732f4c7b8e6885f340996e63",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cd2bbc15732f4c7b8e6885f340996e63",
+    "layerName": "Apple Bowl",
+    "license": "see upstream item/service terms",
+    "modified": 1514129900000,
+    "numViews": 298503,
+    "owner": "chrsewall",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/PW0geBbVeg8Hr8dn/arcgis/rest/services/Roads/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

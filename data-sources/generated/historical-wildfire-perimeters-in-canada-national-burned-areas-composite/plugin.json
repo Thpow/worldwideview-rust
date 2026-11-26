@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/Historical_Wildfire_Perimeters_in_Canada/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'National_Burned_Areas_Composite' from 'Historical Wildfire Perimeters in Canada'. The NBAC is a national, geospatial burned area product compiled annually since 1972 for annual estimates of carbon emissions. A rule-based decision process is used to select the best burned area perimeters from a number of available data providers. // La CNSB est un outil de cartographie nationale et g\u00e9ospatiale des superficies br\u00fbl\u00e9es compil\u00e9 chaq",
+  "format": "declarative",
+  "id": "arcgis.82264f7d8a75.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Historical Wildfire Perimeters in Canada: National_Burned_Areas_Composite",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "82264f7d8a7548ce820b571a184e997e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=82264f7d8a7548ce820b571a184e997e",
+    "layerName": "National_Burned_Areas_Composite",
+    "license": "see upstream item/service terms",
+    "modified": 1791231729000,
+    "numViews": 435777,
+    "owner": "EsriCanadaContent",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/Historical_Wildfire_Perimeters_in_Canada/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

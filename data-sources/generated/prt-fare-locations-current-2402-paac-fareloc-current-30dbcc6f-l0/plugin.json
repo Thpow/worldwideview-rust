@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/544gNI3xxlFIWuTc/arcgis/rest/services/PAAC_fareLoc_current/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PAAC_fareLoc_current' from 'PRT Fare Locations current (2402)'. Port Authority fare purchase locations in 2402 pick. ",
+  "format": "declarative",
+  "id": "arcgis.30dbcc6f0cda.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "PRT Fare Locations current (2402): PAAC_fareLoc_current",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "30dbcc6f0cda4cdbb3be8090c3d2cbba",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=30dbcc6f0cda4cdbb3be8090c3d2cbba",
+    "layerName": "PAAC_fareLoc_current",
+    "license": "see upstream item/service terms",
+    "modified": 1747162403000,
+    "numViews": 385907,
+    "owner": "sbuckley_prt",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/544gNI3xxlFIWuTc/arcgis/rest/services/PAAC_fareLoc_current/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/6OgStIrB9hO8HNK5/arcgis/rest/services/ASF_public_map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ASF_593_2023_744U_2026_ua' from 'ASF_public_map'. ASF Public map",
+  "format": "declarative",
+  "id": "arcgis.19e72d3dbd45.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "ASF_public_map: ASF_593_2023_744U_2026_ua",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#60a5fa",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "19e72d3dbd454e249ac1d82f61f2b347",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=19e72d3dbd454e249ac1d82f61f2b347",
+    "layerName": "ASF_593_2023_744U_2026_ua",
+    "license": "see upstream item/service terms",
+    "modified": 1795623234000,
+    "numViews": 366896,
+    "owner": "sante_gis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/6OgStIrB9hO8HNK5/arcgis/rest/services/ASF_public_map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

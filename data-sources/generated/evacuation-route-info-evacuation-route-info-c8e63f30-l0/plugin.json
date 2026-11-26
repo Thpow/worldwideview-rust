@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/VaY7cY9pvUYUP1Lf/arcgis/rest/services/Evacuation_Route_Info/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Evacuation_Route_Info' from 'Evacuation Route Info'.",
+  "format": "declarative",
+  "id": "arcgis.c8e63f302e6a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-multipoint"
+  ],
+  "name": "Evacuation Route Info: Evacuation_Route_Info",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c8e63f302e6a490382e0dc2dc406a553",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c8e63f302e6a490382e0dc2dc406a553",
+    "layerName": "Evacuation_Route_Info",
+    "license": "see upstream item/service terms",
+    "modified": 1749135517000,
+    "numViews": 375468,
+    "owner": "wattsek_SCDOT",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/VaY7cY9pvUYUP1Lf/arcgis/rest/services/Evacuation_Route_Info/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

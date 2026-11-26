@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Hi6kEmQzn9cl2oYk/arcgis/rest/services/Recreation/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Birding Trail' from 'Recreation'. A layer showing trails and points of interest in Washington and Hancock Counties along the Bold Coast Scenic Byway and beyond.",
+  "format": "declarative",
+  "id": "arcgis.52409c8425f4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Recreation: Birding Trail",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "52409c8425f44195983a502bef692a3e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=52409c8425f44195983a502bef692a3e",
+    "layerName": "Birding Trail",
+    "license": "see upstream item/service terms",
+    "modified": 1609858498000,
+    "numViews": 473677,
+    "owner": "ummgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Hi6kEmQzn9cl2oYk/arcgis/rest/services/Recreation/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

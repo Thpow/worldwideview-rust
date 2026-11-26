@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/6qJmARkS2dt2IjVA/arcgis/rest/services/SouthernWater_StormOverflowActivity_PROD_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SouthernWater_StormOverflowActivity' from 'SouthernWater_StormOverflowActivity'. Near real-time storm overflow event duration monitor (EDM) activity data from Southern Water. The purpose of this dataset is to contribute to Water UK\u2019s National Storm Overflow Hub (NSOH).",
+  "format": "declarative",
+  "id": "arcgis.7f5ee61ab15d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "SouthernWater_StormOverflowActivity: SouthernWater_StormOverflowActivity",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7f5ee61ab15d4c79a3f708ccf448a810",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7f5ee61ab15d4c79a3f708ccf448a810",
+    "layerName": "SouthernWater_StormOverflowActivity",
+    "license": "see upstream item/service terms",
+    "modified": 1790680209000,
+    "numViews": 404069,
+    "owner": "SVCPDGISB001_southernwater",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/6qJmARkS2dt2IjVA/arcgis/rest/services/SouthernWater_StormOverflowActivity_PROD_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

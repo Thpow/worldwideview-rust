@@ -14,7 +14,7 @@ use hmac::{Hmac, Mac};
 use rand::RngCore;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::{LazyLock, Mutex};
 use url::Url;
 use wwv_core::validate_manifest_value;
@@ -22,6 +22,117 @@ use wwv_persistence::{
     list_installed_plugins, marketplace_enabled_plugins, marketplace_set_enabled,
     marketplace_uninstall_plugin, marketplace_upsert_plugin,
 };
+
+const REGISTRY_PUBLIC_KEY: &str = "MCowBQYDK2VwAyEAk7T+s8Us85H4pR9pJt78pG2H17bUYqLSGi6ngbDvGo8=";
+const REGISTRY_CACHE_TTL_SECONDS: i64 = 5 * 60;
+static REGISTRY_CACHE: LazyLock<Mutex<Option<(Vec<(String, bool)>, HashSet<String>, i64)>>> =
+    LazyLock::new(|| Mutex::new(None));
+
+fn unix_seconds() -> i64 {
+    chrono::Utc::now().timestamp()
+}
+
+fn cached_registry_plugins() -> Option<(Vec<(String, bool)>, HashSet<String>)> {
+    REGISTRY_CACHE.lock().ok().and_then(|cache| {
+        cache
+            .as_ref()
+            .map(|(plugins, ids, _)| (plugins.clone(), ids.clone()))
+    })
+}
+
+fn verify_registry_signature(data: &str, signature_b64: &str) -> bool {
+    use ed25519_dalek::Verifier;
+    let Ok(der) = BASE64.decode(REGISTRY_PUBLIC_KEY) else {
+        return false;
+    };
+    let Some(key_tail) = der.get(der.len().saturating_sub(32)..) else {
+        return false;
+    };
+    let Ok(key_bytes) = <&[u8; 32]>::try_from(key_tail) else {
+        return false;
+    };
+    let Ok(public_key) = ed25519_dalek::VerifyingKey::from_bytes(key_bytes) else {
+        return false;
+    };
+    let Ok(signature_bytes) = BASE64.decode(signature_b64) else {
+        return false;
+    };
+    let Ok(signature_array) = <&[u8; 64]>::try_from(signature_bytes.as_slice()) else {
+        return false;
+    };
+    let signature = ed25519_dalek::Signature::from_bytes(signature_array);
+    public_key.verify(data.as_bytes(), &signature).is_ok()
+}
+
+fn normalize_registry_plugins(raw: Option<&Value>) -> (Vec<(String, bool)>, HashSet<String>) {
+    let mut plugins = Vec::new();
+    let mut ids = HashSet::new();
+    for entry in raw.and_then(Value::as_array).into_iter().flatten() {
+        let (id, auto_seed) = if let Some(id) = entry.as_str() {
+            (id.to_owned(), true)
+        } else if let Some(id) = entry.get("id").and_then(Value::as_str) {
+            (
+                id.to_owned(),
+                entry
+                    .get("autoSeed")
+                    .and_then(Value::as_bool)
+                    .unwrap_or(true),
+            )
+        } else {
+            continue;
+        };
+        if ids.insert(id.clone()) {
+            plugins.push((id, auto_seed));
+        }
+    }
+    (plugins, ids)
+}
+
+async fn registry_plugin_list() -> Vec<(String, bool)> {
+    if let Some((plugins, _, expires)) = REGISTRY_CACHE
+        .lock()
+        .ok()
+        .and_then(|cache| cache.as_ref().cloned())
+    {
+        if unix_seconds() < expires {
+            return plugins;
+        }
+    }
+    let url = std::env::var("WWV_REGISTRY_URL")
+        .unwrap_or_else(|_| "https://marketplace.worldwideview.dev/api/registry".into());
+    let result = async {
+        let body = reqwest::get(&url).await.ok()?.json::<Value>().await.ok()?;
+        let signature = body.get("signature").and_then(Value::as_str)?.to_owned();
+        let mut payload = body.clone();
+        payload.as_object_mut()?.shift_remove("signature");
+        if !verify_registry_signature(&payload.to_string(), &signature) {
+            return None;
+        }
+        Some(normalize_registry_plugins(payload.get("plugins")))
+    }
+    .await;
+    if let Some((plugins, ids)) = result {
+        if let Ok(mut cache) = REGISTRY_CACHE.lock() {
+            *cache = Some((
+                plugins.clone(),
+                ids,
+                unix_seconds() + REGISTRY_CACHE_TTL_SECONDS,
+            ));
+        }
+        return plugins;
+    }
+    cached_registry_plugins()
+        .map(|(plugins, _)| plugins)
+        .unwrap_or_default()
+}
+
+async fn verified_plugin_ids() -> HashSet<String> {
+    registry_plugin_list()
+        .await
+        .into_iter()
+        .map(|(id, _)| id)
+        .collect()
+}
 
 fn error(status: StatusCode, message: &str) -> (StatusCode, Json<Value>) {
     (status, Json(json!({"error": message})))
@@ -623,7 +734,12 @@ async fn install_redirect(
             Json(json!({"error":"Invalid manifest","details":validation.errors})),
         ));
     }
-    manifest["trust"] = "unverified".into();
+    let verified = verified_plugin_ids().await;
+    manifest["trust"] = if verified.contains(&plugin_id) {
+        "verified".into()
+    } else {
+        "unverified".into()
+    };
     let version = query
         .get("version")
         .cloned()
@@ -708,7 +824,12 @@ async fn install(
                 Json(json!({"error":"Invalid manifest","details":validation.errors})),
             ));
         }
-        manifest["trust"] = "unverified".into();
+        let verified = verified_plugin_ids().await;
+        manifest["trust"] = if verified.contains(plugin_id) {
+            "verified".into()
+        } else {
+            "unverified".into()
+        };
     }
     let config = manifest
         .as_ref()
@@ -765,6 +886,7 @@ async fn load(State(state): State<AppState>, headers: HeaderMap) -> Json<Value> 
         .await
         .unwrap_or_default();
     let mut manifests = vec![];
+    let verified = verified_plugin_ids().await;
     for record in records {
         let Ok(mut manifest) = serde_json::from_str::<Value>(&record.config) else {
             continue;
@@ -785,7 +907,11 @@ async fn load(State(state): State<AppState>, headers: HeaderMap) -> Json<Value> 
         if !validation.valid {
             continue;
         }
-        manifest["trust"] = "unverified".into();
+        manifest["trust"] = if verified.contains(&record.plugin_id) {
+            "verified".into()
+        } else {
+            "unverified".into()
+        };
         if state.demo_mode {
             if let Some(headers) = manifest.pointer_mut("/dataSource/headers") {
                 *headers = json!({})
@@ -1003,6 +1129,29 @@ pub fn marketplace_router() -> Router<AppState> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn registry_plugins_normalize_legacy_and_structured_entries() {
+        let (plugins, ids) = normalize_registry_plugins(Some(&json!(["one", "two"])));
+        assert_eq!(plugins, vec![("one".into(), true), ("two".into(), true)]);
+        assert!(ids.contains("one"));
+        let (plugins, ids) = normalize_registry_plugins(Some(&json!([
+            {"id":"one","autoSeed":true},
+            {"id":"two","autoSeed":false}
+        ])));
+        assert_eq!(plugins, vec![("one".into(), true), ("two".into(), false)]);
+        assert!(ids.contains("two"));
+    }
+
+    #[test]
+    fn registry_payload_order_is_preserved_for_signature_verification() {
+        let payload = json!({"plugins":["one"],"issuedAt":"2026-01-01T00:00:00Z"});
+        assert_eq!(
+            payload.to_string(),
+            r#"{"plugins":["one"],"issuedAt":"2026-01-01T00:00:00Z"}"#
+        );
+        assert!(!verify_registry_signature(&payload.to_string(), "AAAA"));
+    }
 
     #[test]
     fn marketplace_token_is_signed_hs256_jwt() {

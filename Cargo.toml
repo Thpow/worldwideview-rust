@@ -26,7 +26,7 @@ clap = { version = "4", features = ["derive"] }
 futures-util = "0.3"
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
 serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
 csv = "1"
 thiserror = "2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time", "net"] }
@@ -44,6 +44,7 @@ hex = "0.4"
 base64 = "0.22"
 aes-gcm = "0.10"
 pbkdf2 = "0.12"
+ed25519-dalek = "2"
 bcrypt = "0.17"
 unicode-normalization = "0.1"
 uuid = { version = "1", features = ["serde", "v4", "js"] }

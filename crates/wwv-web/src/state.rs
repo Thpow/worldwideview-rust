@@ -615,6 +615,14 @@ impl AppStore {
         }
     }
 
+    pub fn toggle_left_sidebar(&mut self) {
+        self.left_sidebar_open = !self.left_sidebar_open;
+    }
+
+    pub fn toggle_config_panel(&mut self) {
+        self.config_panel_open = !self.config_panel_open;
+    }
+
     pub fn set_open_mobile_panel(&mut self, panel: Option<MobilePanel>) {
         self.open_mobile_panel = if self.open_mobile_panel == panel {
             None

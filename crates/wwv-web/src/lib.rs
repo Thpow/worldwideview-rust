@@ -2139,6 +2139,98 @@ fn render_filter_panel(state: &FrontendState) {
     panel.set_inner_html(&html);
 }
 
+fn is_mobile_viewport() -> bool {
+    web_sys::window()
+        .and_then(|window| window.inner_width().ok())
+        .and_then(|width| width.as_f64())
+        .is_some_and(|width| width < 768.0)
+}
+
+fn render_panel_toggles(state: &FrontendState) {
+    let mobile = is_mobile_viewport();
+    let left_open = if mobile {
+        state.store.open_mobile_panel == Some(state::MobilePanel::Left)
+    } else {
+        state.store.left_sidebar_open
+    };
+    let right_open = if mobile {
+        state.store.open_mobile_panel == Some(state::MobilePanel::Right)
+    } else {
+        state.store.config_panel_open
+    };
+    if let Some(panel) = document().query_selector("aside.panel").ok().flatten() {
+        panel
+            .class_list()
+            .toggle_with_force("sidebar-closed", !left_open)
+            .ok();
+    }
+    if let Some(panel) = document().get_element_by_id("configPanel") {
+        panel
+            .class_list()
+            .toggle_with_force("sidebar-closed", !right_open)
+            .ok();
+    }
+    for (id, open, closed_text, open_text) in [
+        ("leftPanelToggle", left_open, "›", "‹"),
+        ("rightPanelToggle", right_open, "‹", "›"),
+    ] {
+        if let Some(button) = document().get_element_by_id(id) {
+            button.set_text_content(Some(if open { open_text } else { closed_text }));
+            button
+                .class_list()
+                .toggle_with_force("panel-toggle-btn--open", open)
+                .ok();
+        }
+    }
+    if let Some(button) = document().get_element_by_id("rightPanelToggle") {
+        button
+            .class_list()
+            .toggle_with_force(
+                "panel-toggle-btn--glow",
+                mobile && state.store.mobile_right_panel_glow && !right_open,
+            )
+            .ok();
+    }
+}
+
+fn wire_panel_toggles(state: &Rc<RefCell<FrontendState>>) {
+    for (id, left) in [("leftPanelToggle", true), ("rightPanelToggle", false)] {
+        if let Some(button) = document()
+            .get_element_by_id(id)
+            .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+        {
+            let click_state = state.clone();
+            let onclick = Closure::<dyn FnMut()>::new(move || {
+                let mobile = is_mobile_viewport();
+                let mut borrowed = click_state.borrow_mut();
+                if mobile {
+                    borrowed.store.set_open_mobile_panel(Some(if left {
+                        state::MobilePanel::Left
+                    } else {
+                        state::MobilePanel::Right
+                    }));
+                } else if left {
+                    borrowed.store.toggle_left_sidebar();
+                } else {
+                    borrowed.store.toggle_config_panel();
+                }
+                render_ui(&borrowed);
+            });
+            button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+            onclick.forget();
+        }
+    }
+    if let Some(window) = web_sys::window() {
+        let resize_state = state.clone();
+        let onresize = Closure::<dyn FnMut()>::new(move || {
+            render_panel_toggles(&resize_state.borrow());
+        });
+        window.set_onresize(Some(onresize.as_ref().unchecked_ref()));
+        onresize.forget();
+    }
+    render_panel_toggles(&state.borrow());
+}
+
 fn render_ui(state: &FrontendState) {
     set_text("entityCount", &state.entity_count().to_string());
     render_details(state);
@@ -2148,6 +2240,7 @@ fn render_ui(state: &FrontendState) {
     render_data_config(state);
     render_hover_card(state);
     render_floating_streams(state);
+    render_panel_toggles(state);
     if let Some(stack) = document().get_element_by_id("alertToastStack") {
         stack.set_inner_html("");
         for toast in &state.alert_toasts {
@@ -7246,6 +7339,7 @@ pub fn start() {
     wire_plugin_management(&state);
     wire_data_config_panel(&state);
     wire_feedback(&state);
+    wire_panel_toggles(&state);
     wire_service_keys(&state);
     wire_personal_api_keys(&state);
     wire_floating_streams(&state);

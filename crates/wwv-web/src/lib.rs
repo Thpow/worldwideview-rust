@@ -526,6 +526,29 @@ fn render_timeline(state: &FrontendState) {
         };
         select.set_value(value);
     }
+    if let Ok(buttons) = document().query_selector_all("[data-time-window]") {
+        let current = match state.store.time_window {
+            state::TimeWindow::OneHour => "1h",
+            state::TimeWindow::SixHours => "6h",
+            state::TimeWindow::TwentyFourHours => "24h",
+            state::TimeWindow::FortyEightHours => "48h",
+            state::TimeWindow::SevenDays => "7d",
+        };
+        for index in 0..buttons.length() {
+            if let Some(button) = buttons
+                .item(index)
+                .and_then(|node| node.dyn_into::<web_sys::Element>().ok())
+            {
+                button
+                    .class_list()
+                    .toggle_with_force(
+                        "active",
+                        button.get_attribute("data-time-window").as_deref() == Some(current),
+                    )
+                    .ok();
+            }
+        }
+    }
     if let Some(button) = document().get_element_by_id("timelinePlay") {
         let _ = button.set_attribute("disabled", if playback { "" } else { "disabled" });
         if playback {
@@ -735,17 +758,61 @@ fn wire_region_presets() {
         ("oceania", -25.0, 140.0, 7_000_000.0, -75.0),
         ("arctic", 80.0, 0.0, 6_000_000.0, -85.0),
     ];
-    for (id, lat, lon, alt, pitch) in REGIONS {
-        let Some(button) = document().get_element_by_id(&format!("region-{id}")) else {
-            continue;
-        };
-        let onclick = Closure::<dyn FnMut()>::new(move || {
-            fly_to(lat, lon, alt, 0.0, pitch, 3.0);
-        });
-        if let Some(element) = button.dyn_ref::<web_sys::HtmlElement>() {
-            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+    if let Ok(buttons) = document().query_selector_all("[data-region-preset]") {
+        for index in 0..buttons.length() {
+            let Some(button) = buttons
+                .item(index)
+                .and_then(|node| node.dyn_into::<web_sys::HtmlElement>().ok())
+            else {
+                continue;
+            };
+            let Some(id) = button.get_attribute("data-region-preset") else {
+                continue;
+            };
+            let Some((_, lat, lon, alt, pitch)) = REGIONS.iter().find(|(region, ..)| *region == id)
+            else {
+                continue;
+            };
+            let (lat, lon, alt, pitch) = (*lat, *lon, *alt, *pitch);
+            let onclick = Closure::<dyn FnMut()>::new(move || {
+                fly_to(lat, lon, alt, 0.0, pitch, 3.0);
+            });
+            button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+            onclick.forget();
         }
-        onclick.forget();
+    }
+}
+
+fn wire_mobile_hud(state: &Rc<RefCell<FrontendState>>) {
+    if let Ok(buttons) = document().query_selector_all("[data-time-window]") {
+        for index in 0..buttons.length() {
+            let Some(button) = buttons
+                .item(index)
+                .and_then(|node| node.dyn_into::<web_sys::HtmlElement>().ok())
+            else {
+                continue;
+            };
+            let click_state = state.clone();
+            let click_button = button.clone();
+            let onclick = Closure::<dyn FnMut()>::new(move || {
+                let window = click_button
+                    .get_attribute("data-time-window")
+                    .and_then(|value| match value.as_str() {
+                        "1h" => Some(state::TimeWindow::OneHour),
+                        "6h" => Some(state::TimeWindow::SixHours),
+                        "24h" => Some(state::TimeWindow::TwentyFourHours),
+                        "48h" => Some(state::TimeWindow::FortyEightHours),
+                        "7d" => Some(state::TimeWindow::SevenDays),
+                        _ => None,
+                    });
+                let Some(window) = window else { return };
+                click_state.borrow_mut().store.set_time_window(window);
+                render_timeline(&click_state.borrow());
+                refresh_enabled_dynamic_plugins(&click_state);
+            });
+            button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+            onclick.forget();
+        }
     }
 }
 
@@ -7817,6 +7884,7 @@ pub fn start() {
     }
     state.borrow_mut().search_history = read_search_history();
     wire_region_presets();
+    wire_mobile_hud(&state);
     wire_theme(&state);
     wire_search(&state);
     wire_camera_stats(&state);

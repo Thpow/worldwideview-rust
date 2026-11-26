@@ -16,6 +16,7 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - Camera adapter registry with caching plus Caltrans, GDOT, TfL, 511NY, WSDOT, NCDOT, and OSM surveillance adapters.
 - Stateless JSON-RPC MCP foundation with initialize/ping/tools-list/resources and server-side entity query tools.
 - Initial maximum-Rust browser shell: entity state, websocket reconciliation, layer counts/status UI, rendering decisions, and Cesium entity update orchestration now run in Rust/WASM; JavaScript is limited to Cesium viewer construction and primitive interop.
+- Mobile HUD navigation now exposes the upstream horizontally scrolling regional presets and time-window controls, wired into the same camera/time-range behavior as desktop.
 - Floating image streams now provide upstream-style wheel zoom, drag panning, pinch zoom, zoom indication, and reset controls.
 - HLS floating streams now use the upstream playback model: native HLS where supported and vendored hls.js with worker/low-latency playback elsewhere.
 - Panel toggle controls now expose the upstream active-filter count badge and the floating image refresh timer is registered once instead of being recreated by UI renders.

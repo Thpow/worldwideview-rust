@@ -21,7 +21,7 @@
           <div id="searchDropdown" class="search-dropdown hidden"></div>
         </div>
         <nav class="region-presets" aria-label="Camera regions">
-          <button id="region-global" type="button">Global</button><button id="region-americas" type="button">Americas</button><button id="region-europe" type="button">Europe</button><button id="region-mena" type="button">MENA</button><button id="region-asiaPacific" type="button">Asia</button><button id="region-africa" type="button">Africa</button><button id="region-oceania" type="button">Oceania</button><button id="region-arctic" type="button">Arctic</button>
+          <button id="region-global" data-region-preset="global" type="button">Global</button><button id="region-americas" data-region-preset="americas" type="button">Americas</button><button id="region-europe" data-region-preset="europe" type="button">Europe</button><button id="region-mena" data-region-preset="mena" type="button">MENA</button><button id="region-asiaPacific" data-region-preset="asiaPacific" type="button">Asia</button><button id="region-africa" data-region-preset="africa" type="button">Africa</button><button id="region-oceania" data-region-preset="oceania" type="button">Oceania</button><button id="region-arctic" data-region-preset="arctic" type="button">Arctic</button>
         </nav>
         <div class="status">
           <select id="themeSelect" class="theme-select" aria-label="Theme"><option value="dark">Dark</option><option value="black" selected>Black</option><option value="light">Light</option><option value="legacy">Legacy</option><option value="tactical">Tactical</option></select><button id="alertsButton" class="alerts-button" type="button" aria-label="Alerts">Alerts<span id="alertBadge" class="alert-badge hidden">0</span></button>
@@ -30,6 +30,12 @@
           <span id="connectionText">connecting</span>
         </div>
       </header>
+      <nav class="mobile-hud-bar glass-panel" aria-label="Mobile navigation controls"><div class="mobile-hud-bar__scroll">
+        <button data-region-preset="global" type="button">Global</button><button data-region-preset="americas" type="button">Americas</button><button data-region-preset="europe" type="button">Europe</button><button data-region-preset="mena" type="button">MENA</button><button data-region-preset="asiaPacific" type="button">Asia</button><button data-region-preset="africa" type="button">Africa</button><button data-region-preset="oceania" type="button">Oceania</button><button data-region-preset="arctic" type="button">Arctic</button>
+        <div class="mobile-hud-bar__divider"></div>
+        <button data-time-window="1h" type="button">1h</button><button data-time-window="6h" type="button">6h</button><button data-time-window="24h" type="button">24h</button><button data-time-window="48h" type="button">48h</button><button data-time-window="7d" type="button">7d</button>
+      </div></nav>
+
       <aside class="hud panel">
         <div class="sidebar-title">Data Sources</div>
         <div class="panel-tabs" role="tablist">
@@ -211,8 +217,8 @@
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
     <script src="/vendor/hls/hls.min.js"></script>
-    <script src="/cesium-bridge.js?v=0.104.0"></script>
+    <script src="/cesium-bridge.js?v=0.105.0"></script>
     <script src="/api/public-config.js"></script>
-    <script type="module" src="/app.js?v=0.104.0"></script>
+    <script type="module" src="/app.js?v=0.105.0"></script>
   </body>
 </html>

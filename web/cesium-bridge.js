@@ -18,6 +18,16 @@ let frameCount = 0;
 const R_WGS84_MIN = 6356752.0;
 const R2 = R_WGS84_MIN * R_WGS84_MIN;
 const STATIC_HORIZON_INTERVAL = 30;
+const stacks = new Map();
+const spiderOffsets = new Map();
+const entityStackMembership = new Map();
+const hubBillboards = new Map();
+const clusterIconCache = new Map();
+let expandedStackId = null;
+let lastAppliedGridSize = 0;
+let lastRebuildMs = 0;
+const REBUILD_COOLDOWN_MS = 300;
+const STACK_ANIM_DURATION_MS = 220;
 
 function cachedColor(css, fallback = Cesium.Color.CYAN) {
   if (!css) return fallback;
@@ -209,12 +219,262 @@ function updateHorizonCulling() {
       || primitive.disableDepthTestDistance === Number.POSITIVE_INFINITY;
     if (!shouldCull) continue;
     const occluded = Cesium.Cartesian3.dot(primitive.position, cameraPosition) <= R2;
-    if (primitive.show !== !occluded) primitive.show = !occluded;
+    item._occluded = occluded;
+    if (!entityStackMembership.has(key) && primitive.show !== !occluded) primitive.show = !occluded;
     const label = labelRendered.get(key);
     if (label) label.show = !occluded && (key === selectedKey || key === hoveredKey);
   }
 }
 
+
+
+function calculateGridSizeDegrees(altitude) {
+  return Math.max(0.005, (altitude * 0.05) / 111320);
+}
+
+function coordKey(pluginId, lat, lon, gridSizeDegrees) {
+  const gridLat = Math.round(lat / gridSizeDegrees) * gridSizeDegrees;
+  const gridLon = Math.round(lon / gridSizeDegrees) * gridSizeDegrees;
+  return `${pluginId}_${gridLat.toFixed(4)},${gridLon.toFixed(4)}`;
+}
+
+function computeGroups(gridSize) {
+  const groups = new Map();
+  const clusterDisabledCache = new Map();
+  for (const item of rendered.values()) {
+    if (item.options?.disableClustering) continue;
+    const pluginId = item.entity.pluginId;
+    if (!clusterDisabledCache.has(pluginId)) {
+      const managed = window.WwvPluginRuntime?.plugins?.get(pluginId);
+      const plugin = managed?.instance || managed;
+      clusterDisabledCache.set(pluginId, plugin?.getLayerConfig?.()?.clusterEnabled === false);
+    }
+    if (clusterDisabledCache.get(pluginId)) continue;
+    const key = coordKey(pluginId, item.entity.latitude, item.entity.longitude, gridSize);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(item);
+  }
+  return groups;
+}
+
+function countGroupedEntities(groups) {
+  let count = 0;
+  for (const items of groups.values()) if (items.length >= 2) count += items.length;
+  return count;
+}
+
+function assignRingOffsets(stack) {
+  const count = stack.children.length;
+  let outerRadius = 0;
+  const spacingScale = window.innerWidth <= 768 ? 0.7 : 1.0;
+  if (count <= 18) {
+    const circumference = count * (45 * spacingScale);
+    const radius = Math.max(55 * spacingScale, circumference / (2 * Math.PI));
+    outerRadius = radius;
+    for (let i = 0; i < count; i++) {
+      const angle = (2 * Math.PI * i) / count - Math.PI / 2;
+      spiderOffsets.set(stack.children[i].key, {
+        targetX: radius * Math.cos(angle),
+        targetY: radius * Math.sin(angle),
+        currentX: 0,
+        currentY: 0,
+      });
+    }
+  } else {
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < count; i++) {
+      const n = i + 1;
+      const radius = (35 * spacingScale) * Math.sqrt(n);
+      const angle = n * goldenAngle - Math.PI / 2;
+      outerRadius = Math.max(outerRadius, radius);
+      spiderOffsets.set(stack.children[i].key, {
+        targetX: radius * Math.cos(angle),
+        targetY: radius * Math.sin(angle),
+        currentX: 0,
+        currentY: 0,
+      });
+    }
+  }
+  stack.outerRadius = outerRadius;
+}
+
+function applyGroups(groups) {
+  for (const key of Array.from(stacks.keys())) {
+    if (!groups.has(key) || groups.get(key).length < 2) {
+      const stack = stacks.get(key);
+      for (const child of stack.children) entityStackMembership.delete(child.key);
+      stacks.delete(key);
+    }
+  }
+  for (const [key, items] of groups.entries()) {
+    if (items.length < 2) continue;
+    const existing = stacks.get(key);
+    if (existing) {
+      const changed = existing.children.length !== items.length
+        || existing.children.some((child, index) => child.key !== items[index].key);
+      existing.hubItem = items[0];
+      existing.children = items;
+      if (changed && (existing.state === "expanded" || existing.state === "expanding")) {
+        existing.state = "collapsing";
+        existing.stateStartMs = Date.now();
+      }
+      assignRingOffsets(existing);
+    } else {
+      const stack = { id: key, hubItem: items[0], children: items, state: "collapsed", stateStartMs: Date.now(), outerRadius: 0, enforcedHidden: false };
+      assignRingOffsets(stack);
+      stacks.set(key, stack);
+    }
+    for (const item of items) entityStackMembership.set(item.key, key);
+  }
+}
+
+function rebuildStacks(force = false) {
+  if (!viewer || viewer.isDestroyed()) return;
+  const now = Date.now();
+  if (!force && now - lastRebuildMs < REBUILD_COOLDOWN_MS) return;
+  const altitude = viewer.camera?.positionCartographic?.height || 1000000;
+  const gridSize = calculateGridSizeDegrees(altitude);
+  const candidateGroups = computeGroups(gridSize);
+  const candidateGrouped = countGroupedEntities(candidateGroups);
+  if (stacks.size && lastAppliedGridSize > 0 && !force) {
+    const gridRatio = Math.abs(gridSize - lastAppliedGridSize) / lastAppliedGridSize;
+    if (gridRatio < 0.2) {
+      const currentGrouped = countGroupedEntities(computeGroups(lastAppliedGridSize));
+      if (candidateGrouped < currentGrouped) return;
+    }
+  }
+  lastRebuildMs = now;
+  lastAppliedGridSize = gridSize;
+  applyGroups(candidateGroups);
+}
+
+function expandStack(stackId) {
+  const stack = stacks.get(stackId);
+  if (!stack || stack.state === "expanded" || stack.state === "expanding") return;
+  stack.state = "expanding";
+  stack.stateStartMs = Date.now();
+}
+
+function collapseStack(stackId) {
+  const stack = stacks.get(stackId);
+  if (!stack || stack.state === "collapsed" || stack.state === "collapsing") return;
+  stack.state = "collapsing";
+  stack.stateStartMs = Date.now();
+}
+
+function findStackByEntityKey(key) {
+  const stackId = entityStackMembership.get(key);
+  return stackId ? stacks.get(stackId) : undefined;
+}
+
+function getClusterIcon(count, cssColor) {
+  const cacheKey = `${count}_${cssColor}`;
+  if (clusterIconCache.has(cacheKey)) return clusterIconCache.get(cacheKey);
+  const size = 36;
+  const center = size / 2;
+  const text = count > 99 ? "99+" : String(count);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><circle cx="${center}" cy="${center}" r="14" fill="rgba(15,23,42,.95)" stroke="${cssColor}" stroke-width="2.5"/><text x="${center}" y="${center + 1}" font-family="Inter,sans-serif" font-size="14px" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">${text}</text></svg>`;
+  const url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  clusterIconCache.set(cacheKey, url);
+  return url;
+}
+
+function manageHubBillboard(stack) {
+  if (!billboards) return;
+  let badge = hubBillboards.get(stack.id);
+  const cssColor = stack.hubItem.baseColor?.toCssColorString?.() || "#ffffff";
+  const expectedImage = getClusterIcon(stack.children.length, cssColor);
+  const anyExpanded = Array.from(stacks.values()).some((candidate) => candidate.state === "expanded" || candidate.state === "expanding");
+  const isExpanded = stack.state === "expanded" || stack.state === "expanding";
+  const faded = anyExpanded && !isExpanded;
+  const targetColor = faded ? new Cesium.Color(1, 1, 1, 0.18) : Cesium.Color.WHITE;
+  const visible = !stack.hubItem._occluded;
+  if (!badge || badge.isDestroyed?.()) {
+    badge = billboards.add({
+      position: stack.hubItem.posRef,
+      image: expectedImage,
+      color: targetColor,
+      horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
+      verticalOrigin: Cesium.VerticalOrigin.CENTER,
+      scaleByDistance: new Cesium.NearFarScalar(2e6, 1.0, 1.5e7, 0.5),
+      show: visible,
+      disableDepthTestDistance: stack.hubItem.options.disableDepthTestDistance ?? Number.POSITIVE_INFINITY,
+      id: { wwvKey: stack.hubItem.key, wwvEntity: stack.hubItem.entity },
+    });
+    hubBillboards.set(stack.id, badge);
+  } else {
+    badge.position = stack.hubItem.posRef;
+    if (badge.image !== expectedImage) badge.image = expectedImage;
+    badge.color = targetColor;
+    badge.show = visible;
+  }
+}
+
+function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+
+function tickStackAnimation() {
+  const now = Date.now();
+  for (const [stackId, badge] of Array.from(hubBillboards.entries())) {
+    if (!stacks.has(stackId)) {
+      billboards?.remove(badge);
+      hubBillboards.delete(stackId);
+    }
+  }
+  for (const stack of stacks.values()) {
+    const elapsed = now - stack.stateStartMs;
+    const t = Math.min(elapsed / STACK_ANIM_DURATION_MS, 1);
+    if (stack.state === "expanding" && t >= 1) stack.state = "expanded";
+    if (stack.state === "collapsing" && t >= 1) stack.state = "collapsed";
+    if (stack.state === "collapsed") {
+      if (!stack.enforcedHidden) {
+        for (const child of stack.children) {
+          if (child.primitive && !child.primitive.isDestroyed?.()) child.primitive.show = false;
+          if (child.primitive?.pixelOffset) child.primitive.pixelOffset = new Cesium.Cartesian2(0, 0);
+        }
+        stack.enforcedHidden = true;
+      }
+    } else {
+      stack.enforcedHidden = false;
+      for (const child of stack.children) {
+        const offset = spiderOffsets.get(child.key);
+        const primitive = child.primitive;
+        if (!offset || !primitive || primitive.isDestroyed?.()) continue;
+        if (stack.state === "expanding") {
+          offset.currentX = lerp(0, offset.targetX, easeOut(t));
+          offset.currentY = lerp(0, offset.targetY, easeOut(t));
+        } else if (stack.state === "collapsing") {
+          offset.currentX = lerp(offset.targetX, 0, easeOut(t));
+          offset.currentY = lerp(offset.targetY, 0, easeOut(t));
+        } else {
+          offset.currentX = offset.targetX;
+          offset.currentY = offset.targetY;
+        }
+        if (primitive.pixelOffset !== undefined) primitive.pixelOffset = new Cesium.Cartesian2(offset.currentX, offset.currentY);
+        const shouldShow = !child._occluded;
+        if (primitive.show !== shouldShow) primitive.show = shouldShow;
+      }
+    }
+    if (stack.children.length > 1) manageHubBillboard(stack);
+  }
+  return Array.from(stacks.values()).some((stack) => stack.state === "expanding" || stack.state === "collapsing");
+}
+
+function handleEntityClick(key) {
+  const stack = key ? findStackByEntityKey(key) : null;
+  if (stack && stack.children.length > 1) {
+    if (stack.state === "collapsed" || stack.state === "collapsing") {
+      expandStack(stack.id);
+      if (expandedStackId && expandedStackId !== stack.id) collapseStack(expandedStackId);
+      expandedStackId = stack.id;
+    }
+  } else if (expandedStackId) {
+    collapseStack(expandedStackId);
+    expandedStackId = null;
+  }
+  window.WwvWasmBridge?.selectEntity?.(key || "");
+  viewer?.scene?.requestRender?.();
+}
 
 function reportCamera() {
   if (!viewer || !window.WwvWasmBridge?.updateCamera) return;
@@ -400,13 +660,13 @@ window.WwvCesiumBridge = {
     billboards = viewer.scene.primitives.add(new Cesium.BillboardCollection({ scene: viewer.scene }));
     labels = viewer.scene.primitives.add(new Cesium.LabelCollection({ scene: viewer.scene }));
     viewer.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(-30, 25, 18_000_000), duration: 0 });
-    viewer.scene.preRender.addEventListener(() => { updateEntityAnimation(); updateHorizonCulling(); });
-    viewer.camera.moveEnd.addEventListener(reportCamera);
+    viewer.scene.preRender.addEventListener(() => { updateEntityAnimation(); updateHorizonCulling(); if (tickStackAnimation()) viewer.scene.requestRender(); });
+    viewer.camera.moveEnd.addEventListener(() => { rebuildStacks(false); reportCamera(); });
     setTimeout(reportCamera, 1000);
     const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
     handler.setInputAction((movement) => {
       const key = pickedKey(viewer.scene.pick(movement.position));
-      window.WwvWasmBridge?.selectEntity?.(key || "");
+      handleEntityClick(key || "");
     }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
     let lastHover = 0;
     handler.setInputAction((movement) => {
@@ -431,6 +691,8 @@ window.WwvCesiumBridge = {
     for (const key of Array.from(rendered.keys())) {
       if (!current.has(key)) removePrimitive(key);
     }
+    rebuildStacks(true);
+    tickStackAnimation();
     viewer.scene.requestRender();
   },
   upsertEntity(row) {
@@ -463,6 +725,12 @@ window.WwvCesiumBridge = {
   clearEntities() {
     if (!viewer) return;
     for (const key of Array.from(rendered.keys())) removePrimitive(key);
+    for (const badge of hubBillboards.values()) billboards?.remove(badge);
+    hubBillboards.clear();
+    stacks.clear();
+    spiderOffsets.clear();
+    entityStackMembership.clear();
+    expandedStackId = null;
     viewer.scene.requestRender();
   },
 };

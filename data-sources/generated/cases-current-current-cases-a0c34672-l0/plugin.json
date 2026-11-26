@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/X3dmaNvzWUnemDAc/arcgis/rest/services/Cases_current/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Current Cases' from 'Cases_current'. A feature layer view used in the Community Impact Dashboard to view current case information. Active is not accurate for cases reported after April 21, 2020. After April 21, 2020, only Confirmed, Deaths and New is accurate.",
+  "format": "declarative",
+  "id": "arcgis.a0c346726173.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Cases_current: Current Cases",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a0c346726173429c96ebbd140fcdf930",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a0c346726173429c96ebbd140fcdf930",
+    "layerName": "Current Cases",
+    "license": "see upstream item/service terms",
+    "modified": 1589929480000,
+    "numViews": 1852258,
+    "owner": "merrilee",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/X3dmaNvzWUnemDAc/arcgis/rest/services/Cases_current/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

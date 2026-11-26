@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/contours-geographiques-tres-simplifies-des-departements-2019/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es est une simplification des donn\u00e9es g\u00e9ographiques transmise par l'IGN dans le produit ADMIN EXPRESS. Les contours g\u00e9ographiques des r\u00e9gions de la France M\u00e9tropolitaine ont \u00e9t\u00e9 simplifi\u00e9s en gardant la typologie avec l'algorithme de Douglas (param\u00e8tre de tol\u00e9rance fix\u00e9 \u00e0 0.03) Le produit ADMIN EXPRESS d\u00e9crit le d\u00e9coupage administratif du territoire m\u00e9tropolitain et ultra-marin. Les donn\u00e9es source du produit ADMIN EXPRESS sont mises \u00e0 jour en continu, le produit est ensuite d\u00e9riv\u00e9 mensuellement. Sa g\u00e9om\u00e9trie est celle de la BD CARTO\u00ae . Il permet d\u2019effectuer des croisements avec d\u2019autres sources donn\u00e9es dans le but de construire des repr\u00e9sentations th\u00e9matiques du territoire selon une granularit\u00e9 administrative. Le jeu de donn\u00e9e pr\u00e9sent d\u00e9taille le d\u00e9coupage administratif des",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_dep",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "id": "id",
+      "insee_dep": "insee_dep",
+      "insee_reg": "insee_reg",
+      "nom_dep": "nom_dep",
+      "nom_dep_min": "nom_dep_min",
+      "region": "region",
+      "region_min": "region_min"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.contoursgeographiquestressimplifiesd.95c4c9db",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Contours g\u00e9ographiques tr\u00e8s simplifi\u00e9s des d\u00e9partements \u2013 2019",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "contours-geographiques-tres-simplifies-des-departements-2019",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/contours-geographiques-tres-simplifies-des-departements-2019/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

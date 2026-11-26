@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_CADASTRAL_SURVEY_PLAN/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "This dataset contains charting data for a range of plan types used by surveyors when searching for cadastral information. While these plans may be useful, extreme care must be taken when using plans that have not been signed by a registered surveyor and/or have not been examined by the ACT Office of the Surveyor-General within the City and Environment Directorate, or its predecessor. The plan types included in this dataset are: Investigation Survey Plans - Non Series (Prefix: INV) Investigation Survey Plans - Series (Prefix: INVC) Road Survey Plans - Urban (Prefix: RSP) Road Survey Plans - Rural (Prefix: RP) MS Plans (Prefix: MS) Miscellaneous Plans (Prefix: MISC) Radial Investigation Plans (Prefix: RAD) RM Sheets (Prefix: RM) CM Sheets (Prefix: CM) Territory Border Plans (Prefix: TBP or F",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.c71ec3b119",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ACTGOV CADASTRAL SURVEY PLAN: ACTGOV CADASTRAL SURVEY PLAN",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "actgov-cadastral-survey-plan",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_CADASTRAL_SURVEY_PLAN/FeatureServer/0",
+    "layerName": "ACTGOV CADASTRAL SURVEY PLAN",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_CADASTRAL_SURVEY_PLAN/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

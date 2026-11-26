@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/medecins/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es reprend les informations publi\u00e9es en Open Data par l'assurance maladie. Il r\u00e9portorie les professionnels de sant\u00e9 exer\u00e7ant en France. Pour chaque professionnel de sant\u00e9, le jeu de donn\u00e9es fournit les informations suivantes : - La profession du professionnel de sant\u00e9 - Les actes techniques r\u00e9alis\u00e9s par le professionnel de sant\u00e9. Les correspondances pour les codes CCAM peuvent \u00eatre trouv\u00e9es ici. - La convention \u00e0 laquelle le professionnel est rattach\u00e9, et les tarifs moyens pratiqu\u00e9s par le professionnel selon l'acte m\u00e9dical r\u00e9alis\u00e9 - L'utilisation ou non de la t\u00e9l\u00e9transmission des soins par le professionnel de sant\u00e9. - L'adresse du lieu o\u00f9 le professionnel exerce et les coordonn\u00e9es g\u00e9ographiques associ\u00e9es Ces donn\u00e9es sont mise \u00e0 jour tous les 3 mois pour l'Assurance Maladi",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_name",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "civilite": "civilite",
+      "column_10": "column_10",
+      "column_11": "column_11",
+      "column_12": "column_12",
+      "column_13": "column_13",
+      "column_14": "column_14",
+      "column_15": "column_15",
+      "column_16": "column_16"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.medecins.9ff80b4d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Annuaire Sant\u00e9 : Liste, localisation et tarifs des professionnels de sant\u00e9",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "medecins",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/medecins/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

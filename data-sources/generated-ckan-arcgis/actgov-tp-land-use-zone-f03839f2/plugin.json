@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_TP_LAND_USE_ZONE/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " Zoning determines how the land can be used and what can be built. These differences are shown by a different colour in the Territory Plan Map. There are 23 different zones which are divided into 7 main groups: Residential; Commercial; Industrial; Community Facility; Parks and Recreation; Transport and Services; and Non Urban Zones. The Territory Plan is the key statutory planning document in the ACT, providing the policy framework for the administration of planning in the ACT. It is changed from time to time due to social, economic and environmental reasons. The Territory Plan is used to manage development, in particular the way in which land is used and what can be built. It is used in assessment of development applications and to guide the development of new estate areas (future urban l",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.f03839f297",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ACTGOV TP LAND USE ZONE: Territory Plan Land Use Zones",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 1,
+    "ckanPackage": "actgov-tp-land-use-zone",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_TP_LAND_USE_ZONE/FeatureServer/1",
+    "layerName": "Territory Plan Land Use Zones",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_TP_LAND_USE_ZONE/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

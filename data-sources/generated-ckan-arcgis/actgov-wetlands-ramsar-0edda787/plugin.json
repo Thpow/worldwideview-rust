@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Wetlands_RAMSAR/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " The Ramsar Convention encourages the designation of sites containing representative, rare or unique wetlands, or wetlands that are important for conserving biological diversity. Once designated, these sites are added to the Convention's List of Wetlands of International Importance and become known as Ramsar sites. The Ginini Flats Wetlands in Namadgi National Park is the only Ramsar site in the ACT. The Ginini Flats Wetland Complex is the largest intact Sphagnum bog and fen community in the Australian Alps. It was first listed as a Ramsar wetland of international importance in 1996. In designating a wetland as a Ramsar site, countries agree to establish and oversee a management framework aimed at conserving the wetland and ensuring its wise use. Boundary supplied to Commonwealth for RAMSA",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.0edda787e2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ACTGOV Wetlands Ramsar: ACT Wetlands Ramsar",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "actgov-wetlands-ramsar",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Wetlands_RAMSAR/FeatureServer/0",
+    "layerName": "ACT Wetlands Ramsar",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Wetlands_RAMSAR/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

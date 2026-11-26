@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/oJtolNh5k8HxCVtB/arcgis/rest/services/UAS_WEBLAYER/FeatureServer/10/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AEROPUERTOS' from 'UAS_WEBLAYER'. Visualizaci\u00f3n de ZNVD, restricci\u00f3n de aeropuertos y helipuertos.",
+  "format": "declarative",
+  "id": "arcgis.dd6847bda9c3.l10",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "UAS_WEBLAYER: AEROPUERTOS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#60a5fa",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dd6847bda9c34cfe90c4c957ae8df7ea",
+    "arcgisLayerId": 10,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dd6847bda9c34cfe90c4c957ae8df7ea",
+    "layerName": "AEROPUERTOS",
+    "license": "see upstream item/service terms",
+    "modified": 1772898019000,
+    "numViews": 1640211,
+    "owner": "jaime.rodriguez_Aerocivil",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/oJtolNh5k8HxCVtB/arcgis/rest/services/UAS_WEBLAYER/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

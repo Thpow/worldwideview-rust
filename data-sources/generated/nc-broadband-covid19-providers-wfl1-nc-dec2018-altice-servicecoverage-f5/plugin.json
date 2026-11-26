@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/mSDBiLWaIfH92NqI/arcgis/rest/services/NC_Broadband_COVID19_Providers_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NC_Dec2018_Altice_ServiceCoverage' from 'NC_Broadband_COVID19_Providers_WFL1'. Map showing coverage areas of broadband providers offering reduced or free internet service in response to Coronavirus response efforts in first quarter of 2020.",
+  "format": "declarative",
+  "id": "arcgis.f591446b4c07.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "NC_Broadband_COVID19_Providers_WFL1: NC_Dec2018_Altice_ServiceCoverage",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f591446b4c074fb98051020e77de4a2d",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f591446b4c074fb98051020e77de4a2d",
+    "layerName": "NC_Dec2018_Altice_ServiceCoverage",
+    "license": "see upstream item/service terms",
+    "modified": 1585334834000,
+    "numViews": 1319925,
+    "owner": "bdshelton",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/mSDBiLWaIfH92NqI/arcgis/rest/services/NC_Broadband_COVID19_Providers_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

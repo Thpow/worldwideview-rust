@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/hydrographie-surfaces-deau/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es d\u00e9taille les surfaces d'eau terrestres, naturelles ou artificielles pr\u00e9sentes dans le th\u00e8me Hydrographie de le BD TOPO \u00ae Toutes les surfaces d\u2019eau de plus de 20 m de long sont incluses, ainsi que les cours d\u2019eau de plus de 7,5 m de large. Les cours d\u2019eau de plus de 5 m de large sont ajout\u00e9s lorsqu\u2019ils sont situ\u00e9s entre deux surfaces d\u2019eau, ou en prolongation d\u2019une surface d\u2019eau vers la source. Tous les bassins ma\u00e7onn\u00e9s de plus de 10 m sont inclus.Les zones inondables p\u00e9riph\u00e9riques (zone p\u00e9riph\u00e9rique d\u2019un lac de barrage, d\u2019un \u00e9tang \u00e0 niveau variable) de plus de 20 m de large sont incluses (attribut REGIME=Intermittent) Le th\u00e8me Hydrographie de le BD TOPO \u00ae contient le r\u00e9seau hydrographique : les cours d\u2019eau, les surfaces d\u2019eau, les r\u00e9servoirs et autres points d\u2019eau. Ce th",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "epci_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "commune": "commune",
+      "id": "id",
+      "nature": "nature",
+      "prec_alti": "prec_alti",
+      "prec_plani": "prec_plani",
+      "regime": "regime",
+      "z_moyen": "z_moyen"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.hydrographiesurfacesdeau.2e32271e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Hydrographie : Surfaces d'eau",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "hydrographie-surfaces-deau",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/hydrographie-surfaces-deau/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/BC_Basins_GoogleMapPL/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BC_Basins_GoogleMapPL' from 'BC major basins'. Watershed boundaries for major river basins in British Columbia. Used for map products produced by the River Forecast Centre.",
+  "format": "declarative",
+  "id": "arcgis.7fe30c4a1cc3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "BC major basins: BC_Basins_GoogleMapPL",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7fe30c4a1cc34d14b560d868429bda35",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7fe30c4a1cc34d14b560d868429bda35",
+    "layerName": "BC_Basins_GoogleMapPL",
+    "license": "see upstream item/service terms",
+    "modified": 1573165971000,
+    "numViews": 1606599,
+    "owner": "EM.RFC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/BC_Basins_GoogleMapPL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

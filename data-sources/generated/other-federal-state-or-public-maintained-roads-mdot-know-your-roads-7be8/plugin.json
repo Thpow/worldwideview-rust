@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/Other_Federal_State_and_Public_Maintained_Roads/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MDOT Know Your Roads' from 'Other Federal, State or Public Maintained Roads'. Other Federal State and Public Maintained Roads",
+  "format": "declarative",
+  "id": "arcgis.7be868425af1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Other Federal, State or Public Maintained Roads: MDOT Know Your Roads",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7be868425af14c2dac24c5ab7da174d0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7be868425af14c2dac24c5ab7da174d0",
+    "layerName": "MDOT Know Your Roads",
+    "license": "see upstream item/service terms",
+    "modified": 1701209100000,
+    "numViews": 1396384,
+    "owner": "MDOTSHA.GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/Other_Federal_State_and_Public_Maintained_Roads/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

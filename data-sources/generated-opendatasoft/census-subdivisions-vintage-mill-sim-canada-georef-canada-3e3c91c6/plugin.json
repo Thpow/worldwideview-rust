@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-canada-census-subdivision-millesime/exports/json?limit=5000"
+  },
+  "description": " This dataset is part of the Geographical repository maintained by Opendatasoft. This dataset contains data for all Census Subdivisions in Canada. Census subdivision (CSD) is the general term for municipalities (as determined by provincial/territorial legislation) or areas treated as municipal equivalents for statistical purposes ( e.g. , Indian reserves, Indian settlements and unorganized territories). Processors and tools are using this data. Enhancements Added ISO 3166-3 codes. Simplify geometries to provide better performance across the services. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "prov_name_en",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cd_code": "cd_code",
+      "cd_name_en": "cd_name_en",
+      "csd_area_code": "csd_area_code",
+      "csd_code": "csd_code",
+      "csd_name_en": "csd_name_en",
+      "prov_code": "prov_code",
+      "prov_name_en": "prov_name_en",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georefcanadacensussubdivisionmillesi.3e3c91c6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Census subdivisions - Vintage/Mill\u00e9sim\u00e9 - Canada",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-canada-census-subdivision-millesime",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-canada-census-subdivision-millesime/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

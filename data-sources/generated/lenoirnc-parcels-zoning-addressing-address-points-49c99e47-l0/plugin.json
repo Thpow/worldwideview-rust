@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/nJbIFHiSnaX0z0hS/arcgis/rest/services/LenoirNC_Parcels_Zoning_Addressing/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Address_Points' from 'LenoirNC_Parcels_Zoning_Addressing'. Lenoir NC Public GIS Viewer",
+  "format": "declarative",
+  "id": "arcgis.49c99e47ec3c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "LenoirNC_Parcels_Zoning_Addressing: Address_Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "49c99e47ec3c43c8b19218445718df33",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=49c99e47ec3c43c8b19218445718df33",
+    "layerName": "Address_Points",
+    "license": "see upstream item/service terms",
+    "modified": 1668622851000,
+    "numViews": 1964677,
+    "owner": "tpenegar",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/nJbIFHiSnaX0z0hS/arcgis/rest/services/LenoirNC_Parcels_Zoning_Addressing/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

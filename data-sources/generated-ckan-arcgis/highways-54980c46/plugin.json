@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://maps.wigan.gov.uk/arcgis/rest/services/OpenData/Highways/MapServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "Maintained Highways Areas in Wigan - This data is for reference purposes only, all enquiries around highway limits should be directed to networkmanagement@wigan.gov.uk ",
+  "format": "declarative",
+  "id": "ckan-arcgis.ukgov.54980c46da",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "Highways: Highways",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "highways18",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://opendata.wigan.gov.uk/maps/9b2a5860df7341abb4796dbbfc7ece6f",
+    "layerName": "Highways",
+    "license": "see upstream terms",
+    "packageVersion": 1,
+    "portal": "uk-gov",
+    "serviceUrl": "https://maps.wigan.gov.uk/arcgis/rest/services/OpenData/Highways/MapServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

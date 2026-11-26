@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://maps.wigan.gov.uk/arcgis/rest/services/Asset_Management_Planning/Assets_OpenData/MapServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " The Council\u2019s property portfolio is spread throughout the Borough and includes, e.g. community schools, libraries, sports centres, parks, cemeteries, open space, social care premises, car parks, markets and offices. It includes sites which are Council owned (freehold) and those that we occupy as tenants under leases or other arrangements. Not all Council ownerships are shown and specifically excluded from this data is social housing, garages rented as part of a housing tenancy agreement, rent free properties provided by traders, operational railways and canals, operational public highways, assets of national security, information deemed inappropriate for public access as a result of data protection and/or disclosure controls, details of individual tenanted properties and vacant properties",
+  "format": "declarative",
+  "id": "ckan-arcgis.ukgov.1d7413ccdc",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "Wigan Council Asset Boundaries: Asset Boundaries",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "wigan-council-asset-boundaries29",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://opendata.wigan.gov.uk/maps/c40fefcae6d749e7b1639e7142f62368",
+    "layerName": "Asset Boundaries",
+    "license": "see upstream terms",
+    "packageVersion": 1,
+    "portal": "uk-gov",
+    "serviceUrl": "https://maps.wigan.gov.uk/arcgis/rest/services/Asset_Management_Planning/Assets_OpenData/MapServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

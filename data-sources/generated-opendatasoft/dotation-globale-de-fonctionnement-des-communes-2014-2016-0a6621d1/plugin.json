@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/dotation-globale-de-fonctionnement-des-communes/exports/json?limit=5000"
+  },
+  "description": " Evolution de la dotation globale de fonctionnement entre 2014 et 2016 dans les 36.000 communes fran\u00e7aises. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_com",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cumul2014old": "cumul2014old",
+      "cumul2015old": "cumul2015old",
+      "cumul2016old": "cumul2016old",
+      "insee_com": "insee_com",
+      "nom_com": "nom_com",
+      "nomcn": "nomcn",
+      "nouvellecommune": "nouvellecommune",
+      "popucommuneancienne": "popucommuneancienne"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dotationglobaledefonctionnementdesco.0a6621d1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Dotation globale de fonctionnement des communes 2014 - 2016",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dotation-globale-de-fonctionnement-des-communes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/dotation-globale-de-fonctionnement-des-communes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

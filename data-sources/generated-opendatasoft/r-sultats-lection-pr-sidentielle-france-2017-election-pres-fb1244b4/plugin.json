@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/election-presidentielle-2017/exports/json?limit=5000"
+  },
+  "description": " Les r\u00e9sultats seront progressivement mis en ligne pour t\u00e9l\u00e9chargement \u00e0 partir du 23 avril 20h00 pour le 1er tour et du 7 mai 20h00 pour le 2nd tour. Aucun r\u00e9sultat d\u2019\u00e9lection, partiel ou d\u00e9finitif, ne peut \u00eatre communiqu\u00e9 au public par quelque moyen que ce soit avant la fermeture du dernier bureau de vote sur le territoire m\u00e9tropolitain (art. L. 52-2 du code \u00e9lectoral). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nompsn",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "coddpt": "coddpt",
+      "coddpt3car": "coddpt3car",
+      "codmindpt": "codmindpt",
+      "codreg": "codreg",
+      "codreg3car": "codreg3car",
+      "libdpt": "libdpt",
+      "libreg": "libreg",
+      "numtour": "numtour"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.electionpresidentielle2017.fb1244b4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9sultats \u00e9lection pr\u00e9sidentielle France 2017.",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "election-presidentielle-2017",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/election-presidentielle-2017/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

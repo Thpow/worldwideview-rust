@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Control_Zones_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Control Zones Public' from 'Control Zones Latest'. APHA Avian influenza Control Zones for disease control activities and surveillance around a poultry premises (GB) currently in force",
+  "format": "declarative",
+  "id": "arcgis.e36a7c4c620a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Control Zones Latest: Control Zones Public",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e36a7c4c620a4beb9685908346331dd8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e36a7c4c620a4beb9685908346331dd8",
+    "layerName": "Control Zones Public",
+    "license": "see upstream item/service terms",
+    "modified": 1774877881000,
+    "numViews": 1776350,
+    "owner": "geography.APHA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Control_Zones_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

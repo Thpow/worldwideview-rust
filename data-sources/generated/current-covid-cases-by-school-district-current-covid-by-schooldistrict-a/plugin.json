@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/GE4Idg9FL97XBa3P/arcgis/rest/services/COVID_Cases_by_School_POC/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Current_COVID_by_SchoolDistrict' from 'Current COVID Cases by School District'. Current COVID-19 Cases (Last Two Weeks)",
+  "format": "declarative",
+  "id": "arcgis.afc13113fb37.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Current COVID Cases by School District: Current_COVID_by_SchoolDistrict",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "afc13113fb374813b5cd13d8bbbdbb1a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=afc13113fb374813b5cd13d8bbbdbb1a",
+    "layerName": "Current_COVID_by_SchoolDistrict",
+    "license": "see upstream item/service terms",
+    "modified": 1662145575000,
+    "numViews": 1941660,
+    "owner": "heilmanh@oakgov.com_oakgov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/GE4Idg9FL97XBa3P/arcgis/rest/services/COVID_Cases_by_School_POC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

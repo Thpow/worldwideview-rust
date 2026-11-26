@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/UvqJJ6GFv4u5BZQj/arcgis/rest/services/EOC_Evacuation_Wildfire_App_Fire_Metrics_VL/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'EOC Evacuation Wildfire App Fire Metrics VL'. This is a view layer of the internal EOC Fire Response Metrics survey form. This view layer is consumed by the Wildfire & Evacuation Dashboard and will be used to communicate relevant fire and response information during a wildfire incident.",
+  "format": "declarative",
+  "id": "arcgis.fc839ec24885.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "EOC Evacuation Wildfire App Fire Metrics VL: survey",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fc839ec248854b97bee883b35af10829",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fc839ec248854b97bee883b35af10829",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1597935700000,
+    "numViews": 1511034,
+    "owner": "CountyofNevada",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/UvqJJ6GFv4u5BZQj/arcgis/rest/services/EOC_Evacuation_Wildfire_App_Fire_Metrics_VL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

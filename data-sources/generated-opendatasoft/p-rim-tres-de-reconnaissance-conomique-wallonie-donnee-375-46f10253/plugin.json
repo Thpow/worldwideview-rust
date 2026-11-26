@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/donnee-375-vues-inspire-perimetres-de-reconnaissance-economique-wallonie/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es localise les p\u00e9rim\u00e8tres de reconnaissance \u00e9conomique facilitant l'am\u00e9nagement de la zone d'activit\u00e9s \u00e9conomiques. Afin de promouvoir les investissements priv\u00e9s et donc le d\u00e9veloppement \u00e9conomique et social, le Gouvernement wallon s'est dot\u00e9, au cours de ces derni\u00e8res d\u00e9cennies, de mesures li\u00e9es \u00e0 l'am\u00e9nagement de zones sp\u00e9cifiques permettant la cr\u00e9ation d'infrastructures d\u2019accueil pour les activit\u00e9s \u00e9conomiques. Les moyens de cette politique sont consacr\u00e9s dans le d\u00e9cret du 11 mars 2004 plus commun\u00e9ment appel\u00e9 \"d\u00e9cret infrastructures\". L'objectif de ce d\u00e9cret est de permettre \u00e0 certains op\u00e9rateurs - principalement les pouvoirs publics (r\u00e9gion, communes et intercommunales) - d'exproprier des espaces destin\u00e9s \u00e0 accueillir des activit\u00e9s \u00e9conomiques. Le d\u00e9cret pr\u00e9voit \u00e9galem",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "affectatio": "affectatio",
+      "codecarto": "codecarto",
+      "codeservic": "codeservic",
+      "datearrete": "datearrete",
+      "histo": "histo",
+      "libelle": "libelle",
+      "liendoc": "liendoc",
+      "superfha": "superfha"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.donnee375vuesinspireperimetresdereco.46f10253",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tres de reconnaissance \u00e9conomique - Wallonie",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "donnee-375-vues-inspire-perimetres-de-reconnaissance-economique-wallonie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/donnee-375-vues-inspire-perimetres-de-reconnaissance-economique-wallonie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

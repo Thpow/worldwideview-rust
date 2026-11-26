@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/emplacement-des-forets-publiques/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es d\u00e9taille les for\u00eats publiques relevant du r\u00e9gime forestier : terrains domaniaux et communaux. Ces contours ne doivent pas \u00eatre consid\u00e9r\u00e9s comme un r\u00e9f\u00e9rentiel mais uniquement \u00e0 titre informatif. Ce jeu de donn\u00e9e est publi\u00e9 de mani\u00e8re annuelle par l'Office National des For\u00eats. La version republi\u00e9e correspond \u00e0 l'ann\u00e9e 2019. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_dep",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdom_frt": "cdom_frt",
+      "cinse_dep": "cinse_dep",
+      "code_insee_de_la_commune": "code_insee_de_la_commune",
+      "iidtn_frt": "iidtn_frt",
+      "llib_frt": "llib_frt",
+      "nom_de_la_commune": "nom_de_la_commune",
+      "nom_dep": "nom_dep",
+      "nom_reg": "nom_reg"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.emplacementdesforetspubliques.b9444e8c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Emplacement des For\u00eats publiques",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "emplacement-des-forets-publiques",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/emplacement-des-forets-publiques/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

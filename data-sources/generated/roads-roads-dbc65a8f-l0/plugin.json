@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/nOGTdfb4kF4dZljH/arcgis/rest/services/Roads/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Roads' from 'Roads'. Originally created to support address location and route planning. Route planning is now its primary function. Since address location is now supported by other data, this dataset may instead be developed to support road maintenance applications.",
+  "format": "declarative",
+  "id": "arcgis.dbc65a8f741a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Roads: Roads",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dbc65a8f741a42c79da23e5ddfbf56b3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dbc65a8f741a42c79da23e5ddfbf56b3",
+    "layerName": "Roads",
+    "license": "see upstream item/service terms",
+    "modified": 1689093657000,
+    "numViews": 1744686,
+    "owner": "GISAdmin_MontereyCo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/nOGTdfb4kF4dZljH/arcgis/rest/services/Roads/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

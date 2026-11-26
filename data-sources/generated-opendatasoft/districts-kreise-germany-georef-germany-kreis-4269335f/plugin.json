@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-germany-kreis/exports/json?limit=5000"
+  },
+  "description": " This dataset provides official, curated German district boundaries (Kreis / Kreise) for the latest available year, maintained as part of the Huwise Geographical Reference Repository (Georef). Key Use Cases Spatial Joins &amp; Regional Geocoding: Easily cross-reference your geographic data points (latitude/longitude) to determine which district (Kreis) or upper federal state (Land) they intersect with. Mid-Level Data Enrichment: Contains official district names and unique identifiers (such as krs_code and lan_code ) to aggregate regional business, health, or demographic data at a standardized intermediate level. Enhancements &amp; Data Quality Unlike raw geographic data, this dataset has been specifically optimized for web performance and data consistency: Enriched Identifiers: Added ISO 3",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "lan_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "krs_area_code": "krs_area_code",
+      "krs_code": "krs_code",
+      "krs_name": "krs_name",
+      "krs_name_short": "krs_name_short",
+      "krs_type": "krs_type",
+      "lan_code": "lan_code",
+      "lan_name": "lan_name",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georefgermanykreis.4269335f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Districts (Kreise) - Germany",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-germany-kreis",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-germany-kreis/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

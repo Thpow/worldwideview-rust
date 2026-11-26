@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/GHzIJInXzX8PVShz/arcgis/rest/services/BikePGH/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BikePGH Community Outreach' from 'BikePGH'. The master bike crash data sheet, the major data describes the time, weather, road condition, etc. when the accidents happened.",
+  "format": "declarative",
+  "id": "arcgis.fad89c5556bd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "BikePGH: BikePGH Community Outreach",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fad89c5556bd4d2d9e3cd0f161be5d45",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fad89c5556bd4d2d9e3cd0f161be5d45",
+    "layerName": "BikePGH Community Outreach",
+    "license": "see upstream item/service terms",
+    "modified": 1503689359000,
+    "numViews": 1700401,
+    "owner": "bikepgh",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/GHzIJInXzX8PVShz/arcgis/rest/services/BikePGH/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

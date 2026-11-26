@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Cat_Containment_Area/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " This polygon dataset shows the locations of ACT-wide Cat Containment Areas and Declared Cat Containment Areas in the Australian Capital Territory that are legislated by the ACT Government under the Domestic Animals Act 2000. From 1 July 2022, cat containment has been extended across the ACT for cats born on or after 1 July 2022 under Section 84AO(2) of the Act. This means, in ACT-wide cat containment areas, cats born on or after 1 July 2022 must be kept on your premises 24 hours a day. A number of suburbs across the ACT have been declared cat containment areas under the Domestic Animals (Cat Containment) Declaration 2019 (No 1) - Disallowable Instrument DI2019-33. This means in these suburbs that were declared cat containment areas, all cats (regardless of age) must be contained to their ",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.e23a9ff87f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ACTGOV Cat Containment Area: ACTGOV Cat Containment Area",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 1,
+    "ckanPackage": "actgov-cat-containment-area",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Cat_Containment_Area/FeatureServer/1",
+    "layerName": "ACTGOV Cat Containment Area",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Cat_Containment_Area/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

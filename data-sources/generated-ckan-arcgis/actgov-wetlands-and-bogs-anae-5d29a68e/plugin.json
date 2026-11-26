@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Wetlands_ANAE/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " Wetlands are important for many plants and wildlife in the ACT , as well as water quality for Canberra's drinking water catchment. This d ataset maps location of wetlands in the ACT including our Ramsar wetland (Ginini and Cheyenne Wetland Complex) , Directory of Important Wetlands Australia (DIWA), and ACT High Country B ogs and F ens (Nature Conservation Act 2014). The wetlands are classified using the ANAE Australian National Aquatic Ecosystem Framework by Cowood et al (2017). See Brooks (20 21 ) for the latest ANAE classification framework and method. To view the directory of important wetlands visit: https://www.environment.gov.au/water/wetlands/australian-wetlands-database/directory-important-wetlands More information on wetland conservation can be found at: https://www.act.gov.au/o",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.5d29a68ec4",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ACTGOV Wetlands and Bogs ANAE: ACT Important Wetlands",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "actgov-wetlands-and-bogs-anae",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Wetlands_ANAE/FeatureServer/0",
+    "layerName": "ACT Important Wetlands",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Wetlands_ANAE/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

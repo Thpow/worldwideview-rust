@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/communes-zrr-2017/exports/json?limit=5000"
+  },
+  "description": " La liste des communes class\u00e9es en zones de revitalisation rurale (ZRR) au 1er juillet 2017 est parue au Journal Officiel dans un arr\u00eat\u00e9 dat\u00e9 du 16/03/2017 . L\u2019Observatoire des Territoires du CGET met \u00e0 disposition ce nouveau classement sur son site internet et son application de cartographie interactive. Pr\u00e9cisions sur les variables : ZRR 2017 : Renseigne si la commune est class\u00e9e ou non class\u00e9e en ZRR \u00e0 partir du 01/07/2017. Les communes indiqu\u00e9es comme partiellement class\u00e9es sont les communes des Hauts de la r\u00e9union pour lesquelles le classement est infra-communal. Sont \u00e9galement renseign\u00e9es les communes de montagne qui ne sont plus class\u00e9es en ZRR en 2017 mais qui, \u00e9tant class\u00e9es en 2014, continuent \u00e0 b\u00e9n\u00e9ficier des effets du dispositif ZRR en application \u00e0 l'article 7 de la loi n\u00b02016",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "com17": "com17",
+      "departement": "departement",
+      "nom_commune": "nom_commune",
+      "zrr_2017": "zrr_2017"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.communeszrr2017.ab0f26a9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Communes class\u00e9es en zones de revitalisation rurale (ZRR) - 2017",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "communes-zrr-2017",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/communes-zrr-2017/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

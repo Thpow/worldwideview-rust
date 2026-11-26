@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/buildingref-france-arcep-mobile-site-5g/exports/json?limit=5000"
+  },
+  "description": " Localisation et bandes de fr\u00e9quences des antennes mobiles 5G en France M\u00e9tropolitaine : ce jeu de donn\u00e9es recense la derni\u00e8re version des sites 5G des diff\u00e9rents op\u00e9rateurs avec les fr\u00e9quences disponibles (700, 800, 1800, 2100, 3500 MHz) et les dates d'ouverture commerciale. Enrichissement ajout des hi\u00e9rarchies administratives. Source : data.gouv.fr ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "op_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "anfr_station_id": "anfr_station_id",
+      "com_code": "com_code",
+      "com_name": "com_name",
+      "frequency": "frequency",
+      "op_code": "op_code",
+      "op_name": "op_name",
+      "op_site_id": "op_site_id",
+      "release_date_5g": "release_date_5g"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.buildingreffrancearcepmobilesite5g.b445a3d4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Sites mobiles 5G - France",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "buildingref-france-arcep-mobile-site-5g",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/buildingref-france-arcep-mobile-site-5g/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

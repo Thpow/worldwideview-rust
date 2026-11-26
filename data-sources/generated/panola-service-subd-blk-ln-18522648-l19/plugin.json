@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/I6c0KK3K6U5XeoUz/arcgis/rest/services/Panola_Service/FeatureServer/19/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SUBD_BLK_LN' from 'Panola_Service'. Panola_Service",
+  "format": "declarative",
+  "id": "arcgis.1852264871cf.l19",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Panola_Service: SUBD_BLK_LN",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1852264871cf4ef180c5bf26fd3a0c7e",
+    "arcgisLayerId": 19,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1852264871cf4ef180c5bf26fd3a0c7e",
+    "layerName": "SUBD_BLK_LN",
+    "license": "see upstream item/service terms",
+    "modified": 1787602160000,
+    "numViews": 1583829,
+    "owner": "PanolaMS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/I6c0KK3K6U5XeoUz/arcgis/rest/services/Panola_Service/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

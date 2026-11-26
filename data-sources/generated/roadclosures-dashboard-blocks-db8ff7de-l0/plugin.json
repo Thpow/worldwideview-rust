@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Rj8QhN9Wb2hxHgpN/arcgis/rest/services/RoadClosures_dashboard_913eb0fb75d849f5aceff5fe6ffcf4bd/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Blocks' from 'RoadClosures_dashboard'. A feature layer view used to monitor current, planned, and past road blocks, closures, and detour routes.",
+  "format": "declarative",
+  "id": "arcgis.db8ff7de2013.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "RoadClosures_dashboard: Blocks",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "db8ff7de20134144b2adad0569ee1475",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=db8ff7de20134144b2adad0569ee1475",
+    "layerName": "Blocks",
+    "license": "see upstream item/service terms",
+    "modified": 1699605011000,
+    "numViews": 1325119,
+    "owner": "ericqueller",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Rj8QhN9Wb2hxHgpN/arcgis/rest/services/RoadClosures_dashboard_913eb0fb75d849f5aceff5fe6ffcf4bd/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

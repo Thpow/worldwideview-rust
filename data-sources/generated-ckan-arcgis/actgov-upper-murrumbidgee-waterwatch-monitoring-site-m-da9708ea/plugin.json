@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_WATERWATCH_SITE_DATA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " Upper Murrumbidgee Waterwatch engages the community in the environment through monitoring and caring for our catchments. We educate and raise awareness in schools and the community on issues concerning catchment health and we use data collected by volunteers to inform policy and on ground catchment management. Upper Murrumbidgee Waterwatch volunteers collect data on water quality, waterbug diversity and abundance, and riparian vegetation condition, in order to monitor the health of our waterways. This dataset shows the point locations of 298 monitoring sites in the Upper Murrumbidgee River catchment, and monthly measurements of pH, electrical conductivity, dissolved oxygen, phosphorus, nitrates, turbidity and water temperature taken at each site, 2015-2024. Detailed methods can be found i",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.da9708eab0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point",
+    "ckan"
+  ],
+  "name": "ACTGOV Upper Murrumbidgee Waterwatch Monitoring Site - Monthly Data: Waterwatch_site_data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "actgov-upper-murrumbidgee-waterwatch-monitoring-site-monthly-data",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_WATERWATCH_SITE_DATA/FeatureServer/0",
+    "layerName": "Waterwatch_site_data",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_WATERWATCH_SITE_DATA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

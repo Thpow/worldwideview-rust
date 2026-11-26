@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/repertoire-logements-locatifs-bailleurs-sociaux-2025/exports/json?limit=5000"
+  },
+  "description": " The inventory of social housing rentals ( R\u00e9pertoire des logements locatifs des bailleurs sociaux \u2014 RPLS, formerly known as R\u00e9pertoire du Parc Locatif Social ) aims to provide a comprehensive overview of the social housing stock managed by these landlords as of January 1st of any given year. It is populated using information submitted by social landlords, for whom providing annual data updates to the registry is mandatory. The detailed, housing-unit-level data extracted from this registry offers a precise view of the social housing stock. It includes information on location, technical characteristics of the units (construction type, number of rooms, floor area), financing methods, and energy performance certificates (EPC/DPE). The file provided here corresponds to the annual open data ext",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomvoie",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "dep_code": "dep_code",
+      "dep_libelle": "dep_libelle",
+      "epci_code": "epci_code",
+      "libdep": "libdep",
+      "libreg": "libreg",
+      "logement_id": "logement_id",
+      "reg_code": "reg_code",
+      "reg_libelle": "reg_libelle"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.repertoirelogementslocatifsbailleurs.4705884b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "2025 Social Housing Rental Inventory",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "repertoire-logements-locatifs-bailleurs-sociaux-2025",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/repertoire-logements-locatifs-bailleurs-sociaux-2025/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

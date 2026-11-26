@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/U7kxTIxKEKeXs30y/arcgis/rest/services/ESS_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ESS' from 'ESS_View'. Represents any open ESS centers during an active EOC for public viewing",
+  "format": "declarative",
+  "id": "arcgis.d313f027a4e1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "ESS_View: ESS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d313f027a4e147c8acb01e7f83a53144",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d313f027a4e147c8acb01e7f83a53144",
+    "layerName": "ESS",
+    "license": "see upstream item/service terms",
+    "modified": 1582650117000,
+    "numViews": 1398625,
+    "owner": "RDOS_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/U7kxTIxKEKeXs30y/arcgis/rest/services/ESS_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

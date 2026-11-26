@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/bureaux-vote-france-2017/exports/json?limit=5000"
+  },
+  "description": " Localisation des bureaux de vote en France pour les \u00e9lections de 2017. Ce jeu de donn\u00e9es a \u00e9t\u00e9 g\u00e9n\u00e9r\u00e9 automatiquement et peut donc contenir des erreurs, n'h\u00e9sitez pas \u00e0 nous les signaler. La localisation est obtenue grace \u00e0 la Base Adresses Nationale (BAN) \u00e0 partir des champs adresse, code postal et ville. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_bureau_vote",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "bureau_vote": "bureau_vote",
+      "code_bureau_vote": "code_bureau_vote",
+      "code_insee": "code_insee",
+      "code_postal": "code_postal",
+      "fermeture": "fermeture",
+      "nom_bureau_vote": "nom_bureau_vote",
+      "ouverture": "ouverture",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bureauxvotefrance2017.1b7a9759",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Bureaux de vote - France 2017",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bureaux-vote-france-2017",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/bureaux-vote-france-2017/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

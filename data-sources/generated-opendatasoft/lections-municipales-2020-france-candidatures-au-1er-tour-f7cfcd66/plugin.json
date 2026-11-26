@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/elections-municipales-2020-france-candidatures-au-1er-tour/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es d\u00e9taille les candidatures aux \u00e9lections municipales fran\u00e7aises 2020. Il est construit \u00e0 partir des fichiers publi\u00e9s par le Minist\u00e8re de l\u2019Int\u00e9rieur et retravaill\u00e9s par Christian Quest. Les informations pr\u00e9sentes contiennent les candidats et candidates, leurs listes d\u2019appartenance et affiliations politiques. Ces donn\u00e9es sont publi\u00e9es sous r\u00e9serve : des recours form\u00e9s devant le tribunal administratif par des candidats ou des listes de candidats dont la candidature a \u00e9t\u00e9 rejet\u00e9e et pour lesquels le jugement n'a pas encore \u00e9t\u00e9 rendu ; d'\u00e9ventuelles rectifications (erreurs de saisie, utilisation par les candidats de leur droit de rectification des donn\u00e9es personnelles les concernant). Les nuances politiques ont \u00e9t\u00e9 explicit\u00e9es, nous avons \u00e9galement rajout\u00e9 des colonnes pour l",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_commune": "code_commune",
+      "code_du_departement": "code_du_departement",
+      "libelle_abrege_liste": "libelle_abrege_liste",
+      "libelle_commune": "libelle_commune",
+      "libelle_du_departement": "libelle_du_departement",
+      "libelle_etendu_liste": "libelle_etendu_liste",
+      "ndeg_panneau_liste": "ndeg_panneau_liste",
+      "nuance_liste": "nuance_liste"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.electionsmunicipales2020francecandid.f7cfcd66",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9lections municipales 2020 - France - Candidatures au 1er tour",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "elections-municipales-2020-france-candidatures-au-1er-tour",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/elections-municipales-2020-france-candidatures-au-1er-tour/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

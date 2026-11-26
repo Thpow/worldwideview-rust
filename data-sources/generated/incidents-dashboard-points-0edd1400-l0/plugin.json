@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Rj8QhN9Wb2hxHgpN/arcgis/rest/services/Incidents_dashboard_913eb0fb75d849f5aceff5fe6ffcf4bd/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Points' from 'Incidents_dashboard'. A feature layer view used to monitor emergency incident locations and related information.",
+  "format": "declarative",
+  "id": "arcgis.0edd1400cb6b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Incidents_dashboard: Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0edd1400cb6b402da24390883b23306e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0edd1400cb6b402da24390883b23306e",
+    "layerName": "Points",
+    "license": "see upstream item/service terms",
+    "modified": 1699605011000,
+    "numViews": 1325330,
+    "owner": "ericqueller",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Rj8QhN9Wb2hxHgpN/arcgis/rest/services/Incidents_dashboard_913eb0fb75d849f5aceff5fe6ffcf4bd/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

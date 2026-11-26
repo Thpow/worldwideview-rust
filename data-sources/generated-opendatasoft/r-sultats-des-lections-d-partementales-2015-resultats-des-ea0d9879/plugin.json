@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/resultats-des-elections-departementales-2015/exports/json?limit=5000"
+  },
+  "description": "R\u00e9sultats des \u00e9lections d\u00e9partementales 2015, tours 1 et 2, par bureaux de vote Nota : le d\u00e9coupage communal, la nomenclature et les p\u00e9rim\u00e8tres des bureaux de vote enregistrent des \u00e9volutions entre les diff\u00e9rents scrutins",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "no_tour",
+    "latitude": "coord.lat",
+    "longitude": "coord.lon",
+    "properties": {
+      "code_bureau_de_vote": "code_bureau_de_vote",
+      "code_can": "code_can",
+      "code_commune": "code_commune",
+      "code_departement": "code_departement",
+      "commune": "commune",
+      "inscrits": "inscrits",
+      "libellz_can": "libellz_can",
+      "no_tour": "no_tour"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.resultatsdeselectionsdepartementales.ea0d9879",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9sultats des \u00e9lections d\u00e9partementales 2015",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "resultats-des-elections-departementales-2015",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coord",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/resultats-des-elections-departementales-2015/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

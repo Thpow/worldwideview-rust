@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-new-zealand-territorial-authority/exports/json?limit=5000"
+  },
+  "description": " 67 Territorial Authorities form the second tier of local government in New Zealand, comprising City Councils, District Councils, and Unitary Authorities (which combine both regional and territorial responsibilities). This dataset is part of the Huwise Geographical Reference Repository (Georef) , designed for spatial joins, geocoding, and map visualization. Boundaries are sourced from Stats NZ and enhanced by Huwise. Enhancements Geometries simplified for fast web rendering ISO 3166-3 area codes added Parent Regional Council code and name included Key Use Cases Spatial Joins: Match coordinates or IDs against official Territorial Authority boundaries. Mapping: Ready-to-use polygons for dashboards and thematic maps. Multi-Year Archive: Historical vintages for longitudinal analysis. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "reg_code": "reg_code",
+      "reg_name": "reg_name",
+      "ta_area_code": "ta_area_code",
+      "ta_code": "ta_code",
+      "ta_name": "ta_name",
+      "ta_name_lower": "ta_name_lower",
+      "ta_name_upper": "ta_name_upper",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georefnewzealandterritorialauthority.dfa2d86c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Territorial Authorities - New Zealand",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-new-zealand-territorial-authority",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-new-zealand-territorial-authority/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

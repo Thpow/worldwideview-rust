@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-france-departement-millesime/exports/json?limit=5000"
+  },
+  "description": " Contours officiels des 101 d\u00e9partements fran\u00e7ais (96 en m\u00e9tropole, 5 en outre-mer), mill\u00e9sim\u00e9s depuis 2015, avec leur statut urbain ou rural et, \u00e0 partir de 2020, les collectivit\u00e9s d'outre-mer pour couvrir l'ensemble du territoire. Ce jeu de donn\u00e9es fait partie du r\u00e9f\u00e9rentiel g\u00e9ographique Huwise (Georef) , utilis\u00e9 par les processeurs et outils de la plateforme pour les jointures spatiales, le g\u00e9ocodage et la cartographie. Enrichissements Statut urbain ou rural du d\u00e9partement, d'apr\u00e8s la DGCL, lorsqu'il est publi\u00e9 (jamais pour les collectivit\u00e9s d'outre-mer ; selon les ann\u00e9es, pas pour les DROM, la Corse et l'Alsace) Codes ISO 3166-3 de la zone (m\u00e9tropole, DROM, COM) Indicateur de collectivit\u00e9 territoriale unique Code SIREN du d\u00e9partement G\u00e9om\u00e9tries simplifi\u00e9es pour un affichage rapide sur ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "dep_code": "dep_code",
+      "dep_current_code": "dep_current_code",
+      "dep_name": "dep_name",
+      "dep_name_lower": "dep_name_lower",
+      "dep_name_upper": "dep_name_upper",
+      "reg_code": "reg_code",
+      "reg_name": "reg_name",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georeffrancedepartementmillesime.ebe4dc13",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9partements et Collectivit\u00e9s d'Outre-Mer - Mill\u00e9sim\u00e9 - France",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-france-departement-millesime",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-france-departement-millesime/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

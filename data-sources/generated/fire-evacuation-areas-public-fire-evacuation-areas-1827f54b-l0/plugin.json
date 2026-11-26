@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/nOGTdfb4kF4dZljH/arcgis/rest/services/Fire_Evacuation_Areas2_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire_Evacuation_Areas' from 'Fire_Evacuation_Areas_Public'. Wildfire evacuation areas per Monterey County Office of Emergency Services. ",
+  "format": "declarative",
+  "id": "arcgis.1827f54b7099.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Fire_Evacuation_Areas_Public: Fire_Evacuation_Areas",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1827f54b70994940a44c6f017a79cbf4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1827f54b70994940a44c6f017a79cbf4",
+    "layerName": "Fire_Evacuation_Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1653524171000,
+    "numViews": 1787899,
+    "owner": "GISAdmin_MontereyCo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/nOGTdfb4kF4dZljH/arcgis/rest/services/Fire_Evacuation_Areas2_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

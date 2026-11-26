@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/2iUE8l8JKrP2tygQ/arcgis/rest/services/lsr_24hour/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'lsr_24hour' from 'USA Local Storm Reports \u2013 Past 24 Hours'. National Weather Service Local Storm Reports from the past 24 Hours. Data is updated every 30 minutes. ",
+  "format": "declarative",
+  "id": "arcgis.bd948cf072ff.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "USA Local Storm Reports \u2013 Past 24 Hours: lsr_24hour",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bd948cf072ff477f97b6c6ea1d9e126e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bd948cf072ff477f97b6c6ea1d9e126e",
+    "layerName": "lsr_24hour",
+    "license": "see upstream item/service terms",
+    "modified": 1795707006000,
+    "numViews": 1873356,
+    "owner": "rbagby_gema",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/2iUE8l8JKrP2tygQ/arcgis/rest/services/lsr_24hour/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

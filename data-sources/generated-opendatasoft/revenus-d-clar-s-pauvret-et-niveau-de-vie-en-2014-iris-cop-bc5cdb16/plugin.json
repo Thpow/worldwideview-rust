@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/revenus-declares-pauvrete-et-niveau-de-vie-en-2015-iris/exports/json?limit=5000"
+  },
+  "description": " Les bases t\u00e9l\u00e9chargeables contiennent des indicateurs d\u00e9taill\u00e9s sur les revenus d\u00e9clar\u00e9s (avant redistribution). Niveau g\u00e9ographique : IRIS. Les r\u00e9sultats sur les revenus disponibles portent sur la France m\u00e9tropolitaine. Les r\u00e9sultats sur les revenus d\u00e9clar\u00e9s portent sur la France m\u00e9tropolitaine, la Martinique et La R\u00e9union. Les indicateurs sont soumis au secret statistique pour garantir la confidentialit\u00e9 des donn\u00e9es. La plupart des indicateurs propos\u00e9s sont non sommables. En compl\u00e9ment des donn\u00e9es, la base comprend le dictionnaire des variables pr\u00e9sentes dans la base et une documentation sur la source. Les donn\u00e9es 2014 sont propos\u00e9es dans la g\u00e9ographie en vigueur au 1 er janvier 2014 . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_dept",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "com": "com",
+      "dec_med14": "dec_med14",
+      "dec_pimp14": "dec_pimp14",
+      "dec_q114": "dec_q114",
+      "dec_tp6014": "dec_tp6014",
+      "iris": "iris",
+      "libcom": "libcom",
+      "libiris": "libiris"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.revenusdeclarespauvreteetniveaudevie.bc5cdb16",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Revenus d\u00e9clar\u00e9s, pauvret\u00e9 et niveau de vie en 2014 (IRIS) \u2013 copie",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "revenus-declares-pauvrete-et-niveau-de-vie-en-2015-iris",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/revenus-declares-pauvrete-et-niveau-de-vie-en-2015-iris/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

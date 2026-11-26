@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Streetlight_Control_Box_Assets/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " This point dataset shows the locations of Streetlight Control Boxes in the Australian Capital Territory. These assets are either owned or managed by City Services, City and Environment Directorate (CED). Assets managed and / or owned privately, by other ACT Government Directorates or by the Federal Government may not be included. The dataset includes streetlight controller boxes from ActewAGL\u2019s database as of June 30th 2017 in addition to new controller boxes that have been handed over to the ACT Government since then. The streetlight controller boxes are control points that allow a given circuit to be shut off for maintenance purposes but also act as the connection point for multiple circuits. These boxes can be housed inside an electrical substation or as a separate control box sometime",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.6d44cf041d",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point",
+    "ckan"
+  ],
+  "name": "ACTGOV Streetlight Control Box Assets: ACTGOV Streetlight Control Box Assets",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 1,
+    "ckanPackage": "actgov-streetlight-control-box-assets1",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Streetlight_Control_Box_Assets/FeatureServer/1",
+    "layerName": "ACTGOV Streetlight Control Box Assets",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Streetlight_Control_Box_Assets/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

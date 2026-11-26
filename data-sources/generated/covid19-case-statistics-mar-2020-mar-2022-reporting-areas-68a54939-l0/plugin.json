@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/PRoAPGnMSUqvTrzq/arcgis/rest/services/CoronavirusCases_public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Reporting Areas' from 'COVID19 Case Statistics (Mar 2020-Mar 2022)'. A feature layer view used in the Coronavirus Case Map Dashboard and Case Dashboard to view all case information.",
+  "format": "declarative",
+  "id": "arcgis.68a54939a341.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "COVID19 Case Statistics (Mar 2020-Mar 2022): Reporting Areas",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "68a54939a3414f2485ca97ec2ff14018",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=68a54939a3414f2485ca97ec2ff14018",
+    "layerName": "Reporting Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1736205733000,
+    "numViews": 1584818,
+    "owner": "GIS.Data_MOCO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/PRoAPGnMSUqvTrzq/arcgis/rest/services/CoronavirusCases_public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

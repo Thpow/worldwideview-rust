@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_WATERWATCH_REACH_DATA_POLY/FeatureServer/15/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " Upper Murrumbidgee Waterwatch engages the community in the environment through monitoring and caring for our catchments. We educate and raise awareness in schools and the community on issues concerning catchment health and we use data collected by volunteers to inform policy and on ground catchment management. Upper Murrumbidgee Waterwatch volunteers collect data on water quality, waterbug diversity and abundance, and riparian vegetation condition at over 200 sites in the catchment. To use these data to assess the health of our waterways and the broader catchment, sites are grouped into reaches (segments of waterways and/or related waterbodies) and the data are summarised and presented by reach. To ensure that data collected from a small number of sites can be considered representative of",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.56bb6e9f1b",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ACTGOV Upper Murrumbidgee Waterwatch Monitored Reach - Annual Data Waterbodies: Waterwatch_reach_data_poly_20250212",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 15,
+    "ckanPackage": "actgov-upper-murrumbidgee-waterwatch-monitored-reach-annual-data-waterbodies",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_WATERWATCH_REACH_DATA_POLY/FeatureServer/15",
+    "layerName": "Waterwatch_reach_data_poly_20250212",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_WATERWATCH_REACH_DATA_POLY/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

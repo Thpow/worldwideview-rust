@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/osm-france-defibrillator/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es g\u00e9olocalise les D\u00e9fibrillateurs Automatis\u00e9s Externes (DAE) en France. Les champs de ce jeu de donn\u00e9es respectent le sch\u00e9ma DAE du r\u00e9f\u00e9rentiel des donn\u00e9es publiques de schema.data.gouv.fr . Il se base sur les donn\u00e9es OpenStreetMap, qui sont ensuite compil\u00e9es et trait\u00e9es par Opendatasoft. Il est mis \u00e0 jour de mani\u00e8re mensuel afin de r\u00e9cup\u00e9rer les \u00e9l\u00e9ments OpenStreetMap les plus r\u00e9cents. Les champs pr\u00e9fix\u00e9s avec 'meta_' sont des informations suppl\u00e9mentaires produites par ODS. On y trouve des donn\u00e9es relatives \u00e0 l'historique des \u00e9l\u00e9ments ainsi qu'\u00e0 leurs divisions administratives. Les autres champs sont bas\u00e9s sur l'impl\u00e9mentation de Geodatamine . Tags Les tags OSM utilis\u00e9s pour extraire ces donn\u00e9es sont : emergency avec la valeur 'defibrillator' addr:* pour r\u00e9cup\u00e9rer les inf",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "meta_geo_point.lat",
+    "longitude": "meta_geo_point.lon",
+    "properties": {
+      "adr_num": "adr_num",
+      "adr_voie": "adr_voie",
+      "com_cp": "com_cp",
+      "com_insee": "com_insee",
+      "gid": "gid",
+      "lat_coor1": "lat_coor1",
+      "long_coor1": "long_coor1",
+      "name": "name"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.osmfrancedefibrillator.4f0e1cb4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9fibrillateurs Automatis\u00e9s Externes - France - donn\u00e9es OSM",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "osm-france-defibrillator",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "meta_geo_point",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/osm-france-defibrillator/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

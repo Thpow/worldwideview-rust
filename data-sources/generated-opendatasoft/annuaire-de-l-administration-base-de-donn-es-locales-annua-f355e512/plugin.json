@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/annuaire-de-ladministration-base-de-donnees-locales/exports/json?limit=5000"
+  },
+  "description": " Plus de 85 000 guichets publics de proximit\u00e9 recens\u00e9s partout en France : mairies, CCAS, gendarmeries, France Services, points-justice, missions locales, CPAM, tr\u00e9soreries et autres services d\u00e9concentr\u00e9s de l'\u00c9tat. Pour chaque guichet, le jeu de donn\u00e9es fournit son identit\u00e9 (nom, sigle, type d'organisme, SIRET/SIREN), ses coordonn\u00e9es de contact (adresse, t\u00e9l\u00e9phone, email, site web), ses horaires d'ouverture, sa g\u00e9olocalisation, ainsi que sa commune de rattachement. Cette base est produite et actualis\u00e9e par la Direction de l'information l\u00e9gale et administrative (DILA), qui l'alimente notamment \u00e0 partir des donn\u00e9es transmises par les organismes eux-m\u00eames ainsi que de partenaires comme Ma Boussole Aidants, France Travail ou le minist\u00e8re de la Justice. Source principale : data.gouv.fr - Annua",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_name",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "categorie": "categorie",
+      "codeinsee": "codeinsee",
+      "datemiseajour": "datemiseajour",
+      "id": "id",
+      "nom": "nom",
+      "pivotlocal": "pivotlocal",
+      "sigle": "sigle",
+      "type_organisme": "type_organisme"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.annuairedeladministrationbasededonne.f355e512",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Annuaire de l'administration - Base de donn\u00e9es locales",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "annuaire-de-ladministration-base-de-donnees-locales",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/annuaire-de-ladministration-base-de-donnees-locales/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

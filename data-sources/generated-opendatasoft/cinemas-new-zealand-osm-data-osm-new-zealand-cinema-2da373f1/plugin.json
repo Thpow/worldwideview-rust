@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/osm-new-zealand-cinema/exports/json?limit=5000"
+  },
+  "description": " This dataset geolocates cinemas in New Zealand. It is based on OpenStreetMap data, which is then compiled and processed by Opendatasoft. It is updated monthly to retrieve the most recent OpenStreetMap elements. Fields prefixed with 'meta_' are additional information produced by ODS. These include data about the history of elements as well as their administrative divisions. Other fields are based on the Geodatamine implementation. Tags The OSM tags used to extract this data are: amenity with the value 'cinema' name designates the cinema name brand or operator for the brand wikidata or brand:wikidata for the brand's wikidata identifier opening_hours for opening hours cinema:3D to know if there are 3D screens capacity for total capacity screens for the number of screens Please note that this",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "meta_geo_point.lat",
+    "longitude": "meta_geo_point.lon",
+    "properties": {
+      "capacity": "capacity",
+      "cinema3d": "cinema3d",
+      "marque": "marque",
+      "name": "name",
+      "nb_screens": "nb_screens",
+      "open_air": "open_air",
+      "opening_hours": "opening_hours",
+      "wheelchair": "wheelchair"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.osmnewzealandcinema.2da373f1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cinemas - New Zealand - OSM data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "osm-new-zealand-cinema",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "meta_geo_point",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/osm-new-zealand-cinema/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

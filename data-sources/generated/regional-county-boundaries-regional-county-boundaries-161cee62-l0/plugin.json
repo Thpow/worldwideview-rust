@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/Regional_County_Boundaries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Regional County Boundaries' from 'Regional County Boundaries'. In order for others to use the information in the Census TIGER data base in a geographic information system (GIS) or for other geographic applications,...",
+  "format": "declarative",
+  "id": "arcgis.161cee6222f8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Regional County Boundaries: Regional County Boundaries",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "161cee6222f8486e867178ba42688620",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=161cee6222f8486e867178ba42688620",
+    "layerName": "Regional County Boundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1793110373000,
+    "numViews": 1875196,
+    "owner": "HarrisCountyGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/Regional_County_Boundaries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

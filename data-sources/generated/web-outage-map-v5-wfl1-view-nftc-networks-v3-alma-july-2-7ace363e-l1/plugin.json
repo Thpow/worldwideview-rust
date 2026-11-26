@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/FL2hgnnUBlLMLuyj/arcgis/rest/services/Web_Outage_Map_V5_WFL1_view/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NFTC_Networks_V3_Alma_July_2' from 'Web_Outage_Map_V5_WFL1_view'. Outage map of service areas 200m buffer. Used for web outage map. DO NOT DELETE. Feb 24, 2025.",
+  "format": "declarative",
+  "id": "arcgis.7ace363e1ea1.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Web_Outage_Map_V5_WFL1_view: NFTC_Networks_V3_Alma_July_2",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7ace363e1ea140a99d53ccc166b9dde7",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7ace363e1ea140a99d53ccc166b9dde7",
+    "layerName": "NFTC_Networks_V3_Alma_July_2",
+    "license": "see upstream item/service terms",
+    "modified": 1740509533000,
+    "numViews": 1576975,
+    "owner": "kgolovchenko_NFTC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/FL2hgnnUBlLMLuyj/arcgis/rest/services/Web_Outage_Map_V5_WFL1_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

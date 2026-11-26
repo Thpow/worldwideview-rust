@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_ADMN_NEIGHBORHOOD_A/FeatureServer/13/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ADMN_NEIGHBORHOOD_A' from 'Statistical Neighborhood'. Many city agencies, such as the Denver Police Department and others, continue to use Statistical Neighborhoods as a convenient way of comparing one geographic area to another over time.",
+  "format": "declarative",
+  "id": "arcgis.3e57d472afbf.l13",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Statistical Neighborhood: ADMN_NEIGHBORHOOD_A",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3e57d472afbf4326867c1a4c9d4e7c91",
+    "arcgisLayerId": 13,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3e57d472afbf4326867c1a4c9d4e7c91",
+    "layerName": "ADMN_NEIGHBORHOOD_A",
+    "license": "see upstream item/service terms",
+    "modified": 1776201830000,
+    "numViews": 1662328,
+    "owner": "The_City_and_County_of_Denver",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_ADMN_NEIGHBORHOOD_A/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/elections-france-presidentielles-2022-1er-tour-par-bureau-de-vote/exports/json?limit=5000"
+  },
+  "description": "Ce jeu de donn\u00e9es contient les r\u00e9sultats du 1er tour des \u00e9lections pr\u00e9sidentielles 2022. Ces donn\u00e9es sont publi\u00e9es sous r\u00e9serve des recours form\u00e9s devant le tribunal administratif et d'\u00e9ventuelles rectifications (erreurs mat\u00e9rielles, utilisation par les candidats de leur droit de rectification des donn\u00e9es les concernant). Enrichissement Ajout des noms/codes des d\u00e9partements et r\u00e9gions. Ajout des coordonn\u00e9es des bureaux de vote (voir dataset ) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "dep_name",
+    "latitude": "location.lat",
+    "longitude": "location.lon",
+    "properties": {
+      "code_de_la_circonscription": "code_de_la_circonscription",
+      "code_du_b_vote": "code_du_b_vote",
+      "com_code": "com_code",
+      "com_name": "com_name",
+      "dep_code": "dep_code",
+      "dep_name": "dep_name",
+      "inscrits": "inscrits",
+      "libelle_de_la_circonscription": "libelle_de_la_circonscription"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.electionsfrancepresidentielles20221e.fc89ced0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9sultats des \u00e9lections pr\u00e9sidentielles 2022 - 1er tour - par bureau de vote",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "elections-france-presidentielles-2022-1er-tour-par-bureau-de-vote",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "location",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/elections-france-presidentielles-2022-1er-tour-par-bureau-de-vote/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

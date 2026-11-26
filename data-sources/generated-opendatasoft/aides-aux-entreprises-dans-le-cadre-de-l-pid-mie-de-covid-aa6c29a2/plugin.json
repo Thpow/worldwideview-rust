@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/aides-entreprises-covid-19-france-categorie-juridique/exports/json?limit=5000"
+  },
+  "description": " Le fonds de solidarit\u00e9 Dans le contexte de l'\u00e9pid\u00e9mie de COVID-19, l\u2019Etat a mis en place, avec les R\u00e9gions, un fonds de solidarit\u00e9 dot\u00e9 d\u20191,7 milliard d\u2019euros pour le mois de mars 2020 qui permettra le versement d\u2019une aide d\u00e9fiscalis\u00e9e allant jusqu\u2019\u00e0 1500 euros aux plus petites entreprises, aux ind\u00e9pendants, aux micro-entrepreneurs et aux professions lib\u00e9rales touch\u00e9s par la crise du coronavirus. Ce fonds sera maintenu autant que durera l\u2019urgence sanitaire. Pour obtenir d\u2019autres informations relatives au fonds de solidarit\u00e9, il est possible de consulter la page d\u2019information disponible sur https://www.impots.gouv.fr/portail/. Description des donn\u00e9es Ces donn\u00e9es sont issues : De la base Sirene des entreprises et de leurs \u00e9tablissements de l'INSEE ; Du code officiel g\u00e9ographique (COG) de l'",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "dep_code": "dep_code",
+      "dep_name": "dep_name",
+      "financial_support_count": "financial_support_count",
+      "nombre_entreprises": "nombre_entreprises",
+      "plan": "plan",
+      "reg_code": "reg_code",
+      "reg_name": "reg_name",
+      "total": "total"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.aidesentreprisescovid19francecategor.aa6c29a2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Aides aux entreprises dans le cadre de l'\u00e9pid\u00e9mie de COVID-19 en France - Cat\u00e9gorie juridique",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aides-entreprises-covid-19-france-categorie-juridique",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/aides-entreprises-covid-19-france-categorie-juridique/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

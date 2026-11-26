@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.conservation.ca.gov/server/rest/services/CGS/IW_MineralResourcesProgram/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Petition Reports' from 'California Mineral Resources Data Portal Web Layers'. Core feature layer containing all GIS data products produced by the California Geological Survey, Mineral Resources Program (MRP). This is a single location for updating data that will be displayed on the Department of Conservation, California Geological Survey website.",
+  "format": "declarative",
+  "id": "arcgis.c4dde033ae0c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "California Mineral Resources Data Portal Web Layers: Petition Reports",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c4dde033ae0c419da14d07208d426ba4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c4dde033ae0c419da14d07208d426ba4",
+    "layerName": "Petition Reports",
+    "license": "see upstream item/service terms",
+    "modified": 1747861239000,
+    "numViews": 1631217,
+    "owner": "gis_cadoc",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.conservation.ca.gov/server/rest/services/CGS/IW_MineralResourcesProgram/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

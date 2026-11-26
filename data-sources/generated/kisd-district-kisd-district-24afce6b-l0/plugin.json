@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/9CHraavTCffxXvGX/arcgis/rest/services/KISD_District/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'KISD_District' from 'KISD_District'. ISD Boundaries from Texas Education Agency records. Layer is used to visualize surrounds ISDs. Access source data here: https://tea.texas.gov/texas-schools/general-information/school-district-locator/data-download",
+  "format": "declarative",
+  "id": "arcgis.24afce6bab01.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "KISD_District: KISD_District",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "24afce6bab014e9ba92ffa05878e8eb8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=24afce6bab014e9ba92ffa05878e8eb8",
+    "layerName": "KISD_District",
+    "license": "see upstream item/service terms",
+    "modified": 1618940323000,
+    "numViews": 1395001,
+    "owner": "KatyISD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/9CHraavTCffxXvGX/arcgis/rest/services/KISD_District/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

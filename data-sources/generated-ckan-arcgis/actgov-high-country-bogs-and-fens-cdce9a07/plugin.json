@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Bogs_Fens/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " This layer contains information on the distribution and vegetation types of High Country Sphagnum Bogs and Fens in the ACT as defined by Nature Conservation (High Country Bogs and Associated Fens) Conservation Advice 2019 (Nature Conservation Act). The dataset includes areas of RAMSAR significance. The threatened Northern Corroboree Frogs are also associated with these ecosystems. Veg mapping was undertaken by Geoff Hope et al in 2009 and later revisited during mapping of ACT Vegetation Communities in 2015-2018 (Baines et al 2018). The ACT Scientific Committee determined that the ecological community High Country Bogs and Associated Fens is eligible for inclusion in the ACT Threatened Ecological Communities List in 2019. Most ACT High Country Bogs and Associated Fens communities are consi",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.cdce9a07ae",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ACTGOV High Country Bogs and Fens: ACT High Country Bogs and Fens",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "actgov-high-country-bogs-and-fens",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Bogs_Fens/FeatureServer/0",
+    "layerName": "ACT High Country Bogs and Fens",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Bogs_Fens/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

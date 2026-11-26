@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-australia-state-suburb-millesime/exports/json?limit=5000"
+  },
+  "description": " Official boundaries of Australia's suburbs and localities, the finest named places of its geography, about 15,300 in total, each linked to its Local Government Area and state or territory. Suburbs and localities are the ABS approximation of the officially gazetted suburbs and localities, built from whole Mesh Blocks: State Suburbs (SSC) before 2021, Suburbs and Localities (SAL) since. Suburb codes are reassigned with each ASGS edition (2021, 2026): compare vintages by name or geometry rather than by code. Non-spatial suburbs have not been included. This dataset is part of the Huwise Geographical Reference Repository (Georef) , designed for spatial joins, geocoding and map visualization. Enhancements Geometries simplified for fast web rendering ISO 3166-1 alpha-3 country code (AUS) added A",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ste_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "lga_code": "lga_code",
+      "lga_name": "lga_name",
+      "scc_area_code": "scc_area_code",
+      "scc_code": "scc_code",
+      "scc_name": "scc_name",
+      "ste_code": "ste_code",
+      "ste_name": "ste_name",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georefaustraliastatesuburbmillesime.8a7e503d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "State Suburbs - Vintage/Mill\u00e9sim\u00e9 - Australia",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-australia-state-suburb-millesime",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-australia-state-suburb-millesime/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

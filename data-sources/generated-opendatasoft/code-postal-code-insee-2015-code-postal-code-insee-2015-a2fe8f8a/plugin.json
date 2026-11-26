@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/code-postal-code-insee-2015/exports/json?limit=5000"
+  },
+  "description": " Croisement de la base Geofla\u00ae Communes 2015 et de la Base officielle des codes postaux. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_com",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_com": "code_com",
+      "id_geofla": "id_geofla",
+      "insee_com": "insee_com",
+      "nom_com": "nom_com",
+      "statut": "statut",
+      "x_centroid": "x_centroid",
+      "x_chf_lieu": "x_chf_lieu",
+      "y_chf_lieu": "y_chf_lieu"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.codepostalcodeinsee2015.a2fe8f8a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Code Postal - Code INSEE 2015",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "code-postal-code-insee-2015",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/code-postal-code-insee-2015/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

@@ -449,6 +449,77 @@ async fn mcp_post(
                         json!({"success":true,"data":{"pluginId":plugin_id,"entities":entities,"count":entities.len(),"truncated":count>200}}),
                     ))
                 }
+                "set_filter" => {
+                    let Some(plugin_id) = args.get("pluginId").and_then(Value::as_str) else {
+                        return Ok(text_result(id, json!("pluginId is required")));
+                    };
+                    if plugin_id.is_empty() {
+                        return Ok(text_result(id, json!("pluginId is required")));
+                    }
+                    if let Err(error) = parse_inline_filters(&args) {
+                        return Ok(text_result(id, json!(error)));
+                    }
+                    let Some(filters) = args.get("filters").and_then(Value::as_object) else {
+                        return Ok(text_result(id, json!("filters must be an object")));
+                    };
+                    let command =
+                        json!({"type":"setFilter","pluginId":plugin_id,"filters":filters});
+                    match enqueue_session_command(&state, &user_id, &args, command) {
+                        Ok(_) => Ok(text_result(
+                            id,
+                            json!(format!(
+                                "set_filter command enqueued for '{plugin_id}' ({} filter(s))",
+                                filters.len()
+                            )),
+                        )),
+                        Err(error) => Ok(text_result(id, json!(error))),
+                    }
+                }
+                "clear_filter" => {
+                    let mut command = json!({"type":"clearFilter"});
+                    if let Some(plugin_id) = args.get("pluginId").and_then(Value::as_str) {
+                        command["pluginId"] = json!(plugin_id);
+                    }
+                    let plugin_id = args
+                        .get("pluginId")
+                        .and_then(Value::as_str)
+                        .map(str::to_owned);
+                    match enqueue_session_command(&state, &user_id, &args, command) {
+                        Ok(_) => Ok(text_result(
+                            id,
+                            json!(plugin_id
+                                .map(|plugin| format!("clear_filter enqueued for '{plugin}'"))
+                                .unwrap_or_else(|| "clear_filter enqueued for ALL plugins".into())),
+                        )),
+                        Err(error) => Ok(text_result(id, json!(error))),
+                    }
+                }
+                "get_plugin_filters" => {
+                    let Some(plugin_id) = args.get("pluginId").and_then(Value::as_str) else {
+                        return Ok(text_result(
+                            id,
+                            json!({"available":false,"reason":"plugin not loaded"}),
+                        ));
+                    };
+                    let Some((_session_id, catalog)) = active_catalog(&state, &user_id) else {
+                        return Ok(text_result(
+                            id,
+                            json!({"available":false,"reason":"no_session_active"}),
+                        ));
+                    };
+                    let filters = catalog
+                        .get("filterDefinitions")
+                        .and_then(Value::as_object)
+                        .and_then(|definitions| definitions.get(plugin_id))
+                        .cloned();
+                    let Some(filters) = filters else {
+                        return Ok(text_result(
+                            id,
+                            json!({"available":false,"reason":"plugin not loaded"}),
+                        ));
+                    };
+                    Ok(text_result(id, json!({"available":true,"filters":filters})))
+                }
                 "focus_entity" => {
                     let mut lat = args.get("lat").and_then(Value::as_f64);
                     let mut lon = args.get("lon").and_then(Value::as_f64);

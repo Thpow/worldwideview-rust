@@ -703,7 +703,10 @@ fn wire_auth(state: &Rc<RefCell<FrontendState>>, session_id: &str) {
     spawn_local(async move { refresh_session_ui().await });
 }
 
-async fn publish_mcp_catalog(manifests: &[ManifestSummary]) {
+async fn publish_mcp_catalog(
+    manifests: &[ManifestSummary],
+    filter_definitions: &BTreeMap<String, Vec<FilterDefinition>>,
+) {
     let mut capabilities = manifests
         .iter()
         .flat_map(|manifest| manifest.mcp_capabilities.iter().cloned())
@@ -725,24 +728,30 @@ async fn publish_mcp_catalog(manifests: &[ManifestSummary]) {
             })
         })
         .collect::<Vec<_>>();
-    if tools.is_empty() {
+    if tools.is_empty() && filter_definitions.is_empty() {
         return;
     }
     let payload = serde_json::json!({
         "tools": tools,
         "capabilities": capabilities,
+        "filterDefinitions": filter_definitions,
     });
     let _ = post_json("/api/mcp/catalog", payload).await;
 }
 
 async fn publish_state_catalog(state: Rc<RefCell<FrontendState>>) {
-    let manifests = state
-        .borrow()
-        .catalog_manifests
-        .values()
-        .cloned()
-        .collect::<Vec<_>>();
-    publish_mcp_catalog(&manifests).await;
+    let (manifests, filter_definitions) = {
+        let borrowed = state.borrow();
+        (
+            borrowed
+                .catalog_manifests
+                .values()
+                .cloned()
+                .collect::<Vec<_>>(),
+            borrowed.filter_definitions.clone(),
+        )
+    };
+    publish_mcp_catalog(&manifests, &filter_definitions).await;
 }
 
 fn time_range_js(state: &FrontendState) -> JsValue {

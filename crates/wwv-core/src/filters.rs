@@ -38,7 +38,9 @@ pub struct FilterDefinition {
     #[serde(rename = "type")]
     pub filter_type: FilterDefinitionType,
     pub property_key: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub options: Option<Vec<FilterSelectOption>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub range: Option<FilterRangeConfig>,
 }
 

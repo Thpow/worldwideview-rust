@@ -26,10 +26,10 @@ export interface InitOutput {
     readonly selectEntity: (a: number, b: number) => void;
     readonly start: () => void;
     readonly updateCamera: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
-    readonly __wasm_bindgen_func_elem_1119: (a: number, b: number, c: number, d: any) => void;
-    readonly __wasm_bindgen_func_elem_236: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_236_9: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_239: (a: number, b: number) => void;
+    readonly __wasm_bindgen_func_elem_1123: (a: number, b: number, c: number, d: any) => void;
+    readonly __wasm_bindgen_func_elem_237: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_237_9: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_240: (a: number, b: number) => void;
     readonly __wbindgen_export: (a: number, b: number) => number;
     readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_export3: (a: number, b: number, c: number) => void;

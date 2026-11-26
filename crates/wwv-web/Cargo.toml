@@ -1,6 +1,6 @@
 [package]
 name = "wwv-web"
-version = "0.29.0"
+version = "0.30.0"
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
@@ -16,10 +16,11 @@ js-sys.workspace = true
 serde-wasm-bindgen.workspace = true
 web-sys = { workspace = true, features = [
   "console", "Document", "DomTokenList", "Element", "Event", "HtmlButtonElement",
-  "HtmlElement", "HtmlInputElement", "HtmlSelectElement", "Location", "MessageEvent", "MouseEvent", "Node", "Response", "WebSocket", "Window"
+  "HtmlElement", "HtmlInputElement", "HtmlSelectElement", "Headers", "Location", "MessageEvent", "MouseEvent", "Node", "RequestInit", "Response", "Storage", "WebSocket", "Window"
 ] }
 
 chrono.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+uuid.workspace = true
 wwv-core = { path = "../wwv-core" }

@@ -150,6 +150,20 @@ function updateHorizonCulling() {
   }
 }
 
+
+function reportCamera() {
+  if (!viewer || !window.WwvWasmBridge?.updateCamera) return;
+  const cartographic = viewer.camera.positionCartographic;
+  window.WwvWasmBridge.updateCamera(
+    Cesium.Math.toDegrees(cartographic.latitude),
+    Cesium.Math.toDegrees(cartographic.longitude),
+    cartographic.height,
+    Cesium.Math.toDegrees(viewer.camera.heading),
+    Cesium.Math.toDegrees(viewer.camera.pitch),
+    Cesium.Math.toDegrees(viewer.camera.roll),
+  );
+}
+
 function pickedKey(picked) {
   const id = picked?.primitive?.id ?? picked?.id;
   return id && typeof id.wwvKey === "string" ? id.wwvKey : null;
@@ -278,6 +292,8 @@ window.WwvCesiumBridge = {
     labels = viewer.scene.primitives.add(new Cesium.LabelCollection({ scene: viewer.scene }));
     viewer.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(-30, 25, 18_000_000), duration: 0 });
     viewer.scene.preRender.addEventListener(updateHorizonCulling);
+    viewer.camera.moveEnd.addEventListener(reportCamera);
+    setTimeout(reportCamera, 1000);
     const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
     handler.setInputAction((movement) => {
       const key = pickedKey(viewer.scene.pick(movement.position));

@@ -789,6 +789,75 @@ fn connect(state: Rc<RefCell<FrontendState>>) {
     Box::leak(Box::new(socket));
 }
 
+fn globe_session_id() -> String {
+    const KEY: &str = "wwv-globe-session-id";
+    let storage = web_sys::window().and_then(|window| window.session_storage().ok().flatten());
+    if let Some(existing) = storage
+        .as_ref()
+        .and_then(|storage| storage.get_item(KEY).ok().flatten())
+    {
+        return existing;
+    }
+    let id = uuid::Uuid::new_v4().to_string();
+    if let Some(storage) = storage {
+        let _ = storage.set_item(KEY, &id);
+    }
+    id
+}
+
+async fn push_globe_state(state: Rc<RefCell<FrontendState>>, session_id: String) {
+    let snapshot = {
+        let borrowed = state.borrow();
+        globe_snapshot::build_globe_snapshot(&borrowed.store)
+    };
+    let body = serde_json::json!({"sessionId": session_id, "snapshot": snapshot}).to_string();
+    let Ok(headers) = web_sys::Headers::new() else {
+        return;
+    };
+    let _ = headers.set("Content-Type", "application/json");
+    let init = web_sys::RequestInit::new();
+    init.set_method("POST");
+    init.set_headers(&headers);
+    init.set_body(&JsValue::from_str(&body));
+    let Some(window) = web_sys::window() else {
+        return;
+    };
+    let _ = wasm_bindgen_futures::JsFuture::from(
+        window.fetch_with_str_and_init("/api/globe/state", &init),
+    )
+    .await;
+}
+
+fn schedule_globe_state_sync(state: Rc<RefCell<FrontendState>>, session_id: String) {
+    let tick_state = state.clone();
+    let tick_session = session_id.clone();
+    let closure = Closure::<dyn FnMut()>::once(move || {
+        let push_state = tick_state.clone();
+        let push_session = tick_session.clone();
+        spawn_local(async move { push_globe_state(push_state, push_session).await });
+        schedule_globe_state_sync(tick_state, tick_session);
+    });
+    let _ = web_sys::window()
+        .expect("window")
+        .set_timeout_with_callback_and_timeout_and_arguments_0(
+            closure.as_ref().unchecked_ref(),
+            10_000,
+        );
+    closure.forget();
+}
+
+#[wasm_bindgen(js_name = updateCamera)]
+pub fn update_camera(lat: f64, lon: f64, altitude: f64, heading: f64, pitch: f64, roll: f64) {
+    APP_STATE.with(|slot| {
+        if let Some(state) = slot.borrow().as_ref() {
+            state
+                .borrow_mut()
+                .store
+                .set_camera_position(lat, lon, altitude, heading, pitch, roll);
+        }
+    });
+}
+
 #[wasm_bindgen(js_name = selectEntity)]
 pub fn select_entity(key: String) {
     APP_STATE.with(|slot| {
@@ -886,6 +955,11 @@ pub fn start() {
         }
         onclick.forget();
     }
+    let session_id = globe_session_id();
+    let push_state = state.clone();
+    let push_session = session_id.clone();
+    spawn_local(async move { push_globe_state(push_state, push_session).await });
+    schedule_globe_state_sync(state.clone(), session_id);
     wire_timeline(&state);
     render_timeline(&state.borrow());
     schedule_timeline_tick(state.clone());

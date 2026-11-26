@@ -3,10 +3,11 @@
 export const memory: WebAssembly.Memory;
 export const selectEntity: (a: number, b: number) => void;
 export const start: () => void;
-export const __wasm_bindgen_func_elem_821: (a: number, b: number, c: number, d: any) => void;
-export const __wasm_bindgen_func_elem_179: (a: number, b: number, c: any) => void;
-export const __wasm_bindgen_func_elem_179_4: (a: number, b: number, c: any) => void;
-export const __wasm_bindgen_func_elem_182: (a: number, b: number) => void;
+export const updateCamera: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
+export const __wasm_bindgen_func_elem_894: (a: number, b: number, c: number, d: any) => void;
+export const __wasm_bindgen_func_elem_194: (a: number, b: number, c: any) => void;
+export const __wasm_bindgen_func_elem_194_5: (a: number, b: number, c: any) => void;
+export const __wasm_bindgen_func_elem_197: (a: number, b: number) => void;
 export const __wbindgen_export: (a: number, b: number) => number;
 export const __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
 export const __wbindgen_export3: (a: number, b: number, c: number) => void;

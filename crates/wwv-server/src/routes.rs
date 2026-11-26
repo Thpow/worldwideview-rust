@@ -44,7 +44,7 @@ pub fn router(state: AppState) -> Router {
                 .route("/api/iss", get(iss_position))
                 .route("/api/iss/positions", get(iss_positions))
                 .route("/api/iss/tle", get(iss_tle))
-                .route("/api/globe/state", get(globe_state))
+                .route("/api/globe/state", get(globe_state).post(write_globe_state))
                 .route("/api/globe/commands", post(submit_command))
                 .route("/api/mcp/catalog", get(mcp_catalog))
                 .route("/api/mcp/invocations", post(mcp_invoke))
@@ -331,6 +331,43 @@ async fn globe_state(State(state): State<AppState>) -> Json<Value> {
         })).collect::<Vec<_>>(),
         "commandLogSize": command_count,
     }))
+}
+
+async fn write_globe_state(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> (StatusCode, Json<Value>) {
+    let Some((user_id, _key_id)) = authenticate_request(&state, &headers).await else {
+        return (
+            StatusCode::UNAUTHORIZED,
+            Json(json!({"error":"Unauthorized"})),
+        );
+    };
+    let Some(session_id) = body.get("sessionId").and_then(Value::as_str) else {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"sessionId is required"})),
+        );
+    };
+    if session_id.is_empty() {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"sessionId is required"})),
+        );
+    }
+    let Some(snapshot) = body.get("snapshot").filter(|value| value.is_object()) else {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"snapshot is required"})),
+        );
+    };
+    state
+        .globe_states
+        .write()
+        .expect("globe state poisoned")
+        .insert((user_id, session_id.into()), snapshot.clone());
+    (StatusCode::OK, Json(json!({"ok":true})))
 }
 
 fn valid_number(value: Option<&Value>, min: f64, max: f64) -> bool {

@@ -1,4 +1,5 @@
 use serde_json::Value;
+use std::collections::HashMap;
 use std::sync::{Arc, RwLock};
 use std::time::Instant;
 use wwv_core::{DataBus, EntityStore, PluginManifest};
@@ -10,6 +11,7 @@ pub struct AppState {
     pub bus: DataBus,
     pub manifests: Arc<Vec<PluginManifest>>,
     pub commands: Arc<RwLock<Vec<Value>>>,
+    pub globe_states: Arc<RwLock<HashMap<(String, String), Value>>>,
     pub started_at: Instant,
     pub http_client: reqwest::Client,
     pub database: Option<Database>,
@@ -25,6 +27,7 @@ impl AppState {
             bus: DataBus::default(),
             manifests: Arc::new(manifests),
             commands: Arc::new(RwLock::new(vec![])),
+            globe_states: Arc::new(RwLock::new(HashMap::new())),
             started_at: Instant::now(),
             http_client: reqwest::Client::new(),
             database: None,

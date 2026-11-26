@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/YfqBAUM5nWR3yhGP/arcgis/rest/services/Freezers_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Freezers' from 'Freezers_view'. Chronic Wasting Disease (CWD) Testing Drop-off Stations in North Carolina",
+  "format": "declarative",
+  "id": "arcgis.4cc8adfe8cbb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Freezers_view: Freezers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4cc8adfe8cbb4916bdd4e730a7f3d9b6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4cc8adfe8cbb4916bdd4e730a7f3d9b6",
+    "layerName": "Freezers",
+    "license": "see upstream item/service terms",
+    "modified": 1783527332000,
+    "numViews": 301401,
+    "owner": "miranda.turner@ncwildlife.gov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/YfqBAUM5nWR3yhGP/arcgis/rest/services/Freezers_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

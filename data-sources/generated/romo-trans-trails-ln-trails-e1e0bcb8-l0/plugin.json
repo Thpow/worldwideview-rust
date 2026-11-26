@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/ROMO_TRANS_Trails_OfficialVisitorMap_ln_NAD83_1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Trails' from 'ROMO_TRANS_Trails_ln'. Rocky Mountain National Park - Trails (Public, Open Data)",
+  "format": "declarative",
+  "id": "arcgis.e1e0bcb87eb9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "ROMO_TRANS_Trails_ln: Trails",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e1e0bcb87eb94960bc04f76e03936385",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e1e0bcb87eb94960bc04f76e03936385",
+    "layerName": "Trails",
+    "license": "see upstream item/service terms",
+    "modified": 1781119293000,
+    "numViews": 312319,
+    "owner": "romo_gis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/ROMO_TRANS_Trails_OfficialVisitorMap_ln_NAD83_1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

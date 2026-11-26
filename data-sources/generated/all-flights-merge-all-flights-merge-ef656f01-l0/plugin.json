@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/4TXrdeWh0RyCqPgB/arcgis/rest/services/All_Flights_Merge/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'All_Flights_Merge' from 'All_Flights_Merge'. REQUIRED: A summary of the intentions with which the data set was developed.",
+  "format": "declarative",
+  "id": "arcgis.ef656f01cb79.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "All_Flights_Merge: All_Flights_Merge",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#60a5fa",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ef656f01cb7947379bbb4c80a1441422",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ef656f01cb7947379bbb4c80a1441422",
+    "layerName": "All_Flights_Merge",
+    "license": "see upstream item/service terms",
+    "modified": 1790272616000,
+    "numViews": 425970,
+    "owner": "dhendlin@ucsb.edu_ucsb",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/4TXrdeWh0RyCqPgB/arcgis/rest/services/All_Flights_Merge/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

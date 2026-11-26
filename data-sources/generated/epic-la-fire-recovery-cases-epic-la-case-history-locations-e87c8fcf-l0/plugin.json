@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/EPICLA_Eaton_Palisades/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EPIC_LA_Case_History_Locations' from 'EPIC-LA Fire Recovery Cases'. This contains a subset of the plan and permit cases from different LA County departments related to rebuilding applications or temporary housing for Eaton Fire and Palisades Fire recovery, in unincorporated areas only. The records here are focused on residential properties. These cases are started by public applicants or county staff, usually tied ",
+  "format": "declarative",
+  "id": "arcgis.e87c8fcf5a2c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "EPIC-LA Fire Recovery Cases: EPIC_LA_Case_History_Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e87c8fcf5a2c4f7e87198b0c208d3d9f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e87c8fcf5a2c4f7e87198b0c208d3d9f",
+    "layerName": "EPIC_LA_Case_History_Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1792623710000,
+    "numViews": 357334,
+    "owner": "dpwgis_lacounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/EPICLA_Eaton_Palisades/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

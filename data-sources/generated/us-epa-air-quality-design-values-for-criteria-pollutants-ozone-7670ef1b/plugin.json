@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Air_Quality_Design_Values_for_Criteria_Pollutants/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ozone' from 'US EPA Air Quality Design Values for Criteria Pollutants'. This Feature Service provides layers depicting current and past 10 years of Design Values for major air pollutants regulated under the National Ambient Air Quality Standards, supporting air quality assessment and regulatory review across the United States. A design value is a statistic that describes the air quality status of a given location relat",
+  "format": "declarative",
+  "id": "arcgis.7670ef1bbf9e.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "US EPA Air Quality Design Values for Criteria Pollutants: Ozone",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7670ef1bbf9e47f786de9e5c428a1eed",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7670ef1bbf9e47f786de9e5c428a1eed",
+    "layerName": "Ozone",
+    "license": "see upstream item/service terms",
+    "modified": 1795468104000,
+    "numViews": 304865,
+    "owner": "bgantt_EPA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/Air_Quality_Design_Values_for_Criteria_Pollutants/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

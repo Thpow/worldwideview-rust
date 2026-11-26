@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Lyb3EnSIm9Hcc5Fv/arcgis/rest/services/CESWG_Navigation_Draft_Restriction_Locations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CESWG Navigation Draft_Restrictions' from 'CESWG Navigation Draft Restriction Locations'. Uploaded and maintained by the USACE Galveston District Operations Division, Waterways Management Section. Galveston District active navigation draft restrictions. Layer includes information on the authorized depth, restricted depth, and path forward for lifting restrictions. ",
+  "format": "declarative",
+  "id": "arcgis.a20fbe294725.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "CESWG Navigation Draft Restriction Locations: CESWG Navigation Draft_Restrictions",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a20fbe29472545cba7c3fc0aed90171a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a20fbe29472545cba7c3fc0aed90171a",
+    "layerName": "CESWG Navigation Draft_Restrictions",
+    "license": "see upstream item/service terms",
+    "modified": 1741407880000,
+    "numViews": 496064,
+    "owner": "ceswg-od",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Lyb3EnSIm9Hcc5Fv/arcgis/rest/services/CESWG_Navigation_Draft_Restriction_Locations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

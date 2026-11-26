@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/USaXRc3mZF0nhsUu/arcgis/rest/services/Railroad_Setbacks/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Railroad ROW Centreline Setback' from 'Railroad_Setbacks'. Railway Right-of-Way setbacks. See applicable sections within the Town of Canmore MDP and Land Use Bylaw. ",
+  "format": "declarative",
+  "id": "arcgis.cd67ec7137cf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Railroad_Setbacks: Railroad ROW Centreline Setback",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cd67ec7137cf47d3bfd89249b65b37a9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cd67ec7137cf47d3bfd89249b65b37a9",
+    "layerName": "Railroad ROW Centreline Setback",
+    "license": "see upstream item/service terms",
+    "modified": 1755644496000,
+    "numViews": 316338,
+    "owner": "Canmore",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/USaXRc3mZF0nhsUu/arcgis/rest/services/Railroad_Setbacks/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

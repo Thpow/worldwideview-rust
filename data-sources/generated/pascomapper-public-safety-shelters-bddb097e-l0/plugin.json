@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/Mo4MddfRHpFwT7UF/arcgis/rest/services/PascoMapper_Public_Safety/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Shelters' from 'PascoMapper_Public_Safety'.  Original_ArcMap_Services_Republished",
+  "format": "declarative",
+  "id": "arcgis.bddb097eee54.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "PascoMapper_Public_Safety: Shelters",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bddb097eee54492da379ee05ae5673be",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bddb097eee54492da379ee05ae5673be",
+    "layerName": "Shelters",
+    "license": "see upstream item/service terms",
+    "modified": 1794321173000,
+    "numViews": 443342,
+    "owner": "pascogisonline",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/Mo4MddfRHpFwT7UF/arcgis/rest/services/PascoMapper_Public_Safety/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

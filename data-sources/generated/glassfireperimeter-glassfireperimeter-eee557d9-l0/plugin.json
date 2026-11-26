@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/GlassFirePerimeter/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GlassFirePerimeter' from 'GlassFirePerimeter'. Cal Fire Perimeter of 2020 Glass Fire within Sonoma County.",
+  "format": "declarative",
+  "id": "arcgis.eee557d908a3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "GlassFirePerimeter: GlassFirePerimeter",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eee557d908a34f9ea65bdca04ae684f2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eee557d908a34f9ea65bdca04ae684f2",
+    "layerName": "GlassFirePerimeter",
+    "license": "see upstream item/service terms",
+    "modified": 1690223658000,
+    "numViews": 338097,
+    "owner": "sc_prmdgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/GlassFirePerimeter/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

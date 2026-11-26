@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/SQVxkeGOcRYhZqOD/arcgis/rest/services/Wastewater_Collection_System/FeatureServer/22/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Clean Outs' from 'Wastewater Collection System'. City of Taylor's Wastewater Collection System",
+  "format": "declarative",
+  "id": "arcgis.2580206aa2a6.l22",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Wastewater Collection System: Clean Outs",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2580206aa2a644c89f6a8b6510cd7f6a",
+    "arcgisLayerId": 22,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2580206aa2a644c89f6a8b6510cd7f6a",
+    "layerName": "Clean Outs",
+    "license": "see upstream item/service terms",
+    "modified": 1789507531000,
+    "numViews": 462998,
+    "owner": "CityOfTaylorGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/SQVxkeGOcRYhZqOD/arcgis/rest/services/Wastewater_Collection_System/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

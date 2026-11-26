@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Palisades_and_Eaton_Dissolved_Fire_Perimeters_as_of_20250121/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Eaton_Perimeter_20250121' from 'Palisades and Eaton Dissolved Fire Perimeters (2025)'. This layer contains fire perimeters/boundaries for Eaton and Palisades fires. Source is CAL FIRE",
+  "format": "declarative",
+  "id": "arcgis.ad51845ea5fb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Palisades and Eaton Dissolved Fire Perimeters (2025): Eaton_Perimeter_20250121",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ad51845ea5fb4eb483bc2a7c38b2370c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ad51845ea5fb4eb483bc2a7c38b2370c",
+    "layerName": "Eaton_Perimeter_20250121",
+    "license": "see upstream item/service terms",
+    "modified": 1790696238000,
+    "numViews": 406551,
+    "owner": "CLam@dpw.lacounty.gov_lacounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Palisades_and_Eaton_Dissolved_Fire_Perimeters_as_of_20250121/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

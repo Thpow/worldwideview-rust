@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/DlJzJLOZpPXmMpWi/arcgis/rest/services/Nonemployer_Statistics_(NES)_2019/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'COUNTIES' from 'Nonemployer Statistics (NES) 2019'. This layer contains the latest release of data from the U.S. Census Bureau\u2019s Nonemployer Statistics program, which includes data on self-employed persons at the 2-digit North American Industry Classification System (NAICS) codes.",
+  "format": "declarative",
+  "id": "arcgis.6e8bad8b592d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Nonemployer Statistics (NES) 2019: COUNTIES",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6e8bad8b592d459c9c042b8bfb845ed1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6e8bad8b592d459c9c042b8bfb845ed1",
+    "layerName": "COUNTIES",
+    "license": "see upstream item/service terms",
+    "modified": 1753458127000,
+    "numViews": 239411,
+    "owner": "Census_OpenData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/DlJzJLOZpPXmMpWi/arcgis/rest/services/Nonemployer_Statistics_(NES)_2019/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

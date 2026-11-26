@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/zv5PbHd04c1UNAiH/arcgis/rest/services/Upper_Mississippi_River_2011_Chart_Index/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Upper_Mississippi_River_2011_Chart_Index' from 'Upper Mississippi River 2011 Chart Index'. U.S. Army Corps of Engineers 2011 navigation charts for the Upper Mississippi River from Minneapolis, MN to Cairo, IL. Footprints of charts with link to PDF version.",
+  "format": "declarative",
+  "id": "arcgis.91091b9378f0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Upper Mississippi River 2011 Chart Index: Upper_Mississippi_River_2011_Chart_Index",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "91091b9378f04c05a6a15166d0f4054b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=91091b9378f04c05a6a15166d0f4054b",
+    "layerName": "Upper_Mississippi_River_2011_Chart_Index",
+    "license": "see upstream item/service terms",
+    "modified": 1483392635000,
+    "numViews": 234905,
+    "owner": "MorganAnderson_usace_mvr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/zv5PbHd04c1UNAiH/arcgis/rest/services/Upper_Mississippi_River_2011_Chart_Index/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

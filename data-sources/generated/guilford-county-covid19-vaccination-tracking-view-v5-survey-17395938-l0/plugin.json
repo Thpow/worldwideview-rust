@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/RR1v7NWFfwk98pUn/arcgis/rest/services/Guilford_County_COVID19_Vaccination_Tracking_VIEW_v5/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'Guilford County COVID19 Vaccination Tracking VIEW v5'.",
+  "format": "declarative",
+  "id": "arcgis.173959380b0b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Guilford County COVID19 Vaccination Tracking VIEW v5: survey",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "173959380b0b4495ad23eea71ae5cac9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=173959380b0b4495ad23eea71ae5cac9",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1789564122000,
+    "numViews": 418718,
+    "owner": "WebEOC_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/RR1v7NWFfwk98pUn/arcgis/rest/services/Guilford_County_COVID19_Vaccination_Tracking_VIEW_v5/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

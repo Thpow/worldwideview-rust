@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/BLN4oKB0N1YSgvY8/arcgis/rest/services/DWR_Reservoir_Storage_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DWR_Water_Storage' from 'DWR Reservoir Storage View'. DWR Reservoir Levels from CA Data Exchange Center.",
+  "format": "declarative",
+  "id": "arcgis.9edf56e59e1b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "DWR Reservoir Storage View: DWR_Water_Storage",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9edf56e59e1b4281bed03a6a6cb1ba05",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9edf56e59e1b4281bed03a6a6cb1ba05",
+    "layerName": "DWR_Water_Storage",
+    "license": "see upstream item/service terms",
+    "modified": 1774288077000,
+    "numViews": 229913,
+    "owner": "CalOES_Scripts",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/BLN4oKB0N1YSgvY8/arcgis/rest/services/DWR_Reservoir_Storage_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

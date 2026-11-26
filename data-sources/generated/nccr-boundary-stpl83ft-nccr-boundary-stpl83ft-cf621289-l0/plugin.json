@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/NCCR_Boundary_stpl83ft/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NCCR_Boundary_stpl83ft' from 'NCCR_Boundary_stpl83ft'. To show the boundaries of all ten NC Coastal Reserves and National Estuarine Research Reserves.",
+  "format": "declarative",
+  "id": "arcgis.cf621289f3ed.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "NCCR_Boundary_stpl83ft: NCCR_Boundary_stpl83ft",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cf621289f3ed442bb0fc7bea6d56e143",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cf621289f3ed442bb0fc7bea6d56e143",
+    "layerName": "NCCR_Boundary_stpl83ft",
+    "license": "see upstream item/service terms",
+    "modified": 1674162715000,
+    "numViews": 422424,
+    "owner": "pcgillikin_ncdenr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/NCCR_Boundary_stpl83ft/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

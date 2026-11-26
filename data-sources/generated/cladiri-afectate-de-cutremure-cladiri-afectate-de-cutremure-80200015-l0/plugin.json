@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/SXiEEy1skwB5SrYh/arcgis/rest/services/Cladiri_afectate_de_cutremure/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cladiri_afectate_de_cutremure' from 'Cladiri afectate de cutremure'.",
+  "format": "declarative",
+  "id": "arcgis.802000157bf1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Cladiri afectate de cutremure: Cladiri_afectate_de_cutremure",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "802000157bf14ad9ac8359e22276bb50",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=802000157bf14ad9ac8359e22276bb50",
+    "layerName": "Cladiri_afectate_de_cutremure",
+    "license": "see upstream item/service terms",
+    "modified": 1630246655000,
+    "numViews": 229069,
+    "owner": "dragos.toma",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/SXiEEy1skwB5SrYh/arcgis/rest/services/Cladiri_afectate_de_cutremure/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/UuDCSelW0J9DF8Nq/arcgis/rest/services/EM_Layers_New/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire General Location' from 'EM Layers'. Manually updated elements in the Crook County Emergency Wildfire Map",
+  "format": "declarative",
+  "id": "arcgis.65a20eadeca1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "EM Layers: Fire General Location",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "65a20eadeca144aba8c1314e24b054ae",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=65a20eadeca144aba8c1314e24b054ae",
+    "layerName": "Fire General Location",
+    "license": "see upstream item/service terms",
+    "modified": 1786655457000,
+    "numViews": 281523,
+    "owner": "crookcountygis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/UuDCSelW0J9DF8Nq/arcgis/rest/services/EM_Layers_New/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

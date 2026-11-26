@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/nOGTdfb4kF4dZljH/arcgis/rest/services/Temporary_Evacuation_Centers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Temporary Evacuation Centers' from 'Temporary Evacuation Centers'. Temporary Evacuation Centers for active incidents in Monterey County, CA, per Monterey County Office of Emergency Services.",
+  "format": "declarative",
+  "id": "arcgis.702f513c266b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Temporary Evacuation Centers: Temporary Evacuation Centers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "702f513c266b49f8a45dbaf2e9c724e3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=702f513c266b49f8a45dbaf2e9c724e3",
+    "layerName": "Temporary Evacuation Centers",
+    "license": "see upstream item/service terms",
+    "modified": 1666141847000,
+    "numViews": 270275,
+    "owner": "GISAdmin_MontereyCo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/nOGTdfb4kF4dZljH/arcgis/rest/services/Temporary_Evacuation_Centers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

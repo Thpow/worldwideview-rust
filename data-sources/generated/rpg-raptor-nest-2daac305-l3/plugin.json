@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/hM64JlcTb9I6RENl/arcgis/rest/services/RPG/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Raptor_Nest' from 'RPG'. RPG Field-Collected Data",
+  "format": "declarative",
+  "id": "arcgis.2daac305eae0.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "RPG: Raptor_Nest",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2daac305eae04572b7e7d00f4d132ce9",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2daac305eae04572b7e7d00f4d132ce9",
+    "layerName": "Raptor_Nest",
+    "license": "see upstream item/service terms",
+    "modified": 1795131710000,
+    "numViews": 250683,
+    "owner": "bhoeppner_rpgres",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/hM64JlcTb9I6RENl/arcgis/rest/services/RPG/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

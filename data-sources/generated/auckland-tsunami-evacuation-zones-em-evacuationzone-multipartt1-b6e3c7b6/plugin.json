@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/n4yPwebTjJCmXB6W/arcgis/rest/services/Tsunami_Evacuation_Zones/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EM_EvacuationZone_MultipartT1' from 'Auckland Tsunami Evacuation Zones'. This layer represents the tsunami evacuation zones for Auckland, including the Red shore and marine threat zone and the Yellow land threat zone, as per recent safety guidelines for use in the public app Auckland Hazards Viewer. Initially data loaded to AGOL in response to increased public demand during a public Tsunami Warning event on 5/03/2021, d",
+  "format": "declarative",
+  "id": "arcgis.b6e3c7b64d87.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Auckland Tsunami Evacuation Zones: EM_EvacuationZone_MultipartT1",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b6e3c7b64d8749419441f7ebf1bf8825",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b6e3c7b64d8749419441f7ebf1bf8825",
+    "layerName": "EM_EvacuationZone_MultipartT1",
+    "license": "see upstream item/service terms",
+    "modified": 1707702388000,
+    "numViews": 257660,
+    "owner": "AC_owner",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/n4yPwebTjJCmXB6W/arcgis/rest/services/Tsunami_Evacuation_Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

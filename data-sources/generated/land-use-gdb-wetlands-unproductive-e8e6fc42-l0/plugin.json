@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/14BiTE6uy1ugBpOk/arcgis/rest/services/Land_Use_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wetlands_Unproductive' from 'Land_Use_gdb'.",
+  "format": "declarative",
+  "id": "arcgis.e8e6fc42e54d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Land_Use_gdb: Wetlands_Unproductive",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e8e6fc42e54d4ecb8a5c943db20e9fe5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e8e6fc42e54d4ecb8a5c943db20e9fe5",
+    "layerName": "Wetlands_Unproductive",
+    "license": "see upstream item/service terms",
+    "modified": 1609962776000,
+    "numViews": 338911,
+    "owner": "BrandonBPW",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/14BiTE6uy1ugBpOk/arcgis/rest/services/Land_Use_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

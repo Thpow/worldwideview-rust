@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_LivestockDistricts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Livestock (HERD) Districts' from 'KC_LivestockDistricts'. Klamath County Livestock Districts.",
+  "format": "declarative",
+  "id": "arcgis.9bbb40d413bc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "KC_LivestockDistricts: Livestock (HERD) Districts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9bbb40d413bc4c0385b2e45234faf6de",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9bbb40d413bc4c0385b2e45234faf6de",
+    "layerName": "Livestock (HERD) Districts",
+    "license": "see upstream item/service terms",
+    "modified": 1706655284000,
+    "numViews": 235012,
+    "owner": "ewilde",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_LivestockDistricts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

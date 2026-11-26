@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/S8zMJrpz61FbvL5t/arcgis/rest/services/NWI_Wetlands/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NWI_Wetlands' from 'NWI Wetlands'. The present goal of the Service is to provide the citizens of the United States and its Trust Territories with current geospatially referenced information on the status, extent, characteristics and functions of wetlands, riparian, deepwater and related aquatic habitats in priority areas to promote the understanding and conservation of these resourc",
+  "format": "declarative",
+  "id": "arcgis.4f97adc79d1a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NWI Wetlands: NWI_Wetlands",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4f97adc79d1a42e19275ae242c9db0dd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4f97adc79d1a42e19275ae242c9db0dd",
+    "layerName": "NWI_Wetlands",
+    "license": "see upstream item/service terms",
+    "modified": 1779804276000,
+    "numViews": 306007,
+    "owner": "KingGeorge",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/S8zMJrpz61FbvL5t/arcgis/rest/services/NWI_Wetlands/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.wacotx.gov/server/rest/services/PublicMap/Enterprise_Utilities/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Fixture (Combined)' from 'PublicMap_Utilities_archive'. Provides publicly accessible utility and infrastructure reference data for the City of Waco, including water, sewer, and stormwater systems. Designed to support public mapping applications and provide general awareness of municipal utility infrastructure.",
+  "format": "declarative",
+  "id": "arcgis.b8a3ec0389bc.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "PublicMap_Utilities_archive: Water Fixture (Combined)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b8a3ec0389bc4cae9b300b1a6036f5d5",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b8a3ec0389bc4cae9b300b1a6036f5d5",
+    "layerName": "Water Fixture (Combined)",
+    "license": "see upstream item/service terms",
+    "modified": 1782913615000,
+    "numViews": 348480,
+    "owner": "brittanyk@wacotx.gov_WacoGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.wacotx.gov/server/rest/services/PublicMap/Enterprise_Utilities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

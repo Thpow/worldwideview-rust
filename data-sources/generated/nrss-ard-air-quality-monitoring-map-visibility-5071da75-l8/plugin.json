@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/Air_Quality_Monitoring_Map_WFL1/FeatureServer/8/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Visibility' from 'NRSS ARD Air Quality Monitoring Map'. This map shows air quality (ozone, visibility, particulate matter, nitrogen & sulfur, ammonia, and mercury) monitoring locations. ",
+  "format": "declarative",
+  "id": "arcgis.5071da75b2b8.l8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "NRSS ARD Air Quality Monitoring Map: Visibility",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5071da75b2b84f3f9eefd392f25eb1aa",
+    "arcgisLayerId": 8,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5071da75b2b84f3f9eefd392f25eb1aa",
+    "layerName": "Visibility",
+    "license": "see upstream item/service terms",
+    "modified": 1753285469000,
+    "numViews": 251699,
+    "owner": "KsienyaTaylor@nps.gov_nps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/Air_Quality_Monitoring_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

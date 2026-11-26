@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/42HL8w3LvBbvPLB3/arcgis/rest/services/OronoFeatures/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Trails' from 'OronoFeatures'. Features for Public Viewer",
+  "format": "declarative",
+  "id": "arcgis.070d2301594d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "OronoFeatures: Trails",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "070d2301594d427486a112dd7ae19b6c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=070d2301594d427486a112dd7ae19b6c",
+    "layerName": "Trails",
+    "license": "see upstream item/service terms",
+    "modified": 1710871970000,
+    "numViews": 364539,
+    "owner": "admin_Orono",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/42HL8w3LvBbvPLB3/arcgis/rest/services/OronoFeatures/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

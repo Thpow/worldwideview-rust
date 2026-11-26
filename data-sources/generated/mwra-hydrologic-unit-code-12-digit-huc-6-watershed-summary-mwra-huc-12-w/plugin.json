@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/DRQySz3VhPgOv7Bo/arcgis/rest/services/MWRAHUC12Summary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MWRA HUC 12 Watershed Summary' from 'MWRA Hydrologic Unit Code-12 Digit (HUC 6) Watershed Summary'. Montana Wildfire Risk Assessment risk-to-structures results summarized by HUC 6 Watershed Boundaries.",
+  "format": "declarative",
+  "id": "arcgis.95c8578a8302.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "MWRA Hydrologic Unit Code-12 Digit (HUC 6) Watershed Summary: MWRA HUC 12 Watershed Summary",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "95c8578a830244ab8301eaeace04cca3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=95c8578a830244ab8301eaeace04cca3",
+    "layerName": "MWRA HUC 12 Watershed Summary",
+    "license": "see upstream item/service terms",
+    "modified": 1683575160000,
+    "numViews": 226807,
+    "owner": "MontanaDNRC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/DRQySz3VhPgOv7Bo/arcgis/rest/services/MWRAHUC12Summary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

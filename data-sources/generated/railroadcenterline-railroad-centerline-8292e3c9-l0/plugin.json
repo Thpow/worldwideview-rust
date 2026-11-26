@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/pweYHqdOby1TE9DD/arcgis/rest/services/RailroadCenterline/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Railroad Centerline' from 'RailroadCenterline'. Railroad Centerline for Randolph County",
+  "format": "declarative",
+  "id": "arcgis.8292e3c9861d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "RailroadCenterline: Railroad Centerline",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8292e3c9861d4808af9730560475e1b1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8292e3c9861d4808af9730560475e1b1",
+    "layerName": "Railroad Centerline",
+    "license": "see upstream item/service terms",
+    "modified": 1614872842000,
+    "numViews": 468427,
+    "owner": "scraig_randolphco",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/pweYHqdOby1TE9DD/arcgis/rest/services/RailroadCenterline/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/8cuieNI8NbqQZQVJ/arcgis/rest/services/Green_Market/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Greenmarket' from 'Green Market'. Farmers and Green market features downloaded for DSNY Get Food service. Published by jhickey",
+  "format": "declarative",
+  "id": "arcgis.be3ec26ae8f6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Green Market: Greenmarket",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "be3ec26ae8f649f188ef76a105e73e3f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=be3ec26ae8f649f188ef76a105e73e3f",
+    "layerName": "Greenmarket",
+    "license": "see upstream item/service terms",
+    "modified": 1601300934000,
+    "numViews": 483889,
+    "owner": "nycem_adminpub",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/8cuieNI8NbqQZQVJ/arcgis/rest/services/Green_Market/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

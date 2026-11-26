@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/drt5IhKlcErUqeaF/arcgis/rest/services/SCMF_Projects/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fence Repairs' from 'SCMF Projects'.",
+  "format": "declarative",
+  "id": "arcgis.0b00ad50d602.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "SCMF Projects: Fence Repairs",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#60a5fa",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0b00ad50d602487ebec45aa300f7fe75",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0b00ad50d602487ebec45aa300f7fe75",
+    "layerName": "Fence Repairs",
+    "license": "see upstream item/service terms",
+    "modified": 1749193030000,
+    "numViews": 375354,
+    "owner": "trailsfoundation",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/drt5IhKlcErUqeaF/arcgis/rest/services/SCMF_Projects/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

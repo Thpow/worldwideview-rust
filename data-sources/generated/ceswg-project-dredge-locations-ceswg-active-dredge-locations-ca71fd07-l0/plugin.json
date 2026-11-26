@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Lyb3EnSIm9Hcc5Fv/arcgis/rest/services/CESWG_Active_Dredge_Locations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CESWG Active Dredge Locations' from 'CESWG Project Dredge Locations'. Uploaded and maintained by the USACE Galveston District Operations Division, Waterways Management Section. Point feature web layer showing the location of active dredges contracted by the Galveston District.",
+  "format": "declarative",
+  "id": "arcgis.ca71fd07a6da.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "CESWG Project Dredge Locations: CESWG Active Dredge Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ca71fd07a6da41ccae87eaf1799c3039",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ca71fd07a6da41ccae87eaf1799c3039",
+    "layerName": "CESWG Active Dredge Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1773772869000,
+    "numViews": 339501,
+    "owner": "ceswg-od",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Lyb3EnSIm9Hcc5Fv/arcgis/rest/services/CESWG_Active_Dredge_Locations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

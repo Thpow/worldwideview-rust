@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ags3.scgov.net/server/rest/services/Hosted/CoastalBarrierResourceZone/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CoastalBarrierResourceZone' from 'CoastalBarrierResourceZone'. The Coastal Barrier Resource Zone layer contains areas surrounding undeveloped coastal barriers. These areas are shown on appropriate firm map panels and have certain coverage restrictions.",
+  "format": "declarative",
+  "id": "arcgis.d32093b62f87.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "CoastalBarrierResourceZone: CoastalBarrierResourceZone",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d32093b62f874b818342a3a414d5cd2b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d32093b62f874b818342a3a414d5cd2b",
+    "layerName": "CoastalBarrierResourceZone",
+    "license": "see upstream item/service terms",
+    "modified": 1731232867000,
+    "numViews": 443207,
+    "owner": "dcoley_sarco",
+    "packageVersion": 1,
+    "serviceUrl": "https://ags3.scgov.net/server/rest/services/Hosted/CoastalBarrierResourceZone/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

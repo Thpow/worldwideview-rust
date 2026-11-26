@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Mj0hjvkNtV7NRhA7/arcgis/rest/services/WDPCA_v5/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WDPCA_point_Latest' from 'WDPCA - The World Database on Protected and Conserved Areas'. The World Database on Protected and Conserved Areas (WDPCA) is a joint product of UNEP and IUCN, managed by UNEP-WCMC, working with governments and other data providers. The database stores information on the global distribution of terrestrial, inland water and marine protected areas and other effective area-based conservation measures (OECMs). Ver",
+  "format": "declarative",
+  "id": "arcgis.8664a0d82205.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-multipoint"
+  ],
+  "name": "WDPCA - The World Database on Protected and Conserved Areas: WDPCA_point_Latest",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8664a0d82205448e942c1189775846be",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8664a0d82205448e942c1189775846be",
+    "layerName": "WDPCA_point_Latest",
+    "license": "see upstream item/service terms",
+    "modified": 1794011750000,
+    "numViews": 241976,
+    "owner": "UNEP-WCMC-Publisher",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Mj0hjvkNtV7NRhA7/arcgis/rest/services/WDPCA_v5/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

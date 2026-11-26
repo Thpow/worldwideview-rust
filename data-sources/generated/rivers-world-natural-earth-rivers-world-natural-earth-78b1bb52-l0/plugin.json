@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ZIL9uO234SBBPGL7/arcgis/rest/services/Rivers_World_Natural_Earth/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1500"
+  },
+  "description": "ArcGIS FeatureServer layer 'Rivers_World_Natural_Earth' from 'Rivers_World_Natural_Earth'. World Rivers. Data source Natural Earth 1:10m.",
+  "format": "declarative",
+  "id": "arcgis.78b1bb5219bf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Rivers_World_Natural_Earth: Rivers_World_Natural_Earth",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "78b1bb5219bf49ddb35f394f87813743",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=78b1bb5219bf49ddb35f394f87813743",
+    "layerName": "Rivers_World_Natural_Earth",
+    "license": "see upstream item/service terms",
+    "modified": 1536187386000,
+    "numViews": 508990,
+    "owner": "uscssi_research",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ZIL9uO234SBBPGL7/arcgis/rest/services/Rivers_World_Natural_Earth/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

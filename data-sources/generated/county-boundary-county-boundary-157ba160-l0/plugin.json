@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/YuVBSS7Y1of2Qud1/arcgis/rest/services/County_Boundary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'County Boundary' from 'County Boundary'. U.S. Counties provides boundaries and 2010 U.S. Census demographic information for the U.S. counties. The boundaries are consistent with the tract, block...",
+  "format": "declarative",
+  "id": "arcgis.157ba160fd6d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "County Boundary: County Boundary",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "157ba160fd6d45cc991a0ea3c38c74b8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=157ba160fd6d45cc991a0ea3c38c74b8",
+    "layerName": "County Boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1568641915000,
+    "numViews": 236544,
+    "owner": "pdudley_sts",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/YuVBSS7Y1of2Qud1/arcgis/rest/services/County_Boundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

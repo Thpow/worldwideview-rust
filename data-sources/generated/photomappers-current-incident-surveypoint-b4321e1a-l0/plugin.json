@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/0ZRg6WRC7mxSLyKX/arcgis/rest/services/2020_Disasters_Crowdsourced_Photos_Current_Incident/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'surveyPoint' from 'PhotoMappers Current Incident'. A view of PhotoMappers Crowdsourced Photos filtered to the current or most recent incident. Photos have been vetted. Use this view layer to leverage the most recent crowdsourced incident photos.",
+  "format": "declarative",
+  "id": "arcgis.b4321e1a553a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "PhotoMappers Current Incident: surveyPoint",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b4321e1a553a4d70902dee91fdcd736a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b4321e1a553a4d70902dee91fdcd736a",
+    "layerName": "surveyPoint",
+    "license": "see upstream item/service terms",
+    "modified": 1793815387000,
+    "numViews": 498928,
+    "owner": "napsgCS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/0ZRg6WRC7mxSLyKX/arcgis/rest/services/2020_Disasters_Crowdsourced_Photos_Current_Incident/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

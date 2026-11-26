@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/iHoChDH9hjkdV1wM/arcgis/rest/services/Chowan_Web_Layers_v1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Chowan_Web_Addresses' from 'Chowan_Web_Layers_v1'. Chowan Web Layers - v1",
+  "format": "declarative",
+  "id": "arcgis.99ee21a73e03.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Chowan_Web_Layers_v1: Chowan_Web_Addresses",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "99ee21a73e034bd8bc34d20773774d5c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=99ee21a73e034bd8bc34d20773774d5c",
+    "layerName": "Chowan_Web_Addresses",
+    "license": "see upstream item/service terms",
+    "modified": 1793289150000,
+    "numViews": 257928,
+    "owner": "ktiller@atmc.com_ATMC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/iHoChDH9hjkdV1wM/arcgis/rest/services/Chowan_Web_Layers_v1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

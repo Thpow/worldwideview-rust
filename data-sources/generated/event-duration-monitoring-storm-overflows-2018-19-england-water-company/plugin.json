@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/Bb8lfThdhugyc4G3/arcgis/rest/services/Water_Company_CSO_Data_2019/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Company CSO Spills Data' from 'Event Duration Monitoring - Storm Overflows - 2018/19 (England)'. Monitored Sewer Storm Overflows showing spill duration data from Event Duration Monitoring (EDM) during 2019 (covers England only)",
+  "format": "declarative",
+  "id": "arcgis.7c4b8a0ac947.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Event Duration Monitoring - Storm Overflows - 2018/19 (England): Water Company CSO Spills Data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7c4b8a0ac94741a78394c0caad7a6407",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7c4b8a0ac94741a78394c0caad7a6407",
+    "layerName": "Water Company CSO Spills Data",
+    "license": "see upstream item/service terms",
+    "modified": 1716904529000,
+    "numViews": 272011,
+    "owner": "RTanneka",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/Bb8lfThdhugyc4G3/arcgis/rest/services/Water_Company_CSO_Data_2019/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

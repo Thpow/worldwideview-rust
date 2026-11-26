@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/tA4w070GB29CYzit/arcgis/rest/services/Washtenaw_ISP_2023_View/FeatureServer/1171/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Washtenaw_ISP_2023' from 'Washtenaw ISP 2025 '. Washtenaw County ISP Service Areas",
+  "format": "declarative",
+  "id": "arcgis.9f8022511ab9.l1171",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Washtenaw ISP 2025 : Washtenaw_ISP_2023",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9f8022511ab94772af7a2c7abf5e61d9",
+    "arcgisLayerId": 1171,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9f8022511ab94772af7a2c7abf5e61d9",
+    "layerName": "Washtenaw_ISP_2023",
+    "license": "see upstream item/service terms",
+    "modified": 1738335495000,
+    "numViews": 431229,
+    "owner": "DCSTechnology",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/tA4w070GB29CYzit/arcgis/rest/services/Washtenaw_ISP_2023_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

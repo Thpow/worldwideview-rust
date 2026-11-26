@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MBTA_Bus/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MBTA Bus Stops' from 'MBTA Bus Routes and Stops'. MBTA Bus Routes and Stops",
+  "format": "declarative",
+  "id": "arcgis.86e2b8d6fcf9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "MBTA Bus Routes and Stops: MBTA Bus Stops",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "86e2b8d6fcf94ee2832dbb6758ee03d5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=86e2b8d6fcf94ee2832dbb6758ee03d5",
+    "layerName": "MBTA Bus Stops",
+    "license": "see upstream item/service terms",
+    "modified": 1706639037000,
+    "numViews": 473647,
+    "owner": "MassGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MBTA_Bus/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

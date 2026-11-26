@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/RBtoEUQ2lmN0K3GY/arcgis/rest/services/Railroad_Crossings/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Rail Crossings' from 'Railroad_Crossings'. The purpose of this data set is to inventory all railroad crossings in the State of Oklahoma.",
+  "format": "declarative",
+  "id": "arcgis.d274f3fb89fd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Railroad_Crossings: Rail Crossings",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d274f3fb89fd463d886be03d8cc3716e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d274f3fb89fd463d886be03d8cc3716e",
+    "layerName": "Rail Crossings",
+    "license": "see upstream item/service terms",
+    "modified": 1764885975000,
+    "numViews": 300849,
+    "owner": "OKDOT_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/RBtoEUQ2lmN0K3GY/arcgis/rest/services/Railroad_Crossings/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

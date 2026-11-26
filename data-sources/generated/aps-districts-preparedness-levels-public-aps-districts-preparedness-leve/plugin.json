@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/wF9gckwE55J0Ayag/arcgis/rest/services/APS_Districts_Preparedness_Levels(Public)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'APS Districts Preparedness Levels' from 'APS Districts Preparedness Levels (Public)'. APS Districts Preparedness Levels. District P Level Data layer updated weekly (Wildfire Map and P Level Meeting/Email).",
+  "format": "declarative",
+  "id": "arcgis.dbc660b41ba6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "APS Districts Preparedness Levels (Public): APS Districts Preparedness Levels",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dbc660b41ba6485684b23dbdcafa8152",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dbc660b41ba6485684b23dbdcafa8152",
+    "layerName": "APS Districts Preparedness Levels",
+    "license": "see upstream item/service terms",
+    "modified": 1735057841000,
+    "numViews": 441865,
+    "owner": "cynthia.kobold_apsc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/wF9gckwE55J0Ayag/arcgis/rest/services/APS_Districts_Preparedness_Levels(Public)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/O1JpcwDW8sjYuddV/arcgis/rest/services/Annual_Average_Daily_Traffic_TDA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Annual Average Daily Traffic (SECTADT)' from 'Annual_Average_Daily_Traffic_TDA'. The Annual Average Daily Traffic feature class feature class shows the location of traffic breaks and affiliated annual average daily traffic volumes in the state of Florida as derived from event mapping selected traffic characteristics from the FDOT Traffic Characteristics Inventory (TCI).",
+  "format": "declarative",
+  "id": "arcgis.ceb698fb86d4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Annual_Average_Daily_Traffic_TDA: Annual Average Daily Traffic (SECTADT)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ceb698fb86d446c08f0b8e54acab6293",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ceb698fb86d446c08f0b8e54acab6293",
+    "layerName": "Annual Average Daily Traffic (SECTADT)",
+    "license": "see upstream item/service terms",
+    "modified": 1795460681000,
+    "numViews": 400525,
+    "owner": "mark.welsh_fdot9",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/O1JpcwDW8sjYuddV/arcgis/rest/services/Annual_Average_Daily_Traffic_TDA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

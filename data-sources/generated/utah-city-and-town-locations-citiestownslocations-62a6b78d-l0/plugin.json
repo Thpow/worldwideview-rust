@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/CitiesTownsLocations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CitiesTownsLocations' from 'Utah City and Town Locations'. Cities, towns, locations, and populated places of Utah",
+  "format": "declarative",
+  "id": "arcgis.62a6b78d53a9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Utah City and Town Locations: CitiesTownsLocations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "62a6b78d53a943db906de0abd1c9174f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=62a6b78d53a943db906de0abd1c9174f",
+    "layerName": "CitiesTownsLocations",
+    "license": "see upstream item/service terms",
+    "modified": 1795706641000,
+    "numViews": 437376,
+    "owner": "UtahAGRC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/CitiesTownsLocations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

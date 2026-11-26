@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/iLWAxhpxafhOza2U/arcgis/rest/services/BusStop_GTFS_August8/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bus Stops' from 'Bus Stops'. City of Fredericton transit stop locations. Data provided and maintained by Fredericton Transit.",
+  "format": "declarative",
+  "id": "arcgis.89a1f8bc2dc9.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Bus Stops: Bus Stops",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "89a1f8bc2dc94907ae3068491d2b6710",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=89a1f8bc2dc94907ae3068491d2b6710",
+    "layerName": "Bus Stops",
+    "license": "see upstream item/service terms",
+    "modified": 1769006446000,
+    "numViews": 270448,
+    "owner": "Daniel.Dairo-Singerr_Fredericton",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/iLWAxhpxafhOza2U/arcgis/rest/services/BusStop_GTFS_August8/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

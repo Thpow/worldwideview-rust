@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/BG6nSlhZSAWtExvp/arcgis/rest/services/30yrAvgTerrestrialSurfaceTemp/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WorldTempC' from 'Temp\u00e9rature annuelle moyenne en \u00b0C 1960-1990'. Average terrestrial temperatures from Esri's Arc Atlas CD published in 1994",
+  "format": "declarative",
+  "id": "arcgis.585a2f35bf37.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Temp\u00e9rature annuelle moyenne en \u00b0C 1960-1990: WorldTempC",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "585a2f35bf3749cbae0ba4cf2bd56c93",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=585a2f35bf3749cbae0ba4cf2bd56c93",
+    "layerName": "WorldTempC",
+    "license": "see upstream item/service terms",
+    "modified": 1518788828000,
+    "numViews": 342071,
+    "owner": "depremarc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/BG6nSlhZSAWtExvp/arcgis/rest/services/30yrAvgTerrestrialSurfaceTemp/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

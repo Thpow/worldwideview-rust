@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/R4AYjTLa5g2C5fq2/arcgis/rest/services/SWTrails_Network_Update/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SWTrails Network' from 'SWTrails_Network_Update'. Data collection for the SW Trails Network",
+  "format": "declarative",
+  "id": "arcgis.8c1c0d94bc70.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "SWTrails_Network_Update: SWTrails Network",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8c1c0d94bc704c7487424d338dd2e6f1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8c1c0d94bc704c7487424d338dd2e6f1",
+    "layerName": "SWTrails Network",
+    "license": "see upstream item/service terms",
+    "modified": 1598504951000,
+    "numViews": 224243,
+    "owner": "brianpbrady",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/R4AYjTLa5g2C5fq2/arcgis/rest/services/SWTrails_Network_Update/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

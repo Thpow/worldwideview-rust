@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/LvWGAAhHwbCJ2GMP/arcgis/rest/services/CoastalBuildingZone/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CoastalBuildingZone' from 'Coastal Building Zone'. The Coastal Building Zone in Lee County, Florida",
+  "format": "declarative",
+  "id": "arcgis.f7e189ec03a4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Coastal Building Zone: CoastalBuildingZone",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f7e189ec03a44fb5bbee085a38cfbcd9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f7e189ec03a44fb5bbee085a38cfbcd9",
+    "layerName": "CoastalBuildingZone",
+    "license": "see upstream item/service terms",
+    "modified": 1794509193000,
+    "numViews": 228404,
+    "owner": "LeeCountyFLGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/LvWGAAhHwbCJ2GMP/arcgis/rest/services/CoastalBuildingZone/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/2bzQ0Ix3iO7MItUa/arcgis/rest/services/WAIKATO_HAZ_TSUNAMI_DATA_Apr_2021/FeatureServer/28/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HAZ_TSUNAMI_INUNDATION_ZONES' from 'Waikato Tsunami Data'. A data set containing Waikato Tsunami inundation zone and Tsunami safe zone data as at Dec 2022",
+  "format": "declarative",
+  "id": "arcgis.1b68c838fa4c.l28",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Waikato Tsunami Data: HAZ_TSUNAMI_INUNDATION_ZONES",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1b68c838fa4c44e8afa61857c7ada754",
+    "arcgisLayerId": 28,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1b68c838fa4c44e8afa61857c7ada754",
+    "layerName": "HAZ_TSUNAMI_INUNDATION_ZONES",
+    "license": "see upstream item/service terms",
+    "modified": 1794796909000,
+    "numViews": 323817,
+    "owner": "WaikatoRegionalCouncil",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/2bzQ0Ix3iO7MItUa/arcgis/rest/services/WAIKATO_HAZ_TSUNAMI_DATA_Apr_2021/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

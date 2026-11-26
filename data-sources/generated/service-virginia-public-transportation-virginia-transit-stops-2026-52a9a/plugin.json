@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/9oDT7ErWemWCzvY7/arcgis/rest/services/Transit_Data_October_2021/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Virginia Transit Stops 2026' from 'Service: Virginia Public Transportation'. Dataset displaying public transportation services in Virginia. This dataset contains information related to transit services in Virginia including the location of transit stops and transit routes, demand response, microtransit, and ADA paratransit service zones. Updated July 2026.",
+  "format": "declarative",
+  "id": "arcgis.52a9af0ebd79.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Service: Virginia Public Transportation: Virginia Transit Stops 2026",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "52a9af0ebd794ca5abc382aaa2743205",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=52a9af0ebd794ca5abc382aaa2743205",
+    "layerName": "Virginia Transit Stops 2026",
+    "license": "see upstream item/service terms",
+    "modified": 1794857664000,
+    "numViews": 252430,
+    "owner": "GISAdmin@DRPT",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/9oDT7ErWemWCzvY7/arcgis/rest/services/Transit_Data_October_2021/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

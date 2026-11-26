@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geospatial.alberta.ca/titan/rest/services/boundary/parks_protected_areas_alberta/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Protected Area Designations' from 'parks_protected_areas_alberta'. This dataset provides users with GIS ready polygonal representation of Parks and Protected Areas in the province of Alberta, and is suitable for indexing or analysis purposes. It is provided for use by Government of Alberta staff, and the general public. The Parks and Protected areas dataset contains Park and Protected Area boundaries for sites adm",
+  "format": "declarative",
+  "id": "arcgis.478c3bd0ad9f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "parks_protected_areas_alberta: Protected Area Designations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "478c3bd0ad9f444aaa089d6652346082",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=478c3bd0ad9f444aaa089d6652346082",
+    "layerName": "Protected Area Designations",
+    "license": "see upstream item/service terms",
+    "modified": 1657647719000,
+    "numViews": 473103,
+    "owner": "william.herman_esrd",
+    "packageVersion": 1,
+    "serviceUrl": "https://geospatial.alberta.ca/titan/rest/services/boundary/parks_protected_areas_alberta/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

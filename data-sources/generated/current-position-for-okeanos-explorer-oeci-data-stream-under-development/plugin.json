@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/current_okeanos_explorer_position/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EX_udp_position' from 'Current Position for Okeanos Explorer (OECI data stream - under development)'. This feature layer provides near-real-time information of NOAA Ship Okeanos Explorer\u2019s location and meteorological readings (5 minute update interval).",
+  "format": "declarative",
+  "id": "arcgis.5e1dd88c5fe9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Current Position for Okeanos Explorer (OECI data stream - under development): EX_udp_position",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5e1dd88c5fe9416295d4564ca3387ec7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5e1dd88c5fe9416295d4564ca3387ec7",
+    "layerName": "EX_udp_position",
+    "license": "see upstream item/service terms",
+    "modified": 1779215579000,
+    "numViews": 299189,
+    "owner": "ncei_oer_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/current_okeanos_explorer_position/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

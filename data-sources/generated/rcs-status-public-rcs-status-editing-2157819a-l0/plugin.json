@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/WLyMuW006nKOfa5Z/arcgis/rest/services/RCS_Status_PUBLIC/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RCS Status (Editing)' from 'RCS_Status_PUBLIC'. This layer is used to share the conditions of the Rideau Canal Skateway with the Public.",
+  "format": "declarative",
+  "id": "arcgis.2157819a39ab.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "RCS_Status_PUBLIC: RCS Status (Editing)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2157819a39ab430daf4d10004c844152",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2157819a39ab430daf4d10004c844152",
+    "layerName": "RCS Status (Editing)",
+    "license": "see upstream item/service terms",
+    "modified": 1570818545000,
+    "numViews": 294899,
+    "owner": "NCC_CCN",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/WLyMuW006nKOfa5Z/arcgis/rest/services/RCS_Status_PUBLIC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

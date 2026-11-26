@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/e8gGAYmR5kxEFApE/arcgis/rest/services/CitiesOfLiterature_UNESCO/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CitiesOfLiterature' from 'CitiesOfLiterature_UNESCO'. UNESCO's City of Literature program is part of its Creative Cities Network which was launched in 2004.Its aim is to \"promote the social, economic and cultural development of cities in both the developed and the developing world.\"",
+  "format": "declarative",
+  "id": "arcgis.9ef94ebd9b8f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "CitiesOfLiterature_UNESCO: CitiesOfLiterature",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a855f7",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9ef94ebd9b8f4dfe9665b703b0c37625",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9ef94ebd9b8f4dfe9665b703b0c37625",
+    "layerName": "CitiesOfLiterature",
+    "license": "see upstream item/service terms",
+    "modified": 1452898557000,
+    "numViews": 451784,
+    "owner": "ian_cc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/e8gGAYmR5kxEFApE/arcgis/rest/services/CitiesOfLiterature_UNESCO/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/3jEEGnl6c1x9Sze7/arcgis/rest/services/SMS_ShorelineMgmt_gdb/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MODNR_Permitted_Facilities_OLD' from 'SMS_ShorelineMgmt_gdb'.",
+  "format": "declarative",
+  "id": "arcgis.509cea50b6c1.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "SMS_ShorelineMgmt_gdb: MODNR_Permitted_Facilities_OLD",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "509cea50b6c1499287f3b16a13c9c649",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=509cea50b6c1499287f3b16a13c9c649",
+    "layerName": "MODNR_Permitted_Facilities_OLD",
+    "license": "see upstream item/service terms",
+    "modified": 1637358093000,
+    "numViews": 309250,
+    "owner": "samjehle",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/3jEEGnl6c1x9Sze7/arcgis/rest/services/SMS_ShorelineMgmt_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

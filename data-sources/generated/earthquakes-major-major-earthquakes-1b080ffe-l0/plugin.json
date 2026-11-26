@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/BG6nSlhZSAWtExvp/arcgis/rest/services/Major_Earthquakes_2_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Major_Earthquakes' from 'Earthquakes (Major)'. Explore major (magnitude of 7.0 or higher) global earthquakes between 1950-2023 filtered from the United States Geological Survey (USGS) Earthquake Catalog.",
+  "format": "declarative",
+  "id": "arcgis.1b080ffea0cf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Earthquakes (Major): Major_Earthquakes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1b080ffea0cf4b408ff9b5a741fc92fd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1b080ffea0cf4b408ff9b5a741fc92fd",
+    "layerName": "Major_Earthquakes",
+    "license": "see upstream item/service terms",
+    "modified": 1684801520000,
+    "numViews": 362858,
+    "owner": "sappleton_Education",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/BG6nSlhZSAWtExvp/arcgis/rest/services/Major_Earthquakes_2_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

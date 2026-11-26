@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/BdBkthNLO9mzGAMO/arcgis/rest/services/Historic_Environment_Division_GIS_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sites and Monuments Record' from 'Historic Environment Division GIS Data'. Northern Ireland Historic Environment Division publicly available GIS datasets. These datasets are updated on a monthly basis and are available from the HED Map Viewer web application. Reflects data taken from internal SQL Server Databases as an authoritative snapshot version. To be used within the Public HED Viewer Application within the Departmen",
+  "format": "declarative",
+  "id": "arcgis.55087d0eacda.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Historic Environment Division GIS Data: Sites and Monuments Record",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "55087d0eacda479998b68ed153ef70ce",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=55087d0eacda479998b68ed153ef70ce",
+    "layerName": "Sites and Monuments Record",
+    "license": "see upstream item/service terms",
+    "modified": 1794932134000,
+    "numViews": 238583,
+    "owner": "Kerrie.Norton_DFCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/BdBkthNLO9mzGAMO/arcgis/rest/services/Historic_Environment_Division_GIS_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

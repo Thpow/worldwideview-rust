@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Dc6hhMQCpvLlOmSY/arcgis/rest/services/USFWS_Wetlands_2018/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USFWS_Wetlands_2018' from 'USFWS Wetlands 2018'. USFWS 2018 National Wetlands Survey Data for Isle of Wight County, Virginia.",
+  "format": "declarative",
+  "id": "arcgis.a8cb2b398207.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "USFWS Wetlands 2018: USFWS_Wetlands_2018",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a8cb2b3982074d319382c655743362e1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a8cb2b3982074d319382c655743362e1",
+    "layerName": "USFWS_Wetlands_2018",
+    "license": "see upstream item/service terms",
+    "modified": 1706623107000,
+    "numViews": 464333,
+    "owner": "IOWGIS1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Dc6hhMQCpvLlOmSY/arcgis/rest/services/USFWS_Wetlands_2018/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

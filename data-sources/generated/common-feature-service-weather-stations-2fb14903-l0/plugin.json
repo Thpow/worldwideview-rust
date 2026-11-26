@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/yhMGAo3mGKSAkF8m/arcgis/rest/services/20251105_COMMON_FEATURESERVICE_TEST/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Weather Stations' from 'COMMON_FEATURE_SERVICE'. This is the feature service intended to contain all layers \"common\" between the Featured Webmaps (e.g Tower Structures, Centrelines, Access Tracks) as of 05/06/2026. This feature service is intended to contain all layers identified as \"Common\" (layers which are present in other maps) and is in a constant state of WIP. Project Working Folder: C:\\Use",
+  "format": "declarative",
+  "id": "arcgis.2fb14903c5f0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "COMMON_FEATURE_SERVICE: Weather Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2fb14903c5f04604a00f73792afd1c77",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2fb14903c5f04604a00f73792afd1c77",
+    "layerName": "Weather Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1795666242000,
+    "numViews": 258342,
+    "owner": "elena.kosh_humelinkproject",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/yhMGAo3mGKSAkF8m/arcgis/rest/services/20251105_COMMON_FEATURESERVICE_TEST/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

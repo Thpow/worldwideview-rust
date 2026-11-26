@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/CcI36Pduqd0OR4W9/arcgis/rest/services/State_Road_Milepoints_10th/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'State Road Milepoints 10th' from 'State-Maintained Roadway 10th Milepoints in Kentucky'. This feature layer shows the 1/10th mile interval milepoints along Kentucky\u2019s state-maintained road system, providing a linear referencing system for roadway characteristics and event locations.",
+  "format": "declarative",
+  "id": "arcgis.943b03146603.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "State-Maintained Roadway 10th Milepoints in Kentucky: State Road Milepoints 10th",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "943b03146603481f8c68f4665e06aa65",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=943b03146603481f8c68f4665e06aa65",
+    "layerName": "State Road Milepoints 10th",
+    "license": "see upstream item/service terms",
+    "modified": 1793205552000,
+    "numViews": 417717,
+    "owner": "KYTCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/CcI36Pduqd0OR4W9/arcgis/rest/services/State_Road_Milepoints_10th/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

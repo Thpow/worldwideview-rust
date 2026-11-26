@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/86gdKBxZf7GIt2Or/arcgis/rest/services/Geologica_Hazrd_Overlay/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fault Lines' from 'Geologic_Hazard_Overlay'. Yucaipa General Plan - Geologic Hazard Overlay",
+  "format": "declarative",
+  "id": "arcgis.cd2bc921becb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Geologic_Hazard_Overlay: Fault Lines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cd2bc921becb43a39f74c392c2d60a88",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cd2bc921becb43a39f74c392c2d60a88",
+    "layerName": "Fault Lines",
+    "license": "see upstream item/service terms",
+    "modified": 1753372230000,
+    "numViews": 266966,
+    "owner": "dvillalobos_yucaipa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/86gdKBxZf7GIt2Or/arcgis/rest/services/Geologica_Hazrd_Overlay/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

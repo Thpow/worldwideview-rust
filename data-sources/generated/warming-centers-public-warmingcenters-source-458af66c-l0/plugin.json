@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Warming_Centers_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WarmingCenters_Source' from 'Warming Centers Public'. NEW MAP VIEWER! Warming centers set up by local partners to temporarily deal with health effects caused by extremely cold temperatures. Data is provided by local partners and Marion County and maintained by MCEM.",
+  "format": "declarative",
+  "id": "arcgis.458af66c12b8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Warming Centers Public: WarmingCenters_Source",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "458af66c12b845f3bb53f3a56aa797ef",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=458af66c12b845f3bb53f3a56aa797ef",
+    "layerName": "WarmingCenters_Source",
+    "license": "see upstream item/service terms",
+    "modified": 1689088351000,
+    "numViews": 346832,
+    "owner": "acrateau@mc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Warming_Centers_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

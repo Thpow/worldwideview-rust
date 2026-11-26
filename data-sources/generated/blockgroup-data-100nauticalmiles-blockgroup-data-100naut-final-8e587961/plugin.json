@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/AgwDJMQH12AGieWa/arcgis/rest/services/BlockGroup_Data_100NauticalMiles/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BlockGroup_Data_100Naut_Final' from 'BlockGroup_Data_100NauticalMiles'. Block groups within 100 nautical miles (~115 miles) of the U.S. border or international water body. Source: Esri 2017 Updated Demographics",
+  "format": "declarative",
+  "id": "arcgis.8e5879619663.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "BlockGroup_Data_100NauticalMiles: BlockGroup_Data_100Naut_Final",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8e58796196634f9bac16b68c27a6876d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8e58796196634f9bac16b68c27a6876d",
+    "layerName": "BlockGroup_Data_100Naut_Final",
+    "license": "see upstream item/service terms",
+    "modified": 1522885186000,
+    "numViews": 228597,
+    "owner": "CVaillancourt_EsriMedia",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/AgwDJMQH12AGieWa/arcgis/rest/services/BlockGroup_Data_100NauticalMiles/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

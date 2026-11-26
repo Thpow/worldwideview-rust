@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/3cLBYFivUvlzVu0H/arcgis/rest/services/AnimalEvacuationCenter/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AnimalEvacuationCenter' from 'AnimalEvacuationCenter'. Location of animal evacuation center",
+  "format": "declarative",
+  "id": "arcgis.b5e41708e229.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "AnimalEvacuationCenter: AnimalEvacuationCenter",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b5e41708e2294c2995ff92216cfa41a6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b5e41708e2294c2995ff92216cfa41a6",
+    "layerName": "AnimalEvacuationCenter",
+    "license": "see upstream item/service terms",
+    "modified": 1632523421000,
+    "numViews": 304959,
+    "owner": "skincaid",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/3cLBYFivUvlzVu0H/arcgis/rest/services/AnimalEvacuationCenter/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

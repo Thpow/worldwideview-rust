@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/X7s3vonljYk6kgvJ/arcgis/rest/services/SwissCitiesOfInterest/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SwissCitiesOfInterest' from 'SwissCitiesOfInterest'. Cities of the L\u00f6tschental Valley with population",
+  "format": "declarative",
+  "id": "arcgis.d3dab41524de.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "SwissCitiesOfInterest: SwissCitiesOfInterest",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d3dab41524de4b0c89ecdebc236d7fb6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d3dab41524de4b0c89ecdebc236d7fb6",
+    "layerName": "SwissCitiesOfInterest",
+    "license": "see upstream item/service terms",
+    "modified": 1780683010000,
+    "numViews": 393459,
+    "owner": "mbernard_mapx",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/X7s3vonljYk6kgvJ/arcgis/rest/services/SwissCitiesOfInterest/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

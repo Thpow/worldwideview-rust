@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/m0cnLGKdhwao8WvM/arcgis/rest/services/FWS_National_Wetlands_Inventory/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'National Wetlands Inventory' from 'National Wetlands Inventory (FWS)'. Wetlands by type in Colleton County, SC May 2018",
+  "format": "declarative",
+  "id": "arcgis.9721c5cff2df.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "National Wetlands Inventory (FWS): National Wetlands Inventory",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9721c5cff2df463bb2fd4a34a24c27f6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9721c5cff2df463bb2fd4a34a24c27f6",
+    "layerName": "National Wetlands Inventory",
+    "license": "see upstream item/service terms",
+    "modified": 1533659804000,
+    "numViews": 449241,
+    "owner": "ColletonGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/m0cnLGKdhwao8WvM/arcgis/rest/services/FWS_National_Wetlands_Inventory/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

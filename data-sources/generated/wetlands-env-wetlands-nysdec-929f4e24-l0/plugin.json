@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/dU6jdOIkCUj2UDe9/arcgis/rest/services/Env_Wetlands_nysdec/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Env_Wetlands_nysdec' from 'Wetlands'. New York State Department of Environmental Conservation tidal and freshwater wetlands.",
+  "format": "declarative",
+  "id": "arcgis.929f4e249a7a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Wetlands: Env_Wetlands_nysdec",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "929f4e249a7a43f6acda6b78a95a6a36",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=929f4e249a7a43f6acda6b78a95a6a36",
+    "layerName": "Env_Wetlands_nysdec",
+    "license": "see upstream item/service terms",
+    "modified": 1745263344000,
+    "numViews": 258002,
+    "owner": "Putnam_County_NY",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/dU6jdOIkCUj2UDe9/arcgis/rest/services/Env_Wetlands_nysdec/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

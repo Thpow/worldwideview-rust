@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/u9XQxIzXQ7bXXI8B/arcgis/rest/services/HS2_Route/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HS2 line (Phase One)' from 'HS2 Route Detailed'. HS2 route for Phase One, Phase 2a and Phase 2b.",
+  "format": "declarative",
+  "id": "arcgis.b2441e1c41ab.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "HS2 Route Detailed: HS2 line (Phase One)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b2441e1c41ab4636a650285f68763cdd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b2441e1c41ab4636a650285f68763cdd",
+    "layerName": "HS2 line (Phase One)",
+    "license": "see upstream item/service terms",
+    "modified": 1758788428000,
+    "numViews": 330376,
+    "owner": "HS2GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/u9XQxIzXQ7bXXI8B/arcgis/rest/services/HS2_Route/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

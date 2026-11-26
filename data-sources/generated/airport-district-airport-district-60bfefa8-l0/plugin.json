@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/hQZvdtFxRzJpMtdS/arcgis/rest/services/Airport_District/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Airport District' from 'Airport District'. Polygons depicting boundaries of county airport districts in Grant County, Washington",
+  "format": "declarative",
+  "id": "arcgis.60bfefa85e7e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Airport District: Airport District",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "60bfefa85e7e4dd59f20f14303f3bbd6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=60bfefa85e7e4dd59f20f14303f3bbd6",
+    "layerName": "Airport District",
+    "license": "see upstream item/service terms",
+    "modified": 1572468194000,
+    "numViews": 462216,
+    "owner": "Admin_GrantCoWA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/hQZvdtFxRzJpMtdS/arcgis/rest/services/Airport_District/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/4YDNe1fbBW9TMNTu/arcgis/rest/services/Navajo_Project/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Chapterhouses' from 'Navajo Project'. Web Map for Navajo Nation Rural Addressing Project",
+  "format": "declarative",
+  "id": "arcgis.cd2e3943b310.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Navajo Project: Chapterhouses",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cd2e3943b3104661894ef9ad76046a8a",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cd2e3943b3104661894ef9ad76046a8a",
+    "layerName": "Chapterhouses",
+    "license": "see upstream item/service terms",
+    "modified": 1772138742000,
+    "numViews": 262739,
+    "owner": "sdr.sunflower1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/4YDNe1fbBW9TMNTu/arcgis/rest/services/Navajo_Project/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

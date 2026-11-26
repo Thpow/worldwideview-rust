@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_TRANS_RAILTRANSITLINES_L/FeatureServer/278/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TRANS_RAILTRANSITLINES_L' from 'Rail Transit Lines'. This layer represents the locations of light rail tracks that are proposed, existing, or under construction.",
+  "format": "declarative",
+  "id": "arcgis.8882940d9a72.l278",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Rail Transit Lines: TRANS_RAILTRANSITLINES_L",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8882940d9a724a7f8c2be1875b272fc5",
+    "arcgisLayerId": 278,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8882940d9a724a7f8c2be1875b272fc5",
+    "layerName": "TRANS_RAILTRANSITLINES_L",
+    "license": "see upstream item/service terms",
+    "modified": 1716571227000,
+    "numViews": 265974,
+    "owner": "The_City_and_County_of_Denver",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_TRANS_RAILTRANSITLINES_L/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

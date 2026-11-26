@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/k8yxvICm95iIFicb/arcgis/rest/services/CWD/FeatureServer/100/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CWD Hunter Services' from 'CWD'. The CWD feature service contains layers for CWD Hunter Services, the CWD Established Area, and CWD Disease Management Areas (DMA), including a layer for DMAs for each hunting season.",
+  "format": "declarative",
+  "id": "arcgis.d19b310d50e0.l100",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "CWD: CWD Hunter Services",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d19b310d50e04d88b5e3e0faeee75a78",
+    "arcgisLayerId": 100,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d19b310d50e04d88b5e3e0faeee75a78",
+    "layerName": "CWD Hunter Services",
+    "license": "see upstream item/service terms",
+    "modified": 1794337391000,
+    "numViews": 290030,
+    "owner": "PAGameCommissionGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/k8yxvICm95iIFicb/arcgis/rest/services/CWD/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/EaEIzTgSTIYutToR/arcgis/rest/services/SLCo_Cities_20180417/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SLCo_Cities_20180417' from 'SLCo and Eagle Mountain Municipal Boundaries'. Salt Lake County Municipal Boundaries, including Cities, Metro Townships and Unincorporated areas.",
+  "format": "declarative",
+  "id": "arcgis.58063384dfdf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "SLCo and Eagle Mountain Municipal Boundaries: SLCo_Cities_20180417",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "58063384dfdf40d08f200cda25548e79",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=58063384dfdf40d08f200cda25548e79",
+    "layerName": "SLCo_Cities_20180417",
+    "license": "see upstream item/service terms",
+    "modified": 1695306239000,
+    "numViews": 228728,
+    "owner": "smailloux_ufa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/EaEIzTgSTIYutToR/arcgis/rest/services/SLCo_Cities_20180417/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

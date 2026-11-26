@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://maps.roads.maryland.gov/arcgis/rest/services/NPDES/NPDES_Simple_SWMFAC_Maryland_MDOTSHA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'VW_SWMFAC_FLAT' from 'MDOT SHA NPDES Stormwater Management Facilities (SWMFAC)'. A simplified NPDES Stormwater Management Facilities (SWMFAC) dataset, which represents physical stormwater facilities that accept drainage from SHA facilities. They include, but are not limited to, ponds, wetlands, infiltration practices, filtration practices, and ESD BMPs.",
+  "format": "declarative",
+  "id": "arcgis.d588b42cc24f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "MDOT SHA NPDES Stormwater Management Facilities (SWMFAC): VW_SWMFAC_FLAT",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d588b42cc24f4ef48235a86259da3270",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d588b42cc24f4ef48235a86259da3270",
+    "layerName": "VW_SWMFAC_FLAT",
+    "license": "see upstream item/service terms",
+    "modified": 1655760557000,
+    "numViews": 242461,
+    "owner": "elliott.plack2",
+    "packageVersion": 1,
+    "serviceUrl": "https://maps.roads.maryland.gov/arcgis/rest/services/NPDES/NPDES_Simple_SWMFAC_Maryland_MDOTSHA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

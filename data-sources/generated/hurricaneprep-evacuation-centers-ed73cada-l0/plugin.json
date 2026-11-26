@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/5iWzb1srkjPDXmpL/arcgis/rest/services/HurricanePrep/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Evacuation_Centers' from 'HurricanePrep'. A database that houses hurricane prep and recovery data.",
+  "format": "declarative",
+  "id": "arcgis.ed73cadac8c3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "HurricanePrep: Evacuation_Centers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ed73cadac8c348e98f582d691c0f0da1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ed73cadac8c348e98f582d691c0f0da1",
+    "layerName": "Evacuation_Centers",
+    "license": "see upstream item/service terms",
+    "modified": 1558719461000,
+    "numViews": 242516,
+    "owner": "jcenteno",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/5iWzb1srkjPDXmpL/arcgis/rest/services/HurricanePrep/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

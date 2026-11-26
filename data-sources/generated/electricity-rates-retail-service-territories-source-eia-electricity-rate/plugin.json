@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/peDZJliSvYims39Q/arcgis/rest/services/Electricity_Rates_H3_Res5/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Electricity Rates (Median) Resolution 5' from 'Electricity Rates & Retail Service Territories (Source: EIA)'. Spatially detailed data on electricity rates, sales, and revenues across U.S. and Canadian electric retail service territories from 2000 to 2024, including median, mean, and maximum rates represented in hexagonal grids for analysis by customer type.",
+  "format": "declarative",
+  "id": "arcgis.1ec5831c62d0.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Electricity Rates & Retail Service Territories (Source: EIA): Electricity Rates (Median) Resolution 5",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1ec5831c62d04eb081b64a3f864d6f84",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1ec5831c62d04eb081b64a3f864d6f84",
+    "layerName": "Electricity Rates (Median) Resolution 5",
+    "license": "see upstream item/service terms",
+    "modified": 1780928564000,
+    "numViews": 265736,
+    "owner": "layermanager",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/peDZJliSvYims39Q/arcgis/rest/services/Electricity_Rates_H3_Res5/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

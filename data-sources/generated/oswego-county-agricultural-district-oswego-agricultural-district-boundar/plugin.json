@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/0dC3T96jvK0z64NH/arcgis/rest/services/Oswego_County_Agricultural_District/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Oswego Agricultural District Boundary' from 'Oswego County Agricultural District'. Boundary layer of the Oswego County Agricultural District. Contains attribute data on parcel size, ownership, and review date.",
+  "format": "declarative",
+  "id": "arcgis.fbd4d27f2991.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Oswego County Agricultural District: Oswego Agricultural District Boundary",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fbd4d27f2991482f8eae6fca830c548a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fbd4d27f2991482f8eae6fca830c548a",
+    "layerName": "Oswego Agricultural District Boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1696280168000,
+    "numViews": 317727,
+    "owner": "corey.metz",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/0dC3T96jvK0z64NH/arcgis/rest/services/Oswego_County_Agricultural_District/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

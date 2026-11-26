@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/yEttF5DgvxltnFwP/arcgis/rest/services/NG911_Layers/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Site_Address_Points' from 'NG911 Layers'. Layers associated with NG911 call routing and NENA v1 data model",
+  "format": "declarative",
+  "id": "arcgis.895dca880986.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "NG911 Layers: Site_Address_Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "895dca88098644b5b4870b4e61b8871f",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=895dca88098644b5b4870b4e61b8871f",
+    "layerName": "Site_Address_Points",
+    "license": "see upstream item/service terms",
+    "modified": 1780922542000,
+    "numViews": 365087,
+    "owner": "JCSO2E911",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/yEttF5DgvxltnFwP/arcgis/rest/services/NG911_Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

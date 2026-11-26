@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ZZ0KZXZVmgB1v555/arcgis/rest/services/WAP_Layer_Buffers_WFL1/FeatureServer/28/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Septic_Tank_Buffer_1000ft' from 'WAP Layer Buffers_WFL1'. c",
+  "format": "declarative",
+  "id": "arcgis.7478158c1727.l28",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "WAP Layer Buffers_WFL1: Septic_Tank_Buffer_1000ft",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7478158c17274b6a9bcc9e45fe3df4b9",
+    "arcgisLayerId": 28,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7478158c17274b6a9bcc9e45fe3df4b9",
+    "layerName": "Septic_Tank_Buffer_1000ft",
+    "license": "see upstream item/service terms",
+    "modified": 1669159404000,
+    "numViews": 369493,
+    "owner": "SBCO-NPDES",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ZZ0KZXZVmgB1v555/arcgis/rest/services/WAP_Layer_Buffers_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

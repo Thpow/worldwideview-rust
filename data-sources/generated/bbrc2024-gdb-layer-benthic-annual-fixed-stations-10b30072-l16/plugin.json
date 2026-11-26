@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/BBRC2024_gdb/FeatureServer/16/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Benthic_Annual_Fixed_Stations' from 'BBRC2024_gdb - Layer'. BBRC2024_gdb File Geodatabase",
+  "format": "declarative",
+  "id": "arcgis.10b30072e474.l16",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "BBRC2024_gdb - Layer: Benthic_Annual_Fixed_Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "10b30072e474464ab4a792f1be133117",
+    "arcgisLayerId": 16,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=10b30072e474464ab4a792f1be133117",
+    "layerName": "Benthic_Annual_Fixed_Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1744979827000,
+    "numViews": 315072,
+    "owner": "e131089@miamidade.gov_MDC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/BBRC2024_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

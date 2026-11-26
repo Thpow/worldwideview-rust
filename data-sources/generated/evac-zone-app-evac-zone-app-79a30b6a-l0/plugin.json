@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/t2yugAJW83eUIFui/arcgis/rest/services/evac_zone_app/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'evac_zone_app' from 'evac_zone_app'. This layer depicts the hurricane evacuation zones for St. Johns County, Florida. It is used for the My Evacuation Zone Locator application.",
+  "format": "declarative",
+  "id": "arcgis.79a30b6a5d97.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "evac_zone_app: evac_zone_app",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "79a30b6a5d97468caca4f518a8b588cb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=79a30b6a5d97468caca4f518a8b588cb",
+    "layerName": "evac_zone_app",
+    "license": "see upstream item/service terms",
+    "modified": 1682086676000,
+    "numViews": 254159,
+    "owner": "StJohnsCountyGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/t2yugAJW83eUIFui/arcgis/rest/services/evac_zone_app/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

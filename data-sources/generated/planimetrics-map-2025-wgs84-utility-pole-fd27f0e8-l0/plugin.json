@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/QKs1u1Zs6RQO4G4r/arcgis/rest/services/Planimetrics_Map_2025_WGS84/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Utility Pole' from 'Planimetrics Map 2025 WGS84'. Planimetric Map from April 2025",
+  "format": "declarative",
+  "id": "arcgis.fd27f0e8a62b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Planimetrics Map 2025 WGS84: Utility Pole",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fd27f0e8a62b4595b39261192d0af607",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fd27f0e8a62b4595b39261192d0af607",
+    "layerName": "Utility Pole",
+    "license": "see upstream item/service terms",
+    "modified": 1782938689000,
+    "numViews": 397710,
+    "owner": "keene",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/QKs1u1Zs6RQO4G4r/arcgis/rest/services/Planimetrics_Map_2025_WGS84/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

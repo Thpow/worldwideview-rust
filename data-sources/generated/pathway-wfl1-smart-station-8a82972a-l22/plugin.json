@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/WJKy6VWTZCGJ0Mi9/arcgis/rest/services/Pathway_WFL1/FeatureServer/22/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SMART Station' from 'Pathway_WFL1'. SMART Pathway/Great Redwood Trail Southern Segment online map showing completed sections, future sections, and approximately parallel paths that help fill in the current gaps",
+  "format": "declarative",
+  "id": "arcgis.8a82972a2723.l22",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Pathway_WFL1: SMART Station",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8a82972a272345348671917f1552940d",
+    "arcgisLayerId": 22,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8a82972a272345348671917f1552940d",
+    "layerName": "SMART Station",
+    "license": "see upstream item/service terms",
+    "modified": 1776808364000,
+    "numViews": 367680,
+    "owner": "zunruh_smarttrain",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/WJKy6VWTZCGJ0Mi9/arcgis/rest/services/Pathway_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

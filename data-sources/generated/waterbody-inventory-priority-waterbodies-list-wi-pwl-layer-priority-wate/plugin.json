@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/DZHaqZm9cxOD4CWM/arcgis/rest/services/Waterbody_Inventory_List/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Priority Waterbody List -Streams' from 'Waterbody Inventory/Priority Waterbodies List (WI/PWL) Layer'. The Waterbody Inventory/Priority Waterbodies List (WI/PWL) GIS layer provides a geospatial representation of the state\u2019s waterbody segments for the assessment of surface water quality in accordance with Section 305(b) of the Clean Water Act.",
+  "format": "declarative",
+  "id": "arcgis.fe6e369f8944.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Waterbody Inventory/Priority Waterbodies List (WI/PWL) Layer: Priority Waterbody List -Streams",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fe6e369f89444618920a5b49f603e34a",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fe6e369f89444618920a5b49f603e34a",
+    "layerName": "Priority Waterbody List -Streams",
+    "license": "see upstream item/service terms",
+    "modified": 1789581305000,
+    "numViews": 260889,
+    "owner": "srvDECGISPub@srv_cld.ny.gov_nysdec",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/DZHaqZm9cxOD4CWM/arcgis/rest/services/Waterbody_Inventory_List/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/Wards_and_Precincts_2024/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Precincts_2022' from 'Wards and Precincts 2024'. Wards and precincts for 2024",
+  "format": "declarative",
+  "id": "arcgis.9c2c70d5431a.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Wards and Precincts 2024: Precincts_2022",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9c2c70d5431a415d83094b8f4046c4fd",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9c2c70d5431a415d83094b8f4046c4fd",
+    "layerName": "Precincts_2022",
+    "license": "see upstream item/service terms",
+    "modified": 1693331998000,
+    "numViews": 316884,
+    "owner": "BostonGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/Wards_and_Precincts_2024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

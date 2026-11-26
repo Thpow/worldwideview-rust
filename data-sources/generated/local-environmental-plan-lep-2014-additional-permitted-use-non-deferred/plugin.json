@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/SqbRuGmmUbhRpdi1/arcgis/rest/services/Local_Environmental_Plan_LEP_2014/FeatureServer/130/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Additional Permitted Use (non Deferred Matter areas)' from 'Local Environmental Plan LEP 2014'.",
+  "format": "declarative",
+  "id": "arcgis.12758e1c9069.l130",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Local Environmental Plan LEP 2014: Additional Permitted Use (non Deferred Matter areas)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "12758e1c90694d6b83f6504705637b87",
+    "arcgisLayerId": 130,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=12758e1c90694d6b83f6504705637b87",
+    "layerName": "Additional Permitted Use (non Deferred Matter areas)",
+    "license": "see upstream item/service terms",
+    "modified": 1693187951000,
+    "numViews": 446001,
+    "owner": "ras_byron",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/SqbRuGmmUbhRpdi1/arcgis/rest/services/Local_Environmental_Plan_LEP_2014/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

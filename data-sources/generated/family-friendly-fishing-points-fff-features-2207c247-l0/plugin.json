@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/family_friendly_fishing_readonly/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'fff_features' from 'Family Friendly Fishing Points'. Fishing spots in Michigan that are easy to access, have a high likelihood of catching fish and are family-friendly.",
+  "format": "declarative",
+  "id": "arcgis.2207c2473c1b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Family Friendly Fishing Points: fff_features",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2207c2473c1b4bd0ab9f553480a1c0cf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2207c2473c1b4bd0ab9f553480a1c0cf",
+    "layerName": "fff_features",
+    "license": "see upstream item/service terms",
+    "modified": 1788443121000,
+    "numViews": 508335,
+    "owner": "RubleyM1_dnr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/family_friendly_fishing_readonly/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

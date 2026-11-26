@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/nOGTdfb4kF4dZljH/arcgis/rest/services/Landslide_Locations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Landslide Locations' from 'Landslide Locations'. Landslide Locations in Big Sur",
+  "format": "declarative",
+  "id": "arcgis.6f0763d30202.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-multipoint"
+  ],
+  "name": "Landslide Locations: Landslide Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6f0763d302024b90b86415e1d84d3dc1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6f0763d302024b90b86415e1d84d3dc1",
+    "layerName": "Landslide Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1706639733000,
+    "numViews": 264571,
+    "owner": "EOC-PlansGIS@co.monterey.ca.us_MontereyCo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/nOGTdfb4kF4dZljH/arcgis/rest/services/Landslide_Locations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

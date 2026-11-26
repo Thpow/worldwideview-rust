@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/3BMWkdyrt45RNCrq/arcgis/rest/services/Charles_County_Chesapeake_Bay_Critical_Area_/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Buffer_Modification_Areas' from 'Charles County Chesapeake Bay Critical Area '. This geodatabase contains the remapped critical area boundary and corresponding designations for Charles County MD, which were derived from shoreline and wetlands digitized from aerial imagery and CIR, as approved on September 7, 2023. The remapping of Maryland's Critical Area has been a collaboration of the Critical Area Commission, Maryland Depar",
+  "format": "declarative",
+  "id": "arcgis.c6242fd03a9c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Charles County Chesapeake Bay Critical Area : Buffer_Modification_Areas",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c6242fd03a9c4e85a6840ec0b99c11ff",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c6242fd03a9c4e85a6840ec0b99c11ff",
+    "layerName": "Buffer_Modification_Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1697563508000,
+    "numViews": 356029,
+    "owner": "gormanglenn",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/3BMWkdyrt45RNCrq/arcgis/rest/services/Charles_County_Chesapeake_Bay_Critical_Area_/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

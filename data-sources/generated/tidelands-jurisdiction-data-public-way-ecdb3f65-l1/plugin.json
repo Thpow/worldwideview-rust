@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/7iJyYTjCtKsZS1LR/arcgis/rest/services/Tidelands_Jurisdiction_Data/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Public Way' from 'Tidelands Jurisdiction Data'. The MassDEP c. 91 Tidelands Jurisdiction data are a set of nine related data layers representing the presumed tidelands jurisdiction.",
+  "format": "declarative",
+  "id": "arcgis.ecdb3f650367.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Tidelands Jurisdiction Data: Public Way",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ecdb3f650367460581d4f3600821dc9d",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ecdb3f650367460581d4f3600821dc9d",
+    "layerName": "Public Way",
+    "license": "see upstream item/service terms",
+    "modified": 1744212793000,
+    "numViews": 332114,
+    "owner": "MassEOEEA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/7iJyYTjCtKsZS1LR/arcgis/rest/services/Tidelands_Jurisdiction_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/CA_FRAP_BND_FIRE_PROTECTION_RESPONSE_AREA_SRA20_3/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CA_FRAP_BND_FIRE_PROTECTION_RESPONSE_AREA' from 'Fire Protection Response Area (Deprecated)'. Fire Protection Responsibility Areas within Sonoma County as designated by CAL FIRE, version \"CA_FRAP_BND_FIRE_PROTECTION_RESPONSE_AREA SRA23_1\".",
+  "format": "declarative",
+  "id": "arcgis.6cb59085c574.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Fire Protection Response Area (Deprecated): CA_FRAP_BND_FIRE_PROTECTION_RESPONSE_AREA",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6cb59085c5744e2d9c63bef4aaaa0873",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6cb59085c5744e2d9c63bef4aaaa0873",
+    "layerName": "CA_FRAP_BND_FIRE_PROTECTION_RESPONSE_AREA",
+    "license": "see upstream item/service terms",
+    "modified": 1744335999000,
+    "numViews": 250174,
+    "owner": "sc_prmdgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/CA_FRAP_BND_FIRE_PROTECTION_RESPONSE_AREA_SRA20_3/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

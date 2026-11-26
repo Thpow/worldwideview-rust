@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ocgis.com/arcpub/rest/services/Flood/Stormwater_Network/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'swInlet' from 'Stormwater Network'. Facilities that capture and convey stormwater and urban runoff.",
+  "format": "declarative",
+  "id": "arcgis.25df29ab22a2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Stormwater Network: swInlet",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "25df29ab22a24ae1ade1bcc4efb3a921",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=25df29ab22a24ae1ade1bcc4efb3a921",
+    "layerName": "swInlet",
+    "license": "see upstream item/service terms",
+    "modified": 1716926175000,
+    "numViews": 350114,
+    "owner": "grewalj",
+    "packageVersion": 1,
+    "serviceUrl": "https://ocgis.com/arcpub/rest/services/Flood/Stormwater_Network/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

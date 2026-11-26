@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/tlQz7EeAjopwvjKL/arcgis/rest/services/GREENE_MS_AGOL/FeatureServer/19/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AddressPoints' from 'GREENE_MS_AGOL'.",
+  "format": "declarative",
+  "id": "arcgis.055206e0a8b1.l19",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "GREENE_MS_AGOL: AddressPoints",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "055206e0a8b1458bb491f85701d7ab6d",
+    "arcgisLayerId": 19,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=055206e0a8b1458bb491f85701d7ab6d",
+    "layerName": "AddressPoints",
+    "license": "see upstream item/service terms",
+    "modified": 1793806499000,
+    "numViews": 295891,
+    "owner": "greenems",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/tlQz7EeAjopwvjKL/arcgis/rest/services/GREENE_MS_AGOL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/zEv9BLFdYq38maPG/arcgis/rest/services/SDG_SettlementBoundary_PublicViewNEW/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SDG_SettlementBoundary' from 'SDG_SettlementBoundary_PublicView'. United Counties of Stormont, Dundas & Glengarry urban and rural settlement boundaries.",
+  "format": "declarative",
+  "id": "arcgis.a1019532faf7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "SDG_SettlementBoundary_PublicView: SDG_SettlementBoundary",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a1019532faf74b9abb701da34e61f281",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a1019532faf74b9abb701da34e61f281",
+    "layerName": "SDG_SettlementBoundary",
+    "license": "see upstream item/service terms",
+    "modified": 1786556233000,
+    "numViews": 235653,
+    "owner": "Sade",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/zEv9BLFdYq38maPG/arcgis/rest/services/SDG_SettlementBoundary_PublicViewNEW/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

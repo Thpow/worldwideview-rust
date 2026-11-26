@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/6ceReeeoWYqSyV5I/arcgis/rest/services/E911_gdb_/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Daycares' from 'E911_gdb_'.",
+  "format": "declarative",
+  "id": "arcgis.37cfe07547b9.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "E911_gdb_: Daycares",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "37cfe07547b94a51929fdef425ed9887",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=37cfe07547b94a51929fdef425ed9887",
+    "layerName": "Daycares",
+    "license": "see upstream item/service terms",
+    "modified": 1795527584000,
+    "numViews": 305441,
+    "owner": "rockcogis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/6ceReeeoWYqSyV5I/arcgis/rest/services/E911_gdb_/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/CcI36Pduqd0OR4W9/arcgis/rest/services/Emergency_Routes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Emergency_Routes' from 'Proposed Emergency Routes in Kentucky'. This feature layer represents road segments for reviewing changes to snow and ice priority routes in Kentucky.",
+  "format": "declarative",
+  "id": "arcgis.50757f4962b3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Proposed Emergency Routes in Kentucky: Emergency_Routes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "50757f4962b340c480b4c0a2f74cf79b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=50757f4962b340c480b4c0a2f74cf79b",
+    "layerName": "Emergency_Routes",
+    "license": "see upstream item/service terms",
+    "modified": 1770253428000,
+    "numViews": 383611,
+    "owner": "KYTCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/CcI36Pduqd0OR4W9/arcgis/rest/services/Emergency_Routes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

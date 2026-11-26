@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/UL4EDwKAA9Hqxr78/arcgis/rest/services/KCB_V2_view_v1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TRADE KCB Feature Layer 2' from 'KCB_combined_view_v1'. Combination of data from survey v1 (stop pulling on Sept 30, 2024), survey v2, survey 3.1 available publicly. This view layer is used by the main dashboard to display all information.",
+  "format": "declarative",
+  "id": "arcgis.70c7b2278983.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "KCB_combined_view_v1: TRADE KCB Feature Layer 2",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "70c7b22789834edba80245fb3e9de605",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=70c7b22789834edba80245fb3e9de605",
+    "layerName": "TRADE KCB Feature Layer 2",
+    "license": "see upstream item/service terms",
+    "modified": 1761160457000,
+    "numViews": 293981,
+    "owner": "ecs-trade_csusr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/UL4EDwKAA9Hqxr78/arcgis/rest/services/KCB_V2_view_v1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

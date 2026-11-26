@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/IX0iMrnqj0M8ZIjn/arcgis/rest/services/Lowndes_Service1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'COUNTY_LN' from 'Lowndes_Service'.",
+  "format": "declarative",
+  "id": "arcgis.472074a0402f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Lowndes_Service: COUNTY_LN",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "472074a0402f49e184dd163f10801ada",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=472074a0402f49e184dd163f10801ada",
+    "layerName": "COUNTY_LN",
+    "license": "see upstream item/service terms",
+    "modified": 1783444374000,
+    "numViews": 329435,
+    "owner": "AGD_TS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/IX0iMrnqj0M8ZIjn/arcgis/rest/services/Lowndes_Service1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

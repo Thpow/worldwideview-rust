@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/5iWzb1srkjPDXmpL/arcgis/rest/services/Evacuation_Routes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Evacuation_Routes' from 'Evacuation Routes'. To provide for the safe and orderly evacuation of the County should a natural or manmade threat present itself to our area.",
+  "format": "declarative",
+  "id": "arcgis.d2c0334b920b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Evacuation Routes: Evacuation_Routes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d2c0334b920b4d598ad210c7f1338485",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d2c0334b920b4d598ad210c7f1338485",
+    "layerName": "Evacuation_Routes",
+    "license": "see upstream item/service terms",
+    "modified": 1750441562000,
+    "numViews": 273767,
+    "owner": "andrewstrick",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/5iWzb1srkjPDXmpL/arcgis/rest/services/Evacuation_Routes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

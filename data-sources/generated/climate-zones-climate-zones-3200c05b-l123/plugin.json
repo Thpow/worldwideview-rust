@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/ypkPEy1AmwPKGNNv/arcgis/rest/services/abcb_climate_zone_map/FeatureServer/123/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Climate zones' from 'Climate Zones'. This layer represents climate zones in Australia.",
+  "format": "declarative",
+  "id": "arcgis.3200c05b1947.l123",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Climate Zones: Climate zones",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3200c05b19474e90a035cbc55a952ed4",
+    "arcgisLayerId": 123,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3200c05b19474e90a035cbc55a952ed4",
+    "layerName": "Climate zones",
+    "license": "see upstream item/service terms",
+    "modified": 1764551684000,
+    "numViews": 246774,
+    "owner": "aus_digitalatlas",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/ypkPEy1AmwPKGNNv/arcgis/rest/services/abcb_climate_zone_map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

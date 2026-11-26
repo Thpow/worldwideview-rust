@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Eg4L1xEv2R3abuQd/arcgis/rest/services/CountyBoundary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CountyBoundary' from 'CountyBoundary'. evacuation zones",
+  "format": "declarative",
+  "id": "arcgis.ec94dd72b772.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "CountyBoundary: CountyBoundary",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ec94dd72b772461c9e13046b0364e9e7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ec94dd72b772461c9e13046b0364e9e7",
+    "layerName": "CountyBoundary",
+    "license": "see upstream item/service terms",
+    "modified": 1791380534000,
+    "numViews": 319226,
+    "owner": "gisupdates_SantaRosaGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Eg4L1xEv2R3abuQd/arcgis/rest/services/CountyBoundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

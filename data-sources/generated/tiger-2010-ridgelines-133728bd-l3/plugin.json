@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/gRcZqepTaRC6tVZL/arcgis/rest/services/TIGER_2010/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ridgelines' from 'TIGER_2010'. In North Carolina, decennial census data is used as the basis for drawing legislative and congressional district plans. These layers are published to assist in determination of the geographic features underlying district boundaries.",
+  "format": "declarative",
+  "id": "arcgis.133728bdb8fc.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "TIGER_2010: Ridgelines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "133728bdb8fc44c9b25b240bf3b63327",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=133728bdb8fc44c9b25b240bf3b63327",
+    "layerName": "Ridgelines",
+    "license": "see upstream item/service terms",
+    "modified": 1574447271000,
+    "numViews": 497025,
+    "owner": "ncleg.gov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/gRcZqepTaRC6tVZL/arcgis/rest/services/TIGER_2010/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

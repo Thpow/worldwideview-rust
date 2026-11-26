@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/SzoH1oFM2apCSkx3/arcgis/rest/services/SO2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sulfur Dioxide Nonattainment Areas' from 'SO2'. DO NOT USE! The Arizona Department of Environmental Quality has compiled this data as a service to our customers using information from various sources. ADEQ cannot ensure that the information is accurate, current or complete. Neither the information presented nor maps derived from them are official documents. All data are provided as is and may co",
+  "format": "declarative",
+  "id": "arcgis.96f007bc31d3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "SO2: Sulfur Dioxide Nonattainment Areas",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "96f007bc31d34e22a58214e4d4bcec9b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=96f007bc31d34e22a58214e4d4bcec9b",
+    "layerName": "Sulfur Dioxide Nonattainment Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1775832608000,
+    "numViews": 466091,
+    "owner": "adeq_gisnp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/SzoH1oFM2apCSkx3/arcgis/rest/services/SO2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

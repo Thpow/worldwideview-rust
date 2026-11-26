@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/YZCmUqbcsUpOKfj7/arcgis/rest/services/RIV_Riparian_Buffers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RIV_Riparian_Buffer' from 'RIV_Riparian_Buffers'. Riverfront Zoning Riparian Buffers, 125 feet",
+  "format": "declarative",
+  "id": "arcgis.c64ce321fc38.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "RIV_Riparian_Buffers: RIV_Riparian_Buffer",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c64ce321fc384d7989b8fe467dfb7792",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c64ce321fc384d7989b8fe467dfb7792",
+    "layerName": "RIV_Riparian_Buffer",
+    "license": "see upstream item/service terms",
+    "modified": 1712001887000,
+    "numViews": 234064,
+    "owner": "pgh.admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/YZCmUqbcsUpOKfj7/arcgis/rest/services/RIV_Riparian_Buffers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

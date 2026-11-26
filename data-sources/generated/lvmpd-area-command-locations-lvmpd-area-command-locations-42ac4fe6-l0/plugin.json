@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/jjSk6t82vIntwDbs/arcgis/rest/services/LVMPD_Area_Command_Locations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LVMPD Area Command Locations' from 'LVMPD Area Command Locations'. Point locations for Las Vegas Metropolitan Police Department area command stations, including addresses, contact details, and related service links.",
+  "format": "declarative",
+  "id": "arcgis.42ac4fe6b0ef.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "LVMPD Area Command Locations: LVMPD Area Command Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "42ac4fe6b0ef4b5faf52c66fe40169c3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=42ac4fe6b0ef4b5faf52c66fe40169c3",
+    "layerName": "LVMPD Area Command Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1784649316000,
+    "numViews": 372482,
+    "owner": "jmitchell_lvmpd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/jjSk6t82vIntwDbs/arcgis/rest/services/LVMPD_Area_Command_Locations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.miottawa.org/arcgis/rest/services/HostedServices/SheriffIncidentResponseDaily/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Incident Responses - Previous Day' from 'Sheriff Incident Previous Day Response Data (Public Use)'. Detailed records of sheriff incident responses from the previous day, including incident types, locations, and descriptive details for public safety analysis.",
+  "format": "declarative",
+  "id": "arcgis.bad05f70dee3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Sheriff Incident Previous Day Response Data (Public Use): Incident Responses - Previous Day",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bad05f70dee341c2b1f037a32d6191ba",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bad05f70dee341c2b1f037a32d6191ba",
+    "layerName": "Incident Responses - Previous Day",
+    "license": "see upstream item/service terms",
+    "modified": 1793647781000,
+    "numViews": 372710,
+    "owner": "ShanePavlak",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.miottawa.org/arcgis/rest/services/HostedServices/SheriffIncidentResponseDaily/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

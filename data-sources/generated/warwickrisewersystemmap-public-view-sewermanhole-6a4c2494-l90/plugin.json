@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/FULpfKXdE8WhHh1Y/arcgis/rest/services/WarwickRISewerSystemMap_Public_View/FeatureServer/90/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SewerManhole' from 'WarwickRISewerSystemMap Public View'. Sewer System map layers. Warwick RI Sewer Authority, publicly accessible view of the authoritative source data",
+  "format": "declarative",
+  "id": "arcgis.6a4c24948aca.l90",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "WarwickRISewerSystemMap Public View: SewerManhole",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6a4c24948aca44aea445cceaad9bca66",
+    "arcgisLayerId": 90,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6a4c24948aca44aea445cceaad9bca66",
+    "layerName": "SewerManhole",
+    "license": "see upstream item/service terms",
+    "modified": 1771653686000,
+    "numViews": 456936,
+    "owner": "cai_Warwick",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/FULpfKXdE8WhHh1Y/arcgis/rest/services/WarwickRISewerSystemMap_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

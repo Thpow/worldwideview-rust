@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/cGUu4IVTSN4USSSj/arcgis/rest/services/DE_Flughafen/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DE_Flughafen' from 'DE_Transport_Flughafen (Airport)'. DE_Flughafen",
+  "format": "declarative",
+  "id": "arcgis.01e62d62b55e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "DE_Transport_Flughafen (Airport): DE_Flughafen",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "01e62d62b55e404e94216e3c77fb9d33",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=01e62d62b55e404e94216e3c77fb9d33",
+    "layerName": "DE_Flughafen",
+    "license": "see upstream item/service terms",
+    "modified": 1766047834000,
+    "numViews": 378685,
+    "owner": "Holger.Wohrle@eu.jll.com_JLL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/cGUu4IVTSN4USSSj/arcgis/rest/services/DE_Flughafen/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

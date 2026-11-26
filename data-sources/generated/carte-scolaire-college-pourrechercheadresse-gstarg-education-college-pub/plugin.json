@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://utility.arcgis.com/usrsvcs/servers/3fd73a2b64644af3852211afd13d3fc1/rest/services/education/carte_scolaire_college_pourRechercheAdresse/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'gstarg.education.college_public_pourRechercheAdresse' from 'carte_scolaire_college_pourRechercheAdresse'.",
+  "format": "declarative",
+  "id": "arcgis.3fd73a2b6464.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "carte_scolaire_college_pourRechercheAdresse: gstarg.education.college_public_pourRechercheAdresse",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3fd73a2b64644af3852211afd13d3fc1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3fd73a2b64644af3852211afd13d3fc1",
+    "layerName": "gstarg.education.college_public_pourRechercheAdresse",
+    "license": "see upstream item/service terms",
+    "modified": 1576494894000,
+    "numViews": 299827,
+    "owner": "florentin.joguet",
+    "packageVersion": 1,
+    "serviceUrl": "https://utility.arcgis.com/usrsvcs/servers/3fd73a2b64644af3852211afd13d3fc1/rest/services/education/carte_scolaire_college_pourRechercheAdresse/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

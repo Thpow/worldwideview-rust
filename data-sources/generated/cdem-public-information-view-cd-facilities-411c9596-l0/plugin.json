@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/ISplxg86Yeo5qys8/arcgis/rest/services/CDEM_Public_Information_(View)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CD_Facilities' from 'CDEM Public Information (View)'. CDEM Public Information",
+  "format": "declarative",
+  "id": "arcgis.411c9596e809.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "CDEM Public Information (View): CD_Facilities",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "411c9596e8094580ad1c42d66ea8f292",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=411c9596e8094580ad1c42d66ea8f292",
+    "layerName": "CD_Facilities",
+    "license": "see upstream item/service terms",
+    "modified": 1687491753000,
+    "numViews": 337148,
+    "owner": "Timaru_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/ISplxg86Yeo5qys8/arcgis/rest/services/CDEM_Public_Information_(View)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

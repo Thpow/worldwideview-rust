@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/pI4ewELlDKS2OpCN/arcgis/rest/services/SDG_6_3_2_Proportion_of_bodies_of_water_with_good_ambient_water_quality/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BNDA50_SDG_6_3_2_new' from 'Water bodies with good ambient water quality (EN_H2O_WBAMBQ_FS)'. The indicator is defined as the proportion of open water bodies in the country that have good ambient water quality. Ambient water quality refers to natural, untreated water in rivers, lakes and groundwaters and represents a combination of natural influences together with the impacts of all anthropogenic activities. Topic Water",
+  "format": "declarative",
+  "id": "arcgis.12161aa5ddaf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Water bodies with good ambient water quality (EN_H2O_WBAMBQ_FS): BNDA50_SDG_6_3_2_new",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "12161aa5ddaf480eab5b522f48f088a3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=12161aa5ddaf480eab5b522f48f088a3",
+    "layerName": "BNDA50_SDG_6_3_2_new",
+    "license": "see upstream item/service terms",
+    "modified": 1635840848000,
+    "numViews": 233996,
+    "owner": "GPML_OICT_Publisher",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/pI4ewELlDKS2OpCN/arcgis/rest/services/SDG_6_3_2_Proportion_of_bodies_of_water_with_good_ambient_water_quality/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

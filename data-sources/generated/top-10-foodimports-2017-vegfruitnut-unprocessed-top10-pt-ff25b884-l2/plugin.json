@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/vHnIGBHHqDR6y0CR/arcgis/rest/services/Top_10_FoodImports_2017/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'VegFruitNut_unprocessed_top10_pt' from 'Top_10_FoodImports_2017'. Top 10 food imports countries",
+  "format": "declarative",
+  "id": "arcgis.ff25b8841d8d.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Top_10_FoodImports_2017: VegFruitNut_unprocessed_top10_pt",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ff25b8841d8d4fa4bc437f981b51dcb6",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ff25b8841d8d4fa4bc437f981b51dcb6",
+    "layerName": "VegFruitNut_unprocessed_top10_pt",
+    "license": "see upstream item/service terms",
+    "modified": 1549517200000,
+    "numViews": 470532,
+    "owner": "GIS_Admin_esriau",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/vHnIGBHHqDR6y0CR/arcgis/rest/services/Top_10_FoodImports_2017/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

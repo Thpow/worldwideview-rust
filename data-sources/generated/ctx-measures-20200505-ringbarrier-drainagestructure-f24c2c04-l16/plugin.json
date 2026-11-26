@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/1Q69X8bhNiDzwAVJ/arcgis/rest/services/Coastal_Texas_Measures_Authoritative/FeatureServer/16/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RingBarrier_DrainageStructure' from 'CTX - Measures (20200505)'. All Coastal Texas Measures as authorized by the Coastal Texas Study. Authoritative",
+  "format": "declarative",
+  "id": "arcgis.f24c2c04331d.l16",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "CTX - Measures (20200505): RingBarrier_DrainageStructure",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f24c2c04331d4d7393cec6fe9fcc7107",
+    "arcgisLayerId": 16,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f24c2c04331d4d7393cec6fe9fcc7107",
+    "layerName": "RingBarrier_DrainageStructure",
+    "license": "see upstream item/service terms",
+    "modified": 1794246437000,
+    "numViews": 348736,
+    "owner": "usace_kds",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/1Q69X8bhNiDzwAVJ/arcgis/rest/services/Coastal_Texas_Measures_Authoritative/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

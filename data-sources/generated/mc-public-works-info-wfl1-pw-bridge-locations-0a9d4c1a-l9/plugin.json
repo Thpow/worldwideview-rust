@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/1t7wwtWWQetYRAXB/arcgis/rest/services/MC_Public_Works_Info_WFL1/FeatureServer/9/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PW BRIDGE LOCATIONS' from 'MC Public Works Info_WFL1'. Layers for Madera County Public Works of various informaiton from roads, bridges, traffic signs, Maintenance Districts and transit stops.",
+  "format": "declarative",
+  "id": "arcgis.0a9d4c1ab295.l9",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "MC Public Works Info_WFL1: PW BRIDGE LOCATIONS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0a9d4c1ab29544bbba18ce98c2d698be",
+    "arcgisLayerId": 9,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0a9d4c1ab29544bbba18ce98c2d698be",
+    "layerName": "PW BRIDGE LOCATIONS",
+    "license": "see upstream item/service terms",
+    "modified": 1788477496000,
+    "numViews": 348522,
+    "owner": "jasonscott.16",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/1t7wwtWWQetYRAXB/arcgis/rest/services/MC_Public_Works_Info_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

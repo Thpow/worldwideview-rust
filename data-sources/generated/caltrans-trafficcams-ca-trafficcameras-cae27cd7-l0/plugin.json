@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/BRw9oAFsMtCIHtra/arcgis/rest/services/CalTrans_TrafficCams/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CA_TrafficCameras' from 'CalTrans_TrafficCams'. CalTrans traffic camera locations with links to live images",
+  "format": "declarative",
+  "id": "arcgis.cae27cd73185.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "CalTrans_TrafficCams: CA_TrafficCameras",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cae27cd73185413cad9ca8a6e4e3e51f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cae27cd73185413cad9ca8a6e4e3e51f",
+    "layerName": "CA_TrafficCameras",
+    "license": "see upstream item/service terms",
+    "modified": 1635372411000,
+    "numViews": 315666,
+    "owner": "dutyofficer_laemd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/BRw9oAFsMtCIHtra/arcgis/rest/services/CalTrans_TrafficCams/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

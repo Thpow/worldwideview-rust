@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/bQ68YUVG6MKPIQ8f/arcgis/rest/services/Wilmington_10inch_Pipeline/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Polylines' from 'Wilmington_10inch_Pipeline'. Wilmington 10 inch pipeline - Buckey Partners",
+  "format": "declarative",
+  "id": "arcgis.67a95889cebd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Wilmington_10inch_Pipeline: Polylines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "67a95889cebd4a229095f3ab544bc4ce",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=67a95889cebd4a229095f3ab544bc4ce",
+    "layerName": "Polylines",
+    "license": "see upstream item/service terms",
+    "modified": 1579870443000,
+    "numViews": 288845,
+    "owner": "deldot.allen",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/bQ68YUVG6MKPIQ8f/arcgis/rest/services/Wilmington_10inch_Pipeline/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ZZ0KZXZVmgB1v555/arcgis/rest/services/Flood_Control_District_Facilities/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Channels' from 'Flood_Control_District_Facilities'. County of San Bernardino Flood Control District facility information",
+  "format": "declarative",
+  "id": "arcgis.64c1e37c8059.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Flood_Control_District_Facilities: Channels",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "64c1e37c805947e4acc0667c1c1f89fc",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=64c1e37c805947e4acc0667c1c1f89fc",
+    "layerName": "Channels",
+    "license": "see upstream item/service terms",
+    "modified": 1631893442000,
+    "numViews": 305590,
+    "owner": "SBCountyDPW",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ZZ0KZXZVmgB1v555/arcgis/rest/services/Flood_Control_District_Facilities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

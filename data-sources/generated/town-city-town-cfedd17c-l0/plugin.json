@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Rh3p6jlaIKVa2VfP/arcgis/rest/services/CityorTown/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'City_Town' from 'Town'. The City/Town Layer created for Guyana is a geospatial dataset that outlines the boundaries and features of the 11urban centers within the country. This layer provides a detailed view of the urban areas. Population is included for some areas. This data was compiled using data from Guyana Statistics Bureau. ",
+  "format": "declarative",
+  "id": "arcgis.cfedd17c42cc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Town: City_Town",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cfedd17c42cc4562adbf17b02318c7b2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cfedd17c42cc4562adbf17b02318c7b2",
+    "layerName": "City_Town",
+    "license": "see upstream item/service terms",
+    "modified": 1794496029000,
+    "numViews": 373912,
+    "owner": "oneilkab_ENetGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Rh3p6jlaIKVa2VfP/arcgis/rest/services/CityorTown/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

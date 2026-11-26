@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/TsynfzBSE6sXfoLq/arcgis/rest/services/Stormwater/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'swBMPPoint' from 'Stormwater'. Stormwater layers for Chesterfield County",
+  "format": "declarative",
+  "id": "arcgis.37826120f89d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Stormwater: swBMPPoint",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "37826120f89d482ca99d315ff3834193",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=37826120f89d482ca99d315ff3834193",
+    "layerName": "swBMPPoint",
+    "license": "see upstream item/service terms",
+    "modified": 1719028698000,
+    "numViews": 372625,
+    "owner": "ChesterfieldVA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/TsynfzBSE6sXfoLq/arcgis/rest/services/Stormwater/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

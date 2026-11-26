@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/9QlSLDqa0P1cHLhu/arcgis/rest/services/Temperature_Stations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Temperature_Stations' from 'Temperature Stations'.",
+  "format": "declarative",
+  "id": "arcgis.fcd0bfbb0d51.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Temperature Stations: Temperature_Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fcd0bfbb0d5145ed8c579f12e8f5a97a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fcd0bfbb0d5145ed8c579f12e8f5a97a",
+    "layerName": "Temperature_Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1564754712000,
+    "numViews": 308502,
+    "owner": "courtney.balling_dnr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/9QlSLDqa0P1cHLhu/arcgis/rest/services/Temperature_Stations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

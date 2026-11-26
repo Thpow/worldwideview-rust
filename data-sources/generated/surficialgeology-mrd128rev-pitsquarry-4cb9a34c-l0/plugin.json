@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/zVN3OC2fz0Sgv7ip/arcgis/rest/services/SurficialGeologyMRD128REV/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PitsQuarry' from 'SurficialGeology (MRD128REV)'. Surficial Geology contains layers which depict the distribution and characteristics of surficial deposits across southern Ontario. Data include surficial geology units, linear features such as eskers and bluffs, point features such as drumlins or striae, gravel pit and quarry locations.",
+  "format": "declarative",
+  "id": "arcgis.4cb9a34cacc0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "SurficialGeology (MRD128REV): PitsQuarry",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4cb9a34cacc04633bb85c708239877e0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4cb9a34cacc04633bb85c708239877e0",
+    "layerName": "PitsQuarry",
+    "license": "see upstream item/service terms",
+    "modified": 1787851134000,
+    "numViews": 425073,
+    "owner": "dodgejo2",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/zVN3OC2fz0Sgv7ip/arcgis/rest/services/SurficialGeologyMRD128REV/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

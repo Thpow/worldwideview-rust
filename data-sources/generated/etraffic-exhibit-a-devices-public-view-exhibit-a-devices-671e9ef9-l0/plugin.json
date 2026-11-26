@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/O1JpcwDW8sjYuddV/arcgis/rest/services/eTraffic_Exhibit_A_Devices_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Exhibit A Devices' from 'eTraffic Exhibit A Devices Public View'. Locations of Exhibit A Devices from the 2022-2023 Traffic Signal Maintenance Compensation Agreements for eTraffic public facing web application.",
+  "format": "declarative",
+  "id": "arcgis.671e9ef95428.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "eTraffic Exhibit A Devices Public View: Exhibit A Devices",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "671e9ef954284e5f8028c021c06b5a49",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=671e9ef954284e5f8028c021c06b5a49",
+    "layerName": "Exhibit A Devices",
+    "license": "see upstream item/service terms",
+    "modified": 1746803702000,
+    "numViews": 352253,
+    "owner": "Garrett.Herrin_fdot9",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/O1JpcwDW8sjYuddV/arcgis/rest/services/eTraffic_Exhibit_A_Devices_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

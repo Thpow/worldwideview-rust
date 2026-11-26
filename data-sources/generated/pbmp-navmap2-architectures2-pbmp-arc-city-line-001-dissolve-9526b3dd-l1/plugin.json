@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/2gdL2gxYNFY2TOUb/arcgis/rest/services/PBMP_NavMap2_Architectures/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PBMP_ARC_City_Line_001_DISSOLVE' from 'PBMP_NavMap2_Architectures2'. Pompeii Bibliography and Mapping Project's second navigation map for Pompeii's basic topography, with links to images and basic bibliography.",
+  "format": "declarative",
+  "id": "arcgis.9526b3dd4373.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "PBMP_NavMap2_Architectures2: PBMP_ARC_City_Line_001_DISSOLVE",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9526b3dd4373496c8073a39e2b19a803",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9526b3dd4373496c8073a39e2b19a803",
+    "layerName": "PBMP_ARC_City_Line_001_DISSOLVE",
+    "license": "see upstream item/service terms",
+    "modified": 1540481851000,
+    "numViews": 359661,
+    "owner": "epoehler_UMass_Amherst",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/2gdL2gxYNFY2TOUb/arcgis/rest/services/PBMP_NavMap2_Architectures/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

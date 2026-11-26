@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/HZJeRdkWfUYMPJ0A/arcgis/rest/services/Cityworks/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AddressPoint' from 'Cityworks'. Cityworks' new feature service. All layers will eventually be included here. Currently replacing Public Works, Solid Waste, Transportation, Garage, and Administrative feature services. MXD at G:/Services/Cityworks.mxd Data at G:/Data.gdb",
+  "format": "declarative",
+  "id": "arcgis.4e7ef296918b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Cityworks: AddressPoint",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4e7ef296918b4d019d3e17bf361fb4f3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4e7ef296918b4d019d3e17bf361fb4f3",
+    "layerName": "AddressPoint",
+    "license": "see upstream item/service terms",
+    "modified": 1779984482000,
+    "numViews": 290528,
+    "owner": "GIS_Admin_TI",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/HZJeRdkWfUYMPJ0A/arcgis/rest/services/Cityworks/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

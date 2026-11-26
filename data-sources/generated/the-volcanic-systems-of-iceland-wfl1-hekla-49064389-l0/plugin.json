@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/RbjlVNAtGGPx1hPV/arcgis/rest/services/The_Volcanic_Systems_of_Iceland_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hekla' from 'The Volcanic Systems of Iceland_WFL1'. A map showing the main geology and volcanic systems of Iceland. ",
+  "format": "declarative",
+  "id": "arcgis.490643892806.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "The Volcanic Systems of Iceland_WFL1: Hekla",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4906438928064ceaaf03e4b6b713e6f9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4906438928064ceaaf03e4b6b713e6f9",
+    "layerName": "Hekla",
+    "license": "see upstream item/service terms",
+    "modified": 1554658696000,
+    "numViews": 437277,
+    "owner": "Megan10547475",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/RbjlVNAtGGPx1hPV/arcgis/rest/services/The_Volcanic_Systems_of_Iceland_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/aIrBD8yn1TDTEXoz/arcgis/rest/services/IL_LiveTraffic_QuadCities_Vw/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'IL_LiveTraffic_QuadCities' from 'IL Traffic Conditions - QuadCities'. Quad Cities (Rock Island/Moline Illinois) area traffic conditions.",
+  "format": "declarative",
+  "id": "arcgis.3942f7a0021b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "IL Traffic Conditions - QuadCities: IL_LiveTraffic_QuadCities",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3942f7a0021b48198a08d0474845a733",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3942f7a0021b48198a08d0474845a733",
+    "layerName": "IL_LiveTraffic_QuadCities",
+    "license": "see upstream item/service terms",
+    "modified": 1792091828000,
+    "numViews": 481623,
+    "owner": "IDOTAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/aIrBD8yn1TDTEXoz/arcgis/rest/services/IL_LiveTraffic_QuadCities_Vw/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

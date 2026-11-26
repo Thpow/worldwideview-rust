@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Rj8QhN9Wb2hxHgpN/arcgis/rest/services/NoticesAndEvacuations_KnowYourZone_913eb0fb75d849f5aceff5fe6ffcf4bd/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Notices And Evacuations' from 'NoticesAndEvacuations_KnowYourZone'. A feature layer view used to create Tile Layers to represent Know Your Zone areas and associated evacuation notices and warnings.",
+  "format": "declarative",
+  "id": "arcgis.ef57fa8f4cec.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "NoticesAndEvacuations_KnowYourZone: Notices And Evacuations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ef57fa8f4cec4f6bacbe5fca2f688be2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ef57fa8f4cec4f6bacbe5fca2f688be2",
+    "layerName": "Notices And Evacuations",
+    "license": "see upstream item/service terms",
+    "modified": 1699605007000,
+    "numViews": 412973,
+    "owner": "ericqueller",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Rj8QhN9Wb2hxHgpN/arcgis/rest/services/NoticesAndEvacuations_KnowYourZone_913eb0fb75d849f5aceff5fe6ffcf4bd/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

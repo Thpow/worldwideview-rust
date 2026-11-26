@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/r9ddpXHABk7voAmS/arcgis/rest/services/Veteran_Service_Officer_Location/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'VSPGISMapLocat_GeocodeAddres1' from 'Veteran Service Officer Location'. Point layer representing the office location for every Missouri Veteran Service Officer. A service officer is a person that help veterans navigate the complexity of such organizations like the VA in order to utilize benefits gained through service to this nation. ",
+  "format": "declarative",
+  "id": "arcgis.cdee0c6e32fc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Veteran Service Officer Location: VSPGISMapLocat_GeocodeAddres1",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cdee0c6e32fc4f26b6f04b937ea03528",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cdee0c6e32fc4f26b6f04b937ea03528",
+    "layerName": "VSPGISMapLocat_GeocodeAddres1",
+    "license": "see upstream item/service terms",
+    "modified": 1784314649000,
+    "numViews": 441866,
+    "owner": "wolfeb_mogov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/r9ddpXHABk7voAmS/arcgis/rest/services/Veteran_Service_Officer_Location/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

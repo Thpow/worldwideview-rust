@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/1fZoXlzLW6FCIUcE/arcgis/rest/services/RTD_System_For_EOC/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bus Stop' from 'RTD System For EOC'. GIS Map including all boundary and system layers for current and future runboards. This layer was designed to be used in the RTD Police Sector web map.",
+  "format": "declarative",
+  "id": "arcgis.8902019e69fa.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "RTD System For EOC: Bus Stop",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8902019e69fa46499d15b346ca716759",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8902019e69fa46499d15b346ca716759",
+    "layerName": "Bus Stop",
+    "license": "see upstream item/service terms",
+    "modified": 1728919415000,
+    "numViews": 303462,
+    "owner": "Daniel_Eisenberg_rtd_denver",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/1fZoXlzLW6FCIUcE/arcgis/rest/services/RTD_System_For_EOC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/ZvidGQkLaDJxRSJ2/arcgis/rest/services/Lyme_Disease_2021_Update/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LD_2021_Update' from 'Lyme_Diseases_Cases_by_US_County_2000_2021_Geodata'. This feature layer contains county by county case counts of Lyme disease from 2000 to 2021. United States only.",
+  "format": "declarative",
+  "id": "arcgis.51ffac48f33b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Lyme_Diseases_Cases_by_US_County_2000_2021_Geodata: LD_2021_Update",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "51ffac48f33b46a7ae66ad84f0c32023",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=51ffac48f33b46a7ae66ad84f0c32023",
+    "layerName": "LD_2021_Update",
+    "license": "see upstream item/service terms",
+    "modified": 1787079967000,
+    "numViews": 298183,
+    "owner": "data_cdc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/ZvidGQkLaDJxRSJ2/arcgis/rest/services/Lyme_Disease_2021_Update/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

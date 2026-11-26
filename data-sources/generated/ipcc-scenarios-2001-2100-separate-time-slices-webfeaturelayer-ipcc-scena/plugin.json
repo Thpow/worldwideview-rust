@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/nzS0F0zdNLvs7nc8/arcgis/rest/services/IPCC_Scenarios_2001_to_2025__separate_time_slices__WFL1/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'IPCC_Scenario_A1F1_2001_2025' from 'IPCC Scenarios 2001-2100 (separate time slices) WebFeatureLayer'. This service contains four different IPCC scenarios, each with four 25-year time slices of predicted climate shift data from 2001-2100 using K\u00f6ppen-Geiger climate classification. It is best viewed on a WGS84 basemap and is part of a set of several maps. See Description.",
+  "format": "declarative",
+  "id": "arcgis.1863b675548f.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "IPCC Scenarios 2001-2100 (separate time slices) WebFeatureLayer: IPCC_Scenario_A1F1_2001_2025",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1863b675548f42a1b457a6fb3ffbf717",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1863b675548f42a1b457a6fb3ffbf717",
+    "layerName": "IPCC_Scenario_A1F1_2001_2025",
+    "license": "see upstream item/service terms",
+    "modified": 1714108201000,
+    "numViews": 351243,
+    "owner": "StoryMaps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/nzS0F0zdNLvs7nc8/arcgis/rest/services/IPCC_Scenarios_2001_to_2025__separate_time_slices__WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

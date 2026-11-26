@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/rXa0aMElf2BPjgBA/arcgis/rest/services/FloodLevels/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flood Level 23' from 'FloodLevels'. Missouri River Flood Levels at the City of Jefferson",
+  "format": "declarative",
+  "id": "arcgis.da6acc687968.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "FloodLevels: Flood Level 23",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "da6acc68796841a2bc2fee594708b923",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=da6acc68796841a2bc2fee594708b923",
+    "layerName": "Flood Level 23",
+    "license": "see upstream item/service terms",
+    "modified": 1563465558000,
+    "numViews": 515164,
+    "owner": "JCMO_ADMIN",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/rXa0aMElf2BPjgBA/arcgis/rest/services/FloodLevels/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

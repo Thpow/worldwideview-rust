@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/zEv9BLFdYq38maPG/arcgis/rest/services/SDG_POI_EmergencyServicesView/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SDG_PointofInterest_All' from 'SDG_POI_EmergencyServicesViewNEW'. Points of Interest within the United Counties of Stormont, Dundas & Glengarry containing emergency services including ambulance bays, fire stations, hospitals and police (OPP). Updated as needed.",
+  "format": "declarative",
+  "id": "arcgis.b79682bd8445.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "SDG_POI_EmergencyServicesViewNEW: SDG_PointofInterest_All",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b79682bd84454bf2b2c2fcd34c31736b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b79682bd84454bf2b2c2fcd34c31736b",
+    "layerName": "SDG_PointofInterest_All",
+    "license": "see upstream item/service terms",
+    "modified": 1786559092000,
+    "numViews": 319996,
+    "owner": "agaudet_SDG",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/zEv9BLFdYq38maPG/arcgis/rest/services/SDG_POI_EmergencyServicesView/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

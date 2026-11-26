@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/7PnQ6FpwxNXZjOqd/arcgis/rest/services/Settlements/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Settlements' from 'Settlements'.",
+  "format": "declarative",
+  "id": "arcgis.94224db8f09b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Settlements: Settlements",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "94224db8f09b4e43bd439fe50b5a77b6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=94224db8f09b4e43bd439fe50b5a77b6",
+    "layerName": "Settlements",
+    "license": "see upstream item/service terms",
+    "modified": 1648823021000,
+    "numViews": 254492,
+    "owner": "GardaMappingSection",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/7PnQ6FpwxNXZjOqd/arcgis/rest/services/Settlements/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

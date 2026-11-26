@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://maps.sdmi.lsu.edu/server/rest/services/Hosted/Supply_Chain_Airports/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SupplyChain_DBO_Airport' from 'Supply_Chain_Airports'.",
+  "format": "declarative",
+  "id": "arcgis.ebe1fa31c366.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Supply_Chain_Airports: SupplyChain_DBO_Airport",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ebe1fa31c366466da1b4395554f99bc5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ebe1fa31c366466da1b4395554f99bc5",
+    "layerName": "SupplyChain_DBO_Airport",
+    "license": "see upstream item/service terms",
+    "modified": 1750170708000,
+    "numViews": 331315,
+    "owner": "Andrew.Gray_GOHSEP",
+    "packageVersion": 1,
+    "serviceUrl": "https://maps.sdmi.lsu.edu/server/rest/services/Hosted/Supply_Chain_Airports/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/UU5yXg9PV67U0ebq/arcgis/rest/services/Counties/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Nevada Counties (polygon)' from 'Counties'. Nevada county borders maintained by the LCB.",
+  "format": "declarative",
+  "id": "arcgis.177b5bee8135.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Counties: Nevada Counties (polygon)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "177b5bee8135427e8f166162a81e2163",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=177b5bee8135427e8f166162a81e2163",
+    "layerName": "Nevada Counties (polygon)",
+    "license": "see upstream item/service terms",
+    "modified": 1778713657000,
+    "numViews": 228261,
+    "owner": "NVSOSGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/UU5yXg9PV67U0ebq/arcgis/rest/services/Counties/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

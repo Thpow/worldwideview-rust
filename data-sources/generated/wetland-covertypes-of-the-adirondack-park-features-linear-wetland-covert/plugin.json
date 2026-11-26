@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/8krRUWgifzA4cgL3/arcgis/rest/services/WetlandClassFeatures/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Linear Wetland Covertypes' from 'Wetland Covertypes of the Adirondack Park (Features)'. Palustrine wetland areas of the New York State Adirondack Park.",
+  "format": "declarative",
+  "id": "arcgis.d1cdf49d4e06.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Wetland Covertypes of the Adirondack Park (Features): Linear Wetland Covertypes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d1cdf49d4e0643c199e6eb9551279f6f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d1cdf49d4e0643c199e6eb9551279f6f",
+    "layerName": "Linear Wetland Covertypes",
+    "license": "see upstream item/service terms",
+    "modified": 1785417512000,
+    "numViews": 261134,
+    "owner": "APA_Administrator",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/8krRUWgifzA4cgL3/arcgis/rest/services/WetlandClassFeatures/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/Traffic_Analysis_PTC/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Traffic_Analysis_PTC' from 'NCDOT Traffic Analysis PTC Short-Term Volume'. The NCDOT Traffic Analysis PTC Short-Term Volume featutre layer service provides representative location points for the current Seasonal Factor and Axle Factor Groups values to be used with Traffic Survey\u2019s published Seasonal Factor table found here: https://connect.ncdot.gov/resources/State-Mapping/Pages/Traffic-Monitoring-Reports-Statistics.aspx ",
+  "format": "declarative",
+  "id": "arcgis.fecbfc137ed7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "NCDOT Traffic Analysis PTC Short-Term Volume: Traffic_Analysis_PTC",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fecbfc137ed741b1b87e1b58c6a04eb1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fecbfc137ed741b1b87e1b58c6a04eb1",
+    "layerName": "Traffic_Analysis_PTC",
+    "license": "see upstream item/service terms",
+    "modified": 1737727828000,
+    "numViews": 439163,
+    "owner": "TrafficSurvey.NCDOT.GOV",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/Traffic_Analysis_PTC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

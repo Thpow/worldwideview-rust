@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/wi1yEacfYjH5viqb/arcgis/rest/services/CalFresh_Healthy_Living/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WIC_Retailers' from 'CalFresh Healthy Living'. CalFresh Healthy Living Site Eligibility GIS",
+  "format": "declarative",
+  "id": "arcgis.005852340b58.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "CalFresh Healthy Living: WIC_Retailers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "005852340b584eff9493702af308fb87",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=005852340b584eff9493702af308fb87",
+    "layerName": "WIC_Retailers",
+    "license": "see upstream item/service terms",
+    "modified": 1669826928000,
+    "numViews": 244164,
+    "owner": "evan.talmage@cdph.ca.gov_CDPHDATA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/wi1yEacfYjH5viqb/arcgis/rest/services/CalFresh_Healthy_Living/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

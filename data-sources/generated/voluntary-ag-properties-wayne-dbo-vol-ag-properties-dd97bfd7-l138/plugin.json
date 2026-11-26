@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/q2nSlChj7QgGTANO/arcgis/rest/services/Voluntary_AG_Properties/FeatureServer/138/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'wayne.DBO.VOL_AG_PROPERTIES' from 'Voluntary AG Properties'. Location of Voluntary Agricultural Properties in Wayne County, NC",
+  "format": "declarative",
+  "id": "arcgis.dd97bfd756f8.l138",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Voluntary AG Properties: wayne.DBO.VOL_AG_PROPERTIES",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dd97bfd756f84cc1867e5069f599d1a9",
+    "arcgisLayerId": 138,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dd97bfd756f84cc1867e5069f599d1a9",
+    "layerName": "wayne.DBO.VOL_AG_PROPERTIES",
+    "license": "see upstream item/service terms",
+    "modified": 1769714696000,
+    "numViews": 396063,
+    "owner": "WayneCountyNC-GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/q2nSlChj7QgGTANO/arcgis/rest/services/Voluntary_AG_Properties/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

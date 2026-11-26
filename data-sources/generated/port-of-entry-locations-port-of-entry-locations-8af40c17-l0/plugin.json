@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/yzB9WM8W0BO3Ql7d/arcgis/rest/services/POELocations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Port of Entry Locations' from 'Port of Entry Locations'. This layer consists of points and represents Port of Entry locations throughout Colorado.",
+  "format": "declarative",
+  "id": "arcgis.8af40c17bfbc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Port of Entry Locations: Port of Entry Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8af40c17bfbc475096498f8f462af5ce",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8af40c17bfbc475096498f8f462af5ce",
+    "layerName": "Port of Entry Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1743705905000,
+    "numViews": 350400,
+    "owner": "Freight_GIS_CDOT",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/yzB9WM8W0BO3Ql7d/arcgis/rest/services/POELocations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

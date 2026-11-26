@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/tBLxde4cxSlNUxsM/arcgis/rest/services/NCMT_Data_2025_gdb/FeatureServer/10/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NCMT_Existing_Substations_Terminals_PowerStations' from 'NCMT_Data_2025_FL'. 2025 NCMT data in Web Mercator.",
+  "format": "declarative",
+  "id": "arcgis.679202a95be8.l10",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "NCMT_Data_2025_FL: NCMT_Existing_Substations_Terminals_PowerStations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "679202a95be84b739a162cc958f343b9",
+    "arcgisLayerId": 10,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=679202a95be84b739a162cc958f343b9",
+    "layerName": "NCMT_Existing_Substations_Terminals_PowerStations",
+    "license": "see upstream item/service terms",
+    "modified": 1791786525000,
+    "numViews": 258090,
+    "owner": "svc_arcgisonline_dqit",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/tBLxde4cxSlNUxsM/arcgis/rest/services/NCMT_Data_2025_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

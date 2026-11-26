@@ -1,0 +1,19 @@
+# Low to Moderate Income Population by Block Group: Low_to_Moderate_Income_Population_by_BG
+
+WorldWideView Rust data-source package for `arcgis.09eceb08d95d.l0`.
+
+ArcGIS FeatureServer layer 'Low_to_Moderate_Income_Population_by_BG' from 'Low to Moderate Income Population by Block Group'. This service identifies U.S. Census Block Groups in which 51% or more of the households earn less than 80 percent of the Area Median Income (AMI). The Community Development Block Grant (CDBG) program requires that each CDBG funded activity must either principally benefit low- and moderate-income persons, aid in the prevention or elimination of slum
+
+- ArcGIS item: https://www.arcgis.com/home/item.html?id=09eceb08d95d429dae9f88fe39826bf1
+- Service: https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/LOW_MOD_INCOME_BY_BG/FeatureServer
+- Layer: `Low_to_Moderate_Income_Population_by_BG` (`esriGeometryPolygon`)
+- Owner: `HUD.Official.Content`
+- Runtime contract: `plugin.json`
+- Format adapter: `arcgis-json`
+- License/terms: see the upstream ArcGIS item and service metadata
+
+This generated directory is repo-ready. It can be split or copied into its own
+private git repository and cloned under `data-sources/`; WorldWideView Rust
+loads any directory containing `plugin.json` through `WWV_DATA_SOURCE_DIRS`.
+Re-run `tools/harvest_arcgis_sources.py` in the monorepo to refresh generated
+metadata and query settings when upstream services change.

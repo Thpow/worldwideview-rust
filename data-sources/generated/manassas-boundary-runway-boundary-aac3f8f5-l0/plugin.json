@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/3wpOgOChiWXPeFWB/arcgis/rest/services/Manassas_Website_Boundary_Runway_update/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Boundary' from 'Manassas_Boundary_Runway'. City of Manassas Boundary Runway",
+  "format": "declarative",
+  "id": "arcgis.aac3f8f501a4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Manassas_Boundary_Runway: Boundary",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aac3f8f501a442ee95407cdc9ec11da1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aac3f8f501a442ee95407cdc9ec11da1",
+    "layerName": "Boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1625254239000,
+    "numViews": 349002,
+    "owner": "Mmontgomery_COM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/3wpOgOChiWXPeFWB/arcgis/rest/services/Manassas_Website_Boundary_Runway_update/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

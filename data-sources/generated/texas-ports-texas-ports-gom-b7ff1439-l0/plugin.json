@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Lyb3EnSIm9Hcc5Fv/arcgis/rest/services/TxPorts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Texas_Ports_GoM' from 'Texas Ports'. Uploaded and maintained by the USACE Galveston District Operations Division, Waterways Management Section. Point feature web layer showing the location of port entities within the Galveston District. ",
+  "format": "declarative",
+  "id": "arcgis.b7ff1439c00f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Texas Ports: Texas_Ports_GoM",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b7ff1439c00f4677b11d7df8e4d588d9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b7ff1439c00f4677b11d7df8e4d588d9",
+    "layerName": "Texas_Ports_GoM",
+    "license": "see upstream item/service terms",
+    "modified": 1733152436000,
+    "numViews": 369577,
+    "owner": "ceswg-od",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Lyb3EnSIm9Hcc5Fv/arcgis/rest/services/TxPorts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

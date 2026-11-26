@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://rockgis.co.rock.wi.us/rockpub/rest/services/PoliticalBoundaries/Sewer_Service_Areas/FeatureServer/27/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sewer Service Areas' from 'Sewer Service Areas'. Sewer Service Areas in Rock County Wisconsin.",
+  "format": "declarative",
+  "id": "arcgis.d249ebba1286.l27",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Sewer Service Areas: Sewer Service Areas",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d249ebba128643f28605a09b86f0f14f",
+    "arcgisLayerId": 27,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d249ebba128643f28605a09b86f0f14f",
+    "layerName": "Sewer Service Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1788362192000,
+    "numViews": 262256,
+    "owner": "RockCountyGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://rockgis.co.rock.wi.us/rockpub/rest/services/PoliticalBoundaries/Sewer_Service_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

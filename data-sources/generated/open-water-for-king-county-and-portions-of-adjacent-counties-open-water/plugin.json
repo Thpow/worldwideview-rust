@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/WTRBDY_AREA_485/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Open water for King County and portions of adjacent counties' from 'Open Water for King County and Portions of Adjacent Counties'. Cartographic and analysis of anthropic and natural open water features. The layer contains a RATE item which is set to CURRENT for this edition, indicating that only the most current (non-historic) water features are shown. Historic (changed) waterbody information can be found in WTRBDY_DET_AREA",
+  "format": "declarative",
+  "id": "arcgis.2a4c88087139.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Open Water for King County and Portions of Adjacent Counties: Open water for King County and portions of adjacent counti",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2a4c8808713946d8ac22e9b7b27b284f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2a4c8808713946d8ac22e9b7b27b284f",
+    "layerName": "Open water for King County and portions of adjacent counties",
+    "license": "see upstream item/service terms",
+    "modified": 1793102113000,
+    "numViews": 411209,
+    "owner": "KingCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/WTRBDY_AREA_485/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

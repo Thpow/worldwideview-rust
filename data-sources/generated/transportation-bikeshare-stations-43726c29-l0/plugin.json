@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/Transportation1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bikeshare Stations' from 'Transportation'. Transportation built assets in Richmond, Virginia",
+  "format": "declarative",
+  "id": "arcgis.43726c29f86d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Transportation: Bikeshare Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "43726c29f86d404db0944673feaf8ea4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=43726c29f86d404db0944673feaf8ea4",
+    "layerName": "Bikeshare Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1656008201000,
+    "numViews": 227943,
+    "owner": "SustainabilityOffice_cor",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/Transportation1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/bqfNVPUK3HOnCFmA/arcgis/rest/services/Fulton_Water_and_Sewer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Manholes' from 'Fulton Water and Sewer'. This service contains water and sewer infrastructure data from Fulton County, GA and is not intended for general public consumption.",
+  "format": "declarative",
+  "id": "arcgis.516d34e9e87c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Fulton Water and Sewer: Manholes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "516d34e9e87c40cd8828e465172216c5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=516d34e9e87c40cd8828e465172216c5",
+    "layerName": "Manholes",
+    "license": "see upstream item/service terms",
+    "modified": 1598639073000,
+    "numViews": 325057,
+    "owner": "JohnsCreekGA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/bqfNVPUK3HOnCFmA/arcgis/rest/services/Fulton_Water_and_Sewer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

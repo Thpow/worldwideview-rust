@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/DUYVFPAJ5YcaFDs0/arcgis/rest/services/District_Plan_Electricity_Transmission_Lines/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Electricity Transmission Lines' from 'District Plan Electricity Transmission Lines'. Electricity Transmission Lines layer from the 2013 Operative Kaipara District Plan.",
+  "format": "declarative",
+  "id": "arcgis.1f7b020b04b2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "District Plan Electricity Transmission Lines: Electricity Transmission Lines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1f7b020b04b248f7bab6a11dc4693a38",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1f7b020b04b248f7bab6a11dc4693a38",
+    "layerName": "Electricity Transmission Lines",
+    "license": "see upstream item/service terms",
+    "modified": 1628802876000,
+    "numViews": 299925,
+    "owner": "kdc_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/DUYVFPAJ5YcaFDs0/arcgis/rest/services/District_Plan_Electricity_Transmission_Lines/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

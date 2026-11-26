@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/MPAI_2020_WMS/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MPAI2020_GCS' from 'NOAA Marine Protected Areas Inventory (v2020) '. The NOAA MPA Inventory represents a collection of data compiled from federal, state, tribal and territorial entities to provide a publicly available source of comprehensive information on place-based marine conservation efforts.",
+  "format": "declarative",
+  "id": "arcgis.ac6ce941087a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NOAA Marine Protected Areas Inventory (v2020) : MPAI2020_GCS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ac6ce941087a4d26a5b5ba60e672cc7d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ac6ce941087a4d26a5b5ba60e672cc7d",
+    "layerName": "MPAI2020_GCS",
+    "license": "see upstream item/service terms",
+    "modified": 1691430797000,
+    "numViews": 405629,
+    "owner": "Mimi.Diorio_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/MPAI_2020_WMS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

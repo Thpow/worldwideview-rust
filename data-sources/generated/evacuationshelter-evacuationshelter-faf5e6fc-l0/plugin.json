@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ags3.scgov.net/server/rest/services/Hosted/EvacuationShelter/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EvacuationShelter' from 'EvacuationShelter'. The Evacuation Shelter layer shows locations of Sarasota County hurricane evacuation shelters.",
+  "format": "declarative",
+  "id": "arcgis.faf5e6fc613e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "EvacuationShelter: EvacuationShelter",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "faf5e6fc613e4aa7b0a901e9e206ed66",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=faf5e6fc613e4aa7b0a901e9e206ed66",
+    "layerName": "EvacuationShelter",
+    "license": "see upstream item/service terms",
+    "modified": 1751783453000,
+    "numViews": 328558,
+    "owner": "dcoley_sarco",
+    "packageVersion": 1,
+    "serviceUrl": "https://ags3.scgov.net/server/rest/services/Hosted/EvacuationShelter/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

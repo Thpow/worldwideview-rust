@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/gAAqLWNS2IKt1zU1/arcgis/rest/services/bird_island_puerto_rico/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cities' from 'bird_island_puerto_rico'. Bird Island Puerto Rico Map",
+  "format": "declarative",
+  "id": "arcgis.575e25959e4f.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "bird_island_puerto_rico: Cities",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "575e25959e4f4f3ba3c07364559c67e9",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=575e25959e4f4f3ba3c07364559c67e9",
+    "layerName": "Cities",
+    "license": "see upstream item/service terms",
+    "modified": 1497385504000,
+    "numViews": 503860,
+    "owner": "makinster_HWS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/gAAqLWNS2IKt1zU1/arcgis/rest/services/bird_island_puerto_rico/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

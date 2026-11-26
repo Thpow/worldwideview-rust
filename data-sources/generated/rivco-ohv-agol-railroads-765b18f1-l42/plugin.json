@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/kxeQ182ZV0PBfBVA/arcgis/rest/services/RivCo_OHV_AGOL/FeatureServer/42/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Railroads' from 'RivCo_OHV_AGOL'. RivCo_OHV_AGOL",
+  "format": "declarative",
+  "id": "arcgis.765b18f16879.l42",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "RivCo_OHV_AGOL: Railroads",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "765b18f168794683813301b876469c6f",
+    "arcgisLayerId": 42,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=765b18f168794683813301b876469c6f",
+    "layerName": "Railroads",
+    "license": "see upstream item/service terms",
+    "modified": 1614821088000,
+    "numViews": 267376,
+    "owner": "KTUA_Planner",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/kxeQ182ZV0PBfBVA/arcgis/rest/services/RivCo_OHV_AGOL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

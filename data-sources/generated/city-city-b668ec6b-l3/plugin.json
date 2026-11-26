@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/cobAR8TNI9VyhY8z/arcgis/rest/services/City/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'City' from 'City'. City",
+  "format": "declarative",
+  "id": "arcgis.b668ec6b053c.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "City: City",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b668ec6b053c45179bb6c99f75cb8777",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b668ec6b053c45179bb6c99f75cb8777",
+    "layerName": "City",
+    "license": "see upstream item/service terms",
+    "modified": 1673288621000,
+    "numViews": 227234,
+    "owner": "nelmsb",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/cobAR8TNI9VyhY8z/arcgis/rest/services/City/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

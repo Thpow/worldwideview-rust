@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/S8zMJrpz61FbvL5t/arcgis/rest/services/RPA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RPA' from 'Resource Protection Areas RPA'. A polygon layer showing the Resource Protection Areas (RPA) in King George County.",
+  "format": "declarative",
+  "id": "arcgis.ee56fb4d74a7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Resource Protection Areas RPA: RPA",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ee56fb4d74a74497b590e52029bac197",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ee56fb4d74a74497b590e52029bac197",
+    "layerName": "RPA",
+    "license": "see upstream item/service terms",
+    "modified": 1779805669000,
+    "numViews": 305135,
+    "owner": "KingGeorge",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/S8zMJrpz61FbvL5t/arcgis/rest/services/RPA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

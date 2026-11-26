@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/f4rR7WnIfGBdVYFd/arcgis/rest/services/National_Weather_Service_(airport(s)_sensor_data)_public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Point layer' from 'KEEP-National Weather Service (airport(s) sensor data)_public'. Sensor data from the airports given by the national weather service API.",
+  "format": "declarative",
+  "id": "arcgis.e1ad299f2e5e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "KEEP-National Weather Service (airport(s) sensor data)_public: Point layer",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e1ad299f2e5e43ffafe5b296fba13b44",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e1ad299f2e5e43ffafe5b296fba13b44",
+    "layerName": "Point layer",
+    "license": "see upstream item/service terms",
+    "modified": 1719968035000,
+    "numViews": 228888,
+    "owner": "svc_AirQuality",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/f4rR7WnIfGBdVYFd/arcgis/rest/services/National_Weather_Service_(airport(s)_sensor_data)_public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

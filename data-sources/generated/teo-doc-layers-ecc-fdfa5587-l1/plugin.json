@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/B7ZrK1Hv4P1dsm9R/arcgis/rest/services/TAS_EOC_Activation_Map/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ECC' from 'TEO_DOC_Layers'. Web Feature Services for Emergency/Event Activation for the TEO Department Operations Centre (DOC).",
+  "format": "declarative",
+  "id": "arcgis.fdfa5587862a.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "TEO_DOC_Layers: ECC",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fdfa5587862a414fb5945cb5bb1deb37",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fdfa5587862a414fb5945cb5bb1deb37",
+    "layerName": "ECC",
+    "license": "see upstream item/service terms",
+    "modified": 1712957288000,
+    "numViews": 233841,
+    "owner": "TEOPublisher",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/B7ZrK1Hv4P1dsm9R/arcgis/rest/services/TAS_EOC_Activation_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

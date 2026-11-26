@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/jUpNdisbWqRpMo35/arcgis/rest/services/Zensus2022_grid_final/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Zensus2022_100mGitter' from 'Zensus 2022 - Gitterzellen'. Einwohnerzahl, Altersklassen, Haushaltsgr\u00f6\u00dfe, Miete, Eigent\u00fcmerquote, Leerstandsquote, Geb\u00e4ude nach Baujahr, Heizungsart & Energietr\u00e4ger Deutschlands gem\u00e4ss Zensus 2022, dargestellt in 100m, 1km und 10km Gitterzellen. ",
+  "format": "declarative",
+  "id": "arcgis.87285c05ac3b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Zensus 2022 - Gitterzellen: Zensus2022_100mGitter",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "87285c05ac3b498a8cbf257c3c23a37d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=87285c05ac3b498a8cbf257c3c23a37d",
+    "layerName": "Zensus2022_100mGitter",
+    "license": "see upstream item/service terms",
+    "modified": 1789119279000,
+    "numViews": 359432,
+    "owner": "esri_DE_content",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/jUpNdisbWqRpMo35/arcgis/rest/services/Zensus2022_grid_final/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

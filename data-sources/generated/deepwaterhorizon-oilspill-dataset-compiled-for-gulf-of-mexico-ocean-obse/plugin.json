@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/qr14biwnHA6Vis6l/arcgis/rest/services/Deepwaterhorizon_Oilspill_WM/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DWH Wellhead' from 'Deepwaterhorizon Oilspill dataset compiled for Gulf of Mexico Ocean Observation (GCOOS)'. BP Deepwater Horizon Oil Spill wellhead and Cumulative NESDIS SAR Composite",
+  "format": "declarative",
+  "id": "arcgis.afafd2255f9d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Deepwaterhorizon Oilspill dataset compiled for Gulf of Mexico Ocean Observation (GCOOS): DWH Wellhead",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "afafd2255f9d43bd8a5531de7e98c9a5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=afafd2255f9d43bd8a5531de7e98c9a5",
+    "layerName": "DWH Wellhead",
+    "license": "see upstream item/service terms",
+    "modified": 1617051508000,
+    "numViews": 271396,
+    "owner": "pallavi.tummeti@tamu.edu_tamu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/qr14biwnHA6Vis6l/arcgis/rest/services/Deepwaterhorizon_Oilspill_WM/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

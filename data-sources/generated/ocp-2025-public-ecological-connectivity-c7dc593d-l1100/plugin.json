@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/HypAr72I39xWsrNH/arcgis/rest/services/OCP_2025_Public/FeatureServer/1100/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ecological Connectivity' from 'OCP 2025 Public'. OCP 2025",
+  "format": "declarative",
+  "id": "arcgis.c7dc593dff12.l1100",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "OCP 2025 Public: Ecological Connectivity",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c7dc593dff1245a79e1403eacfec2c1e",
+    "arcgisLayerId": 1100,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c7dc593dff1245a79e1403eacfec2c1e",
+    "layerName": "Ecological Connectivity",
+    "license": "see upstream item/service terms",
+    "modified": 1779483855000,
+    "numViews": 495757,
+    "owner": "CityofVernon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/HypAr72I39xWsrNH/arcgis/rest/services/OCP_2025_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

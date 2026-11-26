@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/Low_Income_Tracts_ACS_2020/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Census Tracts' from 'Low Income Community Census Tracts - 2016-2020 ACS'. This layer shows which tracts qualify as low income communities based on Code Section 45D(e). The layer contains data from the US Census Bureau at the Census Tract level pertaining to poverty and median family income. The data come from the American Community Survey (ACS) 2016-2020 5-year estimates. ",
+  "format": "declarative",
+  "id": "arcgis.573b883f8fd1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Low Income Community Census Tracts - 2016-2020 ACS: Census Tracts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "573b883f8fd1487991a3136759b00d9c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=573b883f8fd1487991a3136759b00d9c",
+    "layerName": "Census Tracts",
+    "license": "see upstream item/service terms",
+    "modified": 1779920502000,
+    "numViews": 397209,
+    "owner": "lisa_berry",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/Low_Income_Tracts_ACS_2020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

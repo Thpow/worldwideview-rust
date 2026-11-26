@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/gGHDlz6USftL5Pau/ArcGIS/rest/services/R06_FireClosureOrders_PublicView/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Region6FireClosurePoint' from 'USFS Region06 - Fire Closure Orders'. Current closures on US Forest Service lands within the Pacific Northwest Region. Includes closure points, lines and polygons. Filtered to Closure Status is Active.",
+  "format": "declarative",
+  "id": "arcgis.36c4aea0ce70.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "USFS Region06 - Fire Closure Orders: Region6FireClosurePoint",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "36c4aea0ce7047de85f2c75c2a028e3d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=36c4aea0ce7047de85f2c75c2a028e3d",
+    "layerName": "Region6FireClosurePoint",
+    "license": "see upstream item/service terms",
+    "modified": 1661979561000,
+    "numViews": 386209,
+    "owner": "Marion_County",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/gGHDlz6USftL5Pau/ArcGIS/rest/services/R06_FireClosureOrders_PublicView/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

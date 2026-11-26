@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/SQVxkeGOcRYhZqOD/arcgis/rest/services/2022_Transportation_Plan/FeatureServer/63/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Neighborhood Avenue' from 'Transportation Plan'. Transportation plan data from 2022 Envision Taylor Comprehensive Plan. Updated in March 2025 to reflect the March 2023 2nd Amendment Adoption.",
+  "format": "declarative",
+  "id": "arcgis.219797ad3cdc.l63",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Transportation Plan: Neighborhood Avenue",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "219797ad3cdc490ba75c4a08c7413158",
+    "arcgisLayerId": 63,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=219797ad3cdc490ba75c4a08c7413158",
+    "layerName": "Neighborhood Avenue",
+    "license": "see upstream item/service terms",
+    "modified": 1743009910000,
+    "numViews": 271111,
+    "owner": "CityOfTaylorGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/SQVxkeGOcRYhZqOD/arcgis/rest/services/2022_Transportation_Plan/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services4.arcgis.com/3Gy6zyvWSR2Q8akX/arcgis/rest/services/yellowstone_fire_1988/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'yellowstone_fire_1988' from '1988 Yellowstone Wildfire Perimeters'. In 1988, Yellowstone National Park saw 51 wildfires (9 human caused, 42 lightning triggered) occur within the park. Approximately 63 percent of the park burned and about $120 million (USD) was spent fighting the fires.",
+  "format": "declarative",
+  "id": "arcgis.3c83d7f73df6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "1988 Yellowstone Wildfire Perimeters: yellowstone_fire_1988",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3c83d7f73df64bd0a3a4481fd2892347",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3c83d7f73df64bd0a3a4481fd2892347",
+    "layerName": "yellowstone_fire_1988",
+    "license": "see upstream item/service terms",
+    "modified": 1757101948000,
+    "numViews": 282130,
+    "owner": "mm.atlas",
+    "packageVersion": 1,
+    "serviceUrl": "https://services4.arcgis.com/3Gy6zyvWSR2Q8akX/arcgis/rest/services/yellowstone_fire_1988/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

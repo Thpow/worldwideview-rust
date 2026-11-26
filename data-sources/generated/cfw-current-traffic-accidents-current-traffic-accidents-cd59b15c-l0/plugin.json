@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/3ddLCBXe1bRt7mzj/arcgis/rest/services/CFW_Current_Traffic_Accidents/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Current Traffic Accidents' from 'CFW Current Traffic Accidents'. Listing of current active traffic accidents within the City of Fort Worth streets. Dataset updated every 5 minutes.",
+  "format": "declarative",
+  "id": "arcgis.cd59b15ca869.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "CFW Current Traffic Accidents: Current Traffic Accidents",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cd59b15ca8694393bf9c27004ef77b95",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cd59b15ca8694393bf9c27004ef77b95",
+    "layerName": "Current Traffic Accidents",
+    "license": "see upstream item/service terms",
+    "modified": 1795706712000,
+    "numViews": 297391,
+    "owner": "CFW_AGOL_ADMIN",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/3ddLCBXe1bRt7mzj/arcgis/rest/services/CFW_Current_Traffic_Accidents/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

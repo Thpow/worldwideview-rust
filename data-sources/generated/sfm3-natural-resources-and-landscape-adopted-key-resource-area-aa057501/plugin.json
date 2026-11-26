@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/ktIX0lbLK1PjSHV8/arcgis/rest/services/SFM3_Natural_Resources_and_Landscape_Adopted/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Key Resource Area' from 'SFM3_Natural_Resources_and_Landscape_Adopted'. SFM3_Natural_Resources_and_Landscape_Adopted",
+  "format": "declarative",
+  "id": "arcgis.aa05750124c4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "SFM3_Natural_Resources_and_Landscape_Adopted: Key Resource Area",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aa05750124c44c2cb1f71cf48455e42e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aa05750124c44c2cb1f71cf48455e42e",
+    "layerName": "Key Resource Area",
+    "license": "see upstream item/service terms",
+    "modified": 1791353553000,
+    "numViews": 247086,
+    "owner": "chrcgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/ktIX0lbLK1PjSHV8/arcgis/rest/services/SFM3_Natural_Resources_and_Landscape_Adopted/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

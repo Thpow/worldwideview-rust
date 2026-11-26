@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/22SoQyN5G8T8opSx/arcgis/rest/services/STRU_Structure_Assets/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bridges' from 'STRU Structure Assets'. Structure Assets ",
+  "format": "declarative",
+  "id": "arcgis.cbeed9bff3b3.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "STRU Structure Assets: Bridges",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cbeed9bff3b3447e8cc3f6aa3daff0f3",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cbeed9bff3b3447e8cc3f6aa3daff0f3",
+    "layerName": "Bridges",
+    "license": "see upstream item/service terms",
+    "modified": 1738777526000,
+    "numViews": 262777,
+    "owner": "diana.vegamarin_aurizonwebmap",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/22SoQyN5G8T8opSx/arcgis/rest/services/STRU_Structure_Assets/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

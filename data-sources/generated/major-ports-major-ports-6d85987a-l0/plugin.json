@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ZDOOP2ZJddnpqvoa/arcgis/rest/services/Major_Ports/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Major Ports' from 'Major_Ports'. Major Ports. Created July 20, 2021",
+  "format": "declarative",
+  "id": "arcgis.6d85987af096.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Major_Ports: Major Ports",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6d85987af0964bd7a91bf660b7c00bc7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6d85987af0964bd7a91bf660b7c00bc7",
+    "layerName": "Major Ports",
+    "license": "see upstream item/service terms",
+    "modified": 1626979785000,
+    "numViews": 379295,
+    "owner": "cprail",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ZDOOP2ZJddnpqvoa/arcgis/rest/services/Major_Ports/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

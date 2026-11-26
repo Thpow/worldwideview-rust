@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/HG80xaIVT1z1OdO5/arcgis/rest/services/TravelModelNetworks/FeatureServer/8/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RoadwayTrafficControls_2016' from 'TravelModelNetworks'. Modeled Highway, Transit, and Active Transportation Networks for San Diego Forward",
+  "format": "declarative",
+  "id": "arcgis.ae29017b4f1b.l8",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "TravelModelNetworks: RoadwayTrafficControls_2016",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ae29017b4f1b4e45a820de8b9413e1e3",
+    "arcgisLayerId": 8,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ae29017b4f1b4e45a820de8b9413e1e3",
+    "layerName": "RoadwayTrafficControls_2016",
+    "license": "see upstream item/service terms",
+    "modified": 1703205532000,
+    "numViews": 281032,
+    "owner": "SANDAG_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/HG80xaIVT1z1OdO5/arcgis/rest/services/TravelModelNetworks/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/RETsakmE0SJfZXCd/arcgis/rest/services/Vaccine_Dashboard_Survey_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'Vaccine Dashboard Survey_view'.",
+  "format": "declarative",
+  "id": "arcgis.4cc5d7ef07d1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Vaccine Dashboard Survey_view: survey",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4cc5d7ef07d1487db3bbc868564ccb46",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4cc5d7ef07d1487db3bbc868564ccb46",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1635972642000,
+    "numViews": 318221,
+    "owner": "yoloagoadmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/RETsakmE0SJfZXCd/arcgis/rest/services/Vaccine_Dashboard_Survey_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

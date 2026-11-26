@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/2020_Oregon_Wildfire_IA_PDA_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Oregon_Wildfire_IA_PDA' from '2020 Oregon Wildfire IA PDA_Public'. This is a non-editable view from https://geo.maps.arcgis.com/home/item.html?id=893ff93e4f4b4afcba6dd933699d2abd This view is used to create any public-facing products. CDN cache is set to 2 mins and data is exportable",
+  "format": "declarative",
+  "id": "arcgis.1a14d18c4cb9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "2020 Oregon Wildfire IA PDA_Public: Oregon_Wildfire_IA_PDA",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1a14d18c4cb947a597cc1ad223c7e070",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1a14d18c4cb947a597cc1ad223c7e070",
+    "layerName": "Oregon_Wildfire_IA_PDA",
+    "license": "see upstream item/service terms",
+    "modified": 1602255903000,
+    "numViews": 280977,
+    "owner": "Oregon_OEM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/2020_Oregon_Wildfire_IA_PDA_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

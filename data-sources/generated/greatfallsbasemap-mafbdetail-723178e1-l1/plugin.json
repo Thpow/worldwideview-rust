@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/9RL0UDVaNxg1PvwI/arcgis/rest/services/GreatFallsBasemap_1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MAFBDetail' from 'GreatFallsBasemap'. City of Great Falls basemap layers",
+  "format": "declarative",
+  "id": "arcgis.723178e13891.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "GreatFallsBasemap: MAFBDetail",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "723178e13891428f846d62a41401af99",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=723178e13891428f846d62a41401af99",
+    "layerName": "MAFBDetail",
+    "license": "see upstream item/service terms",
+    "modified": 1709674794000,
+    "numViews": 506688,
+    "owner": "COGF_AGOL_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/9RL0UDVaNxg1PvwI/arcgis/rest/services/GreatFallsBasemap_1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

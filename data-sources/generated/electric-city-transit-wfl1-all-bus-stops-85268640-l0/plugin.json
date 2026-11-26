@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/tpRRKuX1RnBlIwUz/arcgis/rest/services/Electric_City_Transit_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'All Bus Stops' from 'Electric City Transit_WFL1'. Online map for Electric City Transit ",
+  "format": "declarative",
+  "id": "arcgis.852686401f65.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Electric City Transit_WFL1: All Bus Stops",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "852686401f654bd192205e3f26971c94",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=852686401f654bd192205e3f26971c94",
+    "layerName": "All Bus Stops",
+    "license": "see upstream item/service terms",
+    "modified": 1550677451000,
+    "numViews": 293288,
+    "owner": "coaanalyst",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/tpRRKuX1RnBlIwUz/arcgis/rest/services/Electric_City_Transit_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

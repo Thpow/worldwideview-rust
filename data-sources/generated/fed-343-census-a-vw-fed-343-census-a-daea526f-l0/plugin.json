@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/vw2OoiNbJzVzqCCW/arcgis/rest/services/FED_343_CENSUS_A_vw/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FED_343_CENSUS_A' from 'FED_343_CENSUS_A_vw'. The Census Data by Region interactive map allows users to access and view socio-economic data from Statistics Canada\u2019s 2021 Census of Population based on provinces and territories, federal electoral districts and dissemination areas.",
+  "format": "declarative",
+  "id": "arcgis.daea526f30cf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "FED_343_CENSUS_A_vw: FED_343_CENSUS_A",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "daea526f30cf4346956b0e35a1759297",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=daea526f30cf4346956b0e35a1759297",
+    "layerName": "FED_343_CENSUS_A",
+    "license": "see upstream item/service terms",
+    "modified": 1758738784000,
+    "numViews": 333464,
+    "owner": "philippe.renaud_lop_bdp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/vw2OoiNbJzVzqCCW/arcgis/rest/services/FED_343_CENSUS_A_vw/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ZDOOP2ZJddnpqvoa/arcgis/rest/services/Ports/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ports' from 'Ports'. Ports from EnCreative - Static",
+  "format": "declarative",
+  "id": "arcgis.885e48a126c3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Ports: Ports",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "885e48a126c345aebf80d92083f88358",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=885e48a126c345aebf80d92083f88358",
+    "layerName": "Ports",
+    "license": "see upstream item/service terms",
+    "modified": 1629387626000,
+    "numViews": 228046,
+    "owner": "cprail",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ZDOOP2ZJddnpqvoa/arcgis/rest/services/Ports/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

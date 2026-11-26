@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOTAvalanche_Support/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Backcountry Ski Areas' from 'UDOTAvalanche_Support'. This is to support the avalache boundary polygons. It is to help identify landmarks and features of Big Cottonwood, Little Cottonwood, American Fork and Provo Canyons",
+  "format": "declarative",
+  "id": "arcgis.4c5ba13268cf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "UDOTAvalanche_Support: Backcountry Ski Areas",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4c5ba13268cf4cd18348a8033f3fe2e2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4c5ba13268cf4cd18348a8033f3fe2e2",
+    "layerName": "Backcountry Ski Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1791995015000,
+    "numViews": 392206,
+    "owner": "bteran@utah.gov_uplan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/UDOTAvalanche_Support/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

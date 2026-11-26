@@ -1,0 +1,19 @@
+# Reguleringsplan_UA_VN3: RpJuridiskPunkt
+
+WorldWideView Rust data-source package for `arcgis.0dbd737d774d.l12`.
+
+ArcGIS FeatureServer layer 'RpJuridiskPunkt' from 'Reguleringsplan_UA_VN3'.
+
+- ArcGIS item: https://www.arcgis.com/home/item.html?id=0dbd737d774d4d71a299608d3b1e8d96
+- Service: https://services-eu1.arcgis.com/l7aLl6HuPxMTA38h/arcgis/rest/services/Reguleringsplan_UA_VN3/FeatureServer
+- Layer: `RpJuridiskPunkt` (`esriGeometryPoint`)
+- Owner: `origo_admin.vestby`
+- Runtime contract: `plugin.json`
+- Format adapter: `arcgis-json`
+- License/terms: see the upstream ArcGIS item and service metadata
+
+This generated directory is repo-ready. It can be split or copied into its own
+private git repository and cloned under `data-sources/`; WorldWideView Rust
+loads any directory containing `plugin.json` through `WWV_DATA_SOURCE_DIRS`.
+Re-run `tools/harvest_arcgis_sources.py` in the monorepo to refresh generated
+metadata and query settings when upstream services change.

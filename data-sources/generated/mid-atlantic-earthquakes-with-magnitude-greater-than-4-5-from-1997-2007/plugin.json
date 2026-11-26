@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/BG6nSlhZSAWtExvp/arcgis/rest/services/QuakesMidAtl_45/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AtlanticQuakes_45' from 'Mid-Atlantic Earthquakes With Magnitude Greater Than 4.5, from 1997-2007 '. 1155 earthquakes along the Mid-Atlantic ridge from 1997 - 2007, greater than 4.5 magnitude",
+  "format": "declarative",
+  "id": "arcgis.f360e03dd313.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Mid-Atlantic Earthquakes With Magnitude Greater Than 4.5, from 1997-2007 : AtlanticQuakes_45",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f360e03dd3134ef7a886bf15f62a647c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f360e03dd3134ef7a886bf15f62a647c",
+    "layerName": "AtlanticQuakes_45",
+    "license": "see upstream item/service terms",
+    "modified": 1696972343000,
+    "numViews": 475855,
+    "owner": "Esri_TESS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/BG6nSlhZSAWtExvp/arcgis/rest/services/QuakesMidAtl_45/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

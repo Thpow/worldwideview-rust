@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/5Yf8nIJWE7cxpd3N/arcgis/rest/services/COVID19_VaccinationsDashboard/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Zip Codes' from 'COVID19_VaccinationsDashboard'. COVID19_VaccinationsDashboard",
+  "format": "declarative",
+  "id": "arcgis.2ad0efc8d8c9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "COVID19_VaccinationsDashboard: Zip Codes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2ad0efc8d8c944419c239b49a4dfbf63",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2ad0efc8d8c944419c239b49a4dfbf63",
+    "layerName": "Zip Codes",
+    "license": "see upstream item/service terms",
+    "modified": 1619029163000,
+    "numViews": 283543,
+    "owner": "giomapforsyth",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/5Yf8nIJWE7cxpd3N/arcgis/rest/services/COVID19_VaccinationsDashboard/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

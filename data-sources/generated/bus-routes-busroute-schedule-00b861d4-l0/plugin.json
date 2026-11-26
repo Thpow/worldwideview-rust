@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/rp0R3ANPwsAdELpS/arcgis/rest/services/BusRoute_Schedule/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BusRoute_Schedule' from 'Bus Routes'. Individual line representation of LYNX local bus routes with service schedule attributes.",
+  "format": "declarative",
+  "id": "arcgis.00b861d4412c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Bus Routes: BusRoute_Schedule",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "00b861d4412c4bc48917cd72acedacad",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=00b861d4412c4bc48917cd72acedacad",
+    "layerName": "BusRoute_Schedule",
+    "license": "see upstream item/service terms",
+    "modified": 1784057750000,
+    "numViews": 240346,
+    "owner": "LYNX_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/rp0R3ANPwsAdELpS/arcgis/rest/services/BusRoute_Schedule/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ttNGmDvKQA7oeDQ3/arcgis/rest/services/CPWSpeciesData/FeatureServer/8/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bighorn Migration Patterns' from 'CPW All Species Activity Mapping Data Web Services'. This is part of the Species Activity Mapping (SAM), which provides information on wildlife distributions to public and private agencies and individuals, for environmental assessment, land management resource planning and general scientific reference.",
+  "format": "declarative",
+  "id": "arcgis.fa034cfa3c5c.l8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "CPW All Species Activity Mapping Data Web Services: Bighorn Migration Patterns",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fa034cfa3c5c4514a4712dee59e7d50b",
+    "arcgisLayerId": 8,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fa034cfa3c5c4514a4712dee59e7d50b",
+    "layerName": "Bighorn Migration Patterns",
+    "license": "see upstream item/service terms",
+    "modified": 1766516824000,
+    "numViews": 501481,
+    "owner": "rsaccoCPW",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ttNGmDvKQA7oeDQ3/arcgis/rest/services/CPWSpeciesData/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

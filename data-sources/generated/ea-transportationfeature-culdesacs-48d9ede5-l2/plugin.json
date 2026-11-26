@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://utility.arcgis.com/usrsvcs/servers/48d9ede5f2ec4a4ea6e9225f5f94ff40/rest/services/SecuredServices/EA_TransportationFeature/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Culdesacs' from 'EA_TransportationFeature'. Lights and Signals",
+  "format": "declarative",
+  "id": "arcgis.48d9ede5f2ec.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "EA_TransportationFeature: Culdesacs",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "48d9ede5f2ec4a4ea6e9225f5f94ff40",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=48d9ede5f2ec4a4ea6e9225f5f94ff40",
+    "layerName": "Culdesacs",
+    "license": "see upstream item/service terms",
+    "modified": 1497382185000,
+    "numViews": 304237,
+    "owner": "spluta@cityofeagan.com_cityofeagan",
+    "packageVersion": 1,
+    "serviceUrl": "https://utility.arcgis.com/usrsvcs/servers/48d9ede5f2ec4a4ea6e9225f5f94ff40/rest/services/SecuredServices/EA_TransportationFeature/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

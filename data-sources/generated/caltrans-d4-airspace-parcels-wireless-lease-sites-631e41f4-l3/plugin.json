@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/8CpMUd3fdw6aXef7/arcgis/rest/services/D4_Airspace_Parcels/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wireless Lease Sites' from 'Caltrans D4 Airspace Parcels'. Displaying various types of Caltrans District 4 Airspace Parcel information",
+  "format": "declarative",
+  "id": "arcgis.631e41f4ae12.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Caltrans D4 Airspace Parcels: Wireless Lease Sites",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#60a5fa",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "631e41f4ae124a90a3b717e7b1b837e0",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=631e41f4ae124a90a3b717e7b1b837e0",
+    "layerName": "Wireless Lease Sites",
+    "license": "see upstream item/service terms",
+    "modified": 1755117300000,
+    "numViews": 398178,
+    "owner": "andrew.foglesong",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/8CpMUd3fdw6aXef7/arcgis/rest/services/D4_Airspace_Parcels/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

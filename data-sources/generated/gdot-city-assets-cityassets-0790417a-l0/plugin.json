@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/A7KFW0gHh8qBaXk3/arcgis/rest/services/GDOT_City_Assets/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CityAssets' from 'GDOT City Assets'. Locations of City-maintained, non-highway snow removal locations that will be added to the interactive snow map. ",
+  "format": "declarative",
+  "id": "arcgis.0790417acbee.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "GDOT City Assets: CityAssets",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0790417acbee49188ef41277d72eecf6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0790417acbee49188ef41277d72eecf6",
+    "layerName": "CityAssets",
+    "license": "see upstream item/service terms",
+    "modified": 1769831045000,
+    "numViews": 225739,
+    "owner": "20222_greensboro",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/A7KFW0gHh8qBaXk3/arcgis/rest/services/GDOT_City_Assets/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/mTpBDvIjv8OhMDVd/arcgis/rest/services/Enterprise_Zones/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Enterprise Zones' from 'Enterprise Zones'. To display the Enterprise Zones in Pittsylvania County to Pittsylvania County E-911, Pittsylvania County Departments and the Pittsylvania County GIS Website for Public Use.",
+  "format": "declarative",
+  "id": "arcgis.0e4a545e1aa0.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Enterprise Zones: Enterprise Zones",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0e4a545e1aa04e21ab3c725ddca38c42",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0e4a545e1aa04e21ab3c725ddca38c42",
+    "layerName": "Enterprise Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1715027034000,
+    "numViews": 284574,
+    "owner": "barryguidry",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/mTpBDvIjv8OhMDVd/arcgis/rest/services/Enterprise_Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

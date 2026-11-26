@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/Bb8lfThdhugyc4G3/arcgis/rest/services/edm_2023_tidy_final/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Storm Overflow EDM Annual Returns 2023' from 'Event Duration Monitoring - Storm Overflows - 2023 (England and Wales)'. The data shows how often and for how long monitored storm overflows discharged during 2023 for 11 water companies operating in England and Wales.",
+  "format": "declarative",
+  "id": "arcgis.2a4dc1d7f6f6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Event Duration Monitoring - Storm Overflows - 2023 (England and Wales): Storm Overflow EDM Annual Returns 2023",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2a4dc1d7f6f643b5bac8a91f9ce694ca",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2a4dc1d7f6f643b5bac8a91f9ce694ca",
+    "layerName": "Storm Overflow EDM Annual Returns 2023",
+    "license": "see upstream item/service terms",
+    "modified": 1743419136000,
+    "numViews": 498877,
+    "owner": "RTanneka",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/Bb8lfThdhugyc4G3/arcgis/rest/services/edm_2023_tidy_final/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/FF3qnCUixr5w9JQi/arcgis/rest/services/US_HIFLD_Assets/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'State EOCs' from 'US HIFLD Assets'. Critical Assets from Homeland Infrastructure Foundation-Level Data (HIFLD) database for the United States. See https://hifld-geoplatform.opendata.arcgis.com/",
+  "format": "declarative",
+  "id": "arcgis.1cd947fb59b6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "US HIFLD Assets: State EOCs",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1cd947fb59b64597aec7d5126d72b88c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1cd947fb59b64597aec7d5126d72b88c",
+    "layerName": "State EOCs",
+    "license": "see upstream item/service terms",
+    "modified": 1576169357000,
+    "numViews": 303983,
+    "owner": "esarow@esri.com_geoxc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/FF3qnCUixr5w9JQi/arcgis/rest/services/US_HIFLD_Assets/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

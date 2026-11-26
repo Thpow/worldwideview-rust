@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/HQUud09zgy3Asw9X/arcgis/rest/services/Canadian_Residential_Schools/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Canadian_Residential_Schools' from 'Canadian Residential Schools'. Geographic location data for Canadian Residential Schools identified by the Indian Residential School Settlement Agreement (IRSSA), as well as schools that operated in Newfoundland and Labrador.",
+  "format": "declarative",
+  "id": "arcgis.171a07924b58.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Canadian Residential Schools: Canadian_Residential_Schools",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "171a07924b58482e9a8541bcf9f2e83d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=171a07924b58482e9a8541bcf9f2e83d",
+    "layerName": "Canadian_Residential_Schools",
+    "license": "see upstream item/service terms",
+    "modified": 1693252279000,
+    "numViews": 299306,
+    "owner": "daniel.lovegrove_UnivMB",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/HQUud09zgy3Asw9X/arcgis/rest/services/Canadian_Residential_Schools/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

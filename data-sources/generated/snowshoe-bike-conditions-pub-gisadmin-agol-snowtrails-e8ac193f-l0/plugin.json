@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/WLyMuW006nKOfa5Z/arcgis/rest/services/Snowshoe_Bike_Conditions_Pub/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GISADMIN.AGOL_SnowTrails' from 'Snowshoe_Bike_Conditions_Pub'. Edit Snowshoe Bike Conditions",
+  "format": "declarative",
+  "id": "arcgis.e8ac193ffb30.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Snowshoe_Bike_Conditions_Pub: GISADMIN.AGOL_SnowTrails",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e8ac193ffb3048e79ef710c304482f4a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e8ac193ffb3048e79ef710c304482f4a",
+    "layerName": "GISADMIN.AGOL_SnowTrails",
+    "license": "see upstream item/service terms",
+    "modified": 1635946917000,
+    "numViews": 289373,
+    "owner": "NCC_CCN",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/WLyMuW006nKOfa5Z/arcgis/rest/services/Snowshoe_Bike_Conditions_Pub/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

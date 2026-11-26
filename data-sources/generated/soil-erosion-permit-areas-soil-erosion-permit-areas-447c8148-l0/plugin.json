@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/RGltUbqpl4h9E3Qh/arcgis/rest/services/Soil_Erosion_Permit_Areas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Soil_Erosion_Permit_Areas' from 'Soil Erosion Permit Areas'. Soil erosion permit areas based on National Wetland Inventory data from October 23, 2023.",
+  "format": "declarative",
+  "id": "arcgis.447c8148dbf6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Soil Erosion Permit Areas: Soil_Erosion_Permit_Areas",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "447c8148dbf643548b9d0bf4694d1d40",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=447c8148dbf643548b9d0bf4694d1d40",
+    "layerName": "Soil_Erosion_Permit_Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1712756632000,
+    "numViews": 345513,
+    "owner": "tjjenn_kalcounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/RGltUbqpl4h9E3Qh/arcgis/rest/services/Soil_Erosion_Permit_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

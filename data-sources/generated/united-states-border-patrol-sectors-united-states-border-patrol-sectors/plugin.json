@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/OaGD4UoLmJKrKXBG/arcgis/rest/services/United_States_Border_Patrol_Sectors/FeatureServer/17/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'United States Border Patrol Sectors' from 'United States Border Patrol Sectors'. The United States Border Patrol (USBP), a division of U.S. Customs and Border Protection (CBP), is tasked with securing the nation's borders between official ports of entry. To effectively manage this responsibility, the USBP divides its operations into 20 distinct sectors, each overseen by a sector headquarters. These sectors are strategically dis",
+  "format": "declarative",
+  "id": "arcgis.325a78edbc50.l17",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "United States Border Patrol Sectors: United States Border Patrol Sectors",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "325a78edbc5041f49887ee5846e16841",
+    "arcgisLayerId": 17,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=325a78edbc5041f49887ee5846e16841",
+    "layerName": "United States Border Patrol Sectors",
+    "license": "see upstream item/service terms",
+    "modified": 1741377709000,
+    "numViews": 265816,
+    "owner": "matt@palavido.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/OaGD4UoLmJKrKXBG/arcgis/rest/services/United_States_Border_Patrol_Sectors/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

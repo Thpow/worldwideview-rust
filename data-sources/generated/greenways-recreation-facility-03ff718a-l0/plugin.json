@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/gqTCvanrwF2z2HEu/arcgis/rest/services/Greenways/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Recreation Facility' from 'Greenways'. Use this map to learn about recreational opportunities in Wake Forest, NC.",
+  "format": "declarative",
+  "id": "arcgis.03ff718a97ab.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Greenways: Recreation Facility",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "03ff718a97ab4bb998403160581993f8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=03ff718a97ab4bb998403160581993f8",
+    "layerName": "Recreation Facility",
+    "license": "see upstream item/service terms",
+    "modified": 1615492948000,
+    "numViews": 419105,
+    "owner": "twfgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/gqTCvanrwF2z2HEu/arcgis/rest/services/Greenways/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

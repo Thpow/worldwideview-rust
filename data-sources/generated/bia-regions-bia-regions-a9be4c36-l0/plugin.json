@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://biamaps.geoplatform.gov/server/rest/services/BOGS/BIA_Regions/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BIA Regions' from 'BIA Regions'. This dataset displays the twelve Bureau of Indian Affairs Regions: Alaska, Eastern, Eastern Oklahoma, Great Plains, Midwest, Navajo, Northwest, Pacific, Rocky Mountain, Southern Plains, Southwest, Western.",
+  "format": "declarative",
+  "id": "arcgis.a9be4c360a15.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "BIA Regions: BIA Regions",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a9be4c360a154a8faf2f75de0880847f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a9be4c360a154a8faf2f75de0880847f",
+    "layerName": "BIA Regions",
+    "license": "see upstream item/service terms",
+    "modified": 1747235264000,
+    "numViews": 341795,
+    "owner": "sara.hedrick@indianaffairs.gov_BIA_Geospatial",
+    "packageVersion": 1,
+    "serviceUrl": "https://biamaps.geoplatform.gov/server/rest/services/BOGS/BIA_Regions/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

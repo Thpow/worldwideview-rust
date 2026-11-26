@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/4yjifSiIG17X0gW4/arcgis/rest/services/US_County_and_Terr_COVID19_Trend_History/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TC_History' from 'US County and Territory COVID-19 Trend History'. Contains a trend change history as HTML snippet and weekly fields of new case counts. Updated every Tuesday based on data through the previous Sunday. Includes Puerto Rico, Guam, Northern Marianas, U.S. Virgin Islands.",
+  "format": "declarative",
+  "id": "arcgis.3c5925734a9f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "US County and Territory COVID-19 Trend History: TC_History",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3c5925734a9f451f93e0c3f0e8119167",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3c5925734a9f451f93e0c3f0e8119167",
+    "layerName": "TC_History",
+    "license": "see upstream item/service terms",
+    "modified": 1794017927000,
+    "numViews": 328406,
+    "owner": "cfrye_UO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/4yjifSiIG17X0gW4/arcgis/rest/services/US_County_and_Terr_COVID19_Trend_History/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

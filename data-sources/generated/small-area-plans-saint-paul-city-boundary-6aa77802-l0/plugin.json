@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/Small_Area_Plans_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Saint Paul City Boundary' from 'Small Area Plans'. This is the dataset to support the Small Area Plans map. Current as of March 1, 2016.",
+  "format": "declarative",
+  "id": "arcgis.6aa7780262b8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Small Area Plans: Saint Paul City Boundary",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6aa7780262b846e29d2f677753484e01",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6aa7780262b846e29d2f677753484e01",
+    "layerName": "Saint Paul City Boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1792423653000,
+    "numViews": 2400869,
+    "owner": "Bob.Spaulding@ci.stpaul.mn.us_stpaul",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/Small_Area_Plans_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

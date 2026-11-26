@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/q9q5u6qrI8u9N8JY/arcgis/rest/services/Publix_Store_Hours_FEMA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Publix Store Status' from 'Publix_Store_Hours_FEMA'. Hurricane store closing for FEMA",
+  "format": "declarative",
+  "id": "arcgis.ad890d9fc940.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Publix_Store_Hours_FEMA: Publix Store Status",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ad890d9fc94046f7ad5aa4942fd59f94",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ad890d9fc94046f7ad5aa4942fd59f94",
+    "layerName": "Publix Store Status",
+    "license": "see upstream item/service terms",
+    "modified": 1795223859000,
+    "numViews": 3935423,
+    "owner": "P1635184_Publix",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/q9q5u6qrI8u9N8JY/arcgis/rest/services/Publix_Store_Hours_FEMA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

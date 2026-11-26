@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/ghsX9CKghMvyYjBU/arcgis/rest/services/County_Infographic_Links/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'County_Infographic_Links' from 'County-based COVID-19 Infographic Links'. County-based COVID-19 Infographic and Demographic Links for use during the coronavirus outbreak.",
+  "format": "declarative",
+  "id": "arcgis.24d1191709a8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "County-based COVID-19 Infographic Links: County_Infographic_Links",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "24d1191709a84f9dba01009383d78edc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=24d1191709a84f9dba01009383d78edc",
+    "layerName": "County_Infographic_Links",
+    "license": "see upstream item/service terms",
+    "modified": 1589200853000,
+    "numViews": 14707129,
+    "owner": "kimberly.anness_kygeonet",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/ghsX9CKghMvyYjBU/arcgis/rest/services/County_Infographic_Links/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

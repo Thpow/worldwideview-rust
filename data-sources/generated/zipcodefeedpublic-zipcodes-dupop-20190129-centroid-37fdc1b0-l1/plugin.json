@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/iCGWaR7ZHc5saRIl/arcgis/rest/services/ZipCodeFeed_public/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ZipCodes_DUPop_20190129_Centroid' from 'ZipCodeFeedPublic'. Total Cases by zipcode, fed from Health Dept. daily CSV uploads.",
+  "format": "declarative",
+  "id": "arcgis.37fdc1b05a75.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "ZipCodeFeedPublic: ZipCodes_DUPop_20190129_Centroid",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "37fdc1b05a7546cca0b555a2fbfd3450",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=37fdc1b05a7546cca0b555a2fbfd3450",
+    "layerName": "ZipCodes_DUPop_20190129_Centroid",
+    "license": "see upstream item/service terms",
+    "modified": 1711155408000,
+    "numViews": 2120016,
+    "owner": "washoe_creator",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/iCGWaR7ZHc5saRIl/arcgis/rest/services/ZipCodeFeed_public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

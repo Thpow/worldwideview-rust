@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/COVID19_Statistics_Delaware_County_PA/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'COVID-19 Case Percentage by Municipality Delaware County, PA' from 'COVID-19 Statistics - Delaware County, PA'. COVID-19 case details and testing results are provided by Chester County Health Department Deaths data are for residents of the County, LTC Death data may not match CCHD death reports as the residents of these facility may not permanently reside in the County. Population for each municipality from the 2018 estimates provided by the US Census Bureau",
+  "format": "declarative",
+  "id": "arcgis.544f1bb88b1b.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "COVID-19 Statistics - Delaware County, PA: COVID-19 Case Percentage by Municipality Delaware County, PA",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "544f1bb88b1b4f8f86e38930e5a226b7",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=544f1bb88b1b4f8f86e38930e5a226b7",
+    "layerName": "COVID-19 Case Percentage by Municipality Delaware County, PA",
+    "license": "see upstream item/service terms",
+    "modified": 1625075265000,
+    "numViews": 6170696,
+    "owner": "dsekkes_Chesco",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/COVID19_Statistics_Delaware_County_PA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

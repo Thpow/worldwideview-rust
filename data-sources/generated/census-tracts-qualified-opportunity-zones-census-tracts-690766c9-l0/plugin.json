@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/AgwDJMQH12AGieWa/arcgis/rest/services/Census_Tracts_Qualified_Opportunity_Zones/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Census Tracts' from 'Census_Tracts_Qualified_Opportunity_Zones'. Census tracts that have been verified as qualified economic opportunity zones.",
+  "format": "declarative",
+  "id": "arcgis.690766c90bc7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Census_Tracts_Qualified_Opportunity_Zones: Census Tracts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "690766c90bc74ab68162caa12409aae9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=690766c90bc74ab68162caa12409aae9",
+    "layerName": "Census Tracts",
+    "license": "see upstream item/service terms",
+    "modified": 1559838974000,
+    "numViews": 2123896,
+    "owner": "CVaillancourt_EsriMedia",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/AgwDJMQH12AGieWa/arcgis/rest/services/Census_Tracts_Qualified_Opportunity_Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

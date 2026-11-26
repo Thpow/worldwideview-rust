@@ -1,0 +1,38 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 604800000,
+    "url": "https://d2ad6b4ur7yvpq.cloudfront.net/naturalearth-3.3.0/ne_10m_airports.geojson"
+  },
+  "description": "Major world airports from Natural Earth.",
+  "format": "declarative",
+  "id": "earth.naturalearth-airports",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation"
+  ],
+  "name": "Natural Earth Airports",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#3b82f6",
+    "entityType": "point",
+    "maxEntities": 3000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.naturalearthdata.com/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

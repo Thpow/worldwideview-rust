@@ -1,0 +1,38 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 604800000,
+    "url": "https://www.submarinecablemap.com/api/v3/landing-point/landing-point-geo.json"
+  },
+  "description": "Global submarine cable landing stations published by TeleGeography's Submarine Cable Map.",
+  "format": "declarative",
+  "id": "earth.submarinecable-landing-points",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure"
+  ],
+  "name": "Submarine Cable Landing Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.submarinecablemap.com/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

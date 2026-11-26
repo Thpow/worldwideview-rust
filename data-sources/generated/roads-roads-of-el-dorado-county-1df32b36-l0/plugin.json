@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/UHg8l1wC48WQyDSO/arcgis/rest/services/roads_of_El_Dorado_County/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'roads_of_El_Dorado_County' from 'Roads'.",
+  "format": "declarative",
+  "id": "arcgis.1df32b368ff5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Roads: roads_of_El_Dorado_County",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1df32b368ff5413bbc49b0a40bf5e248",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1df32b368ff5413bbc49b0a40bf5e248",
+    "layerName": "roads_of_El_Dorado_County",
+    "license": "see upstream item/service terms",
+    "modified": 1628090919000,
+    "numViews": 5023804,
+    "owner": "edcgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/UHg8l1wC48WQyDSO/arcgis/rest/services/roads_of_El_Dorado_County/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

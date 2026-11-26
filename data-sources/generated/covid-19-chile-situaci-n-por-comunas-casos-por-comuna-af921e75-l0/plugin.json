@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/LsoiDXzijohT7g97/arcgis/rest/services/COVID19ComunasChile/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Casos por Comuna' from 'COVID-19 Chile: Situaci\u00f3n por Comunas'. Base de Datos a Nivel Comunal de Casos de COVID-19 (Fuente: EPI Minsal)",
+  "format": "declarative",
+  "id": "arcgis.af921e75ed29.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "COVID-19 Chile: Situaci\u00f3n por Comunas: Casos por Comuna",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "af921e75ed2940a5b71febdd5aa4744a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=af921e75ed2940a5b71febdd5aa4744a",
+    "layerName": "Casos por Comuna",
+    "license": "see upstream item/service terms",
+    "modified": 1590548599000,
+    "numViews": 6310048,
+    "owner": "annasysoeva_soporta",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/LsoiDXzijohT7g97/arcgis/rest/services/COVID19ComunasChile/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/COVID19_Cases_by_BC_Health_Authority/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'COVID19_Cases_by_BC_Health_Authority' from 'B.C. COVID-19 Cases by Health Authority (Retired)'. The B.C. COVID-19 Dashboard has been retired and will no longer be updated. British Columbia COVID-19 case counts are from the B.C. Centre for Disease Control, Provincial Health Services Authority and the B.C. Ministry of Health.",
+  "format": "declarative",
+  "id": "arcgis.f7d1318260b1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "B.C. COVID-19 Cases by Health Authority (Retired): COVID19_Cases_by_BC_Health_Authority",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f7d1318260b14ac2b334e81e55ee5c9e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f7d1318260b14ac2b334e81e55ee5c9e",
+    "layerName": "COVID19_Cases_by_BC_Health_Authority",
+    "license": "see upstream item/service terms",
+    "modified": 1682027297000,
+    "numViews": 48700484,
+    "owner": "BC.COVID19.EDIT",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/COVID19_Cases_by_BC_Health_Authority/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

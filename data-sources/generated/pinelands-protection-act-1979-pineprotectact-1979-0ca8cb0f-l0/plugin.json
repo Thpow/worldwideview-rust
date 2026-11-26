@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/nCm6SZaiGMuGX35l/arcgis/rest/services/Pinelands_Protection_Act_1979/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PineProtectAct_1979' from 'Pinelands Protection Act 1979'. To provide a map of the Preservation Area, Protection Area, and National Reserve in accordance with the New Jersey Pinelands Pinelands Protection Act of 1979",
+  "format": "declarative",
+  "id": "arcgis.0ca8cb0f086a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Pinelands Protection Act 1979: PineProtectAct_1979",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0ca8cb0f086a413a9f8cc40cb60a633e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0ca8cb0f086a413a9f8cc40cb60a633e",
+    "layerName": "PineProtectAct_1979",
+    "license": "see upstream item/service terms",
+    "modified": 1709822689000,
+    "numViews": 2681678,
+    "owner": "NJPinelands",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/nCm6SZaiGMuGX35l/arcgis/rest/services/Pinelands_Protection_Act_1979/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

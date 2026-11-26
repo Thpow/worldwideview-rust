@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/aA3snZwJfFkVyDuP/arcgis/rest/services/TENS_AREA_STATUS_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SBCOUNTY PREDEFINED NOTIFICATION AREAS' from 'TENS_AREA_STATUS_WFL1'. Status of current predefined TENS areas.",
+  "format": "declarative",
+  "id": "arcgis.7753b25a0cdd.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "TENS_AREA_STATUS_WFL1: SBCOUNTY PREDEFINED NOTIFICATION AREAS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7753b25a0cdd43dcaff8921e308d9822",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7753b25a0cdd43dcaff8921e308d9822",
+    "layerName": "SBCOUNTY PREDEFINED NOTIFICATION AREAS",
+    "license": "see upstream item/service terms",
+    "modified": 1777344736000,
+    "numViews": 3373253,
+    "owner": "Terrence.Vigilance@oes.sbcounty.gov_sbcounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/aA3snZwJfFkVyDuP/arcgis/rest/services/TENS_AREA_STATUS_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

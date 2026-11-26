@@ -1,0 +1,93 @@
+# WorldWideView Rust Data-Source Ecosystem
+
+This repository is private. The data-source ecosystem is designed for private operation first: every generated package defaults to private-repository handling, no credentials are committed, and publication requires an explicit owner decision.
+
+## Goal and scaling model
+
+The goal is **1000+ fully integrated Earth data-source plugins** covering as many free/open world datasets as can be implemented reliably. Hand-writing one parser per source does not scale, so the implementation uses layered integration strategies:
+
+1. **Universal format adapters** in `wwv-ingest` for GeoJSON, JSON records, CSV, ArcGIS FeatureServer JSON, NOAA/NDBC XML, GDACS RSS XML, and UNESCO XML.
+2. **Automatic coordinate detection** for common JSON/CSV schemas (`latitude`/`lat`/`y`, `longitude`/`lon`/`lng`/`x`, nested GeoJSON-style locations), so long-tail open-data endpoints need only a declarative package.
+3. **Explicit field mappings** for high-value nonstandard feeds such as OpenSky state vectors and Launch Library pad coordinates.
+4. **Repo-ready packages** in `data-sources/`: every source has its own directory containing `plugin.json` and `README.md`, and each directory can become an independent private repository.
+5. **Generated long-tail packages** from public ArcGIS FeatureServer catalogs. ArcGIS is a common protocol across thousands of public agencies, so one robust adapter can integrate many independently operated world datasets.
+
+This is not a static list bolted onto the server. It is an extensible package system: source repositories can be added, removed, refreshed, or selectively activated without changing Rust code unless a genuinely new wire format appears.
+
+## Runtime integration
+
+`wwv-server` scans directories listed in `WWV_DATA_SOURCE_DIRS` (default: `data-sources`). Any nested directory containing `plugin.json` or `wwv-plugin.json` is validated and instantiated as an `EntitySource`. When live ingestion is enabled, each source polls upstream data, normalizes results into the upstream flat `GeoEntity` contract, replaces its layer in the entity store, publishes a snapshot to the realtime bus, and appears in `/api/plugins/manifests` plus the globe layer state.
+
+Supported `dataSource.format` values:
+
+| Format | Use |
+|---|---|
+| `geojson` | Standard GeoJSON FeatureCollections, including points and representative points extracted from lines/polygons |
+| `json` | Automatic JSON record detection with common coordinate names and nested location/geometry objects |
+| `json-mapped` | Explicit upstream-style `fieldMapping` paths for irregular APIs |
+| `csv` | CSV with automatic coordinate-header detection or explicit field mappings |
+| `arcgis-json` | ArcGIS FeatureServer/MapServer layer query JSON |
+| `gdacs-rss` | GDACS disaster alert RSS with namespaced geolocation |
+| `ndbc-xml` | NOAA NDBC active station XML |
+| `unesco-xml` | UNESCO World Heritage XML rows |
+
+Invalid or unlocated rows are skipped rather than allowing one malformed record to disable an entire long-tail source. Required-key packages are skipped cleanly until their declared environment variables are present.
+
+## Activation controls
+
+```bash
+WWV_ENABLE_LIVE_INGEST=true
+WWV_DATA_SOURCE_DIRS=data-sources:/opt/wwv-private-sources
+WWV_DATA_SOURCE_PROFILE=core        # default; also: generated, community, all, or comma-separated profiles
+WWV_ENABLED_SOURCES=earth.nasa-eonet-events,arcgis.example.l0
+WWV_DISABLED_SOURCES=earth.opensky-aircraft
+WWV_SOURCE_HTTP_TIMEOUT_MS=30000
+```
+
+Default activation is `core` because `all` may mean 1000+ independent network feeds. Generated and community sources are fully integrated and discoverable in the manifest catalog, but polling is opt-in so operators control bandwidth, rate limits, memory, and entity budgets. `WWV_ENABLED_SOURCES` can activate individual generated/community sources without enabling a whole profile.
+
+## Repository-per-source layout
+
+A source repository contains at minimum:
+
+```text
+plugin.json   # runtime manifest and parser/config contract
+README.md     # provenance, license pointer, update and integration instructions
+```
+
+`tools/materialize_source_repos.py` copies package directories into standalone local git repositories and initializes each with a private-ready layout. Bulk GitHub provisioning is deliberately separate because creating user/organization repositories requires appropriate permissions and approval; no public repositories are created by these tools.
+
+Recommended private naming convention:
+
+```text
+wwv-source-<slug>
+```
+
+## Updating sources as WorldWideView evolves
+
+The synchronization path is:
+
+```bash
+python3 tools/generate_core_sources.py       # first-party curated packages
+python3 tools/harvest_arcgis_sources.py      # generated ArcGIS long-tail catalog
+python3 tools/sync_data_sources.py           # both, target 1000 generated packages by default
+cargo test -p wwv-ingest
+```
+
+When the Rust entity, manifest, validation, rendering, or streaming contract changes, update the generator templates and format adapters together, rerun `sync_data_sources.py`, and validate with `cargo test -p wwv-ingest`. Because generated packages are deterministic manifests rather than copied parser code, most platform upgrades can be propagated across all 1000+ packages by changing one generator or adapter and resynchronizing.
+
+## Credentials and compliance
+
+- No API keys or secrets are committed.
+- Keyed sources declare `requires.envVars` and `dataSource.auth`; missing credentials cause a clean skip rather than a startup failure.
+- Respect upstream rate limits, licenses, attribution, and terms. Generated ArcGIS manifests link back to their item pages and preserve owner metadata.
+- Poll intervals are conservative by default. High-frequency feeds are limited to sources designed for frequent public access.
+
+## Current package families
+
+Current synchronized catalog: **1026 packages** (26 curated core + 1000 generated ArcGIS), generated from 22445 discovered candidate ArcGIS services.
+
+
+- `data-sources/core`: curated high-value global/near-global feeds such as earthquakes/ISS (native built-ins), NASA EONET, NOAA alerts/buoys/tides/aurora, GDACS, OpenSky, ADS-B aggregators, Launch Library, PeeringDB, RIPE Atlas, OurAirports, WRI power plants, Natural Earth, submarine cable landing points, UNESCO, World Bank, optional NASA FIRMS, and optional OpenAQ.
+- `data-sources/generated`: machine-generated ArcGIS FeatureServer packages spanning hazards, weather, environment, ocean, infrastructure, aviation, conflict/security, human geography, economy, space, and science.
+- `data-sources/community`: reserved for independently maintained private source repositories.

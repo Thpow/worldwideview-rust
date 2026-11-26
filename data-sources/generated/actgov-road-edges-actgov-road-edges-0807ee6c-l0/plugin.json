@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_ROAD_EDGES/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ACTGOV_ROAD_EDGES' from 'ACTGOV_ROAD_EDGES'. The position and extents of the edges of the air/light rail/rail/road or water carriageway that form the physical boundary between the pavement and the verge of a feature.",
+  "format": "declarative",
+  "id": "arcgis.0807ee6c2a88.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "ACTGOV_ROAD_EDGES: ACTGOV_ROAD_EDGES",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0807ee6c2a884561ad30d25862d3e84e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0807ee6c2a884561ad30d25862d3e84e",
+    "layerName": "ACTGOV_ROAD_EDGES",
+    "license": "see upstream item/service terms",
+    "modified": 1771890816000,
+    "numViews": 2298422,
+    "owner": "ACTmapi",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_ROAD_EDGES/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

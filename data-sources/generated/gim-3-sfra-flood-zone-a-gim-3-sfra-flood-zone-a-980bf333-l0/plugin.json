@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/CI1e5PKQXvJgmJK8/arcgis/rest/services/GIM_3_SFRA_Flood_Zone_A/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GIM 3 - SFRA Flood Zone A' from 'GIM 3 SFRA Flood Zone A'. M02127-06 Fingal CC SFRA - Flood Map Rev 4 Data 15.02.23",
+  "format": "declarative",
+  "id": "arcgis.980bf333f9b2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "GIM 3 SFRA Flood Zone A: GIM 3 - SFRA Flood Zone A",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "980bf333f9b24075bc4b2c689de0b6c8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=980bf333f9b24075bc4b2c689de0b6c8",
+    "layerName": "GIM 3 - SFRA Flood Zone A",
+    "license": "see upstream item/service terms",
+    "modified": 1682342909000,
+    "numViews": 2896839,
+    "owner": "FingalAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/CI1e5PKQXvJgmJK8/arcgis/rest/services/GIM_3_SFRA_Flood_Zone_A/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

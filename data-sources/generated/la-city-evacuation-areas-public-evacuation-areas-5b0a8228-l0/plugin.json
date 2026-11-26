@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/xsiPoFK0f7RrxF0D/arcgis/rest/services/LA_City_Evacuation_Areas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Evacuation Areas' from 'LA City Evacuation Areas (Public)'. Evacuations for City of Los Angeles (2021)",
+  "format": "declarative",
+  "id": "arcgis.5b0a8228b640.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "LA City Evacuation Areas (Public): Evacuation Areas",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5b0a8228b6404a0babc5b6a70867f696",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5b0a8228b6404a0babc5b6a70867f696",
+    "layerName": "Evacuation Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1739404809000,
+    "numViews": 11329410,
+    "owner": "rene.gonzalez_lafd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/xsiPoFK0f7RrxF0D/arcgis/rest/services/LA_City_Evacuation_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

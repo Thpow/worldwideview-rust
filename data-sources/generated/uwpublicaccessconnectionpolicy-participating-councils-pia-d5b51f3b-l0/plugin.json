@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/tQg86iShPXJPWQWw/arcgis/rest/services/UWPublicAccessConnectionPolicy/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Participating Councils PIA' from 'UWPublicAccessConnectionPolicy'. UW Connection Policy Public Access",
+  "format": "declarative",
+  "id": "arcgis.d5b51f3bcbd2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "UWPublicAccessConnectionPolicy: Participating Councils PIA",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d5b51f3bcbd2427b86ec98ecaf958a4e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d5b51f3bcbd2427b86ec98ecaf958a4e",
+    "layerName": "Participating Councils PIA",
+    "license": "see upstream item/service terms",
+    "modified": 1612509051000,
+    "numViews": 2790150,
+    "owner": "UW-GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/tQg86iShPXJPWQWw/arcgis/rest/services/UWPublicAccessConnectionPolicy/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

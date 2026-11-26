@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/di4kWZIUEDVkhAKy/arcgis/rest/services/PoliceBoundariesMay2016/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PoliceBoundaries_May2016' from 'PoliceBoundariesMay2016'. Police Boundaries May 2016",
+  "format": "declarative",
+  "id": "arcgis.cde78e09bab6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "PoliceBoundariesMay2016: PoliceBoundaries_May2016",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cde78e09bab64823b42c1f9ee1645bed",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cde78e09bab64823b42c1f9ee1645bed",
+    "layerName": "PoliceBoundaries_May2016",
+    "license": "see upstream item/service terms",
+    "modified": 1463748769000,
+    "numViews": 5606480,
+    "owner": "rappleby_Crimestoppers",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/di4kWZIUEDVkhAKy/arcgis/rest/services/PoliceBoundariesMay2016/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

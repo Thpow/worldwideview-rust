@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/2AGLxyiJoNiVHKwq/arcgis/rest/services/Streets/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Streets' from 'Streets (York County, SC)'. The streets or roadway centerline layer consists of linear features which represent the roads in York County, South Carolina. Streets are updated daily by York County and City of Rock Hill staff, who maintain these data as the authoritative source for the jurisdiction.",
+  "format": "declarative",
+  "id": "arcgis.cbbd2f167d4f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Streets (York County, SC): Streets",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cbbd2f167d4f42b4994e440672e06d2c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cbbd2f167d4f42b4994e440672e06d2c",
+    "layerName": "Streets",
+    "license": "see upstream item/service terms",
+    "modified": 1794230566000,
+    "numViews": 2166989,
+    "owner": "yorkcountysc_gisonline",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/2AGLxyiJoNiVHKwq/arcgis/rest/services/Streets/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

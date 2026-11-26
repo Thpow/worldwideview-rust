@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/UQRxibT91qYLnH5x/arcgis/rest/services/EOC_Evacuation_Areas_(view)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EOC_Evacuation_Area' from 'Regional Evacuation Areas for Emergency Operations'. Detailed geographic data showing evacuation zones and statuses across the Regional District of Central Okanagan to support emergency response and public information.",
+  "format": "declarative",
+  "id": "arcgis.fd08e6a9a3dd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Regional Evacuation Areas for Emergency Operations: EOC_Evacuation_Area",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fd08e6a9a3dd4e95ba8d9994811f5d6b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fd08e6a9a3dd4e95ba8d9994811f5d6b",
+    "layerName": "EOC_Evacuation_Area",
+    "license": "see upstream item/service terms",
+    "modified": 1794938366000,
+    "numViews": 13114894,
+    "owner": "RDCO_EOC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/UQRxibT91qYLnH5x/arcgis/rest/services/EOC_Evacuation_Areas_(view)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

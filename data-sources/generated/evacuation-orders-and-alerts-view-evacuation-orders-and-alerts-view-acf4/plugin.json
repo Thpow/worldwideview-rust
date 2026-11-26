@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/Evacuation_Orders_and_Alerts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Evacuation Orders and Alerts - View' from 'Evacuation Orders and Alerts - View'. During a declared emergency event, this file represents an aggregated dataset that shows all of the active alerts and orders in the Province as initiated by the Local Governments or First Nations.",
+  "format": "declarative",
+  "id": "arcgis.acf47697c837.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Evacuation Orders and Alerts - View: Evacuation Orders and Alerts - View",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "acf47697c83748b8ab4e196ec14f9fdd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=acf47697c83748b8ab4e196ec14f9fdd",
+    "layerName": "Evacuation Orders and Alerts - View",
+    "license": "see upstream item/service terms",
+    "modified": 1748465074000,
+    "numViews": 74739151,
+    "owner": "databcfme",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/Evacuation_Orders_and_Alerts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 604800000,
+    "url": "https://raw.githubusercontent.com/wri/global-power-plant-database/master/output_database/global_power_plant_database.csv"
+  },
+  "description": "Global power plants with capacity, fuel, owner, and generation metadata from the World Resources Institute database mirror.",
+  "format": "declarative",
+  "id": "earth.wri-power-plants",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure"
+  ],
+  "name": "WRI Global Power Plants",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f59e0b",
+    "entityType": "point",
+    "maxEntities": 15000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://github.com/wri/global-power-plant-database",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

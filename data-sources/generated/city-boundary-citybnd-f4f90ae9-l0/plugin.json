@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ay9ePoQ2UfAX3U38/arcgis/rest/services/Carlsbad_City_Boundary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CityBnd' from 'City Boundary'. Carlsbad City Boundary",
+  "format": "declarative",
+  "id": "arcgis.f4f90ae99c83.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "City Boundary: CityBnd",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f4f90ae99c834bb9a29ba2780ccb2c5f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f4f90ae99c834bb9a29ba2780ccb2c5f",
+    "layerName": "CityBnd",
+    "license": "see upstream item/service terms",
+    "modified": 1587142901000,
+    "numViews": 3829947,
+    "owner": "CarlsbadGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ay9ePoQ2UfAX3U38/arcgis/rest/services/Carlsbad_City_Boundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

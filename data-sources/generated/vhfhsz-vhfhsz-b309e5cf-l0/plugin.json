@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/xsiPoFK0f7RrxF0D/arcgis/rest/services/VHFHSZ/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'VHFHSZ' from 'VHFHSZ'. Very High Fire Hazard Severity Zone in the City of Los Angeles. ",
+  "format": "declarative",
+  "id": "arcgis.b309e5cf09fb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "VHFHSZ: VHFHSZ",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b309e5cf09fb4043ae5042ae15e0511c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b309e5cf09fb4043ae5042ae15e0511c",
+    "layerName": "VHFHSZ",
+    "license": "see upstream item/service terms",
+    "modified": 1627406842000,
+    "numViews": 2827228,
+    "owner": "jose.alcocer_lafd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/xsiPoFK0f7RrxF0D/arcgis/rest/services/VHFHSZ/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

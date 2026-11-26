@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/Kincade_Perimeter/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '20191028_0109_Kincade_HeatPerimeter' from 'Kincade_Fire_Perimeter_20191028_0109'. Fire perimeter from CAL FIRE - Data current 10/28/2019 4:02 AM",
+  "format": "declarative",
+  "id": "arcgis.3781c663efaf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Kincade_Fire_Perimeter_20191028_0109: 20191028_0109_Kincade_HeatPerimeter",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3781c663efaf48e0b3b7b34b1e5e7968",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3781c663efaf48e0b3b7b34b1e5e7968",
+    "layerName": "20191028_0109_Kincade_HeatPerimeter",
+    "license": "see upstream item/service terms",
+    "modified": 1658337926000,
+    "numViews": 5340978,
+    "owner": "eocgisfc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/Kincade_Perimeter/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

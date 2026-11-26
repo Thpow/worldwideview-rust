@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/usa_november_2022/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'usa_november_2022' from 'Justice40 Tracts November 2022 Version 1.0 (Archive)'. This layer assesses and identifies communities that are disadvantaged according to updated Justice40 Initiative criteria in the U.S. and its territories. Census tracts that meet the Version 1.0 criteria are shaded in semi-transparent blue colors to work with a variety of basemaps.",
+  "format": "declarative",
+  "id": "arcgis.f95344889cab.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Justice40 Tracts November 2022 Version 1.0 (Archive): usa_november_2022",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f95344889cab44bd84207052f44cb940",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f95344889cab44bd84207052f44cb940",
+    "layerName": "usa_november_2022",
+    "license": "see upstream item/service terms",
+    "modified": 1794597698000,
+    "numViews": 2898110,
+    "owner": "esri_demographics",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/usa_november_2022/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

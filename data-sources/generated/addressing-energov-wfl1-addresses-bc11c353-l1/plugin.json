@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/OlJkQnf39yF1a7pM/arcgis/rest/services/Addressing_Energov_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Addresses' from 'Addressing_Energov_WFL1'. This web map data-set is a point and polygon representation of City of Pembroke Pines addressing and parcels. The app is to be used by field and office staff to review and verify location and other information about the city's addressing and parcels.",
+  "format": "declarative",
+  "id": "arcgis.bc11c3532f40.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Addressing_Energov_WFL1: Addresses",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bc11c3532f4044b9a50cc1ba9dac06b2",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bc11c3532f4044b9a50cc1ba9dac06b2",
+    "layerName": "Addresses",
+    "license": "see upstream item/service terms",
+    "modified": 1756304583000,
+    "numViews": 8435823,
+    "owner": "aallen_PPines",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/OlJkQnf39yF1a7pM/arcgis/rest/services/Addressing_Energov_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

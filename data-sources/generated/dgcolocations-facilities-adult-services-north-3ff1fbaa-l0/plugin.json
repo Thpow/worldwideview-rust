@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/wb2dkDj6yTkvZmS4/arcgis/rest/services/DGCOLocations_Facilities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Adult Services North' from 'DGCOLocations_Facilities'.",
+  "format": "declarative",
+  "id": "arcgis.3ff1fbaa56ff.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "DGCOLocations_Facilities: Adult Services North",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a855f7",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3ff1fbaa56ff43b5b87ad2e21de961d8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3ff1fbaa56ff43b5b87ad2e21de961d8",
+    "layerName": "Adult Services North",
+    "license": "see upstream item/service terms",
+    "modified": 1781100291000,
+    "numViews": 2176508,
+    "owner": "mwiseman_dgco",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/wb2dkDj6yTkvZmS4/arcgis/rest/services/DGCOLocations_Facilities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

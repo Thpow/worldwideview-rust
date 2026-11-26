@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/hM5ymMLbxIyWTjn2/arcgis/rest/services/Existing_Pedestrian_Trail_Network/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ExistingPedestrianTrailNetwork' from 'Existing Pedestrian Trail Network'. This network consists of existing multi-use trails, pedestrian trails through parks and engineered walkways.",
+  "format": "declarative",
+  "id": "arcgis.fe507779f654.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Existing Pedestrian Trail Network: ExistingPedestrianTrailNetwork",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fe507779f6544ff087c168684129089b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fe507779f6544ff087c168684129089b",
+    "layerName": "ExistingPedestrianTrailNetwork",
+    "license": "see upstream item/service terms",
+    "modified": 1651855707000,
+    "numViews": 2218751,
+    "owner": "teresag_mississauga",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/hM5ymMLbxIyWTjn2/arcgis/rest/services/Existing_Pedestrian_Trail_Network/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

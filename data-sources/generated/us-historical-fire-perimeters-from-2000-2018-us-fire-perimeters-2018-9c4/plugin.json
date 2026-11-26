@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/AgwDJMQH12AGieWa/arcgis/rest/services/US_Historical_Fire_Perimeters_WFL1/FeatureServer/18/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'US_Fire_Perimeters_2018' from 'US Historical Fire Perimeters from 2000 - 2018'. US Historical fire perimeters from 2000 to 2018. Perimeters originally downloaded from the Geospatial Multi-Agency Coordination (GeoMAC) by USGS.",
+  "format": "declarative",
+  "id": "arcgis.9c407d9f4662.l18",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "US Historical Fire Perimeters from 2000 - 2018: US_Fire_Perimeters_2018",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9c407d9f46624e98aa4fca1520a3a8f7",
+    "arcgisLayerId": 18,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9c407d9f46624e98aa4fca1520a3a8f7",
+    "layerName": "US_Fire_Perimeters_2018",
+    "license": "see upstream item/service terms",
+    "modified": 1553103393000,
+    "numViews": 3103630,
+    "owner": "CVaillancourt_EsriMedia",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/AgwDJMQH12AGieWa/arcgis/rest/services/US_Historical_Fire_Perimeters_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

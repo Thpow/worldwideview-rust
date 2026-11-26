@@ -1,0 +1,38 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://www.peeringdb.com/api/fac?limit=10000"
+  },
+  "description": "Public PeeringDB colocation and interconnection facilities with coordinates.",
+  "format": "declarative",
+  "id": "earth.peeringdb-facilities",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure"
+  ],
+  "name": "PeeringDB Data Centers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.peeringdb.com/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

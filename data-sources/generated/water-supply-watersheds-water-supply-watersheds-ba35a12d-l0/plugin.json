@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/arcgis/rest/services/WaterSupplyWatersheds/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Supply Watersheds' from 'Water Supply Watersheds'. Water Supply Watersheds in Wake County, NC",
+  "format": "declarative",
+  "id": "arcgis.ba35a12d5b64.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Water Supply Watersheds: Water Supply Watersheds",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ba35a12d5b644141a9222c82ac771f74",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ba35a12d5b644141a9222c82ac771f74",
+    "layerName": "Water Supply Watersheds",
+    "license": "see upstream item/service terms",
+    "modified": 1771361956000,
+    "numViews": 5394821,
+    "owner": "WakeCountyGovernment",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/arcgis/rest/services/WaterSupplyWatersheds/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

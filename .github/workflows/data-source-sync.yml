@@ -1,0 +1,48 @@
+name: Data Source Sync
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Generated ArcGIS package target
+        required: true
+        default: "1000"
+  schedule:
+    # Weekly refresh; upstream generated metadata is not expected to need daily churn.
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  synchronize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Synchronize source packages
+        run: python3 tools/sync_data_sources.py --target ${{ github.event.inputs.target || '1000' }}
+      - name: Validate ingestion adapters and manifests
+        run: cargo test -p wwv-ingest
+      - name: Create update branch and PR
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- data-sources tools; then
+            echo "No data-source updates"
+            exit 0
+          fi
+          branch="devin/datasource-sync-$(date +%Y%m%d%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add data-sources tools
+          git commit -m "chore: synchronize earth data source catalog"
+          git push origin "$branch"
+          gh pr create --title "chore: synchronize earth data source catalog" --body "Automated weekly data-source package refresh. Validates with \`cargo test -p wwv-ingest\`." --base main --head "$branch"

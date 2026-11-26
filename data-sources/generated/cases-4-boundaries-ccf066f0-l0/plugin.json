@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/I9nxaBNNOyopX343/arcgis/rest/services/Cases_4/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Boundaries' from 'Cases_4'. A feature layer used to store the number of COVID-19 cases.",
+  "format": "declarative",
+  "id": "arcgis.ccf066f0e2f6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Cases_4: Boundaries",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ccf066f0e2f644f6801a2e0fbb5bb015",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ccf066f0e2f644f6801a2e0fbb5bb015",
+    "layerName": "Boundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1714408024000,
+    "numViews": 6183737,
+    "owner": "MCGIS_mappingmonroe",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/I9nxaBNNOyopX343/arcgis/rest/services/Cases_4/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

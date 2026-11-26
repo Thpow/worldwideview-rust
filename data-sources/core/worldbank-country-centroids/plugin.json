@@ -1,0 +1,46 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "arrayPath": "[1]",
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 604800000,
+    "url": "https://api.worldbank.org/v2/country?format=json&per_page=400"
+  },
+  "description": "Country and economy reference points with capital city metadata from the World Bank API.",
+  "fieldMapping": {
+    "id": "id",
+    "label": "capitalCity",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "properties": {}
+  },
+  "format": "declarative",
+  "id": "earth.worldbank-country-centroids",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic"
+  ],
+  "name": "World Bank Country Centroids",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 400
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://datahelpdesk.worldbank.org/knowledgebase/topics/125590",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

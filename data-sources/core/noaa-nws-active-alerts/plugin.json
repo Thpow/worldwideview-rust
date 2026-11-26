@@ -1,0 +1,38 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 120000,
+    "url": "https://api.weather.gov/alerts/active?status=actual&message_type=alert"
+  },
+  "description": "Active United States National Weather Service weather, hydrologic, and marine alerts.",
+  "format": "declarative",
+  "id": "earth.noaa-nws-active-alerts",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster"
+  ],
+  "name": "NOAA NWS Active Weather Alerts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.weather.gov/documentation/services-web-api",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/FsUrhUGHe9VfghT8/arcgis/rest/services/Map5_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hurricane Beryl BWN' from 'HurricaneBerylBWN_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.cdd8647b6705.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "HurricaneBerylBWN_WFL1: Hurricane Beryl BWN",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cdd8647b67054244840bc9a5280f57d3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cdd8647b67054244840bc9a5280f57d3",
+    "layerName": "Hurricane Beryl BWN",
+    "license": "see upstream item/service terms",
+    "modified": 1720634891000,
+    "numViews": 2132354,
+    "owner": "PHES_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/FsUrhUGHe9VfghT8/arcgis/rest/services/Map5_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

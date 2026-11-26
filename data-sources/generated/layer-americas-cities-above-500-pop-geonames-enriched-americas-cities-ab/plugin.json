@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/5T5nSi527N4F7luB/arcgis/rest/services/Americas_Cities_above_500_pop_(Geonames)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Americas_Cities_above_500_pop_(Geonames) enriched with ADM1 Codes and names' from 'LAYER_Americas Cities above 500 pop (Geonames enriched)'. Geonames populated places cities, villages, towns in the Americas larger than 500 inhabitants, enriched with ISO ADM1 Codes and names",
+  "format": "declarative",
+  "id": "arcgis.3f33dc2488f5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "LAYER_Americas Cities above 500 pop (Geonames enriched): Americas_Cities_above_500_pop_(Geonames) enriched with ADM1 Cod",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3f33dc2488f54cfb9bc0c0bfee44523d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3f33dc2488f54cfb9bc0c0bfee44523d",
+    "layerName": "Americas_Cities_above_500_pop_(Geonames) enriched with ADM1 Codes and names",
+    "license": "see upstream item/service terms",
+    "modified": 1655752686000,
+    "numViews": 3302457,
+    "owner": "er_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/5T5nSi527N4F7luB/arcgis/rest/services/Americas_Cities_above_500_pop_(Geonames)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/cWzdqIyxbijuhPLw/arcgis/rest/services/WYDOT_Roadway_Names/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WYDOT_Roadway_Names' from 'WYDOT_Roadway_Names'. Routes derived from the Roadway_Names table and WYDOT's Enterprise Linear Referencing System (ELRS).",
+  "format": "declarative",
+  "id": "arcgis.8bd452e3dfa0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "WYDOT_Roadway_Names: WYDOT_Roadway_Names",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8bd452e3dfa04ab8838506427ee2bc4b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8bd452e3dfa04ab8838506427ee2bc4b",
+    "layerName": "WYDOT_Roadway_Names",
+    "license": "see upstream item/service terms",
+    "modified": 1661466378000,
+    "numViews": 8042417,
+    "owner": "WyomingGameAndFish@wgfd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/cWzdqIyxbijuhPLw/arcgis/rest/services/WYDOT_Roadway_Names/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

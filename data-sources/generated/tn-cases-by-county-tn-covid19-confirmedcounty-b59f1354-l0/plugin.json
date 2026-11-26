@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/HLC8bAygObK4fhPW/arcgis/rest/services/TN_Confirmed_Cases_by_County/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TN_COVID19_ConfirmedCounty' from 'TN Cases by County'. Current day's summary of the COVID-19 situation for Tennessee counties as reported by by the Tennessee Department of Health from March 5, 2020 to the present. Data are updated daily at 5:30 PM central time.",
+  "format": "declarative",
+  "id": "arcgis.b59f1354444e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "TN Cases by County: TN_COVID19_ConfirmedCounty",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b59f1354444e491198baf5b9dfd775f2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b59f1354444e491198baf5b9dfd775f2",
+    "layerName": "TN_COVID19_ConfirmedCounty",
+    "license": "see upstream item/service terms",
+    "modified": 1728932188000,
+    "numViews": 3454689,
+    "owner": "tkuhn_myUTK",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/HLC8bAygObK4fhPW/arcgis/rest/services/TN_Confirmed_Cases_by_County/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

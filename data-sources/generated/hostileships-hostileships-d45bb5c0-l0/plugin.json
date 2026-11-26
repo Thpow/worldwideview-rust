@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/cOhMqNf3ihcdtO7J/arcgis/rest/services/HostileShips/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HostileShips' from 'HostileShips'. Hostile Ships",
+  "format": "declarative",
+  "id": "arcgis.d45bb5c0b396.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "HostileShips: HostileShips",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d45bb5c0b3964e3a977c0d03373181c7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d45bb5c0b3964e3a977c0d03373181c7",
+    "layerName": "HostileShips",
+    "license": "see upstream item/service terms",
+    "modified": 1771483699000,
+    "numViews": 8462987,
+    "owner": "GISINSS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/cOhMqNf3ihcdtO7J/arcgis/rest/services/HostileShips/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

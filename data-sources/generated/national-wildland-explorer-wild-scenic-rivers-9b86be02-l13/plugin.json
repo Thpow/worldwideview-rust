@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/IAQQkLXctKHrf8Av/arcgis/rest/services/National_Wildland_Explorer_updates_2025_WFL1/FeatureServer/13/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wild_Scenic_Rivers' from 'National Wildland Explorer '.",
+  "format": "declarative",
+  "id": "arcgis.9b86be02665a.l13",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "National Wildland Explorer : Wild_Scenic_Rivers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9b86be02665a4941997ad8527ace54e8",
+    "arcgisLayerId": 13,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9b86be02665a4941997ad8527ace54e8",
+    "layerName": "Wild_Scenic_Rivers",
+    "license": "see upstream item/service terms",
+    "modified": 1789660119000,
+    "numViews": 2913898,
+    "owner": "TWSAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/IAQQkLXctKHrf8Av/arcgis/rest/services/National_Wildland_Explorer_updates_2025_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

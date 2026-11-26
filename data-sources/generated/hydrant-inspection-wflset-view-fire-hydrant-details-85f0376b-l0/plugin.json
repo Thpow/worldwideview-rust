@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/KII0S5XRkpE66Ngk/arcgis/rest/services/Hydrant_Inspection_WFLset_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire_Hydrant_Details' from 'Hydrant_Inspection_WFLset_view'. limited view of fire hydrant feature layer with hydrants, inspections, and deficiencies",
+  "format": "declarative",
+  "id": "arcgis.85f0376b1cb9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Hydrant_Inspection_WFLset_view: Fire_Hydrant_Details",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "85f0376b1cb94a60b6d59dddec14cb63",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=85f0376b1cb94a60b6d59dddec14cb63",
+    "layerName": "Fire_Hydrant_Details",
+    "license": "see upstream item/service terms",
+    "modified": 1782306676000,
+    "numViews": 3043822,
+    "owner": "laura.schmidt",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/KII0S5XRkpE66Ngk/arcgis/rest/services/Hydrant_Inspection_WFLset_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

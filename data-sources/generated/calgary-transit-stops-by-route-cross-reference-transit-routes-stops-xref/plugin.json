@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/AVP60cs0Q9PEA8rH/arcgis/rest/services/Calgary_Transit_Stops_by_Route_Cross_Reference/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TRANSIT_ROUTES_STOPS_XREF_PT_V' from 'Calgary Transit Stops by Route Cross Reference'. A point layer of all stops for each Calgary Transit route. A stop used by multiple routes will exist multiple times.",
+  "format": "declarative",
+  "id": "arcgis.57db3798fd34.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Calgary Transit Stops by Route Cross Reference: TRANSIT_ROUTES_STOPS_XREF_PT_V",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "57db3798fd344e25a7a760dab8386c16",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=57db3798fd344e25a7a760dab8386c16",
+    "layerName": "TRANSIT_ROUTES_STOPS_XREF_PT_V",
+    "license": "see upstream item/service terms",
+    "modified": 1641491006000,
+    "numViews": 2135707,
+    "owner": "calgary.ca",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/AVP60cs0Q9PEA8rH/arcgis/rest/services/Calgary_Transit_Stops_by_Route_Cross_Reference/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/navaids.csv"
+  },
+  "description": "Worldwide aviation navigation aids from OurAirports.",
+  "format": "declarative",
+  "id": "earth.ourairports-navaids",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation"
+  ],
+  "name": "OurAirports Navaids",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#7dd3fc",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://ourairports.com/data/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

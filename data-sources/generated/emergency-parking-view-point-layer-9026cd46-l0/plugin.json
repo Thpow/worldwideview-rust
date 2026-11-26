@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/I2eWXOndpF9m8oKC/arcgis/rest/services/Parking_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Point layer' from 'Emergency Parking View'. Places to park vehicles during wildfire events",
+  "format": "declarative",
+  "id": "arcgis.9026cd464017.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Emergency Parking View: Point layer",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9026cd46401743ab8845b443eb7e668d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9026cd46401743ab8845b443eb7e668d",
+    "layerName": "Point layer",
+    "license": "see upstream item/service terms",
+    "modified": 1713548327000,
+    "numViews": 12766575,
+    "owner": "Jon@CCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/I2eWXOndpF9m8oKC/arcgis/rest/services/Parking_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

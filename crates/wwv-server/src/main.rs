@@ -1,7 +1,10 @@
 use std::time::Duration;
 use tracing::info;
 use wwv_core::Edition;
-use wwv_ingest::{IngestScheduler, IssPositionSource, SourceRegistration, UsgsEarthquakeSource};
+use wwv_ingest::{
+    register_external_sources, IngestScheduler, IssPositionSource, SourceRegistration,
+    UsgsEarthquakeSource,
+};
 use wwv_persistence::{ApiKeySigner, Database};
 use wwv_server::{router, AppState};
 
@@ -26,6 +29,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         IssPositionSource::new(iss_url),
         Duration::from_secs(10),
     ));
+
+    let external_sources = register_external_sources(&mut scheduler);
+    if external_sources > 0 {
+        info!(external_sources, "external data-source packages registered");
+    }
 
     let manifests = scheduler.manifests();
     let mut state = AppState::new(manifests);

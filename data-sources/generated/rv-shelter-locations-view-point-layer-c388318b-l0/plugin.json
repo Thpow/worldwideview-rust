@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/I2eWXOndpF9m8oKC/arcgis/rest/services/RV_Shelter_Locations_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Point layer' from 'RV Shelter Locations View'. RV Shelter Locations for wildfire evacuations.",
+  "format": "declarative",
+  "id": "arcgis.c388318b3988.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "RV Shelter Locations View: Point layer",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c388318b3988489ea24ab97600e29c95",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c388318b3988489ea24ab97600e29c95",
+    "layerName": "Point layer",
+    "license": "see upstream item/service terms",
+    "modified": 1652371657000,
+    "numViews": 13444226,
+    "owner": "Jon@CCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/I2eWXOndpF9m8oKC/arcgis/rest/services/RV_Shelter_Locations_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

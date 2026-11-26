@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Ggva1SWphWGX4bb8/arcgis/rest/services/US_Counties_Pop/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'US_Counties_Pop' from 'US_Counties_Pop'. US counties polygon with population field & fields identifying Illinois and neighboring counties",
+  "format": "declarative",
+  "id": "arcgis.7aec905c2599.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "US_Counties_Pop: US_Counties_Pop",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7aec905c2599480fba52e82ce23353e2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7aec905c2599480fba52e82ce23353e2",
+    "layerName": "US_Counties_Pop",
+    "license": "see upstream item/service terms",
+    "modified": 1585070977000,
+    "numViews": 2292444,
+    "owner": "wiuhighwayman",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Ggva1SWphWGX4bb8/arcgis/rest/services/US_Counties_Pop/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

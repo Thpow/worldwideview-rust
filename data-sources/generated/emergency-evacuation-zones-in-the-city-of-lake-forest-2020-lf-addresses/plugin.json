@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ZNy8hnJqYHIKCiV1/arcgis/rest/services/Emergency_Evacuation_Zones_in_the_City_of_Lake_Forest_2020/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LF_Addresses_w_Evac_Zones' from 'Emergency_Evacuation_Zones_in_the_City_of_Lake_Forest_2020'. Emergency Evacuation Zones in the City of Lake Forest, CA",
+  "format": "declarative",
+  "id": "arcgis.d102bd090a5a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Emergency_Evacuation_Zones_in_the_City_of_Lake_Forest_2020: LF_Addresses_w_Evac_Zones",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d102bd090a5a458992c62ab4388580bf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d102bd090a5a458992c62ab4388580bf",
+    "layerName": "LF_Addresses_w_Evac_Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1743722918000,
+    "numViews": 2848621,
+    "owner": "pward_lakeforestca",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ZNy8hnJqYHIKCiV1/arcgis/rest/services/Emergency_Evacuation_Zones_in_the_City_of_Lake_Forest_2020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

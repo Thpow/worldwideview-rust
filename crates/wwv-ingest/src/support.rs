@@ -1,0 +1,898 @@
+use crate::{EntitySource, IngestError};
+use async_trait::async_trait;
+use chrono::{DateTime, NaiveDate, NaiveDateTime, Utc};
+use serde_json::{Map, Value};
+use std::borrow::Cow;
+use std::sync::Arc;
+use wwv_core::{
+    DataSourceConfig, GeoEntity, PluginCategory, PluginFormat, PluginManifest, PluginType,
+    RenderingConfig, TrustTier,
+};
+use wwv_plugin_sdk::loaders::get_nested_value;
+
+pub fn builtin_manifest(
+    id: &str,
+    name: &str,
+    description: &str,
+    category: PluginCategory,
+    url: &str,
+    poll_interval_ms: u64,
+    format: &str,
+    color: &str,
+    max_entities: u32,
+) -> PluginManifest {
+    PluginManifest {
+        id: id.into(),
+        name: name.into(),
+        version: "0.1.0".into(),
+        description: Some(description.into()),
+        plugin_type: PluginType::DataLayer,
+        format: PluginFormat::Declarative,
+        trust: TrustTier::BuiltIn,
+        capabilities: vec!["data:own".into(), "network:fetch".into()],
+        category: category.clone(),
+        icon: None,
+        compatibility: None,
+        requires: None,
+        data_source: Some(DataSourceConfig {
+            url: url.into(),
+            method: "GET".into(),
+            poll_interval_ms,
+            format: format.into(),
+            headers: None,
+            auth: None,
+            body: None,
+            array_path: None,
+            stream_url: None,
+        }),
+        field_mapping: None,
+        data_file: None,
+        rendering: Some(RenderingConfig {
+            entity_type: "point".into(),
+            color: Some(color.into()),
+            icon: None,
+            size_field: None,
+            label_field: None,
+            model_url: None,
+            min_zoom_level: None,
+            cluster_enabled: max_entities > 100,
+            cluster_distance: Some(48),
+            max_entities: Some(max_entities),
+        }),
+        entry: None,
+        assets: vec![],
+        extends: vec![],
+        mcp_tools: vec![],
+        mcp_capabilities: vec!["point-layer".into(), category.as_str().into()],
+        local_data: vec![],
+    }
+}
+
+pub type BytesParser = Arc<dyn Fn(&[u8]) -> Result<Vec<GeoEntity>, IngestError> + Send + Sync>;
+
+pub struct HttpSource {
+    client: reqwest::Client,
+    url: String,
+    manifest: PluginManifest,
+    parser: BytesParser,
+    headers: Vec<(String, String)>,
+}
+
+impl HttpSource {
+    pub fn new(url: impl Into<String>, manifest: PluginManifest, parser: BytesParser) -> Self {
+        Self {
+            client: reqwest::Client::builder()
+                .user_agent(concat!("WorldWideView-Rust/", env!("CARGO_PKG_VERSION")))
+                .timeout(std::time::Duration::from_millis(
+                    std::env::var("WWV_SOURCE_HTTP_TIMEOUT_MS")
+                        .ok()
+                        .and_then(|value| value.parse::<u64>().ok())
+                        .unwrap_or(30_000),
+                ))
+                .build()
+                .unwrap_or_else(|_| reqwest::Client::new()),
+            url: url.into(),
+            manifest,
+            parser,
+            headers: vec![],
+        }
+    }
+
+    pub fn with_header(mut self, name: impl Into<String>, value: impl Into<String>) -> Self {
+        self.headers.push((name.into(), value.into()));
+        self
+    }
+}
+
+#[async_trait]
+impl EntitySource for HttpSource {
+    fn manifest(&self) -> &PluginManifest {
+        &self.manifest
+    }
+
+    async fn fetch_entities(&self) -> Result<Vec<GeoEntity>, IngestError> {
+        let mut request = self.client.get(&self.url);
+        for (name, value) in &self.headers {
+            request = request.header(name, value);
+        }
+        let bytes = request.send().await?.error_for_status()?.bytes().await?;
+        (self.parser)(&bytes)
+    }
+}
+
+pub fn as_f64(value: Option<&Value>) -> Option<f64> {
+    let number = match value? {
+        Value::Number(number) => number.as_f64(),
+        Value::String(raw) => raw.trim().parse::<f64>().ok(),
+        _ => None,
+    }?;
+    number.is_finite().then_some(number)
+}
+
+pub fn as_string(value: Option<&Value>) -> Option<String> {
+    match value? {
+        Value::String(raw) if !raw.trim().is_empty() => Some(raw.trim().to_owned()),
+        Value::Number(number) => Some(number.to_string()),
+        _ => None,
+    }
+}
+
+pub fn parse_timestamp(value: Option<&Value>) -> DateTime<Utc> {
+    let Some(value) = value else {
+        return Utc::now();
+    };
+    match value {
+        Value::Number(number) => {
+            let Some(raw) = number.as_i64() else {
+                return Utc::now();
+            };
+            if raw.abs() >= 100_000_000_000 {
+                DateTime::from_timestamp_millis(raw).unwrap_or_else(Utc::now)
+            } else {
+                DateTime::from_timestamp(raw, 0).unwrap_or_else(Utc::now)
+            }
+        }
+        Value::String(raw) => parse_timestamp_str(raw).unwrap_or_else(Utc::now),
+        _ => Utc::now(),
+    }
+}
+
+pub fn parse_timestamp_str(raw: &str) -> Option<DateTime<Utc>> {
+    let raw = raw.trim();
+    if raw.is_empty() {
+        return None;
+    }
+    if let Ok(timestamp) = DateTime::parse_from_rfc3339(raw) {
+        return Some(timestamp.with_timezone(&Utc));
+    }
+    for format in [
+        "%Y-%m-%dT%H:%M:%S%.f",
+        "%Y-%m-%d %H:%M:%S",
+        "%a, %d %b %Y %H:%M:%S GMT",
+    ] {
+        if let Ok(timestamp) = NaiveDateTime::parse_from_str(raw, format) {
+            return Some(DateTime::from_naive_utc_and_offset(timestamp, Utc));
+        }
+    }
+    if let Ok(date) = NaiveDate::parse_from_str(raw, "%Y-%m-%d") {
+        return date
+            .and_hms_opt(0, 0, 0)
+            .map(|timestamp| DateTime::from_naive_utc_and_offset(timestamp, Utc));
+    }
+    None
+}
+
+pub fn valid_coordinates(latitude: f64, longitude: f64) -> bool {
+    (-90.0..=90.0).contains(&latitude) && (-180.0..=180.0).contains(&longitude)
+}
+
+pub fn copy_properties(object: Option<&Value>) -> Map<String, Value> {
+    object
+        .and_then(Value::as_object)
+        .cloned()
+        .unwrap_or_default()
+}
+
+#[derive(Debug, Clone)]
+pub struct JsonRecordMapping {
+    pub array_path: Option<Cow<'static, str>>,
+    pub id: Cow<'static, str>,
+    pub latitude: Cow<'static, str>,
+    pub longitude: Cow<'static, str>,
+    pub label: Option<Cow<'static, str>>,
+    pub timestamp: Option<Cow<'static, str>>,
+    pub altitude: Option<Cow<'static, str>>,
+    pub heading: Option<Cow<'static, str>>,
+    pub speed: Option<Cow<'static, str>>,
+    pub limit: usize,
+}
+
+pub fn parse_json_records(
+    payload: &Value,
+    mapping: &JsonRecordMapping,
+    plugin_id: &str,
+) -> Vec<GeoEntity> {
+    let empty = Vec::new();
+    let items = if payload.is_array() && mapping.array_path.is_none() {
+        payload.as_array().unwrap()
+    } else if let Some(path) = &mapping.array_path {
+        get_nested_value(payload, path.as_ref())
+            .and_then(Value::as_array)
+            .unwrap_or(&empty)
+    } else {
+        &empty
+    };
+
+    items
+        .iter()
+        .take(mapping.limit)
+        .enumerate()
+        .filter_map(|(index, item)| {
+            let latitude = as_f64(get_nested_value(item, &mapping.latitude))?;
+            let longitude = as_f64(get_nested_value(item, &mapping.longitude))?;
+            if !valid_coordinates(latitude, longitude) {
+                return None;
+            }
+            let raw_id = as_string(get_nested_value(item, &mapping.id))
+                .or_else(|| {
+                    as_string(
+                        mapping
+                            .label
+                            .as_ref()
+                            .and_then(|path| get_nested_value(item, path.as_ref())),
+                    )
+                })
+                .unwrap_or_else(|| index.to_string());
+            let mut entity = GeoEntity::new(
+                format!("{plugin_id}-{raw_id}"),
+                plugin_id,
+                latitude,
+                longitude,
+                parse_timestamp(
+                    mapping
+                        .timestamp
+                        .as_ref()
+                        .and_then(|path| get_nested_value(item, path.as_ref())),
+                ),
+            );
+            entity.altitude = mapping
+                .altitude
+                .as_ref()
+                .and_then(|path| as_f64(get_nested_value(item, path.as_ref())));
+            entity.heading = mapping
+                .heading
+                .as_ref()
+                .and_then(|path| as_f64(get_nested_value(item, path.as_ref())));
+            entity.speed = mapping
+                .speed
+                .as_ref()
+                .and_then(|path| as_f64(get_nested_value(item, path.as_ref())));
+            entity.label = mapping
+                .label
+                .as_ref()
+                .and_then(|path| as_string(get_nested_value(item, path.as_ref())));
+            entity.properties = copy_properties(Some(item));
+            Some(entity)
+        })
+        .collect()
+}
+
+fn first_coordinate_pair(value: &Value) -> Option<(f64, f64, Option<f64>)> {
+    let array = value.as_array()?;
+    if array.len() >= 2 {
+        if let (Some(longitude), Some(latitude)) = (array[0].as_f64(), array[1].as_f64()) {
+            return Some((longitude, latitude, array.get(2).and_then(Value::as_f64)));
+        }
+    }
+    array.iter().find_map(first_coordinate_pair)
+}
+
+fn coordinate_bounds(value: &Value) -> Option<(f64, f64, f64, f64)> {
+    let array = value.as_array()?;
+    if array.len() >= 2 {
+        if let (Some(longitude), Some(latitude)) = (array[0].as_f64(), array[1].as_f64()) {
+            return Some((longitude, latitude, longitude, latitude));
+        }
+    }
+    let mut bounds: Option<(f64, f64, f64, f64)> = None;
+    for child in array {
+        if let Some((min_lon, min_lat, max_lon, max_lat)) = coordinate_bounds(child) {
+            bounds = Some(match bounds {
+                None => (min_lon, min_lat, max_lon, max_lat),
+                Some((a, b, c, d)) => (
+                    a.min(min_lon),
+                    b.min(min_lat),
+                    c.max(max_lon),
+                    d.max(max_lat),
+                ),
+            });
+        }
+    }
+    bounds
+}
+
+fn representative_coordinate(
+    value: &Value,
+    is_point: bool,
+) -> Option<(f64, f64, Option<f64>, bool)> {
+    if let Some((longitude, latitude, altitude)) = first_coordinate_pair(value) {
+        if is_point {
+            return Some((longitude, latitude, altitude, false));
+        }
+        if let Some((min_lon, min_lat, max_lon, max_lat)) = coordinate_bounds(value) {
+            return Some((
+                (min_lon + max_lon) / 2.0,
+                (min_lat + max_lat) / 2.0,
+                altitude,
+                true,
+            ));
+        }
+        return Some((longitude, latitude, altitude, true));
+    }
+    None
+}
+
+pub fn parse_geojson_features(payload: &Value, plugin_id: &str, limit: usize) -> Vec<GeoEntity> {
+    let Some(features) = payload.get("features").and_then(Value::as_array) else {
+        return vec![];
+    };
+    features
+        .iter()
+        .take(limit)
+        .enumerate()
+        .filter_map(|(index, feature)| {
+            let is_point = feature
+                .pointer("/geometry/type")
+                .and_then(Value::as_str)
+                .is_some_and(|kind| kind == "Point");
+            let (longitude, latitude, altitude, representative) =
+                representative_coordinate(feature.pointer("/geometry/coordinates")?, is_point)?;
+            if !valid_coordinates(latitude, longitude) {
+                return None;
+            }
+            let properties = feature.get("properties").cloned().unwrap_or(Value::Null);
+            let id = as_string(feature.get("id"))
+                .or_else(|| as_string(properties.get("id")))
+                .or_else(|| as_string(properties.get("name")))
+                .or_else(|| as_string(properties.get("title")))
+                .unwrap_or_else(|| index.to_string());
+            let timestamp = ["time", "date", "updated", "created", "pubDate"]
+                .iter()
+                .find_map(|key| properties.get(key))
+                .map(Some)
+                .unwrap_or(None);
+            let mut entity = GeoEntity::new(
+                format!("{plugin_id}-{id}"),
+                plugin_id,
+                latitude,
+                longitude,
+                parse_timestamp(timestamp),
+            );
+            entity.altitude = altitude;
+            entity.label = as_string(properties.get("name"))
+                .or_else(|| as_string(properties.get("title")))
+                .or_else(|| as_string(properties.get("event")));
+            entity.properties = copy_properties(Some(&properties));
+            if representative {
+                entity
+                    .properties
+                    .insert("_representativePoint".into(), Value::Bool(true));
+                if let Some(kind) = feature.pointer("/geometry/type").and_then(Value::as_str) {
+                    entity
+                        .properties
+                        .insert("_geometryType".into(), Value::String(kind.to_owned()));
+                }
+            }
+            Some(entity)
+        })
+        .collect()
+}
+
+#[derive(Debug, Clone)]
+pub struct CsvRecordMapping {
+    pub id: Cow<'static, str>,
+    pub latitude: Cow<'static, str>,
+    pub longitude: Cow<'static, str>,
+    pub label: Option<Cow<'static, str>>,
+    pub altitude: Option<Cow<'static, str>>,
+    pub timestamp: Option<Cow<'static, str>>,
+    pub limit: usize,
+}
+
+fn csv_value(raw: &str) -> Value {
+    let trimmed = raw.trim();
+    if trimmed.is_empty() {
+        return Value::Null;
+    }
+    if let Ok(number) = trimmed.parse::<f64>() {
+        if number.is_finite() {
+            return Value::from(number);
+        }
+    }
+    Value::String(trimmed.to_owned())
+}
+
+pub fn parse_csv_records(
+    bytes: &[u8],
+    mapping: &CsvRecordMapping,
+    plugin_id: &str,
+) -> Result<Vec<GeoEntity>, IngestError> {
+    let mut reader = csv::Reader::from_reader(bytes);
+    let headers = reader
+        .headers()
+        .map_err(|err| IngestError::Malformed(err.to_string()))?
+        .clone();
+    let mut entities = Vec::new();
+    for (index, row) in reader.records().enumerate().take(mapping.limit) {
+        let row = row.map_err(|err| IngestError::Malformed(err.to_string()))?;
+        let mut object = Map::new();
+        for (header, value) in headers.iter().zip(row.iter()) {
+            object.insert(header.to_owned(), csv_value(value));
+        }
+        let item = Value::Object(object);
+        let Some(latitude) = as_f64(item.get(mapping.latitude.as_ref())) else {
+            continue;
+        };
+        let Some(longitude) = as_f64(item.get(mapping.longitude.as_ref())) else {
+            continue;
+        };
+        if !valid_coordinates(latitude, longitude) {
+            continue;
+        }
+        let raw_id = as_string(item.get(mapping.id.as_ref()))
+            .or_else(|| {
+                mapping
+                    .label
+                    .as_ref()
+                    .and_then(|key| as_string(item.get(key.as_ref())))
+            })
+            .unwrap_or_else(|| index.to_string());
+        let mut entity = GeoEntity::new(
+            format!("{plugin_id}-{raw_id}"),
+            plugin_id,
+            latitude,
+            longitude,
+            parse_timestamp(
+                mapping
+                    .timestamp
+                    .as_ref()
+                    .and_then(|key| item.get(key.as_ref())),
+            ),
+        );
+        entity.altitude = mapping
+            .altitude
+            .as_ref()
+            .and_then(|key| as_f64(item.get(key.as_ref())));
+        entity.label = mapping
+            .label
+            .as_ref()
+            .and_then(|key| as_string(item.get(key.as_ref())));
+        entity.properties = copy_properties(Some(&item));
+        entities.push(entity);
+    }
+    Ok(entities)
+}
+
+pub fn parse_arcgis_features(payload: &Value, plugin_id: &str, limit: usize) -> Vec<GeoEntity> {
+    let Some(features) = payload.get("features").and_then(Value::as_array) else {
+        return vec![];
+    };
+    features
+        .iter()
+        .take(limit)
+        .enumerate()
+        .filter_map(|(index, feature)| {
+            if feature.get("geometry").is_some() && feature.get("properties").is_some() {
+                return parse_geojson_features(
+                    &serde_json::json!({"features":[feature]}),
+                    plugin_id,
+                    1,
+                )
+                .into_iter()
+                .next();
+            }
+            let geometry = feature.get("geometry")?;
+            let attributes = feature.get("attributes").unwrap_or(feature);
+            let (latitude, longitude) = if let (Some(lat), Some(lon)) = (
+                as_f64(geometry.get("y")).or_else(|| as_f64(geometry.get("latitude"))),
+                as_f64(geometry.get("x")).or_else(|| as_f64(geometry.get("longitude"))),
+            ) {
+                (lat, lon)
+            } else if let Some((lon, lat, _, _)) = geometry
+                .get("points")
+                .or_else(|| geometry.get("paths"))
+                .or_else(|| geometry.get("rings"))
+                .and_then(|coordinates| representative_coordinate(coordinates, false))
+            {
+                (lat, lon)
+            } else {
+                return None;
+            };
+            if !valid_coordinates(latitude, longitude) {
+                return None;
+            }
+            let props = copy_properties(Some(attributes));
+            let id = ["OBJECTID", "objectid", "id", "ID", "name", "Name", "NAME"]
+                .iter()
+                .find_map(|key| as_string(props.get(*key)))
+                .unwrap_or_else(|| index.to_string());
+            let timestamp = [
+                "timestamp",
+                "datetime",
+                "date",
+                "updated",
+                "modified",
+                "last_edited_date",
+                "EditDate",
+                "ModifiedOnDateTime",
+                "FireDiscoveryDateTime",
+                "ICS209ReportDateTime",
+                "CreationDate",
+                "lastupdate",
+                "last_update",
+            ]
+            .iter()
+            .find_map(|key| props.get(*key))
+            .map(Some)
+            .unwrap_or(None);
+            let mut entity = GeoEntity::new(
+                format!("{plugin_id}-{id}"),
+                plugin_id,
+                latitude,
+                longitude,
+                parse_timestamp(timestamp),
+            );
+            entity.label = [
+                "name",
+                "Name",
+                "NAME",
+                "title",
+                "TITLE",
+                "IncidentName",
+                "site_name",
+            ]
+            .iter()
+            .find_map(|key| as_string(props.get(*key)));
+            entity.altitude = as_f64(geometry.get("z"));
+            entity.properties = props;
+            if geometry.get("x").is_none() {
+                entity
+                    .properties
+                    .insert("_representativePoint".into(), Value::Bool(true));
+                if let Some(kind) = payload.get("geometryType").and_then(Value::as_str) {
+                    entity
+                        .properties
+                        .insert("_geometryType".into(), Value::String(kind.to_owned()));
+                }
+            }
+            Some(entity)
+        })
+        .collect()
+}
+
+fn first_present<'a>(item: &'a Value, keys: &[&str]) -> Option<&'a Value> {
+    keys.iter().find_map(|key| item.get(key))
+}
+
+fn coordinate_values(item: &Value) -> Option<(f64, f64)> {
+    if let Some(object) = item.as_object() {
+        let lower: std::collections::HashMap<String, &Value> = object
+            .iter()
+            .map(|(key, value)| (key.to_ascii_lowercase(), value))
+            .collect();
+        let lat_keys = ["latitude", "lat", "latitude_deg", "lat_deg", "y"];
+        let lon_keys = [
+            "longitude",
+            "lon",
+            "lng",
+            "long",
+            "longitude_deg",
+            "lon_deg",
+            "x",
+        ];
+        let lat = lat_keys
+            .iter()
+            .find_map(|key| as_f64(lower.get(*key).copied()));
+        let lon = lon_keys
+            .iter()
+            .find_map(|key| as_f64(lower.get(*key).copied()));
+        if let (Some(lat), Some(lon)) = (lat, lon) {
+            return Some((lat, lon));
+        }
+        for nested_key in ["location", "geometry", "point", "coordinates", "position"] {
+            if let Some(nested) = object.get(nested_key) {
+                if let Some(pair) = coordinate_values(nested) {
+                    return Some(pair);
+                }
+                if let Some((lon, lat, _)) =
+                    nested.get("coordinates").and_then(first_coordinate_pair)
+                {
+                    return Some((lat, lon));
+                }
+            }
+        }
+    } else if let Some((lon, lat, _)) = first_coordinate_pair(item) {
+        return Some((lat, lon));
+    }
+    None
+}
+
+fn likely_geo_array(value: &Value) -> Option<&Vec<Value>> {
+    let array = value.as_array()?;
+    if array
+        .iter()
+        .take(5)
+        .any(|item| coordinate_values(item).is_some())
+    {
+        return Some(array);
+    }
+    None
+}
+
+fn find_geo_array<'a>(value: &'a Value, depth: usize) -> Option<&'a Vec<Value>> {
+    if depth > 5 {
+        return None;
+    }
+    if let Some(array) = likely_geo_array(value) {
+        return Some(array);
+    }
+    if let Some(object) = value.as_object() {
+        for key in [
+            "results",
+            "data",
+            "features",
+            "records",
+            "items",
+            "stations",
+            "locations",
+            "states",
+            "ac",
+            "rows",
+            "response",
+        ] {
+            if let Some(nested) = object.get(key) {
+                if let Some(array) = find_geo_array(nested, depth + 1) {
+                    return Some(array);
+                }
+            }
+        }
+        return object
+            .values()
+            .find_map(|nested| find_geo_array(nested, depth + 1));
+    }
+    None
+}
+
+pub fn parse_auto_json(payload: &Value, plugin_id: &str, limit: usize) -> Vec<GeoEntity> {
+    let Some(items) = find_geo_array(payload, 0) else {
+        return vec![];
+    };
+    items
+        .iter()
+        .take(limit)
+        .enumerate()
+        .filter_map(|(index, item)| {
+            let (latitude, longitude) = coordinate_values(item)?;
+            if !valid_coordinates(latitude, longitude) {
+                return None;
+            }
+            let props = copy_properties(Some(item));
+            let id = first_present(
+                item,
+                &[
+                    "id", "ID", "objectid", "OBJECTID", "uuid", "guid", "hex", "ident",
+                ],
+            )
+            .and_then(|value| as_string(Some(value)))
+            .or_else(|| {
+                first_present(item, &["name", "title", "label", "flight", "callsign"])
+                    .and_then(|value| as_string(Some(value)))
+            })
+            .unwrap_or_else(|| index.to_string());
+            let mut entity = GeoEntity::new(
+                format!("{plugin_id}-{id}"),
+                plugin_id,
+                latitude,
+                longitude,
+                parse_timestamp(first_present(
+                    item,
+                    &[
+                        "timestamp",
+                        "time",
+                        "updated",
+                        "updated_at",
+                        "created",
+                        "created_at",
+                        "date",
+                        "datetime",
+                        "last_seen",
+                        "lastconnected",
+                        "last_connected",
+                    ],
+                )),
+            );
+            entity.label = first_present(item, &["name", "title", "label", "flight", "callsign"])
+                .and_then(|value| as_string(Some(value)));
+            entity.altitude = first_present(
+                item,
+                &[
+                    "altitude",
+                    "alt",
+                    "alt_baro",
+                    "alt_geom",
+                    "elevation",
+                    "elevation_m",
+                ],
+            )
+            .and_then(|value| as_f64(Some(value)));
+            entity.heading = first_present(item, &["heading", "track", "course", "bearing"])
+                .and_then(|value| as_f64(Some(value)));
+            entity.speed = first_present(item, &["speed", "velocity", "gs", "ground_speed"])
+                .and_then(|value| as_f64(Some(value)));
+            entity.properties = props;
+            Some(entity)
+        })
+        .collect()
+}
+
+pub fn parse_auto_csv(
+    bytes: &[u8],
+    plugin_id: &str,
+    limit: usize,
+) -> Result<Vec<GeoEntity>, IngestError> {
+    let mut reader = csv::Reader::from_reader(bytes);
+    let headers = reader
+        .headers()
+        .map_err(|err| IngestError::Malformed(err.to_string()))?
+        .clone();
+    let normalized: Vec<String> = headers
+        .iter()
+        .map(|header| header.trim().to_ascii_lowercase())
+        .collect();
+    let find = |candidates: &[&str]| {
+        normalized
+            .iter()
+            .position(|header| candidates.contains(&header.as_str()))
+    };
+    let Some(lat_index) = find(&["latitude", "lat", "latitude_deg", "lat_deg", "y"]) else {
+        return Ok(vec![]);
+    };
+    let Some(lon_index) = find(&[
+        "longitude",
+        "lon",
+        "lng",
+        "long",
+        "longitude_deg",
+        "lon_deg",
+        "x",
+    ]) else {
+        return Ok(vec![]);
+    };
+    let id_index = find(&["id", "objectid", "uuid", "guid", "ident"]);
+    let label_index = find(&["name", "title", "label", "site_name", "station"]);
+    let altitude_index = find(&[
+        "altitude",
+        "alt",
+        "elevation",
+        "elevation_m",
+        "elevation_ft",
+    ]);
+    let time_index = find(&[
+        "timestamp",
+        "time",
+        "date",
+        "datetime",
+        "updated",
+        "updated_at",
+    ]);
+    let mut entities = Vec::new();
+    for (index, row) in reader.records().enumerate().take(limit) {
+        let row = row.map_err(|err| IngestError::Malformed(err.to_string()))?;
+        let Some(latitude) = row
+            .get(lat_index)
+            .and_then(|value| value.trim().parse::<f64>().ok())
+        else {
+            continue;
+        };
+        let Some(longitude) = row
+            .get(lon_index)
+            .and_then(|value| value.trim().parse::<f64>().ok())
+        else {
+            continue;
+        };
+        if !valid_coordinates(latitude, longitude) {
+            continue;
+        }
+        let raw_id = id_index
+            .and_then(|position| row.get(position))
+            .filter(|value| !value.trim().is_empty())
+            .or_else(|| label_index.and_then(|position| row.get(position)))
+            .unwrap_or("row");
+        let mut entity = GeoEntity::new(
+            format!("{plugin_id}-{raw_id}-{index}"),
+            plugin_id,
+            latitude,
+            longitude,
+            time_index
+                .and_then(|position| row.get(position))
+                .and_then(parse_timestamp_str)
+                .unwrap_or_else(Utc::now),
+        );
+        entity.label = label_index
+            .and_then(|position| row.get(position))
+            .map(str::trim)
+            .filter(|value| !value.is_empty())
+            .map(str::to_owned);
+        entity.altitude = altitude_index
+            .and_then(|position| row.get(position))
+            .and_then(|value| value.trim().parse::<f64>().ok());
+        let mut properties = Map::new();
+        for (position, header) in headers.iter().enumerate() {
+            if let Some(value) = row.get(position) {
+                properties.insert(header.to_owned(), csv_value(value));
+            }
+        }
+        entity.properties = properties;
+        entities.push(entity);
+    }
+    Ok(entities)
+}
+
+pub fn parse_json_bytes(
+    bytes: &[u8],
+    plugin_id: &str,
+    format: &str,
+    mapping: Option<&JsonRecordMapping>,
+    limit: usize,
+) -> Result<Vec<GeoEntity>, IngestError> {
+    let payload: Value = serde_json::from_slice(bytes)
+        .map_err(|err| IngestError::Malformed(format!("invalid JSON payload: {err}")))?;
+    let entities = match format {
+        "geojson" | "application/geo+json" => parse_geojson_features(&payload, plugin_id, limit),
+        "arcgis" | "arcgis-json" | "esri-json" => parse_arcgis_features(&payload, plugin_id, limit),
+        "json-mapped" => mapping
+            .map(|mapping| parse_json_records(&payload, mapping, plugin_id))
+            .unwrap_or_default(),
+        _ => parse_auto_json(&payload, plugin_id, limit),
+    };
+    Ok(entities)
+}
+
+pub fn parser_error(error: impl std::fmt::Display) -> IngestError {
+    IngestError::Malformed(error.to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn arcgis_parser_reads_points_and_timestamps() {
+        let payload = json!({"features":[{"attributes":{"OBJECTID":7,"IncidentName":"Test Fire","ModifiedOnDateTime":1_700_000_000_000_i64},"geometry":{"x":-120.5,"y":40.25}}]});
+        let entities = parse_arcgis_features(&payload, "test.arcgis", 10);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].id, "test.arcgis-7");
+        assert_eq!(entities[0].latitude, 40.25);
+        assert_eq!(entities[0].longitude, -120.5);
+        assert_eq!(entities[0].label.as_deref(), Some("Test Fire"));
+    }
+
+    #[test]
+    fn auto_json_detects_nested_result_coordinates() {
+        let payload = json!({"response":{"results":[{"id":"a","name":"Station","latitude":"10.5","longitude":"-20.25"}]}});
+        let entities = parse_auto_json(&payload, "test.auto", 10);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].latitude, 10.5);
+        assert_eq!(entities[0].longitude, -20.25);
+    }
+
+    #[test]
+    fn auto_csv_detects_common_coordinate_headers() {
+        let csv = b"id,name,latitude_deg,longitude_deg,elevation_ft\n1,Test,10.5,-20.25,100\n";
+        let entities = parse_auto_csv(csv, "test.csv", 10).unwrap();
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].label.as_deref(), Some("Test"));
+        assert_eq!(entities[0].altitude, Some(100.0));
+    }
+}

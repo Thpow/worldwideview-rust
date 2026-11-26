@@ -1,0 +1,38 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "cyber",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://atlas.ripe.net/api/v2/anchors/?page_size=1000"
+  },
+  "description": "RIPE Atlas network measurement anchors with coordinates.",
+  "format": "declarative",
+  "id": "earth.ripe-atlas-anchors",
+  "mcpCapabilities": [
+    "point-layer",
+    "cyber"
+  ],
+  "name": "RIPE Atlas Anchors",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#059669",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://atlas.ripe.net/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

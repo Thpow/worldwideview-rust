@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/buITjRsK0rZsAXbQ/arcgis/rest/services/Waze_FME_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Alerts' from 'Waze FME view'. Waze XML feed updated by FME",
+  "format": "declarative",
+  "id": "arcgis.59a103ab8d86.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Waze FME view: Alerts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "59a103ab8d8649108d76865fff3af532",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=59a103ab8d8649108d76865fff3af532",
+    "layerName": "Alerts",
+    "license": "see upstream item/service terms",
+    "modified": 1711127458000,
+    "numViews": 3773069,
+    "owner": "GISPublisher_COSS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/buITjRsK0rZsAXbQ/arcgis/rest/services/Waze_FME_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

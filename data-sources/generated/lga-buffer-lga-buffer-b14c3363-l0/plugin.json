@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/cNVyNtjGVZybOQWZ/arcgis/rest/services/LGA_Buffer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LGA buffer' from 'LGA buffer'. The City of Sydney's local government area boundary symbolised with a buffer.",
+  "format": "declarative",
+  "id": "arcgis.b14c3363e36b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "LGA buffer: LGA buffer",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b14c3363e36b4ca9af59da5a239ce459",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b14c3363e36b4ca9af59da5a239ce459",
+    "layerName": "LGA buffer",
+    "license": "see upstream item/service terms",
+    "modified": 1795656252000,
+    "numViews": 3066205,
+    "owner": "CoS_SpatialSystems",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/cNVyNtjGVZybOQWZ/arcgis/rest/services/LGA_Buffer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

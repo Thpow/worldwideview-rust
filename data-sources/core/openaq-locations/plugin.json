@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "auth": {
+      "envVar": "WWV_OPENAQ_API_KEY",
+      "key": "X-API-Key",
+      "type": "header"
+    },
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://api.openaq.org/v3/locations?limit=1000"
+  },
+  "description": "Global air-quality monitoring locations. Requires a free OpenAQ API key.",
+  "format": "declarative",
+  "id": "earth.openaq-locations",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence"
+  ],
+  "name": "OpenAQ Air Quality Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "requires": {
+    "envVars": [
+      "WWV_OPENAQ_API_KEY"
+    ]
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://docs.openaq.org/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

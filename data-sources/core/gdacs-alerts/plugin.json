@@ -1,0 +1,38 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "gdacs-rss",
+    "method": "GET",
+    "pollInterval": 600000,
+    "url": "https://www.gdacs.org/xml/rss.xml"
+  },
+  "description": "Global Disaster Alert and Coordination System earthquake, cyclone, flood, volcano, drought, and tsunami alerts.",
+  "format": "declarative",
+  "id": "earth.gdacs-alerts",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster"
+  ],
+  "name": "GDACS Global Disaster Alerts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#dc2626",
+    "entityType": "point",
+    "maxEntities": 500
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.gdacs.org/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

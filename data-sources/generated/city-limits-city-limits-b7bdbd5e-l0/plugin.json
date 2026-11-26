@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/City_Limits/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'City Limits' from 'City Limits'. GIS data files downloaded from HCAD (http://pdata.hcad.org) 7/24/2026. ",
+  "format": "declarative",
+  "id": "arcgis.b7bdbd5e01ec.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "City Limits: City Limits",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b7bdbd5e01ec43db99dc0c6ac7ed7b45",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b7bdbd5e01ec43db99dc0c6ac7ed7b45",
+    "layerName": "City Limits",
+    "license": "see upstream item/service terms",
+    "modified": 1788456626000,
+    "numViews": 9831960,
+    "owner": "HarrisCountyGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/City_Limits/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/Active_Wildfire_Perimeters_in_Canada_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'perimeters' from 'Wildfire Perimeters in Canada - Season-to-date'. This dataset displays season-to-date wildfire perimeters derived from hotspots identified in satellite imagery provided by the Canadian Wildland Fire Information System (CWFIS) and Natural Resources Canada (NRCan) || Cet ensemble de donn\u00e9es affiche les p\u00e9rim\u00e8tres de la saison en cours des feux de for\u00eat actifs, calcul\u00e9s \u00e0 partir des points chauds id",
+  "format": "declarative",
+  "id": "arcgis.0fa855d41cfd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "Wildfire Perimeters in Canada - Season-to-date: perimeters",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a855f7",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0fa855d41cfd488c830b0a4942f710a8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0fa855d41cfd488c830b0a4942f710a8",
+    "layerName": "perimeters",
+    "license": "see upstream item/service terms",
+    "modified": 1794236797000,
+    "numViews": 2057026,
+    "owner": "EsriCanadaContent",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/Active_Wildfire_Perimeters_in_Canada_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

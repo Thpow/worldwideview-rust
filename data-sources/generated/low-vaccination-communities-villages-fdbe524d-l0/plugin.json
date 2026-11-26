@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/O1Rm75XW8zZczaHP/arcgis/rest/services/Low_Vaccination_Communities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Villages' from 'Low_Vaccination_Communities'. MLMR",
+  "format": "declarative",
+  "id": "arcgis.fdbe524d8566.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Low_Vaccination_Communities: Villages",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fdbe524d856645f5b9ce116265a3c218",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fdbe524d856645f5b9ce116265a3c218",
+    "layerName": "Villages",
+    "license": "see upstream item/service terms",
+    "modified": 1644641980000,
+    "numViews": 4169805,
+    "owner": "nicholas.narayan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/O1Rm75XW8zZczaHP/arcgis/rest/services/Low_Vaccination_Communities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

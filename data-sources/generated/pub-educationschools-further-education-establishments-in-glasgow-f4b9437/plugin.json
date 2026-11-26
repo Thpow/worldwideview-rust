@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://utility.arcgis.com/usrsvcs/servers/f4b9437e685b4204813f0d7d438bdc95/rest/services/AGOL/Pub_EducationSchools/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Further Education Establishments in Glasgow' from 'Pub_EducationSchools'. Location of further education establishments and local authority schools, nursery schools, nursery classes, partnership nurseries.",
+  "format": "declarative",
+  "id": "arcgis.f4b9437e685b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Pub_EducationSchools: Further Education Establishments in Glasgow",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f4b9437e685b4204813f0d7d438bdc95",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f4b9437e685b4204813f0d7d438bdc95",
+    "layerName": "Further Education Establishments in Glasgow",
+    "license": "see upstream item/service terms",
+    "modified": 1619686760000,
+    "numViews": 3120492,
+    "owner": "GlasgowGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://utility.arcgis.com/usrsvcs/servers/f4b9437e685b4204813f0d7d438bdc95/rest/services/AGOL/Pub_EducationSchools/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

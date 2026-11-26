@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/5PzxEwuu4GtMhqQ6/arcgis/rest/services/Synthese_Covid19_France/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Departements_Donnees_Hopitalieres' from 'Synthese_Covid19_France'. Cette G\u00e9odatabase ArcGIS contient les informations de Sant\u00e9 Publique France concernant les hospitalisations et le suivi des patients touch\u00e9s par l\u2019\u00e9pid\u00e9mie du Covid-19",
+  "format": "declarative",
+  "id": "arcgis.292adbd6c620.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Synthese_Covid19_France: Departements_Donnees_Hopitalieres",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "292adbd6c6204099be8a50308cfd26a8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=292adbd6c6204099be8a50308cfd26a8",
+    "layerName": "Departements_Donnees_Hopitalieres",
+    "license": "see upstream item/service terms",
+    "modified": 1652465735000,
+    "numViews": 90838714,
+    "owner": "glavenu_mapthenews",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/5PzxEwuu4GtMhqQ6/arcgis/rest/services/Synthese_Covid19_France/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

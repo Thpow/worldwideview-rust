@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Hx7l9qUpAnKPyvNz/arcgis/rest/services/Maalgrupper_DB_fgdb_reg_gdb_kort/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Kommuner_vacc_med_data_clean' from 'M\u00e5lgrupper data'.",
+  "format": "declarative",
+  "id": "arcgis.eccd149d2aaf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "M\u00e5lgrupper data: Kommuner_vacc_med_data_clean",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eccd149d2aaf4120a9ef965ab818443c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eccd149d2aaf4120a9ef965ab818443c",
+    "layerName": "Kommuner_vacc_med_data_clean",
+    "license": "see upstream item/service terms",
+    "modified": 1649349021000,
+    "numViews": 8059292,
+    "owner": "MKTH_SSerumInstitut",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Hx7l9qUpAnKPyvNz/arcgis/rest/services/Maalgrupper_DB_fgdb_reg_gdb_kort/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

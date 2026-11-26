@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/I9nxaBNNOyopX343/arcgis/rest/services/COVID_Rate_Per_100K_Population_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'COVID-19 Cases by Zip Code' from 'COVID_Rate_Per_100K_Population_View'. COVID-19 Rate by Zip Code per 100K of Population",
+  "format": "declarative",
+  "id": "arcgis.c3340b76bb20.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "COVID_Rate_Per_100K_Population_View: COVID-19 Cases by Zip Code",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c3340b76bb204ecbb4129cd6a7f1578a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c3340b76bb204ecbb4129cd6a7f1578a",
+    "layerName": "COVID-19 Cases by Zip Code",
+    "license": "see upstream item/service terms",
+    "modified": 1738695657000,
+    "numViews": 2798086,
+    "owner": "MCGIS_mappingmonroe",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/I9nxaBNNOyopX343/arcgis/rest/services/COVID_Rate_Per_100K_Population_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

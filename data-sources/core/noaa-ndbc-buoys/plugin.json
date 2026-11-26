@@ -1,0 +1,38 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "ndbc-xml",
+    "method": "GET",
+    "pollInterval": 21600000,
+    "url": "https://www.ndbc.noaa.gov/activestations.xml"
+  },
+  "description": "NOAA National Data Buoy Center active moored buoys, drifting buoys, coastal stations, and DART tsunami stations.",
+  "format": "declarative",
+  "id": "earth.noaa-ndbc-buoys",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime"
+  ],
+  "name": "NOAA NDBC Ocean Buoys",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.ndbc.noaa.gov/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

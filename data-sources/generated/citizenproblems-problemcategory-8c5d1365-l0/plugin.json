@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/cYiUUgMhu4YB7W9G/arcgis/rest/services/CitizenProblems_a3a93560b3db425e9b384669450ac37e/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ProblemCategory' from 'CitizenProblems'. Problems reported by general public through focused citizen engagement applications. Feature layer for Citizen Problem Solution workflow.",
+  "format": "declarative",
+  "id": "arcgis.8c5d136550ae.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "CitizenProblems: ProblemCategory",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8c5d136550ae46be901e1ba93955f05d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8c5d136550ae46be901e1ba93955f05d",
+    "layerName": "ProblemCategory",
+    "license": "see upstream item/service terms",
+    "modified": 1760642135000,
+    "numViews": 3440199,
+    "owner": "carrie.keneally_greenwichgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/cYiUUgMhu4YB7W9G/arcgis/rest/services/CitizenProblems_a3a93560b3db425e9b384669450ac37e/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/British_Columbia_Wildlife_Management_Areas_-_View/FeatureServer/9/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'British Columbia Wildlife Management Areas' from 'British Columbia Wildlife Management Areas - View'. TA_WILDLIFE_MGMT_AREAS_SVW contains the spatial representation (polygon) of the areas under the administration and control of the Conservation Lands Program of the Ministry of Forests, Lands, Natural Resource Operations and Rural Development and designated as Wildlife Management Areas under the Wildlife Act due to the significance of their wildlife",
+  "format": "declarative",
+  "id": "arcgis.ae02d442533a.l9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "British Columbia Wildlife Management Areas - View: British Columbia Wildlife Management Areas",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ae02d442533a4fee9b96edf1f1581697",
+    "arcgisLayerId": 9,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ae02d442533a4fee9b96edf1f1581697",
+    "layerName": "British Columbia Wildlife Management Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1648145049000,
+    "numViews": 6228830,
+    "owner": "databcfme",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/ubm4tcTYICKBpist/arcgis/rest/services/British_Columbia_Wildlife_Management_Areas_-_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/bq6iDns9MIfh8cn1/arcgis/rest/services/Debris_Overview_Map_WFL1/FeatureServer/31/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Roads' from 'Debris_Overview_Map_WFL1'. Interactive map of current debris collection areas.",
+  "format": "declarative",
+  "id": "arcgis.9d19e6abcaf0.l31",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Debris_Overview_Map_WFL1: Roads",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9d19e6abcaf04e5293b12d1bd623af40",
+    "arcgisLayerId": 31,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9d19e6abcaf04e5293b12d1bd623af40",
+    "layerName": "Roads",
+    "license": "see upstream item/service terms",
+    "modified": 1790773557000,
+    "numViews": 2260253,
+    "owner": "anthony.vallone",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/bq6iDns9MIfh8cn1/arcgis/rest/services/Debris_Overview_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

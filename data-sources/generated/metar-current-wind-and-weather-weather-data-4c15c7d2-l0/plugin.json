@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/THPojmskbjppDwMt/arcgis/rest/services/METAR_View_Layer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Weather_Data' from 'METAR - Current Wind and Weather'. Current wind speed (in MPH) and other weather info for the United States. This view layer is refreshed hourly. Source is METAR and station data queried from the Aviation Weather Center. Open to everyone. No subscription required.",
+  "format": "declarative",
+  "id": "arcgis.4c15c7d2f1c0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "METAR - Current Wind and Weather: Weather_Data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4c15c7d2f1c04cb5a6e66d853c48d7b3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4c15c7d2f1c04cb5a6e66d853c48d7b3",
+    "layerName": "Weather_Data",
+    "license": "see upstream item/service terms",
+    "modified": 1777323327000,
+    "numViews": 3182203,
+    "owner": "FME_AGO_Prod",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/THPojmskbjppDwMt/arcgis/rest/services/METAR_View_Layer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

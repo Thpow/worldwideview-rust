@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/t7DA9BjRElflTVpw/arcgis/rest/services/Georgia_DPH_PUBLIC_Vaccination_Dashboard_V5_VIEW/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'VAX_SHIPMENT' from 'Georgia DPH PUBLIC Vaccination Dashboard V5_VIEW'.",
+  "format": "declarative",
+  "id": "arcgis.efbb819cf5c4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Georgia DPH PUBLIC Vaccination Dashboard V5_VIEW: VAX_SHIPMENT",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "efbb819cf5c446f8b96ca7d5a5cee4d8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=efbb819cf5c446f8b96ca7d5a5cee4d8",
+    "layerName": "VAX_SHIPMENT",
+    "license": "see upstream item/service terms",
+    "modified": 1771883734000,
+    "numViews": 16938925,
+    "owner": "mark.ervin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/t7DA9BjRElflTVpw/arcgis/rest/services/Georgia_DPH_PUBLIC_Vaccination_Dashboard_V5_VIEW/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

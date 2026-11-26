@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/GE4Idg9FL97XBa3P/arcgis/rest/services/ACTIVE_COVID19_Cases_by_ZIP_Total_Pop/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'COVID19_Cases_by_Zip_Code_Total_Population2' from 'RECENT_COVID19_Cases_by_ZIP_Total_Pop'. COVID-19 case dataset; cases are not deceased, and have a referral date within 30 days of update date",
+  "format": "declarative",
+  "id": "arcgis.df2925dcd91b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "RECENT_COVID19_Cases_by_ZIP_Total_Pop: COVID19_Cases_by_Zip_Code_Total_Population2",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "df2925dcd91b43fdac912509d793ab76",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=df2925dcd91b43fdac912509d793ab76",
+    "layerName": "COVID19_Cases_by_Zip_Code_Total_Population2",
+    "license": "see upstream item/service terms",
+    "modified": 1696352041000,
+    "numViews": 2985332,
+    "owner": "heilmanh@oakgov.com_oakgov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/GE4Idg9FL97XBa3P/arcgis/rest/services/ACTIVE_COVID19_Cases_by_ZIP_Total_Pop/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

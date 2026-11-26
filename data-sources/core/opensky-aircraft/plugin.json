@@ -1,0 +1,50 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "arrayPath": "states",
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 30000,
+    "url": "https://opensky-network.org/api/states/all"
+  },
+  "description": "Global ADS-B aircraft state vectors from the OpenSky Network anonymous public API.",
+  "fieldMapping": {
+    "altitude": "[7]",
+    "heading": "[10]",
+    "id": "[0]",
+    "label": "[1]",
+    "latitude": "[6]",
+    "longitude": "[5]",
+    "properties": {},
+    "speed": "[9]",
+    "timestamp": "[3]"
+  },
+  "format": "declarative",
+  "id": "earth.opensky-aircraft",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation"
+  ],
+  "name": "OpenSky Live Aircraft",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#60a5fa",
+    "entityType": "point",
+    "maxEntities": 8000
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://opensky-network.org/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

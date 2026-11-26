@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/H1fomogcAqX4720J/arcgis/rest/services/IV1_Water/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Hydrant' from 'IV1_Water'. This is a feature layer containing the basic water infrastructure for the City of Grand Island, Nebraska. Includes pipes, hydrants, and valves.",
+  "format": "declarative",
+  "id": "arcgis.d7492ae41cfa.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "IV1_Water: Water Hydrant",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d7492ae41cfa4287818e37e46f8d2ba0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d7492ae41cfa4287818e37e46f8d2ba0",
+    "layerName": "Water Hydrant",
+    "license": "see upstream item/service terms",
+    "modified": 1795599472000,
+    "numViews": 3924623,
+    "owner": "nickn@grandisland.com",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/H1fomogcAqX4720J/arcgis/rest/services/IV1_Water/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/I4NVzmfP3kyPvlVg/arcgis/rest/services/HourlyAQI_prod/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hourly AQI' from 'Current Air Quality Feature'. Current Air Quality Feature. Color-coded map of current air quality updated hourly with data from each monitoring station.",
+  "format": "declarative",
+  "id": "arcgis.d50c7062e902.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Current Air Quality Feature: Hourly AQI",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d50c7062e9024c68b22bd4f15710a7f6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d50c7062e9024c68b22bd4f15710a7f6",
+    "layerName": "Hourly AQI",
+    "license": "see upstream item/service terms",
+    "modified": 1699998791000,
+    "numViews": 5666013,
+    "owner": "jliaqmd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/I4NVzmfP3kyPvlVg/arcgis/rest/services/HourlyAQI_prod/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

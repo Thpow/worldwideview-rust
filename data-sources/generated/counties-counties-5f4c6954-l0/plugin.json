@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/YBp5dUuxCMd8W1EI/arcgis/rest/services/Counties/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Counties' from 'Counties'. This layer will no longer be updated New County Boundary layer as of July 2024 Six-county region with internal borders",
+  "format": "declarative",
+  "id": "arcgis.5f4c69541f6e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Counties: Counties",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5f4c69541f6e47fb9d0061208d2f4174",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5f4c69541f6e47fb9d0061208d2f4174",
+    "layerName": "Counties",
+    "license": "see upstream item/service terms",
+    "modified": 1720461996000,
+    "numViews": 2591349,
+    "owner": "SACOG_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/YBp5dUuxCMd8W1EI/arcgis/rest/services/Counties/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

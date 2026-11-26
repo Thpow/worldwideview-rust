@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/EeRNCexo1mXql7pt/arcgis/rest/services/Mass_Evacuation_Grids/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GRID_RPSG_GRIDSUB' from 'Mass Evacuation Grids'. This is a collection of all four grid systems for use in mass evacuations. The Grid layer is the Regional Public Safety Geodatabase's (RPSG) Public Safety Grid. It was created to be published the Public Safety Mapbook and accompanying web mapping applications which is provided to public safety and emergency management agencies for use in the field ",
+  "format": "declarative",
+  "id": "arcgis.c5ee82122fbc.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Mass Evacuation Grids: GRID_RPSG_GRIDSUB",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c5ee82122fbc41d8871437ba6f1184b2",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c5ee82122fbc41d8871437ba6f1184b2",
+    "layerName": "GRID_RPSG_GRIDSUB",
+    "license": "see upstream item/service terms",
+    "modified": 1676053296000,
+    "numViews": 3710054,
+    "owner": "NCDJPA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/EeRNCexo1mXql7pt/arcgis/rest/services/Mass_Evacuation_Grids/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

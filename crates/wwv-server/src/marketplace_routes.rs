@@ -5,7 +5,7 @@ use aes_gcm::{Aes256Gcm, KeyInit, Nonce};
 use axum::extract::{Query, State};
 use axum::http::HeaderValue;
 use axum::http::{HeaderMap, StatusCode};
-use axum::response::{IntoResponse, Json, Redirect, Response};
+use axum::response::{IntoResponse, Json, Response};
 use axum::routing::{get, post};
 use axum::Router;
 use base64::engine::general_purpose::{STANDARD as BASE64, URL_SAFE_NO_PAD as BASE64URL};
@@ -119,6 +119,17 @@ fn pkce_cookie(name: &str, value: &str, https: bool, max_age: i64) -> HeaderValu
     .expect("valid cookie")
 }
 
+fn found_redirect(location: &str) -> Response {
+    (
+        StatusCode::FOUND,
+        [(
+            axum::http::header::LOCATION,
+            HeaderValue::from_str(location).unwrap_or_else(|_| HeaderValue::from_static("/")),
+        )],
+    )
+        .into_response()
+}
+
 fn redirect_home_with(params: &[(&str, &str)], headers: &HeaderMap) -> Response {
     let query = params
         .iter()
@@ -131,7 +142,7 @@ fn redirect_home_with(params: &[(&str, &str)], headers: &HeaderMap) -> Response 
         })
         .collect::<Vec<_>>()
         .join("&");
-    let mut response = Redirect::to(&format!("/?{query}")).into_response();
+    let mut response = found_redirect(&format!("/?{query}"));
     let https = request_is_https(headers);
     let (state_name, verifier_name) = pkce_cookie_names(headers);
     for name in [state_name, verifier_name] {
@@ -290,7 +301,7 @@ async fn marketplace_connect(
             &format!("{origin}/api/marketplace/callback"),
         )
         .append_pair("scope", "plugins:read");
-    let mut response = Redirect::to(url.as_str()).into_response();
+    let mut response = found_redirect(url.as_str());
     let https = request_is_https(&headers);
     let (state_name, verifier_name) = pkce_cookie_names(&headers);
     response.headers_mut().append(
@@ -481,25 +492,25 @@ fn safe_redirect_host(url: &str) -> bool {
     allowed.iter().any(|candidate| host == *candidate) || host.ends_with(".worldwideview.dev")
 }
 
-fn redirect_back_with_error(redirect_to: &str, key: &str, value: &str) -> Redirect {
+fn redirect_back_with_error(redirect_to: &str, key: &str, value: &str) -> Response {
     if let Ok(mut url) = Url::parse(redirect_to) {
         url.query_pairs_mut().append_pair(key, value);
-        Redirect::to(url.as_str())
+        found_redirect(url.as_str())
     } else {
-        Redirect::to("/")
+        found_redirect("/")
     }
 }
 
-fn redirect_to_login(path_and_query: &str) -> Redirect {
+fn redirect_to_login(path_and_query: &str) -> Response {
     let encoded = urlencoding::encode(path_and_query);
-    Redirect::to(&format!("/login?next={encoded}"))
+    found_redirect(&format!("/login?next={encoded}"))
 }
 
 async fn authenticated_or_redirect(
     state: &AppState,
     headers: &HeaderMap,
     path_and_query: &str,
-) -> Result<String, Redirect> {
+) -> Result<String, Response> {
     authenticate_session(state, headers)
         .await
         .ok_or_else(|| redirect_to_login(path_and_query))
@@ -509,7 +520,7 @@ async fn grant_token(
     State(state): State<AppState>,
     headers: HeaderMap,
     Query(query): Query<HashMap<String, String>>,
-) -> Result<Redirect, (StatusCode, Json<Value>)> {
+) -> Result<Response, (StatusCode, Json<Value>)> {
     if state.demo_mode {
         return Err(error(
             StatusCode::FORBIDDEN,
@@ -543,14 +554,14 @@ async fn grant_token(
     }
     let token = issue_marketplace_token(&user_id)
         .map_err(|message| error(StatusCode::INTERNAL_SERVER_ERROR, &message))?;
-    Ok(Redirect::to(&format!("{redirect_to}#token={token}")))
+    Ok(found_redirect(&format!("{redirect_to}#token={token}")))
 }
 
 async fn install_redirect(
     State(state): State<AppState>,
     headers: HeaderMap,
     Query(query): Query<HashMap<String, String>>,
-) -> Result<Redirect, (StatusCode, Json<Value>)> {
+) -> Result<Response, (StatusCode, Json<Value>)> {
     if state.demo_mode {
         return Err(error(
             StatusCode::FORBIDDEN,
@@ -638,7 +649,7 @@ async fn install_redirect(
     let mut success = Url::parse(&redirect_to)
         .map_err(|_| error(StatusCode::BAD_REQUEST, "Invalid redirectTo domain"))?;
     success.query_pairs_mut().append_pair("pending", &plugin_id);
-    Ok(Redirect::to(&format!("{success}#token={token}")))
+    Ok(found_redirect(&format!("{success}#token={token}")))
 }
 
 async fn install(

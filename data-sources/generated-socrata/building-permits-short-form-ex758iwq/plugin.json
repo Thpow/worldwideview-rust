@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cambridgema.gov/resource/ex75-8iwq.json?$limit=5000"
+  },
+  "description": "This data set contains short-form building permits related to the construction or the alteration of existing buildings in Cambridge.  The short form of building permits is to be used only for the following construction activity: - Window/door/skylight replacement - Insulation and weather sealing - Bathroom and Kitchen remodels (non-structural) - Miscellaneous interior remodel work (non-structural)  For any other addition, alteration, or construction to existing buildings in Cambridge, a regular-form alteration/addition building permit is required. For those permits see this data set: https://data.cambridgema.gov/Inspectional-Services/Building-Permits-Addition-Alteration/qu2z-8suj/about_data",
+  "format": "declarative",
+  "id": "socrata.ex758iwq.9c091362",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Building Permits: Short Form",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "building permits",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cambridgema.gov/d/ex75-8iwq",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ex75-8iwq",
+    "sourceDomain": "data.cambridgema.gov",
+    "updateStrategy": "poll"
+  }
+}

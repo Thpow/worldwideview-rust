@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/comptages-routiers-permanents/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9es de trafic routier issues des capteurs permanents sur 13 mois glissants en J-1 Sur le r\u00e9seau parisien, la mesure du trafic s\u2019effectue majoritairement par le biais de boucles \u00e9lectromagn\u00e9tiques implant\u00e9s dans la chauss\u00e9e. Les donn\u00e9es historiques sont disponibles dans le jeu de donn\u00e9es Comptage routier - Historique - Donn\u00e9es trafic issues des capteurs permanents La donn\u00e9e est produite par la Direction de la Voirie et des d\u00e9placements - Service des D\u00e9placements - Poste Central d'Exploitation Lut\u00e8ce. La donn\u00e9e et les visualisations associ\u00e9es (Tableau, Carte et Dataviz) sont brutes sans aucune interpr\u00e9tation ou analyse. Elles donnent \u00e0 voir la donn\u00e9e telle qu'elle est publi\u00e9e quotidiennement. Elles donnent un aper\u00e7u du taux d'occupation et du d\u00e9bit sur plus de 3000 tron\u00e7ons de voies. A ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "etat_trafic": "etat_trafic",
+      "iu_ac": "iu_ac",
+      "iu_nd_amont": "iu_nd_amont",
+      "k": "k",
+      "libelle": "libelle",
+      "libelle_nd_amont": "libelle_nd_amont",
+      "q": "q",
+      "t_1h": "t_1h"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.comptagesroutierspermanents.227a5c14",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Comptage routier - Donn\u00e9es trafic issues des capteurs permanents",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "comptages-routiers-permanents",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/comptages-routiers-permanents/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

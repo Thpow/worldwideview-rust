@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/mobilityref-france-irve-220/exports/json?limit=5000"
+  },
+  "description": " Depuis le d\u00e9cret n\u00b0 2017-26 du 12 janvier 2017 , les donn\u00e9es relatives \u00e0 la localisation g\u00e9ographique et aux caract\u00e9ristiques techniques des stations et des points de recharge de v\u00e9hicules \u00e9lectriques ouverts au public doivent \u00eatre publi\u00e9es sur data.gouv.fr . Le format des donn\u00e9es est d\u00e9fini par l\u2019arr\u00eat\u00e9 du 12 janvier 2017 . Etalab r\u00e9alise une consolidation r\u00e9guli\u00e8re des fichiers d\u00e9pos\u00e9s sur data.gouv.fr avec le tag irve . Consolidation \u00e0 partir de 2018 Depuis septembre 2018, les donn\u00e9es sont consolid\u00e9es de mani\u00e8re automatique par Etalab. Le code source est disponible ici . Les jeux de donn\u00e9es doivent comporter le tag irve . Les fichiers sources doivent \u00eatre au format csv et respecter le format d\u00e9fini par l\u2019arr\u00eat\u00e9 du 12 janvier 2017 pour apparaitre dans la version consolid\u00e9e, notamment su",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "com_arm_name",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "contact_amenageur": "contact_amenageur",
+      "contact_operateur": "contact_operateur",
+      "id_station_itinerance": "id_station_itinerance",
+      "nom_amenageur": "nom_amenageur",
+      "nom_enseigne": "nom_enseigne",
+      "nom_operateur": "nom_operateur",
+      "siren_amenageur": "siren_amenageur",
+      "telephone_operateur": "telephone_operateur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.mobilityreffranceirve220.6f5b3c5f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Fichier consolid\u00e9 des Bornes de Recharge pour V\u00e9hicules \u00c9lectriques (IRVE) \u2013 sch\u00e9ma 2.2.0",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "mobilityref-france-irve-220",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/mobilityref-france-irve-220/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

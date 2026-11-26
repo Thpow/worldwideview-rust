@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_North_American_Roads/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'North American Roads' from 'North American Roads'. The North American Roads geospatial dataset provides a digital single-line representation of major roads and highways for Canada, the United States, and Mexico. The North American Roads highway network has a number of intended uses including building national and regional-level maps where major highways and arterials are an important feature, natio",
+  "format": "declarative",
+  "id": "arcgis.0b6c2fd2e3ac.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "North American Roads: North American Roads",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0b6c2fd2e3ac40a7929cdff1d4cf604a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0b6c2fd2e3ac40a7929cdff1d4cf604a",
+    "layerName": "North American Roads",
+    "license": "see upstream item/service terms",
+    "modified": 1784137109000,
+    "numViews": 1197438,
+    "owner": "USDOT_BTS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_North_American_Roads/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

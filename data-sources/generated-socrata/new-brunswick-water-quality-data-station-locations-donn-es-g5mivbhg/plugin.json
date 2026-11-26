@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://gnb.socrata.com/resource/g5mi-vbhg.json?$limit=5000"
+  },
+  "description": "Locations of sampling stations for stationary moorings deployed as part of the New Brunswick Coastal Monitoring Program. The moorings record high-resolution temperature, dissolved oxygen, salinity, and pH data at various depths, typically for several months.    For more information on CMAR and the Coastal Monitoring Program go to: https://cmar.ca/coastal-monitoring-program/  Usage Considerations This dataset is complementary to the New Brunswick Coastal Monitoring Program region datasets available on the Open Data Portal. It indicates the approximate location of stations with data available for download from the portal. Station coordinates are approximate because exact deployment coordinates change each time an installation is serviced. For exact deployment locations, see the corresponding",
+  "format": "declarative",
+  "id": "socrata.g5mivbhg.8f358a28",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "New Brunswick Water Quality Data: Station Locations / Donn\u00e9es sur la qualit\u00e9 de l'eau du Nouveau-Brunswick\u00a0: Emplacement",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "water quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://gnb.socrata.com/d/g5mi-vbhg",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "g5mi-vbhg",
+    "sourceDomain": "gnb.socrata.com",
+    "updateStrategy": "poll"
+  }
+}

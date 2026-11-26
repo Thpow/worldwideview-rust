@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_River_Name_Lines_Pilot/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LINZ NZ River Name Lines - Pilot' from 'LINZ NZ River Name Lines - Pilot'. NZ River Name Lines \u2013 Pilot (Current) provides river name line features for mainland New Zealand, linking river names with their geographic location. This dataset is part of a pilot initiative to assess the benefits of combining river naming and spatial location and making this information openly available through the LINZ Data Service. Maintained ",
+  "format": "declarative",
+  "id": "arcgis.867c96e4c20c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "LINZ NZ River Name Lines - Pilot: LINZ NZ River Name Lines - Pilot",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "867c96e4c20c4d04a7a4da556cfca636",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=867c96e4c20c4d04a7a4da556cfca636",
+    "layerName": "LINZ NZ River Name Lines - Pilot",
+    "license": "see upstream item/service terms",
+    "modified": 1777594060000,
+    "numViews": 991664,
+    "owner": "administrator_LINZ",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_River_Name_Lines_Pilot/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

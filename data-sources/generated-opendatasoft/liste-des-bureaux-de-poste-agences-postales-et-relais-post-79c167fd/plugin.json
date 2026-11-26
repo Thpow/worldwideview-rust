@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/laposte_poincont/exports/json?limit=5000"
+  },
+  "description": " Liste des points de contact du r\u00e9seau postal fran\u00e7ais (bureaux de poste, agences postales et relais poste), incluant l'adresse, les coordonn\u00e9es de g\u00e9olocalisation, le bureau de rattachement (lorsque l'entit\u00e9 est un relais ou une agence), les principaux services associ\u00e9s (distributeur de billets, affranchissement libre-service, ...) et les \u00e9quipements d'accessibilit\u00e9. D\u00e9finition et illustration des \u00e9quipements d\u2019accessibilit\u00e9 en pi\u00e8ce jointe. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "accessibilite_entree_autonome_en_fauteuil_roulant_possible",
+    "latitude": "latlong.lat",
+    "longitude": "latlong.lon",
+    "properties": {
+      "adresse": "adresse",
+      "caracteristique_du_site": "caracteristique_du_site",
+      "code_postal": "code_postal",
+      "complement_d_adresse": "complement_d_adresse",
+      "identifiant_a": "identifiant_a",
+      "libelle_du_site": "libelle_du_site",
+      "lieu_dit": "lieu_dit",
+      "site_acores_de_rattachement": "site_acores_de_rattachement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lapostepoincont.79c167fd",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Liste des bureaux de poste, agences postales et relais poste",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "laposte_poincont",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "latlong",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/laposte_poincont/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

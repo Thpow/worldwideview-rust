@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/nzS0F0zdNLvs7nc8/arcgis/rest/services/UN_WorldCities_1950to2035/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'UN_WorldCities_1950to2035' from 'Urban Agglomeration Populations: 1950-2035'. This layer, derived from data prepared the United Nation Population Division in support of the World Urbanization Prospects: 2018 Revision report, traces population change in large urban agglomerations (300,000+ inhabitants) from 1950 to 2035.",
+  "format": "declarative",
+  "id": "arcgis.4f1518f13f8d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Urban Agglomeration Populations: 1950-2035: UN_WorldCities_1950to2035",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4f1518f13f8d461fae54106692b54ea4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4f1518f13f8d461fae54106692b54ea4",
+    "layerName": "UN_WorldCities_1950to2035",
+    "license": "see upstream item/service terms",
+    "modified": 1530631929000,
+    "numViews": 1157811,
+    "owner": "StoryMaps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/nzS0F0zdNLvs7nc8/arcgis/rest/services/UN_WorldCities_1950to2035/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

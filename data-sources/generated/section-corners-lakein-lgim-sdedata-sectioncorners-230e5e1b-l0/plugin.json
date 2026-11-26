@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/8CXRnvSfSpwdf0R6/arcgis/rest/services/Section_Corners/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LakeIN_LGIM.SDEDATA.SectionCorners' from 'Section Corners'. Point layer showing the locations of section corners in Lake County.",
+  "format": "declarative",
+  "id": "arcgis.230e5e1b9ba2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Section Corners: LakeIN_LGIM.SDEDATA.SectionCorners",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "230e5e1b9ba24c07998e7479588545a0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=230e5e1b9ba24c07998e7479588545a0",
+    "layerName": "LakeIN_LGIM.SDEDATA.SectionCorners",
+    "license": "see upstream item/service terms",
+    "modified": 1794591856000,
+    "numViews": 950505,
+    "owner": "lakecountyod",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/8CXRnvSfSpwdf0R6/arcgis/rest/services/Section_Corners/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

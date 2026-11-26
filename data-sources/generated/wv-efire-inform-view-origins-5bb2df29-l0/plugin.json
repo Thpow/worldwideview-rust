@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/iQxzOWEp1MXm2FTa/arcgis/rest/services/WV_EFire_InFORM_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Origins' from 'WV_EFire_InFORM_view'. EFire 2.0 production using InFORM/NIFC data fields and choicelists for reporting wildfire, false alarm and RX burns, and fire perimeters. NOTE: Some perimeters may only be the private land portion as the WVDOF is required to only report the private land portion of a fire perimeter and the public land steward is require to map and report the public ",
+  "format": "declarative",
+  "id": "arcgis.5bb2df29ea6d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "WV_EFire_InFORM_view: Origins",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5bb2df29ea6d4d678da83bf8761c6dff",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5bb2df29ea6d4d678da83bf8761c6dff",
+    "layerName": "Origins",
+    "license": "see upstream item/service terms",
+    "modified": 1765555840000,
+    "numViews": 1069771,
+    "owner": "a052881@wv.gov_WVDOF",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/iQxzOWEp1MXm2FTa/arcgis/rest/services/WV_EFire_InFORM_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

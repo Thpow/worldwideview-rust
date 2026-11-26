@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://bronx.lehman.cuny.edu/resource/pim8-vhvs.json?$limit=5000"
+  },
+  "description": "Details of Motor Vehicle Collisions in the Bronx provided by the Police Department (NYPD).",
+  "format": "declarative",
+  "id": "socrata.pim8vhvs.2a150f30",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Bronx NYPD Motor Vehicle Collisions",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic collision",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://bronx.lehman.cuny.edu/d/pim8-vhvs",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "pim8-vhvs",
+    "sourceDomain": "bronx.lehman.cuny.edu",
+    "updateStrategy": "poll"
+  }
+}

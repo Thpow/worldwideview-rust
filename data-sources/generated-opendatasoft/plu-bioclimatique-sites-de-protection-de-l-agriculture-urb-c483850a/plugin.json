@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/plub_agri/exports/json?limit=5000"
+  },
+  "description": " Plan Local d'Urbanisme Bioclimatique de Paris - Sites de protection de l\u2019agriculture urbaine Version du PLU vot\u00e9e par le Conseil de Paris le 20 novembre 2024. Documentation compl\u00e8te : cf. \"Site de protection de l agriculture urbaine.pdf\" en pi\u00e8ce jointe. Donn\u00e9es disponibles pour information et sans valeur r\u00e9glementaire. Pour acc\u00e9der au PLU officiel, consulter le Portail des R\u00e8gles d'Urbanisme de Paris. Pour acc\u00e9der aux autres donn\u00e9es du PLU disponibles sur l'Opendata, consulter cette page . Les documents et donn\u00e9es du PLU sont \u00e9galement t\u00e9l\u00e9chargeables sur le G\u00e9oportail National de l'Urbanisme . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "a07_adr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "a07_adr": "a07_adr",
+      "a07_loc": "a07_loc",
+      "a07_surf": "a07_surf",
+      "n_sq_agri": "n_sq_agri",
+      "n_sq_ca": "n_sq_ca",
+      "numero": "numero",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.plubagri.c483850a",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "PLU bioclimatique - Sites de protection de l'agriculture urbaine",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plub_agri",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/plub_agri/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

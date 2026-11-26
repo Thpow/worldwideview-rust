@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/PCHfdHz4GlDNAhBb/arcgis/rest/services/CalEnviroScreen_4_Indicator_Tract_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CES4Indicators_Tracts' from 'CalEnviroScreen 4 Indicator_Tract Data'. Census tract layer to be used for CES 4.0 Final Indicator Maps. ",
+  "format": "declarative",
+  "id": "arcgis.09bb5a0e16dd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "CalEnviroScreen 4 Indicator_Tract Data: CES4Indicators_Tracts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "09bb5a0e16dd4a5580c0807f04fcf2be",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=09bb5a0e16dd4a5580c0807f04fcf2be",
+    "layerName": "CES4Indicators_Tracts",
+    "license": "see upstream item/service terms",
+    "modified": 1633975620000,
+    "numViews": 939102,
+    "owner": "oehha_arcgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/PCHfdHz4GlDNAhBb/arcgis/rest/services/CalEnviroScreen_4_Indicator_Tract_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

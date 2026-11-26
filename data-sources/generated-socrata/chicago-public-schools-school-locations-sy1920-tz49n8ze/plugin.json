@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofchicago.org/resource/tz49-n8ze.json?$limit=5000"
+  },
+  "description": "Locations of educational units in the Chicago Public School District for school year 2019-2020.  This dataset is in a forma\u200b\u200bt for spatial datasets that is inherently tabular but allows for a map as a derived view. Please click the indicated link below for such a map.  To export the data in either tabular or geographic format, please use the Export button on this dataset.",
+  "format": "declarative",
+  "id": "socrata.tz49n8ze.ec0de4b1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Chicago Public Schools - School Locations SY1920",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "school",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofchicago.org/d/tz49-n8ze",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "tz49-n8ze",
+    "sourceDomain": "data.cityofchicago.org",
+    "updateStrategy": "poll"
+  }
+}

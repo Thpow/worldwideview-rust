@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/plub_gpu_pp/exports/json?limit=5000"
+  },
+  "description": " PLU bioclimatique - Donn\u00e9es diffus\u00e9es sur le Geoportail de l'Urbanisme de l'Etat - Prescriptions ponctuelles Version du PLU vot\u00e9e par le Conseil de Paris le 20 novembre 2024. Donn\u00e9es \u00e9galement t\u00e9l\u00e9chargeables sur le le G\u00e9oportail National de l'Urbanisme . Documentation compl\u00e8te : cf. \" PLU_GPU_PRESCRIPTIONS_PONCTUELLES .PDF\" en pi\u00e8ce jointe. Donn\u00e9es disponibles pour information et sans valeur r\u00e9glementaire. Pour acc\u00e9der au PLU officiel, consulter le Portail des R\u00e8gles d'Urbanisme de Paris. Pour acc\u00e9der aux autres donn\u00e9es du PLU dans leur version disponible sur le G\u00e9oportail de l'Urbanisme, consulter cette page . Pour acc\u00e9der aux autres donn\u00e9es du PLU disponibles sur l'Opendata de la Ville de Paris, consulter cette page . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomfic",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "idurba": "idurba",
+      "libelle": "libelle",
+      "nomfic": "nomfic",
+      "objectid": "objectid",
+      "stypepsc": "stypepsc",
+      "txt": "txt",
+      "typepsc": "typepsc",
+      "urlfic": "urlfic"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.plubgpupp.cb30a4f6",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "PLU bioclimatique - Version du Geoportail de l'Urbanisme - Prescriptions ponctuelles",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plub_gpu_pp",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/plub_gpu_pp/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

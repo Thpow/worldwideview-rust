@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://citydata.mesaaz.gov/resource/79yx-6u9i.json?$limit=5000"
+  },
+  "description": "Weather observations collected at Phoenix Sky Harbor International Airport, Falcon Field Airport and Phoenix-Mesa Gateway Airport. <i>Data aggregated by Synoptic Data</i> at <b><a href=\"https://synopticdata.com/\">https://synopticdata.com/</a></b> and is for use by residents and partners of the City of Mesa only. The dataset provides a diverse range of meteorological measurements, including temperature, wind attributes, humidity levels, precipitation amounts, atmospheric pressure, and cloud cover details, offering valuable insights into weather conditions.",
+  "format": "declarative",
+  "id": "socrata.79yx6u9i.3292c213",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Weather Data: Mesa Airports & Sky Harbor",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "weather station",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://citydata.mesaaz.gov/d/79yx-6u9i",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "79yx-6u9i",
+    "sourceDomain": "citydata.mesaaz.gov",
+    "updateStrategy": "poll"
+  }
+}

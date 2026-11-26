@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/arbres-plantes-par-projet/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es g\u00e9ographique pr\u00e9sentant l\u2019ensemble des projets des plantations d\u2019arbres (alignement et peuplement forestier) Ce jeu de donn\u00e9es est issu des projets de plantation d\u2019arbres. Cette donn\u00e9e n\u2019est pas \u00e0 jour en temps r\u00e9el. En effet, le nombre important d'acteurs plantant des arbres \u00e0 Paris allonge le d\u00e9lai d\u2019int\u00e9gration de ces nouvelles plantations dans les syst\u00e8mes d\u2019informations. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_projet",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arrond": "arrond",
+      "budget_prev": "budget_prev",
+      "budget_type": "budget_type",
+      "date_deb_t": "date_deb_t",
+      "date_fin_t": "date_fin_t",
+      "moa_service": "moa_service",
+      "nom_projet": "nom_projet",
+      "secteur_adm": "secteur_adm"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.arbresplantesparprojet.fd695457",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Arbres plant\u00e9s",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "arbres-plantes-par-projet",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/arbres-plantes-par-projet/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

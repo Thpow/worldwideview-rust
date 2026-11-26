@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/etablissements-cse-france/exports/json?limit=5000"
+  },
+  "description": " Liste des entreprises et \u00e9tablissements fran\u00e7ais disposant d'un CSE \u00e9lu, avec le si\u00e8ge de leur comit\u00e9, la date du dernier scrutin, le nombre d'\u00e9lus et les syndicats repr\u00e9sent\u00e9s. Le Comit\u00e9 social et \u00e9conomique (CSE) est l'instance repr\u00e9sentative du personnel obligatoire dans les entreprises d'au moins 11 salari\u00e9s. Ce jeu de donn\u00e9es recense, pour chaque \u00e9tablissement identifi\u00e9 par son SIRET, la derni\u00e8re \u00e9lection professionnelle connue ayant abouti \u00e0 l'\u00e9lection d'au moins un membre du CSE. Deux types d'\u00e9tablissements figurent dans le jeu de donn\u00e9es : les \u00e9tablissements o\u00f9 s'est tenu le scrutin, et les \u00e9tablissements couverts par le CSE d'un autre \u00e9tablissement de la m\u00eame entreprise. Pour ces derniers, les colonnes \u00ab si\u00e8ge du CSE \u00bb indiquent l'\u00e9tablissement du scrutin, o\u00f9 le comit\u00e9 est g\u00e9n\u00e9ra",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_name",
+    "latitude": "coordonnees_ban.lat",
+    "longitude": "coordonnees_ban.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "complement_adresse": "complement_adresse",
+      "raison_sociale": "raison_sociale",
+      "siren": "siren",
+      "siret": "siret",
+      "type_etablissement": "type_etablissement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.etablissementscsefrance.0ff330e4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9tablissements dot\u00e9s d'un Comit\u00e9 social et \u00e9conomique (CSE) - France",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "etablissements-cse-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_ban",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/etablissements-cse-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/nombre-de-beneficiaires-pass-paris-seniors-ou-access/exports/json?limit=5000"
+  },
+  "description": " Nombre de b\u00e9n\u00e9ficiaires du Pass Paris Senior &amp; Access' par ann\u00e9es et par arrondissements de 2013 \u00e0 2017 Le Navigo Am\u00e9thyste permet d'obtenir la gratuit\u00e9 dans les transports en commun d\u2019Ile de France. Il est devenu gratuit \u00e0 partir du 1 er juin 2018 et a chang\u00e9 de nom pour devenir Pass Paris Seniors ou Access\u2019. Il s\u2019adresse aux Parisiens de plus de 65 ans (ou d\u2019au moins 60 ans en cas de retraite pour inaptitude au travail) et aux personnes en situation de handicap. Il est d\u00e9livr\u00e9 sous certaines conditions (ex : ressources, 3 ans sur Paris\u2026) Cette statistique repr\u00e9sente le nombre Pass Paris Seniors pour les personnes \u00e2g\u00e9es et le nombre Access' pour les personnes handicap\u00e9es. Le d\u00e9coupage g\u00e9ographique est l'arrondissement. Pour en savoir plus, rendez-vous dans le CASVP de votre arrondiss",
+  "fieldMapping": {
+    "id": "__index__",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arrondissement": "arrondissement",
+      "exercice": "exercice",
+      "personnes_agees": "personnes_agees",
+      "personnes_handicapees": "personnes_handicapees"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.nombredebeneficiairespassparissenior.d7e49501",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "B\u00e9n\u00e9ficiaires Pass Paris Seniors & Access' de 2013 \u00e0 2017",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "nombre-de-beneficiaires-pass-paris-seniors-ou-access",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/nombre-de-beneficiaires-pass-paris-seniors-ou-access/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/sanisettesparis/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es regroupant les toilettes publiques pr\u00e9sentes sur l'espace public, dans les parcs et jardins et sur les quais de Seine. Toilettes publiques g\u00e9r\u00e9es par : La Direction de la Voirie et des D\u00e9placements pour l'espace public, La Direction des Espaces Verts et de l'Environnement pour les parcs et jardins, La Direction de la Propret\u00e9 et de l'Eau pour les quais de Seine. Lavatory : Toilettes \u00e0 acc\u00e8s payant d\u00e9l\u00e9gu\u00e9es \u00e0 un prestataire de service Pour en savoir plus sur Paris.fr . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "acces_pmr": "acces_pmr",
+      "adresse": "adresse",
+      "arrondissement": "arrondissement",
+      "horaire": "horaire",
+      "relais_bebe": "relais_bebe",
+      "statut": "statut",
+      "type": "type",
+      "url_fiche_equipement": "url_fiche_equipement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.sanisettesparis.65f0957b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Toilettes publiques",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sanisettesparis",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/sanisettesparis/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

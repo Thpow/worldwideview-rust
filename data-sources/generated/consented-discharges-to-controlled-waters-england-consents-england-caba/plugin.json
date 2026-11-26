@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/Bb8lfThdhugyc4G3/arcgis/rest/services/Consented_Discharges_2019/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'consents_England_caba' from 'Consented Discharges to Controlled Waters (England)'. These data are a taken from the Environment Agency\u2019s Public Register and attributed with CaBA IDs. Information is held for all permit holders and covers all substances that are controlled. Available under a conditional licence - Check terms of use.",
+  "format": "declarative",
+  "id": "arcgis.1f28f6aa7c69.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Consented Discharges to Controlled Waters (England): consents_England_caba",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1f28f6aa7c694fa6babd91e54edb2bcb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1f28f6aa7c694fa6babd91e54edb2bcb",
+    "layerName": "consents_England_caba",
+    "license": "see upstream item/service terms",
+    "modified": 1794231566000,
+    "numViews": 1068116,
+    "owner": "RTharry",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/Bb8lfThdhugyc4G3/arcgis/rest/services/Consented_Discharges_2019/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

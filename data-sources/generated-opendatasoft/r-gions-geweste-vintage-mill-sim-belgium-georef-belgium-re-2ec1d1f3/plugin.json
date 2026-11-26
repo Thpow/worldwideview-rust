@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-belgium-region-millesime/exports/json?limit=5000"
+  },
+  "description": " This dataset is part of the Geographical repository maintained by Huwise. This dataset contains data for R\u00e9gions/Geweste in Belgium since 2019, produced by NGI-IGN . All names provided are names in the local language. Available levels R\u00e9gions/Geweste Provinces/Provincies Arrondissements Cantons/Kieskantone Communes/Gemeente Sections municipales/Deelgemeente Enhancements Add Belgian ISO 3166-3 code. Simplify geometries to provide better performance across the services. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_name_fr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "reg_area_code": "reg_area_code",
+      "reg_code": "reg_code",
+      "reg_name_fr": "reg_name_fr",
+      "reg_name_lower_fr": "reg_name_lower_fr",
+      "reg_name_nl": "reg_name_nl",
+      "reg_name_upper_fr": "reg_name_upper_fr",
+      "reg_type": "reg_type",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georefbelgiumregionmillesime.2ec1d1f3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9gions/Geweste - Vintage/Mill\u00e9sim\u00e9 - Belgium",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-belgium-region-millesime",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-belgium-region-millesime/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

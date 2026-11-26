@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/iKtcKBgui9r9RlAJ/arcgis/rest/services/Environment/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Vegetation' from 'Environment'. Ku-ring-gai Council Environment Web Layers",
+  "format": "declarative",
+  "id": "arcgis.d0bd6c549b3f.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Environment: Vegetation",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d0bd6c549b3f4418a5021b10a0c57285",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d0bd6c549b3f4418a5021b10a0c57285",
+    "layerName": "Vegetation",
+    "license": "see upstream item/service terms",
+    "modified": 1790425399000,
+    "numViews": 980186,
+    "owner": "gisscheduler",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/iKtcKBgui9r9RlAJ/arcgis/rest/services/Environment/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

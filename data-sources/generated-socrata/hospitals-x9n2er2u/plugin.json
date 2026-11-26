@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://fusioncenter.nhit.org/resource/x9n2-er2u.json?$limit=5000"
+  },
+  "description": "Point locations and limited attributes for hospitals of all types (acute care, rehabilitation, psychiatric, specialty), federally-qualified health centers, and satellite emergency departments, in New Jersey. Nursing homes and most standalone urgent care centers are not included. The point locations and most of the attributes are derived as periodic output from the NJ Department of Health (NJ DOH) Health Emergency Preparedness and Response (Hippocrates) system.    Known as: Hospital point locations in New Jersey as of 2018-09   (Strc_emgy_hospital_3424)",
+  "format": "declarative",
+  "id": "socrata.x9n2er2u.76804a47",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Hospitals",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "hospital",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://fusioncenter.nhit.org/d/x9n2-er2u",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "x9n2-er2u",
+    "sourceDomain": "fusioncenter.nhit.org",
+    "updateStrategy": "poll"
+  }
+}

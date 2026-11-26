@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-germany-verwaltungsgemeinschaft-millesime/exports/json?limit=5000"
+  },
+  "description": " This dataset provides official, curated German municipal association boundaries (Verwaltungsgemeinschaften), maintained as part of the Huwise Geographical Reference Repository (Georef). It aggregates multi-year historical layers since 2017. Key Use Cases Spatial Joins &amp; Intercommunal Mapping: Easily cross-reference your geographic points (latitude/longitude) or local data tables with these collaborative groupings of neighboring municipalities. Inter-Municipal Data Enrichment: Contains unique identifiers (such as vwg_code , krs_code , and lan_code ) to aggregate local corporate, public utility, or market development statistics at a robust, inter-municipal tier (similar to French EPCI). Temporal Tracking: Includes a full multi-year archive (vintages from 2017 to 2025) to confidently aud",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "lan_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "krs_code": "krs_code",
+      "krs_name": "krs_name",
+      "lan_code": "lan_code",
+      "lan_name": "lan_name",
+      "vwg_area_code": "vwg_area_code",
+      "vwg_code": "vwg_code",
+      "vwg_name": "vwg_name",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georefgermanyverwaltungsgemeinschaft.13bfd0f4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Municipal Associations (Verwaltungsgemeinschaften) - Vintage/Mill\u00e9sim\u00e9 - Germany",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-germany-verwaltungsgemeinschaft-millesime",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-germany-verwaltungsgemeinschaft-millesime/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

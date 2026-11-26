@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/panneaux_d_affichage_associatifs/exports/json?limit=5000"
+  },
+  "description": " Liste des panneaux d'affichage associatifs et d'opinion par arrondissement, comportant la g\u00e9olocalisation et le format du panneau ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "localisation",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "arrondissement": "arrondissement",
+      "grand_format": "grand_format",
+      "localisation": "localisation",
+      "petit_format": "petit_format",
+      "precisions": "precisions"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.panneauxdaffichageassociatifs.dd32885d",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Panneaux d'affichages associatifs et d'opinion",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "panneaux_d_affichage_associatifs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://opendata.paris.fr/explore/dataset/panneaux_d_affichage_associatifs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

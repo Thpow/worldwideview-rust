@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/liste-des-stations-de-services-de-vehicules/exports/json?limit=5000"
+  },
+  "description": " Stations Mobilib' Ce jeu de donn\u00e9es reprend la localisation des stations Mobilib', le dispositif d'autopartage en boucle de la Ville de Paris. Date de mise \u00e0 jour : Juillet 2025 Fr\u00e9quence de mise \u00e0 jour : Annuelle Lien pour plus d'information : Plus d'informations ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_post": "code_post",
+      "complement_adr": "complement_adr",
+      "fonctionnelle": "fonctionnelle",
+      "identifiant": "identifiant",
+      "motorisation": "motorisation",
+      "operateur": "operateur",
+      "url_operateur": "url_operateur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedesstationsdeservicesdevehicule.4f6ba5e0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stations Mobilib'",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-stations-de-services-de-vehicules",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/liste-des-stations-de-services-de-vehicules/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

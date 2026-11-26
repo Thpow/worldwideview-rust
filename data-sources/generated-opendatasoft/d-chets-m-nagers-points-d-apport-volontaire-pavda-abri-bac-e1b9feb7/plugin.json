@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/dechets-menagers-pavda/exports/json?limit=5000"
+  },
+  "description": " Localisation des abri-bacs en apport volontaire destin\u00e9s aux d\u00e9chets alimentaires. Les abri-bacs en apport volontaire destin\u00e9s aux d\u00e9chets alimentaires compl\u00e8tent l'offre de tri des d\u00e9chets alimentaires fournie \u00e9galement par les stations Trilib' (voir jeu de donn\u00e9es associ\u00e9s). Depuis l'instauration de l'obligation du tri \u00e0 la source des d\u00e9chets alimentaires depuis le 1e Janvier 2024, ces mobiliers permettent aux parisiens de trier leurs d\u00e9chets alimentaires. Que met-on dans les abri-bacs en apport volontaire destin\u00e9s aux d\u00e9chets alimentaires ? TOUS les d\u00e9chets alimentaires : restes et pr\u00e9parations de repas, serviettes en papier et essuie-tout, ainsi que les produits alimentaires p\u00e9rim\u00e9s sans leurs emballages. bon \u00e0 savoir : ces d\u00e9chets peuvent \u00eatre stock\u00e9s et jet\u00e9s dans des sacs compostab",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "pavda_idt",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adr": "adr",
+      "arrdt": "arrdt",
+      "cquartier": "cquartier",
+      "pavda_etat": "pavda_etat",
+      "pavda_idt": "pavda_idt",
+      "point_x": "point_x",
+      "point_y": "point_y"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dechetsmenagerspavda.e1b9feb7",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9chets m\u00e9nagers - Points d'apport volontaire (PAVDA) - Abri-bac D\u00e9chets Alimentaires",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dechets-menagers-pavda",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/dechets-menagers-pavda/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

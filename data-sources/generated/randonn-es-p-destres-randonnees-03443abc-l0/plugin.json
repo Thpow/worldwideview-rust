@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/enkMZ7Ek7MAnLs9b/arcgis/rest/services/randonnees/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'randonnees' from 'Randonn\u00e9es p\u00e9destres'. Les randonn\u00e9es p\u00e9destres sur le territoire de Tours M\u00e9tropole Val de Loire",
+  "format": "declarative",
+  "id": "arcgis.03443abce12d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polyline"
+  ],
+  "name": "Randonn\u00e9es p\u00e9destres: randonnees",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "03443abce12d45dd8041574c508f136e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=03443abce12d45dd8041574c508f136e",
+    "layerName": "randonnees",
+    "license": "see upstream item/service terms",
+    "modified": 1760976047000,
+    "numViews": 1047894,
+    "owner": "admtoursmetropole",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/enkMZ7Ek7MAnLs9b/arcgis/rest/services/randonnees/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

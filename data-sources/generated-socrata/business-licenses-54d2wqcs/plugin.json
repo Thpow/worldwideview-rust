@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://columbiasc.data.socrata.com/resource/54d2-wqcs.json?$limit=5000"
+  },
+  "description": "Socrata open dataset 54d2-wqcs.",
+  "format": "declarative",
+  "id": "socrata.54d2wqcs.88fa2ee1",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Business Licenses",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "business license",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://columbiasc.data.socrata.com/d/54d2-wqcs",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "54d2-wqcs",
+    "sourceDomain": "columbiasc.data.socrata.com",
+    "updateStrategy": "poll"
+  }
+}

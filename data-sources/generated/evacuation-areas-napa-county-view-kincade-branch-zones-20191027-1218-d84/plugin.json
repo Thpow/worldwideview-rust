@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/Kincade_Branch_Zones_20191027_1218_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Kincade_Branch_Zones_20191027_1218' from 'Evacuation_Areas_Napa_County_View'. Evacuation zones for Napa County received 20191028 2227; view layer for inclusion in public incident map",
+  "format": "declarative",
+  "id": "arcgis.d847caa704a4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Evacuation_Areas_Napa_County_View: Kincade_Branch_Zones_20191027_1218",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d847caa704a443aea96d141ad42fa2f9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d847caa704a443aea96d141ad42fa2f9",
+    "layerName": "Kincade_Branch_Zones_20191027_1218",
+    "license": "see upstream item/service terms",
+    "modified": 1658337926000,
+    "numViews": 1033973,
+    "owner": "eocgisfc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/Kincade_Branch_Zones_20191027_1218_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/0dC3T96jvK0z64NH/arcgis/rest/services/DEC_Wetlands/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wetland_check' from 'DEC Freshwater Wetlands'. To provide a faithful representation of official New York State regulatory freshwater wetlands maps for GIS resource analysis at scales equal to the 1 to 24,000 scale of original mapping or smaller scales (e.g., 1 to 100,000 scale).",
+  "format": "declarative",
+  "id": "arcgis.6968c1faed36.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "DEC Freshwater Wetlands: Wetland_check",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6968c1faed364bf28b296ecec8975c03",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6968c1faed364bf28b296ecec8975c03",
+    "layerName": "Wetland_check",
+    "license": "see upstream item/service terms",
+    "modified": 1714402209000,
+    "numViews": 1127657,
+    "owner": "corey.metz",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/0dC3T96jvK0z64NH/arcgis/rest/services/DEC_Wetlands/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.pa.gov/resource/vna2-gb3x.json?$limit=5000"
+  },
+  "description": "PA Department of Environmental Protection (DEP) Water Quality Network Station Location and Samples Data submitted to the Environmental Protection Agency (EPA) through the National Environmental Information Exchange Network for the national STORET data warehouse.  Includes Monitoring Station location data and sample results from 2008 through June, 2017.",
+  "format": "declarative",
+  "id": "socrata.vna2gb3x.f3d5e30a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Federated Water Quality Monitoring Station Data January 1998 - Current Annual County Environmental Protection",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "water quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.pa.gov/d/vna2-gb3x",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "vna2-gb3x",
+    "sourceDomain": "data.pa.gov",
+    "updateStrategy": "poll"
+  }
+}

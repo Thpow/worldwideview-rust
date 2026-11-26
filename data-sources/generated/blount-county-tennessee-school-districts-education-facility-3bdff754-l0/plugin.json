@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/NIOS5f3vobGvnGtD/arcgis/rest/services/SchoolDistricts_AGOL/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Education Facility' from 'Blount County Tennessee School Districts'. A county wide representation of the school attendance boundaries for the 3 school districts within Blount County.",
+  "format": "declarative",
+  "id": "arcgis.3bdff754a309.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Blount County Tennessee School Districts: Education Facility",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3bdff754a30944ce965f22976e261441",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3bdff754a30944ce965f22976e261441",
+    "layerName": "Education Facility",
+    "license": "see upstream item/service terms",
+    "modified": 1790772741000,
+    "numViews": 905674,
+    "owner": "blountGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/NIOS5f3vobGvnGtD/arcgis/rest/services/SchoolDistricts_AGOL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

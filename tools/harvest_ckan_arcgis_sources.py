@@ -252,7 +252,7 @@ This package is repo-ready: copy it into a private repository and mount or vendo
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--target", type=int, default=250)
-    parser.add_argument("--pages-per-portal", type=int, default=2)
+    parser.add_argument("--pages-per-portal", type=int, default=3)
     parser.add_argument("--workers", type=int, default=16)
     args = parser.parse_args()
     candidates = []

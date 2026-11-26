@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/stationnement-sur-voie-publique-zones-tarifaires/exports/json?limit=5000"
+  },
+  "description": " Zones tarifaires du stationnement payant \u00c0 Paris, les usagers peuvent stationner leur v\u00e9hicule en surface en s\u2019acquittant d\u2019une redevance de stationnement. Il existe diff\u00e9rents tarifs : r\u00e9sident, visiteur, poids-lourds\u2026 Ce jeu de donn\u00e9es pr\u00e9sente les principaux tarifs des visiteurs, selon les secteurs de Paris : V\u00e9hicules l\u00e9gers (VL) de moins de 3,5 tonnes Deux-roues motoris\u00e9s (2RM) \u00ab SUV \u00bb, objet d\u2019une tarification sp\u00e9cifique \u00e0 partir du 01/10/2024 (pour toute information sur les v\u00e9hicules concern\u00e9s : Tarifs \u00ab SUV \u00bb, modalit\u00e9s de contr\u00f4le\u2026 Ce qui change - Ville de Paris) Pour tout savoir sur le stationnement \u00e0 Paris et les autres tarifs (poids lourds, professionnels, bois, r\u00e9sidents\u2026), rendez-vous sur Paris.fr : Payer son stationnement ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "zone",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "objectid": "objectid",
+      "vis_vl_h1_lv": "vis_vl_h1_lv",
+      "vis_vl_h2_lv": "vis_vl_h2_lv",
+      "vis_vl_h3_lv": "vis_vl_h3_lv",
+      "vis_vl_h4_lv": "vis_vl_h4_lv",
+      "vis_vl_h5_lv": "vis_vl_h5_lv",
+      "vis_vl_h6_lv": "vis_vl_h6_lv",
+      "zone": "zone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationnementsurvoiepubliquezonestar.8a2fe086",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stationnement sur voie publique - zones tarifaires",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stationnement-sur-voie-publique-zones-tarifaires",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/stationnement-sur-voie-publique-zones-tarifaires/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

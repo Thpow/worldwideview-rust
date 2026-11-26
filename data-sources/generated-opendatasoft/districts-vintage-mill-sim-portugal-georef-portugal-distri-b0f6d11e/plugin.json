@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-portugal-distrito-millesime/exports/json?limit=5000"
+  },
+  "description": " This dataset is part of the Geographical repository maintained by Huwise. This dataset contains data for districts in Portugal. Processors and tools are using this data. Enhancements Add Portugal ISO 3166-3 code. Simplify geometries to provide better performance across the services. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "dis_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "dis_area_code": "dis_area_code",
+      "dis_code": "dis_code",
+      "dis_name": "dis_name",
+      "dis_name_lower": "dis_name_lower",
+      "dis_name_upper": "dis_name_upper",
+      "dis_type": "dis_type",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georefportugaldistritomillesime.b0f6d11e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Districts - Vintage/Mill\u00e9sim\u00e9 - Portugal",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-portugal-distrito-millesime",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-portugal-distrito-millesime/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

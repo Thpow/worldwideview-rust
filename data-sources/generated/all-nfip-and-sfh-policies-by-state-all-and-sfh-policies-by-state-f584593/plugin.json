@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/PwSEIra0zgvwmApz/arcgis/rest/services/All_and_SFH_Policies_by_State/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'All_and_SFH_Policies_by_State' from 'All NFIP and SFH Policies by State'. Feature layer of Risk Rating 2.0 projected policy premium increases and decreases by state for all NFIP policies and single-family home (SFH) policies derived from FEMA's Risk Rating 2.0 Zip Code-Level Premium Change Analysis.",
+  "format": "declarative",
+  "id": "arcgis.f58459385783.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "All NFIP and SFH Policies by State: All_and_SFH_Policies_by_State",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f584593857834a258d018c287a35769d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f584593857834a258d018c287a35769d",
+    "layerName": "All_and_SFH_Policies_by_State",
+    "license": "see upstream item/service terms",
+    "modified": 1633030503000,
+    "numViews": 980655,
+    "owner": "gisjason_FloodScience",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/PwSEIra0zgvwmApz/arcgis/rest/services/All_and_SFH_Policies_by_State/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

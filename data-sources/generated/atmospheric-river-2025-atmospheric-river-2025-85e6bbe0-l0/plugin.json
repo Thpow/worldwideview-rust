@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/U7kxTIxKEKeXs30y/arcgis/rest/services/Atmospheric_River_2025/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Atmospheric River 2025' from 'Atmospheric River 2025'. Layer showing images taken in the field of flooding along the Similkameen river",
+  "format": "declarative",
+  "id": "arcgis.85e6bbe062ed.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Atmospheric River 2025: Atmospheric River 2025",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "85e6bbe062ed44c498c54c0aded59537",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=85e6bbe062ed44c498c54c0aded59537",
+    "layerName": "Atmospheric River 2025",
+    "license": "see upstream item/service terms",
+    "modified": 1765813935000,
+    "numViews": 976693,
+    "owner": "RDOS_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/U7kxTIxKEKeXs30y/arcgis/rest/services/Atmospheric_River_2025/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

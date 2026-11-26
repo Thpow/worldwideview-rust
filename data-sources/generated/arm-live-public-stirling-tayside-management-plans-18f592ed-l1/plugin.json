@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/VtA8FmgpdQAUxVEF/arcgis/rest/services/ARM_Live_Public/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Stirling_Tayside_Management Plans' from 'ARM Live Public'. This layer is used in the Agreed Route Map. For further details please visit http://timbertransportforum.org.uk/",
+  "format": "declarative",
+  "id": "arcgis.18f592ed3cd4.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "ARM Live Public: Stirling_Tayside_Management Plans",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "18f592ed3cd44edfa2d100ad16a68368",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=18f592ed3cd44edfa2d100ad16a68368",
+    "layerName": "Stirling_Tayside_Management Plans",
+    "license": "see upstream item/service terms",
+    "modified": 1667237567000,
+    "numViews": 1133562,
+    "owner": "Haulage2021",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/VtA8FmgpdQAUxVEF/arcgis/rest/services/ARM_Live_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

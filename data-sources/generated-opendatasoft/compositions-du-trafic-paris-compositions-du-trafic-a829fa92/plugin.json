@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/compositions-du-trafic/exports/json?limit=5000"
+  },
+  "description": " L'Observatoire parisien des mobilit\u00e9s r\u00e9alise depuis 1997 une composition du trafic sur une dizaine de voies dans Pairs Intra-Muros, 4 voies sur le boulevard p\u00e9riph\u00e9rique et 4 sur le boulevard des Mar\u00e9chaux. Ces enqu\u00eates sont r\u00e9alis\u00e9es sur 3 jours en novembre entre 7 heures et 21 heures. Les v\u00e9hicules relev\u00e9s sont : les v\u00e9hicules particuliers, les v\u00e9hicules utilitaires, les v\u00e9los, les deux roues motoris\u00e9s et les poids lourds. Lien vers les datavisualisations : Composition du trafic \u2014 Paris Data ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "site",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "annee": "annee",
+      "arrondissement": "arrondissement",
+      "heure": "heure",
+      "latitude": "latitude",
+      "longitude": "longitude",
+      "periode": "periode",
+      "site": "site",
+      "troncon": "troncon"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.compositionsdutrafic.a829fa92",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Compositions du trafic \u00e0 Paris",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "compositions-du-trafic",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://opendata.paris.fr/explore/dataset/compositions-du-trafic/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

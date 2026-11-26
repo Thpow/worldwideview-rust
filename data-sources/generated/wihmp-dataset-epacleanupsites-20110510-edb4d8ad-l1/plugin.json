@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/WIHMP_Dataset/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EPACleanupSites_20110510' from 'WIHMP_Dataset'. WIHMP Dataset",
+  "format": "declarative",
+  "id": "arcgis.edb4d8ad31e9.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "WIHMP_Dataset: EPACleanupSites_20110510",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "edb4d8ad31e94dac81f9cf558680c30a",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=edb4d8ad31e94dac81f9cf558680c30a",
+    "layerName": "EPACleanupSites_20110510",
+    "license": "see upstream item/service terms",
+    "modified": 1490643944000,
+    "numViews": 904217,
+    "owner": "grewalj",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/UXmFoWC7yDHcDN5Q/arcgis/rest/services/WIHMP_Dataset/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

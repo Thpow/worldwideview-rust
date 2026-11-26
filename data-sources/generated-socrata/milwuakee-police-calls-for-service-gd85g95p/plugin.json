@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://austin-metro.demo.socrata.com/resource/gd85-g95p.json?$limit=5000"
+  },
+  "description": "Socrata open dataset gd85-g95p.",
+  "format": "declarative",
+  "id": "socrata.gd85g95p.454615b5",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Milwuakee Police Calls For Service",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "police calls",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://austin-metro.demo.socrata.com/d/gd85-g95p",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "gd85-g95p",
+    "sourceDomain": "austin-metro.demo.socrata.com",
+    "updateStrategy": "poll"
+  }
+}

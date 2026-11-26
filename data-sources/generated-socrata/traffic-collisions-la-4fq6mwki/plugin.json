@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://usc.data.socrata.com/resource/4fq6-mwki.json?$limit=5000"
+  },
+  "description": "</p>  <p><a href=\"https://usc.data.socrata.com/stories/s/i9t6-zz3j\" target=\"_blank\"><b>Learn More</b></a></p>",
+  "format": "declarative",
+  "id": "socrata.4fq6mwki.5044dadc",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Traffic Collisions (LA)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic collision",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://usc.data.socrata.com/d/4fq6-mwki",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "4fq6-mwki",
+    "sourceDomain": "usc.data.socrata.com",
+    "updateStrategy": "poll"
+  }
+}

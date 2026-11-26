@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/Y2iMVAJyXDxLHN6e/arcgis/rest/services/ALL_SCHOOLS_2023/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'All_Schools_2022' from 'ALL_SCHOOLS_2023'. All schools for WSD",
+  "format": "declarative",
+  "id": "arcgis.31d856fc2398.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "ALL_SCHOOLS_2023: All_Schools_2022",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "31d856fc239845939a82e53432748d8f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=31d856fc239845939a82e53432748d8f",
+    "layerName": "All_Schools_2022",
+    "license": "see upstream item/service terms",
+    "modified": 1664215514000,
+    "numViews": 966261,
+    "owner": "trbills",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/Y2iMVAJyXDxLHN6e/arcgis/rest/services/ALL_SCHOOLS_2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/zone-daide-a-finalite-regionale-afr/exports/json?limit=5000"
+  },
+  "description": " La Commission europ\u00e9enne a adopt\u00e9 la carte fran\u00e7aise des zones d\u2019aides \u00e0 finalit\u00e9 r\u00e9gionale (AFR) pour la p\u00e9riode 2014-2020, mise en \u0153uvre par le d\u00e9cret n\u00b0 2014-758 du 2 juillet 2014 relatif aux zones d'aide \u00e0 finalit\u00e9 r\u00e9gionale (AFR) et aux zones d'aide \u00e0 l'investissement des petites et moyennes entreprises modifi\u00e9 par le d\u00e9cret n\u00b0 2015-1391 du 30 octobre 2015 et le d\u00e9cret n\u00b0 2017-648 du 26 avril 2017 . Elle remplace la carte des zones AFR 2007-2013 venue \u00e0 expiration le 30 juin 2014. Cette nouvelle carte d\u00e9limite les zones, conditions et limites dans lesquelles l\u2019Etat et les collectivit\u00e9s locales pourront allouer aux entreprises des aides \u00e0 l\u2019investissement et \u00e0 la cr\u00e9ation d\u2019emploi. Elle d\u00e9termine les taux plafonds d\u2019aide \u00e0 l\u2019investissement qui varient selon la fragilit\u00e9 des territoire",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_reg",
+    "latitude": "geopoint.lat",
+    "longitude": "geopoint.lon",
+    "properties": {
+      "afr_2007_2013": "afr_2007_2013",
+      "afr_2014_2020": "afr_2014_2020",
+      "libepci": "libepci",
+      "nom": "nom",
+      "nom_dept": "nom_dept",
+      "nom_reg": "nom_reg",
+      "statut_2007_2013": "statut_2007_2013",
+      "statut_2014_2020": "statut_2014_2020"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zonedaideafinaliteregionaleafr.70ecd1ee",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Zone d'Aide \u00e0 Finalit\u00e9 R\u00e9gionale (AFR)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zone-daide-a-finalite-regionale-afr",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geopoint",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/zone-daide-a-finalite-regionale-afr/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

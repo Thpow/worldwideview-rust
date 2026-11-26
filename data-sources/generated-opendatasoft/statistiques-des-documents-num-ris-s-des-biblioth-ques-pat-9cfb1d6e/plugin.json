@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/statistiques-des-documents-numerises-des-bibliotheques-patrimoniales/exports/json?limit=5000"
+  },
+  "description": " Les documents d'archives des biblioth\u00e8ques patrimoniales de la Ville de Paris ont \u00e9t\u00e9 num\u00e9ris\u00e9es et continuent \u00e0 l'\u00eatre. Des dessins, estampes, catalogues commerciaux, d'exposition, cartes postales mais aussi des 78 tours sont ainsi disponibles en consultation sur le portail des biblioth\u00e8ques sp\u00e9cialis\u00e9es. Le tableau statistique r\u00e9pertorie les + de 1 millions d'images par type de document. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "bibliotheque",
+    "latitude": "position_geographique.lat",
+    "longitude": "position_geographique.lon",
+    "properties": {
+      "78_t": "78_t",
+      "affiche": "affiche",
+      "article": "article",
+      "autre_image": "autre_image",
+      "autre_objet": "autre_objet",
+      "bibliotheque": "bibliotheque",
+      "nbre_d_images_en_ligne": "nbre_d_images_en_ligne",
+      "nbre_de_documents": "nbre_de_documents"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.statistiquesdesdocumentsnumerisesdes.9cfb1d6e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Statistiques des documents num\u00e9ris\u00e9s des biblioth\u00e8ques patrimoniales",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "statistiques-des-documents-numerises-des-bibliotheques-patrimoniales",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position_geographique",
+    "homepage": "https://opendata.paris.fr/explore/dataset/statistiques-des-documents-numerises-des-bibliotheques-patrimoniales/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

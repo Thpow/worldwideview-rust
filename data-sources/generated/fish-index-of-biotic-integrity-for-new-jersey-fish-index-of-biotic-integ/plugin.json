@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/QWdNfRs7lkPq4g4Q/arcgis/rest/services/Fish_Index_of_Biotic_Integrity/FeatureServer/103/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fish Index of Biotic Integrity' from 'Fish Index of Biotic Integrity for New Jersey'. Data was produced both for the public (general information about fish sampling) and staff at DEP. These data can be used to display areas with differing IBI scores that may equate to stream health.",
+  "format": "declarative",
+  "id": "arcgis.a23e47280431.l103",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Fish Index of Biotic Integrity for New Jersey: Fish Index of Biotic Integrity",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a23e4728043147a19e8417bc2a4ddf62",
+    "arcgisLayerId": 103,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a23e4728043147a19e8417bc2a4ddf62",
+    "layerName": "Fish Index of Biotic Integrity",
+    "license": "see upstream item/service terms",
+    "modified": 1794834736000,
+    "numViews": 1192400,
+    "owner": "NJDEPBGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/QWdNfRs7lkPq4g4Q/arcgis/rest/services/Fish_Index_of_Biotic_Integrity/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

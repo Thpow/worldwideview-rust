@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Yorkshire Water Storm Overflows - Event Duration Monitoring' from 'Yorkshire Water Storm Overflow Activity'. Near real-time storm overflow event duration monitor (EDM) activity from Yorkshire Water. The purpose of this dataset is to contribute to Water UK\u2019s National Storm Overflow Hub (NSOH).",
+  "format": "declarative",
+  "id": "arcgis.7f575862a225.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Yorkshire Water Storm Overflow Activity: Yorkshire Water Storm Overflows - Event Duration Monitoring",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7f575862a2254a4aaba62573e1012731",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7f575862a2254a4aaba62573e1012731",
+    "layerName": "Yorkshire Water Storm Overflows - Event Duration Monitoring",
+    "license": "see upstream item/service terms",
+    "modified": 1768213834000,
+    "numViews": 1193381,
+    "owner": "ywAGOLstreamData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/1WqkK5cDKUbF0CkH/arcgis/rest/services/Yorkshire_Water_Storm_Overflow_Activity/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

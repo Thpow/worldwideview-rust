@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/ztLwtMXzJMy86yJE/arcgis/rest/services/Atkins_2021_2022_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Storm Impact Parcels' from 'Atkins 2021_2022_WFL1'. Storm Impact 2021-2022",
+  "format": "declarative",
+  "id": "arcgis.237bf0c910a9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Atkins 2021_2022_WFL1: Storm Impact Parcels",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "237bf0c910a94f89a2dd0c8eaa151dc1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=237bf0c910a94f89a2dd0c8eaa151dc1",
+    "layerName": "Storm Impact Parcels",
+    "license": "see upstream item/service terms",
+    "modified": 1673156211000,
+    "numViews": 1115432,
+    "owner": "eoc_em_sbcoem",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/ztLwtMXzJMy86yJE/arcgis/rest/services/Atkins_2021_2022_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

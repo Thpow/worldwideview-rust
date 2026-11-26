@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://mapping.harrow.gov.uk/server/rest/services/Public/Harrow_Planning_Maps/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Regionally Important Geological Site' from 'Harrow Planning Maps'. Harrow Planning Maps to replace Address Cafe",
+  "format": "declarative",
+  "id": "arcgis.83455c675b68.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Harrow Planning Maps: Regionally Important Geological Site",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "83455c675b6840089f04b9683e2e005a",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=83455c675b6840089f04b9683e2e005a",
+    "layerName": "Regionally Important Geological Site",
+    "license": "see upstream item/service terms",
+    "modified": 1558437162000,
+    "numViews": 1041577,
+    "owner": "harrow",
+    "packageVersion": 1,
+    "serviceUrl": "https://mapping.harrow.gov.uk/server/rest/services/Public/Harrow_Planning_Maps/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

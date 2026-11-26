@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/fontaines-a-boire/exports/json?limit=5000"
+  },
+  "description": " Localisation des fontaines \u00e0 boire Eau de Paris sur les espaces g\u00e9r\u00e9s par la Ville de Paris. 1 200 POINTS D\u2019EAU POTABLE DANS LA RUE Eau de Paris veille \u00e0 favoriser l\u2019acc\u00e8s \u00e0 l\u2019eau pour tous en g\u00e9rant notamment une partie de l\u2019important r\u00e9seau des 1 200 points d\u2019eau dans les rues, les parcs et les bois : fontaines Wallace, du Mill\u00e9naire, \u00e0 l\u2019Albien, P\u00e9tillante, Totem, bornes fontaines dans les jardins publics, points d\u2019eau aux sanisettes\u2026 Afin de garantir un acc\u00e8s \u00e0 l\u2019eau dans toute la ville, Eau de Paris a en charge les 190 fontaines \u00e0 boire de la capitale situ\u00e9es sur la voie publique (Wallace, Mill\u00e9naire, bornes fontaines, \"P\u00e9tillante\", \"Poings d'eau\", \u00e0 l'Albien, \"Totems\" et \"Arceaux\") ainsi que les 335 points d\u2019eau situ\u00e9s dans les parcs et espaces verts. En partenariat avec les service",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "dispo": "dispo",
+      "gid": "gid",
+      "modele": "modele",
+      "no_voirie_impair": "no_voirie_impair",
+      "no_voirie_pair": "no_voirie_pair",
+      "type_objet": "type_objet",
+      "voie": "voie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fontainesaboire.97d4d277",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Fontaines \u00e0 boire",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fontaines-a-boire",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/fontaines-a-boire/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

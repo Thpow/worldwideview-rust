@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/tIBLyYZX96jUntYm/arcgis/rest/services/SnowOps_Status_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Spread Routes' from 'SnowOps_Status_Public'. Public version of 'SnowOps_Status' layer",
+  "format": "declarative",
+  "id": "arcgis.56370e276a21.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "SnowOps_Status_Public: Spread Routes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "56370e276a214cc8821c2815d5c6cf06",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=56370e276a214cc8821c2815d5c6cf06",
+    "layerName": "Spread Routes",
+    "license": "see upstream item/service terms",
+    "modified": 1762376544000,
+    "numViews": 952384,
+    "owner": "streets.automation",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/tIBLyYZX96jUntYm/arcgis/rest/services/SnowOps_Status_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

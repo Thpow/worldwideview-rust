@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/EYzEZbDhXZjURPbP/arcgis/rest/services/Utilities_Water_System/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Safety Hydrants' from 'Utilities Water System'. Water infrastructure locations within the Bellevue service area.",
+  "format": "declarative",
+  "id": "arcgis.bf1da4109dd4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Utilities Water System: Safety Hydrants",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bf1da4109dd44e6b90f32af9299c00cc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bf1da4109dd44e6b90f32af9299c00cc",
+    "layerName": "Safety Hydrants",
+    "license": "see upstream item/service terms",
+    "modified": 1697827191000,
+    "numViews": 1003453,
+    "owner": "gisdba_cobgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/EYzEZbDhXZjURPbP/arcgis/rest/services/Utilities_Water_System/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

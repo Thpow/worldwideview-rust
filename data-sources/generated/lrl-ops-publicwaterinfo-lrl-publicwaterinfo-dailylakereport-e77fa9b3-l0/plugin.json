@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Gxjpth7iW1Xoiixo/arcgis/rest/services/LRL_OPS_PublicWaterInfo/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LRL_PublicWaterInfo_DailyLakeReport' from 'LRL_OPS_PublicWaterInfo'. USACE LRL (Louisville) District data showing water management data. Feature layers containing data from various sources. This data includes: daily lake report (today's pool, summer pool, flood pool), water managment data (inflow, outflow), release forecast, water quality info (water temperature, and dissolved oxygen etc). Projects in this feature l",
+  "format": "declarative",
+  "id": "arcgis.e77fa9b3e036.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "LRL_OPS_PublicWaterInfo: LRL_PublicWaterInfo_DailyLakeReport",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e77fa9b3e0364d1ba12636def3ebc1b2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e77fa9b3e0364d1ba12636def3ebc1b2",
+    "layerName": "LRL_PublicWaterInfo_DailyLakeReport",
+    "license": "see upstream item/service terms",
+    "modified": 1783038081000,
+    "numViews": 982355,
+    "owner": "AGOL_BSM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Gxjpth7iW1Xoiixo/arcgis/rest/services/LRL_OPS_PublicWaterInfo/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

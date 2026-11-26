@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Uq9r85Potqm3MfRV/arcgis/rest/services/quad24k_polygon_wm/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'California Statewide Index of Historical USGS 24K/7.5-Minute Quad/Topo Maps' from 'California Statewide Index of Historical USGS 24K/7.5-Minute Quad/Topo Maps'. Determine map names and spatial extents for the U.S. Geological Survey 1:24,000-scale \"historical\" series. The corners of these maps (as reflected in this index) are typically based on NAD27 even values, i.e. 40 deg lat, 120 deg lon as located in NAD27 even though this dataset is stored in NAD83. This is why when compared to newer USGS maps based o",
+  "format": "declarative",
+  "id": "arcgis.29fb35a2a3f4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "California Statewide Index of Historical USGS 24K/7.5-Minute Quad/Topo Maps: California Statewide Index of Historical US",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "29fb35a2a3f444a88966592b6ee0d3a4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=29fb35a2a3f444a88966592b6ee0d3a4",
+    "layerName": "California Statewide Index of Historical USGS 24K/7.5-Minute Quad/Topo Maps",
+    "license": "see upstream item/service terms",
+    "modified": 1709759834000,
+    "numViews": 1012337,
+    "owner": "cdfwgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Uq9r85Potqm3MfRV/arcgis/rest/services/quad24k_polygon_wm/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

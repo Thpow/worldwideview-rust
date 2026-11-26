@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/lqRTrQp2HrfnJt8U/arcgis/rest/services/The_Red_Book_of_Houston/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'church_addresses_Geocoded' from 'The Red Book of Houston'. The Red Book data points on a map.",
+  "format": "declarative",
+  "id": "arcgis.c09632737cdf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "The Red Book of Houston: church_addresses_Geocoded",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c09632737cdf411589fcfd16b02ec53e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c09632737cdf411589fcfd16b02ec53e",
+    "layerName": "church_addresses_Geocoded",
+    "license": "see upstream item/service terms",
+    "modified": 1721236524000,
+    "numViews": 1226375,
+    "owner": "GISwrc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/lqRTrQp2HrfnJt8U/arcgis/rest/services/The_Red_Book_of_Houston/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

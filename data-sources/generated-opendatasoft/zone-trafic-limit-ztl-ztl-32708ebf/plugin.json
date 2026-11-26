@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/ztl/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es repr\u00e9sente le p\u00e9rim\u00e8tre de la Zone \u00e0 Trafic Limit\u00e9 (ZTL), mise en \u0153uvre \u00e0 Paris Centre \u00e0 compter du 5 novembre 2024 Le p\u00e9rim\u00e8tre correspond au secteur de Paris Centre (les 1er, 2e, 3e et 4e arrondissements) sans les Grands Boulevards au nord, les \u00eeles de la Cit\u00e9 et de Saint-Louis ni les quais bas et hauts rive droite dans le sens ouest-est. Seul le trafic ayant pour origine ou destination les rues de ce p\u00e9rim\u00e8tre est autoris\u00e9. \u00c0 contrario, le trafic de transit (traverser la zone) y est interdit, sauf exceptions. La Zone \u00e0 Trafic Limit\u00e9 concerne seulement les v\u00e9hicules motoris\u00e9s (les voitures, les v\u00e9hicules utilitaires l\u00e9gers, les poids lourds et les 2-roues motoris\u00e9s). Les modes actifs (v\u00e9los, trottinettes, etc.) ne sont pas concern\u00e9s. Pour en savoir plus sur la ZTL : Pa",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "arrete",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arrete": "arrete",
+      "date_arret": "date_arret",
+      "id": "id",
+      "objectid": "objectid",
+      "perimetr": "perimetr",
+      "url_arrete": "url_arrete"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ztl.32708ebf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Zone \u00e0 Trafic Limit\u00e9 (ZTL)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ztl",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/ztl/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

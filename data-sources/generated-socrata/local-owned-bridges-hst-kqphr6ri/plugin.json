@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.bayareametro.gov/resource/kqph-r6ri.json?$limit=5000"
+  },
+  "description": "California has a wealth of iconic landmarks that let residents and visitors alike know they are in the Golden State. Many of these landmarks are the state's historic bridges and tunnels that range from the spectacular Bay Area and elegant Los Angeles River bridges, to the simple and aesthetic bridges of the Central and North Coast, and the rustic bridges in rural areas throughout the state. The Caltrans Division of Environmental Analysis and cultural resources specialists in the 12 district offices work closely with Caltrans engineers and maintenance staff, as well as local governments and historic preservation groups, to preserve and protect the historic bridges and tunnels of the Golden State. This webpage is a cooperative effort among the Division of Environmental Analysis, the Caltrans",
+  "format": "declarative",
+  "id": "socrata.kqphr6ri.895293fa",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Local Owned Bridges HST",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "bridge",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.bayareametro.gov/d/kqph-r6ri",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "kqph-r6ri",
+    "sourceDomain": "data.bayareametro.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datahub.smcgov.org/resource/we4e-4sd8.json?$limit=5000"
+  },
+  "description": "Number of commercial/industrial and residential customers who have selected Eco100 rates from Peninsula Clean Energy (PCE). \r \r Eco100 rates are for electricity that comes from 100% renewables, is 100% carbon-free,\r is charged at higher rates when customers opt-up, reducesgreenhouse gas emissions globally, and costs $0.01 per kWh more than the PCE ECOplus option.\r \r Values of 15 and below have been redacted to protect privacy.",
+  "format": "declarative",
+  "id": "socrata.we4e4sd8.6d3be884",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Peninsula Clean Energy ECO 100 Opt-ups",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "power",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.smcgov.org/d/we4e-4sd8",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "we4e-4sd8",
+    "sourceDomain": "datahub.smcgov.org",
+    "updateStrategy": "poll"
+  }
+}

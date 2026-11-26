@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.ramseycountymn.gov/resource/2yt3-vdb6.json?$limit=5000"
+  },
+  "description": "Ramsey County regularly tests beaches for water quality during beach season, from June through August each year. Ramsey County uses the state E. coli water quality standard to identify water bodies that may be contaminated with fecal waste. Higher levels of E. coli in the water may or may not be accompanied by higher levels and an increased risk of harmful bacteria; varying survival rates of bacteria make is impossible to definitively state when these harmful bacteria are present. Two samples are taken from each Ramsey County beach weekly to test E. coli levels.",
+  "format": "declarative",
+  "id": "socrata.2yt3vdb6.97b49f8f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Comprehensive Beach Water Quality Data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "water quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.ramseycountymn.gov/d/2yt3-vdb6",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "2yt3-vdb6",
+    "sourceDomain": "data.ramseycountymn.gov",
+    "updateStrategy": "poll"
+  }
+}

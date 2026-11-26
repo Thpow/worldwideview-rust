@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cambridgema.gov/resource/q9yz-5w2v.json?$limit=5000"
+  },
+  "description": "This data set contains Cottage Food Operation Permits.  A Cottage Food Operation Permit is a type of food handler permit required to operate a Cottage Food Operation in Cambridge.  A Cottage Food Operation is defined as a person who produces cottage food products only in the residential kitchen of that person's primary residence and only for sale directly to the consumer. \u201cDirect to the consumer\u201d includes events like farmers markets, craft fairs, and sales by internet or mail. The end food product must be prepackaged prior to sale with an ingredient label.",
+  "format": "declarative",
+  "id": "socrata.q9yz5w2v.581c615a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Cottage Food Operation Permit",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "food inspection",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cambridgema.gov/d/q9yz-5w2v",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "q9yz-5w2v",
+    "sourceDomain": "data.cambridgema.gov",
+    "updateStrategy": "poll"
+  }
+}

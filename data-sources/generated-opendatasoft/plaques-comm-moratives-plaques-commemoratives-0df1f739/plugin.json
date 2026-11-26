@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/plaques_commemoratives/exports/json?limit=5000"
+  },
+  "description": " Plaques comm\u00e9moratives Cette base de donn\u00e9es r\u00e9pertorie les plaques comm\u00e9moratives appos\u00e9es dans l\u2019espace public parisien. Visibles de toutes et tous, elles font conna\u00eetre l\u2019histoire de notre ville \u00e0 travers les \u00e9v\u00e9nements et les personnalit\u00e9s qui l\u2019ont marqu\u00e9e. Ce recensement a pour vocation de faire partager plus largement cette m\u00e9moire inscrite dans les rues de Paris. La base de donn\u00e9es est compl\u00e9t\u00e9e et actualis\u00e9e r\u00e9guli\u00e8rement. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "ardt": "ardt",
+      "emplacement": "emplacement",
+      "index_plaque": "index_plaque",
+      "materiau": "materiau",
+      "retranscription": "retranscription",
+      "x_4326": "x_4326",
+      "y_4326": "y_4326"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.plaquescommemoratives.0df1f739",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Plaques comm\u00e9moratives",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plaques_commemoratives",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/plaques_commemoratives/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

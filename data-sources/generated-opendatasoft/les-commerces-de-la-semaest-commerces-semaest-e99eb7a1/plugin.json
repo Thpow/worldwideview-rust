@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/commerces-semaest/exports/json?limit=5000"
+  },
+  "description": " Une s\u00e9l\u00e9ction des locaux commerciaux et artisanaux de la SEMAEST au 31/12/2015 selon leur cat\u00e9gorie d'activit\u00e9 et l'op\u00e9ration qui a permis de les installer. http://www.semaest.fr/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "xy.lat",
+    "longitude": "xy.lon",
+    "properties": {
+      "activite_precise_du_locataire": "activite_precise_du_locataire",
+      "adresse": "adresse",
+      "categorie_activite": "categorie_activite",
+      "cp": "cp",
+      "enseigne": "enseigne",
+      "id_carto": "id_carto",
+      "operation": "operation",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.commercessemaest.e99eb7a1",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Les commerces de la SEMAEST",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "commerces-semaest",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "xy",
+    "homepage": "https://opendata.paris.fr/explore/dataset/commerces-semaest/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

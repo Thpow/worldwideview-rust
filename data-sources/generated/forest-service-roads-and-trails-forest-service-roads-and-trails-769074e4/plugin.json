@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/NwIC4HArqo0JlKGT/arcgis/rest/services/Forest_Service_Roads_and_Trails/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Forest_Service_Roads_and_Trails' from 'Forest Service Roads and Trails'.",
+  "format": "declarative",
+  "id": "arcgis.769074e4eb60.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Forest Service Roads and Trails: Forest_Service_Roads_and_Trails",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "769074e4eb60421d898a3a60d72b7786",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=769074e4eb60421d898a3a60d72b7786",
+    "layerName": "Forest_Service_Roads_and_Trails",
+    "license": "see upstream item/service terms",
+    "modified": 1712329998000,
+    "numViews": 969979,
+    "owner": "gis_madcotax",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/NwIC4HArqo0JlKGT/arcgis/rest/services/Forest_Service_Roads_and_Trails/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.wa.gov/resource/jnwp-rrf7.json?$limit=5000"
+  },
+  "description": "Change in Flood Alert Stream Gaging System Cost per Sign-up and Flood Season.",
+  "format": "declarative",
+  "id": "socrata.jnwprrf7.7692eff0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "Flood Alert Gage Cost per Sign-up",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "flood",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.wa.gov/d/jnwp-rrf7",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "jnwp-rrf7",
+    "sourceDomain": "data.wa.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/hQOfkHGHCu8mgDpG/arcgis/rest/services/CountyBorder/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wicklow_GIS_Data.DBO.CountyBorder_Line' from 'CountyBorder'. Wicklow County Border",
+  "format": "declarative",
+  "id": "arcgis.766963b08f5b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polyline"
+  ],
+  "name": "CountyBorder: Wicklow_GIS_Data.DBO.CountyBorder_Line",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "766963b08f5b4203b446efdd1dc34b5a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=766963b08f5b4203b446efdd1dc34b5a",
+    "layerName": "Wicklow_GIS_Data.DBO.CountyBorder_Line",
+    "license": "see upstream item/service terms",
+    "modified": 1587647974000,
+    "numViews": 1026331,
+    "owner": "wicklowgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/hQOfkHGHCu8mgDpG/arcgis/rest/services/CountyBorder/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

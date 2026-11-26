@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/USA_PM25_1998_to_2016/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'States' from 'USA Particulate Matter (PM) 2.5 between 1998-2016'. This layer contains particulate matter 2.5 (PM 2.5) air quality data for the US between 1998 and 2016 based on NASA SEDAC gridded data. The data is aggregated to states, counties, 116th congressional districts, and 50km hex bins.",
+  "format": "declarative",
+  "id": "arcgis.6f250198d8e4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "USA Particulate Matter (PM) 2.5 between 1998-2016: States",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6f250198d8e4461db70a1b5f055172fb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6f250198d8e4461db70a1b5f055172fb",
+    "layerName": "States",
+    "license": "see upstream item/service terms",
+    "modified": 1690490775000,
+    "numViews": 919339,
+    "owner": "lisa_berry",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/jIL9msH9OI208GCb/arcgis/rest/services/USA_PM25_1998_to_2016/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

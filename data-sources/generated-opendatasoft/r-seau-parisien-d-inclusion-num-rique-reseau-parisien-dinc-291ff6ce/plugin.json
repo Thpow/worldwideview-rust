@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/reseau-parisien-dinclusion-numerique/exports/json?limit=5000"
+  },
+  "description": " Services, lieux, acteurs, partenaires de la Ville de Paris pour l\u2019inclusion num\u00e9rique R\u00e9sultat d\u2019un travail participatif avec l\u2019ensemble des acteurs, ce jeu de donn\u00e9es propose une cartographie de l\u2019inclusion num\u00e9rique. Elle permet de r\u00e9pertorier les diff\u00e9rents partenaires ainsi que les types d\u2019activit\u00e9s propos\u00e9es : acc\u00e8s libre / accompagnement administratif / formations-ateliers. Plus d\u2019information sur la strat\u00e9gie parisienne de l'inclusion num\u00e9rique sur paris.fr Cartographie de l\u2019inclusion num\u00e9rique ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "adresse_mail": "adresse_mail",
+      "cp": "cp",
+      "identifiant": "identifiant",
+      "nom": "nom",
+      "site_web": "site_web",
+      "telephone": "telephone",
+      "type_structure": "type_structure"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.reseauparisiendinclusionnumerique.291ff6ce",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9seau parisien d'inclusion num\u00e9rique",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "reseau-parisien-dinclusion-numerique",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/reseau-parisien-dinclusion-numerique/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

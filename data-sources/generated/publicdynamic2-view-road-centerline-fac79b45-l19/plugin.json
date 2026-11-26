@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/4HnHVMMKSNypEIkS/arcgis/rest/services/PublicDynamic2_view/FeatureServer/19/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Road Centerline' from 'PublicDynamic2 view'. Dynamic data service for web applications",
+  "format": "declarative",
+  "id": "arcgis.fac79b45ab54.l19",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "PublicDynamic2 view: Road Centerline",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fac79b45ab544f1f80de69627b8e0998",
+    "arcgisLayerId": 19,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fac79b45ab544f1f80de69627b8e0998",
+    "layerName": "Road Centerline",
+    "license": "see upstream item/service terms",
+    "modified": 1774536774000,
+    "numViews": 1104614,
+    "owner": "ghopkins_PEC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/4HnHVMMKSNypEIkS/arcgis/rest/services/PublicDynamic2_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

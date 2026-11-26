@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/conseils-quartiers/exports/json?limit=5000"
+  },
+  "description": " Lieu d'\u00e9coute, d'\u00e9change, d'expression et de formulation de v\u0153ux des habitants, des commer\u00e7ants et des associations sur tous les aspects de la vie de quartier, le Conseil de quartier est une instance consultative de proximit\u00e9. Les pr\u00e9occupations, les propositions et les projets des habitants y sont formul\u00e9s, adopt\u00e9s collectivement et peuvent \u00eatre transmis aux Mairies d'arrondissement puis au Conseils d'arrondissement. Derni\u00e8re mise \u00e0 jour de la donn\u00e9e : Novembre 2018 Producteurs : Mairies d'arrondissements et Direction de la D\u00e9mocratie, des Citoyens et des Territoires Int\u00e9gration DSTI - Bureau de la G\u00e9omatique ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_quart",
+    "latitude": "geom_x_y.lat",
+    "longitude": "geom_x_y.lon",
+    "properties": {
+      "nar": "nar",
+      "no_consqrt": "no_consqrt",
+      "nom_quart": "nom_quart",
+      "nsq_ca": "nsq_ca",
+      "surface": "surface"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.conseilsquartiers.06057dcc",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Les conseils de quartier",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "conseils-quartiers",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom_x_y",
+    "homepage": "https://opendata.paris.fr/explore/dataset/conseils-quartiers/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

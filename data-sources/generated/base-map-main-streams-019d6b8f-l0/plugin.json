@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/FhJ42byMw3LmPYCN/arcgis/rest/services/Base_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Main Streams' from 'Base_Map'. Base Map for Pickaway County, basic boundary data for the county that includes, main streams, roads, RR, jurd boundaries, etc. 11-25-2026",
+  "format": "declarative",
+  "id": "arcgis.019d6b8ff163.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Base_Map: Main Streams",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "019d6b8ff163495080792f2474316ea7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=019d6b8ff163495080792f2474316ea7",
+    "layerName": "Main Streams",
+    "license": "see upstream item/service terms",
+    "modified": 1795632517000,
+    "numViews": 1013026,
+    "owner": "jgillow@pickaway.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/FhJ42byMw3LmPYCN/arcgis/rest/services/Base_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

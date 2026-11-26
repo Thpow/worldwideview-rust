@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/aCyQID5qQcyrJMm2/arcgis/rest/services/FB_FWI_RO/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire Weather Index' from 'FAL - Fire Weather Index'. This layer represents the authoritative Fire Weather Index (FWI) layer. This layer is designed to illustrate the FWI regions, their respective fire weather index, and any pertinent fire bans in place. It is updated daily at 1:10 PM NST.",
+  "format": "declarative",
+  "id": "arcgis.aa6121eb19eb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "FAL - Fire Weather Index: Fire Weather Index",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aa6121eb19eb425a834c33bb3eb7679f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aa6121eb19eb425a834c33bb3eb7679f",
+    "layerName": "Fire Weather Index",
+    "license": "see upstream item/service terms",
+    "modified": 1785159004000,
+    "numViews": 1045296,
+    "owner": "AdrianRicketts@gov.nl.ca_GNL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/aCyQID5qQcyrJMm2/arcgis/rest/services/FB_FWI_RO/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

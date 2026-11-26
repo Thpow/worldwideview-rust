@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/QWdNfRs7lkPq4g4Q/arcgis/rest/services/Tidal_Climate_Adjusted_Flood_Elevation_CAFE_SLR_4ft/FeatureServer/23/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tidal Climate Adjusted Flood Elevation (CAFE SLR 4ft)' from 'Tidal Climate Adjusted Flood Elevation (CAFE SLR 4ft) for New Jersey'. This delineation was created to support the DEP Watershed and Land Management Program, NJPACT rules creation. Users will use this layer to evaluate the change in the area to be regulated by the proposed new NJPACT rules.",
+  "format": "declarative",
+  "id": "arcgis.d5ac1d8353b9.l23",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Tidal Climate Adjusted Flood Elevation (CAFE SLR 4ft) for New Jersey: Tidal Climate Adjusted Flood Elevation (CAFE SLR 4",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d5ac1d8353b946b7ab67d4bc04ae9f3c",
+    "arcgisLayerId": 23,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d5ac1d8353b946b7ab67d4bc04ae9f3c",
+    "layerName": "Tidal Climate Adjusted Flood Elevation (CAFE SLR 4ft)",
+    "license": "see upstream item/service terms",
+    "modified": 1755186320000,
+    "numViews": 1099626,
+    "owner": "NJDEPBGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/QWdNfRs7lkPq4g4Q/arcgis/rest/services/Tidal_Climate_Adjusted_Flood_Elevation_CAFE_SLR_4ft/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

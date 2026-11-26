@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/denominations-emprises-voies-actuelles/exports/json?limit=5000"
+  },
+  "description": " Nomenclature officielle des voies int\u00e9grant la date de la d\u00e9nomination, les textes r\u00e9glementaires et des informations sur l\u2019historique et l\u2019origine du nom. Cela correspond \u00e0 la donn\u00e9e mis en valeur par l\u2019application cartographique sur paris.fr : Nomenclature officielle des voies de Paris. Donn\u00e9e g\u00e9ographique permettant de consulter l'actualit\u00e9 des nominations des emprises de voies port\u00e9e \u00e0 d\u00e9lib\u00e9ration au Conseil de Paris. Ce jeu de donn\u00e9es permet aussi sur certaines voies d\u2019avoir des indications sur les d\u00e9nominations historiques. Le sch\u00e9ma de donn\u00e9es est expliqu\u00e9 et d\u00e9taill\u00e9 au bas de cette notice dans la partie \"Mod\u00e8le de donn\u00e9es\" AVERTISSEMENT La pr\u00e9sente cartographie repr\u00e9sente l\u2019emprise surfacique d\u2019une d\u00e9nomination de voie. Cette emprise a \u00e9t\u00e9 d\u00e9finie soit \u00e0 partir du plan de d\u00e9nomi",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomvoie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdgi": "cdgi",
+      "cvoie": "cvoie",
+      "date_arret": "date_arret",
+      "id": "id",
+      "siecle": "siecle",
+      "statut": "statut",
+      "typo": "typo",
+      "typo_min": "typo_min"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.denominationsemprisesvoiesactuelles.e6923740",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9nominations des emprises des voies actuelles",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "denominations-emprises-voies-actuelles",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/denominations-emprises-voies-actuelles/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

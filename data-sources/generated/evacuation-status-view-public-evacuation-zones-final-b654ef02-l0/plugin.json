@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/u6DhOkbNl0FeW1NE/arcgis/rest/services/Evacuation_Status_View_(Public)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EVACUATION_ZONES_FINAL' from 'Evacuation Status View (Public)'. Evacuation zones for SLO County, broken down by jurisdiction and unique zone identifier. Public read-only view.",
+  "format": "declarative",
+  "id": "arcgis.b654ef02776f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Evacuation Status View (Public): EVACUATION_ZONES_FINAL",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b654ef02776f4409abd88ff75a9fc160",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b654ef02776f4409abd88ff75a9fc160",
+    "layerName": "EVACUATION_ZONES_FINAL",
+    "license": "see upstream item/service terms",
+    "modified": 1769550730000,
+    "numViews": 1058409,
+    "owner": "RTrapp_OES",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/u6DhOkbNl0FeW1NE/arcgis/rest/services/Evacuation_Status_View_(Public)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

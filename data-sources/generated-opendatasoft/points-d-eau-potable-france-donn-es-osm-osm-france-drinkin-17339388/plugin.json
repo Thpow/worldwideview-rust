@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/osm-france-drinking-water/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es g\u00e9olocalise les fontaines et points d'eau potable en France. Il se base sur les donn\u00e9es OpenStreetMap, qui sont ensuite compil\u00e9es et trait\u00e9es par Opendatasoft. Il est mis \u00e0 jour de mani\u00e8re mensuel afin de r\u00e9cup\u00e9rer les \u00e9l\u00e9ments OpenStreetMap les plus r\u00e9cents. Les champs pr\u00e9fix\u00e9s avec 'meta_' sont des informations suppl\u00e9mentaires produites par ODS. On y trouve des donn\u00e9es relatives \u00e0 l'historique des \u00e9l\u00e9ments ainsi qu'\u00e0 leurs divisions administratives. Les autres champs sont bas\u00e9s sur l'impl\u00e9mentation de Geodatamine . Tags Les tags OSM utilis\u00e9s pour extraire ces donn\u00e9es sont : amenity avec la valeur 'drinking_water' ou 'water_point' ou drinking_water avec les valeurs 'yes' ou 'treated' name pour le nom du point d'eau cold_water , warm_water et hot_water pour la temp\u00e9ratur",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "meta_geo_point.lat",
+    "longitude": "meta_geo_point.lon",
+    "properties": {
+      "accepts_bottle": "accepts_bottle",
+      "fee": "fee",
+      "indoor": "indoor",
+      "name": "name",
+      "offers_cold_water": "offers_cold_water",
+      "offers_hot_water": "offers_hot_water",
+      "offers_warm_water": "offers_warm_water",
+      "operator": "operator"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.osmfrancedrinkingwater.17339388",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Points d'eau potable - France - donn\u00e9es OSM",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "osm-france-drinking-water",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "meta_geo_point",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/osm-france-drinking-water/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

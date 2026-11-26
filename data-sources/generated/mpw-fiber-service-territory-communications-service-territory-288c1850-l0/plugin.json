@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/YKu9KTHe0ln1JUmf/arcgis/rest/services/MPW_Fiber_Service_Territory/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Communications_Service_Territory' from 'MPW_Fiber_Service_Territory'. MPW Fiber service area boundary",
+  "format": "declarative",
+  "id": "arcgis.288c1850c4b5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "MPW_Fiber_Service_Territory: Communications_Service_Territory",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "288c1850c4b541878517b6d53b0695b8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=288c1850c4b541878517b6d53b0695b8",
+    "layerName": "Communications_Service_Territory",
+    "license": "see upstream item/service terms",
+    "modified": 1754575039000,
+    "numViews": 1084288,
+    "owner": "MAGICAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/YKu9KTHe0ln1JUmf/arcgis/rest/services/MPW_Fiber_Service_Territory/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

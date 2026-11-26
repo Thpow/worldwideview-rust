@@ -93,7 +93,7 @@ When the Rust entity, manifest, validation, rendering, or streaming contract cha
 
 ## Current package families
 
-Current synchronized catalog: **2699 packages** (31 curated core + 1500 generated ArcGIS + 500 validated Socrata + 168 generated USGS water + 250 validated OpenDataSoft + 250 CKAN ArcGIS), generated from 22444 discovered candidate ArcGIS services, 1840 geospatial-looking Socrata datasets, 2317 OpenDataSoft geospatial candidates, and CKAN-catalogued ArcGIS resources. 2697 are loadable without optional API keys; NASA FIRMS and OpenAQ are key-gated.
+Current synchronized catalog: **3633 packages** (31 curated core + 2000 generated ArcGIS + 684 validated Socrata + 168 generated USGS water + 500 validated OpenDataSoft + 250 CKAN ArcGIS), generated from 22444 discovered candidate ArcGIS services, 1840 geospatial-looking Socrata datasets, 2317 OpenDataSoft geospatial candidates, and CKAN-catalogued ArcGIS resources. 3631 are loadable without optional API keys; NASA FIRMS and OpenAQ are key-gated.
 
 
 - `data-sources/core`: curated high-value global/near-global feeds such as earthquakes/ISS (native built-ins), NASA EONET, NOAA alerts/buoys/tides/aurora, GDACS, OpenSky, ADS-B aggregators, Launch Library, PeeringDB, RIPE Atlas, OurAirports, WRI power plants, Natural Earth, submarine cable landing points, UNESCO, World Bank, optional NASA FIRMS, and optional OpenAQ.

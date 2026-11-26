@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://utility.arcgis.com/usrsvcs/servers/cec6a7dcd054452dbf8e904ffcb28d4f/rest/services/EnvHealth/County_Total_COVID/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GIS.GISOWNER.County_Total_Covid' from 'County_Total_COVID_Feat'. Feature service for mainting a dashboard containing count information related to COVID-19 virus. To be maintained by the health department.",
+  "format": "declarative",
+  "id": "arcgis.cec6a7dcd054.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "County_Total_COVID_Feat: GIS.GISOWNER.County_Total_Covid",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cec6a7dcd054452dbf8e904ffcb28d4f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cec6a7dcd054452dbf8e904ffcb28d4f",
+    "layerName": "GIS.GISOWNER.County_Total_Covid",
+    "license": "see upstream item/service terms",
+    "modified": 1585531601000,
+    "numViews": 1318515,
+    "owner": "ruffinom_ChautauquaCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://utility.arcgis.com/usrsvcs/servers/cec6a7dcd054452dbf8e904ffcb28d4f/rest/services/EnvHealth/County_Total_COVID/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

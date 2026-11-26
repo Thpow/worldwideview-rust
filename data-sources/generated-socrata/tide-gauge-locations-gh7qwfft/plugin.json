@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://opendata.maryland.gov/resource/gh7q-wfft.json?$limit=5000"
+  },
+  "description": "This data layer shows the locations of NOAA tide gauges in Maryland. Knowledge of the timing and strength of tidal currents is extremely important for safe navigation in coastal waters. Tidal currents are almost always the strongest current experienced by vessels operating offshore and for considerable distances inside bays and river estuaries. Standardized procedures exist for analyzing tidal current data to separate the tidal and nontidal parameters. The tidal parameters are used to produce the National Ocean Service Tidal Current Tables. There are currently 41 tidal current reference stations where daily predictions are made based on information obtained in short-term current studies. Additional predictions are made for 2200 locations referenced to these tidal current reference stations",
+  "format": "declarative",
+  "id": "socrata.gh7qwfft.e5daee1f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Tide Gauge Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "river gauge",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://opendata.maryland.gov/d/gh7q-wfft",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "gh7q-wfft",
+    "sourceDomain": "opendata.maryland.gov",
+    "updateStrategy": "poll"
+  }
+}

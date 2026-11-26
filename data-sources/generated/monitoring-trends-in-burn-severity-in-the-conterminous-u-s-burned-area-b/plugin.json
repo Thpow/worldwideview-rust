@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/EDW_MTBS_v1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Burned Area Boundaries (All Years)' from 'Monitoring Trends in Burn Severity in the Conterminous U.S.'. This feature layer, utilizing National Geospatial Data Asset (NGDA) data from the U.S. Forest Service, displays severity as unburned to low, low, moderate, high, and increased greenness (increased post-fire vegetation response). This layer is checked weekly for updates.",
+  "format": "declarative",
+  "id": "arcgis.d81cf377558c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Monitoring Trends in Burn Severity in the Conterminous U.S.: Burned Area Boundaries (All Years)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d81cf377558c4de1b002707c47dcefa6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d81cf377558c4de1b002707c47dcefa6",
+    "layerName": "Burned Area Boundaries (All Years)",
+    "license": "see upstream item/service terms",
+    "modified": 1789148792000,
+    "numViews": 907245,
+    "owner": "Esri_US_Federal_Data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/EDW_MTBS_v1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

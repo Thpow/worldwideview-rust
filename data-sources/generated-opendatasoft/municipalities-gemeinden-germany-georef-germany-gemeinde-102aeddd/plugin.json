@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-germany-gemeinde/exports/json?limit=5000"
+  },
+  "description": " This dataset provides official, curated German municipality boundaries (Gemeinde) for the latest available year, maintained as part of the Huwise Geographical Reference Repository (Georef). Key Use Cases Spatial Joins &amp; Geocoding: Easily cross-reference your geographic data points (latitude/longitude) to determine which municipality, district (Kreis), or federal state (Land) they intersect with. Data Enrichment &amp; Aggregation: Enriched with unique national identifiers (such as lan_code , krs_code , and gem_code ) to clear up or aggregate corporate tabular data into administrative hierarchies. Enhancements &amp; Data Quality Unlike raw geographic data, this dataset has been specifically optimized for web performance and data consistency: Enriched Identifiers: Added ISO 3166-3 Area c",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "lan_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gem_code": "gem_code",
+      "krs_code": "krs_code",
+      "krs_name": "krs_name",
+      "lan_code": "lan_code",
+      "lan_name": "lan_name",
+      "vwg_code": "vwg_code",
+      "vwg_name": "vwg_name",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georefgermanygemeinde.102aeddd",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Municipalities (Gemeinden) - Germany",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-germany-gemeinde",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-germany-gemeinde/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

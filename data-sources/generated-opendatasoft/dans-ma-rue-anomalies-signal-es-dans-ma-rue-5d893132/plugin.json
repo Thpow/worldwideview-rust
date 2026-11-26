@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/dans-ma-rue/exports/json?limit=5000"
+  },
+  "description": " Anomalies signal\u00e9es par les contributeurs-utilisateurs de l'application Dans Ma Rue sur l'ann\u00e9e pr\u00e9c\u00e9dente et sur l'ann\u00e9e en cours (\u00e0 J - 3mois) . Depuis 2012 la ville de Paris a lanc\u00e9 une application mobile de signalements des anomalies sur l'espace public appel\u00e9e \" Dans Ma Rue\". Plus d'informations Signaleurs \u00ab Dans ma rue \u00bb : agir sur l\u2019espace public Dans ce jeu de donn\u00e9es vous retrouvez l 'ensemble des anomalies signal\u00e9es de l'ann\u00e9e pr\u00e9c\u00e9dente et en cours \u00e0 J - 3 mois. Les donn\u00e9es ant\u00e9rieures sont disponibles dans le jeu de donn\u00e9es historique : Dans Ma Rue - Historique - Anomalies signal\u00e9es ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "arrondissement": "arrondissement",
+      "code_postal": "code_postal",
+      "conseilquartier": "conseilquartier",
+      "numero": "numero",
+      "soustype": "soustype",
+      "type": "type",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dansmarue.5d893132",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Dans Ma Rue - Anomalies signal\u00e9es",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dans-ma-rue",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/dans-ma-rue/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/FF3qnCUixr5w9JQi/arcgis/rest/services/Debris/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Debris' from 'Debris'. Point feature layer displaying space debris from 4 main collisions: Cosmos 1408 antisatellite weapon test, Cosmos 2251 and Iridium 33 and Fengyun 1C anti-satellite test.",
+  "format": "declarative",
+  "id": "arcgis.a82ab16ce066.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Debris: Debris",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a855f7",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a82ab16ce066481f94a08c6ccdb5ecb4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a82ab16ce066481f94a08c6ccdb5ecb4",
+    "layerName": "Debris",
+    "license": "see upstream item/service terms",
+    "modified": 1669052947000,
+    "numViews": 1027772,
+    "owner": "RNicola@esri.com_geoxc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/FF3qnCUixr5w9JQi/arcgis/rest/services/Debris/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

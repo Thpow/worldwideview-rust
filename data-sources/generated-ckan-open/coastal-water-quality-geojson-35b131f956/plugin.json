@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://msp-opendata-marineplan.hub.arcgis.com/api/download/v1/items/b2321b2279a54af697523f63398ddeaa/geojson?layers=8"
+  },
+  "description": "-",
+  "format": "declarative",
+  "id": "ckan-open.ireland.35b131f956",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Coastal Water Quality \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "coastal-water-quality1",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://msp-opendata-marineplan.hub.arcgis.com/datasets/b2321b2279a54af697523f63398ddeaa_8",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-25T11:14:08.212768",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "4689b4a5-1386-49d7-ac83-af6de6f9521d",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://msp-opendata-marineplan.hub.arcgis.com/api/download/v1/items/b2321b2279a54af697523f63398ddeaa/geojson?layers=8",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

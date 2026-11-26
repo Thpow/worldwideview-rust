@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/bars-and-pubs-with-patron-capacity/exports/geojson"
+  },
+  "description": "Data collected as part of the City of Melbourne's Census of Land Use and Employment (CLUE). The data covers the period 2002-2022. It show business establishments with their trading name, business address, bar/tavern/pub patron capacity, location and CLUE block and small area designation. For more information about CLUE see http://www.melbourne.vic.gov.au/clue ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.15dbab835f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Bar, tavern, pub patron capacity \u2014 Bar, tavern, pub patron capacity Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bar-tavern-pub-patron-capacity",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/bars-and-pubs-with-patron-capacity",
+    "license": "other-open",
+    "modified": "2024-02-07T21:52:57.769792",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "a46b5c4a-73df-400a-aa1a-756b1392087e",
+    "resourceName": "Bar, tavern, pub patron capacity GEOJSON",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/bars-and-pubs-with-patron-capacity/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

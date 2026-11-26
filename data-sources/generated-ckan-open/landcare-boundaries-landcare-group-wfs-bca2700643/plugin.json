@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Alandcare_group&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This data is out of date, and a new dataset is currently being developed (in progress, with 3 CMAs still to supply current information). Landcare boundaries as a statewide coverage. This layer will be changing over time depending on new groups and amalgamations. The view is to update the dataset in a 2 year cycle. This is the 2015 update. The boundaries were created using the best available information They may overlap and are an approximate area of interest only. Please contact your Regional Landcare Co-ordinator to update or add your group boundary: Corangamite (03) 5232 9100 East Gippsland (03) 5152 0600 Glenelg Hopkins (03) 5771 2526 Goulburn Broken (03) 5736 0100 Mallee (03) 5051 4377 North Central (03) 5448 7124 North East (02) 6043 7600 Port Phillip and Western Port (03) 8781 7900 W",
+  "format": "declarative",
+  "id": "ckan-open.victoria.bca2700643",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "landcare boundaries \u2014 Landcare GROUP WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "landcare-boundaries",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:43:07.381411",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "a09c2e6c-4421-4b69-8fa7-04b1f9d3252c",
+    "resourceName": "LANDCARE_GROUP WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

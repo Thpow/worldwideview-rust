@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Abores&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "This dataset comprises all basement boreholes which have reached bedrock by passing through sedimentary sequences used for bore control of Free Air (FA) gravity data. These boreholes have been used to give better control for interpolating to FA gravity data. The dataset was compiled by GHD to inform the report 'Potential Influences of Geological Structures on Groundwater Flow Systems' for DEPI's Secure Allocation Future Entitlements (SAFE) Project.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.2b2e162272",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Sediment Bores Free Air (FA) gravity \u2014 BORES SED FA WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "sediment-bores-free-air-fa-gravity",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:52:05.271127",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "b0e51880-9cc7-4315-ab2d-11a4decdd021",
+    "resourceName": "BORES_SED_FA WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

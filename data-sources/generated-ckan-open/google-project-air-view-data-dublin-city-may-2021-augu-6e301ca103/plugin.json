@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.smartdublin.ie/dataset/4976e11e-a015-4ef9-9179-dc7c27fb5a81/resource/ec7f3108-c12b-4e07-b482-470f28f52aca/download/airview_dublincity_roaddata_ugm3.geojson"
+  },
+  "description": "This data was collected by Google and Dublin City Council as part of [Project Air View Dublin](https://smartdublin.ie/google-and-dublin-city-council-launch-innovative-partnership-to-capture-dublins-air-quality-street-by-street/). Google's first electric Street View car equipped with Aclima\u2019s mobile air sensing platform drove through the roads of Dublin City measuring street by street air quality. Driving predominantly took place Monday\u2013Friday between 9:00 am and 5:00 pm from May 2021 through August 2022, so the dataset primarily represents typical daytime, weekday air quality. The car measured pollution on each street and highway at 1-second intervals, driving with the flow of traffic at normal speeds. The pollutants determined are: Carbon Monoxide(CO), Carbon Dioxide(CO2), Nitrogen Dioxid",
+  "format": "declarative",
+  "id": "ckan-open.ireland.6e301ca103",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "AirView DublinCity RoadData GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "google-airview-data-dublin-city",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.smartdublin.ie/dataset/google-airview-data-dublin-city",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2023-02-13T20:47:39.555405",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "ec7f3108-c12b-4e07-b482-470f28f52aca",
+    "resourceName": "AirView_DublinCity_RoadData_GeoJSON",
+    "resourceUrl": "https://data.smartdublin.ie/dataset/4976e11e-a015-4ef9-9179-dc7c27fb5a81/resource/ec7f3108-c12b-4e07-b482-470f28f52aca/download/airview_dublincity_roaddata_ugm3.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

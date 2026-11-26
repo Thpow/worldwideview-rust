@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=EPA%3ALEMA_Facilities_IPC&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "This is a points dataset of Integrated Pollution Control (IPC) sites. The EPA has been licensing certain activities since 1994. IPC licensing is governed by the Environmental Protection Agency Act 1992 as amended. Detailed procedures concerning the IPC licensing process are set out in the EPA Act 1992 as amended, and the associated licensing regulations.",
+  "format": "declarative",
+  "id": "ckan-open.ireland.38c1a9ac0f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Integrated Pollution Control (IPC) sites \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "integrated-pollution-control-ipc-sites",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gis.epa.ie/EPAMaps/default?easting=?&northing=?&lid=EPA:LEMA_Facilities_IPC",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T11:53:23.352257",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "3f1bb14b-02f1-4e09-9f0d-182ea1474cc2",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA:LEMA_Facilities_IPC&maxFeatures=50&outputFormat=application%2Fjson&srsName=EPSG:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "kml",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.dptiapps.com.au/dataportal/PublicHospitals_kml.zip"
+  },
+  "description": "Point file of public hospitals in South Australia. Hospitals are classified by Public Hospital (Acute), Public Psychiatric Hospitals (sites dedicated to psychiatric services) and Public Rehabilitation Hospitals (sites dedicated to rehabilitation services). Contains an indicator of Emergency Service at the hospital. Not all hospitals have an emergency service. Emergency Department care is provided in an Emergency Department Short Stay Unit, as defined in clause C48 of the National Health Reform Agreement -National Partnership Agreement on Improving Public Hospital Services. Emergency service care is provided outside an Emergency Department Short Stay Unit. ",
+  "format": "declarative",
+  "id": "ckan-open.southaustralia.4581681547",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-kml"
+  ],
+  "name": "SA Public Hospitals \u2014 Public Hospitals (KML)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "sa-public-hospitals",
+    "formatKind": "kml",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.dptiapps.com.au/dataportal/PublicHospitals_kml.zip",
+    "license": "Creative Commons Attribution",
+    "modified": "2026-06-28T01:22:07",
+    "packageVersion": 1,
+    "portal": "south-australia",
+    "resourceId": "6cc3a3d1-9409-46bf-8072-4bfb1c1bf81a",
+    "resourceName": "Public Hospitals (KML)",
+    "resourceUrl": "https://www.dptiapps.com.au/dataportal/PublicHospitals_kml.zip",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

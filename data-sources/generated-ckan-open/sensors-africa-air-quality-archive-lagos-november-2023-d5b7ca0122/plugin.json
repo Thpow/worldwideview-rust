@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://open.africa/dataset/3eed6f13-8f6a-4301-8aa6-3bf451e86ad3/resource/8cb370df-acc0-4c34-93f7-2c7e856c3f55/download/tmpoh50r5me.csv"
+  },
+  "description": "This data set contains PM (particulate matter), temperature, and humidity readings taken with low-cost sensors. These sensors measure the concentration of PM in the air, including particles with diameters less than or equal to 1 micrometer (PM1), 2.5 micrometers (PM2.5), and particles with diameters less than or equal to 10 micrometers (PM10). The data set includes information on the sensor type, date, time, and location of the readings, as well as the sensor\u2019s specific measurement values for Temperature (C), Humidity (%), PM1, PM2.5, and PM10. The data set is ideal for researchers and individuals interested in studying air quality and low-cost sensors in PM measurement. The dataset is stored in CSV format and can be opened using editors like Microsoft Excel, Google Sheets, LibreOffice Cal",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "lat",
+    "longitude": "lon",
+    "timestamp": "timestamp"
+  },
+  "format": "declarative",
+  "id": "ckan-open.openafrica.d5b7ca0122",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "sensors.Africa Air Quality Archive Lagos \u2014 November 2023 Sensor Data Archive",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "sensorsafrica-airquality-archive-lagos",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://open.africa/dataset/3eed6f13-8f6a-4301-8aa6-3bf451e86ad3/resource/8cb370df-acc0-4c34-93f7-2c7e856c3f55/download/tmpoh50r5me.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2023-12-01T06:27:45.571098",
+    "packageVersion": 1,
+    "portal": "openafrica",
+    "resourceId": "8cb370df-acc0-4c34-93f7-2c7e856c3f55",
+    "resourceName": "November 2023 Sensor Data Archive",
+    "resourceUrl": "https://open.africa/dataset/3eed6f13-8f6a-4301-8aa6-3bf451e86ad3/resource/8cb370df-acc0-4c34-93f7-2c7e856c3f55/download/tmpoh50r5me.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

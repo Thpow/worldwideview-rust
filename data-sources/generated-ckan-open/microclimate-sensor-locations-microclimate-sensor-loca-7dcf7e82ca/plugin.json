@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=f29f7ef8-1e20-49f2-86f6-6a6ee3303473&limit=5000"
+  },
+  "description": "This dataset contains the location and location description for each microclimate sensor device installed throughout the city. Each microclimate sensor device will have several climate sensors embedded inside. Sensor devices are typically installed on a street pole and locations are selected based on relevant project criteria. Since the beginning of the Microclimate Sensor Readings dataset in 2019, some sensor devices have been relocated. This may be for various reasons such as construction works or re-assignment to new climate projects. Any changes to sensor locations are important to consider when analysing and interpreting historical data. The site_id column can be used to merge the data with related dataset (linked below). Site_id refers to the location of the unique sensor device whic",
+  "format": "declarative",
+  "id": "ckan-open.victoria.7dcf7e82ca",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Microclimate Sensor Locations \u2014 Microclimate Sensor Locations CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "microclimate-sensor-locations",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/microclimate-sensor-locations",
+    "license": "other-open",
+    "modified": "2024-02-07T21:52:54.588063",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "f29f7ef8-1e20-49f2-86f6-6a6ee3303473",
+    "resourceName": "Microclimate Sensor Locations CSV",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/microclimate-sensor-locations/exports/csv?delimiter=%2C",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

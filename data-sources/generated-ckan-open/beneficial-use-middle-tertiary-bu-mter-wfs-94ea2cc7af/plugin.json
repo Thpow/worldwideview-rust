@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Abu_mter&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This layer is part of a set that defines the beneficial use of Victoria's groundwater resources. According to the Victorian Environmental Protection Authority (EPA), a beneficial use is a use to the environment, or a segment of the environment which is conductive to public benefit, welfare, safety, health or aesthetic enjoyment and which requires protection from the effects of waste discharges, emissions or deposits. A beneficial use may be an existing or potential use. A resource may have more than one beneficial use. The State's groundwater resources have a number of beneficial uses. These uses primarily depend on groundwater quality and aquifer yield and can be assigned to broad water quality classes.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.94ea2cc7af",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Beneficial Use - Middle Tertiary \u2014 BU MTER WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "beneficial-use-middle-tertiary",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:26:14.331819",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "6eaf85fd-520b-49f7-9b6b-13f475d8a06d",
+    "resourceName": "BU_MTER WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,4 +1,4 @@
-# Fire History Records of Fires across Victoria — FIRE History WFS
+# Fire History Records of Fires across Victoria — FIRE History WFS (australia)
 
 WorldWideView data-source package generated from a CKAN open-data resource.
 

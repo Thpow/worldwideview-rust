@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/1acaa8b0-f235-4df6-8305-02025ccdeb07/resource/4d4943a6-98ec-4442-9ced-f600f5bc8d27/download/property-boundaries-4326.geojson"
+  },
+  "description": "This data is a GIS file that outlines the geographical area of all properties in the City of Toronto. While every attempt is made to keep this dataset up to date, it has been compiled over many years, from numerous records of varying age and reliability. As such, the resulting accuracy of the boundary mapping information renders it suitable for general planning purposes only and is not a substitute for a plan of survey. **Column Definition** + OBJECTID represents a unique identifier. It is not guaranteed to be consistent between data updates. + F_TYPE represents Feature Type. Can be one of the following values \"COMMON\", \"CONDO\", \"CORRIDOR\", \"RESERVE\" **Feature Type Definition** + Condo - A closed boundary that represents the extent of ownership by a Condominium Corporation. + Corridor - De",
+  "format": "declarative",
+  "id": "ckan-open.toronto.b9d3d8a7bd",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Property Boundaries \u2014 Property Boundaries - 4326.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "property-boundaries",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/1acaa8b0-f235-4df6-8305-02025ccdeb07/resource/4d4943a6-98ec-4442-9ced-f600f5bc8d27/download/property-boundaries-4326.geojson",
+    "license": "open-government-licence-toronto",
+    "modified": "2026-11-10T03:59:31.706035",
+    "packageVersion": 1,
+    "portal": "toronto",
+    "resourceId": "4d4943a6-98ec-4442-9ced-f600f5bc8d27",
+    "resourceName": "Property Boundaries - 4326.geojson",
+    "resourceUrl": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/1acaa8b0-f235-4df6-8305-02025ccdeb07/resource/4d4943a6-98ec-4442-9ced-f600f5bc8d27/download/property-boundaries-4326.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

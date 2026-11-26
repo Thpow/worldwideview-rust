@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.humdata.org/dataset/e7263e81-f153-4fc4-aea0-876d65e0e854/resource/89803e94-06bb-42ae-a7c1-ff3c15b8fee8/download/brazil-school-geolocation-connectivity-data.csv"
+  },
+  "description": "Location, name, education level, and connectivity status for 162,733 schools in Brazil, collected and validated by Giga. [Giga](https://giga.global/) is an ITU\u2013UNICEF joint initiative to connect every school to the internet and every young person to information, opportunity and choice. Data was sourced from Giga Maps, the largest open and live global map of schools and their connectivity status: [maps.giga.global](https://maps.giga.global)",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.hdx.cca38a9ed6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Brazil \u2014 brazil-school-geolocation-connectivity-data.csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "brazil-school-geolocation-and-connectivity-status",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.humdata.org/dataset/e7263e81-f153-4fc4-aea0-876d65e0e854/resource/89803e94-06bb-42ae-a7c1-ff3c15b8fee8/download/brazil-school-geolocation-connectivity-data.csv",
+    "license": "Creative Commons Attribution Share-Alike (CC BY-SA)",
+    "modified": "2026-08-06T10:19:04.590669",
+    "packageVersion": 1,
+    "portal": "hdx",
+    "resourceId": "89803e94-06bb-42ae-a7c1-ff3c15b8fee8",
+    "resourceName": "brazil-school-geolocation-connectivity-data.csv",
+    "resourceUrl": "https://data.humdata.org/dataset/e7263e81-f153-4fc4-aea0-876d65e0e854/resource/89803e94-06bb-42ae-a7c1-ff3c15b8fee8/download/brazil-school-geolocation-connectivity-data.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

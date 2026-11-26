@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Awetland_current_nvr_map&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This dataset is a copy of the WETLAND_CURRENT dataset prior to the 2025 update. Polygons showing the extent and types of wetlands in Victoria. WETLAND_CURRENT was created in 2013 and was derived from WETLAND_1994 (the state's first wetland geospatial inventory) and several local and regional wetland datasets. A number of updates have occurred to the dataset during 2014, 2017 and 2021. The 2014 update incorporated new regional mapping, some supplementary mapping and repositioning of planimetrically inaccurate wetlands. Supplementary mapping involved identifying and delineating wetlands which had not previously been mapped, but did not modify the extent of existing wetlands. It was undertaken primarily using aerial photograph interpretation (photos from 2007 to 2011) supplemented with existi",
+  "format": "declarative",
+  "id": "ckan-open.victoria.6670356c1e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Victorian Wetland Inventory (Current Mapped Wetlands NVR Map) \u2014 Wetland Current NVR MAP WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "victorian-wetland-inventory-current-mapped-wetlands_nvr-map",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:19:03.549362",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "f4a86488-c310-47af-95ae-ec9e4b6f5afa",
+    "resourceName": "WETLAND_CURRENT_NVR_MAP WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.opendevelopmentmekong.net/api/3/action/datastore_search?resource_id=8f403a68-c124-4de7-82f7-b60ed653f328&limit=5000"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.mekong.3c33e96080",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Commune database of Cambodia, commune-level (2011) \u2014 Commune database of Cambodia (2011)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "commune-database-of-cambodia-commune-level-2011",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.opendevelopmentcambodia.net/en/dataset/1d62bb24-d6f1-4c66-99c2-f3b0e7173e4a/resource/8f403a68-c124-4de7-82f7-b60ed653f328/download/communedatabasecambodia.csv",
+    "license": "CC-BY-4.0",
+    "modified": "2015-12-05T14:25:16.055539",
+    "packageVersion": 1,
+    "portal": "mekong",
+    "resourceId": "8f403a68-c124-4de7-82f7-b60ed653f328",
+    "resourceName": "Commune database of Cambodia (2011)",
+    "resourceUrl": "https://data.opendevelopmentcambodia.net/en/dataset/1d62bb24-d6f1-4c66-99c2-f3b0e7173e4a/resource/8f403a68-c124-4de7-82f7-b60ed653f328/download/communedatabasecambodia.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.boston.gov/api/3/action/datastore_search?resource_id=c2fcc1e3-c38f-44ad-a0cf-e5ea2a6585b5&limit=5000"
+  },
+  "description": "The Street Lighting Division of Public Works maintains 40,000 out of the City's 67,000 electronic streetlights, and oversees the contracting for the rest. It also takes care of 2,800 gas lights and 1,500 fire-alarm lights. This is a legacy dataset containing lattitude and longitude data for over 74,000 City streetlights.",
+  "format": "declarative",
+  "id": "ckan-open.boston.af22598857",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Streetlight Locations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "streetlight-locations",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.boston.gov/dataset/52b0fdad-4037-460c-9c92-290f5774ab2b/resource/c2fcc1e3-c38f-44ad-a0cf-e5ea2a6585b5/download/streetlight-locations.csv",
+    "license": "Open Data Commons Public Domain Dedication and License (PDDL)",
+    "modified": "2016-12-11T22:12:24.192335",
+    "packageVersion": 1,
+    "portal": "boston",
+    "resourceId": "c2fcc1e3-c38f-44ad-a0cf-e5ea2a6585b5",
+    "resourceName": "Streetlight Locations",
+    "resourceUrl": "https://data.boston.gov/dataset/52b0fdad-4037-460c-9c92-290f5774ab2b/resource/c2fcc1e3-c38f-44ad-a0cf-e5ea2a6585b5/download/streetlight-locations.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -71,35 +71,52 @@ fn decode_xml_bytes(bytes: &[u8]) -> String {
     }
 }
 
-fn extract_kml_text(bytes: &[u8]) -> Result<String, IngestError> {
-    if bytes.starts_with(b"PK\x03\x04") {
-        let cursor = Cursor::new(bytes);
-        let mut archive = zip::ZipArchive::new(cursor)
-            .map_err(|error| IngestError::Malformed(format!("invalid KMZ archive: {error}")))?;
-        for index in 0..archive.len() {
-            let file = archive
-                .by_index(index)
-                .map_err(|error| IngestError::Malformed(format!("invalid KMZ entry: {error}")))?;
-            if file.name().to_ascii_lowercase().ends_with(".kml") {
-                if file.size() > 64 * 1024 * 1024 {
-                    return Err(IngestError::Malformed(
-                        "KMZ KML entry exceeds the 64 MiB safety limit".into(),
-                    ));
-                }
-                let mut contents = Vec::new();
-                file.take(64 * 1024 * 1024)
-                    .read_to_end(&mut contents)
-                    .map_err(|error| {
-                        IngestError::Malformed(format!("invalid KMZ entry: {error}"))
-                    })?;
-                return Ok(decode_xml_bytes(&contents));
-            }
-        }
-        return Err(IngestError::Malformed(
-            "KMZ archive does not contain a KML document".into(),
-        ));
+fn extract_archive_bytes(
+    bytes: &[u8],
+    extensions: &[&str],
+    archive_kind: &str,
+) -> Result<Vec<u8>, IngestError> {
+    if !bytes.starts_with(b"PK\x03\x04") {
+        return Ok(bytes.to_vec());
     }
-    Ok(decode_xml_bytes(bytes))
+    let cursor = Cursor::new(bytes);
+    let mut archive = zip::ZipArchive::new(cursor).map_err(|error| {
+        IngestError::Malformed(format!("invalid {archive_kind} archive: {error}"))
+    })?;
+    for extension in extensions {
+        for index in 0..archive.len() {
+            let file = archive.by_index(index).map_err(|error| {
+                IngestError::Malformed(format!("invalid {archive_kind} entry: {error}"))
+            })?;
+            let name = file.name().to_ascii_lowercase();
+            if !name.ends_with(extension) {
+                continue;
+            }
+            if file.size() > 64 * 1024 * 1024 {
+                return Err(IngestError::Malformed(format!(
+                    "{archive_kind} entry exceeds the 64 MiB safety limit"
+                )));
+            }
+            let mut contents = Vec::new();
+            file.take(64 * 1024 * 1024)
+                .read_to_end(&mut contents)
+                .map_err(|error| {
+                    IngestError::Malformed(format!("invalid {archive_kind} entry: {error}"))
+                })?;
+            return Ok(contents);
+        }
+    }
+    Err(IngestError::Malformed(format!(
+        "{archive_kind} archive does not contain a supported document"
+    )))
+}
+
+fn extract_kml_text(bytes: &[u8]) -> Result<String, IngestError> {
+    Ok(decode_xml_bytes(&extract_archive_bytes(
+        bytes,
+        &[".kml"],
+        "KMZ",
+    )?))
 }
 
 fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String> {
@@ -127,11 +144,13 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
                 limit,
             };
             return Ok(Arc::new(move |bytes| {
-                parse_csv_records(bytes, &mapping, &plugin_id)
+                let bytes = extract_archive_bytes(bytes, &[".csv", ".tsv", ".txt"], "CSV")?;
+                parse_csv_records(&bytes, &mapping, &plugin_id)
             }));
         }
         return Ok(Arc::new(move |bytes| {
-            parse_auto_csv(bytes, &plugin_id, limit)
+            let bytes = extract_archive_bytes(bytes, &[".csv", ".tsv", ".txt"], "CSV")?;
+            parse_auto_csv(&bytes, &plugin_id, limit)
         }));
     }
 
@@ -176,7 +195,14 @@ fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String>
         if let Some(mapping) = mapping.as_mut() {
             mapping.limit = limit;
         }
-        parse_json_bytes(bytes, &plugin_id, effective_format, mapping.as_ref(), limit)
+        let bytes = extract_archive_bytes(bytes, &[".geojson", ".json"], "JSON")?;
+        parse_json_bytes(
+            &bytes,
+            &plugin_id,
+            effective_format,
+            mapping.as_ref(),
+            limit,
+        )
     }))
 }
 
@@ -403,6 +429,25 @@ mod tests {
         assert_eq!(entities[0].label.as_deref(), Some("Compressed"));
         assert_eq!(entities[0].latitude, 41.5);
         assert_eq!(entities[0].longitude, 2.5);
+    }
+
+    #[test]
+    fn zipped_csv_and_geojson_entries_are_extracted() {
+        let csv = b"name,latitude,longitude\nCompressed,10.5,-20.25\n";
+        let mut bytes = Vec::new();
+        {
+            let mut writer = zip::ZipWriter::new(Cursor::new(&mut bytes));
+            writer
+                .start_file("rows.csv", zip::write::SimpleFileOptions::default())
+                .unwrap();
+            writer.write_all(csv).unwrap();
+            writer.finish().unwrap();
+        }
+        let extracted = extract_archive_bytes(&bytes, &[".csv", ".tsv", ".txt"], "CSV").unwrap();
+        let entities = parse_auto_csv(&extracted, "test.zip", 10).unwrap();
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].latitude, 10.5);
+        assert_eq!(entities[0].longitude, -20.25);
     }
 
     #[test]

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Agw_sites&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Sites where earth resources have been demonstrated. This includes metallics, industrial minerals and construction materials, but excludes oil, gas and groundwater resources which are recorded in OILGAS and BORES datasets. OILGAS will be available for external users within Petroleum Mapshare. It is thought that groundwater resources will be available to external users within a CLPR (Catchment and Land Protection) Mapshare View. The data is derived from Minerals and Petroleums RDBMS, which is known as VICMINE. Information on each site has been compiled mostly from historical literature, with only selected major sites visited in the field. NOTES CONCERNING GEOVIC \"Mines and Mineral Occurrence\" DISPLAY --------------------------------------------------------------------------------------------",
+  "format": "declarative",
+  "id": "ckan-open.victoria.5a7dddaea4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Mines and Mineral Occurrence Sites \u2014 Minsite WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "mines-and-mineral-occurrence-sites",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:48:10.343592",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "67ed022d-bbc8-4538-a016-e6f18e6a2f46",
+    "resourceName": "MINSITE WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

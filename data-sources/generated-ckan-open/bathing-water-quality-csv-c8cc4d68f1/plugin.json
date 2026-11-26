@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://msp-opendata-marineplan.hub.arcgis.com/api/download/v1/items/b2321b2279a54af697523f63398ddeaa/csv?layers=1"
+  },
+  "description": "-",
+  "fieldMapping": {
+    "id": "OBJECTID",
+    "latitude": "Y",
+    "longitude": "X"
+  },
+  "format": "declarative",
+  "id": "ckan-open.ireland.c8cc4d68f1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Bathing Water Quality \u2014 CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bathing-water-quality",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://msp-opendata-marineplan.hub.arcgis.com/datasets/b2321b2279a54af697523f63398ddeaa_1",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-25T11:13:49.176519",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "9f74f9b6-d2be-442c-9d3e-85d523a9fb33",
+    "resourceName": "CSV",
+    "resourceUrl": "https://msp-opendata-marineplan.hub.arcgis.com/api/download/v1/items/b2321b2279a54af697523f63398ddeaa/csv?layers=1",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,4 +1,4 @@
-# SBMP BAZ — Geojson
+# SBMP BAZ — GeoJSON
 
 WorldWideView data-source package generated from a CKAN open-data resource.
 

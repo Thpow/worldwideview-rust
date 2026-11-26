@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Anv1750_evcbcs&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This is a derived dataset that delineates the current Bioregional Conservation Status of EVCs within the modeled 1750 EVC dataset. The dataset is derived from a combination of both Victorian bioregions (VBIOREG100) and the modeled 1750 EVC dataset (NV1750_EVC), with an assigned conservation status on the basis of unique Bioregion EVC units. The dataset underpins the implementation of Victoria's Native Vegetation Management Framework, and the preparation of Regional Vegetation Plans in addition to other biodiversity planning. The dataset requires upgrading when either of the two input datasets change. Note erratum under Data Quality-Completeness-Classification",
+  "format": "declarative",
+  "id": "ckan-open.victoria.00545a4de9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Native Vegetation - Modelled 1750 Ecological Vegetation Classes (with Bioregional Conservation",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "native-vegetation-modelled-1750-ecological-vegetation-classes-with-bioregional-conservation-sta",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:54:24.589471",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "34c1eab1-1d55-4834-9656-bfe2712a8b05",
+    "resourceName": "NV1750_EVCBCS WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

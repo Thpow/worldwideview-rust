@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/6ea967e9-31a1-4139-a6f0-2fb6d0d9f5bf/resource/4a9048ab-efc1-4c7b-a43f-1403d42f70a5/download/program-list.csv"
+  },
+  "description": "The [Summer Safety Plan](https://www.toronto.ca/wp-content/uploads/2026/05/8fd0-Final-DraftSummer-Safety-Plan.pdf) includes a wide range of programs and services focused on prevention, intervention, response, and community well-being. This includes summer camps, sports and recreation, arts and leadership programs, job and training opportunities, mental health and well-being supports, community events, and extended youth programming across Toronto. This dataset includes all the summer safety program currently available. Some programs may operate in multiple locations. Only programs that provided exact location information have address information shown.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.toronto.a65db5c949",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Summer Safety Plan \u2014 Program List.csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "summer-safety-plan",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/6ea967e9-31a1-4139-a6f0-2fb6d0d9f5bf/resource/4a9048ab-efc1-4c7b-a43f-1403d42f70a5/download/program-list.csv",
+    "license": "open-government-licence-toronto",
+    "modified": "2026-11-23T21:58:31.297257",
+    "packageVersion": 1,
+    "portal": "toronto",
+    "resourceId": "4a9048ab-efc1-4c7b-a43f-1403d42f70a5",
+    "resourceName": "Program List.csv",
+    "resourceUrl": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/6ea967e9-31a1-4139-a6f0-2fb6d0d9f5bf/resource/4a9048ab-efc1-4c7b-a43f-1403d42f70a5/download/program-list.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

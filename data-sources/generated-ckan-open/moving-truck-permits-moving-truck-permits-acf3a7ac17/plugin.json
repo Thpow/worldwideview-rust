@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.boston.gov/api/3/action/datastore_search?resource_id=fde6709d-62a7-4523-a8eb-76eac2004f4b&limit=5000"
+  },
+  "description": "This dataset is a daily export of all moving truck permits issued by the city. Both the raw data and the interactive map are updated daily with the latest available data. Please note that not all permit locations in the raw data can be geocoded automatically, and these permits are therefore not included in the interactive map. These permits are still included in the tabular dataset.",
+  "format": "declarative",
+  "id": "ckan-open.boston.acf3a7ac17",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Moving Truck Permits",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "moving-truck-permits",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.boston.gov/dataset/5b83680a-0df4-45b0-94e0-9ab1c420d0d2/resource/fde6709d-62a7-4523-a8eb-76eac2004f4b/download/tmpjwnwta51.csv",
+    "license": "Open Data Commons Public Domain Dedication and License (PDDL)",
+    "modified": "2026-11-26T16:35:50.706071",
+    "packageVersion": 1,
+    "portal": "boston",
+    "resourceId": "fde6709d-62a7-4523-a8eb-76eac2004f4b",
+    "resourceName": "Moving Truck Permits",
+    "resourceUrl": "https://data.boston.gov/dataset/5b83680a-0df4-45b0-94e0-9ab1c420d0d2/resource/fde6709d-62a7-4523-a8eb-76eac2004f4b/download/tmpjwnwta51.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.epa.ie/geoserver/INSPIRE/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=INSPIRE%3AINSPIRE_RBMPC2_ProtectedLines_DesignatedWaters_FreshwaterFish&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.ireland.eadbbfe823",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "inspire-wfd-register-of-protected-areas-river-water-bodies-for-drinking-water \u2014 Download Service",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "inspire-wfd-register-of-protected-areas-river-water-bodies-for-drinking-water",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gis.epa.ie/geoserver/wms?request=GetCapabilities&namespace=INSPIRE",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2019-06-23T05:05:00.866939",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "05f27924-6005-433c-b57b-53da3518b913",
+    "resourceName": "Download Service",
+    "resourceUrl": "https://gis.epa.ie/geoserver/INSPIRE/ows?service=WFS&version=1.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

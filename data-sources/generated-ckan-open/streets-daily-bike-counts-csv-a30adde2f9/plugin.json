@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.boston.gov/api/3/action/datastore_search?resource_id=9c3c421e-5764-4d8d-8a6c-a4d5fa4a67c9&limit=5000"
+  },
+  "description": " In 2016, we began a new annual bicycle count program using automated technology. We collect data at almost 90 locations across the City a few times per year. This dataset contains daily (24-hour) traffic count summaries collected by the Boston Transportation Department (BTD) at designated count locations. Each record represents a single count location on a specific date, including total bicycle and motor-vehicle volumes over 24 hours, plus AM and PM commute-window subtotals and corresponding bicycle mode-share metrics. The dataset also includes basic location (lat/long) and contextual fields (weather, month/season). To view the data interactively, visit the Boston Bike Counts Viewer . For more information, visit our Bike Data page or contact betterbikelanes@boston.gov. ",
+  "format": "declarative",
+  "id": "ckan-open.boston.a30adde2f9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Streets Daily Bike Counts \u2014 CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "streets-daily-bike-counts",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://boston.maps.arcgis.com/home/item.html?id=2c0153cb05c84516aa23f221800887d3",
+    "license": "Open Data Commons Public Domain Dedication and License (PDDL)",
+    "modified": "2026-11-08T15:15:34.779779",
+    "packageVersion": 1,
+    "portal": "boston",
+    "resourceId": "9c3c421e-5764-4d8d-8a6c-a4d5fa4a67c9",
+    "resourceName": "CSV",
+    "resourceUrl": "https://data.boston.gov/dataset/9344a630-7a6d-4554-b741-915c78a26d19/resource/9c3c421e-5764-4d8d-8a6c-a4d5fa4a67c9/download/streets_daily_bike_counts.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

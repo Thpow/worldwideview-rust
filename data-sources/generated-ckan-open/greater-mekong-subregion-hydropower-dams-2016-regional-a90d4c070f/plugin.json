@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.opendevelopmentmekong.net/api/3/action/datastore_search?resource_id=6a1f0252-f961-4de5-a97f-6480239a5b8c&limit=5000"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.mekong.a90d4c070f",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Greater Mekong Subregion hydropower dams (2016) \u2014 Regional Hydrodam (2016) (mekong)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "greater-mekong-subregion-hydropower-dams-2016",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.laos.opendevelopmentmekong.net/lo/dataset/1a9e3d91-6916-4b6a-a131-b2c6b8f8387e/resource/6a1f0252-f961-4de5-a97f-6480239a5b8c/download/regionaldams.csv",
+    "license": "CC-BY-4.0",
+    "modified": "2016-09-30T12:49:13.738990",
+    "packageVersion": 1,
+    "portal": "mekong",
+    "resourceId": "6a1f0252-f961-4de5-a97f-6480239a5b8c",
+    "resourceName": "Regional Hydrodam (2016) ",
+    "resourceUrl": "https://data.laos.opendevelopmentmekong.net/lo/dataset/1a9e3d91-6916-4b6a-a131-b2c6b8f8387e/resource/6a1f0252-f961-4de5-a97f-6480239a5b8c/download/regionaldams.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/6ac4569e-fd37-4cbc-ac63-db3624c5f6a2/resource/d6089672-bdf7-4857-8ea8-90da826fcfa1/download/street-tree-data-4326.geojson"
+  },
+  "description": "This data primarily pertains to City-owned trees located on road allowances across Toronto. The intent of the database is to provide an inventory of City owned-trees on the road allowance for inspection and maintenance. Urban Forestry has had requests to determine ownership of trees within the road allowance, and where this has confirmed private ownership, these trees may be in the database as well for future reference. The dataset is limited to the City of Toronto boundaries and is best utilized when overlaid with the City's Street Centreline file. This shape file should not be used for ownership verification. The positioning shown is not accurate as the tree data has been geographically coded to the parcel address, and this will incorrectly indicate the tree location within the private p",
+  "format": "declarative",
+  "id": "ckan-open.toronto.43c92d9288",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Street Tree Data \u2014 Street Tree Data - 4326.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "street-tree-data",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/6ac4569e-fd37-4cbc-ac63-db3624c5f6a2/resource/d6089672-bdf7-4857-8ea8-90da826fcfa1/download/street-tree-data-4326.geojson",
+    "license": "open-government-licence-toronto",
+    "modified": "2026-11-23T21:15:37.691640",
+    "packageVersion": 1,
+    "portal": "toronto",
+    "resourceId": "d6089672-bdf7-4857-8ea8-90da826fcfa1",
+    "resourceName": "Street Tree Data - 4326.geojson",
+    "resourceUrl": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/6ac4569e-fd37-4cbc-ac63-db3624c5f6a2/resource/d6089672-bdf7-4857-8ea8-90da826fcfa1/download/street-tree-data-4326.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

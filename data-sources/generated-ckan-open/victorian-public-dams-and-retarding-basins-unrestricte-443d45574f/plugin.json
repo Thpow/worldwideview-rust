@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Apublic_dam_retarding_basin_points_unrestricted&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "This dataset represents public dams and retarding basins in Victoria. The dataset is a point dataset. This is the unrestricted version of the data for display on the DEECA public website. For Water Corporations, Parks Victoria and AGL Hydro, this data is an extract from the FloodZoom Dams Portal used for annual dam safety reporting. The Dams Portal has two types of water storages, namely Facilities and Reservoirs. A facility can have many water bodies e.g., a water treatment plant with many ponds. A reservoir can have many dams e.g., one body of water with one main dam and several saddle dams. It is Water Storage Locations layer, one of datasets displayed in the interactive map https://mapshare.vic.gov.au/webmap/owof_storages/. This interactive webmap is embedded in https://www.water.vic.g",
+  "format": "declarative",
+  "id": "ckan-open.victoria.443d45574f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Victorian Public Dams and Retarding Basins - Unrestricted \u2014 Public DAM Retarding BASIN Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "victorian-public-dams-and-retarding-basins-unrestricted",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:09:42.085356",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "c6741cdc-dfb2-4019-ac7b-6dad4df33c91",
+    "resourceName": "PUBLIC_DAM_RETARDING_BASIN_POINTS_UNRESTRICTED WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

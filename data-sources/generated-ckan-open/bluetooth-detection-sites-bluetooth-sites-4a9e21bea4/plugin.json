@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.sa.gov.au/data/dataset/54b072b7-ce24-48f5-9b57-e5e9bf380c00/resource/428f2fed-f206-4ade-8043-9597643ea2c8/download/bluetoothsites.zip"
+  },
+  "description": "This dataset defines the location of all Bluetooth traffic detection sites.",
+  "fieldMapping": {
+    "id": "Id",
+    "label": "Name",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.southaustralia.4a9e21bea4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Bluetooth Detection Sites \u2014 Bluetooth sites",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bluetooth-detection-sites",
+    "formatKind": "zip",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.sa.gov.au/data/dataset/54b072b7-ce24-48f5-9b57-e5e9bf380c00/resource/428f2fed-f206-4ade-8043-9597643ea2c8/download/bluetoothsites.zip",
+    "license": "Creative Commons Attribution",
+    "modified": "2017-07-24T06:27:33.057491",
+    "packageVersion": 1,
+    "portal": "south-australia",
+    "resourceId": "428f2fed-f206-4ade-8043-9597643ea2c8",
+    "resourceName": "Bluetooth sites",
+    "resourceUrl": "https://data.sa.gov.au/data/dataset/54b072b7-ce24-48f5-9b57-e5e9bf380c00/resource/428f2fed-f206-4ade-8043-9597643ea2c8/download/bluetoothsites.zip",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

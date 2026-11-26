@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/microclimate-sensors-data/exports/geojson"
+  },
+  "description": " This dataset contains climate readings from climate sensors located within the City. The data is updated every fifteen minutes and can be used to determine variations in microclimate changes throughout the day. This data includes: - Ambient air temperature - Relative humidity - Atmospheric pressure - Wind speed and direction - Gust wind speed - Particulate matter 2.5 - Particulate matter 10 - Noise Note this dataset may not contain a reading every 15 minutes as the sensor devices might not have a reading for each value. There may be some situations where no readings are reported. ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.31abb0ace1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Microclimate sensors data \u2014 Microclimate sensors data Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "microclimate-sensors-data",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/microclimate-sensors-data",
+    "license": "other-open",
+    "modified": "2024-09-05T17:06:14.076925",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "735df10e-5bc5-442d-a5b6-ed7fc18670c6",
+    "resourceName": "Microclimate sensors data GEOJSON",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/microclimate-sensors-data/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

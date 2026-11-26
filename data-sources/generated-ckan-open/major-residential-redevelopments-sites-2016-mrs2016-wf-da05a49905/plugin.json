@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Amrs2016&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This data is now obsolete, see latest Major Residential Redevelopment Sites in UDP. The Urban Development Program monitors and reports on major residential redevelopment projects across metropolitan Melbourne. Major redevelopment projects are those comprising ten or more dwellings. Data is collected from commercial data sources and through analysis of aerial imagery, and is verified through consultations with local council representatives. These include projects which may have an existing planning permit, or are in the planning processes, those that are current under construction, as well as potential longer term projects on sites that local councils have identified for residential purposes. A timing classification is attributed to each project based on commercial data sources, consultatio",
+  "format": "declarative",
+  "id": "ckan-open.victoria.da05a49905",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Major Residential Redevelopments Sites 2016 \u2014 Mrs2016 WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "major-residential-redevelopments-sites-2016",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:28:04.810156",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "996ac811-a23a-482f-a8ae-86cc5849c7db",
+    "resourceName": "MRS2016 WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

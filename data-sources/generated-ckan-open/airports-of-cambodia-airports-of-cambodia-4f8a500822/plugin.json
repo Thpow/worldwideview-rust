@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.opendevelopmentmekong.net/dataset/218444e7-d5f9-43e1-b9e6-bda1fc038707/resource/13cebfa4-ee22-4767-90c0-a371dac88032/download/khmairport2015.geojson"
+  },
+  "description": "This dataset show about the point location of airports both international and national airports in Cambodia. The points also have additional information including attributes (name, type, ICAO and IATA code). The data was extracted from Open Flights database via Environment Operations Centre.",
+  "format": "declarative",
+  "id": "ckan-open.mekong.4f8a500822",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Airports of Cambodia (mekong)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "airports-of-cambodia",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.opendevelopmentmekong.net/dataset/218444e7-d5f9-43e1-b9e6-bda1fc038707/resource/13cebfa4-ee22-4767-90c0-a371dac88032/download/khmairport2015.geojson",
+    "license": "CC-BY-SA-4.0",
+    "modified": "2017-01-17T02:48:19.014191",
+    "packageVersion": 1,
+    "portal": "mekong",
+    "resourceId": "13cebfa4-ee22-4767-90c0-a371dac88032",
+    "resourceName": "Airports of Cambodia",
+    "resourceUrl": "https://data.opendevelopmentmekong.net/dataset/218444e7-d5f9-43e1-b9e6-bda1fc038707/resource/13cebfa4-ee22-4767-90c0-a371dac88032/download/khmairport2015.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

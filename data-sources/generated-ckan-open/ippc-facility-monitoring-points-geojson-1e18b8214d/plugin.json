@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=EPA%3AIPPC_MonitoringPts&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "The location of monitoring points from IPPC (Integrated Pollution Provention and Control) facilities (EPA Licensed, applied, closed etc.)",
+  "format": "declarative",
+  "id": "ckan-open.ireland.1e18b8214d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "IPPC Facility Monitoring Points \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "ippc-facility-monitoring-points",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA:IPPC_MonitoringPts&maxFeatures=50&outputFormat=application%2Fjson",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T11:51:06.305077",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "7b40fddc-227b-4286-84f7-17997d04eecb",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA:IPPC_MonitoringPts&maxFeatures=50&outputFormat=application%2Fjson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

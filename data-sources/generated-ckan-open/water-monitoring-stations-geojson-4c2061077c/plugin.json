@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "http://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=EPA%3AMON_WaterStations&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Water monitoring stations used by the EPA and Local Authorities are registered on EDEN Monitoring Data System by an application called the Monitoring Station Tool (MST). This tool applies a unique code to river, lake, transitional, coastal or groundwater stations registered on it.",
+  "format": "declarative",
+  "id": "ckan-open.ireland.4c2061077c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Water Monitoring Stations \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "water-monitoring-stations",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://gis.epa.ie/geoserver/EPA/wms?service=WMS&version=1.1.0&request=GetMap&layers=EPA:MON_WaterStations&styles=&bbox=32338.289353234202,20912.8595817428,334321.4866864296,458032.4491606488&width=530&height=768&srs=EPSG:29902&format=image%2Fpng",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T11:56:27.350632",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "f6a7ff8d-9fad-4925-937e-84f603a86dd6",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "http://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA:MON_WaterStations&maxFeatures=50&outputFormat=application%2Fjson&srsName=EPSG:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

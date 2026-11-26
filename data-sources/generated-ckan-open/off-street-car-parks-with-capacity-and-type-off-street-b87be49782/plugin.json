@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=bff5e63f-202b-40ad-a14a-38a74a4f0cd3&limit=5000"
+  },
+  "description": "Data collected as part of the City of Melbourne's Census of Land Use and Employment (CLUE). The data covers the period 2002-2022. The number of off-street car parking spaces per property is recorded in CLUE. Car parking can be classified as: \u2022 Commercial: Car parking in a publicly accessible, paid parking facility \u2022 Residential: Car parking in a residential building or property \u2022 Private: Car parking in a non-residential building that is provided for use by staff, customers or visitors. For more information see http://www.melbourne.vic.gov.au/clue",
+  "format": "declarative",
+  "id": "ckan-open.victoria.b87be49782",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Off-street car parks with capacity and type \u2014 Off-street car parks with capacity and type CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "off-street-car-parks-with-capacity-and-type",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/off-street-car-parks-with-capacity-and-type",
+    "license": "other-open",
+    "modified": "2024-02-07T21:53:49.508298",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "bff5e63f-202b-40ad-a14a-38a74a4f0cd3",
+    "resourceName": "Off-street car parks with capacity and type CSV",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/off-street-car-parks-with-capacity-and-type/exports/csv?delimiter=%2C",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

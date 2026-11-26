@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "kml",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoscience.nt.gov.au/contents/prod/Downloads/Drilling/CORE_SAMPLES_kml.zip"
+  },
+  "description": "The NT Core Library Catalogue is a subset of COREDAT, containing information on mineral and petroleum drillcore and cuttings held at the Department of Industry, Tourism and Trade core facilities in Darwin and Alice Springs. The inventory includes core and cuttings submitted by mineral and petroleum exploration companies, other NT government agencies and Northern Territory Geological Survey (NTGS). You can search drill core and cuttings which are catalogued in the drill core database http://geoscience.nt.gov.au/core.html",
+  "format": "declarative",
+  "id": "ckan-open.northernterritory.8f7161c607",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-kml"
+  ],
+  "name": "Northern Territory Core Library \u2014 Core Library (KML)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "water-bore-cuttings",
+    "formatKind": "kml",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.ntlis.nt.gov.au/metadata/export_data?type=html&metadata_id=FBAE8EE369B0E2A0E040CD9B21441A85",
+    "license": "Creative Commons Attribution",
+    "modified": "2020-06-23T02:43:56.271128",
+    "packageVersion": 1,
+    "portal": "northern-territory",
+    "resourceId": "59443211-5cba-4e3c-b2a3-5d9a8f130cf2",
+    "resourceName": "Core Library (KML)",
+    "resourceUrl": "https://geoscience.nt.gov.au/contents/prod/Downloads/Drilling/CORE_SAMPLES_kml.zip",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/b63cc627-b689-4d0e-ae31-5b4ee8752f71/resource/16551c16-9f65-445e-bac8-2b879f4e59b2/download/bridges-elevated-roadways-and-culverts-accessible-excel-4326.geojson"
+  },
+  "description": "**This data set is retired. A new data set replaces at: [Bridge Structure](https://open.toronto.ca/dataset/bridge-structure)** The dataset contains bridges, elevated roadways, and culverts information and their location information. The dataset is limited to the City of Toronto geographical boundary. The dataset is presented in two formats as ESRI Point Shapefile and accessible MS Excel file. Each record in the datasets has Structure Id, Structure Type, Structure Class, Location Description, Ownership, Year Built, Steward, Category, Ward No, District No, and Contact Information. With each record, there are 2 sets of coordinates identifying the location in WGS1984 datum Longitude & Latitude coordinate system and NAD1927 datum (1974 adjustment) & projected in 3 degree modified transverse mer",
+  "format": "declarative",
+  "id": "ckan-open.toronto.3047cf07f5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Bridges, Elevated Roadways, and Culverts in Toronto",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bridges-elevated-roadways-and-culverts-in-toronto",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/b63cc627-b689-4d0e-ae31-5b4ee8752f71/resource/16551c16-9f65-445e-bac8-2b879f4e59b2/download/bridges-elevated-roadways-and-culverts-accessible-excel-4326.geojson",
+    "license": "open-government-licence-toronto",
+    "modified": "2026-11-24T18:32:31.198909",
+    "packageVersion": 1,
+    "portal": "toronto",
+    "resourceId": "16551c16-9f65-445e-bac8-2b879f4e59b2",
+    "resourceName": "bridges-elevated-roadways-and-culverts-accessible-excel - 4326.geojson",
+    "resourceUrl": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/b63cc627-b689-4d0e-ae31-5b4ee8752f71/resource/16551c16-9f65-445e-bac8-2b879f4e59b2/download/bridges-elevated-roadways-and-culverts-accessible-excel-4326.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.africa/dataset/d8faca49-223e-4460-a56b-d86a44299bfa/resource/6133c6b6-5a4f-4eef-8937-3aefd9a80a65/download/cartodb-query-5.csv"
+  },
+  "description": "Tanzanian forest-related data sets and analyses",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "lat",
+    "longitude": "lon",
+    "timestamp": "date"
+  },
+  "format": "declarative",
+  "id": "ckan-open.openafrica.137dd2ba23",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Tanzania Forestry Datasets",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "tanzania-forestry-datasets",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://www.globalforestwatch.org/country/TZA",
+    "license": "Creative Commons Attribution",
+    "modified": "2016-03-17T13:43:23.905222",
+    "packageVersion": 1,
+    "portal": "openafrica",
+    "resourceId": "6133c6b6-5a4f-4eef-8937-3aefd9a80a65",
+    "resourceName": "2001-2014 - Tanzania Tree Cover and Tree Cover loss Data",
+    "resourceUrl": "https://open.africa/dataset/d8faca49-223e-4460-a56b-d86a44299bfa/resource/6133c6b6-5a4f-4eef-8937-3aefd9a80a65/download/cartodb-query-5.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

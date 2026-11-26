@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Aformer_mining_features_crown&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Land where special permission must be obtained for Mining and/or Exploration. This layer was developed for land classification for the Mineral Resources (Sustainable Development) Act 1990 This layer is derived mostly from selections from Public Land Management PLM25. Other sources of data include PLM100_V_MMT_WILDLIFE_MGMT for wildlife reserves, PLM100_V_MMT_HERITAGE_RIVER for heritage rivers, PLM100_V_MMT_NATRL_CATCHMENT for natural catchemnt area and PLM100_V_MMT_REFERENCE_AREAS for reference areas. The dataset PLM25_MRSDA is an amalgamation of features defined by: Mineral Resources (Sustainable Development) Act 1990 - SCHEDULE 3 Mineral Resources (Sustainable Development) Act 1990 - SECT 6 Mineral Resources (Sustainable Development) Act 1990 - SECT 7 The GeoVic3 layers: Restricted Crown",
+  "format": "declarative",
+  "id": "ckan-open.victoria.6098bbaa13",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Restricted and Unavailable Crown Land for Mining and/or Exploration \u2014 PLM25 MRSDA WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "restricted-and-unavailable-crown-land-for-mining-and-or-exploration",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:48:07.683033",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "dbf97d80-a86d-4232-8539-d25fd6abf21f",
+    "resourceName": "PLM25_MRSDA WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

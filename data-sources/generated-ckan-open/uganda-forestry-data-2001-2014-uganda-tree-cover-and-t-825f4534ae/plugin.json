@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.africa/dataset/ac86a60d-8aae-4826-8aa0-91fb0bd8dbb8/resource/a34f2a4a-d866-49c9-97df-0faf3ad896e9/download/cartodb-query-3.csv"
+  },
+  "description": "Kenyan forest-related data sets and analyses",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "lat",
+    "longitude": "lon",
+    "timestamp": "date"
+  },
+  "format": "declarative",
+  "id": "ckan-open.openafrica.825f4534ae",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Uganda Forestry Data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "uganda-forestry-data",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://www.globalforestwatch.org/country/UGA",
+    "license": "Creative Commons Attribution",
+    "modified": "2016-03-17T11:54:36.908980",
+    "packageVersion": 1,
+    "portal": "openafrica",
+    "resourceId": "a34f2a4a-d866-49c9-97df-0faf3ad896e9",
+    "resourceName": "2001-2014 - Uganda Tree Cover and Tree Cover loss Data",
+    "resourceUrl": "https://open.africa/dataset/ac86a60d-8aae-4826-8aa0-91fb0bd8dbb8/resource/a34f2a4a-d866-49c9-97df-0faf3ad896e9/download/cartodb-query-3.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

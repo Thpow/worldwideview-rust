@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "http://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=EPA%3AWFD_RPA_BATHINGWATERAREAS&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Bathing Water Area profiles referred to in Regulation 5 is to consist of a description of the physical, geographical and hydrological characteristics of the bathing water, as provided for in Directive 2006/7/EC where Designated Bathing Waters exist under S.I. No. 79/2008 and S.I. No. 351/2011 Bathing Water Quality (Amendment) Regulations 2011. EC Bathing Water Profiles - Best Practice and Guidance 2009.",
+  "format": "declarative",
+  "id": "ckan-open.ireland.d5037d9df5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Register of Protected Areas - Bathing Water Areas \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "register-of-protected-areas-bathing-water-areas",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://gis.epa.ie/geoserver/EPA/wms?service=WMS&version=1.1.0&request=GetMap&layers=EPA:WFD_RPA_BATHINGWATERAREAS&styles=&bbox=37972.341000000015,25096.778000000864,333697.9157999996,450319.64880000055&width=534&height=768&srs=EPSG:29902&format=image%2Fpng",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T11:53:19.192401",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "c558c028-609e-42e4-bc37-ffc7289625cd",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "http://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA:WFD_RPA_BATHINGWATERAREAS&maxFeatures=50&outputFormat=application%2Fjson&srsName=EPSG:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

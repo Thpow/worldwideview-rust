@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://bostonopendata-boston.opendata.arcgis.com/api/download/v1/items/465e00f9632145a1ad645a27d27069b4/geojson?layers=2"
+  },
+  "description": "Electric vehicle charging stations located within the City of Boston. ",
+  "format": "declarative",
+  "id": "ckan-open.boston.f3382675e1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Charging Stations \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "charging-stations",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://bostonopendata-boston.opendata.arcgis.com/datasets/boston::charging-stations",
+    "license": "Open Data Commons Public Domain Dedication and License (PDDL)",
+    "modified": "2024-02-08T15:10:46.845102",
+    "packageVersion": 1,
+    "portal": "boston",
+    "resourceId": "8f7cfd9a-dc3d-4ec6-a39c-bb5d4aceb401",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://bostonopendata-boston.opendata.arcgis.com/api/download/v1/items/465e00f9632145a1ad645a27d27069b4/geojson?layers=2",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

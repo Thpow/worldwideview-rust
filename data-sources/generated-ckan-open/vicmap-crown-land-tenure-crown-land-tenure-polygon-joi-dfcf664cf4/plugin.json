@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Av_cl_tenure_polygon_dc&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Part of the Vicmap Crown Land Tenure (Basic) dataset series. This dataset is a decoded version of Vicmap Crown Land Tenure. The model has been designed with simplicity of use in mind. Attributes have been populated with values from the aspatial tables normally supplied with Vicmap Crown Land Tenure. Vicmap Crown Land Tenure is a statewide dataset series that plays a key role in the management of Victoria's Crown land. It was created (June 2003 - Feb 2004) from migrating LCMP layers into the Vicmap structure. The dataset provides information about the Private use of Crown land Parcels and Crown Roads. It contains a number of Tenure types including: - (A) Agricultural including Unused Road licences, Water Frontage licences and Grazing licences, - (L) Lease including Commercial type leases, -",
+  "format": "declarative",
+  "id": "ckan-open.victoria.dfcf664cf4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Vicmap Crown Land Tenure - Crown Land Tenure Polygon joined to Crown Land Tenure Table with",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "vicmap-crown-land-tenure-crown-land-tenure-polygon-joined-to-crown-land-tenure-table-with-decod",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:37:39.102126",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "398062b7-d1b0-43db-991c-71049ada89b0",
+    "resourceName": "V_CL_TENURE_POLYGON_DC WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

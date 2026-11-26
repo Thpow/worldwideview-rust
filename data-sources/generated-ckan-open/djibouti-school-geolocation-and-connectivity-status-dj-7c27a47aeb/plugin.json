@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.humdata.org/dataset/506010a5-289a-4a25-8547-c034dc02eae6/resource/a0a1147b-20be-4960-9748-e44de192a3a1/download/djibouti-school-geolocation-connectivity-data.csv"
+  },
+  "description": "Location, name, education level, and connectivity status for 428 schools in Djibouti, collected and validated by Giga and Djibouti Minist\u00e8re de l\u2019\u00c9ducation Nationale et de la Formation Professionnelle (MENFOP). [Giga](https://giga.global/) is an ITU\u2013UNICEF joint initiative to connect every school to the internet and every young person to information, opportunity and choice. Data was sourced from Giga Maps, the largest open and live global map of schools and their connectivity status: [maps.giga.global](https://maps.giga.global)",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.hdx.7c27a47aeb",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Djibouti \u2014 djibouti-school-geolocation-connectivity-data.csv",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "djibouti-school-geolocation-and-connectivity-status",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.humdata.org/dataset/506010a5-289a-4a25-8547-c034dc02eae6/resource/a0a1147b-20be-4960-9748-e44de192a3a1/download/djibouti-school-geolocation-connectivity-data.csv",
+    "license": "Creative Commons Attribution International (CC BY)",
+    "modified": "2026-06-24T15:59:53.349390",
+    "packageVersion": 1,
+    "portal": "hdx",
+    "resourceId": "a0a1147b-20be-4960-9748-e44de192a3a1",
+    "resourceName": "djibouti-school-geolocation-connectivity-data.csv",
+    "resourceUrl": "https://data.humdata.org/dataset/506010a5-289a-4a25-8547-c034dc02eae6/resource/a0a1147b-20be-4960-9748-e44de192a3a1/download/djibouti-school-geolocation-connectivity-data.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

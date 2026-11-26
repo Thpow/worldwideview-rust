@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=0562537b-aa8f-422f-aec1-2f168b32a4ef&limit=5000"
+  },
+  "description": "Information collected as part of the ongoing registration of schools. School details include name, school sector, school type, address, phone. ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.580e30034e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "School Locations 2019",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "school-locations-time-series",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://content.vic.gov.au/sites/default/files/2026-11/dv279-schoollocations2019.csv",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2019-07-02T04:46:05.502551",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "0562537b-aa8f-422f-aec1-2f168b32a4ef",
+    "resourceName": "School locations 2019",
+    "resourceUrl": "https://content.vic.gov.au/sites/default/files/2026-11/dv279-schoollocations2019.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

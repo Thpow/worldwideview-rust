@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Anv2005_ffg_comm&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This is a derived dataset displaying the distribution of threatened vegetation communities listed under the Flora and Fauna Guarantee Act (1988). Communities have been matched to one of more Ecological Vegetation Classes (EVCs), and the bioregions in which they occur. Community locations and extent are implied from the extent of the most floristically similar EVCs, and the bioregions in which the EVCs occur. The \"distribution\" field indicates the range of the listed community within a BioEVC, and the extent to which the range of a community might extend beyond BioEVC boundaries. This dataset is currently under review to include additional listed communities",
+  "format": "declarative",
+  "id": "ckan-open.victoria.798bad3209",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Native Vegetation - Flora and Fauna Guarantee Act Listed Communities \u2014 Nv2005 FFG COMM WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "native-vegetation-flora-and-fauna-guarantee-act-listed-communities",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:25:27.011176",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "bcdf9952-a9f1-40d8-a36b-56366d8a3e8a",
+    "resourceName": "NV2005_FFG_COMM WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

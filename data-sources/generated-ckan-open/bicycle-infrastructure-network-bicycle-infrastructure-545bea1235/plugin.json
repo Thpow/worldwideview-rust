@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.transport.vic.gov.au/dataset/6cb739f0-ccf1-47a2-b215-192daf1e501a/resource/93e3301d-c559-44df-9435-01dfcad10794/download/bicycle_infrastructure_network.geojson"
+  },
+  "description": "This dataset shows the cycling infrastructure across Metropolitan Melbourne, Geelong, Ballarat and Bendigo. The dataset was extracted and modified using data from [OpenStreetMap (OSM)](https://www.openstreetmap.org/copyright) and simplified into high\\-level categories of cycling infrastructure as outlined in the supporting documentation. The OSM data has been enhanced by the Department of Transport and Planning (DTP) to increase the coverage and detail of cycling infrastructure in these regions. **Disclaimer** While every measure has been taken by DTP to ensure accuracy, errors may remain in the dataset. ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.545bea1235",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Bicycle Infrastructure Network",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bicycle-infrastructure-network",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.transport.vic.gov.au/dataset/6cb739f0-ccf1-47a2-b215-192daf1e501a/resource/93e3301d-c559-44df-9435-01dfcad10794/download/bicycle_infrastructure_network.geojson",
+    "license": "unknown",
+    "modified": "2025-06-05T01:13:25.028766",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "93e3301d-c559-44df-9435-01dfcad10794",
+    "resourceName": "Bicycle Infrastructure Network",
+    "resourceUrl": "https://opendata.transport.vic.gov.au/dataset/6cb739f0-ccf1-47a2-b215-192daf1e501a/resource/93e3301d-c559-44df-9435-01dfcad10794/download/bicycle_infrastructure_network.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

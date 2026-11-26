@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=3de6bec4-221c-4f9e-aebc-780b6841e55c&limit=5000"
+  },
+  "description": "This dataset contains counts of bicycles from permanent detectors installed on Toronto streets and multi-use paths. The City uses the data to monitor trends in people cycling and the seasonal use of bicycle lanes. Additional new count stations are being added to the system and the data will be brought online when data validation is completed. The following files showing different views of the data are available: * **Detector Locations (cycling\\_permanent\\_counts\\_locations)**: Location and metadata of each detector. This table references the [City of Toronto's Street Centreline](https://open.toronto.ca/dataset/toronto-centreline-tcl/) dataset. * **Daily Counts (cycling\\_permanent\\_counts\\_daily)**: Total daily counts by location and direction * **15-minute Counts (cycling\\_permanent\\_count",
+  "format": "declarative",
+  "id": "ckan-open.toronto.ac03032d0f",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Permanent Bicycle Counters \u2014 cycling permanent counts locations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "permanent-bicycle-counters",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/3de6bec4-221c-4f9e-aebc-780b6841e55c",
+    "license": "open-government-licence-toronto",
+    "modified": "2025-06-30T20:08:52.830035",
+    "packageVersion": 1,
+    "portal": "toronto",
+    "resourceId": "3de6bec4-221c-4f9e-aebc-780b6841e55c",
+    "resourceName": "cycling_permanent_counts_locations",
+    "resourceUrl": "https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/3de6bec4-221c-4f9e-aebc-780b6841e55c",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

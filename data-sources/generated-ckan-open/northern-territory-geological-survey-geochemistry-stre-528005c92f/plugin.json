@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoscience.nt.gov.au/contents/prod/Downloads/Geochemistry/GEOCHEMISTRY_STREAMS_csv.zip"
+  },
+  "description": "Northern Territory Geological Survey (NTGS) Geochemistry datasets contain information on available open file geochemical data from companies and/or the NTGS collected on stream sediments. The data is captured by the department via compulsory reporting from exploration companies or analyses done by NTGS geologists.",
+  "fieldMapping": {
+    "id": "ID",
+    "label": "Title",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.northernterritory.528005c92f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Northern Territory Geological Survey - Geochemistry - Stream Sediment \u2014 Geochemistry - Stream",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "northern-territory-geological-survey-geochemistry-stream-sediment",
+    "formatKind": "zip",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.ntlis.nt.gov.au/metadata/export_data?type=html&metadata_id=66C8BD60B438D7F0E050CD9B21441F85",
+    "license": "Creative Commons Attribution",
+    "modified": "2020-06-25T06:26:29.842562",
+    "packageVersion": 1,
+    "portal": "northern-territory",
+    "resourceId": "39146c53-ffc4-4073-939e-433cada4dd7a",
+    "resourceName": "Geochemistry - Stream Sediment (CSV)",
+    "resourceUrl": "https://geoscience.nt.gov.au/contents/prod/Downloads/Geochemistry/GEOCHEMISTRY_STREAMS_csv.zip",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.africa/dataset/ff4325d6-0c91-46df-8299-ff7ffcbdbea1/resource/d4c5ed0c-ce76-47b0-8d85-2bc0d3ceb1f7/download/cartodb-query-4.csv"
+  },
+  "description": "Nigerian forest-related data sets and analyses",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "lat",
+    "longitude": "lon",
+    "timestamp": "date"
+  },
+  "format": "declarative",
+  "id": "ckan-open.openafrica.cee27db5d4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Nigerian Forestry Datasets",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "nigerian-forestry-datasets",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://www.globalforestwatch.org/country/NGA",
+    "license": "Creative Commons Attribution",
+    "modified": "2016-03-17T13:15:11.593153",
+    "packageVersion": 1,
+    "portal": "openafrica",
+    "resourceId": "d4c5ed0c-ce76-47b0-8d85-2bc0d3ceb1f7",
+    "resourceName": "2001-2014 - Nigeria Tree Cover and Tree Cover loss Data",
+    "resourceUrl": "https://open.africa/dataset/ff4325d6-0c91-46df-8299-ff7ffcbdbea1/resource/d4c5ed0c-ce76-47b0-8d85-2bc0d3ceb1f7/download/cartodb-query-4.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data-melbournewater.opendata.arcgis.com/api/download/v1/items/c88a41b40ed6425f91845fd8f7f1c6a6/geojson?layers=1"
+  },
+  "description": "Area representing the watershed / hydraulic catchment of major waterways. The \"Major Catchment\" layer divides each Primary catchment into the tributaries of a primary river. The delineation of a Major Catchment is by the watershed (natural or constructed) of a major drain or watercourse. Examples of major catchments are: Tributary of Yarra River, Darebin Creek, Tarago River and Corhanwarrbul Creek. This dataset provides a consolidated and consistent set of drainage catchments covering the entire Port Phillip and Westernport catchment area (Melbourne Water\u2019s area of responsibility for waterways and drainage). The primary purpose of this layer is for the hydraulic modelling of catchments and waterways, and/or calculations. Additional uses: Asset creation and numberingFlood Plain MappingDrain",
+  "format": "declarative",
+  "id": "ckan-open.victoria.65d025173f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Catchments - Major Catchments of Melbourne's River Basins \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "catchments-major-catchments-of-melbournes-river-basins",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data-melbournewater.opendata.arcgis.com/datasets/c88a41b40ed6425f91845fd8f7f1c6a6_1",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2024-06-12T22:56:44.554990",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "dc42118b-3024-44ac-bec8-3e5e219bddbb",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://data-melbournewater.opendata.arcgis.com/api/download/v1/items/c88a41b40ed6425f91845fd8f7f1c6a6/geojson?layers=1",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

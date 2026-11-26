@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.opendevelopmentmekong.net/dataset/ecf7ddbe-5656-4cfa-bdec-73d8903ebf35/resource/3b4ee115-d5c5-467b-adc1-97eeeeee3553/download/raindataseason.xlsx-wetseason.csv"
+  },
+  "description": "The Monthly Summaries of Global Historical Climatology Network (GHCN)-Daily is a dataset derived from GHCN-Daily. The data are produced by computing simple averages or monthly accumulations of the daily observations. The meteorological elements calculated for the data set include, but are not limited to: monthly maximum and minimum temperature, monthly precipitation (i.e., rainfall and snow water equivalent), snowfall and snow depth. Users of these monthly summaries have access to simple meteorological summaries for tens of thousands of stations worldwide. This dataset represents 125 stations in the Lower Mekong Region for the period 1951 to 2015. The data was separated into annual dry and wet seasons, values are given in mm (to tenths). ",
+  "fieldMapping": {
+    "id": "id",
+    "label": "STATION",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.mekong.4e005d6161",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Total precipitation monthly (mekong)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "total-percipitation-monthly",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.opendevelopmentmekong.net/dataset/ecf7ddbe-5656-4cfa-bdec-73d8903ebf35/resource/3b4ee115-d5c5-467b-adc1-97eeeeee3553/download/raindataseason.xlsx-wetseason.csv",
+    "license": "unspecified",
+    "modified": "2016-10-01T08:25:59.173646",
+    "packageVersion": 1,
+    "portal": "mekong",
+    "resourceId": "3b4ee115-d5c5-467b-adc1-97eeeeee3553",
+    "resourceName": "Total precipitation monthly ",
+    "resourceUrl": "https://data.opendevelopmentmekong.net/dataset/ecf7ddbe-5656-4cfa-bdec-73d8903ebf35/resource/3b4ee115-d5c5-467b-adc1-97eeeeee3553/download/raindataseason.xlsx-wetseason.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

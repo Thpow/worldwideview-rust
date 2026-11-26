@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.africa/dataset/283de401-a2d3-4b11-8283-d04bacb1e68c/resource/af3c5a07-1df3-4af9-9719-523f6cbb7417/download/giraffe-population-in-kenya.csv"
+  },
+  "description": "An overview of the distribution of some species of giraffe in Kenya",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.openafrica.8c67a469f5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Giraffe Distribution in Kenya",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "giraffe-distribution-in-kenya",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://open.africa/dataset/283de401-a2d3-4b11-8283-d04bacb1e68c/resource/af3c5a07-1df3-4af9-9719-523f6cbb7417/download/giraffe-population-in-kenya.csv",
+    "license": "Creative Commons Attribution",
+    "modified": "2020-09-11T14:41:24.062391",
+    "packageVersion": 1,
+    "portal": "openafrica",
+    "resourceId": "af3c5a07-1df3-4af9-9719-523f6cbb7417",
+    "resourceName": "Giraffe Distribution in Kenya",
+    "resourceUrl": "https://open.africa/dataset/283de401-a2d3-4b11-8283-d04bacb1e68c/resource/af3c5a07-1df3-4af9-9719-523f6cbb7417/download/giraffe-population-in-kenya.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

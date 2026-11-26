@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=512a90e9-6919-43fd-ac46-db4d796aacda&limit=5000"
+  },
+  "description": "This dataset contains tactile ground surface indicators(TGSI) that are located within the central business district of the City of Melbourne. TGSI are used to help vision impaired people navigate the urban environment to avoid hazards.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.c42f38baa9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Tactile Ground Surface Indicator \u2014 Tactile Ground Surface Indicator CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "tactile-ground-surface-indicator",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/tactile-ground-surface-indicator",
+    "license": "other-open",
+    "modified": "2024-02-07T21:52:31.731674",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "512a90e9-6919-43fd-ac46-db4d796aacda",
+    "resourceName": "Tactile Ground Surface Indicator CSV",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/tactile-ground-surface-indicator/exports/csv?delimiter=%2C",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

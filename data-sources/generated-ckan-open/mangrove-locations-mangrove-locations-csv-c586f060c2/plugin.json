@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=e525b033-ae67-5998-83db-32d288a6d04f&limit=5000"
+  },
+  "description": " This dataset provides the information about the mangrove locations in the City of Casey. ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.c586f060c2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Mangrove Locations \u2014 Mangrove Locations CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "mangrove-locations",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/mangrove-locations",
+    "license": "other-open",
+    "modified": "2026-09-10T00:37:25.044282",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "e525b033-ae67-5998-83db-32d288a6d04f",
+    "resourceName": "Mangrove Locations CSV",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/mangrove-locations/exports/csv?delimiter=%2C",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

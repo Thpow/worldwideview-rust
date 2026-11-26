@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Abfi_unreg_rivers_1889_2012&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Baseflow separation analysis was undertaken for 180 stream gauges on unregulated rivers in Victoria. This included the 178 gauges assessed in previous DEPI and MDBA assessments. The baseflow separation analysis was undertaken on historical river flow records up to 2012 and utilised a filter parameter of 0.98.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.f56ac885e2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Baseflow Separation Analysis for Unregulated Rivers (1889 to 2012) \u2014 BFI UNREG Rivers 1889 2012 (victoria)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "baseflow-separation-analysis-for-unregulated-rivers-1889-to-2012",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:23:13.839896",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "686bdb02-68f3-4b4a-8317-30c9a2c2b746",
+    "resourceName": "BFI_UNREG_RIVERS_1889_2012 WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

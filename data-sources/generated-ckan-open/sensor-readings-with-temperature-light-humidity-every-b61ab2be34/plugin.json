@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/sensor-readings-with-temperature-light-humidity-every-5-minutes-at-8-locations-t/exports/geojson"
+  },
+  "description": "In 2012, Council and ARUP partnered with the University of Melbourne on a three year Australian Research Council Linkage Grant for Creating a Smart City through Internet of Things.\" The aim of the research was to develop new systems and algorithms that can help City administrators remotely monitor, understand and interpret real time information on urban environments\" The researchers are now applying the research in the City by deploying a three month 'real-world' data collection and testing trial. The environmental sensors, measuring light levels, humidity and temperature, have been deployed at Fitzroy Gardens and Library at the Dock. The data collected will assist the Urban Landscapes branch to better understand and communicate the impact of canopy cover for urban cooling.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.b61ab2be34",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Sensor readings (victoria)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "sensor-readings-with-temperature-light-humidity-every-5-minutes-at-8-locations-trial-2014-2015",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/sensor-readings-with-temperature-light-humidity-every-5-minutes-at-8-locations-t",
+    "license": "other-open",
+    "modified": "2026-09-03T20:08:28.517197",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "75b92b7f-1b67-5c1f-a902-7d473475121c",
+    "resourceName": "Sensor readings, with temperature, light, humidity every 5 minutes at 8 locations (trial, 2014 to 2015) GEOJSON",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/sensor-readings-with-temperature-light-humidity-every-5-minutes-at-8-locations-t/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

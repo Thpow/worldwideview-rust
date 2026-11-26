@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "http://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=EPA%3AWFD_GWQualityNitrate_20072009&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Average concentrations in 2007 - 2009 for Nitrogen (mg/l N03) in samples from monitoring locations on the Irish Environmental Protection Agency Water Framework Directive (WFD) Groundwater Monitoring Network.",
+  "format": "declarative",
+  "id": "ckan-open.ireland.bd783fb7e0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "GeoJSON (8f8802)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "nitrogen-concentration-in-irish-waters-2007-2009",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA:WFD_GWQualityNitrate_20072009&maxFeatures=50&outputFormat=application%2Fjson&srsName=EPSG:4326",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T11:56:23.688214",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "094ef55b-ba3a-4f8c-81ea-78b19c2f95f6",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "http://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA:WFD_GWQualityNitrate_20072009&maxFeatures=50&outputFormat=application%2Fjson&srsName=EPSG:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

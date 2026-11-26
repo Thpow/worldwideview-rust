@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=f4ee9f01-9996-4672-9743-b495c2e44dcc&limit=5000"
+  },
+  "description": "The [Summer Safety Plan](https://www.toronto.ca/wp-content/uploads/2026/05/8fd0-Final-DraftSummer-Safety-Plan.pdf) includes a wide range of programs and services focused on prevention, intervention, response, and community well-being. This includes summer camps, sports and recreation, arts and leadership programs, job and training opportunities, mental health and well-being supports, community events, and extended youth programming across Toronto. This dataset includes all the summer safety program currently available. Some programs may operate in multiple locations. Only programs that provided exact location information have address information shown.",
+  "format": "declarative",
+  "id": "ckan-open.toronto.4c2074dd46",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Summer Safety Plan \u2014 Program List",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "summer-safety-plan",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/f4ee9f01-9996-4672-9743-b495c2e44dcc",
+    "license": "open-government-licence-toronto",
+    "modified": "2026-06-09T18:19:16.459395",
+    "packageVersion": 1,
+    "portal": "toronto",
+    "resourceId": "f4ee9f01-9996-4672-9743-b495c2e44dcc",
+    "resourceName": "Program List",
+    "resourceUrl": "https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/f4ee9f01-9996-4672-9743-b495c2e44dcc",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/avenue-of-honour-plaques/exports/geojson"
+  },
+  "description": "This data represents plaques along the Ballarat Avenue of Honour. The Avenue of Honour (1917 - 1919) and Arch of Victory (1920) were erected as memorials to the people of the Ballarat and the surrounding district who enlisted in World War I. The Avenue of Honour consists of 3,771 trees planted at regular intervals of approximately 12 metres along 22km of the Ballarat-Burrumbeet Road. The Arch of Victory marks the beginning of the Avenue of Honour at its eastern end. The Avenue of Honour, with the Arch of Victory, was officially opened by the Prince of Wales on 3rd June 1920.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.e14bebdb10",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Avenue of Honour Plaques \u2014 Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "avenue-of-honour-plaques",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/avenue-of-honour-plaques",
+    "license": "other-open",
+    "modified": "2025-02-04T02:41:30.165462",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "76d58074-b524-56a4-857f-ed4487f1282b",
+    "resourceName": "GEOJSON",
+    "resourceUrl": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/avenue-of-honour-plaques/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

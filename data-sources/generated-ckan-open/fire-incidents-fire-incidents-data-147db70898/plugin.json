@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=fa5c7de5-10f8-41cf-883a-9b30a67c7b56&limit=5000"
+  },
+  "description": "This dataset includes only fire incidents as defined by the Ontario Fire Marshal (OFM) up to December 31, 2024. **Refresh date displayed is not representative of the vintage of this dataset.** This dataset provides more detail than the basic incidents dataset provides for only fire Incidents to which Toronto Fire Service(TFS) responds to. The format is similar to the reporting data sent by TFS to the OFM. For privacy purposes personal information is not provided and exact address have been aggregated to the nearest major or minor intersection. Some incidents have been excluded pursuant to exemptions under Section 8 of Municipal Freedom of Information and Protection of Privacy Act (MFIPPA). Incidents with incomplete data may be under investigation or is classified as a no loss outdoor fire.",
+  "format": "declarative",
+  "id": "ckan-open.toronto.147db70898",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Fire Incidents \u2014 Fire Incidents Data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "fire-incidents",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/fa5c7de5-10f8-41cf-883a-9b30a67c7b56",
+    "license": "open-government-licence-toronto",
+    "modified": "2025-03-03T10:26:55.000940",
+    "packageVersion": 1,
+    "portal": "toronto",
+    "resourceId": "fa5c7de5-10f8-41cf-883a-9b30a67c7b56",
+    "resourceName": "Fire Incidents Data",
+    "resourceUrl": "https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/fa5c7de5-10f8-41cf-883a-9b30a67c7b56",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

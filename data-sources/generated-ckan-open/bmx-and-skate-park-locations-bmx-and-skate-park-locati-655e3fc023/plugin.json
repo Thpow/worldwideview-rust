@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=41bc3e05-9280-5c61-b2ac-43430abb0f81&limit=5000"
+  },
+  "description": " This dataset has been replaced by \"Recreation Activity Areas Ply T1EAM \" on 12/12/2025 and will be removed on 5/01/2026. The names and locations of existing BMX and skatepark locations within the City of Casey ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.655e3fc023",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "BMX and Skate Park Locations \u2014 BMX and Skate Park Locations CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bmx-and-skate-park-locations",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/bmx-and-skate-parks",
+    "license": "other-open",
+    "modified": "2024-11-18T09:35:26.050632",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "41bc3e05-9280-5c61-b2ac-43430abb0f81",
+    "resourceName": "BMX and Skate Park Locations CSV",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/bmx-and-skate-parks/exports/csv?delimiter=%2C",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

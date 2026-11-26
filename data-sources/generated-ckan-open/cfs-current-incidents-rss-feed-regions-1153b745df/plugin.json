@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "kmz",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.sa.gov.au/data/dataset/db944224-9a45-42ce-b657-0aac25f1681f/resource/b0070734-a26a-49fe-b052-6becf2a388d8/download/cfsregions.kmz"
+  },
+  "description": "SA Country Fire Service responds to a range of incidents across South Australia. Our current incidents are provided in an RSS feed.",
+  "format": "declarative",
+  "id": "ckan-open.australia.1153b745df",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-kmz"
+  ],
+  "name": "CFS Current Incidents RSS Feed \u2014 Regions (australia)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "south-australian-country-fire-service-current-incidents-rss-feed",
+    "formatKind": "kmz",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.sa.gov.au/data/dataset/db944224-9a45-42ce-b657-0aac25f1681f/resource/b0070734-a26a-49fe-b052-6becf2a388d8/download/cfsregions.kmz",
+    "license": "cc-by-nc-nd",
+    "modified": "2015-06-17T10:49:56.355915",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "b0070734-a26a-49fe-b052-6becf2a388d8",
+    "resourceName": "Regions",
+    "resourceUrl": "https://data.sa.gov.au/data/dataset/db944224-9a45-42ce-b657-0aac25f1681f/resource/b0070734-a26a-49fe-b052-6becf2a388d8/download/cfsregions.kmz",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

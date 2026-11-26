@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/small-areas-for-census-of-land-use-and-employment-clue/exports/geojson"
+  },
+  "description": "Spatial layer of small areas used for the City of Melbourne's Census Of Land Use And Employment (CLUE) analysis. Note that these small area boundaries do not exactly correspond with gazetted suburb or postcode boundaries. For more information about CLUE see http://www.melbourne.vic.gov.au/clue ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.67f3b6d076",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Small Areas for Census of Land Use and Employment (CLUE) \u2014 Small Areas for Census of Land Use",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "small-areas-for-census-of-land-use-and-employment-clue",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/small-areas-for-census-of-land-use-and-employment-clue",
+    "license": "other-open",
+    "modified": "2026-09-03T20:05:42.563588",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "3effee73-128c-5ed8-9a96-35a7e3ebffea",
+    "resourceName": "Small Areas for Census of Land Use and Employment (CLUE) GEOJSON",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/small-areas-for-census-of-land-use-and-employment-clue/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

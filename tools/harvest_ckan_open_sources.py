@@ -28,15 +28,21 @@ OUT = ROOT / "data-sources" / "generated-ckan-open"
 USER_AGENT = "WorldWideView-Rust/0.1 (+https://github.com/Thpow/worldwideview-rust)"
 
 PORTALS = {
-    "canada": "https://open.canada.ca/data/api/action/package_search",
+    "canada": "https://open.canada.ca/data/en/api/3/action/package_search",
     "australia": "https://data.gov.au/data/api/3/action/package_search",
     "uk": "https://data.gov.uk/api/3/action/package_search",
     "switzerland": "https://opendata.swiss/api/3/action/package_search",
     "queensland": "https://data.qld.gov.au/api/3/action/package_search",
     "south-australia": "https://data.sa.gov.au/data/api/3/action/package_search",
     "new-south-wales": "https://data.nsw.gov.au/data/api/3/action/package_search",
+    "victoria": "https://discover.data.vic.gov.au/api/3/action/package_search",
+    "northern-territory": "https://data.nt.gov.au/api/3/action/package_search",
     "british-columbia": "https://catalogue.data.gov.bc.ca/api/3/action/package_search",
     "alberta": "https://open.alberta.ca/api/3/action/package_search",
+    "toronto": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_search",
+    "boston": "https://data.boston.gov/api/3/action/package_search",
+    "mekong": "https://data.opendevelopmentmekong.net/api/3/action/package_search",
+    "israel": "https://data.gov.il/api/3/action/package_search",
     "ireland": "https://data.gov.ie/api/3/action/package_search",
     "latvia": "https://data.gov.lv/api/3/action/package_search",
     "uruguay": "https://catalogodatos.gub.uy/api/3/action/package_search",
@@ -154,12 +160,12 @@ def resource_kind(resource):
     is_kmz = fmt in ("kmz", "application/vnd.google-earth.kmz") or path.endswith(".kmz")
     if not url or any(word in combined for word in ("arcgis", "wms", "wmts", "shapefile", "shp")):
         return None
-    if "zip" in combined and not is_kmz:
-        return None
     if is_kml:
         return "kml"
     if is_kmz:
         return "kmz"
+    if "zip" in combined or path.endswith(".zip"):
+        return "zip"
     if "geojson" in combined or path.endswith(".geojson"):
         return "geojson"
     if "wfs" in combined or "service=wfs" in url.lower() or path.endswith("/wfs") or path.endswith("/wfsserver"):
@@ -190,7 +196,7 @@ def package_candidates(portal, endpoint, term, rows=100):
             kind = resource_kind(resource)
             if not kind:
                 continue
-            priority = {"csv-datastore": 0, "geojson": 1, "wfs": 2, "csv": 3, "json": 4, "kml": 5, "kmz": 6}[kind]
+            priority = {"csv-datastore": 0, "geojson": 1, "wfs": 2, "csv": 3, "json": 4, "kml": 5, "kmz": 6, "zip": 7}[kind]
             ranked.append((priority, resource, kind))
         if not ranked:
             continue
@@ -403,9 +409,11 @@ def validate_datastore(candidate):
     return candidate
 
 
-def validate_geojson(candidate):
+def validate_geojson(candidate, raw=None):
     try:
-        text = fetch_bytes(candidate["resourceUrl"], timeout=20).decode("utf-8", "ignore")
+        if raw is None:
+            raw = fetch_bytes(candidate["resourceUrl"], timeout=20)
+        text = raw.decode("utf-8", "ignore")
     except Exception:
         return None
     if not re.search(r'"type"\s*:\s*"Feature', text) or '"coordinates"' not in text:
@@ -428,9 +436,10 @@ def choose_header(headers, names):
     return None
 
 
-def validate_csv(candidate):
+def validate_csv(candidate, raw=None):
     try:
-        raw = fetch_bytes(candidate["resourceUrl"], timeout=20)
+        if raw is None:
+            raw = fetch_bytes(candidate["resourceUrl"], timeout=20)
     except Exception:
         return None
     text = raw.decode("utf-8-sig", "ignore")
@@ -533,9 +542,11 @@ def validate_kml(candidate, depth=0):
     return candidate
 
 
-def validate_json(candidate):
+def validate_json(candidate, raw=None):
     try:
-        payload = json.loads(fetch_bytes(candidate["resourceUrl"], timeout=20).decode("utf-8", "ignore"))
+        if raw is None:
+            raw = fetch_bytes(candidate["resourceUrl"], timeout=20)
+        payload = json.loads(raw.decode("utf-8", "ignore"))
     except Exception:
         return None
     if not nested_coordinate(payload):
@@ -544,6 +555,29 @@ def validate_json(candidate):
     candidate["adapter"] = "json"
     candidate["sourceUrl"] = candidate["resourceUrl"]
     return candidate
+
+
+def validate_zip(candidate):
+    try:
+        raw = fetch_bytes(candidate["resourceUrl"], limit=12 * 1024 * 1024, timeout=25)
+        if not raw.startswith(b"PK\x03\x04"):
+            return None
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            infos = [info for info in archive.infolist() if info.file_size <= 64 * 1024 * 1024]
+            for suffix in (".csv", ".tsv", ".txt"):
+                for info in infos:
+                    if info.filename.lower().endswith(suffix):
+                        return validate_csv(candidate, archive.read(info))
+            for suffix in (".geojson", ".json"):
+                for info in infos:
+                    if info.filename.lower().endswith(suffix):
+                        contents = archive.read(info)
+                        if suffix == ".geojson" or b'"type"' in contents[:4096] and b"Feature" in contents[:8192]:
+                            return validate_geojson(candidate, contents)
+                        return validate_json(candidate, contents)
+    except Exception:
+        return None
+    return None
 
 
 def validate(candidate):
@@ -557,6 +591,8 @@ def validate(candidate):
         return validate_csv(candidate)
     if candidate["formatKind"] in ("kml", "kmz"):
         return validate_kml(candidate)
+    if candidate["formatKind"] == "zip":
+        return validate_zip(candidate)
     return validate_json(candidate)
 
 
@@ -703,19 +739,22 @@ def main():
                     break
 
     valid = []
+    chunk_size = max(args.workers * 8, 64)
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as executor:
-        futures = {executor.submit(validate, row): row for row in pool}
-        for future in concurrent.futures.as_completed(futures):
-            try:
-                result = future.result()
-            except Exception:
-                result = None
-            if result:
-                valid.append(result)
-                if len(valid) >= args.target:
-                    for pending in futures:
-                        pending.cancel()
-                    break
+        for start in range(0, len(pool), chunk_size):
+            futures = {
+                executor.submit(validate, row): row
+                for row in pool[start:start + chunk_size]
+            }
+            for future in concurrent.futures.as_completed(futures):
+                try:
+                    result = future.result()
+                except Exception:
+                    result = None
+                if result:
+                    valid.append(result)
+            if len(valid) >= args.target:
+                break
 
     OUT.mkdir(parents=True, exist_ok=True)
     entries = []
@@ -760,7 +799,7 @@ def main():
         "target": args.target,
         "portals": {portal: sum(1 for entry in entries if entry.get("portal") == portal) for portal in PORTALS},
         "adapters": {adapter: sum(1 for entry in entries if entry.get("adapter") == adapter) for adapter in ("json", "geojson", "csv", "kml", "kmz")},
-        "formatKinds": {kind: sum(1 for entry in entries if entry.get("formatKind") == kind) for kind in ("csv-datastore", "geojson", "wfs", "csv", "json", "kml", "kmz")},
+        "formatKinds": {kind: sum(1 for entry in entries if entry.get("formatKind") == kind) for kind in ("csv-datastore", "geojson", "wfs", "csv", "json", "kml", "kmz", "zip")},
         "generatedAtUnix": int(time.time()),
     }
     (OUT / "harvest-stats.json").write_text(json.dumps(stats, indent=2, sort_keys=True) + "\n")

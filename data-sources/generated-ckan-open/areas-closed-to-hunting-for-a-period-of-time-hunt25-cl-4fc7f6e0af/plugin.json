@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Ahunt25_closed&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This dataset depicting areas where hunting is not permitted for a period of time and must be used with the other HUNT25 spatial datasets. The boundaries are largely derived from the PLM25 dataset which are supplemented with additional boundaries based on legislative restrictions on hunting. The areas in the dataset can relate to a given Game or Pest animal groups or specific species. The areas included in this dataset are based on powers within the Forest Act, National Park Act, Crown land (Reserve) Act, Land Act, and Wildlife Act. Note : Hunters are personally responsible for acting in accordance with the Firearms Act 1996 (including informing themselves about any prohibited locations within the areas shown on this map) and other relevant laws; obtaining the required hunting licence; and ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.4fc7f6e0af",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Areas closed to hunting for a period of time \u2014 HUNT25 Closed WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "areas-closed-to-hunting-for-a-period-of-time",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:07:50.273336",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "cd6f6871-dcad-44d5-8db7-724cc8244a48",
+    "resourceName": "HUNT25_CLOSED WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.boston.gov/api/3/action/datastore_search?resource_id=9ce5935a-bc4f-4a5c-a063-0f15fc01513a&limit=5000"
+  },
+  "description": "",
+  "format": "declarative",
+  "id": "ckan-open.boston.7871a67a72",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Hospitals \u2014 CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "hospitals",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://boston.maps.arcgis.com/home/item.html?id=8f1e5741a4ee4c0f82925d17aab3c002",
+    "license": "Open Data Commons Public Domain Dedication and License (PDDL)",
+    "modified": "2026-11-08T15:07:51.802019",
+    "packageVersion": 1,
+    "portal": "boston",
+    "resourceId": "9ce5935a-bc4f-4a5c-a063-0f15fc01513a",
+    "resourceName": "CSV",
+    "resourceUrl": "https://data.boston.gov/dataset/64e59a5c-9abd-4477-9f5c-5949d6dd9131/resource/9ce5935a-bc4f-4a5c-a063-0f15fc01513a/download/hospitals.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

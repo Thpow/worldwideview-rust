@@ -1,4 +1,4 @@
-# Bushfire Place Last Resort (point) — Bushfire Place Last Resort (point) Geojson
+# Bushfire Place Last Resort (point) — Bushfire Place Last Resort (point) Geojson (australia)
 
 WorldWideView data-source package generated from a CKAN open-data resource.
 

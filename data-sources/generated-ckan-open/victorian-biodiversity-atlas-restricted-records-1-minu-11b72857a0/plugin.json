@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Akey_biodiversity_areas&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This layer contains restricted taxa records from the Victorian Biodiversity Atlas (VBA). Record locations have been denatured to a 1 minute polygon grid to enable genaral data access. These records are held seperately from, and should be used in conjunction with VBA_FAUNA/FLORA25/100. VBA records are restricted when deemed by the Department to be vulnerable to collection, harvesting or disturbance. The main attributes in this layer are taxon name, conservation status, count, and year of record. The VERS_DATE column identifies the currency of the data. The FFG field has been updated to reflect the 2021 FFG Act amendments, and the Victorian Advisory List (VICADV) is now obsolete.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.11b72857a0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Victorian Biodiversity Atlas Restricted Records - 1 minute grid \u2014 VBA Restricted 1M WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "victorian-biodiversity-atlas-restricted-records-1-minute-grid",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:42:31.185802",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "0c975bc0-1c57-480c-99f4-146b80db0097",
+    "resourceName": "VBA_RESTRICTED_1M WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

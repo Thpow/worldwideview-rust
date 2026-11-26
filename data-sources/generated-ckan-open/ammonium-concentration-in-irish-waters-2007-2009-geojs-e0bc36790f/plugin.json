@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=EPA%3AWFD_GWQualityAmmonia_20072009&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Average concentrations from 2007 - 2009 for Ammonium (mg/lP) in samples from monitoring locations on the Irish Environmental Protection Agency Water Framework Directive (WFD) Groundwater Monitoring Network.",
+  "format": "declarative",
+  "id": "ckan-open.ireland.e0bc36790f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "GeoJSON",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "ammonium-concentration-in-irish-waters-2007-2009",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA:WFD_GWQualityAmmonia_20072009&maxFeatures=50&outputFormat=application%2Fjson",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T11:54:55.889444",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "58d6c8cb-51ac-401f-87f1-ab091fb730e8",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA:WFD_GWQualityAmmonia_20072009&maxFeatures=50&outputFormat=application%2Fjson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

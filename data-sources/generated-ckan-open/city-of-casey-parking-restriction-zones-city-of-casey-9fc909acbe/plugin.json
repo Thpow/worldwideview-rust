@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/city-of-casey-parking-zones/exports/geojson"
+  },
+  "description": " Dataset containing the locations of parking restrictions within the City of Casey. Additional information provided includes parking zone restriction types and applicable times as well as relevant vehicle exemptions. ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.9fc909acbe",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "City of Casey Parking Restriction Zones \u2014 City of Casey Parking Restriction Zones Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "city-of-casey-parking-restriction-zones",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/city-of-casey-parking-zones",
+    "license": "other-open",
+    "modified": "2024-11-18T09:38:09.090346",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "c67d4665-c4da-5cc8-bd04-f28e890a691e",
+    "resourceName": "City of Casey Parking Restriction Zones GEOJSON",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/city-of-casey-parking-zones/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

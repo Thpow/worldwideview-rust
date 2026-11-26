@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "http://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=EPA%3AWFD_GWPhosphateConcentration_2014&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Average concentrations in 2014 for Phosphate (mg/lP) in samples from monitoring locations on the Irish Environmental Protection Agency Water Framework Directive (WFD) Groundwater Monitoring Network.",
+  "format": "declarative",
+  "id": "ckan-open.ireland.d0e059416b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Phosphate Concentration - Groundwater Quality (2014) \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "phosphate-concentration-groundwater-quality-2014",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA:WFD_GWPhosphateConcentration_2014&maxFeatures=50&outputFormat=application%2Fjson&srsName=EPSG:4326",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T11:55:46.788990",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "dc023c6f-fa17-4940-ba23-f2b51bde390a",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "http://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA:WFD_GWPhosphateConcentration_2014&maxFeatures=50&outputFormat=application%2Fjson&srsName=EPSG:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

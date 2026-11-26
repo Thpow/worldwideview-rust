@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.boston.gov/api/3/action/datastore_search?resource_id=32e3dc10-182d-4f51-bbd9-4c28b525f1ed&limit=5000"
+  },
+  "description": " Development projects subject to Article 80 review process. Find more information inside each project, including renderings, details, associated files, and contact information at https://www.bostonplans.org/projects/development-projects . The Boston Zoning Code requires the Planning Department to review the design of real estate developments, their effects on the surrounding community, as well as the overall city. The procedures and standards for this review are contained in Article 80 of the Zoning Code. For more information, see: Planning Department's website | Citizen\u2019s Guide to Development Review | Article 80 The locations of features and boundaries shown on this map are approximate and are intended for planning and visualization purposes only. This is not intended for survey, engineer",
+  "format": "declarative",
+  "id": "ckan-open.boston.f2496c3bcf",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Article 80 Development Projects (website) \u2014 CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "article80-development-projects",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://boston.maps.arcgis.com/home/item.html?id=9021c533852047f69085559dee0ec8a2",
+    "license": "Open Data Commons Public Domain Dedication and License (PDDL)",
+    "modified": "2026-11-08T15:01:02.117977",
+    "packageVersion": 1,
+    "portal": "boston",
+    "resourceId": "32e3dc10-182d-4f51-bbd9-4c28b525f1ed",
+    "resourceName": "CSV",
+    "resourceUrl": "https://data.boston.gov/dataset/f9788baa-9486-4a69-8d0a-91d4b6e1ed9d/resource/32e3dc10-182d-4f51-bbd9-4c28b525f1ed/download/article_80_development_projects_website.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

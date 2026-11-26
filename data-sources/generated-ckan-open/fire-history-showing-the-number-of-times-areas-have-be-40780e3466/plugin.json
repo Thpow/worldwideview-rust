@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Afire_history_frequency&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This layer represents the number of times an area has been burnt, based on mapped fire history. This dataset is based on the FIRE_HISTORY_SCAR dataset, and provides number of (and years of) planned burns and fires (both separated out and combined), plus years since a location has been burnt.This shows both public and private land The layer includes bushfires and DEECA planned burn information. This dataset only shows the fire scars (boundaries) - to allow a simplified view of fire frequency. CFA data on fires occurring on private land has also been included since 2009. This data set was updated in July 2026 and includes fire season 25/26",
+  "format": "declarative",
+  "id": "ckan-open.victoria.40780e3466",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Fire History showing the number of times areas have been burnt, based on mapped fire history",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "fire-history-showing-the-number-of-times-areas-have-been-burnt-based-on-mapped-fire-history-sca",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:43:04.798011",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "5e709edd-942c-4e51-94b8-e84259bff3a2",
+    "resourceName": "FIRE_HISTORY_FREQUENCY WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

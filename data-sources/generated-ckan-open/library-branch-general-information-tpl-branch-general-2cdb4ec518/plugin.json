@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/datastore_search?resource_id=7420a950-e62b-41da-826c-32d31c46e8f8&limit=5000"
+  },
+  "description": "This dataset shows the current characteristics of Toronto Public Library branches, such as location, size, and the availability of specific features (e.g. parking, KidsStops, Digital Innovation Hubs, etc.). Additionally, this dataset provides details on other TPL services & collections (e.g. Answerline, bookmobiles, Home Library Service, Merril Collection, Sunnybrook Hospital, etc.).",
+  "format": "declarative",
+  "id": "ckan-open.toronto.2cdb4ec518",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Library Branch General Information \u2014 tpl-branch-general-information",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "library-branch-general-information",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/7420a950-e62b-41da-826c-32d31c46e8f8",
+    "license": "open-government-licence-toronto",
+    "modified": "2026-03-24T23:28:25.456347",
+    "packageVersion": 1,
+    "portal": "toronto",
+    "resourceId": "7420a950-e62b-41da-826c-32d31c46e8f8",
+    "resourceName": "tpl-branch-general-information",
+    "resourceUrl": "https://ckan0.cf.opendata.inter.prod-toronto.ca/datastore/dump/7420a950-e62b-41da-826c-32d31c46e8f8",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

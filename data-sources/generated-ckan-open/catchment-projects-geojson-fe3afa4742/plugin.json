@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=EPA%3AWFD_CATCHMENTPROJECTS&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "These Catchment Projects are areas where there are already projects ongoing at catchment scale, or where funding or plans are in place, which will have benefits for water quality protection/restoration during WFD Cycle 3. They include community initiatives (like Rivers Trusts), LIFE, EIP, INTERREG and public body research projects.",
+  "format": "declarative",
+  "id": "ckan-open.ireland.fe3afa4742",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Catchment Projects \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "catchment-projects",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.catchments.ie/data/#/areaforaction",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2026-11-26T11:56:38.198088",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "da3fa150-6694-43ef-9095-f304fefe701c",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://gis.epa.ie/geoserver/EPA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=EPA:WFD_CATCHMENTPROJECTS&maxFeatures=50&outputFormat=application%2Fjson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=202d0c1e-61c5-5af1-8da6-295a063325dc&limit=5000"
+  },
+  "description": " This dataset has been replaced by \" Park Reserve Signage Pt_T1EAM \" on 9/12/2025 and will be removed on 19/12/2025. This dataset provides the information and direction of the Park Sign Assets in the City of Casey, extracted from the City of Casey's Asset Management System and GIS databases. ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.15e95107a7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Park Reserve Signage (2011 & 2012) \u2014 Park Reserve Signage (2011 & 2012) CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "park-reserve-signage-2011-2012",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/park-signage",
+    "license": "other-open",
+    "modified": "2025-12-10T04:41:32.141340",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "202d0c1e-61c5-5af1-8da6-295a063325dc",
+    "resourceName": "Park Reserve Signage (2011 & 2012) CSV",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/park-signage/exports/csv?delimiter=%2C",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://production-raw-data-api.s3.amazonaws.com/ISO3/NPL_FLOOD/combined/hot_flood_npl_aoi.geojson"
+  },
+  "description": "OpenStreetMap and Overture Maps vector layers for the area flooded in the 2026 Bhote Koshi and Trishuli flood in Nepal, and the ground immediately around it. The area of interest is the observed flood extent of 27 August 2026 widened by 200 metres. The extent itself was mapped from drone, Landsat, PlanetScope and Sentinel imagery and is published here as its own resource, so the water line can be separated from the margin around it. That margin brings in buildings and roads beside the water, so a feature being in this dataset is not evidence that it was flooded or damaged. Clip to the Flood Extent resource when you need figures for the water itself. The area follows the river from Rasuwagadhi to the Narayani confluence, across Bagmati and Gandaki Provinces and the districts of Rasuwa, Nuwa",
+  "format": "declarative",
+  "id": "ckan-open.hdx.9dbb877f12",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Nepal Flood 2026 Flood Affected Area, Bhote Koshi and Trishuli \u2014 Area of Interest, GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "hot_flood_npl",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://production-raw-data-api.s3.amazonaws.com/ISO3/NPL_FLOOD/combined/hot_flood_npl_aoi.geojson",
+    "license": "Open Database License (ODC-ODbL)",
+    "modified": "2026-10-20T11:42:32.231687",
+    "packageVersion": 1,
+    "portal": "hdx",
+    "resourceId": "0511c76e-e7c1-4689-a57e-0e2ba5f0e11e",
+    "resourceName": "Area of Interest, GeoJSON",
+    "resourceUrl": "https://production-raw-data-api.s3.amazonaws.com/ISO3/NPL_FLOOD/combined/hot_flood_npl_aoi.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

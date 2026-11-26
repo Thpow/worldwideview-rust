@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/96e9989d-eca5-4e0b-824b-9789a39aea58/resource/da845a97-19b8-4a9c-8678-f65e0db739c5/download/indoor-ice-rinks-data-4326.geojson"
+  },
+  "description": "This dataset includes information on arenas, community centres, and recreation centres with indoor ice pads owned by the City of Toronto. The dataset provides details on ice pad size according to Hockey Canada Line Markings diagrams approved by Hockey Canada, and location information. The operational status of an indoor ice rink is updated in near real-time by staff throughout the day. The most updated information can be found by accessing the JSON file linked below: [https://www.toronto.ca/data/parks/live/skate_allupdates.json](https://www.toronto.ca/data/parks/live/skate_allupdates.json) Operational Statuses include: * 0 = closed * 1 = open * 2 = service alert The json file and the rink list should be joined by first parsing the numeric digits from the [locations] column in the json, and",
+  "format": "declarative",
+  "id": "ckan-open.toronto.3697dfa582",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Indoor Ice Rinks \u2014 indoor-ice-rinks-data - 4326.geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "indoor-ice-rinks",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/96e9989d-eca5-4e0b-824b-9789a39aea58/resource/da845a97-19b8-4a9c-8678-f65e0db739c5/download/indoor-ice-rinks-data-4326.geojson",
+    "license": "open-government-licence-toronto",
+    "modified": "2024-10-15T18:30:26.641428",
+    "packageVersion": 1,
+    "portal": "toronto",
+    "resourceId": "da845a97-19b8-4a9c-8678-f65e0db739c5",
+    "resourceName": "indoor-ice-rinks-data - 4326.geojson",
+    "resourceUrl": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/96e9989d-eca5-4e0b-824b-9789a39aea58/resource/da845a97-19b8-4a9c-8678-f65e0db739c5/download/indoor-ice-rinks-data-4326.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

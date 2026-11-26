@@ -1,4 +1,4 @@
-# Groundwater Management Basins (GMB) — GMB WFS
+# Groundwater Management Basins (GMB) — GMB WFS (australia)
 
 WorldWideView data-source package generated from a CKAN open-data resource.
 

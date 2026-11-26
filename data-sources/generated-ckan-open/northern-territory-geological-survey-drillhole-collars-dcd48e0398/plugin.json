@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoscience.nt.gov.au/contents/prod/Downloads/Drilling/DRILLHOLES_csv.zip"
+  },
+  "description": "The capture, storage and maintenance of drillhole collars forms part of the Northern Territory Geological Survey (NTGS) Geochemical database. Information is entered on available openfile drillhole collars from companies and/or the Northern Territory Geological Survey. The data is captured by the department via compulsory reporting from exploration companies or analyses done by NTGS geologists. All data is stored in an Oracle database: Prospect name, Company, Sample, Sheet number, etc.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.northernterritory.dcd48e0398",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Northern Territory Geological Survey - Drillhole Collars \u2014 Drillhole Collars (CSV)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "northern-territory-geological-survey-drillhole-collars",
+    "formatKind": "zip",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.ntlis.nt.gov.au/metadata/export_data?type=html&metadata_id=10E907B8F993795DE050CD9B21447B20",
+    "license": "Creative Commons Attribution",
+    "modified": "2020-06-23T02:50:31.689991",
+    "packageVersion": 1,
+    "portal": "northern-territory",
+    "resourceId": "be625d2f-9bb0-4724-a498-b9e70bd506d9",
+    "resourceName": "Drillhole Collars (CSV)",
+    "resourceUrl": "https://geoscience.nt.gov.au/contents/prod/Downloads/Drilling/DRILLHOLES_csv.zip",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

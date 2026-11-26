@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Abasins_arc&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "This layer provides boundaries for the management of groundwater in Victoria and is a product of the NWC funded Secure Allocations, Future Entitlement (SAFE) Project. The Groundwater Management Basins (GMB) layer has been derived from the Groundwater Catchments (GCs). Both the GMBs and GCs have been developed to provide complete coverage of Victoria while considering the following: (1) Reflect aquifer systems and groundwater movement; and, (2) Align with physical (i.e. surface water) and administrative boundaries where appropriate. The GCs are aligned with the GMBs. Boundaries that related directly or in-directly to the physical characteristics of groundwater resources included groundwater flow divides, surface water flow divides, topographic divides, and geological structural features tha",
+  "format": "declarative",
+  "id": "ckan-open.victoria.0110e0ba36",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Groundwater Management Basins (GMB) \u2014 GMB WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "groundwater-management-basins-gmb",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:54:27.658277",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "a887a46c-1a03-4b33-ad9f-d4fbc777f05e",
+    "resourceName": "GMB WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

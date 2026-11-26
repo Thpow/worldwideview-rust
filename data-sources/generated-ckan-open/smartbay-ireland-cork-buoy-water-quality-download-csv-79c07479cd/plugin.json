@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.ie/api/3/action/datastore_search?resource_id=075fc062-20aa-417c-898b-6f58b5ec75a9&limit=5000"
+  },
+  "description": "CKAN-catalogued geospatial resource.",
+  "format": "declarative",
+  "id": "ckan-open.ireland.79c07479cd",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "SmartBay Ireland Cork Buoy Water Quality \u2014 Download CSV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "smartbay-ireland-cork-buoy-water-quality",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://data.marine.ie/downloads/SmartBayIreland/CorkWaterQualityData.csv",
+    "license": "Creative Commons Attribution 4.0",
+    "modified": "2024-02-26T01:49:31.701038",
+    "packageVersion": 1,
+    "portal": "ireland",
+    "resourceId": "075fc062-20aa-417c-898b-6f58b5ec75a9",
+    "resourceName": "Download CSV",
+    "resourceUrl": "http://data.marine.ie/downloads/SmartBayIreland/CorkWaterQualityData.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

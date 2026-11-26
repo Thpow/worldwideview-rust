@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://discover.data.vic.gov.au/api/3/action/datastore_search?resource_id=a9603aae-c1e7-4c48-9c52-40ce353295d3&limit=5000"
+  },
+  "description": "Vehicle volumes, classification and speed captured at a 15 minute aggregate level from Telemetry traffic sensors located on the Victorian road network. NOTE: Most sensors in this dataset group vehicle classes into 4 categories but one site groups them into 12\\.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.467f557469",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Telemetry Traffic Counts and Classification \u2014 Telemetry Sites",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "telemetry-traffic-counts-and-classification",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.transport.vic.gov.au/dataset/4def599b-b545-4cde-a1aa-c7c3ece7e0b2/resource/a9603aae-c1e7-4c48-9c52-40ce353295d3/download/telemetry_sites.csv",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-04T05:41:47.967301",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "a9603aae-c1e7-4c48-9c52-40ce353295d3",
+    "resourceName": "Telemetry Sites",
+    "resourceUrl": "https://opendata.transport.vic.gov.au/dataset/4def599b-b545-4cde-a1aa-c7c3ece7e0b2/resource/a9603aae-c1e7-4c48-9c52-40ce353295d3/download/telemetry_sites.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

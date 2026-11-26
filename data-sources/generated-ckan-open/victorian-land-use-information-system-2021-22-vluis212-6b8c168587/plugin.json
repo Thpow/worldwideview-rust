@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Avluis2122_release3&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "The Victorian Land Use Information System (VLUIS) dataset has been created by the Spatial Information Sciences Group of the Agriculture Victoria Research Division in the Department of Energy, Environment and Climate Action (DEECA). Land use plays a critical role in global cycle of greenhouse gases. Accurate and current land use information is vitally important to properly account land-based emissions, and to develop effective mitigation strategies for climate targets. VLUIS datasets are available for access through https://www.data.vic.gov.au/, and have previously been published for 2006/07, 2008/09, 2010/11, 2012/13, 2014/15 and 2016/17. VLUIS has been revised to provide contemporary and spatially detailed information to support \u2018Agriculture Climate Spatial Tool\u2019 (ACST) under Victoria\u2019s \u2018",
+  "format": "declarative",
+  "id": "ckan-open.victoria.6b8c168587",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Victorian Land Use Information System 2021/22 \u2014 Vluis2122 Release3 WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "victorian-land-use-information-system-2021-22",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:35:37.243559",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "85e6468f-c7c4-43cd-9a54-e763f8685e85",
+    "resourceName": "VLUIS2122_RELEASE3 WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

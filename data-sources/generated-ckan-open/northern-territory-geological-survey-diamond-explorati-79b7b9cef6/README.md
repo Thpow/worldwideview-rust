@@ -1,0 +1,13 @@
+# Northern Territory Geological Survey - Diamond Exploration Database - Kimberlites — Kimberlites
+
+WorldWideView data-source package generated from a CKAN open-data resource.
+
+- Plugin ID: `ckan-open.northernterritory.79b7b9cef6`
+- Portal: `northern-territory`
+- CKAN package: `strike---northern-territory-geological-survey---diamond-exploration-database`
+- Resource: `Kimberlites (KML)`
+- Source: https://www.ntlis.nt.gov.au/metadata/export_data?type=html&metadata_id=FA97C7DD16DA8440E040CD9B21442B5C
+- Adapter: `kml` (kml)
+- License/terms: Creative Commons Attribution
+
+This package is repo-ready: copy it into a private repository and mount or vendor it beneath a directory listed in `WWV_DATA_SOURCE_DIRS`.

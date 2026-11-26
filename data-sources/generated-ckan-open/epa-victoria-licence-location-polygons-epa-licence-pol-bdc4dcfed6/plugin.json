@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Aepa_licence_polygon&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This dataset contains all operating licences (OL) under section 74 of the Environment Protection Act 2017. An OL is a type of licence is for a prescribed activity(https://www.legislation.vic.gov.au/in-force/statutory-rules/environment-protection-regulations-2021/) in Schedule 1 of the Environment Protection Regulations 2021. Licensed activities require the highest level of regulatory control within the EPA permissions scheme(https://www.epa.vic.gov.au/about-epa/publications/1799-2) (publication 1799 at EPA website). This is due to the potential high risk of harm to human health and the environment. An operating licence is a type of permission issued by EPA. It is a legal document held by a legal entity, whether a person, a company, a statutory corporation or a municipal council, and contai",
+  "format": "declarative",
+  "id": "ckan-open.victoria.bdc4dcfed6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "EPA Victoria Licence - Location Polygons \u2014 EPA Licence Polygon WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "epa-victoria-licence-location-polygons",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 4.0 International",
+    "modified": "2026-11-22T00:36:40.356940",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "16462a5d-7cd2-4ea4-98bf-e235b9e47e07",
+    "resourceName": "EPA_LICENCE_POLYGON WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

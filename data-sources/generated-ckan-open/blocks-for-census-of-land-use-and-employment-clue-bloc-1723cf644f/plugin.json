@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/blocks-for-census-of-land-use-and-employment-clue/exports/geojson"
+  },
+  "description": "This is a spatial layer that can be used to map CLUE datasets to CLUE blocks. CLUE blocks are a geographical boundary that can be linked to CLUE information. This dataset previously contained information of 2016 establishments, employment and floor space which can now be found in the following datasets: \u2022 Business establishments per block by CLUE industry \u2022 Employment by block by CLUE industry \u2022 Floor space by use by block In addition, these data sets also provide data from years 2002 to 2019. For more information about CLUE see http://www.melbourne.vic.gov.au/clue ",
+  "format": "declarative",
+  "id": "ckan-open.victoria.1723cf644f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Blocks for Census of Land Use and Employment (CLUE) \u2014 Blocks for Census of Land Use and",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "blocks-for-census-of-land-use-and-employment-clue",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/blocks-for-census-of-land-use-and-employment-clue",
+    "license": "other-open",
+    "modified": "2024-02-07T21:52:46.061957",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "1e171a07-aa90-401c-a3f4-d58d358bcc46",
+    "resourceName": "Blocks for Census of Land Use and Employment (CLUE) GEOJSON",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/blocks-for-census-of-land-use-and-employment-clue/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "kml",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.dptiapps.com.au/dataportal/EarthquakeHazardZones_kml.zip"
+  },
+  "description": "Earthquake Hazard Zones are used in conjunction with the Building Code of Australia for use with the design of domestic structures in accordance with Appendix A Domestic Structures (Housing) of AS 1170.4. Building Code of Australia Link: http://www.sa.gov.au/topics/property-and-land/land-and-property-development/building-rules-regulations-and-information/the-building-code-of-australia",
+  "format": "declarative",
+  "id": "ckan-open.australia.aecbcb9ddd",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-kml"
+  ],
+  "name": "Earthquake Hazard Zones \u2014 Earthquake Hazard Zones (kml)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "earthquake-hazard-zones",
+    "formatKind": "kml",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.dptiapps.com.au/dataportal/EarthquakeHazardZones_kml.zip",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2023-07-15T01:50:44",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "59f9fd68-df6e-4c75-a701-f21dcb39944e",
+    "resourceName": "Earthquake Hazard Zones (kml)",
+    "resourceUrl": "https://www.dptiapps.com.au/dataportal/EarthquakeHazardZones_kml.zip",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://bostonopendata-boston.opendata.arcgis.com/api/download/v1/items/f86f6abfe0e94788b0da2de6dc7fd886/geojson?layers=0"
+  },
+  "description": " City of Boston 2023 parcels created by the Assessing Department. Polygons representing parcels, water, and rights of way. Different types of polygons (e.g. parcels, water, rights-of-way) are identified in the POLY_TYPE attribute. To add ownership information please join the Property Assessment CSV file in Analyze Boston with Parcels 2023 geospatial data using MAP_PAR_ID and GIS_ID fields. ",
+  "format": "declarative",
+  "id": "ckan-open.boston.32bd80e03d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Parcels (2023) \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "parcels-20231",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://bostonopendata-boston.opendata.arcgis.com/datasets/boston::parcels-2023",
+    "license": "Open Data Commons Public Domain Dedication and License (PDDL)",
+    "modified": "2024-02-08T15:07:57.437913",
+    "packageVersion": 1,
+    "portal": "boston",
+    "resourceId": "8138ed0a-4baf-4782-b9a8-1b5073132e28",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://bostonopendata-boston.opendata.arcgis.com/api/download/v1/items/f86f6abfe0e94788b0da2de6dc7fd886/geojson?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

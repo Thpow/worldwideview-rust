@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/plaques-located-at-the-shrine-of-remembrance/exports/geojson"
+  },
+  "description": "This dataset contains details on the plaques located at the Shrine of Remembrance of Reserve\u200b. Many of these plaques are located under trees, and where relevant, this dataset also contains details of the tree next to the plaque.",
+  "format": "declarative",
+  "id": "ckan-open.victoria.7f82356751",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Plaques located at the Shrine of Remembrance \u2014 Plaques located at the Shrine of Remembrance",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "plaques-located-at-the-shrine-of-remembrance",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/plaques-located-at-the-shrine-of-remembrance",
+    "license": "other-open",
+    "modified": "2024-02-07T21:54:07.251983",
+    "packageVersion": 1,
+    "portal": "victoria",
+    "resourceId": "7a96e8b2-4ff7-41e2-83dd-24ca62875093",
+    "resourceName": "Plaques located at the Shrine of Remembrance GEOJSON",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/plaques-located-at-the-shrine-of-remembrance/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

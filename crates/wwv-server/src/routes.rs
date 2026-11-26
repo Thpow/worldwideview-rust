@@ -11,10 +11,12 @@ use crate::user_routes::user_router;
 use crate::ws::stream_events;
 use axum::extract::{Query, State};
 use axum::http::{HeaderMap, StatusCode};
+use axum::response::sse::{Event, KeepAlive, Sse};
 use axum::response::Json;
 use axum::routing::{get, post};
 use axum::Router;
 use chrono::{DateTime, Utc};
+use futures_util::StreamExt;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use tower_http::services::ServeDir;
@@ -56,7 +58,7 @@ pub fn router(state: AppState) -> Router {
                 .route("/api/mcp/invocations", get(drain_mcp_invocations))
                 .route("/api/mcp/results", post(write_mcp_result))
                 .route("/api/stream", get(stream_events))
-                .route("/api/globe/commands/stream", get(stream_events))
+                .route("/api/globe/commands/stream", get(stream_globe_commands))
                 .fallback_service(ServeDir::new("web"))
                 .layer(TraceLayer::new_for_http()),
         )
@@ -402,6 +404,68 @@ async fn drain_commands(
     }
     let commands = state.drain_globe_commands(&user_id, session_id);
     (StatusCode::OK, Json(json!({"commands":commands})))
+}
+
+async fn stream_globe_commands(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Query(query): Query<std::collections::HashMap<String, String>>,
+) -> Result<
+    Sse<impl futures_util::Stream<Item = Result<Event, std::convert::Infallible>>>,
+    (StatusCode, Json<Value>),
+> {
+    if state.demo_mode {
+        return Err((StatusCode::FORBIDDEN, Json(json!({"error":"Demo mode"}))));
+    }
+    let Some((user_id, _key_id)) = authenticate_request(&state, &headers).await else {
+        return Err((
+            StatusCode::UNAUTHORIZED,
+            Json(json!({"error":"Unauthorized"})),
+        ));
+    };
+    let Some(session_id) = query.get("sessionId").cloned() else {
+        return Err((
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"invalid sessionId"})),
+        ));
+    };
+    if !valid_session_id(&session_id) {
+        return Err((
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"invalid sessionId"})),
+        ));
+    }
+    let started = std::time::Instant::now();
+    let events = futures_util::stream::unfold(
+        (state, user_id, session_id, started, started),
+        |(state, user_id, session_id, started, mut last_keepalive)| async move {
+            if started.elapsed() >= std::time::Duration::from_millis(16_000) {
+                return None;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(200)).await;
+            let commands = state.drain_globe_commands(&user_id, &session_id);
+            let event = if commands.is_empty() {
+                if last_keepalive.elapsed() >= std::time::Duration::from_secs(15) {
+                    last_keepalive = std::time::Instant::now();
+                    Some(Event::default().comment("keepalive"))
+                } else {
+                    None
+                }
+            } else {
+                Some(Event::default().data(json!({"commands":commands}).to_string()))
+            };
+            Some((
+                event.map(Ok),
+                (state, user_id, session_id, started, last_keepalive),
+            ))
+        },
+    )
+    .filter_map(|event| async move { event });
+    Ok(Sse::new(events).keep_alive(
+        KeepAlive::new()
+            .interval(std::time::Duration::from_secs(15))
+            .text("keepalive"),
+    ))
 }
 
 fn valid_number(value: Option<&Value>, min: f64, max: f64) -> bool {

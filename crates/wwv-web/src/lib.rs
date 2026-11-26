@@ -2195,6 +2195,32 @@ fn schedule_command_poll(state: Rc<RefCell<FrontendState>>, session_id: String) 
     closure.forget();
 }
 
+fn connect_command_stream(state: Rc<RefCell<FrontendState>>, session_id: String) {
+    let url = format!("/api/globe/commands/stream?sessionId={session_id}");
+    let Ok(source) = web_sys::EventSource::new(&url) else {
+        schedule_command_poll(state, session_id);
+        return;
+    };
+    let message_state = state.clone();
+    let onmessage =
+        Closure::<dyn FnMut(web_sys::MessageEvent)>::new(move |event: web_sys::MessageEvent| {
+            let Some(text) = event.data().as_string() else {
+                return;
+            };
+            let Ok(value) = serde_json::from_str::<Value>(&text) else {
+                return;
+            };
+            if let Some(commands) = value.get("commands").and_then(Value::as_array) {
+                for command in commands {
+                    apply_globe_command(message_state.clone(), command);
+                }
+            }
+        });
+    source.set_onmessage(Some(onmessage.as_ref().unchecked_ref()));
+    onmessage.forget();
+    std::mem::forget(source);
+}
+
 fn schedule_globe_state_sync(state: Rc<RefCell<FrontendState>>, session_id: String) {
     let tick_state = state.clone();
     let tick_session = session_id.clone();
@@ -2419,7 +2445,7 @@ pub fn start() {
     let push_session = session_id.clone();
     spawn_local(async move { push_globe_state(push_state, push_session).await });
     schedule_globe_state_sync(state.clone(), session_id.clone());
-    schedule_command_poll(state.clone(), session_id.clone());
+    connect_command_stream(state.clone(), session_id.clone());
     schedule_mcp_relay(session_id.clone());
     wire_auth(&state, &session_id);
     wire_timeline(&state);

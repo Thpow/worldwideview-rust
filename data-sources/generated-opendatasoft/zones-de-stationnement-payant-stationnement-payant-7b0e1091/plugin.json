@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/stationnement-payant/exports/json?limit=5000"
+  },
+  "description": " Retrouvez les zones de stationnement payants de la ville de Strasbourg avec les tarifs horaires. Le stationnement est payant du lundi au samedi de 9h00 \u00e0 19h00 et gratuit les dimanches et les jours f\u00e9ri\u00e9s. Les tarifs augmentent progressivement au-del\u00e0 des premi\u00e8res heures de stationnement. Le paiement dans une zone tarifaire n\u2019est pas reconnu dans une autre zone, m\u00eame si le tarif qui y est pratiqu\u00e9 est moins cher. Par exemple, un paiement r\u00e9alis\u00e9 en zone rouge ne sera pas pris en compte en zone orange ou verte. Pour plus d'information, consulter la r\u00e8glementation tarifaire . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "couleur",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "couleur": "couleur",
+      "date_maj": "date_maj",
+      "id_zone_visiteur": "id_zone_visiteur",
+      "numero_zone_resident": "numero_zone_resident",
+      "tarif": "tarif"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationnementpayant.7b0e1091",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Zones de stationnement payant",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stationnement-payant",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/stationnement-payant/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

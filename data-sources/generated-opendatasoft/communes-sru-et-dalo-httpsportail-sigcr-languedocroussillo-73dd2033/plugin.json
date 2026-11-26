@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/httpsportail-sigcr-languedocroussillon/exports/json?limit=5000"
+  },
+  "description": " 161 communes sont concern\u00e9es par cette loi sur le territoire de la grande r\u00e9gion actuellement. D\u00e9finition SRU : Solidarit\u00e9 et Renouvellement Urbains DALO : Droit Au Logement Opposable Qui est concern\u00e9 ? Les dispositions de l\u2019article L302-5 du CCH s\u2019appliquent aux communes dont la population est au moins \u00e9gale \u00e0 3 500 habitants (1 500 habitants en \u00cele-de-France) qui sont comprises, au sens du recensement de la population, dans une agglom\u00e9ration ou un EPCI de plus de 50 000 habitants comprenant au moins une commune de plus de 15 000 habitants. Par d\u00e9cret n\u00b02013-671 du 24 juillet 2013, l\u2019ensemble des agglom\u00e9rations et des EPCI bretons sont dans la liste des territoires ne justifiant pas un effort de production suppl\u00e9mentaire pour r\u00e9pondre \u00e0 la demande et aux capacit\u00e9s \u00e0 se loger des personne",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_comm",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_commune": "code_commune",
+      "code_dep": "code_dep",
+      "code_region": "code_region",
+      "id": "id",
+      "nom_comm": "nom_comm",
+      "nom_dep": "nom_dep",
+      "nom_region": "nom_region",
+      "sru_dalo": "sru_dalo"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.httpsportailsigcrlanguedocroussillon.73dd2033",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Communes SRU et DALO",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "httpsportail-sigcr-languedocroussillon",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/httpsportail-sigcr-languedocroussillon/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

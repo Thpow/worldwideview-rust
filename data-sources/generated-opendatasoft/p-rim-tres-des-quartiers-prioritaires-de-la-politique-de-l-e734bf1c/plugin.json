@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/perimetres-des-quartiers-prioritaires-de-la-politique-de-la-ville/exports/json?limit=5000"
+  },
+  "description": " La Politique de la ville f\u00e9d\u00e8re l\u2019ensemble des partenaires institutionnels, \u00e9conomiques, associatifs, et inscrit dans un document unique leurs actions au b\u00e9n\u00e9fice de quartiers en d\u00e9crochage. Elle est mise en \u0153uvre localement dans le cadre des contrats de ville, qui devront tous \u00eatre sign\u00e9s avant fin 2015. Les p\u00e9rim\u00e8tres des quartiers prioritaires de la politique de la ville sont fix\u00e9s par le d\u00e9cret n\u00b0 2014-1750 du 30 d\u00e9cembre 2014 pour la m\u00e9tropole. Ces p\u00e9rim\u00e8tres viennent se substituer aux zones urbaines sensibles (Zus) et aux quartiers en contrat urbain de coh\u00e9sion sociale (Cucs) \u00e0 compter du 1er janvier 2015 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_qp",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "code_qp": "code_qp",
+      "commune_qp": "commune_qp",
+      "dept": "dept",
+      "nom_qp": "nom_qp",
+      "objectid": "objectid",
+      "region": "region",
+      "st_area_shape": "st_area_shape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.perimetresdesquartiersprioritairesde.e734bf1c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tres des quartiers prioritaires de la politique de la ville (data.laregion.fr)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "perimetres-des-quartiers-prioritaires-de-la-politique-de-la-ville",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/perimetres-des-quartiers-prioritaires-de-la-politique-de-la-ville/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

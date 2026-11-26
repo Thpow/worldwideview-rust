@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/irve_ems/exports/json?limit=5000"
+  },
+  "description": " Extrait sur l'Eurom\u00e9tropole de Strasbourg de \"Bases Nationales des Points de Recharge pour V\u00e9hicules \u00c9lectriques en France (IRVE)\" publi\u00e9 sur data.gouv.fr. Plus d'information sur : le jeu de donn\u00e9es source le sch\u00e9ma des donn\u00e9es ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_amenageur",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "contact_amenageur": "contact_amenageur",
+      "contact_operateur": "contact_operateur",
+      "id_station_itinerance": "id_station_itinerance",
+      "nom_amenageur": "nom_amenageur",
+      "nom_enseigne": "nom_enseigne",
+      "nom_operateur": "nom_operateur",
+      "siren_amenageur": "siren_amenageur",
+      "telephone_operateur": "telephone_operateur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.irveems.9449f3f5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Points de recharge pour v\u00e9hicules \u00e9lectriques",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "irve_ems",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/irve_ems/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/contrat-plan-inter-regional-loire/exports/json?limit=5000"
+  },
+  "description": " Le plan Loire grandeur nature vise, d\u00e8s 1994, \u00e0 concilier dans une perspective de d\u00e9veloppement durable : la s\u00e9curit\u00e9 des personnes, la protection de l\u2019environnement, le d\u00e9veloppement \u00e9conomique. Le bassin de la Loire et de ses affluents s\u2019\u00e9tend sur 7 r\u00e9gions, 29 d\u00e9partements et concerne plus de 10 millions d\u2019habitants. 7 R\u00e9gions partenaires : Occitanie, Auvergne Rh\u00f4ne-Alpes, Normandie, Bourgogne-Franche-Comt\u00e9, Centre Val de Loire, Nouvelle Aquitaine, Pays de la Loire. Territoires d'Occitanie \u00e9ligibles : Une quarantaine de communes loz\u00e9riennes situ\u00e9es sur le bassin versant de l\u2019Allier, affluent de la Loire. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "cpier_loire",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cpier_loire": "cpier_loire",
+      "cpier_loire_pour": "cpier_loire_pour",
+      "id": "id",
+      "nb_commune": "nb_commune",
+      "perimetre": "perimetre",
+      "pop_dr": "pop_dr",
+      "st_area_shape": "st_area_shape",
+      "surface": "surface"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.contratplaninterregionalloire.45c49cac",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Contrat Plan Inter R\u00e9gional LOIRE",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "contrat-plan-inter-regional-loire",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/contrat-plan-inter-regional-loire/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

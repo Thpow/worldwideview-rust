@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/transports-en-commun-a-toulouse-entre-1863-et-1957-lignes/exports/json?limit=5000"
+  },
+  "description": " Trac\u00e9s des diff\u00e9rents modes de transport en commun (lignes) sur la commune de Toulouse entre 1863 et 1957. Du temps des Omnibus de 1863 \u00e0 1882, de l\u2019\u00e9lectrification du r\u00e9seau et jusqu'\u00e0 l\u2019apog\u00e9e du r\u00e9seau \u00e9lectrique en 1934. Le jeu de donn\u00e9es contient 5 trac\u00e9s et 5 tables contenant les points des stations. Les donn\u00e9es sont extraites d'Urban-hist, l'application cartographique qui pr\u00e9sente l'histoire et l'\u00e9volution de la ville de Toulouse, disponible en ligne \u00e0 l'adresse suivante : www.urban-hist.toulouse.fr En lien avec les donn\u00e9es,l'album d'images \"c'\u00e9tait comment le tram avant ?\" publi\u00e9 sur la banque d'images Flickr, disponible en ligne \u00e0 l'adresse suivante: https://www.flickr.com/photos/toulousefr/sets/72157638730301256/with/11402806476/ En compl\u00e9ment, un contenu th\u00e9matique (1 fichier.o",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "annee_reference",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "annee_reference": "annee_reference",
+      "comment": "comment",
+      "dat_fin": "dat_fin",
+      "dat_mes": "dat_mes",
+      "modele": "modele",
+      "n_ligne": "n_ligne",
+      "ref": "ref",
+      "terminus": "terminus"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.transportsencommunatoulouseentre1863.c17b9577",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Transports en commun \u00e0 Toulouse entre 1863 et 1957-Lignes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "transports-en-commun-a-toulouse-entre-1863-et-1957-lignes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/transports-en-commun-a-toulouse-entre-1863-et-1957-lignes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

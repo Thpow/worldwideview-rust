@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/etablissements-d-enseignement-superieur-publics/exports/json?limit=5000"
+  },
+  "description": " Caract\u00e9ristiques des principaux \u00e9tablissements d'enseignement sup\u00e9rieur. Situation \u00e0 date. Cette liste ne prends pas en compte les \u00e9tablissements-composantes des \u00e9tablissements publics exp\u00e9rimentaux et des \u00e9tablissements publics pr\u00e9c\u00e9demment exp\u00e9rimentaux R\u00e9cup\u00e9ration des donn\u00e9es via API depuis le site open data du Minist\u00e8re de l'Enseignement Sup\u00e9rieur et de la Recherche, en s\u00e9lectionnant les \u00e9tablissements publics et le code r\u00e9gion R76 (r\u00e9gion Occitanie) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_court",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "etablissement_id_paysage": "etablissement_id_paysage",
+      "nom_court": "nom_court",
+      "secteur_d_etablissement": "secteur_d_etablissement",
+      "sigle": "sigle",
+      "type_d_etablissement": "type_d_etablissement",
+      "typologie_d_universites_et_assimiles": "typologie_d_universites_et_assimiles",
+      "uo_lib": "uo_lib",
+      "vague_contractuelle": "vague_contractuelle"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.etablissementsdenseignementsuperieur.b74f179a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Principaux \u00e9tablissements d'enseignement sup\u00e9rieur publics en r\u00e9gion Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "etablissements-d-enseignement-superieur-publics",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.laregion.fr/explore/dataset/etablissements-d-enseignement-superieur-publics/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

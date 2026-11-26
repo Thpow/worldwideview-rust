@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/ligne/exports/json?limit=5000"
+  },
+  "description": " Repr\u00e9sentation cartographique des lignes tout mode (bus, Lin\u00e9o, m\u00e9tro, tramway, t\u00e9l\u00e9ph\u00e9rique, scolaire) du r\u00e9seau de transport en commun de Tiss\u00e9o en service et donn\u00e9es attributaires associ\u00e9es. Une ligne est un objet lin\u00e9aire unique qui regroupe plusieurs itin\u00e9raires commerciaux. La g\u00e9om\u00e9trie des lignes de bus, de Lin\u00e9o et celles des dessertes scolaires est cal\u00e9e sur le r\u00e9f\u00e9rentiel de voirie. La g\u00e9om\u00e9trie des lignes de m\u00e9tro est cal\u00e9e sur les plans d'infrastructures et correspond \u00e0 l'entre deux voies. La g\u00e9om\u00e9trie des lignes de tramway est cal\u00e9e sur les plans d'infrastructures et sur l'orthophoto Toulouse M\u00e9tropole 2022 et correspond \u00e0 l'entre deux voies. La g\u00e9om\u00e9trie des lignes de t\u00e9l\u00e9ph\u00e9rique est cal\u00e9e sur les plans d'infrastructures et correspond \u00e0 l'entre deux c\u00e2bles. Ce r\u00e9seau corres",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_expl",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_expl": "code_expl",
+      "conc_pty": "conc_pty",
+      "couleur": "couleur",
+      "id_ligne": "id_ligne",
+      "ligne": "ligne",
+      "nom_expl": "nom_expl",
+      "nom_ligne": "nom_ligne",
+      "r": "r"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ligne.ddcb13f8",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Tisseo - Lignes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ligne",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/ligne/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

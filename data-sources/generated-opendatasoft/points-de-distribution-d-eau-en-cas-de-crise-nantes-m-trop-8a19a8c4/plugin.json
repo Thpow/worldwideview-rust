@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_points-distribution-eau-crise-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Localisation des points de distribution d'eau en cas de crise \u00e0 Nantes M\u00e9tropole Ce jeu de donn\u00e9es permet l'identification de plateformes de distribution d'eau potable dans le cadre des PCS (Plans Communaux de Sauvegarde) d\u00e9clench\u00e9s par les mairies en cas de p\u00e9nurie en eau potable. Les p\u00e9nuries peuvent \u00eatre li\u00e9es \u00e0 une crue, une s\u00e8cheresse ou une pollution, n\u00e9cessitant une distribution en eau potable \u00e0 la population de Nantes M\u00e9tropole. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_point",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_insee": "code_insee",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "fiche_detail": "fiche_detail",
+      "nom_point": "nom_point",
+      "quartier": "quartier"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404pointsdistributioneaucrisen.8a19a8c4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Points de distribution d'eau en cas de crise \u00e0 Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_points-distribution-eau-crise-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_points-distribution-eau-crise-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

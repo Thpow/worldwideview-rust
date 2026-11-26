@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/214401200_equipements-espaces-communaux-le-pellerin/exports/json?limit=5000"
+  },
+  "description": " Ensemble des \u00e9quipements publics du Pellerin ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_complet",
+    "latitude": "location.lat",
+    "longitude": "location.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commune": "commune",
+      "idobj": "idobj",
+      "libcategorie": "libcategorie",
+      "libtheme": "libtheme",
+      "nom_complet": "nom_complet",
+      "telephone": "telephone",
+      "web": "web"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.214401200equipementsespacescommunaux.474f69a9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Equipements et espaces communaux du Pellerin",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "214401200_equipements-espaces-communaux-le-pellerin",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "location",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/214401200_equipements-espaces-communaux-le-pellerin/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

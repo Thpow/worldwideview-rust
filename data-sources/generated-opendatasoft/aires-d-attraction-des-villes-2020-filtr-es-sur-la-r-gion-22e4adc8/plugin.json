@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/aav2020_2024/exports/json?limit=5000"
+  },
+  "description": " Aires d'attraction des villes 2020 filtr\u00e9es sur la R\u00e9gion Occitanie (code R\u00e9gion 76) L\u2019aire d\u2019attraction d\u2019une ville est un ensemble de communes, d\u2019un seul tenant et sans enclave, qui d\u00e9finit l\u2019\u00e9tendue de l\u2019influence d\u2019un p\u00f4le de population et d\u2019emploi sur les communes environnantes, cette influence \u00e9tant mesur\u00e9e par l\u2019intensit\u00e9 des d\u00e9placements domicile-travail. Le zonage en aires d\u2019attraction des villes succ\u00e8de au zonage en aires urbaines de 2010. Une aire est constitu\u00e9e d\u2019un p\u00f4le et d\u2019une couronne. Les p\u00f4les sont d\u00e9termin\u00e9s principalement \u00e0 partir de crit\u00e8res de densit\u00e9 et de population totale, suivant une m\u00e9thodologie coh\u00e9rente avec celle de la grille communale de densit\u00e9. Un seuil d\u2019emplois est ajout\u00e9 de fa\u00e7on \u00e0 \u00e9viter que des communes essentiellement r\u00e9sidentielles, comportant peu d",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "geo_point",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "aav2020": "aav2020",
+      "geo_point": "geo_point",
+      "libaav2020": "libaav2020",
+      "nb_com": "nb_com",
+      "taav2017": "taav2017"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.aav20202024.22e4adc8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Aires d'attraction des villes 2020 filtr\u00e9es sur la R\u00e9gion Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "aav2020_2024",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/aav2020_2024/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

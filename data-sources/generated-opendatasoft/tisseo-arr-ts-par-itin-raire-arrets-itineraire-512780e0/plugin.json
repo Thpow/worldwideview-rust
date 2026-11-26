@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/arrets-itineraire/exports/json?limit=5000"
+  },
+  "description": " Repr\u00e9sentation cartographique de la liste ordonn\u00e9e des arr\u00eats physiques tout mode (bus, Lin\u00e9o, m\u00e9tro, tramway, t\u00e9l\u00e9ph\u00e9rique, scolaire) de chaque itin\u00e9raire du r\u00e9seau de transport en commun de Tiss\u00e9o en service et donn\u00e9es attributaires associ\u00e9es. Les arr\u00eats physiques de bus, Lin\u00e9o et scolaires correspondent \u00e0 l'emplacement de l'abribus ou du potelet. La g\u00e9om\u00e9trie des stations physiques de m\u00e9tro, tramway et t\u00e9l\u00e9ph\u00e9rique correspond au centre du quai. Attention : pas d'unicit\u00e9 des arr\u00eats dans ce jeu de donn\u00e9es Chaque arr\u00eat correspond \u00e0 l'arr\u00eat physique, repr\u00e9sent\u00e9 autant de fois qu'il est desservi par des itin\u00e9raires en exploitation. Ce r\u00e9seau correspond au r\u00e9seau planifi\u00e9, tel que d\u00e9fini dans Hastus, solution logicielle de gestion du transport public. Il n\u2019est pas le reflet du r\u00e9seau en temp",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_expl",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_expl": "code_expl",
+      "id_ligne": "id_ligne",
+      "ligne": "ligne",
+      "mode": "mode",
+      "nom_expl": "nom_expl",
+      "nom_iti": "nom_iti",
+      "nom_ligne": "nom_ligne",
+      "pty": "pty"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.arretsitineraire.512780e0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Tisseo - Arr\u00eats par itin\u00e9raire",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "arrets-itineraire",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/arrets-itineraire/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

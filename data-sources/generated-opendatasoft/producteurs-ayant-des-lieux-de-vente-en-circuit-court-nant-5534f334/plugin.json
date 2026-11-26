@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_producteurs-vente-circuit-court-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Producteurs ayant des lieux de vente en circuit court \u00e0 Nantes M\u00e9tropole La carte des producteurs en circuits courts de Nantes M\u00e9tropole vise \u00e0 mettre en avant les agriculteurs du territoire en facilitant la consommation de produits issus des circuits courts. Le d\u00e9veloppement de ces circuits fait partie des ambitions du Projet Alimentaire Territorial (PAT) de Nantes M\u00e9tropole, dont l\u2019un des axes est le \u201crapprochement des producteurs avec les consommateurs\u201d. Ces donn\u00e9es ne recensent pas l'enti\u00e8ret\u00e9 des producteurs de Nantes M\u00e9tropole : certains ne commercialisent pas en circuits courts mais en circuits longs, d'autres ne souhaitent pas appara\u00eetre sur cette carte ou encore n'ont pas r\u00e9pondu aux sollicitations. Les donn\u00e9es ont \u00e9t\u00e9 collect\u00e9es en partie par la Chambre d'Agriculture en 2023 qui",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_entreprise",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "id_prod": "id_prod",
+      "label_qualite": "label_qualite",
+      "nom_commercial": "nom_commercial",
+      "nom_entreprise": "nom_entreprise",
+      "site_web": "site_web"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404producteursventecircuitcour.5534f334",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Producteurs ayant des lieux de vente en circuit court \u00e0 Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_producteurs-vente-circuit-court-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_producteurs-vente-circuit-court-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

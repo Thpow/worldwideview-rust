@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/petr-doccitanie/exports/json?limit=5000"
+  },
+  "description": " Les P\u00f4les d\u2019Equilibre Territoriaux et Ruraux (PETR), cr\u00e9\u00e9s par loi du 27 janvier 2014, ont vocation \u00e0 \u00eatre un outil de coop\u00e9ration entre EPCI sur les territoires situ\u00e9s hors m\u00e9tropoles, ruraux ou non. En r\u00e9f\u00e9rence \u00e0 l\u2019article L5741-1 CGCT, ce sont des \u00e9tablissements publics constitu\u00e9s par accord entre plusieurs EPCI \u00e0 fiscalit\u00e9 propre, au sein d\u2019un p\u00e9rim\u00e8tre d\u2019un seul tenant et sans enclave correspondant \u00e0 un bassin de vie ou de population. Un EPCI \u00e0 fiscalit\u00e9 propre ne peut appartenir \u00e0 plus d\u2019un p\u00f4le d\u2019\u00e9quilibre territorial et rural. La R\u00e9gion effectue un suivi des p\u00e9rim\u00e8tres de ces Territoires qui ont \u00e9volu\u00e9 en fonction de la nouvelle carte intercommunale de 2017. Ce suivi s'effectue en lien direct avec les Pr\u00e9fectures de D\u00e9partements et dans le cadre de la mise en \u0153uvre des politiques",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "petr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_dep": "code_dep",
+      "date_petr": "date_petr",
+      "nb_commune": "nb_commune",
+      "objectid": "objectid",
+      "perimetre": "perimetre",
+      "petr": "petr",
+      "pop_dr": "pop_dr",
+      "surface": "surface"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.petrdoccitanie.8f209717",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "PETR d'Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "petr-doccitanie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/petr-doccitanie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

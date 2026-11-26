@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/producteurs-adherents-sud-de-france/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense les producteurs adh\u00e9rents \u00e0 la marque r\u00e9gionale Occitanie \u2013 Sud de France . Une marque collective qui, depuis pr\u00e8s de 20 ans, f\u00e9d\u00e8re pr\u00e8s de 2 500 entreprises et 16 500 produits sous une banni\u00e8re commune : l\u2019authenticit\u00e9, la tra\u00e7abilit\u00e9 et la qualit\u00e9. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commercial",
+    "latitude": "coordonnees_geographiques.lat",
+    "longitude": "coordonnees_geographiques.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "date_dadhesion": "date_dadhesion",
+      "date_de_creation_entreprise": "date_de_creation_entreprise",
+      "nom_commercial": "nom_commercial",
+      "raison_sociale": "raison_sociale",
+      "siret": "siret",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.producteursadherentssuddefrance.acb4520a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Producteurs adh\u00e9rents Sud de France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "producteurs-adherents-sud-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geographiques",
+    "homepage": "https://data.laregion.fr/explore/dataset/producteurs-adherents-sud-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

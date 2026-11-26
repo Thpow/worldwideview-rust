@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/coulees-eaux-boueuses/exports/json?limit=5000"
+  },
+  "description": " L\u2019Eurom\u00e9tropole de Strasbourg s\u2019est dot\u00e9e de la comp\u00e9tence Gestion des Milieux Aquatiques et Pr\u00e9vention des Inondations (GEMAPI) ainsi que la comp\u00e9tence compl\u00e9mentaire d\u00e9finie par l\u2019alin\u00e9a 4 de l\u2019article L.211-7 du Code de l\u2019Environnement : \u00ab la ma\u00eetrise des eaux pluviales et de ruissellement ou la lutte contre l\u2019\u00e9rosion des sols \u00bb. L\u2019Eurom\u00e9tropole de Strasbourg a depuis la responsabilit\u00e9 de r\u00e9aliser des \u00e9tudes et travaux pour assurer la protection des biens et personnes contre les coul\u00e9es d\u2019eaux boueuses pour les 14 communes de son territoire concern\u00e9es par ce risque. Au titre des techniques agro-\u00e9cologiques, d\u00e8s 2018, un programme d\u2019\u00e9tude en collaboration avec le Bureau de Recherche G\u00e9ologique et Mini\u00e8re (BRGM) a permis de proposer un programme d\u2019actions prioris\u00e9, accompagn\u00e9 d\u2019un plan d",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "id_ceb",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "categorie_alea": "categorie_alea",
+      "id_ceb": "id_ceb",
+      "niveau_alea": "niveau_alea",
+      "zone_reglement_plui": "zone_reglement_plui"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.couleeseauxboueuses.a929bae5",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Risque de coul\u00e9es d'eaux boueuses",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "coulees-eaux-boueuses",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/coulees-eaux-boueuses/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

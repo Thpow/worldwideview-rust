@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/vo_acc_cheminement_non_lineaire/exports/json?limit=5000"
+  },
+  "description": " R\u00e9sultat de l'audit d'accessibilit\u00e9 du territoire m\u00e9tropolitain de 2014, sur l'ensemble des cheminement non lin\u00e9aire de Toulouse m\u00e9tropole. Ensemble des jeux produits suite au diagnostique d'accessibilit\u00e9 de l'espace public de 2014 : Cheminements r\u00e9tr\u00e9cis pour pi\u00e9tons Ressauts non conforme Qualit\u00e9 du rev\u00eatement Obstacles lin\u00e9aires sur les cheminements pi\u00e9tons Escaliers accessible ou non accessible Accessibilit\u00e9 autour des \u00e9tablissements recevant du public Niveau d'accessibilit\u00e9 des cheminements pi\u00e9tons droite Niveau d'accessibilit\u00e9 des cheminements pi\u00e9tons gauche Accessibilit\u00e9 des cheminements non lin\u00e9aire Accessibilit\u00e9 des Travers\u00e9es Pi\u00e9tonnes Accessibilit\u00e9 des grilles Dispositif d'information ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "type",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "hcp_auditif": "hcp_auditif",
+      "hcp_moteur": "hcp_moteur",
+      "hcp_pre_eq": "hcp_pre_eq",
+      "hcp_tous": "hcp_tous",
+      "hcp_visuele": "hcp_visuele",
+      "mot_dir": "mot_dir",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.voacccheminementnonlineaire.b9401e99",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Accessibilit\u00e9 des cheminements non lin\u00e9aire - Diagnostique accessibilit\u00e9 2014 Toulouse M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "vo_acc_cheminement_non_lineaire",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/vo_acc_cheminement_non_lineaire/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

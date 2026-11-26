@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-australia-state/exports/json?limit=5000"
+  },
+  "description": " Official boundaries of Australia's 6 states (New South Wales, Victoria, Queensland, South Australia, Western Australia, Tasmania) and 3 territory groupings (Northern Territory, Australian Capital Territory, Other Territories), with several vintages for historical comparison. States and territories form the top tier of Australia's statistical and administrative geography, further subdivided into Local Government Areas and suburbs and localities. Jervis Bay Territory, Christmas Island, the Cocos (Keeling) Islands and Norfolk Island are grouped together as a single unit named Other Territories. This dataset is part of the Huwise Geographical Reference Repository (Georef) , designed for spatial joins, geocoding and map visualization. Enhancements Geometries simplified for fast web rendering I",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ste_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "ste_area_code": "ste_area_code",
+      "ste_code": "ste_code",
+      "ste_iso3166_code": "ste_iso3166_code",
+      "ste_name": "ste_name",
+      "ste_type": "ste_type",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georefaustraliastate.a923c16a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "States and territories - Australia",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-australia-state",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-australia-state/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

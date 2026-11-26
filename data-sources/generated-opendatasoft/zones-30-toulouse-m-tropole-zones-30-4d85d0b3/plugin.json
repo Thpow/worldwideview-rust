@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/zones-30/exports/json?limit=5000"
+  },
+  "description": "P\u00e9rim\u00e8tre des Zones 30 sur le territoire de Toulouse M\u00e9tropole. Une zone 30 est une section ou un ensemble de sections de voies constituant une zone affect\u00e9e \u00e0 la circulation de tous les usagers. Dans cette zone, la vitesse des v\u00e9hicules est limit\u00e9e \u00e0 30 km/ h. Toutes les chauss\u00e9es sont \u00e0 double sens pour les cyclistes, sauf dispositions diff\u00e9rentes prises par l'autorit\u00e9 investie du pouvoir de police. Les entr\u00e9es et sorties de cette zone sont annonc\u00e9es par une signalisation et l'ensemble de la zone est am\u00e9nag\u00e9 de fa\u00e7on coh\u00e9rente avec la limitation de vitesse applicable.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "street",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee": "annee",
+      "arrete": "arrete",
+      "code_insee": "code_insee",
+      "codsti": "codsti",
+      "commune": "commune",
+      "date_mes": "date_mes",
+      "street": "street",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zones30.4d85d0b3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Zones 30 - Toulouse M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zones-30",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/zones-30/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

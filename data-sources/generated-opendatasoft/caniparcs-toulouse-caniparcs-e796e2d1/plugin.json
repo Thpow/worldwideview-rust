@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/caniparcs/exports/json?limit=5000"
+  },
+  "description": "Localisation des caniparcs et des espaces chiens sur le territoire de la Ville de Toulouse. Situ\u00e9s dans les espaces verts, les caniparcs sont des espaces am\u00e9nag\u00e9s clotur\u00e9s d\u2019une superficie de 45 \u00e0 800 m\u00b2 o\u00f9 les chiens sont autoris\u00e9s \u00e0 faire leurs besoins sans \u00eatre tenus en laisse mais sous le contr\u00f4le de leur ma\u00eetre et en leur pr\u00e9sence.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "date_creation": "date_creation",
+      "distributeur": "distributeur",
+      "id_espaceschien": "id_espaceschien",
+      "nom": "nom",
+      "quartier": "quartier",
+      "territoire": "territoire",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.caniparcs.e796e2d1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Caniparcs - Toulouse",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "caniparcs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/caniparcs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

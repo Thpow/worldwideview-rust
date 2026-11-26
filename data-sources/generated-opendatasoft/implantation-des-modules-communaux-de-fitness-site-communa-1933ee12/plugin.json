@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/site-communal-dimplantation-de-fitness/exports/json?limit=5000"
+  },
+  "description": " Localisation des modules fitness en acc\u00e8s libre sur le territoire de la ville de Toulouse. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ins_nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "acces_libre": "acces_libre",
+      "ins_codepostal": "ins_codepostal",
+      "ins_complexe_nom_cplmt": "ins_complexe_nom_cplmt",
+      "ins_detail_equ": "ins_detail_equ",
+      "ins_nb_equ": "ins_nb_equ",
+      "ins_nom": "ins_nom",
+      "quartier": "quartier",
+      "secteur": "secteur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.sitecommunaldimplantationdefitness.1933ee12",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Implantation des modules communaux de fitness",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "site-communal-dimplantation-de-fitness",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/site-communal-dimplantation-de-fitness/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

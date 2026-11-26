@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/terrasses-autorisees-en-2022/exports/json?limit=5000"
+  },
+  "description": " L'objectif du jeu de donn\u00e9es est de recenser l'ensemble des terrasses autoris\u00e9es en 2022 sur le domaine public de la ville de Strasbourg. A venir : plans des terrasses de l\u2019axe Grand rue Les informations disponibles sont le nom de l'enseigne, la localisation \u00e0 l\u2019adresse, la superficie en m\u00b2 et l\u2019identifiant du dossier d\u2019instruction. Cette donn\u00e9e a \u00e9t\u00e9 initialement constitu\u00e9e \u00e0 des fins de gestion du domaine public. Elle ne contient pas les terrasses install\u00e9es sur le domaine priv\u00e9. Ces terrasses sont soumises \u00e0 demande d\u2019autorisation via le service du domaine public. Pour toute demande, consultez la page d\u00e9di\u00e9e : https://www.strasbourg.eu/installer-terrasse-devant-etablissement Id\u00e9es de r\u00e9utilisation : trouver une terrasse ensoleill\u00e9e, la terrasse plus proche, o\u00f9 manger \u00e0 l'ext\u00e9rieur, etc",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_enseigne",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse_etablissement": "adresse_etablissement",
+      "identifiant": "identifiant",
+      "nom_enseigne": "nom_enseigne",
+      "superficie_autorisee": "superficie_autorisee",
+      "url_plan": "url_plan",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.terrassesautoriseesen2022.85cb59a7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Terrasses autoris\u00e9es en 2022",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "terrasses-autorisees-en-2022",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/terrasses-autorisees-en-2022/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

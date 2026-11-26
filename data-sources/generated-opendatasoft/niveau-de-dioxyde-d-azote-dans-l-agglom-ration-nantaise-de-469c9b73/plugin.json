@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/323266205_niveau-dioxyde-azote-agglomeration-nantaise/exports/json?limit=5000"
+  },
+  "description": " Niveaux moyens annuels de pollution par le dioxyde d'azote enregistr\u00e9s sur les stations de mesure de l'agglom\u00e9ration nantaise de 2005 \u00e0 2017 LE DIOXYDE D'AZOTE Origines : le monoxyde d'azote se forme par combinaison de l'azote et de l'oxyg\u00e8ne atmosph\u00e9riques lors des combustions. Ce polluant principalement \u00e9mis par les pots d'\u00e9chappement, se transforme rapidement en dioxyde d'azote par r\u00e9action avec l'oxyg\u00e8ne de l'air. La fabrication industrielle d'acide nitrique est aussi \u00e0 l'origine de la formation de ces compos\u00e9s. \u00c9volutions temporelles : en lien avec leur origine automobile, les oxydes d'azote pr\u00e9sentent en milieu urbain, deux pics de pollution, le matin et le soir. \u00c0 l'\u00e9chelle annuelle, la pollution par les oxydes d'azote est plus forte en hiver, lorsque les chauffages fonctionnent. R",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_station",
+    "latitude": "position_wgs84.lat",
+    "longitude": "position_wgs84.lon",
+    "properties": {
+      "annee": "annee",
+      "latitude": "latitude",
+      "longitude": "longitude",
+      "moy_annuelle": "moy_annuelle",
+      "nom_station": "nom_station",
+      "objectif_qualite_moy_annuelle": "objectif_qualite_moy_annuelle",
+      "typo": "typo",
+      "valeur_limite_moy_annuelle": "valeur_limite_moy_annuelle"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.323266205niveaudioxydeazoteagglomera.469c9b73",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Niveau de dioxyde d'azote dans l'agglom\u00e9ration nantaise de 2005 \u00e0 2017",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "323266205_niveau-dioxyde-azote-agglomeration-nantaise",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position_wgs84",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/323266205_niveau-dioxyde-azote-agglomeration-nantaise/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_decoupage_circonscriptions_legislatives_nantes/exports/json?limit=5000"
+  },
+  "description": " Contour des circonscriptions l\u00e9gislatives Nantaises. Pr\u00e9sentation des d\u00e9coupages g\u00e9ographiques des circonscriptions l\u00e9gislatives Nantaises depuis le red\u00e9coupage de 2010. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "idobj",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "idobj": "idobj"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404decoupagecirconscriptionsle.880ca257",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9coupage des circonscriptions l\u00e9gislatives Nantaises",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_decoupage_circonscriptions_legislatives_nantes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_decoupage_circonscriptions_legislatives_nantes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

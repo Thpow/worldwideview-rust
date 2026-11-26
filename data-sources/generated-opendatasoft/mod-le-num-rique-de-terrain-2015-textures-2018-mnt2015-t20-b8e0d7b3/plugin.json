@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/mnt2015_t2018/exports/json?limit=5000"
+  },
+  "description": " Mod\u00e8le num\u00e9rique de terrain (maillage 3D textur\u00e9 avec l\u2019orthoimage de 2018) La g\u00e9om\u00e9trie est identique au MNT 2015 (voir fiche de m\u00e9tadonn\u00e9es), mais la texture a \u00e9t\u00e9 mise \u00e0 jour en utilisant la derni\u00e8re orthoimage d\u2019ao\u00fbt 2018. Pour plus d'information, consulter les m\u00e9tadonn\u00e9es . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "mnt2015_t2018",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "mnt2015_t2018": "mnt2015_t2018"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.mnt2015t2018.b8e0d7b3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Mod\u00e8le num\u00e9rique de terrain 2015 (textures 2018)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "mnt2015_t2018",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/mnt2015_t2018/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

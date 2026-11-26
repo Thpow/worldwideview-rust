@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/enquete-alimentation-resultats-brut/exports/json?limit=5000"
+  },
+  "description": "METHODOLOGIE : Consultation avec : - Un terrain en ligne lanc\u00e9 le 30 mars 2018 et cl\u00f4tur\u00e9 le 31 ao\u00fbt 2018 (26 549 r\u00e9pondants au total) - Un premier volet en face-\u00e0-face r\u00e9alis\u00e9 \u00e0 la Foire Internationale de Toulouse du 7 au 16 avril (647 r\u00e9pondants au total) - Un second volet en face-\u00e0-face r\u00e9alis\u00e9 sur 26 sites du 19 avril au 4 mai (308 r\u00e9pondants au total) - Un volet papier r\u00e9alis\u00e9 \u00e0 partir de mai jusqu'au 31 juillet 2018 (13 558 questionnaires compl\u00e9t\u00e9s au total) REGLE DE LECTURE : Les r\u00e9sultats pr\u00e9sent\u00e9s sont \u00e9tablis sur la base de 39 285 personnes ayant compl\u00e9t\u00e9 le questionnaire dans son int\u00e9gralit\u00e9 et r\u00e9sidant en r\u00e9gion Occitanie. L\u2019\u00e9chantillon a \u00e9t\u00e9 redress\u00e9 selon les derni\u00e8res donn\u00e9es INSEE issues du recensement 2014 sur le sexe, l\u2019\u00e2ge, la profession de l\u2019individu, la cat\u00e9gorie d'agg",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "q1_i1",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "q1_i1": "q1_i1",
+      "q1_i2": "q1_i2",
+      "q1_i3": "q1_i3",
+      "q1_i4": "q1_i4",
+      "q2": "q2",
+      "q3": "q3",
+      "q4_i1": "q4_i1",
+      "q4_i2": "q4_i2"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.enquetealimentationresultatsbrut.26035ce5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Enquete Alimentation",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "enquete-alimentation-resultats-brut",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/enquete-alimentation-resultats-brut/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

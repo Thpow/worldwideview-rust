@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/odata3d_polder/exports/json?limit=5000"
+  },
+  "description": " Raster d'\u00e9l\u00e9vation SOL sur l'emprise du Polder situ\u00e9 sur les communes de Nordhouse et Erstein. (Donn\u00e9e calcul\u00e9e \u00e0 partir d'un relev\u00e9 LIDAR a\u00e9rien). Lien vers la fiche de m\u00e9tadonn\u00e9es ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "id_dalle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "id_dalle": "id_dalle",
+      "lidar_las": "lidar_las",
+      "raster_sol": "raster_sol"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.odata3dpolder.0aa7ddb9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Polder de Nordhouse/Erstein 2018",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "odata3d_polder",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/odata3d_polder/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

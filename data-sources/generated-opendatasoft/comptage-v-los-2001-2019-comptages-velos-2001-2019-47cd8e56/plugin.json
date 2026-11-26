@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/comptages-velos-2001-2019/exports/json?limit=5000"
+  },
+  "description": " Les comptages \"historique\", de 2001 \u00e0 2019, des flux v\u00e9los r\u00e9alis\u00e9s en mars ou d\u00e9but avril (hors vacances scolaires). Pour chaque point de comptage, les r\u00e9sultats sont pr\u00e9sent\u00e9s tous sens confondus et rapport\u00e9s \u00e0 une moyenne horaire. Les comptages sont r\u00e9alis\u00e9s mardi ou jeudi uniquement sur 3 tranches horaires et le samedi sur 2 tranches (midi et soir) : \u2022 P\u00e9riode du matin : 7h30 \u00e0 9h00 \u2022 P\u00e9riode du midi : 11h30 \u00e0 12h30 \u2022 P\u00e9riode du soir : 16h30 \u00e0 18h30 Attention, tous les points ne sont pas compt\u00e9s chaque ann\u00e9e. Depuis 2016 les comptages v\u00e9los ne sont plus r\u00e9alis\u00e9s le samedi . Nous attirons l\u2019attention sur le fait que ces comptages d\u00e9nombrent des flux de v\u00e9los et en aucun cas des d\u00e9placements ou le nombre de v\u00e9los (au sens de personnes distinctes). En effet, certains v\u00e9los peuvent \u00eatre c",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_point",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee": "annee",
+      "comptage": "comptage",
+      "jours": "jours",
+      "moment_dans_la_journee": "moment_dans_la_journee",
+      "nom_point": "nom_point",
+      "transposee": "transposee"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.comptagesvelos20012019.47cd8e56",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Comptage v\u00e9los - 2001 / 2019",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "comptages-velos-2001-2019",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/comptages-velos-2001-2019/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

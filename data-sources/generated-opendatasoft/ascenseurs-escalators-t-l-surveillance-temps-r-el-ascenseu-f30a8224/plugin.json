@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/ascenseurs-escalators-tele-surveillance-temps-reel/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9e g\u00e9o-localis\u00e9e des ascenseurs / escalators avec leurs statuts de fonctionnement en temps r\u00e9el L'op\u00e9rateur de t\u00e9l\u00e9-surveillance des \u00e9quipements GETRALINE, prestataire pour l'ensemble des ascenseurs / escalators sous gestion Ville de Paris. GETRALINE fourni une API (Application Programming Interface), une interface informatique qui fait remonter automatiquement dans ce jeu de donn\u00e9es une panne ou une r\u00e9solution de panne. Via cette API de type Push (pousser), chaque \u00e9quipement individuellement fait remonter \u00e9ventuellement un changement de statut. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_equipement",
+    "latitude": "coordonnees_geograhiques.lat",
+    "longitude": "coordonnees_geograhiques.lon",
+    "properties": {
+      "arrondissement": "arrondissement",
+      "equipement": "equipement",
+      "equipement_telesurveille": "equipement_telesurveille",
+      "identifiant": "identifiant",
+      "identifiant_ref_equipement": "identifiant_ref_equipement",
+      "identifiant_telesurveillance": "identifiant_telesurveillance",
+      "nom_equipement": "nom_equipement",
+      "type_equipement": "type_equipement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ascenseursescalatorstelesurveillance.f30a8224",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Ascenseurs / Escalators - T\u00e9l\u00e9-surveillance temps r\u00e9el",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ascenseurs-escalators-tele-surveillance-temps-reel",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geograhiques",
+    "homepage": "https://opendata.paris.fr/explore/dataset/ascenseurs-escalators-tele-surveillance-temps-reel/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

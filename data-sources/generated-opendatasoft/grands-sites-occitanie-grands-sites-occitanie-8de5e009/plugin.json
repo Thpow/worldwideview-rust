@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/grands-sites-occitanie/exports/json?limit=5000"
+  },
+  "description": " Ch\u00e2teaux cathares, cirques naturels grandioses, monuments antiques ou naturels\u2026 Pour les faire conna\u00eetre, renforcer l\u2019attractivit\u00e9 touristique de la r\u00e9gion et entrer ainsi dans le top 10 des destinations europ\u00e9ennes \u00e0 l\u2019horizon 2021 , la R\u00e9gion a int\u00e9gr\u00e9 40 sites touristiques r\u00e9gionaux dans son dispositif \u00ab Grands Sites Occitanie \u00bb. Il est en ordre de marche depuis le mois d\u2019avril 2018. Reprenant la formule des \u00ab Grands Sites Midi-Pyr\u00e9n\u00e9es \u00bb qui avait port\u00e9 ses fruits, le nouveau dispositif est donc \u00e9tendu \u00e0 l\u2019ensemble de la r\u00e9gion. Une nouvelle approche a toutefois \u00e9t\u00e9 engag\u00e9e, prenant en compte le territoire d\u2019influence de chaque Grand Site Occitanie. https://www.grands-sites-occitanie.fr/ ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_dep",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_dep": "code_dep",
+      "code_epci": "code_epci",
+      "code_regio": "code_regio",
+      "id": "id",
+      "nation": "nation",
+      "nom_dep": "nom_dep",
+      "nom_region": "nom_region",
+      "pop_dr": "pop_dr"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.grandssitesoccitanie.8de5e009",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Grands Sites Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "grands-sites-occitanie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/grands-sites-occitanie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

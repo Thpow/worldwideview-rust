@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/site_sport/exports/json?limit=5000"
+  },
+  "description": " Cette base de donn\u00e9es permet d\u2019identifier la localisation des sites sportifs ext\u00e9rieurs et b\u00e2tis de l'Eurom\u00e9tropole de Strasbourg.Elle est maintenue par le service patrimoine sportif de la direction des sports en lien avec l\u2019unit\u00e9 de gestion (GIMA) issue de la base \u00ab patrimonial b\u00e2ti \u00bb afin d'avoir une base de donn\u00e9es commune et \u00e0 jour.Le recensement permet d\u2019avoir une bonne connaissance partag\u00e9e des sites et des \u00e9quipements existants pour permettre une prospective d\u2019am\u00e9nagement du territoire pour des besoins aussi bien interne que pour la communication avec le public. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_site",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codification": "codification",
+      "id": "id",
+      "id_site": "id_site",
+      "nature_generale": "nature_generale",
+      "nom_site": "nom_site",
+      "surface_site": "surface_site",
+      "type_site": "type_site",
+      "zone_sport": "zone_sport"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.sitesport.673c32f0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Les sites sportifs",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "site_sport",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/site_sport/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

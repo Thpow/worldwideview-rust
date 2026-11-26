@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/dp-2021-2t-vt-dataviz/exports/json?limit=5000"
+  },
+  "description": " Liste des r\u00e9sultats, ainsi que la participation pour le 2nd tour des \u00e9lections d\u00e9partementales de juin 2021, par bureau de vote. N.B. Il s'agit d'un jeu de travail pour les besoins de la dataviz Les sources . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "binome",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee_election": "annee_election",
+      "code_canton": "code_canton",
+      "code_commune": "code_commune",
+      "code_departement": "code_departement",
+      "numero_tour": "numero_tour",
+      "sequence_incremente": "sequence_incremente",
+      "type_election": "type_election",
+      "uniq_bdv": "uniq_bdv"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dp20212tvtdataviz.f6e4d4db",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Elections d\u00e9partementales 2021 - 2nd tour - Ville de Toulouse (dataviz)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dp-2021-2t-vt-dataviz",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/dp-2021-2t-vt-dataviz/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

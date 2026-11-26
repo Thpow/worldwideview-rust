@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/reseau_ferre_du_pvci/exports/json?limit=5000"
+  },
+  "description": "Cette couche de lignes permet de repr\u00e9senter le r\u00e9seau ferr\u00e9 sur Rennes M\u00e9tropole. Les principales liaisons ferroviaires sont repr\u00e9sent\u00e9es ainsi que plusieurs embranchements permettant de desservir notamment de grandes zones d'activit\u00e9. Certaines voies repr\u00e9sent\u00e9es sont d\u00e9saffect\u00e9es mais sont toujours physiquement pr\u00e9sentes sur le terrain. Cette couche est l'agr\u00e9gation des voies ferr\u00e9es visibles et invisibles (champ axe_rail_visible) des donn\u00e9es utilis\u00e9es pour le Plan de Ville Communal et Intercommunal (PVCI). Parmi les autres champs disponibles : - axe_rail_visible : voies ferr\u00e9es visibles du ciel (vrai ou faux) ; - axe_rail_code_insee : code Insee de la commune o\u00f9 se situe la voie ferr\u00e9e repr\u00e9sent\u00e9e.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "axe_rail_code_insee": "axe_rail_code_insee",
+      "axe_rail_date_maj": "axe_rail_date_maj",
+      "axe_rail_visible": "axe_rail_visible",
+      "gml_id": "gml_id",
+      "objectid": "objectid",
+      "ope_id": "ope_id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.reseauferredupvci.f0776478",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9seau ferr\u00e9 de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "reseau_ferre_du_pvci",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/reseau_ferre_du_pvci/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

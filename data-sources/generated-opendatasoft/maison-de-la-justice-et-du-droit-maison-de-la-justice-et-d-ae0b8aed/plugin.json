@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/maison-de-la-justice-et-du-droit/exports/json?limit=5000"
+  },
+  "description": "Localisation des maisons de la Justice et du Droit sur le territoire de la Communaut\u00e9 Urbaine de Toulouse M\u00e9tropole. Une Maison de la Justice et du Droit (MJD) est un \u00e9tablissement judiciaire de proximit\u00e9 charg\u00e9 d\u2019assurer une pr\u00e9sence judiciaire gratuite de proximit\u00e9 et de r\u00e9pondre aux besoins d\u2019information juridique des usagers ainsi que de la mise en oeuvre de certains modes amiables de r\u00e8glement des conflits. Les MJD re\u00e7oivent de nombreux intervenants (magistrats, \u00e9ducateurs de la Protection Judiciaire de la Jeunesse, conseillers d\u2019insertion et de probation, conciliateurs, m\u00e9diateurs, avocats, huissiers, notaires, etc.. ) qui peuvent \u00eatre amen\u00e9s \u00e0 tenir des permanences, des audiences ou des consultations gratuites.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "maison_de_justice",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "insee": "insee",
+      "lieu_d_implantation": "lieu_d_implantation",
+      "maison_de_justice": "maison_de_justice",
+      "nature_des_permanences": "nature_des_permanences",
+      "renseignements": "renseignements"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.maisondelajusticeetdudroit.ae0b8aed",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Maison de la justice et du droit",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "maison-de-la-justice-et-du-droit",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/maison-de-la-justice-et-du-droit/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

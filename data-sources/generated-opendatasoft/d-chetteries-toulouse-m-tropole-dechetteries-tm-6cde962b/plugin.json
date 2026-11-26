@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/dechetteries_tm/exports/json?limit=5000"
+  },
+  "description": " Dans le cadre du travail de DECOSET, le d\u00e9partement de la Haute Garonne publie le jeu suivant permettant de lister les d\u00e9ch\u00e8teries, (centres de tri, plateformes de compostage, unit\u00e9s de valorisation \u00e9nerg\u00e9tique et points d'apport : \u00e0 venir) (avec les horaires, le cas \u00e9ch\u00e9ant). Le pr\u00e9sent jeu en constitue une vue pour le territoire m\u00e9tropolitain . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "coll_nom",
+    "latitude": "equip_geopoint.lat",
+    "longitude": "equip_geopoint.lon",
+    "properties": {
+      "adr_numero": "adr_numero",
+      "coll_nom": "coll_nom",
+      "coll_siret": "coll_siret",
+      "equip_code": "equip_code",
+      "equip_nom": "equip_nom",
+      "equip_theme": "equip_theme",
+      "equip_type": "equip_type",
+      "equip_uid": "equip_uid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dechetteriestm.6cde962b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9chetteries - Toulouse M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dechetteries_tm",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "equip_geopoint",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/dechetteries_tm/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

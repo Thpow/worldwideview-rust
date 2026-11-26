@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/reseaux-des-routes-secondaires-doccitanie/exports/json?limit=5000"
+  },
+  "description": " Cette couche g\u00e9ographique repr\u00e9sente les liaisons routi\u00e8res r\u00e9gionales de la r\u00e9gion Occitanie. Elle a \u00e9t\u00e9 g\u00e9n\u00e9r\u00e9e \u00e0 partir de la base ROUTE 500\u00ae. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nb_chausse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "acces": "acces",
+      "etat": "etat",
+      "id_rte500": "id_rte500",
+      "nb_chausse": "nb_chausse",
+      "nb_voies": "nb_voies",
+      "objectid": "objectid",
+      "res_vert": "res_vert",
+      "sens": "sens"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.reseauxdesroutessecondairesdoccitani.d1ae03cd",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Trac\u00e9 des routes secondaires d'Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "reseaux-des-routes-secondaires-doccitanie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/reseaux-des-routes-secondaires-doccitanie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

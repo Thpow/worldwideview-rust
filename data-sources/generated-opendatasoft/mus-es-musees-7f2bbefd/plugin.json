@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/musees/exports/json?limit=5000"
+  },
+  "description": "Localisation des mus\u00e9es sur le territoire de Toulouse",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "eq_nom_equipement",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "eq_acces_bus": "eq_acces_bus",
+      "eq_acces_metro": "eq_acces_metro",
+      "eq_gestionnaire": "eq_gestionnaire",
+      "eq_nom_equipement": "eq_nom_equipement",
+      "eq_site_web": "eq_site_web",
+      "eq_telephone": "eq_telephone",
+      "lib_off": "lib_off",
+      "numero": "numero"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.musees.7f2bbefd",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Mus\u00e9es",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "musees",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/musees/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

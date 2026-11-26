@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/precarite_menstruelle/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es indique la localisation et le nombre de distributeurs de produits d'hygi\u00e8ne f\u00e9minine. Plus d'informations sur Strasbourg.eu ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nombre_de_distributeur",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commune": "commune",
+      "lieu": "lieu",
+      "nombre_de_distributeur": "nombre_de_distributeur",
+      "quartier": "quartier"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.precaritemenstruelle.aa120613",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Pr\u00e9carit\u00e9 menstruelle - Distributeurs de produits d'hygi\u00e8ne f\u00e9minine",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "precarite_menstruelle",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/precarite_menstruelle/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

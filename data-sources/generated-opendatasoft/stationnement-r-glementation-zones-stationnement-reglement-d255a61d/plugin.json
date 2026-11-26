@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/stationnement-reglementation-zones/exports/json?limit=5000"
+  },
+  "description": " Ce jeu d\u00e9taille les diff\u00e9rentes zones de stationnement sur le territoire de la mairie de Toulouse ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "zone_libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "bareme_tarifaire": "bareme_tarifaire",
+      "gml_id": "gml_id",
+      "infobulle": "infobulle",
+      "num_zone": "num_zone",
+      "oid": "oid",
+      "quartier_numero": "quartier_numero",
+      "quartier_residant": "quartier_residant",
+      "zone_libelle": "zone_libelle"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationnementreglementationzones.d255a61d",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stationnement - r\u00e9glementation zones",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stationnement-reglementation-zones",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/stationnement-reglementation-zones/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

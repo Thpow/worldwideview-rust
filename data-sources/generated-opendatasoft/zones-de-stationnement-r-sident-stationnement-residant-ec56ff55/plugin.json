@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/stationnement_residant/exports/json?limit=5000"
+  },
+  "description": " Retrouvez les zones de stationnement r\u00e9sident de la Ville de Strasbourg. Le stationnement r\u00e9sident est un r\u00e9gime qui permet \u00e0 son b\u00e9n\u00e9ficiaire de garer son v\u00e9hicule \u00e0 un tarif pr\u00e9f\u00e9rentiel dans les rues soumises au stationnement payant. Plus d'informations sur la page du site institutionnel consacr\u00e9 au stationnement r\u00e9sident ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "numero_zone_resident",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee_mise_en_place": "annee_mise_en_place",
+      "couleur": "couleur",
+      "date_maj": "date_maj",
+      "id_zone_resident": "id_zone_resident",
+      "numero_zone_resident": "numero_zone_resident",
+      "type_zone": "type_zone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationnementresidant.ec56ff55",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Zones de stationnement r\u00e9sident",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stationnement_residant",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/stationnement_residant/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

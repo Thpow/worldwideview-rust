@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/schema-regional-de-coherence-ecologique-trame-bleue-zones-humides-lineaire/exports/json?limit=5000"
+  },
+  "description": " Zones humides, plans d'eau et lagunes constitutifs de la Trame Bleue du Sch\u00e9ma R\u00e9gional de Coh\u00e9rence Ecologique en Languedoc-Rousillon. Couches fournies en janvier 2015 par la DREAL Occitanie sous le nom \"N_SRCE_ZH_S_R91\", \"N_SRCE_ZH_P_R91\" et \"N_SRCE_ZH_L_R91\". ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_invent",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "delimit": "delimit",
+      "id_bversan": "id_bversan",
+      "id_massedo": "id_massedo",
+      "id_srce": "id_srce",
+      "id_zh": "id_zh",
+      "obj_assi": "obj_assi",
+      "objectid": "objectid",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.schemaregionaldecoherenceecologiquet.1061b254",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Sch\u00e9ma R\u00e9gional de Coh\u00e9rence Ecologique - Trame bleue, zones humides - lin\u00e9aire",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "schema-regional-de-coherence-ecologique-trame-bleue-zones-humides-lineaire",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/schema-regional-de-coherence-ecologique-trame-bleue-zones-humides-lineaire/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

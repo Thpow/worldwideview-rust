@@ -1,0 +1,11 @@
+# Communes classées en zone de montagne en Occitanie
+
+WorldWideView data-source package generated from an OpenDataSoft portal.
+
+- Plugin ID: `opendatasoft.zonemontagneoccitanie.1aaff09e`
+- Portal: `data.laregion.fr`
+- Dataset: `zone-montagne-occitanie`
+- Source: https://data.laregion.fr/explore/dataset/zone-montagne-occitanie/
+- Adapter: explicit OpenDataSoft JSON export mapping (`json-mapped`)
+
+This package is repo-ready: copy it into a private repository and mount or vendor it beneath a directory listed in `WWV_DATA_SOURCE_DIRS`.

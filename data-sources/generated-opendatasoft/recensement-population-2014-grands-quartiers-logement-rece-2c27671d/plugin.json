@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/recensement-population-2014-grands-quartiers-logement/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9es du recensement de la population 2014 \u00e0 l'\u00e9chelle des grands quartiers sur le th\u00e8me Logement. Pour information le mod\u00e8le de donn\u00e9es est d\u00e9crit dans la pi\u00e8ce jointe. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle_du_grand_quartier",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "dep": "dep",
+      "grd_quart": "grd_quart",
+      "libelle_du_grand_quartier": "libelle_du_grand_quartier",
+      "p14_log": "p14_log",
+      "p14_rp": "p14_rp",
+      "reg2016": "reg2016",
+      "uu2010": "uu2010"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.recensementpopulation2014grandsquart.2c27671d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Recensement population 2014 - Grands quartiers - Logement",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "recensement-population-2014-grands-quartiers-logement",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/recensement-population-2014-grands-quartiers-logement/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

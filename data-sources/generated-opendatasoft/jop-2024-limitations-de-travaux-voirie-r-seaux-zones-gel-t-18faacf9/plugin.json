@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/zones-gel-travaux/exports/json?limit=5000"
+  },
+  "description": " Limitations de travaux voirie-r\u00e9seaux Pour garantir la pr\u00e9paration et le d\u00e9roulement des Jeux Olympiques et Paralympiques de Paris 2024 dans de bonnes conditions, pour des questions de s\u00e9curit\u00e9 publique, de qualit\u00e9 des espaces publics, de circulation et de d\u00e9placement, la Ville de Paris sera amen\u00e9e \u00e0 limiter les chantiers de voirie et de r\u00e9seaux \u00e0 Paris entre le 15 mars et le 30 octobre 2024. Phase 1 : 1 er septembre 2023 au 15 mars 2024 Vigilance sur les travaux (pr\u00e9servation des r\u00e9seaux sensibles et n\u00e9cessaires au d\u00e9roulement des JOP) Il sera demand\u00e9 aux op\u00e9rateurs de r\u00e9seaux de d\u00e9poser des \u00ab instructions techniques \u00bb syst\u00e9matiques (y compris pour renouvellement de r\u00e9seaux). Les op\u00e9rateurs de r\u00e9seaux pourront \u00e9mettre des avis restrictifs ou de protection de leurs ouvrages dans le cadre ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "phase",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "created_date": "created_date",
+      "created_user": "created_user",
+      "date_debut": "date_debut",
+      "date_fin": "date_fin",
+      "date_maj": "date_maj",
+      "last_edited_user": "last_edited_user",
+      "phase": "phase",
+      "type_phase": "type_phase"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zonesgeltravaux.18faacf9",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "JOP 2024 - Limitations de travaux voirie-r\u00e9seaux",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zones-gel-travaux",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/zones-gel-travaux/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

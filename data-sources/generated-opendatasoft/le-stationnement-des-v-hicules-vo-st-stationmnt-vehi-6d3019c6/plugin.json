@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/vo_st_stationmnt_vehi/exports/json?limit=5000"
+  },
+  "description": " Emplacements de stationnement pour v\u00e9hicules sur l'espace public, am\u00e9nag\u00e9s sur l'ensemble de l'Eurom\u00e9tropole de Strasbourg. Les stationnements sont mat\u00e9rialis\u00e9s par des lignes (vecteurs) le long de chaque rang\u00e9e de stationnement et concernent uniquement les stationnements am\u00e9nag\u00e9s (le long des voies d\u00e9limit\u00e9es par du marquage au sol, de la signalisation, des bordures autour d\u2019emplacements de stationnement, ou des aires de stationnement ouvertes en permanence au public). Voir la fiche de m\u00e9tadonn\u00e9e : Fiche ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "id_stationnement",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "domanialite": "domanialite",
+      "forme": "forme",
+      "id_sous_troncon": "id_sous_troncon",
+      "id_stationnement": "id_stationnement",
+      "nbre_places": "nbre_places",
+      "occupation": "occupation",
+      "quartier_elu": "quartier_elu"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.voststationmntvehi.6d3019c6",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Le stationnement des v\u00e9hicules",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "vo_st_stationmnt_vehi",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/vo_st_stationmnt_vehi/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

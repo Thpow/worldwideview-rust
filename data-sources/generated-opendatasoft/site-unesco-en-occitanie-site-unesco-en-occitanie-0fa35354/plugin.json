@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/site-unesco-en-occitanie/exports/json?limit=5000"
+  },
+  "description": " Le patrimoine mondial de L'UNESCO est prot\u00e9g\u00e9 par convention en date du 17 octobre au 21 novembre 1972. Ce patrimoine constitue un h\u00e9ritage culturel et naturel. La caract\u00e9ristique la plus originale de la Convention de 1972 est de r\u00e9unir dans un m\u00eame document les notions de protection de la nature et de pr\u00e9servation des biens culturels. La Convention reconna\u00eet l\u2019interaction entre l\u2019\u00eatre humain et la nature et le besoin fondamental de pr\u00e9server l\u2019\u00e9quilibre entre les deux. La Convention du patrimoine mondial sert \u00e0 assurer la protection du patrimoine naturel et culturel de chaque pays pr\u00e9sentant un int\u00e9r\u00eat majeur. Chaque polygone repr\u00e9sente tout ou partie d'un site UNESCO. En d'autres termes, un site UNESCO peut \u00eatre compos\u00e9 d'une s\u00e9rie de polygones. Par exemple, le site \"Chemins de Saint-Ja",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geolocalisation.lat",
+    "longitude": "geolocalisation.lon",
+    "properties": {
+      "area_hectares": "area_hectares",
+      "critere_unesco": "critere_unesco",
+      "date_inscription": "date_inscription",
+      "description": "description",
+      "latitude": "latitude",
+      "lien_site_internet": "lien_site_internet",
+      "longitude": "longitude",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.siteunescoenoccitanie.0fa35354",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Site UNESCO en Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "site-unesco-en-occitanie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocalisation",
+    "homepage": "https://data.laregion.fr/explore/dataset/site-unesco-en-occitanie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

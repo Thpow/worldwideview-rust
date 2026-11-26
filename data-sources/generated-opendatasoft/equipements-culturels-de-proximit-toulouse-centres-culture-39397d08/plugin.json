@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/centres-culturels-de-proximite/exports/json?limit=5000"
+  },
+  "description": "Localisation des centres et \u00e9quipements culturels au sens large, pr\u00e9sents sur la commune de Toulouse",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_equipement",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "eq_bibliotheque": "eq_bibliotheque",
+      "eq_musee": "eq_musee",
+      "gestionnaire": "gestionnaire",
+      "id_secteur_postal": "id_secteur_postal",
+      "lib_off": "lib_off",
+      "nom_equipement": "nom_equipement",
+      "numero_rue": "numero_rue",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.centresculturelsdeproximite.39397d08",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Equipements culturels de proximit\u00e9 - Toulouse",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "centres-culturels-de-proximite",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/centres-culturels-de-proximite/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

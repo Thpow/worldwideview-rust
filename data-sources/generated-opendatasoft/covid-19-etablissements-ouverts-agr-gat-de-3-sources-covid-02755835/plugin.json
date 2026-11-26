@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/covid-19-etablissements-ouverts-agregat-sources/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es est un agr\u00e9gat, sans doublons, de trois sources d'informations recensant les \u00e9tablissements ouverts pendant la p\u00e9riode de confinement : source CCI/CMA/CA : Commerces ouverts, autoris\u00e9s \u00e0 maintenir une activit\u00e9 en Alsace source Hopla-courses : Petits commerces et producteurs - initiative citoyenne alsacienne source \u00e7a-reste-ouvert : Lieux ouverts pendant le confinement - initiative citoyenne nationale Il vise \u00e0 proposer un jeu de donn\u00e9es uniques pour en faciliter la r\u00e9utilisation. Il donne des informations sur le nom de l'enseigne, son secteur d'activit\u00e9s et les jours et horaires d'ouverture. Ce jeu de donn\u00e9es ne corrige pas les \u00e9ventuelles erreurs dans les donn\u00e9es d'origine. La licence de chaque entit\u00e9 de ce jeu de donn\u00e9es est li\u00e9e \u00e0 l'origine de l\u2019information : en licen",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nometablissement",
+    "latitude": "pointgeo.lat",
+    "longitude": "pointgeo.lon",
+    "properties": {
+      "ad_numnomrue": "ad_numnomrue",
+      "ccica_id": "ccica_id",
+      "contact_web": "contact_web",
+      "date_entree": "date_entree",
+      "drive": "drive",
+      "jourethoraire": "jourethoraire",
+      "nometablissement": "nometablissement",
+      "secteuractivite": "secteuractivite"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.covid19etablissementsouvertsagregats.02755835",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Covid-19 \u2014 Etablissements ouverts (agr\u00e9gat de 3 sources)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "covid-19-etablissements-ouverts-agregat-sources",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "pointgeo",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/covid-19-etablissements-ouverts-agregat-sources/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

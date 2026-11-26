@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/annuaire_maisons_region/exports/json?limit=5000"
+  },
+  "description": " Annuaire des maisons de Ma R\u00e9gion Occitanie ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geopoint.lat",
+    "longitude": "geopoint.lon",
+    "properties": {
+      "adresse": "adresse",
+      "adresse2": "adresse2",
+      "contact_public_email": "contact_public_email",
+      "contact_public_telephone": "contact_public_telephone",
+      "facebook": "facebook",
+      "heures_ouverture": "heures_ouverture",
+      "nom": "nom",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.annuairemaisonsregion.d074d19b",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "annuaire des maisons de Ma R\u00e9gion en Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "annuaire_maisons_region",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geopoint",
+    "homepage": "https://data.laregion.fr/explore/dataset/annuaire_maisons_region/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

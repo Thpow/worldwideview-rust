@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/patrimoine_quartier/exports/json?limit=5000"
+  },
+  "description": " Cette donn\u00e9e localise le patrimoine des quartiers de Strasbourg avec une photo, un titre et une courte description. La base de donn\u00e9es est constitu\u00e9e de contributions de la Direction Urbanisme et territoires de la Ville et Eurom\u00e9tropole de Strasbourg. Il s'agit de porter \u00e0 connaissance du grand public, des lieux, des monuments historiques, petits ou grands, des paysages insolites et des points de vue remarquables. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_patrimoine",
+    "latitude": "geopoint.lat",
+    "longitude": "geopoint.lon",
+    "properties": {
+      "categorie": "categorie",
+      "copyright_photo": "copyright_photo",
+      "identifiant": "identifiant",
+      "photo": "photo",
+      "quartier": "quartier",
+      "source": "source",
+      "texte_de_presentation": "texte_de_presentation",
+      "type_de_patrimoine": "type_de_patrimoine"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.patrimoinequartier.fed5164f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Patrimoine de mon quartier",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "patrimoine_quartier",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geopoint",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/patrimoine_quartier/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/dc_pav_sacs_tri/exports/json?limit=5000"
+  },
+  "description": " Le tri des d\u00e9chets alimentaires n\u00e9cessite l'utilisation de sacs compostables d\u00e9di\u00e9s, id\u00e9alement en papier kraft. Le service Collecte et Valorisation des D\u00e9chets met \u00e0 disposition des habitantes et habitants des sacs adapt\u00e9s au tri des d\u00e9chets alimentaires. Ces sacs sont disponibles dans certains lieux publics ayant accept\u00e9 d'\u00eatre Distributeurs de sacs de tri. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "accessibilite": "accessibilite",
+      "adresse": "adresse",
+      "date_maj": "date_maj",
+      "id": "id",
+      "nom": "nom",
+      "site_internet": "site_internet"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dcpavsacstri.21438afd",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Distributeurs de sacs de tri",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dc_pav_sacs_tri",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/dc_pav_sacs_tri/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

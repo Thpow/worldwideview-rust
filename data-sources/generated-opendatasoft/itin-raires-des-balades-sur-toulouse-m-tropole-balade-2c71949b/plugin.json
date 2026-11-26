@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/balade/exports/json?limit=5000"
+  },
+  "description": " Trac\u00e9 des itin\u00e9raires de d\u00e9couverte de la biodiversit\u00e9 locale mis en \u0153uvre dans le cadre du programme d'actions li\u00e9 \u00e0 la strat\u00e9gie en faveur de la biodiversit\u00e9 Toulouse M\u00e9tropole. Par d\u00e9lib\u00e9ration du Conseil de M\u00e9tropole du 27 juin 2019, Toulouse M\u00e9tropole a adopt\u00e9 les lignes directrices ainsi que les premi\u00e8res actions op\u00e9rationnelles de sa strat\u00e9gie en faveur de la biodiversit\u00e9, qui lui ont permis d\u2019obtenir la reconnaissance de \u00ab Territoire Engag\u00e9 pour la Nature \u00bb en 2019. L\u2019un des projets de ce programme d\u2019actions consiste \u00e0 identifier et valoriser aupr\u00e8s de la population des itin\u00e9raires de d\u00e9couverte de la biodiversit\u00e9. La mise en \u0153uvre de ce projet a d\u00e9but\u00e9 par l\u2019\u00e9laboration de 5 itin\u00e9raires qui ont \u00e9t\u00e9 identifi\u00e9s sur la base de parcours d\u00e9j\u00e0 existants, \u00e0 partir d\u2019un croisement de dif",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "accessibilite": "accessibilite",
+      "distance": "distance",
+      "duree": "duree",
+      "id": "id",
+      "lien": "lien",
+      "lieu": "lieu",
+      "nom": "nom",
+      "remarques": "remarques"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.balade.2c71949b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Itin\u00e9raires des balades sur Toulouse M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "balade",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/balade/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

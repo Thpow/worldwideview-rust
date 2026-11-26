@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/schema-regional-de-coherence-ecologique-diagnostic0/exports/json?limit=5000"
+  },
+  "description": " Couche g\u00e9ographique recouvrant l'ensemble du territoire r\u00e9gional par des mailles hexagonales d\u00e9finissant les enjeux \u00e9cologiques conduisant \u00e0 la d\u00e9finition du Sch\u00e9ma R\u00e9gional de Coh\u00e9rence Ecologique en Languedoc-Rousillon. Chaque maille (polygone hexagonal) contient une combinaison d'indicateurs caract\u00e9risant l'importance \u00e9cologique d'une part, face \u00e0 l'empreinte humaine d'autre part. Cette donn\u00e9e r\u00e9v\u00e8le ainsi les zones de forte tension entre activit\u00e9 humaine et int\u00e9r\u00eat \u00e9cologique. La m\u00e9thodologie de r\u00e9alisation a \u00e9t\u00e9 confi\u00e9e au laboratoire CEFE du CNRS en 2013. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "enjeux_typ",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cohesion": "cohesion",
+      "fragmentat": "fragmentat",
+      "heterogene": "heterogene",
+      "ie_mil_nat": "ie_mil_nat",
+      "m500mgid": "m500mgid",
+      "naturalite": "naturalite",
+      "objectid": "objectid",
+      "paysage": "paysage"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.schemaregionaldecoherenceecologiqued.1799cbe8",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Sch\u00e9ma R\u00e9gional de Coh\u00e9rence Ecologique - Diagnostic",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "schema-regional-de-coherence-ecologique-diagnostic0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/schema-regional-de-coherence-ecologique-diagnostic0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

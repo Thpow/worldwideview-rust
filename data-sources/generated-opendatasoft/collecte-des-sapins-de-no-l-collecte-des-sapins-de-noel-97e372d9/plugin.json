@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/collecte-des-sapins-de-noel/exports/json?limit=5000"
+  },
+  "description": " La collecte des sapins en \"points de collecte sp\u00e9cifiques\" se fera du 26 d\u00e9cembre 2025 au 31 janvier 2026 par la Direction Politique et Pr\u00e9vention des D\u00e9chets de Toulouse M\u00e9tropole. Comme les autres ann\u00e9es, le d\u00e9p\u00f4t des sapins en point de collecte sp\u00e9cifique est un plus que nous proposons aux habitants. L'objectif est de ne pas retrouver des sapins n'importe o\u00f9 sur le territoire, c'est un service suppl\u00e9mentaire qui fait appel aux bons gestes et \u00e0 l'\u00e9cocitoyennet\u00e9 de chacun. Les modalit\u00e9s habituelles demeurent tels les rendez-vous d\u00e9chets verts selon les nouvelles modalit\u00e9s et en respectant les r\u00e8gles de pr\u00e9sentation ainsi que le d\u00e9p\u00f4t en d\u00e9chetteries dans le respect des consignes donn\u00e9es ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "gml_id": "gml_id",
+      "oid": "oid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.collectedessapinsdenoel.97e372d9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Collecte des sapins de No\u00ebl",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "collecte-des-sapins-de-noel",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/collecte-des-sapins-de-noel/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/fonds-de-cartes-postales-anciennes-de-l-academie-de-nimes/exports/json?limit=5000"
+  },
+  "description": " Le fonds de cartes postales de l\u2019Acad\u00e9mie de N\u00eemes L\u2019Acad\u00e9mie de N\u00eemes poss\u00e8de une importante collection d\u2019environ 44 700 cartes postales anciennes (\u00e9dit\u00e9es entre la fin du XIX e et le d\u00e9but du XX e si\u00e8cle) : le fonds Filleron-Lorin. Cette collection fut r\u00e9unie par Philibert Lorin, commis-greffier du tribunal civil de Ch\u00e2teaudun en Eure-et-Loir et membre de la Soci\u00e9t\u00e9 Dunoise. Repr\u00e9sentant pour l\u2019essentiel des \u00e9difices religieux catholiques, la collection a d\u2019abord \u00e9t\u00e9 form\u00e9e \u00e0 partir de la correspondance familiale, en particulier gr\u00e2ce aux deux fr\u00e8res de Philibert, Anatole et Maurice, tous deux pr\u00eatres. C\u2019est Robert Filleron, petit-fils de Philibert Lorin et ing\u00e9nieur des mines \u00e0 la Grand-Combe qui fit don du fonds \u00e0 l\u2019Acad\u00e9mie de N\u00eemes, en 1956. Depuis 2008, au sein de la commission pat",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "identifiant_de_la_notice",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "auteur": "auteur",
+      "date": "date",
+      "description": "description",
+      "editeur": "editeur",
+      "identifiant_de_la_notice": "identifiant_de_la_notice",
+      "lieu_de_publication": "lieu_de_publication",
+      "titre_de_la_carte_postale": "titre_de_la_carte_postale",
+      "type_de_document": "type_de_document"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fondsdecartespostalesanciennesdelaca.7be9958e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Fonds de cartes postales anciennes de l'Acad\u00e9mie de Nimes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fonds-de-cartes-postales-anciennes-de-l-academie-de-nimes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://data.laregion.fr/explore/dataset/fonds-de-cartes-postales-anciennes-de-l-academie-de-nimes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

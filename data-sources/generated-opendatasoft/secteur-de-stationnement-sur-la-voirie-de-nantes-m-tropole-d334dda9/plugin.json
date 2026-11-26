@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_secteur-stationnement-voirie-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Secteur de stationnement r\u00e9sident sur voirie Les places de stationnement dans le centre-ville de Nantes et ses abords sont payantes. Mais afin de permettre une meilleure souplesse, il est possible, avec la prise d'un abonnement, de profiter de tarifs pr\u00e9f\u00e9rentiels pour garer son automobile sur ces derni\u00e8res. En fonction du lieu d'habitation, un abonnement est li\u00e9 \u00e0 un secteur: il en existe actuellement six. Lien vers le site institutionnel . Information : le mod\u00e8le de donn\u00e9es a \u00e9volu\u00e9 depuis le 13/07/2026. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_secteur",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_effective_maj": "date_effective_maj",
+      "nom_secteur": "nom_secteur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404secteurstationnementvoirien.d334dda9",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Secteur de stationnement sur la voirie de Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_secteur-stationnement-voirie-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_secteur-stationnement-voirie-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

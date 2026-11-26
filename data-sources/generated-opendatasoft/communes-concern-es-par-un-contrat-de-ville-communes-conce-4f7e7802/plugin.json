@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/communes-concernees-par-un-contrat-de-ville/exports/json?limit=5000"
+  },
+  "description": " Le contrat de ville est le cadre d'actions de la politique de la ville, issude la loi \"Ville et Coh\u00e9sion Urbaine\" du 21 f\u00e9vrier 2014, en faveur de 1 514 quartiers prioritaires au niveau national dont 105 en R\u00e9gion Occitanie. Conclu \u00e0 l\u2019\u00e9chelle intercommunale pour six ans, les 39 contrats de ville de la R\u00e9gion Occitanie reposent sur trois axes d\u2019action : la coh\u00e9sion sociale : le contrat pr\u00e9voit des mesures de soutien aux \u00e9quipements sociaux, culturels, sportifs et aux associations pour favoriser le lien social sur le territoire ; le cadre de vie et le renouvellement urbain : il programme la cr\u00e9ation d\u2019\u00e9quipements, la mobilit\u00e9 dans le parc r\u00e9sidentiel ou encore la mise en place de nouvelles activit\u00e9s ; le d\u00e9veloppement \u00e9conomique et l\u2019emploi : le contrat de ville assure notamment la pr\u00e9senc",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_comm",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_canton": "code_canton",
+      "code_commune": "code_commune",
+      "code_dep": "code_dep",
+      "code_region": "code_region",
+      "nom_canton": "nom_canton",
+      "nom_comm": "nom_comm",
+      "nom_dep": "nom_dep",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.communesconcerneesparuncontratdevill.4f7e7802",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Communes concern\u00e9es par un contrat de ville",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "communes-concernees-par-un-contrat-de-ville",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/communes-concernees-par-un-contrat-de-ville/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

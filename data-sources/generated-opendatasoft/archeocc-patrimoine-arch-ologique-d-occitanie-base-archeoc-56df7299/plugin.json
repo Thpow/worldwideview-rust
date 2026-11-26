@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/base_archeocc_opendata/exports/json?limit=5000"
+  },
+  "description": " ArcheOcc : Patrimoine arch\u00e9ologique d'Occitanie ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_structure",
+    "latitude": "geolocalisation.lat",
+    "longitude": "geolocalisation.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "departement": "departement",
+      "nom_du_site_du_musee_ou_du_centre_d_interpretation": "nom_du_site_du_musee_ou_du_centre_d_interpretation",
+      "nom_structure": "nom_structure",
+      "numero_et_nom_de_rue": "numero_et_nom_de_rue",
+      "sous_titre": "sous_titre"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.basearcheoccopendata.56df7299",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "ArcheOcc \u2014 Patrimoine arch\u00e9ologique d'Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "base_archeocc_opendata",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocalisation",
+    "homepage": "https://data.laregion.fr/explore/dataset/base_archeocc_opendata/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

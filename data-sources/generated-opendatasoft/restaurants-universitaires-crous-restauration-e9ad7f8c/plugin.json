@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/crous_restauration/exports/json?limit=5000"
+  },
+  "description": " Ce jeu comprend les lieux de restauration universitaires sur Strasbourg. Bas\u00e9 sur les donn\u00e9es de data.gouv.fr , il a \u00e9t\u00e9 compl\u00e9t\u00e9 avec les informations de l' UNISTRA . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "title",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "contact": "contact",
+      "id": "id",
+      "lat": "lat",
+      "lon": "lon",
+      "otle": "otle",
+      "title": "title",
+      "type": "type",
+      "zone": "zone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.crousrestauration.e9ad7f8c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Restaurants universitaires",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "crous_restauration",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/crous_restauration/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

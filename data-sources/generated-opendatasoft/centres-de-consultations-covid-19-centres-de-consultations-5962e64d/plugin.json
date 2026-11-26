@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/centres-de-consultations-covid-19/exports/json?limit=5000"
+  },
+  "description": " Ce jeu liste les lieux de consultation d\u00e9di\u00e9s aux patients pr\u00e9sentant des sympt\u00f4mes de coronavirus Covid-19. Pour plus d\u2019informations, veuillez trouver le lien vers la&nbsp; page des centres de consultations Covid-19 sur Toulouse.fr ou plus g\u00e9n\u00e9ralement&nbsp; les pages de Toulouse.fr relatives au Covid-19 Attention, les horaires et certains sites n\u2019\u00e9tant pas g\u00e9r\u00e9s par la mairie, ils sont donn\u00e9s \u00e0 titre informatif. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "adresse": "adresse",
+      "horaires": "horaires",
+      "nom": "nom",
+      "secteur": "secteur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.centresdeconsultationscovid19.5962e64d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Centres de consultations Covid-19",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "centres-de-consultations-covid-19",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/centres-de-consultations-covid-19/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

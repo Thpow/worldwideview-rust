@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/dataviz-election-presidentielle-2017-second-tour-resultats-ville-de-toulouse/exports/json?limit=5000"
+  },
+  "description": " R\u00e9sultats du second tour de l'\u00e9lection pr\u00e9sidentielle du dimanche 7 mai 2017. Destin\u00e9 aux dataviz de la metropole. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_lieu",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee": "annee",
+      "commune": "commune",
+      "departement": "departement",
+      "id": "id",
+      "niveau_detail": "niveau_detail",
+      "numero_lieu": "numero_lieu",
+      "numero_tour": "numero_tour",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.datavizelectionpresidentielle2017sec.21825533",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Dataviz - Election pr\u00e9sidentielle 2017 - second tour - R\u00e9sultats - Ville de Toulouse",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dataviz-election-presidentielle-2017-second-tour-resultats-ville-de-toulouse",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/dataviz-election-presidentielle-2017-second-tour-resultats-ville-de-toulouse/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

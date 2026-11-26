@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/indices-de-qualite-de-lair-a-strasbourg/exports/json?limit=5000"
+  },
+  "description": " Indices de qualit\u00e9 de l'air pour l'agglom\u00e9ration strasbourgeoise. Ces indices correspondent \u00e0 un indicateur chiffr\u00e9 permettant d\u2019\u00e9valuer la qualit\u00e9 de l\u2019air ambiant sur une \u00e9chelle de 1 \u00e0 6 (de \u00ab tr\u00e8s bon \u00bb \u00e0 \u00ab tr\u00e8s mauvais \u00bb) selon des niveaux fix\u00e9s par les r\u00e9glementations fran\u00e7aises et europ\u00e9ennes. Le jeu de donn\u00e9es contient \u00e9galement les valeurs des principaux polluants : ozone (O3), dioxyde d'azote (N02), dioxyde de souffre (SO2), particules en suspension dans l'air dont le diam\u00e8tre est inf\u00e9rieur \u00e0 10 microm\u00e8tres (PM10) Les donn\u00e9es pr\u00e9visionnelles pour les deux journ\u00e9es \u00e0 venir sont fournies. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "type_zone",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_qual": "code_qual",
+      "code_zone": "code_zone",
+      "date_echeance": "date_echeance",
+      "lib_zone": "lib_zone",
+      "objectid": "objectid",
+      "source": "source",
+      "type_zone": "type_zone",
+      "valeur": "valeur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.indicesdequalitedelairastrasbourg.8eeec7b4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Qualit\u00e9 de l'air \u00e0 Strasbourg",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "indices-de-qualite-de-lair-a-strasbourg",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/indices-de-qualite-de-lair-a-strasbourg/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

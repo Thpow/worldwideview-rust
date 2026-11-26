@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/cartographie-des-cellules-de-lutte-contre-les-violences-sexistes-et-sexuelles/exports/json?limit=5000"
+  },
+  "description": " Cette cartographie fournit les diff\u00e9rentes coordonn\u00e9es des dispositifs de lutte contre les violences sexistes et sexuelles mis en place dans les \u00e9tablissements d'enseignement sup\u00e9rieur et organismes nationaux de recherche fran\u00e7ais. Appel API vers le site Open Date du Minist\u00e8re de l'Enseignement Sup\u00e9rieur et de la Recherche filtr\u00e9 sur la r\u00e9gion Occitanie ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_nom",
+    "latitude": "geolocalisation.lat",
+    "longitude": "geolocalisation.lon",
+    "properties": {
+      "aca_nom": "aca_nom",
+      "adresse": "adresse",
+      "libelle": "libelle",
+      "lien_vers_la_page_presentant_le_dispositif_sur_le_site_internet_de_l_etablissement": "lien_vers_la_page_presentant_le_dispositif_sur_le_site_internet_de_l_etablissement",
+      "lien_vers_le_site_internet_de_l_etablissement": "lien_vers_le_site_internet_de_l_etablissement",
+      "reg_nom": "reg_nom",
+      "secteur": "secteur",
+      "uai": "uai"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cartographiedescellulesdeluttecontre.a14a1cdb",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cartographie des cellules de lutte contre les violences sexistes et sexuelles en r\u00e9gion",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cartographie-des-cellules-de-lutte-contre-les-violences-sexistes-et-sexuelles",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocalisation",
+    "homepage": "https://data.laregion.fr/explore/dataset/cartographie-des-cellules-de-lutte-contre-les-violences-sexistes-et-sexuelles/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

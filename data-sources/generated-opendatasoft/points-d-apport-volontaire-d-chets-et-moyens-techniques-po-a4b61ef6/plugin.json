@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/points-dapport-volontaire-dechets-et-moyens-techniques/exports/json?limit=5000"
+  },
+  "description": " Localisation et caract\u00e9ristiques des points d'apport volontaire a\u00e9riens et enterr\u00e9s de Toulouse M\u00e9tropole. Ces points d\u2019apport volontaire sont implant\u00e9s sur l'ensemble du territoire et sont destin\u00e9s \u00e0 la collecte du verre, des emballages recyclables (papier, carton, plastique), des ordures m\u00e9nag\u00e8res et des textiles. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "id_cav",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "direction": "direction",
+      "id_cav": "id_cav",
+      "id_metier": "id_metier",
+      "numero_voie": "numero_voie",
+      "voie": "voie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pointsdapportvolontairedechetsetmoye.a4b61ef6",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Points d'Apport Volontaire - D\u00e9chets et Moyens Techniques",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "points-dapport-volontaire-dechets-et-moyens-techniques",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/points-dapport-volontaire-dechets-et-moyens-techniques/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/reserves-naturelles-regionales-rnr/exports/json?limit=5000"
+  },
+  "description": " Contours des r\u00e9serves naturelles r\u00e9gionales. Les r\u00e9serves naturelles r\u00e9gionales pr\u00e9sentent les m\u00eames caract\u00e9ristiques de gestion que les r\u00e9serves naturelles nationales, \u00e0 ceci pr\u00e8s qu\u2019elles sont cr\u00e9\u00e9es par les R\u00e9gions. Elles constituent aujourd\u2019hui \u00e0 la fois un vecteur des strat\u00e9gies r\u00e9gionales en faveur de la biodiversit\u00e9 et un outil de valorisation des territoires. Donn\u00e9es issues du site de L'Inventaire National du Patrimoine Naturel https://inpn.mnhn.fr/telechargement/cartes-et-info... ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_site",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "acte_deb": "acte_deb",
+      "date_crea": "date_crea",
+      "id_local": "id_local",
+      "nom_site": "nom_site",
+      "objectid": "objectid",
+      "operateur": "operateur",
+      "surf_off": "surf_off",
+      "url_fiche": "url_fiche"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.reservesnaturellesregionalesrnr.7a62087e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9serves naturelles r\u00e9gionales (RNR)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "reserves-naturelles-regionales-rnr",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/reserves-naturelles-regionales-rnr/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

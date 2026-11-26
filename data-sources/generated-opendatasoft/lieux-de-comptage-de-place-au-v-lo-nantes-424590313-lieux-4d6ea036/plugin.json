@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/424590313_lieux-de-comptage-de-place-au-velo-nantes/exports/json?limit=5000"
+  },
+  "description": " Lieux de comptage de Place au v\u00e9lo \u00e0 Nantes. Localisation des lieux de comptage de l'association Place au v\u00e9lo lors de leurs campagnes annuelles de comptage. Pour en savoir plus, vous pouvez consulter les ressources suivantes : Comptages v\u00e9lo \u00e0 Nantes par Place au V\u00e9lo - Ann\u00e9es 1998 \u00e0 2024 Comptages des VAE et bicloo par Place au v\u00e9lo - Ann\u00e9es 2010 \u00e0 2024 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "lieu_comptage",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "identifiant": "identifiant",
+      "lieu_comptage": "lieu_comptage"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.424590313lieuxdecomptagedeplaceauvel.4d6ea036",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Lieux de comptage de Place au v\u00e9lo \u00e0 Nantes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "424590313_lieux-de-comptage-de-place-au-velo-nantes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/424590313_lieux-de-comptage-de-place-au-velo-nantes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

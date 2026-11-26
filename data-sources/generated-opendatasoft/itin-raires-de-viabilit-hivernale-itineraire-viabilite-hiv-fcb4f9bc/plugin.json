@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/itineraire_viabilite_hivernale/exports/json?limit=5000"
+  },
+  "description": " Cette donn\u00e9e repr\u00e9sente l'ensemble des itin\u00e9raires prioritaires des prestations m\u00e9canis\u00e9es de viabilit\u00e9 hivernale (raclage, salage, saumurage) supervis\u00e9s par le service de la Propret\u00e9 Urbaine de l'Eurom\u00e9tropole de Strasbourg. La comp\u00e9tence est limit\u00e9e au patrimoine de voirie publique sous gestion de l'Eurom\u00e9tropole et en agglom\u00e9ration. Cela concerne les voies routi\u00e8res, les voies de bus et les voies cyclables du r\u00e9seau de voirie. Les itin\u00e9raires sont d\u00e9finis selon 3 niveaux : - PRIORITE 1 - Routes trait\u00e9es 24/24h - PRIORITE 2 - Routes trait\u00e9es \u00e0 partir de 3h du matin - PRIORITE 2 - Pistes cyclables trait\u00e9es \u00e0 partir de 3h du matin. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "id_itineraire",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "complement_itineraire": "complement_itineraire",
+      "depart": "depart",
+      "id_itineraire": "id_itineraire",
+      "itineraire_secondaire": "itineraire_secondaire",
+      "nb_ss_tr": "nb_ss_tr",
+      "priorite": "priorite"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.itineraireviabilitehivernale.fcb4f9bc",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Itin\u00e9raires de viabilit\u00e9 hivernale",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "itineraire_viabilite_hivernale",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/itineraire_viabilite_hivernale/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/sections_cadastrales/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es contient les sections cadastrales de l'Eurom\u00e9tropole de Strasbourg. Il est mis \u00e0 jour tous les mois. Les donn\u00e9es sont en cours de constitution pour les communes d'Achenheim, Breuschwickersheim, Hangenbieten, Kolbsheim et Osthoffen. Les contours des sections non am\u00e9nag\u00e9es de ces communes sont bas\u00e9s sur les donn\u00e9es du Plan Cadastral Informatis\u00e9 de la Direction G\u00e9n\u00e9rale des Finances Publiques. Les donn\u00e9es sont exportables dans le syst\u00e8me RGF 93 CC48. Les d\u00e9tails de constitution, de gestion et de qualit\u00e9 de la donn\u00e9e sont pr\u00e9sent\u00e9s dans un document en annexe . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_com",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_exprt": "date_exprt",
+      "date_maj": "date_maj",
+      "licence": "licence",
+      "n_section": "n_section",
+      "nom_com": "nom_com",
+      "num_com": "num_com",
+      "num_dept": "num_dept",
+      "source": "source"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.sectionscadastrales.e8d39400",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Sections cadastrales",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sections_cadastrales",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/sections_cadastrales/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

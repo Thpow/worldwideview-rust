@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/etablissements_scolaires_publics/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es localise les \u00e9tablissements scolaires \u00e9l\u00e9mentaires et primaires publics sur le territoire de Strasbourg. Il est issu de la base de donn\u00e9es du SIG de la collectivit\u00e9 (donn\u00e9es m\u00e9tier, gestion par le service Inscription et scolarit\u00e9). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_ecole",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "effectif_janvier": "effectif_janvier",
+      "ens_prio": "ens_prio",
+      "id_ecole": "id_ecole",
+      "id_education_nationale": "id_education_nationale",
+      "nature": "nature",
+      "nb_classe": "nb_classe",
+      "nom_ecole": "nom_ecole"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.etablissementsscolairespublics.9b0a2dbe",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Etablissements scolaires publics",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "etablissements_scolaires_publics",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/etablissements_scolaires_publics/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/residence_etudiante_2024/exports/json?limit=5000"
+  },
+  "description": " L\u2019Agence de D\u00e9veloppement et d\u2019Urbanisme de l\u2019agglom\u00e9ration Strasbourgeoise (ADEUS) r\u00e9alise, chaque ann\u00e9e, un recensement des r\u00e9sidences \u00e9tudiantes sur l\u2019ensemble de l\u2019Eurom\u00e9tropole de Strasbourg. Ce recensement repose sur la collaboration et la d\u00e9claration des r\u00e9sidences lorsqu\u2019elle est consentie ou le cas \u00e9ch\u00e9ant sur la collecte d\u2019information via les sites internet. Il permet d\u2019obtenir, lorsque cela est possible, des informations sur le nombre de places, le type de logements ou encore le niveau des redevances. Le dernier recensement date de 2024. Consulter la page d\u00e9di\u00e9e ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_du_site_des_sites",
+    "latitude": "coordonnees_gps_x_y.lat",
+    "longitude": "coordonnees_gps_x_y.lon",
+    "properties": {
+      "adresse_du_site": "adresse_du_site",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "departement": "departement",
+      "nom_de_la_personne_morale_gestionnaire": "nom_de_la_personne_morale_gestionnaire",
+      "nom_du_site_des_sites": "nom_du_site_des_sites",
+      "numero_adeus": "numero_adeus",
+      "statut_adeus_new": "statut_adeus_new"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.residenceetudiante2024.5368db4f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9sidences \u00e9tudiantes 2024",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "residence_etudiante_2024",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_gps_x_y",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/residence_etudiante_2024/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

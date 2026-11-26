@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/domaine-agricole-ville-de-toulouse/exports/json?limit=5000"
+  },
+  "description": "Sch\u00e9matisation des parcelles agricoles g\u00e9r\u00e9es par la r\u00e9gie agricole de la Ville de Toulouse.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "cdparcadas",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdparcadas": "cdparcadas",
+      "collectivite": "collectivite",
+      "entretien": "entretien",
+      "insee": "insee",
+      "surface": "surface",
+      "type_culture": "type_culture"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.domaineagricolevilledetoulouse.0de3c0ae",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Domaine agricole - Ville de Toulouse",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "domaine-agricole-ville-de-toulouse",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/domaine-agricole-ville-de-toulouse/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

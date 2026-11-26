@@ -1,4 +1,4 @@
-# BRNO BRZO — GeoJSON
+# BRNO BRZO — Geojson
 
 WorldWideView data-source package generated from a data.europa.eu distribution.
 

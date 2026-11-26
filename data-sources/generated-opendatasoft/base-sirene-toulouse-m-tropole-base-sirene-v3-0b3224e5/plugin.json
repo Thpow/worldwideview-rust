@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/base-sirene-v3/exports/json?limit=5000"
+  },
+  "description": " Retrouvez toutes les entreprises et leurs \u00e9tablissements. La base Sirene\u00ae est actualis\u00e9e tous les jours, elle regroupe environ 30 millions d'\u00e9tablissements en activit\u00e9 ou non. Donn\u00e9es bas\u00e9es sur le stock de 2026-11. Remarque : Opendatasoft a arr\u00eat\u00e9 depuis fin f\u00e9vrier les mises \u00e0 jour quotidiennes du dataset SIRENE v3 depuis la derni\u00e8re mise \u00e0 jour de l'API de l'INSEE. En effet, nous rencontrons de nombreuses difficult\u00e9s avec l'API tant sur sa stabilit\u00e9 que sur des probl\u00e9matiques de mises \u00e0 jour. Les donn\u00e9es refl\u00e8tent l'\u00e9tat de la base Sirene \u00e0 la date du stock indiqu\u00e9 ci-dessus. IMPORTANT La base Sirene contenant des donn\u00e9es \u00e0 caract\u00e8re personnel, l'Insee attire votre attention sur les obligations l\u00e9gales qui en d\u00e9coulent : * Le traitement de ces donn\u00e9es rel\u00e8ve des obligations de d\u00e9clarat",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "denominationusuelleetablissement",
+    "latitude": "geolocetablissement.lat",
+    "longitude": "geolocetablissement.lon",
+    "properties": {
+      "anneeeffectifsetablissement": "anneeeffectifsetablissement",
+      "datecreationetablissement": "datecreationetablissement",
+      "nic": "nic",
+      "siren": "siren",
+      "siret": "siret",
+      "statutdiffusionetablissement": "statutdiffusionetablissement",
+      "trancheeffectifsetablissement": "trancheeffectifsetablissement",
+      "trancheeffectifsetablissementtriable": "trancheeffectifsetablissementtriable"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.basesirenev3.0b3224e5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Base Sirene Toulouse M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "base-sirene-v3",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocetablissement",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/base-sirene-v3/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

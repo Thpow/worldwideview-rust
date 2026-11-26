@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-france-zone-emploi-2020/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es fait partie du \"r\u00e9f\u00e9rentiel g\u00e9ographique\" Opendatasoft. Ces donn\u00e9es sont utilis\u00e9es dans nos processeurs et outils de la plateforme. Ces donn\u00e9es ont \u00e9t\u00e9 cr\u00e9\u00e9es \u00e0 partir de plusieurs sources de donn\u00e9es diff\u00e9rentes. Ce jeu rassemble les zones d'emploi 2020 bas\u00e9e sur les donn\u00e9es communales de chaque ann\u00e9e pour la France M\u00e9tropolitaine et DROM. D\u00e9finition INSEE Une zone d'emploi est un espace g\u00e9ographique \u00e0 l'int\u00e9rieur duquel la plupart des actifs r\u00e9sident et travaillent, et dans lequel les \u00e9tablissements peuvent trouver l'essentiel de la main d'\u0153uvre n\u00e9cessaire pour occuper les emplois offerts. Le d\u00e9coupage en zones d'emploi constitue une partition du territoire adapt\u00e9e aux \u00e9tudes locales sur le march\u00e9 du travail. Le zonage d\u00e9finit aussi des territoires pertinents pour les d",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "dep_code": "dep_code",
+      "dep_name": "dep_name",
+      "reg_code": "reg_code",
+      "reg_name": "reg_name",
+      "year": "year",
+      "ze2020_code": "ze2020_code",
+      "ze2020_current_code": "ze2020_current_code",
+      "ze2020_name": "ze2020_name"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georeffrancezoneemploi2020.df1d3489",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Zones d'emploi 2020 - France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-france-zone-emploi-2020",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-france-zone-emploi-2020/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

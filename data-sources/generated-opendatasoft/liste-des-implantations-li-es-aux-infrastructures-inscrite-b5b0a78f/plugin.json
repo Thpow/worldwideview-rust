@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/liste-des-implantations-liees-aux-infrastructures/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es fournit la liste des implantations li\u00e9es aux infrastructures en r\u00e9gion Occitanie inscrites dans la feuille de route fran\u00e7aise des infrastructures de recherche 2018. Vous pouvez \u00e9galement consulter le moteur de recherche ou la cartographie des infrastructures de recherche de la feuille de route 2018. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomcomplet",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "acronyme": "acronyme",
+      "categorie": "categorie",
+      "categoriecouleur": "categoriecouleur",
+      "categoriecourt": "categoriecourt",
+      "id": "id",
+      "nomcomplet": "nomcomplet",
+      "typeinfrastructure": "typeinfrastructure",
+      "typeinfrastructurecouleur": "typeinfrastructurecouleur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedesimplantationslieesauxinfrast.b5b0a78f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Liste des implantations li\u00e9es aux infrastructures inscrites dans la feuille de route fran\u00e7aise",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-implantations-liees-aux-infrastructures",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/liste-des-implantations-liees-aux-infrastructures/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

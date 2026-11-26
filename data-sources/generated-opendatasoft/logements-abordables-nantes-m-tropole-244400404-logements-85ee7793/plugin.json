@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.nantesmetropole.fr/api/v2/catalog/datasets/244400404_logements-abordables-nantes-metropole/exports/json?limit=5000"
+  },
+  "description": " Logements abordables \u00e0 Nantes M\u00e9tropole Ce jeu de donn\u00e9es r\u00e9pertorie les programmes de logements en accession abordable \u00e0 Nantes M\u00e9tropole. Il s'agit d'une offre immobili\u00e8re destin\u00e9e aux m\u00e9nages primo-acc\u00e9dants aux ressources limit\u00e9es, proposant des logements neufs \u00e0 des prix 20% \u00e0 50% inf\u00e9rieurs au march\u00e9. Les donn\u00e9es pr\u00e9sentent deux principaux dispositifs d'accession : Le Bail R\u00e9el Solidaire (BRS ) : Dispositif majoritaire depuis 2022 dans les 24 communes de la m\u00e9tropole Syst\u00e8me de dissociation entre le foncier et le b\u00e2ti pour r\u00e9duire les co\u00fbts Les acqu\u00e9reurs sont propri\u00e9taires des murs et paient une redevance mensuelle pour le terrain Bail pouvant aller jusqu'\u00e0 80 ans Avantages : TVA r\u00e9duite, abattement de 30% sur la taxe fonci\u00e8re, garantie de rachat Le Pr\u00eat Social Location-Accession (",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commercial",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commune": "commune",
+      "formule_accession": "formule_accession",
+      "gid": "gid",
+      "nom_commercial": "nom_commercial",
+      "promoteur": "promoteur",
+      "site_internet": "site_internet"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.244400404logementsabordablesnantesme.85ee7793",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Logements abordables \u00e0 Nantes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "244400404_logements-abordables-nantes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.nantesmetropole.fr/explore/dataset/244400404_logements-abordables-nantes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.nantesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

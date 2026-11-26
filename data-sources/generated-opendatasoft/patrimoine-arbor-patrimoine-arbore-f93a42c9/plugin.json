@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/patrimoine_arbore/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es contient l'ensemble des arbres inventori\u00e9s et suivis individuellement par les services de la Ville et de l'Eurom\u00e9tropole de Strasbourg, quel que soit le service gestionnaire, et plus particuli\u00e8rement : arbres d\u2019alignement et d\u2019\u00e9quipements publics m\u00e9tropolitains (sur Strasbourg et autres communes de l\u2019Eurom\u00e9tropole), de parcs et jardins ainsi que d\u2019\u00e9quipements publics municipaux (sur Strasbourg uniquement),\u2026 Il n\u2019inclut pas les massifs bois\u00e9s, les ensembles forestiers, les arbres du domaine priv\u00e9 (entreprises, institutionnels, particuliers), les arbres de comp\u00e9tence communale hors Strasbourg, etc. Point d\u2019attention : cette donn\u00e9e n\u2019est pas mise \u00e0 jour en temps r\u00e9el, et des d\u00e9calages peuvent ainsi appara\u00eetre. Ce jeu est mis \u00e0 jour tous les mois. Ce jeu de donn\u00e9es peut \u00eatre",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "num_arbre",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "genre": "genre",
+      "num_arbre": "num_arbre",
+      "num_pt_vert": "num_pt_vert",
+      "si_diametre_fut": "si_diametre_fut",
+      "si_essence": "si_essence",
+      "si_hauteur": "si_hauteur",
+      "si_largeur_couronne": "si_largeur_couronne"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.patrimoinearbore.f93a42c9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Patrimoine arbor\u00e9",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "patrimoine_arbore",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/patrimoine_arbore/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

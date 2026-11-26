@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/reseau-du-service-public-regional-de-l-orientation-spro/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense les points d\u2019accueil r\u00e9guliers ou permanents du r\u00e9seau SPRO coordonn\u00e9 par la R\u00e9gion Occitanie, pour informer les publics suivants sur l\u2019orientation, les formations et les m\u00e9tiers : coll\u00e9giens lyc\u00e9ens apprentis \u00e9tudiants demandeurs d'emploi personnes en activit\u00e9 professionnelle dirigeants d'entreprise ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "structureaccompagnementname",
+    "latitude": "coord.lat",
+    "longitude": "coord.lon",
+    "properties": {
+      "address": "address",
+      "aera": "aera",
+      "cepactif": "cepactif",
+      "cepre": "cepre",
+      "latitude": "latitude",
+      "longitude": "longitude",
+      "title": "title",
+      "zip": "zip"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.reseauduservicepublicregionaldelorie.85bfebd8",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9seau du Service Public R\u00e9gional de l'Orientation - SPRO",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "reseau-du-service-public-regional-de-l-orientation-spro",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coord",
+    "homepage": "https://data.laregion.fr/explore/dataset/reseau-du-service-public-regional-de-l-orientation-spro/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

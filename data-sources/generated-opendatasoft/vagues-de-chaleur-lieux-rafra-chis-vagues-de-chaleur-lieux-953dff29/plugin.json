@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/vagues-de-chaleur-lieux-rafraichis/exports/json?limit=5000"
+  },
+  "description": "Etablissements publics ou priv\u00e9s climatis\u00e9s ou consid\u00e9r\u00e9s comme temp\u00e9r\u00e9s sur la ville de Toulouse, qui permettent de se rafra\u00eechir durant les vagues de chaleur.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_immeuble",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adr_lettre": "adr_lettre",
+      "adr_nom_rue": "adr_nom_rue",
+      "adr_numero": "adr_numero",
+      "categorie": "categorie",
+      "climatise": "climatise",
+      "nom_immeuble": "nom_immeuble",
+      "proprietaire": "proprietaire",
+      "sous_categorie": "sous_categorie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.vaguesdechaleurlieuxrafraichis.953dff29",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Vagues de chaleur \u2014 Lieux rafra\u00eechis",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "vagues-de-chaleur-lieux-rafraichis",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/vagues-de-chaleur-lieux-rafraichis/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

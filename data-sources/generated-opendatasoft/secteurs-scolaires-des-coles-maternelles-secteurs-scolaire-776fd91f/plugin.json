@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/secteurs_scolaires_ecoles_maternelles/exports/json?limit=5000"
+  },
+  "description": " La sectorisation scolaires est un d\u00e9coupage territorial permettant de r\u00e9partir de mani\u00e8re homog\u00e8ne les \u00e9l\u00e8ves inscrits dans les \u00e9coles maternelles, selon les capacit\u00e9s d'accueil de ces \u00e9tablissements scolaires publics. Cette sectorisation peut donc \u00eatre amen\u00e9e \u00e0 changer d'ann\u00e9e en ann\u00e9e (en fonction de la population, de la taille des \u00e9coles...). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_secteur",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "auteur": "auteur",
+      "date_creation": "date_creation",
+      "date_maj": "date_maj",
+      "id_secteur": "id_secteur",
+      "nom_secteur": "nom_secteur",
+      "num_secteur": "num_secteur",
+      "pr_odacite": "pr_odacite"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.secteursscolairesecolesmaternelles.776fd91f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Secteurs scolaires des \u00e9coles maternelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "secteurs_scolaires_ecoles_maternelles",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/secteurs_scolaires_ecoles_maternelles/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

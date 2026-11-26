@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/analyses_eau_2021_production/exports/json?limit=5000"
+  },
+  "description": " Consulter la page d\u00e9di\u00e9e aux analyses d'eau sur strasbourg.eu ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_udi",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "ana_refe": "ana_refe",
+      "ana_type": "ana_type",
+      "ins_nom": "ins_nom",
+      "ins_type": "ins_type",
+      "nom_udi": "nom_udi",
+      "psv_code": "psv_code",
+      "psv_comm": "psv_comm",
+      "psv_nom": "psv_nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.analyseseau2021production.d8e12d29",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Analyses d'eau - 2021 - Production",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "analyses_eau_2021_production",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/analyses_eau_2021_production/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

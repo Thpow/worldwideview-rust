@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/programme-de-la-fete-de-la-science-2024-en-occitanie/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es pr\u00e9sente l'ensemble des \u00e9v\u00e9nements organis\u00e9s partout en France pour la F\u00eate de la science 2024 qui aura lieu du 4 au 14 octobre : animations, expositions, d\u00e9bats et d'initiatives scientifiques gratuites, inventives et ludiques. Appel API vers le site open data du Minist\u00e8re de l'Enseignement Sup\u00e9rieur et de la Recherche filtr\u00e9 sur Occitanie ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "contributeur_nom",
+    "latitude": "geolocalisation.lat",
+    "longitude": "geolocalisation.lon",
+    "properties": {
+      "dates": "dates",
+      "description_fr": "description_fr",
+      "description_longue_fr": "description_longue_fr",
+      "description_longue_html_fr": "description_longue_html_fr",
+      "detail_des_conditions_fr": "detail_des_conditions_fr",
+      "identifiant": "identifiant",
+      "selection": "selection",
+      "titre_fr": "titre_fr"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.programmedelafetedelascience2024enoc.0ff59e07",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Programme de la f\u00eate de la Science 2024 en Occitanie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "programme-de-la-fete-de-la-science-2024-en-occitanie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geolocalisation",
+    "homepage": "https://data.laregion.fr/explore/dataset/programme-de-la-fete-de-la-science-2024-en-occitanie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.laregion.fr/api/v2/catalog/datasets/pln-suivi-avifaune-marine-et-cotiere/exports/json?limit=5000"
+  },
+  "description": " Suivi des effectifs et des d\u00e9placements de l'avifaune marine et c\u00f4ti\u00e8re dans le cadre des travaux d'extension portuaires de Port - La Nouvelle : observations sur terre et en mer, avec port\u00e9e de 0 \u00e0 2 km du rivage pour les observations c\u00f4ti\u00e8res et zone de 20 km sur 8 km pour les observations p\u00e9lagiques. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_scient",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commentair": "commentair",
+      "compartime": "compartime",
+      "comporteme": "comporteme",
+      "effectif_p": "effectif_p",
+      "enjeu": "enjeu",
+      "estimation": "estimation",
+      "nom_scient": "nom_scient",
+      "nom_vernac": "nom_vernac"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.plnsuiviavifaunemarineetcotiere.55d70448",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "PLN - Suivi avifaune marine et c\u00f4ti\u00e8re 2019-2020",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "pln-suivi-avifaune-marine-et-cotiere",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.laregion.fr/explore/dataset/pln-suivi-avifaune-marine-et-cotiere/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.laregion.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/arret_physique/exports/json?limit=5000"
+  },
+  "description": " Repr\u00e9sentation cartographique des arr\u00eats physiques tout mode (bus, Lin\u00e9o, TAD, m\u00e9tro, tramway, t\u00e9l\u00e9ph\u00e9rique, scolaire) du r\u00e9seau de transport en commun de Tiss\u00e9o en service et donn\u00e9es attributaires associ\u00e9es. Les arr\u00eats physiques de bus, TAD, Lin\u00e9o, scolaires correspondent \u00e0 l'emplacement de l'abribus ou du potelet. La g\u00e9om\u00e9trie des stations physiques de m\u00e9tro, tramway et t\u00e9l\u00e9ph\u00e9rique correspond au centre du quai. Ce r\u00e9seau correspond au r\u00e9seau planifi\u00e9, tel que d\u00e9fini dans Hastus, solution logicielle de gestion du transport public. Il n\u2019est pas le reflet du r\u00e9seau en temps r\u00e9el qui, lui, \u00e9volue constamment pour tenir compte des contraintes de circulation (d\u00e9viations de quelques heures \u00e0 quelques jours pour causes de travaux de voirie, de chantiers, de gr\u00e8ves, de manifestations...) Dans c",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_expl",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_expl": "code_expl",
+      "id_hastus": "id_hastus",
+      "nom_arret": "nom_arret",
+      "nom_expl": "nom_expl",
+      "x_phys": "x_phys",
+      "x_proj": "x_proj",
+      "y_phys": "y_phys"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.arretphysique.a9258d25",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Tisseo - Arr\u00eats physiques",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "arret_physique",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/arret_physique/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

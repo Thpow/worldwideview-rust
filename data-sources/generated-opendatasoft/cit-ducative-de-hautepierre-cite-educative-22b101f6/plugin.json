@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/cite_educative/exports/json?limit=5000"
+  },
+  "description": " Enfants, adolescents, parents de Hautepierre, retrouvez sur la carte les actions et les coordonn\u00e9es des partenaires \u00e9ducatifs ! ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_la_structure",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse_a_hautepierre": "adresse_a_hautepierre",
+      "adresse_administrative": "adresse_administrative",
+      "contact_mail": "contact_mail",
+      "lien1": "lien1",
+      "lien2": "lien2",
+      "lien3": "lien3",
+      "lien_vers_le_site_internet_ou_la_page_d_un_reseau_social": "lien_vers_le_site_internet_ou_la_page_d_un_reseau_social",
+      "nom_de_la_structure": "nom_de_la_structure"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.citeeducative.22b101f6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cit\u00e9 \u00e9ducative de Hautepierre",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cite_educative",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/cite_educative/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

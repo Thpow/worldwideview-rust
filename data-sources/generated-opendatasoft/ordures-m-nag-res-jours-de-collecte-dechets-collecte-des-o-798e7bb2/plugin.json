@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/dechets-collecte-des-ordures-menageres/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es porte sur la collecte des ordures m\u00e9nag\u00e8res en porte-\u00e0-porte. Chaque enregistrement correspond \u00e0 un tron\u00e7on collect\u00e9 en porte-\u00e0-porte (PAP) pour le flux des ordures m\u00e9nag\u00e8res (OM) et pr\u00e9cise le ou les jours de collecte associ\u00e9s. Ces donn\u00e9es sont \u00e9galement disponibles en consultation sur le portail cartographique de Toulouse M\u00e9tropole . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "flux": "flux",
+      "infobulle_pdi": "infobulle_pdi",
+      "libelle_voie": "libelle_voie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dechetscollectedesorduresmenageres.798e7bb2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Ordures m\u00e9nag\u00e8res - jours de collecte",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dechets-collecte-des-ordures-menageres",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/dechets-collecte-des-ordures-menageres/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

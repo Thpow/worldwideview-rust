@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/reglementation_visiteurs/exports/json?limit=5000"
+  },
+  "description": " R\u00e9glementation du stationnement de surface pour les visiteurs : stationnement payant, stationnement gratuit \u00e0 dur\u00e9e limit\u00e9e (zone bleue), stationnement non r\u00e9glement\u00e9. Pour voir la carte, cliquez sur le l'onglet \"Vue personnalis\u00e9e\". ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "id": "id",
+      "nom": "nom",
+      "plage_horaire": "plage_horaire",
+      "tarifs": "tarifs",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.reglementationvisiteurs.68b2c51f",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stationnement r\u00e8glement\u00e9 pour les visiteurs",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "reglementation_visiteurs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/reglementation_visiteurs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

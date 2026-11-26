@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/espaces-ecoute-parents/exports/json?limit=5000"
+  },
+  "description": "Localisation des espaces d'\u00e9coute, de dialogue et de soutien pour tous les parents sur le territoire de la Communaut\u00e9 Urbaine Toulouse M\u00e9tropole.Les rendez-vous sont gratuits et assur\u00e9s par des psychologues de l'\u00e9cole des parents et des \u00e9ducateurs.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commune_d_accueil": "commune_d_accueil",
+      "frequence": "frequence",
+      "jour": "jour",
+      "lieu_de_permanence": "lieu_de_permanence",
+      "rayonnement": "rayonnement",
+      "secteur": "secteur",
+      "tel": "tel"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.espacesecouteparents.5e152d13",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Espaces \u00e9coute parents",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "espaces-ecoute-parents",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/espaces-ecoute-parents/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

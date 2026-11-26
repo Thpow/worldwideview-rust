@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/lieux_structures-daccueil-petite-enfance/exports/json?limit=5000"
+  },
+  "description": " Structure d'accueil petite enfance de la ville de Strasbourg depuis le flux des fiches lieux . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "access": "access",
+      "address": "address",
+      "description": "description",
+      "friendlyurl": "friendlyurl",
+      "name": "name",
+      "normalizedalias": "normalizedalias",
+      "serviceandactivities": "serviceandactivities",
+      "types": "types"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lieuxstructuresdaccueilpetiteenfance.67cbde40",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Lieux - Structures d'accueil petite enfance",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lieux_structures-daccueil-petite-enfance",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/lieux_structures-daccueil-petite-enfance/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

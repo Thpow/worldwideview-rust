@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/accessibilite-des-etablissements-recevant-du-public-blagnac/exports/json?limit=5000"
+  },
+  "description": " Localisation des acc\u00e8s des \u00e9tablissements recevant du public de Blagnac. L'ouverture d'un ERP est soumise \u00e0 des obligations de s\u00e9curit\u00e9 et de lutte contre les incendies. Elles s'imposent au moment de la construction et au cours de l'exploitation. La r\u00e9glementation applicable en mati\u00e8re de s\u00e9curit\u00e9 varie en fonction du classement du b\u00e2timent. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.accessibilitedesetablissementsreceva.7c051ae8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Accessibilit\u00e9 des \u00e9tablissements recevant du public Blagnac",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "accessibilite-des-etablissements-recevant-du-public-blagnac",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/accessibilite-des-etablissements-recevant-du-public-blagnac/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

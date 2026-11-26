@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.toulouse-metropole.fr/api/v2/catalog/datasets/accueil-collectif-petite-enfance/exports/json?limit=5000"
+  },
+  "description": "Ce jeu d\u00e9taille les diff\u00e9rents dispositifs d'accueil collectif op\u00e9r\u00e9s par la mairie de Toulouse et le CCAS pour la petite enfance : cr\u00e8ches collectives, haltes garderies, micro cr\u00e8ches ...",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "date_maj": "date_maj",
+      "gml_id": "gml_id",
+      "i_d": "i_d",
+      "inscription": "inscription",
+      "nom": "nom",
+      "rubriques": "rubriques",
+      "types": "types"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.accueilcollectifpetiteenfance.3835ba1c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Accueil collectif petite enfance",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "accueil-collectif-petite-enfance",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.toulouse-metropole.fr/explore/dataset/accueil-collectif-petite-enfance/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.toulouse-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

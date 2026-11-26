@@ -55,7 +55,7 @@
                 <option value="1">1×</option><option value="2">2×</option><option value="10">10×</option><option value="100">100×</option>
               </select>
             </div>
-            <div class="timeline__scrubber"><input id="timelineTrack" class="timeline__track" type="range" min="0" max="1000" step="1" value="1000" /></div>
+            <div class="timeline__scrubber"><div id="timelineHighlightTrack" class="timeline__highlight-track"></div><input id="timelineTrack" class="timeline__track" type="range" min="0" max="1000" step="1" value="1000" /></div>
           </div>
           <div class="timeline__time-labels"><span id="timelineStart" class="timeline__time"></span><span id="timelineCurrent" class="timeline__time timeline__time--current"></span><span id="timelineEnd" class="timeline__time"></span></div>
         </div>
@@ -74,6 +74,6 @@
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
     <script src="/cesium-bridge.js"></script>
-    <script type="module" src="/app.js?v=0.47.0"></script>
+    <script type="module" src="/app.js?v=0.48.0"></script>
   </body>
 </html>

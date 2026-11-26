@@ -84,6 +84,8 @@ struct ManifestSummary {
 struct DynamicPluginMeta {
     polling_interval_ms: u32,
     stream_url: Option<String>,
+    api_base_path: Option<String>,
+    availability_enabled: bool,
 }
 
 #[derive(Default)]
@@ -98,6 +100,7 @@ struct FrontendState {
     alert_last_fired: BTreeMap<String, i64>,
     alert_toasts: Vec<Value>,
     last_playback_fetch_ms: i64,
+    timeline_availability: BTreeMap<String, Vec<(f64, f64)>>,
 }
 
 impl FrontendState {
@@ -422,6 +425,39 @@ fn render_timeline(state: &FrontendState) {
             track.set_value(&format!("{:.0}", progress * 1000.0));
         }
     }
+    if let Some(track) = document().get_element_by_id("timelineHighlightTrack") {
+        track.set_inner_html("");
+        if playback {
+            let start_ms = state.store.time_range.start.timestamp_millis() as f64;
+            let total_ms = (state.store.time_range.end.timestamp_millis()
+                - state.store.time_range.start.timestamp_millis())
+                as f64;
+            if total_ms > 0.0 {
+                for ranges in state.timeline_availability.values() {
+                    for (start, end) in ranges {
+                        let left =
+                            (((start - start_ms).max(0.0)) / total_ms * 100.0).clamp(0.0, 100.0);
+                        let width = (((end - start_ms).min(total_ms)
+                            - (start - start_ms).max(0.0))
+                            / total_ms
+                            * 100.0)
+                            .max(0.0);
+                        if width <= 0.0 {
+                            continue;
+                        }
+                        if let Ok(segment) = document().create_element("div") {
+                            segment.set_class_name("timeline__highlight-segment");
+                            let _ = segment.set_attribute(
+                                "style",
+                                &format!("left:{left:.3}%;width:{width:.3}%"),
+                            );
+                            let _ = track.append_child(&segment);
+                        }
+                    }
+                }
+            }
+        }
+    }
     let format_time = |time: chrono::DateTime<chrono::Utc>| time.format("%H:%M:%S").to_string();
     set_text("timelineStart", &format_time(state.store.time_range.start));
     set_text(
@@ -433,6 +469,44 @@ fn render_timeline(state: &FrontendState) {
             .to_string(),
     );
     set_text("timelineEnd", &format_time(state.store.time_range.end));
+}
+
+fn fetch_timeline_availability(state: Rc<RefCell<FrontendState>>, plugin_id: String) {
+    let api_base_path = {
+        let borrowed = state.borrow();
+        let meta = borrowed.dynamic_plugins.get(&plugin_id);
+        if !meta.is_some_and(|meta| meta.availability_enabled) {
+            return;
+        }
+        meta.and_then(|meta| meta.api_base_path.clone())
+    };
+    let Some(api_base_path) = api_base_path.filter(|value| !value.is_empty()) else {
+        return;
+    };
+    spawn_local(async move {
+        let url = format!("{}/availability", api_base_path.trim_end_matches('/'));
+        if let Ok(value) = fetch_json(&url).await {
+            let ranges = value
+                .get("availability")
+                .and_then(Value::as_array)
+                .cloned()
+                .unwrap_or_default()
+                .into_iter()
+                .filter_map(|range| {
+                    Some((range.get("start")?.as_f64()?, range.get("end")?.as_f64()?))
+                })
+                .collect::<Vec<_>>();
+            state
+                .borrow_mut()
+                .timeline_availability
+                .insert(plugin_id, ranges);
+            render_timeline(&state.borrow());
+        }
+    });
+}
+
+fn clear_timeline_availability(state: &Rc<RefCell<FrontendState>>, plugin_id: &str) {
+    state.borrow_mut().timeline_availability.remove(plugin_id);
 }
 
 fn refresh_enabled_dynamic_plugins(state: &Rc<RefCell<FrontendState>>) {
@@ -518,6 +592,28 @@ fn wire_timeline(state: &Rc<RefCell<FrontendState>>) {
                 borrowed.store.current_time = chrono::Utc::now();
             }
             drop(borrowed);
+            if checked {
+                let ids = {
+                    let borrowed = control_state.borrow();
+                    borrowed
+                        .dynamic_plugins
+                        .keys()
+                        .filter(|id| {
+                            borrowed
+                                .store
+                                .layers
+                                .get(*id)
+                                .is_some_and(|layer| layer.enabled)
+                        })
+                        .cloned()
+                        .collect::<Vec<_>>()
+                };
+                for id in ids {
+                    fetch_timeline_availability(control_state.clone(), id);
+                }
+            } else {
+                control_state.borrow_mut().timeline_availability.clear();
+            }
             render_timeline(&control_state.borrow());
         });
         input.set_onchange(Some(onchange.as_ref().unchecked_ref()));
@@ -984,6 +1080,13 @@ fn sync_dynamic_plugin_stream(state: &Rc<RefCell<FrontendState>>, plugin_id: &st
     } else {
         unsubscribe_plugin_stream(plugin_id, &url);
     }
+    if state.borrow().store.is_playback_mode {
+        if active {
+            fetch_timeline_availability(state.clone(), plugin_id.to_owned());
+        } else {
+            clear_timeline_availability(state, plugin_id);
+        }
+    }
 }
 
 fn trigger_dynamic_plugin_fetch(state: Rc<RefCell<FrontendState>>, plugin_id: String) {
@@ -1198,6 +1301,15 @@ async fn sync_marketplace_plugins(state: Rc<RefCell<FrontendState>>) {
             .and_then(Value::as_str)
             .filter(|value| !value.is_empty())
             .map(str::to_owned);
+        let api_base_path = meta
+            .get("apiBasePath")
+            .and_then(Value::as_str)
+            .filter(|value| !value.is_empty())
+            .map(str::to_owned);
+        let availability_enabled = meta
+            .get("availabilityEnabled")
+            .and_then(Value::as_bool)
+            .unwrap_or(false);
         let definitions = serde_wasm_bindgen::from_value::<Vec<FilterDefinition>>(
             plugin_filter_definitions(&plugin_id),
         )
@@ -1209,6 +1321,8 @@ async fn sync_marketplace_plugins(state: Rc<RefCell<FrontendState>>) {
                 DynamicPluginMeta {
                     polling_interval_ms: interval_ms,
                     stream_url,
+                    api_base_path,
+                    availability_enabled,
                 },
             );
             borrowed.store.init_layer(&plugin_id, false);

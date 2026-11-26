@@ -241,11 +241,14 @@ window.WwvPluginRuntime = {
     if (!instance.id || typeof instance.id !== "string") throw new Error("Plugin does not expose a valid id");
     await instance.initialize(this._context(instance, manifest));
     this.plugins.set(instance.id, { instance, manifest });
+    const serverConfig = typeof instance.getServerConfig === "function" ? instance.getServerConfig() || {} : {};
     return {
       id: instance.id,
       name: instance.name || manifest.name || instance.id,
       pollingInterval: typeof instance.getPollingInterval === "function" ? instance.getPollingInterval() : 30000,
       streamUrl: this._resolveStreamUrl(instance, manifest),
+      apiBasePath: serverConfig.apiBasePath || "",
+      availabilityEnabled: Boolean(serverConfig.availabilityEnabled),
     };
   },
 

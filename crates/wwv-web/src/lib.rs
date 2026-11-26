@@ -185,6 +185,10 @@ struct FrontendState {
     layer_search_query: String,
     source_catalog_search_query: String,
     marketplace_plugins: Vec<Value>,
+    plugin_updates: BTreeMap<String, String>,
+    checking_plugin_updates: bool,
+    updating_plugin: Option<String>,
+    plugin_needs_reload: bool,
     active_config_tab: String,
     floating_drag: Option<(String, bool, f64, f64)>,
 }
@@ -3606,27 +3610,75 @@ fn render_plugin_management(state: &FrontendState) {
         list.set_inner_html(r#"<div class="plugin-empty">No marketplace plugins installed.</div>"#);
         return;
     }
-    let html = state.marketplace_plugins.iter().filter_map(|row| {
+    let rows = state.marketplace_plugins.iter().filter_map(|row| {
         let plugin_id = row.get("pluginId").and_then(Value::as_str)?;
         let config = row.get("config").and_then(Value::as_str).and_then(|raw| serde_json::from_str::<Value>(raw).ok()).unwrap_or(Value::Null);
         let name = config.get("name").and_then(Value::as_str).unwrap_or(plugin_id);
         let trust = config.get("trust").and_then(Value::as_str).unwrap_or("unverified");
         let version = row.get("version").and_then(Value::as_str).unwrap_or("unknown");
         let enabled = row.get("enabled").and_then(Value::as_bool).unwrap_or(false);
+        let update = state.plugin_updates.get(plugin_id);
+        let actions = if let Some(update_version) = update {
+            format!(
+                r#"<button data-plugin-update="{}" data-update-version="{}" type="button" {}>Update (v{})</button>"#,
+                escape_html(plugin_id),
+                escape_html(update_version),
+                if state.updating_plugin.as_deref() == Some(plugin_id) { "disabled" } else { "" },
+                escape_html(update_version),
+            )
+        } else {
+            format!(
+                r#"<button data-plugin-toggle="{}" type="button">{}</button><button data-plugin-uninstall="{}" type="button">Uninstall</button>"#,
+                escape_html(plugin_id),
+                if enabled { "Disable" } else { "Enable" },
+                escape_html(plugin_id),
+            )
+        };
         Some(format!(
-            r#"<div class="plugin-item"><div class="plugin-item__head"><span class="plugin-item__name">{}</span><span class="plugin-trust{}">{}</span></div><div class="plugin-item__meta">{} · v{} · {}</div><div class="plugin-item__actions"><button data-plugin-toggle="{}" type="button">{}</button><button data-plugin-uninstall="{}" type="button">Uninstall</button></div></div>"#,
+            r#"<div class="plugin-item{}"><div class="plugin-item__head"><span class="plugin-item__name">{}</span><span class="plugin-trust{}">{}</span></div><div class="plugin-item__meta">{} · v{} · {}</div><div class="plugin-item__actions">{}</div></div>"#,
+            if enabled { "" } else { " plugin-item--disabled" },
             escape_html(name),
             if trust == "built-in" { " plugin-trust--built-in" } else { "" },
             escape_html(trust),
             escape_html(plugin_id),
             escape_html(version),
             if enabled { "enabled" } else { "disabled" },
-            escape_html(plugin_id),
-            if enabled { "Disable" } else { "Enable" },
-            escape_html(plugin_id),
+            actions,
         ))
     }).collect::<String>();
-    list.set_inner_html(&html);
+    let reload_notice = if state.plugin_needs_reload {
+        r#"<div class="plugin-reload-notice"><span>Changes require a reload.</span><button data-plugin-reload type="button">Reload App</button></div>"#
+    } else {
+        ""
+    };
+    let update_all = if state.plugin_updates.len() > 1 {
+        format!(
+            r#"<button data-plugin-update-all type="button" {}>Update All ({})</button>"#,
+            if state.updating_plugin.is_some() {
+                "disabled"
+            } else {
+                ""
+            },
+            state.plugin_updates.len(),
+        )
+    } else {
+        String::new()
+    };
+    let actions = format!(
+        r#"<div class="plugins-actions"><button data-plugin-check-updates type="button" {}>{}</button>{}</div>"#,
+        if state.checking_plugin_updates {
+            "disabled"
+        } else {
+            ""
+        },
+        if state.checking_plugin_updates {
+            "Checking…"
+        } else {
+            "Check for Updates"
+        },
+        update_all,
+    );
+    list.set_inner_html(&(reload_notice.to_owned() + &rows + &actions));
 }
 
 async fn refresh_plugin_management(state: Rc<RefCell<FrontendState>>) {
@@ -3663,6 +3715,109 @@ fn wire_plugin_management(state: &Rc<RefCell<FrontendState>>) {
             let Ok(element) = target.dyn_into::<web_sys::Element>() else {
                 return;
             };
+            if element
+                .closest("[data-plugin-reload]")
+                .ok()
+                .flatten()
+                .is_some()
+            {
+                if let Some(window) = web_sys::window() {
+                    let _ = window.location().reload();
+                }
+                return;
+            }
+            if element
+                .closest("[data-plugin-check-updates]")
+                .ok()
+                .flatten()
+                .is_some()
+            {
+                click_state.borrow_mut().checking_plugin_updates = true;
+                render_plugin_management(&click_state.borrow());
+                let next_state = click_state.clone();
+                spawn_local(async move {
+                    if let Ok(value) = fetch_json("/api/marketplace/check-updates").await {
+                        let mut borrowed = next_state.borrow_mut();
+                        borrowed.plugin_updates = value
+                            .get("updates")
+                            .and_then(Value::as_object)
+                            .map(|updates| {
+                                updates
+                                    .iter()
+                                    .filter_map(|(id, version)| {
+                                        version
+                                            .as_str()
+                                            .map(|version| (id.clone(), version.to_owned()))
+                                    })
+                                    .collect()
+                            })
+                            .unwrap_or_default();
+                        borrowed.checking_plugin_updates = false;
+                    } else {
+                        next_state.borrow_mut().checking_plugin_updates = false;
+                    }
+                    render_plugin_management(&next_state.borrow());
+                });
+                return;
+            }
+            if let Ok(Some(button)) = element.closest("[data-plugin-update-all]") {
+                let updates = click_state.borrow().plugin_updates.clone();
+                let next_state = click_state.clone();
+                spawn_local(async move {
+                    let mut all_success = true;
+                    for (plugin_id, version) in updates {
+                        next_state.borrow_mut().updating_plugin = Some(plugin_id.clone());
+                        render_plugin_management(&next_state.borrow());
+                        let result = post_json(
+                            "/api/marketplace/install",
+                            json!({"pluginId":plugin_id,"version":version}),
+                        )
+                        .await;
+                        if result.is_ok() {
+                            next_state.borrow_mut().plugin_updates.remove(&plugin_id);
+                        } else {
+                            all_success = false;
+                        }
+                    }
+                    {
+                        let mut borrowed = next_state.borrow_mut();
+                        borrowed.updating_plugin = None;
+                        borrowed.plugin_needs_reload =
+                            all_success && borrowed.plugin_updates.is_empty();
+                    }
+                    render_plugin_management(&next_state.borrow());
+                });
+                return;
+            }
+            if let Ok(Some(button)) = element.closest("[data-plugin-update]") {
+                let Some(plugin_id) = button.get_attribute("data-plugin-update") else {
+                    return;
+                };
+                let Some(version) = button.get_attribute("data-update-version") else {
+                    return;
+                };
+                click_state.borrow_mut().updating_plugin = Some(plugin_id.clone());
+                render_plugin_management(&click_state.borrow());
+                let next_state = click_state.clone();
+                spawn_local(async move {
+                    let result = post_json(
+                        "/api/marketplace/install",
+                        json!({"pluginId":plugin_id,"version":version}),
+                    )
+                    .await;
+                    {
+                        let mut borrowed = next_state.borrow_mut();
+                        borrowed.updating_plugin = None;
+                        if result.is_ok() {
+                            borrowed.plugin_updates.remove(&plugin_id);
+                            borrowed.plugin_needs_reload = true;
+                        }
+                    }
+                    refresh_plugin_management(next_state.clone()).await;
+                    render_plugin_management(&next_state.borrow());
+                });
+                return;
+            }
             if let Ok(Some(button)) = element.closest("[data-plugin-uninstall]") {
                 let Some(plugin_id) = button.get_attribute("data-plugin-uninstall") else {
                     return;
@@ -3670,8 +3825,12 @@ fn wire_plugin_management(state: &Rc<RefCell<FrontendState>>) {
                 unload_dynamic_plugin(&click_state, &plugin_id);
                 let refresh_state = click_state.clone();
                 spawn_local(async move {
-                    let _ = post_json("/api/marketplace/uninstall", json!({"pluginId":plugin_id}))
-                        .await;
+                    let uninstall_result =
+                        post_json("/api/marketplace/uninstall", json!({"pluginId":plugin_id}))
+                            .await;
+                    if uninstall_result.is_ok() {
+                        refresh_state.borrow_mut().plugin_needs_reload = true;
+                    }
                     refresh_plugin_management(refresh_state.clone()).await;
                     sync(&refresh_state);
                 });
@@ -5951,7 +6110,7 @@ pub fn select_entity(key: String) {
     });
 }
 
-#[wasm_bindgen]
+#[wasm_bindgen(js_name = agentAction)]
 pub fn agent_action(action: JsValue) {
     let Ok(action) = serde_wasm_bindgen::from_value::<Value>(action) else {
         return;

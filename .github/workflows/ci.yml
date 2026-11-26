@@ -24,6 +24,7 @@ jobs:
           cargo check -p wwv-web --target wasm32-unknown-unknown
           test -s web/wasm/wwv-web.js
           test -s web/wasm/wwv-web_bg.wasm
+          python3 tools/check_wasm_bridge.py
       - name: Test
         run: cargo test --workspace
       - name: Core source packages are generator-current

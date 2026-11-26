@@ -3405,6 +3405,8 @@ fn render_floating_streams(state: &FrontendState) {
                 (proxied_iframe_url(&embed), r#" sandbox="allow-scripts allow-presentation""#)
             };
             format!(r#"<iframe src="{}" title="{}"{} allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>"#, escape_html(&src), escape_html(&stream.label), sandbox)
+        } else if is_hls_url(&cleaned_url) {
+            format!(r#"<video src="{}" data-hls-src="{}" title="{}" controls autoplay muted playsinline></video>"#, escape_html(&proxied_stream_url(&cleaned_url)), escape_html(&proxied_stream_url(&cleaned_url)), escape_html(&stream.label))
         } else {
             format!(r#"<video src="{}" title="{}" controls autoplay muted></video>"#, escape_html(&proxied_stream_url(&cleaned_url)), escape_html(&stream.label))
         };

@@ -197,6 +197,56 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") restorePluginStreams();
 });
 
+
+window.WwvHlsPlayer = {
+  instances: new Map(),
+  hydrate(root = document) {
+    for (const video of root.querySelectorAll("video[data-hls-src]")) this.attach(video);
+  },
+  attach(video) {
+    if (!video || this.instances.has(video)) return;
+    const src = video.dataset.hlsSrc;
+    if (!src) return;
+    const state = { hls: null, cleanup: null };
+    if (video.canPlayType("application/vnd.apple.mpegurl")) {
+      video.src = src;
+      state.cleanup = () => video.removeAttribute("src");
+    } else if (window.Hls?.isSupported?.()) {
+      const hls = new window.Hls({ enableWorker: true, lowLatencyMode: true });
+      state.hls = hls;
+      hls.loadSource(src);
+      hls.attachMedia(video);
+      hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
+        video.play().catch(() => {});
+      });
+      hls.on(window.Hls.Events.ERROR, (_event, data) => {
+        if (data?.fatal) {
+          console.warn(`[hls] fatal playback error: ${data.details || "unknown"}`);
+          this.detach(video);
+        }
+      });
+    } else {
+      console.warn("[hls] playback is not supported in this browser");
+    }
+    this.instances.set(video, state);
+  },
+  detach(video) {
+    const state = this.instances.get(video);
+    if (!state) return;
+    try { state.hls?.destroy(); } catch {}
+    try { state.cleanup?.(); } catch {}
+    this.instances.delete(video);
+  },
+  sweep() {
+    const active = new Set(document.querySelectorAll("video[data-hls-src]"));
+    for (const video of active) this.attach(video);
+    for (const video of Array.from(this.instances.keys())) {
+      if (!active.has(video) || !video.isConnected) this.detach(video);
+    }
+  },
+};
+new MutationObserver(() => window.WwvHlsPlayer.sweep()).observe(document.documentElement, { childList: true, subtree: true });
+
 window.WwvPluginRuntime = {
   plugins: new Map(),
 

@@ -96,6 +96,7 @@ struct FrontendState {
     dynamic_plugins: BTreeMap<String, DynamicPluginMeta>,
     alert_rules: Vec<Value>,
     alert_last_fired: BTreeMap<String, i64>,
+    alert_toasts: Vec<Value>,
 }
 
 impl FrontendState {
@@ -183,6 +184,14 @@ impl FrontendState {
                     plugin_id,
                     entity.id
                 );
+                let toast_id = uuid::Uuid::new_v4().to_string();
+                self.alert_toasts.push(serde_json::json!({
+                    "id": toast_id,
+                    "ruleName": rule.get("name").and_then(Value::as_str).unwrap_or("Alert"),
+                    "entityLabel": entity.label.clone().unwrap_or_else(|| entity.id.clone()),
+                    "pluginId": plugin_id,
+                }));
+                schedule_alert_toast_dismissal(toast_id);
                 let body = serde_json::json!({
                     "ruleId": rule_id,
                     "pluginId": plugin_id,
@@ -588,6 +597,29 @@ Properties
 fn render_ui(state: &FrontendState) {
     set_text("entityCount", &state.entity_count().to_string());
     render_details(state);
+    if let Some(stack) = document().get_element_by_id("alertToastStack") {
+        stack.set_inner_html("");
+        for toast in &state.alert_toasts {
+            let Ok(card) = document().create_element("div") else {
+                continue;
+            };
+            card.set_class_name("alert-toast");
+            let title = toast
+                .get("ruleName")
+                .and_then(Value::as_str)
+                .unwrap_or("Alert");
+            let entity = toast
+                .get("entityLabel")
+                .and_then(Value::as_str)
+                .unwrap_or("entity");
+            let plugin = toast
+                .get("pluginId")
+                .and_then(Value::as_str)
+                .unwrap_or("plugin");
+            card.set_text_content(Some(&format!("{title}: {entity} · {plugin}")));
+            let _ = stack.append_child(&card);
+        }
+    }
     let Some(list) = document().get_element_by_id("layerList") else {
         return;
     };
@@ -960,6 +992,27 @@ fn trigger_dynamic_plugin_fetch(state: Rc<RefCell<FrontendState>>, plugin_id: St
             }
         }
     });
+}
+
+fn schedule_alert_toast_dismissal(toast_id: String) {
+    let closure = Closure::<dyn FnMut()>::once(move || {
+        APP_STATE.with(|slot| {
+            if let Some(state) = slot.borrow().as_ref().cloned() {
+                state
+                    .borrow_mut()
+                    .alert_toasts
+                    .retain(|toast| toast.get("id").and_then(Value::as_str) != Some(&toast_id));
+                sync(&state);
+            }
+        });
+    });
+    let _ = web_sys::window()
+        .expect("window")
+        .set_timeout_with_callback_and_timeout_and_arguments_0(
+            closure.as_ref().unchecked_ref(),
+            8_000,
+        );
+    closure.forget();
 }
 
 async fn refresh_alert_rules(state: Rc<RefCell<FrontendState>>) {

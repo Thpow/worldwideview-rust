@@ -29,6 +29,11 @@ let lastAppliedGridSize = 0;
 let lastRebuildMs = 0;
 const REBUILD_COOLDOWN_MS = 300;
 const STACK_ANIM_DURATION_MS = 220;
+const activeModels = new Map();
+const loadingModels = new Set();
+const MAX_MODELS = 30;
+const MODEL_DISTANCE_M = 80000;
+let modelLodFrameCount = 0;
 
 function cachedColor(css, fallback = Cesium.Color.CYAN) {
   if (!css) return fallback;
@@ -88,6 +93,11 @@ function removePrimitive(key) {
     item.polylinePrimitive = undefined;
     item.trailPositions = undefined;
   }
+  const activeModel = activeModels.get(key);
+  if (activeModel && viewer && !viewer.isDestroyed()) {
+    try { viewer.scene.primitives.remove(activeModel.model); } catch {}
+  }
+  activeModels.delete(key);
 }
 
 function applyPrimitiveHighlight(item, key) {
@@ -227,7 +237,8 @@ function updateHorizonCulling() {
     if (!shouldCull) continue;
     const occluded = Cesium.Cartesian3.dot(primitive.position, cameraPosition) <= R2;
     item._occluded = occluded;
-    if (!entityStackMembership.has(key) && primitive.show !== !occluded) primitive.show = !occluded;
+    const targetShow = !occluded && !item._modelPromoted;
+    if (!entityStackMembership.has(key) && primitive.show !== targetShow) primitive.show = targetShow;
     const label = labelRendered.get(key);
     if (label) label.show = !occluded && (key === selectedKey || key === hoveredKey);
   }
@@ -483,6 +494,92 @@ function handleEntityClick(key) {
   viewer?.scene?.requestRender?.();
 }
 
+
+
+function buildModelMatrix(position, heading, scale, headingOffset = 0) {
+  const hpr = new Cesium.HeadingPitchRoll(Cesium.Math.toRadians((heading || 0) + headingOffset), 0, 0);
+  const matrix = Cesium.Transforms.headingPitchRollToFixedFrame(position, hpr, undefined, undefined, new Cesium.Matrix4());
+  Cesium.Matrix4.multiplyByUniformScale(matrix, scale || 1.0, matrix);
+  return matrix;
+}
+
+function updateModelLOD() {
+  if (!viewer || viewer.isDestroyed()) return;
+  const cameraPosition = viewer.camera.positionWC;
+  const candidates = [];
+  for (const [key, item] of rendered.entries()) {
+    if (item.options?.type !== "model" || !item.options.modelUrl || !item.posRef) continue;
+    const distance = Cesium.Cartesian3.distance(cameraPosition, item.posRef);
+    if (distance < MODEL_DISTANCE_M) candidates.push({ key, item, distance });
+  }
+  candidates.sort((a, b) => a.distance - b.distance);
+  const promoted = candidates.slice(0, MAX_MODELS);
+  const promotedKeys = new Set(promoted.map((candidate) => candidate.key));
+
+  for (const [key, active] of Array.from(activeModels.entries())) {
+    if (!promotedKeys.has(key) || !rendered.has(key)) {
+      try { viewer.scene.primitives.remove(active.model); } catch {}
+      activeModels.delete(key);
+      const item = rendered.get(key);
+      if (item) {
+        item._modelPromoted = false;
+        item.promotedModel = undefined;
+        if (item.primitive && !item.primitive.isDestroyed?.()) item.primitive.show = !item._occluded;
+      }
+    }
+  }
+
+  for (const { key, item, distance } of promoted) {
+    const heading = item.entity?.heading || 0;
+    const scale = item.options.modelScale || 1.0;
+    const offset = item.options.modelHeadingOffset || 0;
+    const existing = activeModels.get(key);
+    if (existing) {
+      existing.model.modelMatrix = buildModelMatrix(item.posRef, heading, scale, offset);
+      existing.distance = distance;
+      item._modelPromoted = true;
+      item.promotedModel = existing.model;
+      if (item.primitive) item.primitive.show = false;
+      continue;
+    }
+    if (loadingModels.has(key)) {
+      item._modelPromoted = true;
+      if (item.primitive) item.primitive.show = false;
+      continue;
+    }
+    loadingModels.add(key);
+    item._modelPromoted = true;
+    if (item.primitive) item.primitive.show = false;
+    Cesium.Model.fromGltfAsync({
+      url: item.options.modelUrl,
+      modelMatrix: buildModelMatrix(item.posRef, heading, scale, offset),
+      minimumPixelSize: item.options.modelMinPixelSize ?? 24,
+      maximumScale: 20000,
+      color: item.options.color ? cachedColor(item.options.color) : undefined,
+      silhouetteColor: Cesium.Color.CYAN,
+      silhouetteSize: 0,
+      id: { wwvKey: key, wwvEntity: item.entity },
+    }).then((model) => {
+      loadingModels.delete(key);
+      const refreshed = rendered.get(key);
+      if (!viewer || viewer.isDestroyed() || !refreshed || refreshed.options?.type !== "model") {
+        return;
+      }
+      viewer.scene.primitives.add(model);
+      activeModels.set(key, { model, entityId: key, distance });
+      refreshed.promotedModel = model;
+    }).catch((error) => {
+      loadingModels.delete(key);
+      console.warn(`[model-rendering] failed to load model for ${key}`, error);
+      const refreshed = rendered.get(key);
+      if (refreshed) {
+        refreshed._modelPromoted = false;
+        refreshed.promotedModel = undefined;
+        if (refreshed.primitive && !refreshed.primitive.isDestroyed?.()) refreshed.primitive.show = !refreshed._occluded;
+      }
+    });
+  }
+}
 
 function updateTrailRendering() {
   if (!viewer || viewer.isDestroyed() || !polylines) return;
@@ -917,7 +1014,7 @@ window.WwvCesiumBridge = {
         fpsLastTime = now;
       }
     });
-    viewer.scene.preRender.addEventListener(() => { updateEntityAnimation(); updateHorizonCulling(); updateTrailRendering(); if (tickStackAnimation()) viewer.scene.requestRender(); });
+    viewer.scene.preRender.addEventListener(() => { updateEntityAnimation(); updateHorizonCulling(); updateTrailRendering(); if (++modelLodFrameCount % 10 === 0) updateModelLOD(); if (tickStackAnimation()) viewer.scene.requestRender(); });
     viewer.camera.moveEnd.addEventListener(() => { rebuildStacks(false); reportCamera(); });
     setTimeout(reportCamera, 1000);
     const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
@@ -988,6 +1085,11 @@ window.WwvCesiumBridge = {
   clearEntities() {
     if (!viewer) return;
     for (const key of Array.from(rendered.keys())) removePrimitive(key);
+    for (const active of activeModels.values()) {
+      try { viewer.scene.primitives.remove(active.model); } catch {}
+    }
+    activeModels.clear();
+    loadingModels.clear();
     for (const badge of hubBillboards.values()) billboards?.remove(badge);
     hubBillboards.clear();
     stacks.clear();

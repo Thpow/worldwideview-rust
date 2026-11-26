@@ -409,10 +409,10 @@ fn fallback_render_options(entity: &GeoEntity, rendering: Option<&RenderingConfi
     let entity_type = rendering
         .map(|config| config.entity_type.as_str())
         .unwrap_or("point");
-    let entity_type = if entity_type == "billboard" {
-        "billboard"
-    } else {
-        "point"
+    let entity_type = match entity_type {
+        "billboard" => "billboard",
+        "model" => "model",
+        _ => "point",
     };
     let size = if rendering.and_then(|config| config.max_entities).is_some() {
         Value::Null
@@ -424,6 +424,7 @@ fn fallback_render_options(entity: &GeoEntity, rendering: Option<&RenderingConfi
         "color": color,
         "size": size,
         "iconUrl": rendering.and_then(|config| config.icon.clone()),
+        "modelUrl": rendering.and_then(|config| config.model_url.clone()),
         "labelText": entity.label,
     })
 }

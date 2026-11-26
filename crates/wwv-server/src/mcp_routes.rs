@@ -261,6 +261,157 @@ fn radius_bbox(lat: f64, lon: f64, radius_km: f64) -> BoundingBox {
     }
 }
 
+fn prompt_result(text: String, id: Value) -> Json<Value> {
+    Json(
+        json!({"jsonrpc":"2.0","id":id,"result":{"messages":[{"role":"user","content":{"type":"text","text":text}}]}}),
+    )
+}
+
+fn orientation_prompt(state: &AppState, user_id: &str) -> String {
+    let mut sessions = state.active_sessions(user_id);
+    sessions.sort_by(|a, b| b.1.cmp(&a.1));
+    if sessions.is_empty() {
+        return "GLOBE ORIENTATION
+
+Active sessions: none
+
+No browser tab is currently showing the globe. Ask the user to open the WorldWideView app in a browser first, then call orient-globe again.
+
+Loaded layers: none
+Camera state: none".into();
+    }
+    let now = chrono::Utc::now().timestamp_millis();
+    let session_lines = sessions
+        .iter()
+        .enumerate()
+        .map(|(index, (session, last_seen))| {
+            format!(
+                "  {}. sessionId={} (last seen {}s ago)",
+                index + 1,
+                session,
+                (now - last_seen) / 1000
+            )
+        })
+        .collect::<Vec<_>>();
+    let most_recent = sessions[0].0.clone();
+    let snapshot = state
+        .globe_states
+        .read()
+        .expect("globe state poisoned")
+        .get(&(user_id.into(), most_recent.clone()))
+        .map(|state| state.snapshot.clone());
+    let layers = snapshot
+        .as_ref()
+        .and_then(|s| s.get("layers"))
+        .and_then(Value::as_object);
+    let layer_lines = layers
+        .map(|layers| {
+            if layers.is_empty() {
+                vec!["  none".into()]
+            } else {
+                layers
+                    .iter()
+                    .map(|(key, value)| {
+                        format!(
+                            "  - {key}: {}",
+                            serde_json::to_string(value).unwrap_or_else(|_| "{}".into())
+                        )
+                    })
+                    .collect()
+            }
+        })
+        .unwrap_or_else(|| vec!["  none".into()]);
+    let viewport = snapshot.as_ref().and_then(|s| s.get("viewport"));
+    let camera = viewport
+        .map(|viewport| {
+            vec![
+                format!(
+                    "  latitude:  {}",
+                    viewport
+                        .get("lat")
+                        .and_then(Value::as_f64)
+                        .map(|v| v.to_string())
+                        .unwrap_or_else(|| "unknown".into())
+                ),
+                format!(
+                    "  longitude: {}",
+                    viewport
+                        .get("lon")
+                        .and_then(Value::as_f64)
+                        .map(|v| v.to_string())
+                        .unwrap_or_else(|| "unknown".into())
+                ),
+                format!(
+                    "  altitude:  {} m",
+                    viewport
+                        .get("altitude")
+                        .and_then(Value::as_f64)
+                        .map(|v| v.to_string())
+                        .unwrap_or_else(|| "unknown".into())
+                ),
+            ]
+        })
+        .unwrap_or_else(|| vec!["  unknown (no snapshot available)".into()]);
+    [
+        "GLOBE ORIENTATION".into(),
+        "".into(),
+        format!("Active sessions ({}):", sessions.len()),
+    ]
+    .into_iter()
+    .chain(session_lines)
+    .chain([
+        "".into(),
+        format!("Most-recent session: {most_recent}"),
+        "".into(),
+        "Loaded layers:".into(),
+    ])
+    .chain(layer_lines)
+    .chain(["".into(), "Camera state:".into()])
+    .chain(camera)
+    .collect::<Vec<_>>()
+    .join(
+        "
+",
+    )
+}
+
+fn investigation_prompt(place: Option<&str>) -> String {
+    let target = place.unwrap_or("the place of interest");
+    let suffix = place
+        .map(|p| format!(": {}", p.to_uppercase()))
+        .unwrap_or_default();
+    let template = r#"INVESTIGATION WORKFLOW%SUFFIX%
+
+Step 1 -- Geocode the target
+  Call: geocode_location({ query: "%TARGET%" })
+  Result: latitude, longitude, display name.
+  Stop if no result is returned -- the place name may be misspelled or too ambiguous.
+
+Step 2 -- Check plugin availability
+  Call: tools/list
+  Look for "<pluginId>__<toolName>" entries relevant to your investigation.
+  If the tools you need are absent, ask the user to load the relevant plugin in their browser tab, then re-call tools/list.
+
+Step 3 -- Orient the globe
+  Call: orient-globe (this prompt) or READ globe://sessions to find the active sessionId.
+  Then call: pan_globe({ lat, lon, alt: 500000 }) to fly to the geocoded coordinates.
+
+Step 4 -- Toggle relevant layers
+  Call: toggle_layer({ layerId: "<layerId>", enabled: true }) for each plugin layer relevant to your query.
+  Wait a moment for the plugin to stream data before querying.
+
+Step 5 -- Query entities in the region
+  Call: get_entities_in_region({ north, south, east, west }) -- a bounding box around the geocoded coordinates -- or the plugin-specific tool if available.
+  An empty result means the plugin is not streaming data for this region right now -- that is normal.
+
+Step 6 -- Drill into specific entities
+  Call: get_entity_details({ pluginId: "<pluginId>", entityId: "<id>" }) for any entity of interest.
+  Call: focus_entity({ entityId: "<id>" }) to centre the camera on it."#;
+    template
+        .replace("%SUFFIX%", &suffix)
+        .replace("%TARGET%", target)
+}
+
 async fn mcp_post(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -385,6 +536,31 @@ async fn mcp_post(
             Ok(Json(
                 json!({"jsonrpc":"2.0","id":id,"result":{"tools":tools}}),
             ))
+        }
+        "prompts/list" => Ok(Json(json!({"jsonrpc":"2.0","id":id,"result":{"prompts":[
+            {"name":"orient-globe","title":"Orient Globe","description":"Immediate orientation: active sessions, loaded layers, and camera state."},
+            {"name":"investigate","title":"Investigate a Place","description":"Step-numbered workflow for investigating a named place on the globe.","arguments":[{"name":"place","description":"Optional place name","required":false}]}
+        ]}}))),
+        "prompts/get" => {
+            let name = body
+                .pointer("/params/name")
+                .and_then(Value::as_str)
+                .unwrap_or_default();
+            match name {
+                "orient-globe" => {
+                    return Ok(prompt_result(orientation_prompt(&state, &user_id), id))
+                }
+                "investigate" => {
+                    return Ok(prompt_result(
+                        investigation_prompt(
+                            body.pointer("/params/arguments/place")
+                                .and_then(Value::as_str),
+                        ),
+                        id,
+                    ))
+                }
+                _ => return Ok(rpc_error(id, -32602, "Unknown prompt")),
+            }
         }
         "resources/list" => Ok(Json(json!({"jsonrpc":"2.0","id":id,"result":{"resources":[
             {"uri":"globe://layers","name":"Loaded layers","mimeType":"application/json"},

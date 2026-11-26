@@ -15,6 +15,7 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - Camera adapter registry with caching plus Caltrans, GDOT, TfL, 511NY, WSDOT, NCDOT, and OSM surveillance adapters.
 - Stateless JSON-RPC MCP foundation with initialize/ping/tools-list/resources and server-side entity query tools.
 - Initial maximum-Rust browser shell: entity state, websocket reconciliation, layer counts/status UI, rendering decisions, and Cesium entity update orchestration now run in Rust/WASM; JavaScript is limited to Cesium viewer construction and primitive interop.
+- MCP orientation prompts are now translated, including session/camera-aware `orient-globe` guidance and the step-numbered `investigate` workflow exposed through standard `prompts/list` and `prompts/get` methods.
 - MCP area investigation is now translated as a compound geocode/plugin-match/region-query/camera-pan workflow with entity caps, truncation metadata, deterministic summaries, and session-absent behavior.
 - MCP geocoding is now translated with exact Nominatim normalization, bounded result limits, per-user throttling, process-local 24-hour caching, global request spacing, and upstream `flyTo` command semantics including optional bounding boxes.
 - MCP static tool coverage now includes camera fly-to control, proximity search, regional analytics, globe session/layer context, and authenticated favorite list/save/update/remove operations in addition to the existing query/filter/timeline/browser-relay tools.

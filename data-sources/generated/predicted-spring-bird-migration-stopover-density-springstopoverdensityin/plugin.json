@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/lDFzr3JyGEn5Eymu/arcgis/rest/services/Predicted_Spring_Bird_Migration_Stopover_Density/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SpringStopoverDensityIntRclWMPoly' from 'Predicted Spring Bird Migration Stopover Density'. Spring migration stopover density in low and high classes as predicted by the analysis described below. Null values were removed and the layer was reprojected and converted to polygon for online use. https://www.nature.com/articles/s41467-023-43046-z While airspaces facilitate migrant passage, terrestrial landscapes serve as essential areas to rest",
+  "format": "declarative",
+  "id": "arcgis.e83a48fda9a6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Predicted Spring Bird Migration Stopover Density \u2014 Spring Stopover Density Int Rcl WM Poly",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e83a48fda9a64ee891044a26152720e7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e83a48fda9a64ee891044a26152720e7",
+    "layerName": "SpringStopoverDensityIntRclWMPoly",
+    "license": "see upstream item/service terms",
+    "modified": 1755647875000,
+    "numViews": 2364,
+    "owner": "jon.belak@audubon.org_audubon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/lDFzr3JyGEn5Eymu/arcgis/rest/services/Predicted_Spring_Bird_Migration_Stopover_Density/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

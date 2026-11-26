@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services4.arcgis.com/QdHwhlbx61LR3TWb/arcgis/rest/services/Sea_Ice_Extent_for_February__1979_2022_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sea Ice Extent in Northern Hemisphere Feb 2022' from 'Sea Ice Extent for February_ 1979_2022_WFL1'. This map depicts the extent of sea ice during the month of February for every year from 1979-2022. Data is from the NSIDC.",
+  "format": "declarative",
+  "id": "arcgis.01cbd88ea692.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Sea Ice Extent in Northern Hemisphere Feb 2022",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "01cbd88ea6924e53a446a18a9a9bbe86",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=01cbd88ea6924e53a446a18a9a9bbe86",
+    "layerName": "Sea Ice Extent in Northern Hemisphere Feb 2022",
+    "license": "see upstream item/service terms",
+    "modified": 1651776763000,
+    "numViews": 2274,
+    "owner": "tga_admin01",
+    "packageVersion": 1,
+    "serviceUrl": "https://services4.arcgis.com/QdHwhlbx61LR3TWb/arcgis/rest/services/Sea_Ice_Extent_for_February__1979_2022_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

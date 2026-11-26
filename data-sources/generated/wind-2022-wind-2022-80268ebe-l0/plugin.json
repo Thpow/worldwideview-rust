@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/fI7ToVSY6ywRM8Si/arcgis/rest/services/Wind_2022/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wind_2022' from 'Wind_2022'. The Feature Layer desinged to show the historical severe weather of wind in Mississippi.",
+  "format": "declarative",
+  "id": "arcgis.80268ebed2ef.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Wind 2022",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "80268ebed2ef4180a0809992f098c515",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=80268ebed2ef4180a0809992f098c515",
+    "layerName": "Wind_2022",
+    "license": "see upstream item/service terms",
+    "modified": 1721771019000,
+    "numViews": 1390,
+    "owner": "cdsmith@mema.ms.gov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/fI7ToVSY6ywRM8Si/arcgis/rest/services/Wind_2022/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

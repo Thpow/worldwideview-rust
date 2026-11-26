@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/tKsJAIiLjd90D5q2/arcgis/rest/services/US_Terrorism_Events_FY_2008_to_FY_2019/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TerrorismEvent_XYTableToPoint1' from 'US Terrorism Events FY 2008 to FY 2019'. terrorism events in the US from FY2008-2019, courtesy of the Global Terrorism Database",
+  "format": "declarative",
+  "id": "arcgis.2dde33cd0e36.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Terrorism Event XY Table To Point1",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2dde33cd0e364e9b81ae515fd8fbc65b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2dde33cd0e364e9b81ae515fd8fbc65b",
+    "layerName": "TerrorismEvent_XYTableToPoint1",
+    "license": "see upstream item/service terms",
+    "modified": 1701643318000,
+    "numViews": 171,
+    "owner": "mausdera_IU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/tKsJAIiLjd90D5q2/arcgis/rest/services/US_Terrorism_Events_FY_2008_to_FY_2019/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

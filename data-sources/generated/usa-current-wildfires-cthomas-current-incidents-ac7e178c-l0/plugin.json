@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/arcgis/rest/services/USA_Current_Wildfires_CThomas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Current_Incidents' from 'USA Current Wildfires_CThomas'. 07/08/2024",
+  "format": "declarative",
+  "id": "arcgis.ac7e178c870c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "USA Current Wildfires CThomas \u2014 Current Incidents",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ac7e178c870c4e5f81f7c03451eb7208",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ac7e178c870c4e5f81f7c03451eb7208",
+    "layerName": "Current_Incidents",
+    "license": "see upstream item/service terms",
+    "modified": 1723064127000,
+    "numViews": 3834,
+    "owner": "CThomas_Cizoti",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/oTalEaSXAuyNT7xf/arcgis/rest/services/USA_Current_Wildfires_CThomas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

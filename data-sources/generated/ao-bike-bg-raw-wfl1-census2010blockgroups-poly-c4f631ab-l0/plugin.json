@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ceiitspzDAHrdGO1/arcgis/rest/services/AO_Bike_BG_Raw_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CENSUS2010BLOCKGROUPS_POLY' from 'AO Bike BG Raw_WFL1'. Accessibility observatory raw job counts for bike by block group ",
+  "format": "declarative",
+  "id": "arcgis.c4f631ab3905.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "AO Bike BG Raw \u2014 CENSUS2010 Blockgroups POLY",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c4f631ab39054afe9485f4657d7f7fcf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c4f631ab39054afe9485f4657d7f7fcf",
+    "layerName": "CENSUS2010BLOCKGROUPS_POLY",
+    "license": "see upstream item/service terms",
+    "modified": 1733326206000,
+    "numViews": 1073,
+    "owner": "Liz.Williams@dot.state.ma.us_MassDOT",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ceiitspzDAHrdGO1/arcgis/rest/services/AO_Bike_BG_Raw_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

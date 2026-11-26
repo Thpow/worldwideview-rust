@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/National_Risk_Index_Census_Tract_Lightning_Hazard_Type_Risk_Index_Rating/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NRI_CensusTracts_Prod' from 'Lightning Risk Index Rating, Census Tract, National Risk Index'. The Lightning Risk Index Rating, Census Tract, National Risk Index view feature layer contains Risk Index data for lightning at the Census tract level. The data are a subset of the National Risk Index data, a dataset that helps to illustrate the communities most at risk for 18 natural hazards across the United States and territories.",
+  "format": "declarative",
+  "id": "arcgis.2a9e32e6cf2c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Lightning Risk Index Rating, Census Tract, National Risk Index \u2014 NRI Census Tracts Prod",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2a9e32e6cf2c4b54a2acce20e32eaca8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2a9e32e6cf2c4b54a2acce20e32eaca8",
+    "layerName": "NRI_CensusTracts_Prod",
+    "license": "see upstream item/service terms",
+    "modified": 1765899507000,
+    "numViews": 2015,
+    "owner": "FEMA_NationalRiskIndex",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/National_Risk_Index_Census_Tract_Lightning_Hazard_Type_Risk_Index_Rating/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

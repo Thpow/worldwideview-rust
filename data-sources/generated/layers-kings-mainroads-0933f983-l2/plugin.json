@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/xPoG9m86qjKWAzys/arcgis/rest/services/Layers/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Kings_MainRoads' from 'Layers'.  A basemap for Lab 2 of the GIS for Solar Mapping Course. Last updated: December 9, 2023.",
+  "format": "declarative",
+  "id": "arcgis.0933f983f46b.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Layers \u2014 Kings MainRoads",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0933f983f46b4b5fabc393ba0a1dd39e",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0933f983f46b4b5fabc393ba0a1dd39e",
+    "layerName": "Kings_MainRoads",
+    "license": "see upstream item/service terms",
+    "modified": 1702150931000,
+    "numViews": 1014,
+    "owner": "cmcisaac@chestermere.ca",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/xPoG9m86qjKWAzys/arcgis/rest/services/Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

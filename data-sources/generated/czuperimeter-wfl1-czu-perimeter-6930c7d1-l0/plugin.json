@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/eGSDp8lpKe5izqVc/arcgis/rest/services/CZUPerimeter_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CZU Perimeter' from 'CZUPerimeter_WFL1'. Map Showing Perimeter of CZU Lightning Complex.",
+  "format": "declarative",
+  "id": "arcgis.6930c7d1d3f3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "CZU Perimeter",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6930c7d1d3f34485be2b8cb31a139f3b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6930c7d1d3f34485be2b8cb31a139f3b",
+    "layerName": "CZU Perimeter",
+    "license": "see upstream item/service terms",
+    "modified": 1607141164000,
+    "numViews": 508,
+    "owner": "aimaldon_UCSDOnline",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/eGSDp8lpKe5izqVc/arcgis/rest/services/CZUPerimeter_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

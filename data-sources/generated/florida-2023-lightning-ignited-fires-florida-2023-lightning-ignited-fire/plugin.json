@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/yr8ZgtU9TR4htB7b/arcgis/rest/services/Florida_2023_Lightning_Ignited_Fires/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Florida_2023_Lightning_Ignited_Fires' from 'Florida 2023 Lightning Ignited Fires'.",
+  "format": "declarative",
+  "id": "arcgis.9daa81b507ff.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Florida 2023 Lightning Ignited Fires",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9daa81b507ff4cdd9bdd45f3fe6686d6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9daa81b507ff4cdd9bdd45f3fe6686d6",
+    "layerName": "Florida_2023_Lightning_Ignited_Fires",
+    "license": "see upstream item/service terms",
+    "modified": 1706119362000,
+    "numViews": 561,
+    "owner": "0liviaZ",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/yr8ZgtU9TR4htB7b/arcgis/rest/services/Florida_2023_Lightning_Ignited_Fires/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

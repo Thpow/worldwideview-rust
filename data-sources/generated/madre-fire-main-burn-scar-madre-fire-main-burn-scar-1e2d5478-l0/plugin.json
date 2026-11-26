@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Kri0Q7xwN5k6MG7L/arcgis/rest/services/Madre_Fire_Main_Burn_Scar/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Madre_Fire_Main_Burn_Scar' from 'Madre_Fire_Main_Burn_Scar'.",
+  "format": "declarative",
+  "id": "arcgis.1e2d5478f627.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Madre Fire Main Burn Scar",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1e2d5478f62740dab2cbb7d387a9ebf6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1e2d5478f62740dab2cbb7d387a9ebf6",
+    "layerName": "Madre_Fire_Main_Burn_Scar",
+    "license": "see upstream item/service terms",
+    "modified": 1781186238000,
+    "numViews": 15,
+    "owner": "khoren_kh",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Kri0Q7xwN5k6MG7L/arcgis/rest/services/Madre_Fire_Main_Burn_Scar/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

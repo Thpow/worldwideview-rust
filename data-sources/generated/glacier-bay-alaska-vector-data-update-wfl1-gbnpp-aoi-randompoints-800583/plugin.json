@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services4.arcgis.com/QdHwhlbx61LR3TWb/arcgis/rest/services/Glacier_Bay_Alaska_Vector_Data_Update_WFL1/FeatureServer/13/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GBNPP_AOI_RandomPoints' from 'Glacier Bay Alaska Vector Data Update_WFL1'. This map contains vector data for use in the EMR and satellite project for glaciers and sea ice. The map contains layers for random points, an area of interest polygon, and various hexagon tessellations.",
+  "format": "declarative",
+  "id": "arcgis.8005835ce8da.l13",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Glacier Bay Alaska Vector Data Update \u2014 GBNPP AOI Random Points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8005835ce8da400c8a30798ded30342c",
+    "arcgisLayerId": 13,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8005835ce8da400c8a30798ded30342c",
+    "layerName": "GBNPP_AOI_RandomPoints",
+    "license": "see upstream item/service terms",
+    "modified": 1653079794000,
+    "numViews": 330,
+    "owner": "tga_admin01",
+    "packageVersion": 1,
+    "serviceUrl": "https://services4.arcgis.com/QdHwhlbx61LR3TWb/arcgis/rest/services/Glacier_Bay_Alaska_Vector_Data_Update_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

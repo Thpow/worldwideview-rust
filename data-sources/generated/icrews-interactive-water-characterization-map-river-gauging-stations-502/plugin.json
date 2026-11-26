@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/z5tlnpYHokW9isdE/arcgis/rest/services/ICREWS_Interactive_Water_Characterization_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'River Gauging Stations' from 'ICREWS Interactive Water Characterization Map'. A sample of water supply metrics and trends for Idaho. Last updated 20251112",
+  "format": "declarative",
+  "id": "arcgis.502c4aafca92.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Icrews Interactive Water Characterization Map \u2014 River Gauging Stations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "502c4aafca9247edb754cdb6d3552401",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=502c4aafca9247edb754cdb6d3552401",
+    "layerName": "River Gauging Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1762960073000,
+    "numViews": 3236,
+    "owner": "GIS4ISU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/z5tlnpYHokW9isdE/arcgis/rest/services/ICREWS_Interactive_Water_Characterization_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

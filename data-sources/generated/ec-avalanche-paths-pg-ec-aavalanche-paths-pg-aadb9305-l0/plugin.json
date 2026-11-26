@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/YvnhE5oLknZDklbW/arcgis/rest/services/EC_Avalanche_Paths_PG/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EC_Aavalanche_Paths_PG' from 'EC_Avalanche_Paths_PG'. Avalanche paths are mapped, and their magnitude and frequency assessed based on field observations, topographic data, aerial/satellite imagery and an analysis of regional climate data",
+  "format": "declarative",
+  "id": "arcgis.aadb9305bb86.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "EC Avalanche Paths PG \u2014 EC Aavalanche Paths PG",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aadb9305bb8649eabfa23aa99f8b97e4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aadb9305bb8649eabfa23aa99f8b97e4",
+    "layerName": "EC_Aavalanche_Paths_PG",
+    "license": "see upstream item/service terms",
+    "modified": 1757019564000,
+    "numViews": 1619,
+    "owner": "Garrett.Mapp@perpetua.us_Perpetua",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/YvnhE5oLknZDklbW/arcgis/rest/services/EC_Avalanche_Paths_PG/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

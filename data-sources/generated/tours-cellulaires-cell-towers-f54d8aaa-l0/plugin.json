@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/DLk7hgTJeJILuEBg/arcgis/rest/services/Tours_cellulaires/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cell Towers' from 'Tours cellulaires'. Tours cellulaires dans la r\u00e9gion du Grand Saint-Jean",
+  "format": "declarative",
+  "id": "arcgis.f54d8aaafc7d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Tours cellulaires \u2014 Cell Towers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f54d8aaafc7d4606bf38016b48f60951",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f54d8aaafc7d4606bf38016b48f60951",
+    "layerName": "Cell Towers",
+    "license": "see upstream item/service terms",
+    "modified": 1566237489000,
+    "numViews": 2679,
+    "owner": "yvesle",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/DLk7hgTJeJILuEBg/arcgis/rest/services/Tours_cellulaires/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

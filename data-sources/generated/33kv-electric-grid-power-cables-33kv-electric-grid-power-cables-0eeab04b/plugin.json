@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/0PMlNDiTJrbaOyMc/arcgis/rest/services/33kv_electric_grid_power_cables/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '33kv electric grid power cables' from '33kv electric grid power cables'.",
+  "format": "declarative",
+  "id": "arcgis.0eeab04ba0ce.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "33kv electric grid power cables",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0eeab04ba0ce483cb78bb2f9d17b8b37",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0eeab04ba0ce483cb78bb2f9d17b8b37",
+    "layerName": "33kv electric grid power cables",
+    "license": "see upstream item/service terms",
+    "modified": 1773170445000,
+    "numViews": 6,
+    "owner": "Jacob_Coyle_GES23",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/0PMlNDiTJrbaOyMc/arcgis/rest/services/33kv_electric_grid_power_cables/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

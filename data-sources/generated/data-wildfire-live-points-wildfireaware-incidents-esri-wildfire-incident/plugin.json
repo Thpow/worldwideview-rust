@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/Wildfire_aggregated_v1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wildfire Incidents' from 'Data - Wildfire - Live - Points - WildfireAware Incidents (Esri)'. This layer, maintained for use in the Wildfire Aware application, provides a live feed of current wildfire locations and perimeters sourced from the USA Current Wildfires layer and enriched with summaries of key population and environment information.",
+  "format": "declarative",
+  "id": "arcgis.bf92665528c4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Data - Wildfire - Live - Points - Wildfire Aware Incidents (Esri) \u2014 Wildfire Incidents",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bf92665528c44bd2953ef5cd53139b89",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bf92665528c44bd2953ef5cd53139b89",
+    "layerName": "Wildfire Incidents",
+    "license": "see upstream item/service terms",
+    "modified": 1729725841000,
+    "numViews": 1051,
+    "owner": "FEMA_Region9_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/RHVPKKiFTONKtxq3/arcgis/rest/services/Wildfire_aggregated_v1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/r4A0V7UzH9fcLVvv/arcgis/rest/services/TEST1_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Alaska_DOTPF_Avalanche_Form' from 'Road Closures republished'.",
+  "format": "declarative",
+  "id": "arcgis.3657471a90e9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Road Closures republished \u2014 Alaska DOTPF Avalanche Form",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3657471a90e94d278c9115e51aa4d433",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3657471a90e94d278c9115e51aa4d433",
+    "layerName": "Alaska_DOTPF_Avalanche_Form",
+    "license": "see upstream item/service terms",
+    "modified": 1717008365000,
+    "numViews": 960,
+    "owner": "AKDOT_AVALANCHE",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/r4A0V7UzH9fcLVvv/arcgis/rest/services/TEST1_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

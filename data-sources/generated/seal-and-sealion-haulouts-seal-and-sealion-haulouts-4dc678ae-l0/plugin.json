@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/rcya3vExsaVBGUDp/arcgis/rest/services/Seal_and_Sealion_Haulouts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Seal and Sealion Haulouts' from 'Seal and Sealion Haulouts'. The Seal and Sea Lion Haulout Database contains information on documented locations for Harbor Seal, California Sea Lion, Steller Sea Lion and Northern Elephant Seal.These generalized polygons were based on data collected during aerial, ground and boat surveys conducted by personnel from Washington Department of Fish & Wildlfie (WDFW), National Mar",
+  "format": "declarative",
+  "id": "arcgis.4dc678ae0112.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Seal and Sealion Haulouts",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4dc678ae011241cbb382e74672d31278",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4dc678ae011241cbb382e74672d31278",
+    "layerName": "Seal and Sealion Haulouts",
+    "license": "see upstream item/service terms",
+    "modified": 1645026551000,
+    "numViews": 2173,
+    "owner": "DFWHabitat",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/rcya3vExsaVBGUDp/arcgis/rest/services/Seal_and_Sealion_Haulouts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/OoHBsnqevYljcMGr/arcgis/rest/services/Apple_Fire_Perimeter_WFS/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Apple_Fire_Perimeter_WFS' from 'Apple_Fire_Perimeter_WFS'. Feature layer generated from Find Existing Locations",
+  "format": "declarative",
+  "id": "arcgis.5397aefac1b2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Apple Fire Perimeter WFS",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5397aefac1b242109088c1ec5ab62f8e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5397aefac1b242109088c1ec5ab62f8e",
+    "layerName": "Apple_Fire_Perimeter_WFS",
+    "license": "see upstream item/service terms",
+    "modified": 1600093273000,
+    "numViews": 74,
+    "owner": "sternwf_JMU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/OoHBsnqevYljcMGr/arcgis/rest/services/Apple_Fire_Perimeter_WFS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

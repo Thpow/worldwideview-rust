@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/8vL8ZFWfQxhb4uIP/arcgis/rest/services/General_Site_Map/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Launch_Pad' from 'General Site Map'. Spaceport Feasibility Study for a potential SpaceX launch site in Boca Chica, TX.",
+  "format": "declarative",
+  "id": "arcgis.829ad2109a28.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "General Site Map \u2014 Launch Pad",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "829ad2109a284338a866716637a3ff4f",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=829ad2109a284338a866716637a3ff4f",
+    "layerName": "Launch_Pad",
+    "license": "see upstream item/service terms",
+    "modified": 1719250696000,
+    "numViews": 422,
+    "owner": "warren.byargeon@g.austincc.edu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/8vL8ZFWfQxhb4uIP/arcgis/rest/services/General_Site_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

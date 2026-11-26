@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/UnTXoPXBYERF0OH6/arcgis/rest/services/Monthly_COVID_ENV_Conditions_With_Cases/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Monthly_COVID_ENV_Conditions_With_Cases' from 'Monthly_COVID_ENV_Conditions_With_Cases'. COVID-19 confirmed daily cases aggregated to months matched with US counties nd territories before vaccine was administered. Variables are: MEAN_d2m = Average Monthly Dew Point Temperature, MEAN_stl1 = Average Monthly Soil Temperature, MEAN_swvl1 = Average Monthly Soil Moisture, MEAN_t2m = Average Monthly Temperature, SUM_tp = Sum of Monthly Precip",
+  "format": "declarative",
+  "id": "arcgis.ff7b98c4ab8d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Monthly COVID ENV Conditions With Cases",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ff7b98c4ab8d4595a6ab8a270a07c883",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ff7b98c4ab8d4595a6ab8a270a07c883",
+    "layerName": "Monthly_COVID_ENV_Conditions_With_Cases",
+    "license": "see upstream item/service terms",
+    "modified": 1640855695000,
+    "numViews": 170,
+    "owner": "_pjf927",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/UnTXoPXBYERF0OH6/arcgis/rest/services/Monthly_COVID_ENV_Conditions_With_Cases/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

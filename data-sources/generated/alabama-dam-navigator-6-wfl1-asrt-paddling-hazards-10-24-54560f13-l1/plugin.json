@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/UbIjw9ztmixS85RG/arcgis/rest/services/Alabama_Dam_Navigator_6_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ASRT Paddling Hazards 10_24' from 'Alabama Dam Navigator_6_WFL1'. Collection of publicly-available data centered around the National Inventory of Dams & SARP data",
+  "format": "declarative",
+  "id": "arcgis.54560f131209.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Alabama Dam Navigator 6 \u2014 ASRT Paddling Hazards 10 24",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "54560f13120949c59a0109047af599d4",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=54560f13120949c59a0109047af599d4",
+    "layerName": "ASRT Paddling Hazards 10_24",
+    "license": "see upstream item/service terms",
+    "modified": 1730498113000,
+    "numViews": 3872,
+    "owner": "alabamarivers",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/UbIjw9ztmixS85RG/arcgis/rest/services/Alabama_Dam_Navigator_6_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

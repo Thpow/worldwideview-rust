@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/jYHC0Oa2n7z2uKcM/arcgis/rest/services/Lightning_Caused_Forest_Fire_Points___Hot_Spot_Density_WFL1/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ForestFirePoints_morethan200hectares' from 'Lightning Caused Forest Fire Points _ Hot Spot Density_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.8dac80c90026.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Lightning Caused Forest Fire Points Hot Spot Density \u2014 Forest Fire Points morethan200hectares",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8dac80c900264a138eade5de30520466",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8dac80c900264a138eade5de30520466",
+    "layerName": "ForestFirePoints_morethan200hectares",
+    "license": "see upstream item/service terms",
+    "modified": 1712782165000,
+    "numViews": 1151,
+    "owner": "js837363_DalSpatial",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/jYHC0Oa2n7z2uKcM/arcgis/rest/services/Lightning_Caused_Forest_Fire_Points___Hot_Spot_Density_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

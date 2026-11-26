@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/SvSKeSQcFJgqad7l/arcgis/rest/services/WSE_River_Gauges/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Layer 0' from 'WSE River Gauges'.",
+  "format": "declarative",
+  "id": "arcgis.f276041d816d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "WSE River Gauges \u2014 Layer 0",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f276041d816d43e29bf137344c686b2f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f276041d816d43e29bf137344c686b2f",
+    "layerName": "Layer 0",
+    "license": "see upstream item/service terms",
+    "modified": 1785268899000,
+    "numViews": 3356,
+    "owner": "Gant.Charles@wseinc.com_westonandsampson",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/SvSKeSQcFJgqad7l/arcgis/rest/services/WSE_River_Gauges/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

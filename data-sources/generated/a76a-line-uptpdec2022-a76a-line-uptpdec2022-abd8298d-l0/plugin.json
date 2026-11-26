@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/tPxy1hrFDhJfZ0Mf/arcgis/rest/services/A76a_line_uptpDec2022/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'A76a_line_uptpDec2022' from 'A76a_line_uptpDec2022'. The track of iceberg A76A from May 2021 to December 2022, from BYU/NIC iceberg database https://www.scp.byu.edu/iceberg/",
+  "format": "declarative",
+  "id": "arcgis.abd8298dc7a5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "A76a line uptpDec2022",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "abd8298dc7a548888086a4af60e5725e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=abd8298dc7a548888086a4af60e5725e",
+    "layerName": "A76a_line_uptpDec2022",
+    "license": "see upstream item/service terms",
+    "modified": 1785242879000,
+    "numViews": 3315,
+    "owner": "ahf@bas.ac.uk",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/tPxy1hrFDhJfZ0Mf/arcgis/rest/services/A76a_line_uptpDec2022/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

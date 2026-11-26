@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/Avalanche_Slopes_WSL2/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Trails_Danger_Final' from 'Avalanche Slopes_WSL2'.",
+  "format": "declarative",
+  "id": "arcgis.80309884f2ec.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Avalanche Slopes WSL2 \u2014 Trails Danger Final",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "80309884f2ec4514af2e420e4f30c55a",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=80309884f2ec4514af2e420e4f30c55a",
+    "layerName": "Trails_Danger_Final",
+    "license": "see upstream item/service terms",
+    "modified": 1745587844000,
+    "numViews": 604,
+    "owner": "freemaah_CU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/LNyGjxxQBXWW0vo0/arcgis/rest/services/Avalanche_Slopes_WSL2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

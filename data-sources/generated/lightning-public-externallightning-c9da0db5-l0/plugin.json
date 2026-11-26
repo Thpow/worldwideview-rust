@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/podPgqZpl75POnBL/arcgis/rest/services/LIGHTNINGPUBLIC/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ExternalLightning' from 'Lightning Public'. Lightning Data 24 Hours",
+  "format": "declarative",
+  "id": "arcgis.c9da0db550cf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Lightning Public \u2014 External Lightning",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c9da0db550cf4cc6b7982c5fa38e56c4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c9da0db550cf4cc6b7982c5fa38e56c4",
+    "layerName": "ExternalLightning",
+    "license": "see upstream item/service terms",
+    "modified": 1600204545000,
+    "numViews": 1250,
+    "owner": "cary.lancaster",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/podPgqZpl75POnBL/arcgis/rest/services/LIGHTNINGPUBLIC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

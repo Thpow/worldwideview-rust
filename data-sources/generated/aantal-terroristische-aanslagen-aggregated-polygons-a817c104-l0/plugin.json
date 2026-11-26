@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/JknNPXigGeClrlYt/arcgis/rest/services/aantal_terroristische_aanslagen/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Aggregated Polygons' from 'aantal_terroristische_aanslagen'. Objectlaag gegenereerd door Punten aggregeren",
+  "format": "declarative",
+  "id": "arcgis.a817c104e796.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "aantal terroristische aanslagen \u2014 Aggregated Polygons",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a817c104e79640c1820f52da583af5fa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a817c104e79640c1820f52da583af5fa",
+    "layerName": "Aggregated Polygons",
+    "license": "see upstream item/service terms",
+    "modified": 1697114361000,
+    "numViews": 362,
+    "owner": "a2853d8d187eb9bb634c49896db86999aa26d9d0_Saxion",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/JknNPXigGeClrlYt/arcgis/rest/services/aantal_terroristische_aanslagen/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

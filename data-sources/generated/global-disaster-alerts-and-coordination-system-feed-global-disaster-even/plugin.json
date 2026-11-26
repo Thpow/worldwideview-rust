@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/u2Q4oAfciDZpDAD8/arcgis/rest/services/GDACSfeed/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Global Disaster Events Feed' from 'Global Disaster Alerts and Coordination System Feed'. Real-time global disaster event feed from the Global Disaster Alerts and Coordination System providing comprehensive incident data and severity alerts worldwide.",
+  "format": "declarative",
+  "id": "arcgis.773f1e5e4705.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Global Disaster Alerts and Coordination System Feed \u2014 Global Disaster Events Feed",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "773f1e5e470546be897bab4acd1d4a7d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=773f1e5e470546be897bab4acd1d4a7d",
+    "layerName": "Global Disaster Events Feed",
+    "license": "see upstream item/service terms",
+    "modified": 1782923198000,
+    "numViews": 2084,
+    "owner": "AStanko@esri.com_geoxc_demox",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/u2Q4oAfciDZpDAD8/arcgis/rest/services/GDACSfeed/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

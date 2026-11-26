@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Ezk9fcjSUkeadg6u/arcgis/rest/services/Maui_Wildfire_Risk_Dashboard_Map_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fire Stations' from 'Maui Wildfire Risk Dashboard Map_WFL1'. Map showing wildfire risk areas, census tracts, fire stations, and Lahaina burn scar imagery on Maui.",
+  "format": "declarative",
+  "id": "arcgis.d76158220fd6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Maui Wildfire Risk Dashboard Map \u2014 Fire Stations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d76158220fd645b3a8f1f397e7c29e9b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d76158220fd645b3a8f1f397e7c29e9b",
+    "layerName": "Fire Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1781641229000,
+    "numViews": 279,
+    "owner": "campbell10_uagis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Ezk9fcjSUkeadg6u/arcgis/rest/services/Maui_Wildfire_Risk_Dashboard_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

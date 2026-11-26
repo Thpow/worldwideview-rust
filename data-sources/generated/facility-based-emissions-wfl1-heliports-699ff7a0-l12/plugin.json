@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/VNo0ht0YPXJoI4oE/arcgis/rest/services/Facility_based_emissions_WFL1/FeatureServer/12/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Heliports' from 'Facility_based emissions_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.699ff7a08a21.l12",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Facility based emissions \u2014 Heliports",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "699ff7a08a21488fad749e53e59dd0e3",
+    "arcgisLayerId": 12,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=699ff7a08a21488fad749e53e59dd0e3",
+    "layerName": "Heliports",
+    "license": "see upstream item/service terms",
+    "modified": 1771265433000,
+    "numViews": 539,
+    "owner": "jxm220097@utdallas.edu_UTDEPPS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/VNo0ht0YPXJoI4oE/arcgis/rest/services/Facility_based_emissions_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

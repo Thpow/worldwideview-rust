@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Rb9MKKyDOX5VLHwq/arcgis/rest/services/Netatmo_Weather_Station/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Netatmo_stations_yearly' from 'Netatmo Weather Station'. Netatmo weather stations used for the UHI interpolation",
+  "format": "declarative",
+  "id": "arcgis.fbc58b86cc35.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Netatmo Weather Station \u2014 Netatmo stations yearly",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fbc58b86cc35438f9c129a243b37b1d8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fbc58b86cc35438f9c129a243b37b1d8",
+    "layerName": "Netatmo_stations_yearly",
+    "license": "see upstream item/service terms",
+    "modified": 1587481484000,
+    "numViews": 2392,
+    "owner": "arend036_WUR_GIRS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Rb9MKKyDOX5VLHwq/arcgis/rest/services/Netatmo_Weather_Station/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/40CMVGZPtmu7aNof/arcgis/rest/services/Average_Temperature_and_Soil_Moisture_2_WFL1/FeatureServer/8/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Regions with Sunlight' from 'Average Temperature and Soil Moisture 2_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.4e831329d52f.l8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Average Temperature and Soil Moisture 2 \u2014 Regions with Sunlight",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4e831329d52f480c8a91f6efb11fe5f6",
+    "arcgisLayerId": 8,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4e831329d52f480c8a91f6efb11fe5f6",
+    "layerName": "Regions with Sunlight",
+    "license": "see upstream item/service terms",
+    "modified": 1742149274000,
+    "numViews": 96,
+    "owner": "ebenezerkwapong_brandeis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/40CMVGZPtmu7aNof/arcgis/rest/services/Average_Temperature_and_Soil_Moisture_2_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

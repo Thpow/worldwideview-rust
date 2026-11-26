@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/zC7pGkrIoR451W0i/arcgis/rest/services/NOAA_River_Gauges_ViewLayer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NOAA River Gauges' from 'NOAA_River_Gauges_ViewLayer'. NWS river gauge locations. Locations plotted from the NWS website and refined by RPW staff using imagery.",
+  "format": "declarative",
+  "id": "arcgis.506b3529edf0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "NOAA River Gauges ViewLayer \u2014 NOAA River Gauges",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "506b3529edf04944a76b919408876ee7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=506b3529edf04944a76b919408876ee7",
+    "layerName": "NOAA River Gauges",
+    "license": "see upstream item/service terms",
+    "modified": 1684175358000,
+    "numViews": 569,
+    "owner": "cshostal_RPW",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/zC7pGkrIoR451W0i/arcgis/rest/services/NOAA_River_Gauges_ViewLayer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

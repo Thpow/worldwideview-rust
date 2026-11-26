@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/OiG7dbwhQEWoy77N/arcgis/rest/services/Protest2022/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BOE Protest Point' from 'BOE Protest Data REPLACING'. BOE Protests",
+  "format": "declarative",
+  "id": "arcgis.6bed14cf718c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "BOE Protest Data Replacing \u2014 BOE Protest Point",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6bed14cf718c425ea8e659cb7cbf2f2a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6bed14cf718c425ea8e659cb7cbf2f2a",
+    "layerName": "BOE Protest Point",
+    "license": "see upstream item/service terms",
+    "modified": 1688141800000,
+    "numViews": 700,
+    "owner": "atompkins@sarpy.gov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/OiG7dbwhQEWoy77N/arcgis/rest/services/Protest2022/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.unicef.org/server/rest/services/Hosted/pol_admbnda_adm2_pesel/FeatureServer/12/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'pol_admbnda_adm2_pesel' from 'Ukrainian citizens PESEL registrations in Poland, by poviat'. Ukrainian citizens PESEL registrations in Poland, by poviat. Data sourced from: https://dane.gov.pl/en/dataset/2715,zarejestrowane-wnioski-o-nadanie-statusu-ukr. Update frequency: every 12 hours. ",
+  "format": "declarative",
+  "id": "arcgis.15a43b89f1b5.l12",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Ukrainian citizens PESEL registrations in Poland, by poviat \u2014 pol admbnda adm2 pesel",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "15a43b89f1b54596aea2115e10e94527",
+    "arcgisLayerId": 12,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=15a43b89f1b54596aea2115e10e94527",
+    "layerName": "pol_admbnda_adm2_pesel",
+    "license": "see upstream item/service terms",
+    "modified": 1664962015000,
+    "numViews": 3147,
+    "owner": "jburdziej",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.unicef.org/server/rest/services/Hosted/pol_admbnda_adm2_pesel/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

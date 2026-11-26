@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/eastUS_states/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'eastUS_states' from 'eastUS_states'. A feature layer of states in the eastern United States. This map layer is associated with the Tree Atlas, a component of the Forest Ecosystem Atlas.",
+  "format": "declarative",
+  "id": "arcgis.5b2e8472bdc3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "eastUS states",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5b2e8472bdc34642bd41a5d0915f3924",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5b2e8472bdc34642bd41a5d0915f3924",
+    "layerName": "eastUS_states",
+    "license": "see upstream item/service terms",
+    "modified": 1768502042000,
+    "numViews": 2834,
+    "owner": "USFSNorthResearchStation",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/eastUS_states/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

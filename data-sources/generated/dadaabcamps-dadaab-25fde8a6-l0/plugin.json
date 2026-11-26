@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/CmINIEzurW7Tagtl/arcgis/rest/services/DadaabCamps/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Dadaab' from 'DadaabCamps'. Layers showing the various refugee camps in Dadaab, North Eastern Africa.",
+  "format": "declarative",
+  "id": "arcgis.25fde8a62d84.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "DadaabCamps \u2014 Dadaab",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "25fde8a62d844a01ab96cda06ad302f0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=25fde8a62d844a01ab96cda06ad302f0",
+    "layerName": "Dadaab",
+    "license": "see upstream item/service terms",
+    "modified": 1691595552000,
+    "numViews": 2039,
+    "owner": "snyongesa_Esri_EA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/CmINIEzurW7Tagtl/arcgis/rest/services/DadaabCamps/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

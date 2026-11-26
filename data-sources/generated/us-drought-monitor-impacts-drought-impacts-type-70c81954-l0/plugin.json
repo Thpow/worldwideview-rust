@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services4.arcgis.com/eeULstZhYSemxYF5/arcgis/rest/services/US_Drought_Monitor_Impacts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Drought_Impacts_Type' from 'US Drought Monitor Impacts'. Map that shows points where droughts have short- and long-term impacts.",
+  "format": "declarative",
+  "id": "arcgis.70c819540b15.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "US Drought Monitor Impacts \u2014 Drought Impacts Type",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "70c819540b15432092a85112a7178f90",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=70c819540b15432092a85112a7178f90",
+    "layerName": "Drought_Impacts_Type",
+    "license": "see upstream item/service terms",
+    "modified": 1754506750000,
+    "numViews": 2281,
+    "owner": "chloe_trubel",
+    "packageVersion": 1,
+    "serviceUrl": "https://services4.arcgis.com/eeULstZhYSemxYF5/arcgis/rest/services/US_Drought_Monitor_Impacts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

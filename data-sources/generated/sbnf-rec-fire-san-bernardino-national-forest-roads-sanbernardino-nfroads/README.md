@@ -1,0 +1,19 @@
+# SBNF Rec & Fire — San Bernardino NFRoads (327607)
+
+WorldWideView Rust data-source package for `arcgis.e7db96bd5ff3.l0`.
+
+ArcGIS FeatureServer layer 'SanBernardino_NFRoads' from 'SBNF Rec & Fire: San Bernardino National Forest Roads'. This is polyline layer that contains San Bernardino National Forest select Roads for the PSW research station recreation displacement project.
+
+- ArcGIS item: https://www.arcgis.com/home/item.html?id=e7db96bd5ff34983bb9e2ee6fd413bed
+- Service: https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/SanBernardino_NFRoads/FeatureServer
+- Layer: `SanBernardino_NFRoads` (`esriGeometryPolyline`)
+- Owner: `USFS_PSWResearchStation`
+- Runtime contract: `plugin.json`
+- Format adapter: `arcgis-json`
+- License/terms: see the upstream ArcGIS item and service metadata
+
+This generated directory is repo-ready. It can be split or copied into its own
+private git repository and cloned under `data-sources/`; WorldWideView Rust
+loads any directory containing `plugin.json` through `WWV_DATA_SOURCE_DIRS`.
+Re-run `tools/harvest_arcgis_sources.py` in the monorepo to refresh generated
+metadata and query settings when upstream services change.

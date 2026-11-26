@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/kfmqp6kwSeDnDKNY/arcgis/rest/services/drought_monitor_index_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Marshall Fire Perimeter' from 'drought monitor index_WFL1'. Drought Monitoring Levels Dec 28, 2021",
+  "format": "declarative",
+  "id": "arcgis.c69ba6621d3c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "drought monitor index \u2014 Marshall Fire Perimeter",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c69ba6621d3c4cf3ab50a021cd9e05b9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c69ba6621d3c4cf3ab50a021cd9e05b9",
+    "layerName": "Marshall Fire Perimeter",
+    "license": "see upstream item/service terms",
+    "modified": 1684807626000,
+    "numViews": 956,
+    "owner": "n_linder_cc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/kfmqp6kwSeDnDKNY/arcgis/rest/services/drought_monitor_index_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

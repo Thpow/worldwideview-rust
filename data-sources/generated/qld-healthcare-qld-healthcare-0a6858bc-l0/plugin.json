@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/0BLakgVcDpWpuh4i/arcgis/rest/services/qld_healthcare/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'qld_healthcare' from 'qld_healthcare'. This Queensland wide dataset provides generalised information for topographical mapping purposes. To provide digital data displaying the location of major infrastructure used in the delivery of defence, correctional services, education, health, power generation, refining, sugar mills, water and sewage treatment and other major industries. The prima",
+  "format": "declarative",
+  "id": "arcgis.0a6858bca238.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "qld healthcare",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0a6858bca23847f3bfeac545d5c3f4cf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0a6858bca23847f3bfeac545d5c3f4cf",
+    "layerName": "qld_healthcare",
+    "license": "see upstream item/service terms",
+    "modified": 1727761957000,
+    "numViews": 1667,
+    "owner": "s4708864_UQmaps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/0BLakgVcDpWpuh4i/arcgis/rest/services/qld_healthcare/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

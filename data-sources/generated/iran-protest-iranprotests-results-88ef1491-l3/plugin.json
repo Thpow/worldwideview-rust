@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/iuNbZYJOrAYBrPyC/arcgis/rest/services/Iran_Protest/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'IranProtests_Results' from 'Iran Protest'. This map visualizes peaceful and violent protests from 09/22 - 02/23 in Iran.",
+  "format": "declarative",
+  "id": "arcgis.88ef14915284.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Iran Protest \u2014 Iran Protests Results",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "88ef149152844fcfb3c76f0ac6411be5",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=88ef149152844fcfb3c76f0ac6411be5",
+    "layerName": "IranProtests_Results",
+    "license": "see upstream item/service terms",
+    "modified": 1683150379000,
+    "numViews": 2480,
+    "owner": "afitzg01_TuftsGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/iuNbZYJOrAYBrPyC/arcgis/rest/services/Iran_Protest/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

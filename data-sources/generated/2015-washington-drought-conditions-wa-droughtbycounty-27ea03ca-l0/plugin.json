@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/tuxY7TQIaDhLWARO/arcgis/rest/services/2015_Washington_Drought_Conditions/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WA_DroughtByCounty_' from '2015 Washington Drought Conditions'. Severest drought conditions recorded by the US Drought Monitor for the state of Washington by month, per county.",
+  "format": "declarative",
+  "id": "arcgis.27ea03ca60eb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "2015 Washington Drought Conditions \u2014 WA Drought By County",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "27ea03ca60eb451384ea884d86da864f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=27ea03ca60eb451384ea884d86da864f",
+    "layerName": "WA_DroughtByCounty_",
+    "license": "see upstream item/service terms",
+    "modified": 1732652180000,
+    "numViews": 72,
+    "owner": "IDM800823153_ohiostate",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/tuxY7TQIaDhLWARO/arcgis/rest/services/2015_Washington_Drought_Conditions/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

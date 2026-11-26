@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/XSv3KNGfmrd1txPN/arcgis/rest/services/Suitable_Land_for_Solar_Energy__Alberta__WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FES_Renew_Energy_ExportFeatures1' from 'Suitable Land for Solar Energy _Alberta__WFL1'. Raster showing the suitability of land in Alberta for solar farms. Considers; closeness to cities and roads, risk to wildlife habitat, parks and protected lands, and solar potential annually.",
+  "format": "declarative",
+  "id": "arcgis.109b2e8ec9e2.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Suitable Land for Solar Energy Alberta \u2014 FES Renew Energy Export Features1",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "109b2e8ec9e2479ba5aa72e91c870b39",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=109b2e8ec9e2479ba5aa72e91c870b39",
+    "layerName": "FES_Renew_Energy_ExportFeatures1",
+    "license": "see upstream item/service terms",
+    "modified": 1764019546000,
+    "numViews": 331,
+    "owner": "hayden.wallace@ucalgary.ca_ucalgary",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/XSv3KNGfmrd1txPN/arcgis/rest/services/Suitable_Land_for_Solar_Energy__Alberta__WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

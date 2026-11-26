@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ISqEHdhr3detVO9I/arcgis/rest/services/RG_Route_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RollyRoute' from 'RG_Route_WFL1'. Route to Rolleston Glacier",
+  "format": "declarative",
+  "id": "arcgis.c508d0684f2d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "RG Route \u2014 RollyRoute",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c508d0684f2d42e99a9d49d939cc8476",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c508d0684f2d42e99a9d49d939cc8476",
+    "layerName": "RollyRoute",
+    "license": "see upstream item/service terms",
+    "modified": 1659306743000,
+    "numViews": 3946,
+    "owner": "gos19_UCNZ",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ISqEHdhr3detVO9I/arcgis/rest/services/RG_Route_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/2mASLsnOB7w414Il/arcgis/rest/services/Travel_from_USA_Current_Wildfires___Current_Incidents_(5_Minutes_updated)/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Reachable Streets' from 'Travel_from_USA_Current_Wildfires___Current_Incidents_(5_Minutes_updated)'. Feature layer generated from Create Drive Times",
+  "format": "declarative",
+  "id": "arcgis.734700998a6a.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Travel from USA Current Wildfires Current Incidents (5 Minutes updated) \u2014 Reachable Streets",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "734700998a6a496d8a3af80aa680c2c4",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=734700998a6a496d8a3af80aa680c2c4",
+    "layerName": "Reachable Streets",
+    "license": "see upstream item/service terms",
+    "modified": 1621247311000,
+    "numViews": 132,
+    "owner": "ispatel_chapman",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/2mASLsnOB7w414Il/arcgis/rest/services/Travel_from_USA_Current_Wildfires___Current_Incidents_(5_Minutes_updated)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

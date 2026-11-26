@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/kILp9lqGUeOhnDbI/arcgis/rest/services/TN_Drought_Monitor_2000_2023/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Drought_2000_2023' from 'TN_Drought_Monitor_2000_2023'. Data from United States Drought Monitor, https://droughtmonitor.unl.edu/Data/GISData.aspx, ",
+  "format": "declarative",
+  "id": "arcgis.7a31981c1b2a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "TN Drought Monitor 2000 2023 \u2014 Drought 2000 2023",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7a31981c1b2a41a6b60f4bcd757fefa0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7a31981c1b2a41a6b60f4bcd757fefa0",
+    "layerName": "Drought_2000_2023",
+    "license": "see upstream item/service terms",
+    "modified": 1718284409000,
+    "numViews": 457,
+    "owner": "yu_TEMA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/kILp9lqGUeOhnDbI/arcgis/rest/services/TN_Drought_Monitor_2000_2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

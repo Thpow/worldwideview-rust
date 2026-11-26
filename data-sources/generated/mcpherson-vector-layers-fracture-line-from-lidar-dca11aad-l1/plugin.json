@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/NIkwK16KnqB4PR1J/arcgis/rest/services/McPherson_Vector_Layers/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fracture line (from LiDAR)' from 'McPherson Vector Layers'. McPherson Vector layers (Release area, fracture line, area of debris).",
+  "format": "declarative",
+  "id": "arcgis.dca11aadcac6.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "McPherson Vector Layers \u2014 Fracture line (from LiDAR)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dca11aadcac64a5dbc3fc7a7ea57cd35",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dca11aadcac64a5dbc3fc7a7ea57cd35",
+    "layerName": "Fracture line (from LiDAR)",
+    "license": "see upstream item/service terms",
+    "modified": 1622496480000,
+    "numViews": 1199,
+    "owner": "aubrey.miller_otago",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/NIkwK16KnqB4PR1J/arcgis/rest/services/McPherson_Vector_Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

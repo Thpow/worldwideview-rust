@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/9cBkZtsx7PSOoaCF/arcgis/rest/services/Sea_Ice_Polar_MS_Enabled/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'extent_N_polygon_v3_0' from 'Sea_Ice_Polar_MS_Enabled'. test",
+  "format": "declarative",
+  "id": "arcgis.afc927664882.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Sea Ice Polar MS Enabled \u2014 extent N polygon 0",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "afc9276648824a5f8f46a9c2e0553ce4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=afc9276648824a5f8f46a9c2e0553ce4",
+    "layerName": "extent_N_polygon_v3_0",
+    "license": "see upstream item/service terms",
+    "modified": 1630691299000,
+    "numViews": 28,
+    "owner": "zmatheson_prodtesting",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/9cBkZtsx7PSOoaCF/arcgis/rest/services/Sea_Ice_Polar_MS_Enabled/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

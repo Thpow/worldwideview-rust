@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/YiULsZbgRKmBtdZN/arcgis/rest/services/Potential_NH_Wind_Farm_Locations_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NH_Airports' from 'Potential NH Wind Farm Locations_WFL1'. Suitable areas to potentially build a wind power farm in New Hampshire",
+  "format": "declarative",
+  "id": "arcgis.bdaff487bcaa.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Potential NH Wind Farm Locations \u2014 NH Airports",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bdaff487bcaa47d0a55c061f7225ff03",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bdaff487bcaa47d0a55c061f7225ff03",
+    "layerName": "NH_Airports",
+    "license": "see upstream item/service terms",
+    "modified": 1651084703000,
+    "numViews": 3046,
+    "owner": "hlcoburn@uvm.edu_UVM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/YiULsZbgRKmBtdZN/arcgis/rest/services/Potential_NH_Wind_Farm_Locations_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

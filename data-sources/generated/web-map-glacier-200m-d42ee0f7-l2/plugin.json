@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/6ItOFXGFmdtfeOZb/arcgis/rest/services/Web_Map/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Glacier 200m' from 'Web Map'.",
+  "format": "declarative",
+  "id": "arcgis.d42ee0f75bff.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Glacier 200m",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d42ee0f75bff46b48603c493a743fb76",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d42ee0f75bff46b48603c493a743fb76",
+    "layerName": "Glacier 200m",
+    "license": "see upstream item/service terms",
+    "modified": 1763251070000,
+    "numViews": 4058,
+    "owner": "dqh24003_connecticut",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/6ItOFXGFmdtfeOZb/arcgis/rest/services/Web_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

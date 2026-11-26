@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/qTudxJc3aZ26vKe6/arcgis/rest/services/Louisiana_Election_Emergency_Operations_Map_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SOS Warehouses' from 'Louisiana Election Emergency Operations Map_WFL1'. The Louisiana Election Emergency Operations Map is a statewide situational awareness and decision-support tool developed to support election preparedness, response, and continuity of operations during severe weather and flooding events. The map integrates real-time weather warnings, river conditions, flood forecasting, storm surge modeling, transpo",
+  "format": "declarative",
+  "id": "arcgis.95ed4be66fb8.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Louisiana Election Emergency Operations Map \u2014 SOS Warehouses",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "95ed4be66fb848a49e59c82a327ebd79",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=95ed4be66fb848a49e59c82a327ebd79",
+    "layerName": "SOS Warehouses",
+    "license": "see upstream item/service terms",
+    "modified": 1783615196000,
+    "numViews": 1434,
+    "owner": "ROkwemba",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/qTudxJc3aZ26vKe6/arcgis/rest/services/Louisiana_Election_Emergency_Operations_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/HDRa0B57OVrv2E1q/arcgis/rest/services/Buoys_USACE_IENC/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Buoys__USACE_IENC__1' from 'Buoys USACE IENC'. A buoy, is a floating object moored to the bottom in a particular place, as an aid to navigation or for other specific purposes. (IHO Dictionary, S-32, 5th Edition, 565). A lateral buoy, is used to indicate the port or starboard hand side of the route to be followed. They are generally used for well defined channels and are used in conjunction with",
+  "format": "declarative",
+  "id": "arcgis.2e980c28578c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Buoys USACE IENC \u2014 Buoys USACE IENC 1",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2e980c28578c4001a296148f56b03579",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2e980c28578c4001a296148f56b03579",
+    "layerName": "Buoys__USACE_IENC__1",
+    "license": "see upstream item/service terms",
+    "modified": 1645028164000,
+    "numViews": 1438,
+    "owner": "juanita.pimienta",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/HDRa0B57OVrv2E1q/arcgis/rest/services/Buoys_USACE_IENC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

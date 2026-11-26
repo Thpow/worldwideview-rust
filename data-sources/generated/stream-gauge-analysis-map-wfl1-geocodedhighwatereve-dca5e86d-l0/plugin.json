@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/o8KSxSzYaulbGcFX/arcgis/rest/services/Stream_Gauge_Analysis_Map_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GeocodedHighWaterEve' from 'Stream Gauge Analysis Map_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.dca5e86de5bd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Stream Gauge Analysis Map \u2014 Geocoded High Water Eve",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dca5e86de5bd4523999b81a067b6cc95",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dca5e86de5bd4523999b81a067b6cc95",
+    "layerName": "GeocodedHighWaterEve",
+    "license": "see upstream item/service terms",
+    "modified": 1754666243000,
+    "numViews": 2820,
+    "owner": "lwarthen@frederickcountymd.gov_fcgmd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/o8KSxSzYaulbGcFX/arcgis/rest/services/Stream_Gauge_Analysis_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

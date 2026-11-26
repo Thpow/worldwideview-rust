@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/I9cUOJUZvdGAJncI/arcgis/rest/services/MHEVRAT_2020_v2_WFL1/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bridges DR' from 'MHEVRAT_2020_v2_WFL1'. This map was created on February 27th, 2023. Symbols were updated from \"Equal Interval\" to \"Natural Break\" in specific hazards analysis.",
+  "format": "declarative",
+  "id": "arcgis.d7de0f2e2bf2.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Mhevrat 2020 \u2014 Bridges DR",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d7de0f2e2bf245cba72cac929e047e0a",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d7de0f2e2bf245cba72cac929e047e0a",
+    "layerName": "Bridges DR",
+    "license": "see upstream item/service terms",
+    "modified": 1677533364000,
+    "numViews": 1153,
+    "owner": "zyang398_gtmaps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/I9cUOJUZvdGAJncI/arcgis/rest/services/MHEVRAT_2020_v2_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

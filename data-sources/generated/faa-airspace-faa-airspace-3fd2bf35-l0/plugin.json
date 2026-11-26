@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/qTQ6qYkHpxlu0G82/arcgis/rest/services/FAA_Airspace/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FAA_Airspace' from 'FAA Airspace'. FAA Airspace",
+  "format": "declarative",
+  "id": "arcgis.3fd2bf358726.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "FAA Airspace",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3fd2bf3587264dcdb9a16912c1e0a078",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3fd2bf3587264dcdb9a16912c1e0a078",
+    "layerName": "FAA_Airspace",
+    "license": "see upstream item/service terms",
+    "modified": 1655151346000,
+    "numViews": 1554,
+    "owner": "mbeaver1_UofMD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/qTQ6qYkHpxlu0G82/arcgis/rest/services/FAA_Airspace/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

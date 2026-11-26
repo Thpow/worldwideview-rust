@@ -1,4 +1,4 @@
-# National Risk Index Annualized Frequency Avalanche — County
+# National Risk Index Annualized Frequency Avalanche — County (FEMA National Risk Index)
 
 WorldWideView Rust data-source package for `arcgis.569e9598e778.l0`.
 

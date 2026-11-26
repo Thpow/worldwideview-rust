@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/vQ3OYhyPnynK3Zqb/arcgis/rest/services/Typhoons_and_Affected_by_Province/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Typhoons_and_Affected_by_Province' from 'Typhoons_and_Affected_by_Province'. Feature layer generated from Aggregate Points",
+  "format": "declarative",
+  "id": "arcgis.fe577f020bf6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Typhoons and Affected by Province",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fe577f020bf640968b1a87c91673e25d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fe577f020bf640968b1a87c91673e25d",
+    "layerName": "Typhoons_and_Affected_by_Province",
+    "license": "see upstream item/service terms",
+    "modified": 1588963521000,
+    "numViews": 1201,
+    "owner": "mr1595_georgetownuniv",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/vQ3OYhyPnynK3Zqb/arcgis/rest/services/Typhoons_and_Affected_by_Province/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

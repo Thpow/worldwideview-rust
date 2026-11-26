@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/P946On66WOQ606jN/arcgis/rest/services/USA_Current_Wildfires_YDR/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Current_Incidents' from 'USA Current Wildfires YDR'. September 29, 2026",
+  "format": "declarative",
+  "id": "arcgis.2b03b8f3dfbc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "USA Current Wildfires YDR \u2014 Current Incidents",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2b03b8f3dfbc42d8af0952c9e618edb1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2b03b8f3dfbc42d8af0952c9e618edb1",
+    "layerName": "Current_Incidents",
+    "license": "see upstream item/service terms",
+    "modified": 1790731139000,
+    "numViews": 43,
+    "owner": "ydangerrodriguez@mail.valenciacollege.edu_ValenciaCCET",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/P946On66WOQ606jN/arcgis/rest/services/USA_Current_Wildfires_YDR/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

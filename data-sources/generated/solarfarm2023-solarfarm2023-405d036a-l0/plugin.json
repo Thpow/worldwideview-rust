@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/QKs1u1Zs6RQO4G4r/arcgis/rest/services/SolarFarm2023/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SolarFarm2023' from 'SolarFarm2023'. Solar Farm at Waste Water Treatment Plan",
+  "format": "declarative",
+  "id": "arcgis.405d036a1890.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Solar Farm2023",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "405d036a18904afaa57e782924d59135",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=405d036a18904afaa57e782924d59135",
+    "layerName": "SolarFarm2023",
+    "license": "see upstream item/service terms",
+    "modified": 1676066160000,
+    "numViews": 294,
+    "owner": "keene",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/QKs1u1Zs6RQO4G4r/arcgis/rest/services/SolarFarm2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

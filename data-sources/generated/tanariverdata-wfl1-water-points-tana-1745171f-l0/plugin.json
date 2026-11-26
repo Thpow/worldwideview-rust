@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/NO2mqJqRjvPz7Kqb/arcgis/rest/services/TanaRiverData_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water_Points_Tana' from 'TanaRiverData_WFL1'. TanaRiverData",
+  "format": "declarative",
+  "id": "arcgis.1745171ff9ec.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Tana River Data \u2014 Water Points Tana",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1745171ff9ec496f935a2646b13b6316",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1745171ff9ec496f935a2646b13b6316",
+    "layerName": "Water_Points_Tana",
+    "license": "see upstream item/service terms",
+    "modified": 1765179074000,
+    "numViews": 261,
+    "owner": "josylinemakena_nairobics",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/NO2mqJqRjvPz7Kqb/arcgis/rest/services/TanaRiverData_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

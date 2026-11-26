@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/HrMiNYsSqqPpLTDE/arcgis/rest/services/Pine_masks/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'mask_South_Pine_River' from 'Pine_masks'. This is the map services containing the test masks for the Pine Catchment Walking the Landscape map journal",
+  "format": "declarative",
+  "id": "arcgis.5be532a5e21a.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Pine masks \u2014 mask South Pine River",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5be532a5e21a4e2eade605dfb3a654f3",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5be532a5e21a4e2eade605dfb3a654f3",
+    "layerName": "mask_South_Pine_River",
+    "license": "see upstream item/service terms",
+    "modified": 1485321488000,
+    "numViews": 171,
+    "owner": "wetlands_qgsp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/HrMiNYsSqqPpLTDE/arcgis/rest/services/Pine_masks/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/I7PButicDGlorcJZ/arcgis/rest/services/C15554_Lines/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'C15554_Lines' from 'SOLAR FARM lines'.",
+  "format": "declarative",
+  "id": "arcgis.adff209fee25.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "SOLAR FARM lines \u2014 C15554 Lines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "adff209fee2541768531fc8eaee9624f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=adff209fee2541768531fc8eaee9624f",
+    "layerName": "C15554_Lines",
+    "license": "see upstream item/service terms",
+    "modified": 1737638029000,
+    "numViews": 114,
+    "owner": "hefesanti",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/I7PButicDGlorcJZ/arcgis/rest/services/C15554_Lines/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

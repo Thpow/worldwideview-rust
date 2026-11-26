@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/A7O8YnTNtzRPIn7T/arcgis/rest/services/Airspace_Parcel/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ParcelAirSpace' from 'Airspace Parcels'.",
+  "format": "declarative",
+  "id": "arcgis.ed551f284936.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Airspace Parcels \u2014 Parcel Air Space",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ed551f2849364dd8aa6abd8474b9ac90",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ed551f2849364dd8aa6abd8474b9ac90",
+    "layerName": "ParcelAirSpace",
+    "license": "see upstream item/service terms",
+    "modified": 1643402480000,
+    "numViews": 4030,
+    "owner": "CNWOpenData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/A7O8YnTNtzRPIn7T/arcgis/rest/services/Airspace_Parcel/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

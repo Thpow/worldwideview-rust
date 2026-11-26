@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/YETOfPAWWkaUQlyS/arcgis/rest/services/USMID_Projects_View_2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RHD Point identifiers' from 'USMID Projects_View 2'. USMID Database",
+  "format": "declarative",
+  "id": "arcgis.640d1ca1852e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "USMID Projects View 2 \u2014 RHD Point identifiers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "640d1ca1852e4a49b3aea90e962f537a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=640d1ca1852e4a49b3aea90e962f537a",
+    "layerName": "RHD Point identifiers",
+    "license": "see upstream item/service terms",
+    "modified": 1747730284000,
+    "numViews": 3389,
+    "owner": "GISIsaac",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/YETOfPAWWkaUQlyS/arcgis/rest/services/USMID_Projects_View_2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

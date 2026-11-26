@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/eFOhiQKXfFKaEl5g/arcgis/rest/services/ECCO_RR_Wu/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Polygons' from 'ECCO RR Wu'. Wu et al. - Impacts of High-Frequency Atmospheric Forcing on Southern Ocean Circulation and Antarctic Sea Ice",
+  "format": "declarative",
+  "id": "arcgis.83230913ca80.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "ECCO RR Wu \u2014 Polygons",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "83230913ca8042a59dc55019d492ea54",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=83230913ca8042a59dc55019d492ea54",
+    "layerName": "Polygons",
+    "license": "see upstream item/service terms",
+    "modified": 1609819391000,
+    "numViews": 1955,
+    "owner": "dcaseyonline",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/eFOhiQKXfFKaEl5g/arcgis/rest/services/ECCO_RR_Wu/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

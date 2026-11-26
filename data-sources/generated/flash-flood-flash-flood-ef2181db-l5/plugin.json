@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/7J7WB6yJX0pYke9q/arcgis/rest/services/Flash_Flood/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flash Flood' from 'Flash Flood'. Flash Flood",
+  "format": "declarative",
+  "id": "arcgis.ef2181db138b.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Flash Flood",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ef2181db138b44198a89dc805b3df0cf",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ef2181db138b44198a89dc805b3df0cf",
+    "layerName": "Flash Flood",
+    "license": "see upstream item/service terms",
+    "modified": 1661874375000,
+    "numViews": 834,
+    "owner": "jusman_UNICEF",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/7J7WB6yJX0pYke9q/arcgis/rest/services/Flash_Flood/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/vcKbN1YXJ8PizkLK/arcgis/rest/services/TEK125_Air_Traffic_Clean/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'TEK125_Air Traffic_Clean'.",
+  "format": "declarative",
+  "id": "arcgis.a3e3091fc638.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "TEK125 Air Traffic Clean \u2014 survey",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a3e3091fc6384af5b3eb83377bdd39ec",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a3e3091fc6384af5b3eb83377bdd39ec",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1769714508000,
+    "numViews": 45,
+    "owner": "garethfee_wbt",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/vcKbN1YXJ8PizkLK/arcgis/rest/services/TEK125_Air_Traffic_Clean/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

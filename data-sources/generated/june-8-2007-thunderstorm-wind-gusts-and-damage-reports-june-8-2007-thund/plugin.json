@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/June_8_2007_Thunderstorm_Wind_Gusts_and_Damage_Reports/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'June_8_2007_Thunderstorm_Wind_Gusts_and_Damage_Reports' from 'June 8 2007 Thunderstorm Wind Gusts and Damage Reports'. This layer was created using the archived storm reports taken on June 8, 2007 by staff at NWS Cleveland as severe weather caused widespread wind damage, along with large hail. ",
+  "format": "declarative",
+  "id": "arcgis.a7daecd036f1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "June 8 2007 Thunderstorm Wind Gusts and Damage Reports",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a7daecd036f14053a3eeae2e30167c2b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a7daecd036f14053a3eeae2e30167c2b",
+    "layerName": "June_8_2007_Thunderstorm_Wind_Gusts_and_Damage_Reports",
+    "license": "see upstream item/service terms",
+    "modified": 1651970737000,
+    "numViews": 3130,
+    "owner": "NWS.CLE_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/June_8_2007_Thunderstorm_Wind_Gusts_and_Damage_Reports/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

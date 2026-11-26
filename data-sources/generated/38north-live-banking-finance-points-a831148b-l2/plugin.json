@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/vTTWq5Gz9iTH6xTD/arcgis/rest/services/38North_live/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Banking_Finance_Points' from '38North_live'.",
+  "format": "declarative",
+  "id": "arcgis.a831148b42c1.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "38North live \u2014 Banking Finance Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a831148b42c1493f8e133b3f611e98c1",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a831148b42c1493f8e133b3f611e98c1",
+    "layerName": "Banking_Finance_Points",
+    "license": "see upstream item/service terms",
+    "modified": 1579039453000,
+    "numViews": 3886,
+    "owner": "StimsonCenter",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/vTTWq5Gz9iTH6xTD/arcgis/rest/services/38North_live/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

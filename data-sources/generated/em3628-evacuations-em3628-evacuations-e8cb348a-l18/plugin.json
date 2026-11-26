@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/yuDfGMaoVTcDkkTj/arcgis/rest/services/EM3628_Evacuations/FeatureServer/18/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EM3628_Evacuations' from 'EM3628_Evacuations'. This layer consists of locations under evacuation orders for EM-3628-NM. This dataset is based off current operational needs and dynamics and is therefore subject to change.",
+  "format": "declarative",
+  "id": "arcgis.e8cb348a038d.l18",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "EM3628 Evacuations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e8cb348a038d413f925d2d2621696ac7",
+    "arcgisLayerId": 18,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e8cb348a038d413f925d2d2621696ac7",
+    "layerName": "EM3628_Evacuations",
+    "license": "see upstream item/service terms",
+    "modified": 1772816357000,
+    "numViews": 407,
+    "owner": "admin_nmdhsem",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/yuDfGMaoVTcDkkTj/arcgis/rest/services/EM3628_Evacuations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

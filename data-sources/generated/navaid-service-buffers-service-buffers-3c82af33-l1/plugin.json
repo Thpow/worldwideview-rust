@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/qWbGMYB49y8mLbRt/arcgis/rest/services/NAVAID_Service_Buffers_(Public_View)/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Service Buffers' from 'NAVAID Service Buffers'. Polygon layer of navigational aid (NAVAID) service buffers covering Minnesota including VHF Omnidirectional Range (VOR), Distance Measuring Equipment (DME), Tactical Air Navigation System (TACAN), and VORTAC",
+  "format": "declarative",
+  "id": "arcgis.3c82af332604.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Navaid Service Buffers",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3c82af3326044021b05ada3d0c2b35bd",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3c82af3326044021b05ada3d0c2b35bd",
+    "layerName": "Service Buffers",
+    "license": "see upstream item/service terms",
+    "modified": 1699639502000,
+    "numViews": 1669,
+    "owner": "damir.hrnjez_mndot",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/qWbGMYB49y8mLbRt/arcgis/rest/services/NAVAID_Service_Buffers_(Public_View)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

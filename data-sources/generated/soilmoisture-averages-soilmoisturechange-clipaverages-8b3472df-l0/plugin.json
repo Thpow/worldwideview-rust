@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/hLJbHVT9ZrDIzK0I/arcgis/rest/services/SoilMoisture_Averages/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SoilMoistureChange_ClipAverages' from 'SoilMoisture_Averages'. Soil Moisture Change. NCEP Reanalysis data provided by the NOAA/OAR/ESRL PSD, Boulder, Colorado, USA, from their website at http://www.esrl.noaa.gov/psd. ",
+  "format": "declarative",
+  "id": "arcgis.8b3472dfb07e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Soil Moisture Averages \u2014 Soil Moisture Change Clip Averages",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8b3472dfb07e425a870b0a70c51b1a84",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8b3472dfb07e425a870b0a70c51b1a84",
+    "layerName": "SoilMoistureChange_ClipAverages",
+    "license": "see upstream item/service terms",
+    "modified": 1391138582000,
+    "numViews": 1216,
+    "owner": "lbennett_analysis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/hLJbHVT9ZrDIzK0I/arcgis/rest/services/SoilMoisture_Averages/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/YtZWu5KOqhjPL08H/arcgis/rest/services/Infrastructure_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GP and health centres' from 'Infrastructure_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.a4382db7484c.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Infrastructure \u2014 GP and health centres",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a4382db7484c49edb86075bcc36d3977",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a4382db7484c49edb86075bcc36d3977",
+    "layerName": "GP and health centres",
+    "license": "see upstream item/service terms",
+    "modified": 1791466935000,
+    "numViews": 991,
+    "owner": "Sonia.Gallaher@bedford.gov.uk_bedford_borough",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/YtZWu5KOqhjPL08H/arcgis/rest/services/Infrastructure_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

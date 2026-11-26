@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/tnPmSZbB6GEKJjh8/arcgis/rest/services/MSF_Elasmobranch_ICES_Regions/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'elasmobranchICESv2' from 'MSF_Elasmobranch_ICES_Regions'. International Council Exploration of the Sea (ICES) Statistical Sub Rectangle units reporting elasmobranchs caught by anglers and charter boat skippers and tagged on behalf of Inland Fisheries Ireland (formerly Irish Fisheries Trust and the Central Fisheries Board), grouped by decade.",
+  "format": "declarative",
+  "id": "arcgis.1d6c2e19337c.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "MSF Elasmobranch ICES Regions \u2014 elasmobranch ICE Sv2",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1d6c2e19337c40dfa45e7ecb88ed359c",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1d6c2e19337c40dfa45e7ecb88ed359c",
+    "layerName": "elasmobranchICESv2",
+    "license": "see upstream item/service terms",
+    "modified": 1706693659000,
+    "numViews": 3105,
+    "owner": "InlandFisheriesIreland",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/tnPmSZbB6GEKJjh8/arcgis/rest/services/MSF_Elasmobranch_ICES_Regions/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

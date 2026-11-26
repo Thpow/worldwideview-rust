@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/xsiPoFK0f7RrxF0D/arcgis/rest/services/LAFD_Events_2023_(EOC)/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Event Polygon' from '2025 January Wildfires Burn Scar Perimeters'. LAFD Major Events for 2023 (EOC) - Shared with LA EOC group",
+  "format": "declarative",
+  "id": "arcgis.e6f055b2b1f0.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "2025 January Wildfires Burn Scar Perimeters \u2014 Event Polygon",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e6f055b2b1f041c6855e4fe93f30de68",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e6f055b2b1f041c6855e4fe93f30de68",
+    "layerName": "Event Polygon",
+    "license": "see upstream item/service terms",
+    "modified": 1742934895000,
+    "numViews": 196,
+    "owner": "christopher.espino_laemd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/xsiPoFK0f7RrxF0D/arcgis/rest/services/LAFD_Events_2023_(EOC)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

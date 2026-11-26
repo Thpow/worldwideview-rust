@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/qznFlX1g8SfaPebZ/arcgis/rest/services/Conejos_County_Stream_Gauges_DWR/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Stream Gauges' from 'Conejos County Stream Gauges (CO DWR)'. River gauges and reservoir storage in Conejos County from Colorado Division of Water Resources telemetry. Click a gauge for the live hydrograph.",
+  "format": "declarative",
+  "id": "arcgis.dd482cacdafd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Conejos County Stream Gauges (CO DWR) \u2014 Stream Gauges",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dd482cacdafd4c9c975a7c0e5e754789",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dd482cacdafd4c9c975a7c0e5e754789",
+    "layerName": "Stream Gauges",
+    "license": "see upstream item/service terms",
+    "modified": 1793574875000,
+    "numViews": 175,
+    "owner": "luge2242Costilla",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/qznFlX1g8SfaPebZ/arcgis/rest/services/Conejos_County_Stream_Gauges_DWR/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

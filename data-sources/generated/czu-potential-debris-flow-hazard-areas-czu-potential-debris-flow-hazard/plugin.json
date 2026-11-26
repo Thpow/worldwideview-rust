@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/CZU_Potential_Debris_Flow_Hazard_Areas/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CZU Potential Debris Flow Hazard Areas' from 'CZU Potential Debris Flow Hazard Areas'. The debris flow polygons show areas within and downslope of the CZU Lightning Complex Fire Burn Area where habitable structures may be impacted in the event of a debris flow. This map is not intended to be fully comprehensive or conclusive, but rather to serve as a tool to assist the Santa Cruz County Offices of Emergency Management, County Sheriff",
+  "format": "declarative",
+  "id": "arcgis.1e68c57f2175.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "CZU Potential Debris Flow Hazard Areas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1e68c57f21754cacb7f84f45e2fc35e0",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1e68c57f21754cacb7f84f45e2fc35e0",
+    "layerName": "CZU Potential Debris Flow Hazard Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1649436097000,
+    "numViews": 3155,
+    "owner": "SantaCruzCountyGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/CZU_Potential_Debris_Flow_Hazard_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

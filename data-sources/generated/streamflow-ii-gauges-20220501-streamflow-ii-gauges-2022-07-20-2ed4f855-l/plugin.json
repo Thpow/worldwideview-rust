@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/7DRakJXKPEhwv0fM/arcgis/rest/services/Streamflow_II_Gauges_20220215/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Streamflow II Gauges (2022-07-20)' from 'Streamflow II Gauges 20220501'. Requested, Approved, Scheduled and Installed RQ30 radar stream gauges for TxDOT 0-7095 Streamflow Measurement II Project",
+  "format": "declarative",
+  "id": "arcgis.2ed4f855df2d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Streamflow II Gauges 20220501 \u2014 Streamflow II Gauges (2022-07-20)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2ed4f855df2d4326bcdbc068f5656f8c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2ed4f855df2d4326bcdbc068f5656f8c",
+    "layerName": "Streamflow II Gauges (2022-07-20)",
+    "license": "see upstream item/service terms",
+    "modified": 1658338803000,
+    "numViews": 2104,
+    "owner": "dkarctur",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/7DRakJXKPEhwv0fM/arcgis/rest/services/Streamflow_II_Gauges_20220215/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

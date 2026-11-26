@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/OoHBsnqevYljcMGr/arcgis/rest/services/Riverside_fire915_PFB/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Riverside_fire915_PFB' from 'Riverside_fire915_PFB'. Feature layer generated from Find Existing Locations",
+  "format": "declarative",
+  "id": "arcgis.d437021a0d90.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Riverside fire915 PFB",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d437021a0d90450baf5b8e079e8e9324",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d437021a0d90450baf5b8e079e8e9324",
+    "layerName": "Riverside_fire915_PFB",
+    "license": "see upstream item/service terms",
+    "modified": 1600185105000,
+    "numViews": 42,
+    "owner": "blackbpf_JMU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/OoHBsnqevYljcMGr/arcgis/rest/services/Riverside_fire915_PFB/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

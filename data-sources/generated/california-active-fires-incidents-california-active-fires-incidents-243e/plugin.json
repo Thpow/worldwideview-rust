@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/0MSEUqKaxRlEPj5g/arcgis/rest/services/California_Active_Fires_Incidents/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'California_Active_Fires_Incidents' from 'California_Active_Fires_Incidents'. This web layer contains data retrieved from \"USA Current Wildfires\" by Esri, and shows YTD wildfires in the State of California.",
+  "format": "declarative",
+  "id": "arcgis.243eb85b8309.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "California Active Fires Incidents",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "243eb85b83094c2a99f0681eb38d88fc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=243eb85b83094c2a99f0681eb38d88fc",
+    "layerName": "California_Active_Fires_Incidents",
+    "license": "see upstream item/service terms",
+    "modified": 1682634450000,
+    "numViews": 58,
+    "owner": "mlaskin1_GISandData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/0MSEUqKaxRlEPj5g/arcgis/rest/services/California_Active_Fires_Incidents/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

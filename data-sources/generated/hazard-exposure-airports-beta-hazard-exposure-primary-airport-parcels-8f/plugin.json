@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Hazard_Exposure_Primary_Airport_Parcels/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BETA - Hazard Exposure: Primary Airport Parcels' from 'Hazard Exposure: Airports'. BETA - Hazard Exposure: Primary Airport Parcels provides a nationally consistent overview of transportation infrastructure and assets with geographic exposure to natural hazards based on historic occurrence and modeled likelihood. This geospatial dataset enables decision-makers and practitioners to prioritize critical infrastructure like airports, ",
+  "format": "declarative",
+  "id": "arcgis.8fe9596549b3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Hazard Exposure \u2014 Primary Airport Parcels",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8fe9596549b348ca8653cacce1692f12",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8fe9596549b348ca8653cacce1692f12",
+    "layerName": "BETA - Hazard Exposure: Primary Airport Parcels",
+    "license": "see upstream item/service terms",
+    "modified": 1764880161000,
+    "numViews": 849,
+    "owner": "ThriveRegionalPartnership",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Hazard_Exposure_Primary_Airport_Parcels/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

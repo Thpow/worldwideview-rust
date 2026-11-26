@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/27cTpg5KhGu0zyjv/arcgis/rest/services/SDSFIE_Carlyle_Lake_QA/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Structure, Point (Admin Building)' from 'SDSFIE Carlyle Lake QA'. Proof of Concept for Carlyle Lake GIS Data and SDSFIE 4.02",
+  "format": "declarative",
+  "id": "arcgis.bcb20623cefd.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Sdsfie Carlyle Lake QA \u2014 Structure, Point (Admin Building)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bcb20623cefd4232a954febee0f97392",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bcb20623cefd4232a954febee0f97392",
+    "layerName": "Structure, Point (Admin Building)",
+    "license": "see upstream item/service terms",
+    "modified": 1612991696000,
+    "numViews": 1788,
+    "owner": "USACE_MVS_HRM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/27cTpg5KhGu0zyjv/arcgis/rest/services/SDSFIE_Carlyle_Lake_QA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/OO2s4OoyCZkYJ6oE/arcgis/rest/services/ukr_admin_boundaries_gdb/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ukr_admincapitals' from 'ukr_admin_boundaries_gdb'. Ukraine administrative level 0-4 boundaries (COD-AB) dataset version 05. This dataset is structured into 4 levels: - Admin 1: 27 Oblast (Region) - Admin 2: 139 Raion (District) - Admin 3: 1769 Hromada (Community) - Admin 4: 29706 Settlement, partial coverage Note: This dataset is structured into 4 levels: - Admin 1: 27 oblast (region) with three ex",
+  "format": "declarative",
+  "id": "arcgis.5644e292998d.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "ukr admin boundaries \u2014 ukr admincapitals",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5644e292998d4c6d944c15c68a2e8da8",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5644e292998d4c6d944c15c68a2e8da8",
+    "layerName": "ukr_admincapitals",
+    "license": "see upstream item/service terms",
+    "modified": 1775344575000,
+    "numViews": 3086,
+    "owner": "fa25_qk2036",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/OO2s4OoyCZkYJ6oE/arcgis/rest/services/ukr_admin_boundaries_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Sf0q24s0oDKgX14j/arcgis/rest/services/survey123_802c86b2914e4e588cdf4551fc85babc_fieldworker/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'Severe weather reporting_fieldworker'.",
+  "format": "declarative",
+  "id": "arcgis.34dc60128033.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Severe weather reporting fieldworker \u2014 survey",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "34dc60128033480cb06d55f7bcf35c4a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=34dc60128033480cb06d55f7bcf35c4a",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1661854651000,
+    "numViews": 1090,
+    "owner": "T_Fedo_DEC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Sf0q24s0oDKgX14j/arcgis/rest/services/survey123_802c86b2914e4e588cdf4551fc85babc_fieldworker/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

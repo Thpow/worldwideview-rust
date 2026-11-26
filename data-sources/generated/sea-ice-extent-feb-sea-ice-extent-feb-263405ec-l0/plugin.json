@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/L2WXFx9ePOpz5meU/arcgis/rest/services/sea_ice_extent_feb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'sea_ice_extent_feb' from 'sea ice extent feb'.",
+  "format": "declarative",
+  "id": "arcgis.263405ecf3a3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "sea ice extent feb",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "263405ecf3a34a899161a010e24bf72b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=263405ecf3a34a899161a010e24bf72b",
+    "layerName": "sea_ice_extent_feb",
+    "license": "see upstream item/service terms",
+    "modified": 1763749092000,
+    "numViews": 42,
+    "owner": "acdimatte@coastal.edu_CCUSC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/L2WXFx9ePOpz5meU/arcgis/rest/services/sea_ice_extent_feb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

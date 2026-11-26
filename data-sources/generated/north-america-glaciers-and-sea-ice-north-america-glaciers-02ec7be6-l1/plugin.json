@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/oF9CDB4lUYF7Um9q/arcgis/rest/services/North_American_Glaciers_and_Sea_Ice/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'North America Glaciers' from 'North America Glaciers and Sea Ice'. This North American Environmental Atlas base layer, published in 2011 by the Commission for Environmental Cooperation (CEC), shows areas of permanent ice found on the North American landmass, including Greenland, areas of land found within glaciers, as well as the approximate extent of marine areas in the Arctic covered by permanent polar ice.",
+  "format": "declarative",
+  "id": "arcgis.02ec7be64b51.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "North America Glaciers and Sea Ice \u2014 North America Glaciers",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "02ec7be64b514609bf8739728542fd6f",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=02ec7be64b514609bf8739728542fd6f",
+    "layerName": "North America Glaciers",
+    "license": "see upstream item/service terms",
+    "modified": 1794531546000,
+    "numViews": 2819,
+    "owner": "CECAtlas",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/oF9CDB4lUYF7Um9q/arcgis/rest/services/North_American_Glaciers_and_Sea_Ice/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

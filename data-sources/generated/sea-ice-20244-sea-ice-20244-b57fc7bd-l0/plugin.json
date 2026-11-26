@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/b3fMqPOmotX6SV4k/arcgis/rest/services/Sea_ice_20244/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sea_ice_20244' from 'Sea ice 20244'.",
+  "format": "declarative",
+  "id": "arcgis.b57fc7bd5902.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Sea ice 20244",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b57fc7bd5902457a87f7dc51fc207570",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b57fc7bd5902457a87f7dc51fc207570",
+    "layerName": "Sea_ice_20244",
+    "license": "see upstream item/service terms",
+    "modified": 1741725581000,
+    "numViews": 34,
+    "owner": "caeb4662_ucboulder",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/b3fMqPOmotX6SV4k/arcgis/rest/services/Sea_ice_20244/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

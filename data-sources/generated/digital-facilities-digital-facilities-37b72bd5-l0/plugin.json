@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/0LnAIsNYkCXAldrX/arcgis/rest/services/Digital_Facilities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Digital Facilities' from 'Digital Facilities'. This data shows existing and proposed digital facilities (data centres and internet exchanges) in WestYorkshire.",
+  "format": "declarative",
+  "id": "arcgis.37b72bd5bccb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-multipoint"
+  ],
+  "name": "Digital Facilities",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "37b72bd5bccb40c5b0d4a3be04074f6d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=37b72bd5bccb40c5b0d4a3be04074f6d",
+    "layerName": "Digital Facilities",
+    "license": "see upstream item/service terms",
+    "modified": 1792498849000,
+    "numViews": 27,
+    "owner": "wycamattwhittle",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/0LnAIsNYkCXAldrX/arcgis/rest/services/Digital_Facilities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/62o2qANhRqripAuB/arcgis/rest/services/survey123_8d9e7cfb74cd4aa58fdf5296efb3efd1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'Airspace_NOTAMs'.",
+  "format": "declarative",
+  "id": "arcgis.bec04a6491a7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Airspace NOTAMs \u2014 survey",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bec04a6491a7448ebadfe51e6ff16e07",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bec04a6491a7448ebadfe51e6ff16e07",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1626300071000,
+    "numViews": 3333,
+    "owner": "jweaver_AviationCharting",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/62o2qANhRqripAuB/arcgis/rest/services/survey123_8d9e7cfb74cd4aa58fdf5296efb3efd1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

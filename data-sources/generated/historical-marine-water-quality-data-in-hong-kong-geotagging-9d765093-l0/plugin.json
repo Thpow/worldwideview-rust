@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/6j1KwZfY2fZrfNMR/arcgis/rest/services/Historical_Marine_Water_Quality_Data_in_Hong_Kong/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'geotagging' from 'Historical Marine Water Quality Data in Hong Kong'. This layer shows the historical marine water quality data recorded in 94 water sampling stations in the open sea, semi-enclosed bays and typhoon shelters in Hong Kong. ",
+  "format": "declarative",
+  "id": "arcgis.9d7650935a98.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Historical Marine Water Quality Data in Hong Kong \u2014 geotagging",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9d7650935a98487b8b8662b69f80db9b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9d7650935a98487b8b8662b69f80db9b",
+    "layerName": "geotagging",
+    "license": "see upstream item/service terms",
+    "modified": 1730714093000,
+    "numViews": 3634,
+    "owner": "esrichinahk",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/6j1KwZfY2fZrfNMR/arcgis/rest/services/Historical_Marine_Water_Quality_Data_in_Hong_Kong/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/Qptn479QktK11k72/arcgis/rest/services/Energy_Developments/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EnergyDevelopments_Export' from 'Energy_Developments'. A layer showing energy and energy-related developments and proposals in the East Riding of Yorkshire",
+  "format": "declarative",
+  "id": "arcgis.921d13efb63f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Energy Developments \u2014 Energy Developments Export",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "921d13efb63f4689877e113a90c64d06",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=921d13efb63f4689877e113a90c64d06",
+    "layerName": "EnergyDevelopments_Export",
+    "license": "see upstream item/service terms",
+    "modified": 1795088000000,
+    "numViews": 4050,
+    "owner": "owen.robinson_eastriding",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/Qptn479QktK11k72/arcgis/rest/services/Energy_Developments/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

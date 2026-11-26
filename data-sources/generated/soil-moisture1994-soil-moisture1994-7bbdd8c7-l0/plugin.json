@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/SyUSN23vOoYdfLC8/arcgis/rest/services/soil_moisture1994/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'soil_moisture1994' from 'soil_moisture1994'. Prepared by S. W. Waltman July 13, 2004 sharon.waltman@usda.gov",
+  "format": "declarative",
+  "id": "arcgis.7bbdd8c778f2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "soil moisture1994",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7bbdd8c778f24504b83ebb7c9312020f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7bbdd8c778f24504b83ebb7c9312020f",
+    "layerName": "soil_moisture1994",
+    "license": "see upstream item/service terms",
+    "modified": 1509055675000,
+    "numViews": 751,
+    "owner": "gerardo.armendariz_USDAARS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/SyUSN23vOoYdfLC8/arcgis/rest/services/soil_moisture1994/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

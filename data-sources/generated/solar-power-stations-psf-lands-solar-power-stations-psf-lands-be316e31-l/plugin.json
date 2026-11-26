@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/Solar_Power_Stations__PSF_Lands_/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Solar Power Stations (PSF Lands)' from 'Solar Power Stations _PSF Lands_'. 1ST SOLAR FARM ON PSF LANDS",
+  "format": "declarative",
+  "id": "arcgis.be316e3120e7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Solar Power Stations (PSF Lands)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "be316e3120e74facac53aa4121b02ca7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=be316e3120e74facac53aa4121b02ca7",
+    "layerName": "Solar Power Stations (PSF Lands)",
+    "license": "see upstream item/service terms",
+    "modified": 1582915994000,
+    "numViews": 2419,
+    "owner": "mconway",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/Solar_Power_Stations__PSF_Lands_/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

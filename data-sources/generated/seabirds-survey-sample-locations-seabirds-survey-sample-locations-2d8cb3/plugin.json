@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/okXm0pb6aWH6XOGI/arcgis/rest/services/Seabrd_SampleLocations_MBO/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Seabirds - Survey Sample Locations' from 'Seabirds - Survey Sample Locations'. Seabird sightings data extracted by NOAA NCCOS from the Manomet Bird Observatory\u2019s (MBO, now the Manomet Center for Conservation Sciences, or MCCS) Cetacean and Seabird Assessment Program.",
+  "format": "declarative",
+  "id": "arcgis.2d8cb3f7564b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Seabirds - Survey Sample Locations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2d8cb3f7564b435faafd2ee978eb4e90",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2d8cb3f7564b435faafd2ee978eb4e90",
+    "layerName": "Seabirds - Survey Sample Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1728330221000,
+    "numViews": 2070,
+    "owner": "NYSDOS_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/okXm0pb6aWH6XOGI/arcgis/rest/services/Seabrd_SampleLocations_MBO/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

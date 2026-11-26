@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/2exN3kG1f2h7coIQ/arcgis/rest/services/Flash_Flood_-_Stream_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Streams' from 'Flash Flood - Stream Data'. This dataset contains stream flowlines for the AOI. Flowlines were originally obtained from the USGS NHDPlusHR datasets. Additional variables were added to the original dataset to quantify flash flood risk on the Colorado Plateau.",
+  "format": "declarative",
+  "id": "arcgis.2ff34a82de78.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Flash Flood - Stream Data \u2014 Streams",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2ff34a82de78451ab5e434c233fe308b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2ff34a82de78451ab5e434c233fe308b",
+    "layerName": "Streams",
+    "license": "see upstream item/service terms",
+    "modified": 1786393169000,
+    "numViews": 338,
+    "owner": "u1427237@utah.edu_UofU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/2exN3kG1f2h7coIQ/arcgis/rest/services/Flash_Flood_-_Stream_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

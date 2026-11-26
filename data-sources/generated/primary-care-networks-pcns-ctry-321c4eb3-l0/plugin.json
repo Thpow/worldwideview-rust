@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/HumUw0sDQHwJuboT/arcgis/rest/services/Leeds_BaseMaps/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ctry' from 'Primary Care Networks (PCNs)'. PCNs as on Leeds Observatory Feb 2022",
+  "format": "declarative",
+  "id": "arcgis.321c4eb31212.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "Primary Care Networks (PCNs) \u2014 Ctry",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "321c4eb31212453a85c1a5204458da39",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=321c4eb31212453a85c1a5204458da39",
+    "layerName": "Ctry",
+    "license": "see upstream item/service terms",
+    "modified": 1677155058000,
+    "numViews": 1925,
+    "owner": "RuthMeanwoodVP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/HumUw0sDQHwJuboT/arcgis/rest/services/Leeds_BaseMaps/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

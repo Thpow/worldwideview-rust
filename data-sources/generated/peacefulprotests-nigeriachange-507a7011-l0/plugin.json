@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/asooFgbHUBB8r9Qi/arcgis/rest/services/PeacefulProtests/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'nigeriachange' from 'PeacefulProtests'. Percentage of ACLED events that were peaceful protests per state from 2017 - 2021, along with an additional map of the % change between 2017 and 2021.",
+  "format": "declarative",
+  "id": "arcgis.507a70114449.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Peaceful Protests \u2014 nigeriachange",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "507a701144494898833e878585b00253",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=507a701144494898833e878585b00253",
+    "layerName": "nigeriachange",
+    "license": "see upstream item/service terms",
+    "modified": 1753153589000,
+    "numViews": 3163,
+    "owner": "R1066617@nzdf.mil.nz_nzdf",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/asooFgbHUBB8r9Qi/arcgis/rest/services/PeacefulProtests/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

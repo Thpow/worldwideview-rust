@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/TfWEJqWVMfgVXruO/arcgis/rest/services/Boundaries/FeatureServer/9/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'All Boundaries' from 'Theme Parks_Disney'. Boundaries of Walt Disney World Resort Properties in Orlando Florida. ",
+  "format": "declarative",
+  "id": "arcgis.b1f83c4b93b3.l9",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Theme Parks Disney \u2014 All Boundaries",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b1f83c4b93b34ddeb3150397ecf6cec7",
+    "arcgisLayerId": 9,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b1f83c4b93b34ddeb3150397ecf6cec7",
+    "layerName": "All Boundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1673900574000,
+    "numViews": 934,
+    "owner": "oliver_russell_sdg14",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/TfWEJqWVMfgVXruO/arcgis/rest/services/Boundaries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

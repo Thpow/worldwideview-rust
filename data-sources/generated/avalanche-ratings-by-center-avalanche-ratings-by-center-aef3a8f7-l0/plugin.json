@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/KaHXE9OkiB9e63uE/arcgis/rest/services/AvalancheRating/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Avalanche Ratings by Center' from 'Avalanche Ratings by Center'. Polygon features showing avalanche rating areas, danger levels, and seasonal travel guidance for centers across the United States. Current primary use case is the Natural Hazard Inventory Web Map.",
+  "format": "declarative",
+  "id": "arcgis.aef3a8f7918c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Avalanche Ratings by Center",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aef3a8f7918c4043a0640fc657b5e6cd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aef3a8f7918c4043a0640fc657b5e6cd",
+    "layerName": "Avalanche Ratings by Center",
+    "license": "see upstream item/service terms",
+    "modified": 1786645294000,
+    "numViews": 666,
+    "owner": "austin.beck_utah_em",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/KaHXE9OkiB9e63uE/arcgis/rest/services/AvalancheRating/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

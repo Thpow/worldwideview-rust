@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/gT9GXnmrvUfNznLs/arcgis/rest/services/Islandmore_Data_Website/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Islandmore_ProposedTurbines' from 'Islandmore Indicative Project Data'. Islandmore Wind Farm Data used to create an web map",
+  "format": "declarative",
+  "id": "arcgis.36a173e6de65.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Islandmore Indicative Project Data \u2014 Islandmore Proposed Turbines",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "36a173e6de654bfdacec4bc07628fb16",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=36a173e6de654bfdacec4bc07628fb16",
+    "layerName": "Islandmore_ProposedTurbines",
+    "license": "see upstream item/service terms",
+    "modified": 1774018063000,
+    "numViews": 3992,
+    "owner": "suzanne.duffy@statkraft.com_StatkraftEU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/gT9GXnmrvUfNznLs/arcgis/rest/services/Islandmore_Data_Website/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/xHPt2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Accidents/Number Killed' from 'Accidents/Number Killed'. Map of Avalanche Fatalities by State/Year/Activity/# Killed",
+  "format": "declarative",
+  "id": "arcgis.72ba29842c88.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Accidents/Number Killed",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "72ba29842c88450eba1b08a8010bf069",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=72ba29842c88450eba1b08a8010bf069",
+    "layerName": "Accidents/Number Killed",
+    "license": "see upstream item/service terms",
+    "modified": 1733801973000,
+    "numViews": 842,
+    "owner": "robert.bessey",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/0IbpLwS460cn4psv/arcgis/rest/services/xHPt2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

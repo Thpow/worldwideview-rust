@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/t6lYS2Pmd8iVx1fy/arcgis/rest/services/D_afg_ff_exposed_facilities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'D_afg_ff_exposed_facilities' from 'D_afg_ff_exposed_facilities'. Afghanistan flash floods exposed facilities",
+  "format": "declarative",
+  "id": "arcgis.543b5c51e72f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "D afg ff exposed facilities",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "543b5c51e72f4f7bac48fe8359d40f08",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=543b5c51e72f4f7bac48fe8359d40f08",
+    "layerName": "D_afg_ff_exposed_facilities",
+    "license": "see upstream item/service terms",
+    "modified": 1782114724000,
+    "numViews": 183,
+    "owner": "moataz.elmasry_UNWFP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/t6lYS2Pmd8iVx1fy/arcgis/rest/services/D_afg_ff_exposed_facilities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

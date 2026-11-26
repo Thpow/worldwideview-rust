@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/90qL0IiUIFEl1tzA/arcgis/rest/services/ElectricGrid/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Addresses' from 'ElectricGrid'. Tx Electric Grid",
+  "format": "declarative",
+  "id": "arcgis.9e935e670130.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Electric Grid \u2014 Addresses",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9e935e6701304f2eb9f1ce3eb81454b9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9e935e6701304f2eb9f1ce3eb81454b9",
+    "layerName": "Addresses",
+    "license": "see upstream item/service terms",
+    "modified": 1642002592000,
+    "numViews": 2234,
+    "owner": "gisorca",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/90qL0IiUIFEl1tzA/arcgis/rest/services/ElectricGrid/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

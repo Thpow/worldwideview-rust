@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/trHxDV6stlqDdGWV/arcgis/rest/services/elev_777_0/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'elev_777_0' from 'elev_777_0'. USGS river gauge and inundation maps - Elevation reaching 777",
+  "format": "declarative",
+  "id": "arcgis.63d4f72a31b0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "elev 777 0",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "63d4f72a31b04b3e88bd627257abae3d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=63d4f72a31b04b3e88bd627257abae3d",
+    "layerName": "elev_777_0",
+    "license": "see upstream item/service terms",
+    "modified": 1623778291000,
+    "numViews": 1149,
+    "owner": "mattielehman",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/trHxDV6stlqDdGWV/arcgis/rest/services/elev_777_0/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

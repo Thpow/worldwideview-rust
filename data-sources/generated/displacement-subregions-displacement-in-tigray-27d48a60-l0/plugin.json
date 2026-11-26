@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/eGSDp8lpKe5izqVc/arcgis/rest/services/Displacement_Subregions/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Displacement in Tigray' from 'Displacement Subregions'. IDP levels in Tigray's subregions",
+  "format": "declarative",
+  "id": "arcgis.27d48a60bc5d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Displacement Subregions \u2014 Displacement in Tigray",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "27d48a60bc5d4a65903ca082aa62da48",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=27d48a60bc5d4a65903ca082aa62da48",
+    "layerName": "Displacement in Tigray",
+    "license": "see upstream item/service terms",
+    "modified": 1636462096000,
+    "numViews": 848,
+    "owner": "greimer_UCSDOnline",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/eGSDp8lpKe5izqVc/arcgis/rest/services/Displacement_Subregions/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

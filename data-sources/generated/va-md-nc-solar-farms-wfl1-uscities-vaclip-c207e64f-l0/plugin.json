@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ak2bo87wLfUpMrt1/arcgis/rest/services/VA_MD_NC_Solar_Farms_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USCities_VAClip' from 'VA MD NC Solar Farms_WFL1'. Solar farm distribution of VA, MD, NC",
+  "format": "declarative",
+  "id": "arcgis.c207e64f94ba.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "VA MD NC Solar Farms \u2014 USCities VAClip",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c207e64f94ba4c7a98d2d2626b1f32ef",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c207e64f94ba4c7a98d2d2626b1f32ef",
+    "layerName": "USCities_VAClip",
+    "license": "see upstream item/service terms",
+    "modified": 1602513943000,
+    "numViews": 1262,
+    "owner": "SAL.Archives_urichmond",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ak2bo87wLfUpMrt1/arcgis/rest/services/VA_MD_NC_Solar_Farms_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

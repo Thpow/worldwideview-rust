@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/DzkBIV3ztulDZBgc/arcgis/rest/services/AGOL_MAES_EstHeadpondRecvSites2016April27/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Estimated Headpond Receiver Sites 2016' from 'MAES - Estimated positions for Receiver Site Buoys in the Mactaquac Headpond Summer 2016'. MAES - Estimated positions for Receiver Site Buoys in the Mactaquac Headpond Summer 2016. Real locations are subject to change and may vary depending on location and or environmental factors.",
+  "format": "declarative",
+  "id": "arcgis.88665d7f0525.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "MAES - Estimated positions for Receiver Site Buoys in the Mactaquac Headpond Summer 2016",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "88665d7f05254af2910a5b87a6e94fda",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=88665d7f05254af2910a5b87a6e94fda",
+    "layerName": "Estimated Headpond Receiver Sites 2016",
+    "license": "see upstream item/service terms",
+    "modified": 1606158879560,
+    "numViews": 4177,
+    "owner": "leighm_maesCRI",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/DzkBIV3ztulDZBgc/arcgis/rest/services/AGOL_MAES_EstHeadpondRecvSites2016April27/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

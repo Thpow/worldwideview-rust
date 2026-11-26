@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/HDRa0B57OVrv2E1q/arcgis/rest/services/48_Hour_River_Gauges_Forecast_23AUG21/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Points' from '48 Hour River Gauges Forecast 23AUG21'. 48 Hour River Gauges Forecast 23AUG21 (Training)",
+  "format": "declarative",
+  "id": "arcgis.ee1dc0566e95.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "48 Hour River Gauges Forecast 23AUG21 \u2014 Points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ee1dc0566e95474c92108245ba50529e",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ee1dc0566e95474c92108245ba50529e",
+    "layerName": "Points",
+    "license": "see upstream item/service terms",
+    "modified": 1728087451000,
+    "numViews": 65,
+    "owner": "clibby007",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/HDRa0B57OVrv2E1q/arcgis/rest/services/48_Hour_River_Gauges_Forecast_23AUG21/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

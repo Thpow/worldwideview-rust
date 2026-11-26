@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/xH8UmTNerx1qYfXM/arcgis/rest/services/ZONE_nonSea_planAttr_MASTER_30DEC2020/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ZONE_nonSea_planAttr_MASTER_30DEC2020' from 'ZONE_nonSea_planAttr_MASTER_30DEC2020'. OZP zones of whole Hong Kong as of 30 December 2020. Sea zonings (e.g. typhoon shelter) are removed. Plan gazette date features added.",
+  "format": "declarative",
+  "id": "arcgis.17fd5a77918c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "ZONE nonSea planAttr Master 30DEC2020",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "17fd5a77918c401ba29b409ae538c8d1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=17fd5a77918c401ba29b409ae538c8d1",
+    "layerName": "ZONE_nonSea_planAttr_MASTER_30DEC2020",
+    "license": "see upstream item/service terms",
+    "modified": 1609409488000,
+    "numViews": 1697,
+    "owner": "khwong12_FoA_HKU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/xH8UmTNerx1qYfXM/arcgis/rest/services/ZONE_nonSea_planAttr_MASTER_30DEC2020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

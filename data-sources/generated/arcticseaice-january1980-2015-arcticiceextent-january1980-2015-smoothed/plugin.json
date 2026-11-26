@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/lG1N168rz0la3DMx/arcgis/rest/services/ArcticSeaIce_January1980_2015/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ArcticIceExtent_January1980_2015_Smoothed' from 'ArcticSeaIce_January1980_2015'. Arctic sea ice extent in five-year intervals from January 1980 through January 2015",
+  "format": "declarative",
+  "id": "arcgis.d15c826d3296.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Arctic Sea Ice January1980 2015 \u2014 Arctic Ice Extent January1980 2015 Smoothed",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d15c826d32964b979f4ea14e7e371940",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d15c826d32964b979f4ea14e7e371940",
+    "layerName": "ArcticIceExtent_January1980_2015_Smoothed",
+    "license": "see upstream item/service terms",
+    "modified": 1459522541000,
+    "numViews": 1052,
+    "owner": "p.desalvo_geoss",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/lG1N168rz0la3DMx/arcgis/rest/services/ArcticSeaIce_January1980_2015/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

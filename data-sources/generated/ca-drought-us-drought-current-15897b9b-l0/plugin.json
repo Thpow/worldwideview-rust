@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/NaFf4UaPo3IgQXqn/arcgis/rest/services/CA_Drought/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'US_Drought_Current' from 'CA Drought'. Current week's data that reveals the extent of drought condition across the United States from the U.S. Drought Monitor.",
+  "format": "declarative",
+  "id": "arcgis.15897b9b64c8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "CA Drought \u2014 US Drought Current",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "15897b9b64c8491a88293af693c0b4a4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=15897b9b64c8491a88293af693c0b4a4",
+    "layerName": "US_Drought_Current",
+    "license": "see upstream item/service terms",
+    "modified": 1715060417000,
+    "numViews": 57,
+    "owner": "agvidal_pomona",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/NaFf4UaPo3IgQXqn/arcgis/rest/services/CA_Drought/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

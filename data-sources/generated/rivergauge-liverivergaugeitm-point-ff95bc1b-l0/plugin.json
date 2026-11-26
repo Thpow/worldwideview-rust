@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/WRtfelnPg3R7bCEW/arcgis/rest/services/rivergauge/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LiveRiverGaugeITM_point' from 'rivergauge'. River Gauge Locations from waterlevels.ie. Data from gaugemap.co.uk",
+  "format": "declarative",
+  "id": "arcgis.ff95bc1b2675.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "rivergauge \u2014 Live River Gauge ITM point",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ff95bc1b26754d4382bce7577275f14f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ff95bc1b26754d4382bce7577275f14f",
+    "layerName": "LiveRiverGaugeITM_point",
+    "license": "see upstream item/service terms",
+    "modified": 1455028342000,
+    "numViews": 142,
+    "owner": "DonegalGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/WRtfelnPg3R7bCEW/arcgis/rest/services/rivergauge/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

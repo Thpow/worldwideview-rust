@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/0MSEUqKaxRlEPj5g/arcgis/rest/services/Yemen_Civil_War_2015_to_2021_WFS/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Yemen Attack Locations only deaths' from 'Yemen Civil War 2015 to 2021 WFS'. This feature shows attack locations against civilian populations in Yemen between 2015 - 2021. Attacks locations include those that led to civilian deaths and those that did not. Further, each administrative region is categorized by its total number of civilian deaths during the 2015-2021 time period.",
+  "format": "declarative",
+  "id": "arcgis.51b670054c1c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Yemen Attack Locations only deaths",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "51b670054c1c4fde9c4b8ab4e5a432fe",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=51b670054c1c4fde9c4b8ab4e5a432fe",
+    "layerName": "Yemen Attack Locations only deaths",
+    "license": "see upstream item/service terms",
+    "modified": 1718162943000,
+    "numViews": 3775,
+    "owner": "atyris1_GISandData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/0MSEUqKaxRlEPj5g/arcgis/rest/services/Yemen_Civil_War_2015_to_2021_WFS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

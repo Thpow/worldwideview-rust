@@ -273,6 +273,7 @@ def main():
     parser.add_argument("--target", type=int, default=1000)
     parser.add_argument("--pages-per-term", type=int, default=2)
     parser.add_argument("--workers", type=int, default=12)
+    parser.add_argument("--prune-stale", action="store_true")
     parser.add_argument("--include-nonpoint", action="store_true", default=True)
     args = parser.parse_args()
 
@@ -337,26 +338,44 @@ def main():
         if len(packages) >= args.target:
             break
 
-    # Remove stale generated package directories not present in this run, but
-    # keep the shared index if generation failed before reaching the target.
-    current = {entry["path"].split("/")[-1] for entry in packages}
-    for child in OUT.iterdir() if OUT.exists() else []:
-        if child.is_dir() and child.name not in current:
-            for file in child.iterdir():
-                file.unlink()
-            child.rmdir()
+    if args.prune_stale:
+        current = {entry["path"].split("/")[-1] for entry in packages}
+        for child in OUT.iterdir() if OUT.exists() else []:
+            if child.is_dir() and child.name not in current:
+                for file in child.iterdir():
+                    file.unlink()
+                child.rmdir()
+
+    entries = []
+    for path in sorted(OUT.glob("*/plugin.json")):
+        try:
+            source = json.loads(path.read_text())
+        except Exception:
+            continue
+        meta = source.get("x-wwv-source", {})
+        entries.append({
+            "id": source["id"],
+            "path": str(path.parent.relative_to(ROOT)),
+            "name": source["name"],
+            "category": source.get("category"),
+            "format": "arcgis-json",
+            "owner": meta.get("owner"),
+            "geometryType": meta.get("geometryType"),
+            "numViews": meta.get("numViews"),
+        })
 
     index = {
         "schema": "wwv-data-source-index/v1",
-        "count": len(packages),
+        "count": len(entries),
         "target": args.target,
-        "packages": packages,
+        "packages": entries,
     }
     (OUT / "index.json").write_text(json.dumps(index, indent=2, sort_keys=True) + "\n")
     stats = {
         "candidateServices": len(ranked),
         "resolvedServices": len(results),
-        "packages": len(packages),
+        "packages": len(entries),
+        "resolvedThisRun": len(packages),
         "categories": {category: sum(1 for p in packages if p["category"] == category) for category in QUERIES},
         "generatedAtUnix": int(time.time()),
     }

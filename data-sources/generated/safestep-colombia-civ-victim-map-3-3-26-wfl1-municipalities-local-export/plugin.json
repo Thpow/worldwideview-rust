@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/uCzmkROI93nvI5HX/arcgis/rest/services/SafeStep_Colombia_Civ_Victim_Map_3_3_26_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Municipalities_Local_ExportFeatures' from 'SafeStep Colombia Civ Victim Map 3_3_26_WFL1'. First draft of map. Missing 40,000 datapoints due to join error. Need to troubleshoot for final product.",
+  "format": "declarative",
+  "id": "arcgis.2ee24f09a496.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "SafeStep Colombia Civ Victim Map 3 3 26 \u2014 Municipalities Local Export Features",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2ee24f09a4964beab3c52f156b97ace6",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2ee24f09a4964beab3c52f156b97ace6",
+    "layerName": "Municipalities_Local_ExportFeatures",
+    "license": "see upstream item/service terms",
+    "modified": 1772518546000,
+    "numViews": 819,
+    "owner": "kericson_UNCCharlotte",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/uCzmkROI93nvI5HX/arcgis/rest/services/SafeStep_Colombia_Civ_Victim_Map_3_3_26_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

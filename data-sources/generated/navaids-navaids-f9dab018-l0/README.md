@@ -1,4 +1,4 @@
-# Navaids
+# Navaids (jweaver Aviation Charting)
 
 WorldWideView Rust data-source package for `arcgis.f9dab0184819.l0`.
 

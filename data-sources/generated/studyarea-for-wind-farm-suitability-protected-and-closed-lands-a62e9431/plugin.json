@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/StudyAreawithProtectedLands_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Protected and Closed Lands' from 'StudyArea for Wind Farm Suitability'. San Bernardino, Kern, Riverside and Los Angeles county with California Protected and Conservation Easement lands.",
+  "format": "declarative",
+  "id": "arcgis.a62e9431b93e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "StudyArea for Wind Farm Suitability \u2014 Protected and Closed Lands",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a62e9431b93e4af19e8880aff7ff88c0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a62e9431b93e4af19e8880aff7ff88c0",
+    "layerName": "Protected and Closed Lands",
+    "license": "see upstream item/service terms",
+    "modified": 1650945494000,
+    "numViews": 2843,
+    "owner": "hrobbin3_asu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/StudyAreawithProtectedLands_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/HVEyfSpNLQCFKGfp/arcgis/rest/services/Estimated_Target_Population_Males_Aged_15_Up/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Namibia_Population_Kontur_400m' from 'Namibia - Target Population (400m H3 bins)'. This dataset was compiled by Abt using a combination of data from World Pop and the Humanitarian Data Exchange. Population Density for 400m H3 Hexagons: https://data.humdata.org/dataset/kontur-population-namibia. Namibia 100m Age Structures (2020); https://hub.worldpop.org/geodata/summary?id=50480. ",
+  "format": "declarative",
+  "id": "arcgis.79ef3ebc2f69.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Namibia - Target Population (400m H3 bins) \u2014 Namibia Population Kontur 400m",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "79ef3ebc2f694072b8e0cfd427db6472",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=79ef3ebc2f694072b8e0cfd427db6472",
+    "layerName": "Namibia_Population_Kontur_400m",
+    "license": "see upstream item/service terms",
+    "modified": 1759862114000,
+    "numViews": 2050,
+    "owner": "rylee_wrenner_abt",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/HVEyfSpNLQCFKGfp/arcgis/rest/services/Estimated_Target_Population_Males_Aged_15_Up/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/ikurHvtarxfN6u3u/arcgis/rest/services/Beaches1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Beaches & Parks' from 'Beaches'. Open data feature service contains commonly referred to lakeside beaches, delineated as private or public. Updated 7/1/2019",
+  "format": "declarative",
+  "id": "arcgis.32d9aa46b658.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Beaches \u2014 Beaches & Parks",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "32d9aa46b6584e8ab208ddf04359db52",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=32d9aa46b6584e8ab208ddf04359db52",
+    "layerName": "Beaches & Parks",
+    "license": "see upstream item/service terms",
+    "modified": 1646769486000,
+    "numViews": 4129,
+    "owner": "gis_valley_county_2016",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/ikurHvtarxfN6u3u/arcgis/rest/services/Beaches1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

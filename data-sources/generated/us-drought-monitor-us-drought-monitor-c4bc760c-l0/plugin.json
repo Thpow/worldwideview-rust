@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/2hYXmwteFLemN5bW/arcgis/rest/services/US_Drought_Monitor/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'US_Drought_Monitor' from 'US_Drought_Monitor'.",
+  "format": "declarative",
+  "id": "arcgis.c4bc760c0c82.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "US Drought Monitor (lfagin3@ucla.edu gisucla)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c4bc760c0c8247a6a2d9cd6e65efd281",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c4bc760c0c8247a6a2d9cd6e65efd281",
+    "layerName": "US_Drought_Monitor",
+    "license": "see upstream item/service terms",
+    "modified": 1795027775000,
+    "numViews": 15,
+    "owner": "lfagin3@ucla.edu_gisucla",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/2hYXmwteFLemN5bW/arcgis/rest/services/US_Drought_Monitor/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

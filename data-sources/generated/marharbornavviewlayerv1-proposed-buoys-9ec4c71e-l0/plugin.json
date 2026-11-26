@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/SEIHigRppeVyVssQ/arcgis/rest/services/MarHarborNavViewLayerV1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Proposed_Buoys' from 'MarHarborNavViewLayerV1'. Harbor Navigation Feature Service - Produced from Marine Nav app with the location of Buoys etc. Published to AGOL EU 18/05/2021",
+  "format": "declarative",
+  "id": "arcgis.9ec4c71ecf71.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Mar Harbor Nav View Layer \u2014 Proposed Buoys",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9ec4c71ecf714831b8b1f29de6d14e35",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9ec4c71ecf714831b8b1f29de6d14e35",
+    "layerName": "Proposed_Buoys",
+    "license": "see upstream item/service terms",
+    "modified": 1624439858000,
+    "numViews": 2869,
+    "owner": "WexGISStaff",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/SEIHigRppeVyVssQ/arcgis/rest/services/MarHarborNavViewLayerV1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

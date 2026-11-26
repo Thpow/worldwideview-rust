@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/56dETZIzFXStwLka/arcgis/rest/services/HydroCamp2023/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Lateral buoy' from 'HydroCamp2023'. HydroCamp2023",
+  "format": "declarative",
+  "id": "arcgis.6c412a83eda4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Hydro Camp2023 \u2014 Lateral buoy",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6c412a83eda44f64871024328b0d14d4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6c412a83eda44f64871024328b0d14d4",
+    "layerName": "Lateral buoy",
+    "license": "see upstream item/service terms",
+    "modified": 1683811946000,
+    "numViews": 2538,
+    "owner": "ngocphan4",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/56dETZIzFXStwLka/arcgis/rest/services/HydroCamp2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

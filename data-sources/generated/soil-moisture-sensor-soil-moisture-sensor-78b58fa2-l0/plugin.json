@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/dsvCcjqV94dwpERR/arcgis/rest/services/Soil_Moisture_Sensor/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Soil Moisture Sensor' from 'Soil Moisture Sensor'.",
+  "format": "declarative",
+  "id": "arcgis.78b58fa267ed.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Soil Moisture Sensor (rodrigo.ponce@brightview.com)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "78b58fa267ed4845a0f3635e84c99b16",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=78b58fa267ed4845a0f3635e84c99b16",
+    "layerName": "Soil Moisture Sensor",
+    "license": "see upstream item/service terms",
+    "modified": 1738182358000,
+    "numViews": 52,
+    "owner": "rodrigo.ponce@brightview.com",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/dsvCcjqV94dwpERR/arcgis/rest/services/Soil_Moisture_Sensor/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

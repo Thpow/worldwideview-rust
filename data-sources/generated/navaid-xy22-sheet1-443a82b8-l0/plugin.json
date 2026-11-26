@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/XyPkMiF0OxEhc77I/arcgis/rest/services/NAVAID_xy22/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sheet1' from 'NAVAID_xy22'.",
+  "format": "declarative",
+  "id": "arcgis.443a82b8aa50.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Navaid xy22 \u2014 Sheet1",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "443a82b8aa504626a11e028ad5ba5d94",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=443a82b8aa504626a11e028ad5ba5d94",
+    "layerName": "Sheet1",
+    "license": "see upstream item/service terms",
+    "modified": 1779473279000,
+    "numViews": 24,
+    "owner": "sproffitt_townofwb",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/XyPkMiF0OxEhc77I/arcgis/rest/services/NAVAID_xy22/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

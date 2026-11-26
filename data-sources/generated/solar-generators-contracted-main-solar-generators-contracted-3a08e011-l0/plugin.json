@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/aWhVCZ9zV4Xf0C1Y/arcgis/rest/services/Solar_Generators_(Contracted)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'main.solar_generators_contracted' from 'Solar Generators (Contracted)'. 'Solar Farm Locations' layer includes the location for all solar farms that are currently generating and supplying electricity to the grid-connected, as well as contracted solar farms that are currently in the development or planning phases.",
+  "format": "declarative",
+  "id": "arcgis.3a08e011285f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "main.solar generators contracted",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3a08e011285f4247807fed58ff8ecf63",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3a08e011285f4247807fed58ff8ecf63",
+    "layerName": "main.solar_generators_contracted",
+    "license": "see upstream item/service terms",
+    "modified": 1789482267000,
+    "numViews": 684,
+    "owner": "RegionalPlanningIE",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/aWhVCZ9zV4Xf0C1Y/arcgis/rest/services/Solar_Generators_(Contracted)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

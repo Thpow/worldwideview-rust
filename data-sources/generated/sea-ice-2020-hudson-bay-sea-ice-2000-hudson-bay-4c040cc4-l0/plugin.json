@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/9NvE8jKNWWlDGsUJ/arcgis/rest/services/Sea_Ice_2000_Hudson_Bay/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sea_Ice_2000_Hudson_Bay' from 'Sea_Ice_2020_Hudson_Bay'. Sea Ice extent in July 2020, clipped to the Western and Southern Hudson Bay polar bear subpopulation areas.",
+  "format": "declarative",
+  "id": "arcgis.4c040cc40011.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Sea Ice 2020 Hudson Bay \u2014 Sea Ice 2000 Hudson Bay",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4c040cc400114233ab4f296163561ab9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4c040cc400114233ab4f296163561ab9",
+    "layerName": "Sea_Ice_2000_Hudson_Bay",
+    "license": "see upstream item/service terms",
+    "modified": 1794887624000,
+    "numViews": 40,
+    "owner": "jinyux13_utoronto",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/9NvE8jKNWWlDGsUJ/arcgis/rest/services/Sea_Ice_2000_Hudson_Bay/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

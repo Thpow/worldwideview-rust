@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/J1Locv0GPOt6yBRR/arcgis/rest/services/Kincade_Fire_2019_Burn_Scars/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Kincade_Fire_2019_Burn_Scars' from '2019 Kincade Fire Burn Scars'.",
+  "format": "declarative",
+  "id": "arcgis.81e6932af24b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "2019 Kincade Fire Burn Scars \u2014 Kincade Fire 2019 Burn Scars",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "81e6932af24b43d2b1dc3014eb7a3f49",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=81e6932af24b43d2b1dc3014eb7a3f49",
+    "layerName": "Kincade_Fire_2019_Burn_Scars",
+    "license": "see upstream item/service terms",
+    "modified": 1686108653000,
+    "numViews": 87,
+    "owner": "keepgoin_uwt",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/J1Locv0GPOt6yBRR/arcgis/rest/services/Kincade_Fire_2019_Burn_Scars/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

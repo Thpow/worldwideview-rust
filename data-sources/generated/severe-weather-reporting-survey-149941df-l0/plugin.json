@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Sf0q24s0oDKgX14j/arcgis/rest/services/survey123_802c86b2914e4e588cdf4551fc85babc/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'Severe weather reporting'.",
+  "format": "declarative",
+  "id": "arcgis.149941dfcfb6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Severe weather reporting \u2014 survey",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "149941dfcfb644a8bd21c598a1cfafa2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=149941dfcfb644a8bd21c598a1cfafa2",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1677661195000,
+    "numViews": 1289,
+    "owner": "T_Fedo_DEC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Sf0q24s0oDKgX14j/arcgis/rest/services/survey123_802c86b2914e4e588cdf4551fc85babc/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

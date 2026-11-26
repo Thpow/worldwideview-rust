@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/utFj6xjAHT9GdIit/arcgis/rest/services/AvalancheWarnings/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Avalanche Warnings' from 'AvalancheWarnings'. Census 2010 County Boundaries With State Boundary",
+  "format": "declarative",
+  "id": "arcgis.4efae15b539e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Avalanche Warnings",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4efae15b539e4bdd920ddb4988176415",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4efae15b539e4bdd920ddb4988176415",
+    "layerName": "Avalanche Warnings",
+    "license": "see upstream item/service terms",
+    "modified": 1642032171000,
+    "numViews": 1159,
+    "owner": "CUSEC_RCOP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/utFj6xjAHT9GdIit/arcgis/rest/services/AvalancheWarnings/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

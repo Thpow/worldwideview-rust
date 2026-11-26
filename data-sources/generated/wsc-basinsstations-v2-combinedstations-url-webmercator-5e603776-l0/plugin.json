@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/TLdVcW1aE8FOKj1g/arcgis/rest/services/WSC_BasinsStations_V2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CombinedStations_url_WebMercator' from 'WSC_BasinsStations_V2'. Drainage Basins, Stream Gauges (Pour Points) and Glacier Regions. Provided by Brian Menunous in January 2023.",
+  "format": "declarative",
+  "id": "arcgis.5e6037767590.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "WSC Basins Stations \u2014 Combined Stations url WebMercator",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5e60377675904c76ba78cc2dd8e07285",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5e60377675904c76ba78cc2dd8e07285",
+    "layerName": "CombinedStations_url_WebMercator",
+    "license": "see upstream item/service terms",
+    "modified": 1675966234000,
+    "numViews": 2145,
+    "owner": "will.mcinnes",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/TLdVcW1aE8FOKj1g/arcgis/rest/services/WSC_BasinsStations_V2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

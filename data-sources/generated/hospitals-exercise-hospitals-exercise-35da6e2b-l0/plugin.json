@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/jWXb6JPWtBjOCalT/arcgis/rest/services/hospitals_exercise/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hospitals - Exercise' from 'hospitals_exercise'. This service comprises two layers. The first are the observed stages of the river gauges. The second layer shows the maximum forecasted river stage value within the next 48 hours.",
+  "format": "declarative",
+  "id": "arcgis.35da6e2b3348.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Hospitals - Exercise",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "35da6e2b334846b38fee564f89b99851",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=35da6e2b334846b38fee564f89b99851",
+    "layerName": "Hospitals - Exercise",
+    "license": "see upstream item/service terms",
+    "modified": 1782339878000,
+    "numViews": 718,
+    "owner": "wolfeb_MOSEMA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/jWXb6JPWtBjOCalT/arcgis/rest/services/hospitals_exercise/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

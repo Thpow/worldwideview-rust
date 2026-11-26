@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/tuxY7TQIaDhLWARO/arcgis/rest/services/Standard_Precipitation_Index_Overtime__1983___2022__USA_WFL2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'annual_stations' from 'Standard Precipitation Index Overtime_ 1983 _ 2022_ USA_WFL2'. The Standard Precipitation Index (SPI) average from SPI values between 1983 and 2022. Data sourced from the North American Drought Monitor.",
+  "format": "declarative",
+  "id": "arcgis.dfe0b82e8ee1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "annual stations (IDM802110083 ohiostate)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dfe0b82e8ee148b68c62bc14ebcf32ff",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dfe0b82e8ee148b68c62bc14ebcf32ff",
+    "layerName": "annual_stations",
+    "license": "see upstream item/service terms",
+    "modified": 1650824455000,
+    "numViews": 3366,
+    "owner": "IDM802110083_ohiostate",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/tuxY7TQIaDhLWARO/arcgis/rest/services/Standard_Precipitation_Index_Overtime__1983___2022__USA_WFL2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

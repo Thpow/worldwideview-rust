@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/xnOV358bj0tLwxji/arcgis/rest/services/Summarize_USA_Current_Wildfires___Current_Incidents_within_USA_Counties_Generalized_Boundaries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'resultLayer' from 'Summarize_USA_Current_Wildfires___Current_Incidents_within_USA_Counties_Generalized_Boundaries'. Feature layer generated from Summarize Within",
+  "format": "declarative",
+  "id": "arcgis.4075740e660a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Summarize USA Current Wildfires Current Incidents within USA Counties Generalized Boundaries",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4075740e660a4ae59b08601561b9f970",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4075740e660a4ae59b08601561b9f970",
+    "layerName": "resultLayer",
+    "license": "see upstream item/service terms",
+    "modified": 1713898305000,
+    "numViews": 424,
+    "owner": "CG1028586@wcupa.edu_WCUPAGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/xnOV358bj0tLwxji/arcgis/rest/services/Summarize_USA_Current_Wildfires___Current_Incidents_within_USA_Counties_Generalized_Boundaries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

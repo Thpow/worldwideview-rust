@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mda/geos_soil_temp_network/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Geos Soil Temp Network' from 'Minnesota Six-Inch Soil Temperature Network'. In areas of the state where fall nitrogen fertilizer application is appropriate, Minnesota's nitrogen fertilizer best management practices (BMPs) for nitrogen use recommend that fall application of urea (46-0-0) and anhydrous ammonia (82-0-0) be delayed until soil temperatures at a six-inch depth stabilize below 50 degrees F. Ammonia (NH3) is one o",
+  "format": "declarative",
+  "id": "arcgis.b30e1b9916ea.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Minnesota Six-Inch Soil Temperature Network \u2014 Geos Soil Temp Network",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b30e1b9916ea4a739670330d91f02a5d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b30e1b9916ea4a739670330d91f02a5d",
+    "layerName": "Geos Soil Temp Network",
+    "license": "see upstream item/service terms",
+    "modified": 1789629800000,
+    "numViews": 688,
+    "owner": "commons_etl_user",
+    "packageVersion": 1,
+    "serviceUrl": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mda/geos_soil_temp_network/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

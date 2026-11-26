@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ld3ZUQ1nPsV3RdE7/arcgis/rest/services/SeaIceJuly1979/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SeaIceJuly1979' from 'Sea Ice July 1979'. This shows the extent of the sea ice in the Arctic in July 1979",
+  "format": "declarative",
+  "id": "arcgis.3daae859468e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Sea Ice July 1979",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3daae859468e4ed68e3afcfc74089709",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3daae859468e4ed68e3afcfc74089709",
+    "layerName": "SeaIceJuly1979",
+    "license": "see upstream item/service terms",
+    "modified": 1426529814000,
+    "numViews": 3789,
+    "owner": "mgregotski",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ld3ZUQ1nPsV3RdE7/arcgis/rest/services/SeaIceJuly1979/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

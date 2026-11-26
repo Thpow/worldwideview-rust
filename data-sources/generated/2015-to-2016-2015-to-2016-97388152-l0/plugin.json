@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/8DJsAMKuU5pXLFcd/arcgis/rest/services/2015_to_2016/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '2015_to_2016' from '2015 to 2016'. Fatal avalanches: winter 15-16",
+  "format": "declarative",
+  "id": "arcgis.97388152710e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "2015 to 2016",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "97388152710e430ba229eae62dedecfc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=97388152710e430ba229eae62dedecfc",
+    "layerName": "2015_to_2016",
+    "license": "see upstream item/service terms",
+    "modified": 1556149073000,
+    "numViews": 1055,
+    "owner": "edharris_flc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/8DJsAMKuU5pXLFcd/arcgis/rest/services/2015_to_2016/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

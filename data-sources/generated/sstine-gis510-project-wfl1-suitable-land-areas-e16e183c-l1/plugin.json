@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/sstine_GIS510_Project_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Suitable Land Areas' from 'sstine_GIS510_Project_WFL1'. A map of the suitable land areas for solar panel farming based on the criteria of 1) barren and cultivated land cover and 2) rocky or dry soil taxonomy in eastern NC. ",
+  "format": "declarative",
+  "id": "arcgis.e16e183ce61d.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "sstine GIS510 Project \u2014 Suitable Land Areas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e16e183ce61d491ca2d1230346a62521",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e16e183ce61d491ca2d1230346a62521",
+    "layerName": "Suitable Land Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1732050629000,
+    "numViews": 547,
+    "owner": "sfearon_NCSU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/sstine_GIS510_Project_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

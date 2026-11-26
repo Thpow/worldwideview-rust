@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/SiUAoHzWN11AIADA/arcgis/rest/services/FAA_Flight_Restrictions/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Controlled Airspaces' from 'FAA Flight Restrictions'. This is a FAA sourced map that displays federal flight restrictions in Hampton Roads.",
+  "format": "declarative",
+  "id": "arcgis.f3bdb4cc1aa6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "FAA Flight Restrictions \u2014 Controlled Airspaces",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f3bdb4cc1aa6483ab7b49dbdad0147fe",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f3bdb4cc1aa6483ab7b49dbdad0147fe",
+    "layerName": "Controlled Airspaces",
+    "license": "see upstream item/service terms",
+    "modified": 1765313817000,
+    "numViews": 1735,
+    "owner": "longze_nngov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/SiUAoHzWN11AIADA/arcgis/rest/services/FAA_Flight_Restrictions/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

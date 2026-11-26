@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/xYjDUN35YwdCEcMm/arcgis/rest/services/service_e96349f93a224b178fde8c0d40e09076/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GeoScape_Avalanche_Observation' from 'GeoScape Avalanche Observation'.",
+  "format": "declarative",
+  "id": "arcgis.9a6b50385c23.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "GeoScape Avalanche Observation",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9a6b50385c234018b0a1044a22cecd55",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9a6b50385c234018b0a1044a22cecd55",
+    "layerName": "GeoScape_Avalanche_Observation",
+    "license": "see upstream item/service terms",
+    "modified": 1585514918000,
+    "numViews": 2728,
+    "owner": "BGIS_DT_W20_NathanKneisel",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/xYjDUN35YwdCEcMm/arcgis/rest/services/service_e96349f93a224b178fde8c0d40e09076/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

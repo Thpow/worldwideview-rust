@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/4x406oNViizbGo13/arcgis/rest/services/SBAER_debrisflowbasins/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SBAER_debris_flow_basins' from 'SBAER_debrisflowbasins'. Basin polygons developed as part of the debris flow emergency assessment for State-BAER in 2026. The USGS models post-fire debris flow hazards using soil burn severity and terrain data (King and others, 2025). The results are available on a USGS dashboard and used in our assessments. The model outputs debris flow probability, volume, and combined r",
+  "format": "declarative",
+  "id": "arcgis.ec379c19831a.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "SBAER debris flow basins",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ec379c19831a4c61b4317a4a5f97d6cc",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ec379c19831a4c61b4317a4a5f97d6cc",
+    "layerName": "SBAER_debris_flow_basins",
+    "license": "see upstream item/service terms",
+    "modified": 1792162746000,
+    "numViews": 1492,
+    "owner": "ana.barros@dnr.wa.gov_wadnr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/4x406oNViizbGo13/arcgis/rest/services/SBAER_debrisflowbasins/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

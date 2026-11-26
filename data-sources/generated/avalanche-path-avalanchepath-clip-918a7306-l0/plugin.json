@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/GWxg6t7KXELn1thE/arcgis/rest/services/AvalanchePath_Clip/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AvalanchePath_Clip' from 'Avalanche Path'. This layer shows past avalanche paths in Washington with attributes such as area, name, elevation, runout, and more. The layer only shows past paths and does not predict future avalanches.",
+  "format": "declarative",
+  "id": "arcgis.918a7306656f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Avalanche Path \u2014 Avalanche Path Clip",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "918a7306656f4730916c7b0b3128107f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=918a7306656f4730916c7b0b3128107f",
+    "layerName": "AvalanchePath_Clip",
+    "license": "see upstream item/service terms",
+    "modified": 1639422390000,
+    "numViews": 859,
+    "owner": "kthomas_psrc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/GWxg6t7KXELn1thE/arcgis/rest/services/AvalanchePath_Clip/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

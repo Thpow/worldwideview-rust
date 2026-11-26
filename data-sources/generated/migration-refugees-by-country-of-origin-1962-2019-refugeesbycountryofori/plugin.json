@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/xsh7pVZv42relbEf/arcgis/rest/services/Refugees_by_Country_of_Origin_1953_to_2019/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RefugeesByCountryOfOrigin_1953to2019' from 'Migration - Refugees by country of origin (1962-2019)'.",
+  "format": "declarative",
+  "id": "arcgis.d3bb18a9a515.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Migration - Refugees by country of origin (1962-2019) \u2014 Refugees By Country Of Origin 1953to2019",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d3bb18a9a5154a83aacc6e67bf024b26",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d3bb18a9a5154a83aacc6e67bf024b26",
+    "layerName": "RefugeesByCountryOfOrigin_1953to2019",
+    "license": "see upstream item/service terms",
+    "modified": 1698239956000,
+    "numViews": 2041,
+    "owner": "BucknellGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/xsh7pVZv42relbEf/arcgis/rest/services/Refugees_by_Country_of_Origin_1953_to_2019/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

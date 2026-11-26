@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/DCPX1PuggGH4Tici/arcgis/rest/services/Site_Suitability_Refugee_Resettlement_WFL/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Communities' from 'Site_Suitability_Refugee_Resettlement_WFL'. Site suitability analysis of the State of Delaware for suitable locations to look for Refugee housing across the state. Analysis was done using the weighted overlay analysis tool, and uses crime rates, median income, renter occupancy, and distance to bus stops and grocery stores as input data. Dark red areas indicate the least suitable areas, and d",
+  "format": "declarative",
+  "id": "arcgis.59f2cdb14274.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Site Suitability Refugee Resettlement WFL \u2014 Communities",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "59f2cdb142744b30bf88d838ae6ee324",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=59f2cdb142744b30bf88d838ae6ee324",
+    "layerName": "Communities",
+    "license": "see upstream item/service terms",
+    "modified": 1481659455000,
+    "numViews": 2369,
+    "owner": "nthayer_udel",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/DCPX1PuggGH4Tici/arcgis/rest/services/Site_Suitability_Refugee_Resettlement_WFL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

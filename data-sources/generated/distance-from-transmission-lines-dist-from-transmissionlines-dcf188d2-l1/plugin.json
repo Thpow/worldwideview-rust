@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/7SazdyBTbp9w1Fga/arcgis/rest/services/Transmission_Line_Buffers/FeatureServer/14/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Dist_from_TransmissionLInes' from 'Distance from Transmission Lines'. Feature layer displaying buffers around transmission lines in the PlanRVA Region. Locations within 3 miles of an existing transmission line are preferred for new solar projects.",
+  "format": "declarative",
+  "id": "arcgis.dcf188d2198e.l14",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Distance from Transmission Lines \u2014 Dist from Transmission L Ines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dcf188d2198e4b62b73d7340ae04be7c",
+    "arcgisLayerId": 14,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dcf188d2198e4b62b73d7340ae04be7c",
+    "layerName": "Dist_from_TransmissionLInes",
+    "license": "see upstream item/service terms",
+    "modified": 1736881026000,
+    "numViews": 242,
+    "owner": "nkeller_PlanRVA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/7SazdyBTbp9w1Fga/arcgis/rest/services/Transmission_Line_Buffers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

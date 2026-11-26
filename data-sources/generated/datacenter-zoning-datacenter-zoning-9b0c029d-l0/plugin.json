@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/DataCenter_Municipalities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DataCenter_Zoning' from 'DataCenter_Zoning'. Chester County municipalities that have adopted or received zoning ordinance proposals regarding data centers. Last updated: November 23, 2026.",
+  "format": "declarative",
+  "id": "arcgis.9b0c029d2632.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "DataCenter Zoning",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9b0c029d26324b0e8f9332f934754586",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9b0c029d26324b0e8f9332f934754586",
+    "layerName": "DataCenter_Zoning",
+    "license": "see upstream item/service terms",
+    "modified": 1795454584000,
+    "numViews": 2171,
+    "owner": "cmurtoff_Chesco",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/DataCenter_Municipalities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

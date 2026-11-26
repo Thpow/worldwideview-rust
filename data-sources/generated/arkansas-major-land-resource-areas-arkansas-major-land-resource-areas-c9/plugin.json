@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/SXbDpmb7xQkk44JV/arcgis/rest/services/Arkansas_Major_Land_Resource_Areas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Arkansas_Major_Land_Resource_Areas' from 'Arkansas Major Land Resource Areas'. Major Land Resource Areas of Arkansas including dominant soil orders, soil temperature regimes and soil moisture regimes.",
+  "format": "declarative",
+  "id": "arcgis.c9167258dc09.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Arkansas Major Land Resource Areas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c9167258dc094b0f998f040e5874b937",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c9167258dc094b0f998f040e5874b937",
+    "layerName": "Arkansas_Major_Land_Resource_Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1757958640000,
+    "numViews": 650,
+    "owner": "NRCS_Soils_Official",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/SXbDpmb7xQkk44JV/arcgis/rest/services/Arkansas_Major_Land_Resource_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

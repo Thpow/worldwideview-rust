@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/svnWw1yovvhlm3ej/arcgis/rest/services/EW1_WFA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EW1_WFA' from 'Briloon_EW1_WFA'. Empire Wind 1 Wind Farm Area",
+  "format": "declarative",
+  "id": "arcgis.e3bb76d1d0d7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Briloon EW1 WFA",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e3bb76d1d0d746809ee86b5f1135fb49",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e3bb76d1d0d746809ee86b5f1135fb49",
+    "layerName": "EW1_WFA",
+    "license": "see upstream item/service terms",
+    "modified": 1748528712000,
+    "numViews": 2642,
+    "owner": "CHAROB@equinor.com_equinoreurope",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/svnWw1yovvhlm3ej/arcgis/rest/services/EW1_WFA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

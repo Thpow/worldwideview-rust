@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/7J7WB6yJX0pYke9q/arcgis/rest/services/Security_Incidents_Database_WFL1/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Security Incidents' from 'Security Incidents Database_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.edcba58c484c.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Security Incidents Database \u2014 Security Incidents",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "edcba58c484c46d39f3715e4e4976e63",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=edcba58c484c46d39f3715e4e4976e63",
+    "layerName": "Security Incidents",
+    "license": "see upstream item/service terms",
+    "modified": 1783010552000,
+    "numViews": 111,
+    "owner": "jusman_UNICEF",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/7J7WB6yJX0pYke9q/arcgis/rest/services/Security_Incidents_Database_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

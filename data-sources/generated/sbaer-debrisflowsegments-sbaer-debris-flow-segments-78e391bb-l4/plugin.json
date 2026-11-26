@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/4x406oNViizbGo13/arcgis/rest/services/SBAER_debrisflowsegments/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SBAER_debris_flow_segments' from 'SBAER_debrisflowsegments'. Segments developed as part of the debris flow emergency assessment for State-BAER in 2026. The USGS models post-fire debris flow hazards using soil burn severity and terrain data (King and others, 2025). The results are available on a USGS dashboard and used in our assessments. The model outputs debris flow probability, volume, and combined relativ",
+  "format": "declarative",
+  "id": "arcgis.78e391bb1eca.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "SBAER debris flow segments",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "78e391bb1eca4ba387ad7e6a5052b5c1",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=78e391bb1eca4ba387ad7e6a5052b5c1",
+    "layerName": "SBAER_debris_flow_segments",
+    "license": "see upstream item/service terms",
+    "modified": 1792162853000,
+    "numViews": 557,
+    "owner": "ana.barros@dnr.wa.gov_wadnr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/4x406oNViizbGo13/arcgis/rest/services/SBAER_debrisflowsegments/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

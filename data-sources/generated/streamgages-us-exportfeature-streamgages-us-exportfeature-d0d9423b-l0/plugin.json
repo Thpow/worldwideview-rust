@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/4ezfu5dIwH83BUNL/arcgis/rest/services/StreamGages_US_ExportFeature/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'StreamGages_US_ExportFeature' from 'StreamGages_US_ExportFeature'. USGS stream gages for the Detroit River and Rouge River/River Rouge.",
+  "format": "declarative",
+  "id": "arcgis.d0d9423b7dd9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "StreamGages US Export Feature",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d0d9423b7dd9495f8ef8c458c9fa0f30",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d0d9423b7dd9495f8ef8c458c9fa0f30",
+    "layerName": "StreamGages_US_ExportFeature",
+    "license": "see upstream item/service terms",
+    "modified": 1739936796000,
+    "numViews": 739,
+    "owner": "kvelikov_umich",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/4ezfu5dIwH83BUNL/arcgis/rest/services/StreamGages_US_ExportFeature/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/caIcwuNvSD016fPh/arcgis/rest/services/LYNDEN_AIR_FIELD/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Lynden Air Field' from 'LYNDEN AIR FIELD'. This dataset represents the extent of the landing strip at Lynden Airport, in the City of Lynden, Washington.",
+  "format": "declarative",
+  "id": "arcgis.69a82032421e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Lynden AIR FIELD",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "69a82032421e4bdfaaae3f4174ab0966",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=69a82032421e4bdfaaae3f4174ab0966",
+    "layerName": "Lynden Air Field",
+    "license": "see upstream item/service terms",
+    "modified": 1735684014000,
+    "numViews": 1700,
+    "owner": "headless_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/caIcwuNvSD016fPh/arcgis/rest/services/LYNDEN_AIR_FIELD/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

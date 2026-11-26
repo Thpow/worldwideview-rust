@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/0kxriB5YH89bMHq0/arcgis/rest/services/Utah_Lake_HUC_6_Data_(1)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NHD_Stream_Gauges' from 'Utah_Lake_HUC_6_Data (1)'.",
+  "format": "declarative",
+  "id": "arcgis.7ecc9ac02a66.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Utah Lake HUC 6 Data (1) \u2014 NHD Stream Gauges",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7ecc9ac02a664c39884cb2812cc8b08d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7ecc9ac02a664c39884cb2812cc8b08d",
+    "layerName": "NHD_Stream_Gauges",
+    "license": "see upstream item/service terms",
+    "modified": 1712090927000,
+    "numViews": 2743,
+    "owner": "ULAG1S",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/0kxriB5YH89bMHq0/arcgis/rest/services/Utah_Lake_HUC_6_Data_(1)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

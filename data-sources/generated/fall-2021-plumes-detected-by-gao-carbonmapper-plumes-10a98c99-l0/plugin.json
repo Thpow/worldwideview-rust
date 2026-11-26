@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/HJzJQeO8rbTv2jiF/arcgis/rest/services/Fall_2021_Plumes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Plumes' from 'Fall 2021 Plumes detected by GAO - CarbonMapper'. This dataset includes the detections of individual CH4 plumes during the Fall 2021 deployment of the GAO aircraft in the Permian Basin by CarbonMapper. Operator attribution for each plume is determined by EDF. Additional details on the data collection are available in the project methodology here: https://www.edf.org/sites/default/files/documents/P",
+  "format": "declarative",
+  "id": "arcgis.10a98c998f26.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Fall 2021 Plumes detected by GAO - Carbon Mapper \u2014 Plumes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "10a98c998f264570939b507d324e8330",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=10a98c998f264570939b507d324e8330",
+    "layerName": "Plumes",
+    "license": "see upstream item/service terms",
+    "modified": 1664224711000,
+    "numViews": 3215,
+    "owner": "StoneEnvironmental_edfmaps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/HJzJQeO8rbTv2jiF/arcgis/rest/services/Fall_2021_Plumes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

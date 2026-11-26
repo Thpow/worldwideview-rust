@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/KoJMYUpGQnlfsuDe/arcgis/rest/services/Grasslands_Migration_Properties_All_v2016/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=100"
+  },
+  "description": "ArcGIS FeatureServer layer 'Grasslands_FallMigration_Properties_v2016' from 'Grasslands_Migration_Properties_All_v2016'. All grassland migration study sites from 2014 to 2016.",
+  "format": "declarative",
+  "id": "arcgis.d643071034d0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "Grasslands Migration Properties All \u2014 Grasslands Fall Migration Properties",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.6599999999999999,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d643071034d04d12a56262706836b079",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d643071034d04d12a56262706836b079",
+    "layerName": "Grasslands_FallMigration_Properties_v2016",
+    "license": "see upstream item/service terms",
+    "modified": 1485819296000,
+    "numViews": 1600,
+    "owner": "ethanduke",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/KoJMYUpGQnlfsuDe/arcgis/rest/services/Grasslands_Migration_Properties_All_v2016/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

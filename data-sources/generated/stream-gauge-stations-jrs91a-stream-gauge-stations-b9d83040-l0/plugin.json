@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/eoP5lsTDzcIUyaQZ/arcgis/rest/services/stream_gauge_stations_jrs91a/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'stream_gauge_stations' from 'stream_gauge_stations_jrs91a'. stream gauge stations, tiled and feature service",
+  "format": "declarative",
+  "id": "arcgis.b9d8304099c5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "stream gauge stations jrs91a \u2014 stream gauge stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b9d8304099c54589bf4c6c7234a7d357",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b9d8304099c54589bf4c6c7234a7d357",
+    "layerName": "stream_gauge_stations",
+    "license": "see upstream item/service terms",
+    "modified": 1418692384000,
+    "numViews": 919,
+    "owner": "sptopicsclass2014",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/eoP5lsTDzcIUyaQZ/arcgis/rest/services/stream_gauge_stations_jrs91a/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

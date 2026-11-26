@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/3qEHwUX18mJFcj1e/arcgis/rest/services/BCHydro_AvalancheApp_DEV_WFL1/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'OH_Circuits_Structures' from 'BCHydro_AvalancheApp_DEV_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.fb3cf253500d.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "BCHydro Avalanche App DEV \u2014 OH Circuits Structures",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fb3cf253500d49a9bead7d11db66c194",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fb3cf253500d49a9bead7d11db66c194",
+    "layerName": "OH_Circuits_Structures",
+    "license": "see upstream item/service terms",
+    "modified": 1709054779000,
+    "numViews": 945,
+    "owner": "eirik.sharp.asas",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/3qEHwUX18mJFcj1e/arcgis/rest/services/BCHydro_AvalancheApp_DEV_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

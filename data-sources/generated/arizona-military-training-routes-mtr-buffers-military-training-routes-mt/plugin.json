@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/Military_Training_Routes_Buffers/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Military Training Routes (MTR) Buffers' from 'Arizona Military Training Routes (MTR) Buffers'. This data set represents Military Training Routes (MTRs) in Arizona and their associated buffers. MTRs are routes used by military aircraft to maintain proficiency in tactical flying. It is maintained by ASLD and is updated as needed.",
+  "format": "declarative",
+  "id": "arcgis.a5f9dbf580c8.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Arizona Military Training Routes (MTR) Buffers",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a5f9dbf580c84d56838caaa60f40f8d1",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a5f9dbf580c84d56838caaa60f40f8d1",
+    "layerName": "Military Training Routes (MTR) Buffers",
+    "license": "see upstream item/service terms",
+    "modified": 1765819250000,
+    "numViews": 3937,
+    "owner": "data_azgeo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/arcgis/rest/services/Military_Training_Routes_Buffers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

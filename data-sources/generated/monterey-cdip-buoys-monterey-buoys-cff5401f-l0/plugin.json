@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/eGSDp8lpKe5izqVc/arcgis/rest/services/Monterey_buoys/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Monterey_buoys' from 'Monterey CDIP Buoys'.",
+  "format": "declarative",
+  "id": "arcgis.cff5401ff957.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Monterey CDIP Buoys \u2014 Monterey buoys",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cff5401ff9574b6aa730721e0ef3f553",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cff5401ff9574b6aa730721e0ef3f553",
+    "layerName": "Monterey_buoys",
+    "license": "see upstream item/service terms",
+    "modified": 1744921073000,
+    "numViews": 2287,
+    "owner": "mej032_UCSDOnline",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/eGSDp8lpKe5izqVc/arcgis/rest/services/Monterey_buoys/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/8vL8ZFWfQxhb4uIP/arcgis/rest/services/Protest_Map_USA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Protest_points_USA' from 'Protest Map USA'. Map of point data representing protests in America. ",
+  "format": "declarative",
+  "id": "arcgis.4da8b497dbdf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Protest Map USA \u2014 Protest points USA",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4da8b497dbdf405db1f1cf4693502158",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4da8b497dbdf405db1f1cf4693502158",
+    "layerName": "Protest_points_USA",
+    "license": "see upstream item/service terms",
+    "modified": 1594936889000,
+    "numViews": 509,
+    "owner": "madison.roser@g.austincc.edu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/8vL8ZFWfQxhb4uIP/arcgis/rest/services/Protest_Map_USA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

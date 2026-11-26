@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://utility.arcgis.com/usrsvcs/servers/7f85b3df7e9b42f3b2b364682e8494a7/rest/services/Hosted/Boating_navAid_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ramps' from 'Boating_navAid_View'. Boating navigational aids view layer. Contains docks, buoys, beacon, boat house, range light, ramps.",
+  "format": "declarative",
+  "id": "arcgis.7f85b3df7e9b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Boating navAid View \u2014 Ramps",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7f85b3df7e9b42f3b2b364682e8494a7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7f85b3df7e9b42f3b2b364682e8494a7",
+    "layerName": "Ramps",
+    "license": "see upstream item/service terms",
+    "modified": 1793115421000,
+    "numViews": 527,
+    "owner": "AZGFD_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://utility.arcgis.com/usrsvcs/servers/7f85b3df7e9b42f3b2b364682e8494a7/rest/services/Hosted/Boating_navAid_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

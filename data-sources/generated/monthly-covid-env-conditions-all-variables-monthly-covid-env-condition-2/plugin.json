@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/UnTXoPXBYERF0OH6/arcgis/rest/services/Monthly_COVID_ENV_Conditions_All_Variables/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Monthly_COVID_ENV_Condition_2Mi_Simp' from 'Monthly_COVID_ENV_Conditions_All_Variables'. Polygon of Monthly COVID-19 confirmed daily cases aggregated to months matched with SIMPLIFIED US counties and territories before vaccine was administered. Environmental variables are: MEAN_d2m = Average Monthly Dew Point Temperature, MEAN_stl1 = Average Monthly Soil Temperature, MEAN_swvl1 = Average Monthly Soil Moisture, MEAN_t2m = Average Monthl",
+  "format": "declarative",
+  "id": "arcgis.b0361393d708.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Monthly COVID ENV Conditions All Variables \u2014 Monthly COVID ENV Condition 2Mi Simp",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b0361393d7084dd3b4f87cbca7b11cef",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b0361393d7084dd3b4f87cbca7b11cef",
+    "layerName": "Monthly_COVID_ENV_Condition_2Mi_Simp",
+    "license": "see upstream item/service terms",
+    "modified": 1643300221000,
+    "numViews": 710,
+    "owner": "_pjf927",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/UnTXoPXBYERF0OH6/arcgis/rest/services/Monthly_COVID_ENV_Conditions_All_Variables/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

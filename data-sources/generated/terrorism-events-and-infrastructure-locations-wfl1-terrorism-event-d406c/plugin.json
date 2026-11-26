@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/UVHSpElsHQnwNCps/arcgis/rest/services/Terrorism_Events_and_Infrastructure_Locations_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Terrorism Event' from 'Terrorism Events and Infrastructure Locations_WFL1'. Terrorism Events from 2002-2020 in Kabul Province with key infrastructure locations",
+  "format": "declarative",
+  "id": "arcgis.d406cf89f42b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Terrorism Events and Infrastructure Locations \u2014 Terrorism Event",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d406cf89f42b492092b1b97b27d96487",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d406cf89f42b492092b1b97b27d96487",
+    "layerName": "Terrorism Event",
+    "license": "see upstream item/service terms",
+    "modified": 1682880549000,
+    "numViews": 1335,
+    "owner": "km5200_ship",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/UVHSpElsHQnwNCps/arcgis/rest/services/Terrorism_Events_and_Infrastructure_Locations_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/CijXhfQhHrc77J4u/arcgis/rest/services/Typical_Weekend_Daytime_Air_Traffic/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Typical_Weekend_Daytime_Air_Traffic' from 'Typical Weekend Daytime Air Traffic'. Typical weekend daytime air traffic in the southern half of California",
+  "format": "declarative",
+  "id": "arcgis.21057d8be3bb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "Typical Weekend Daytime Air Traffic",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "21057d8be3bb437790c2c1f911155fb3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=21057d8be3bb437790c2c1f911155fb3",
+    "layerName": "Typical_Weekend_Daytime_Air_Traffic",
+    "license": "see upstream item/service terms",
+    "modified": 1749001455000,
+    "numViews": 317,
+    "owner": "bur.zbarrow",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/CijXhfQhHrc77J4u/arcgis/rest/services/Typical_Weekend_Daytime_Air_Traffic/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

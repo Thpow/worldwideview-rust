@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Pat8LQYI0Udhgy4G/arcgis/rest/services/HPCC_Powerlines_Buffer/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HPCC_Roads' from 'HPCC Powerlines Buffer'. Data used to create a 70ft buffer around powerlines within the HPCC burn scar",
+  "format": "declarative",
+  "id": "arcgis.d21295270b66.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "HPCC Powerlines Buffer \u2014 HPCC Roads",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d21295270b6645f8830fea0ff7d66514",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d21295270b6645f8830fea0ff7d66514",
+    "layerName": "HPCC_Roads",
+    "license": "see upstream item/service terms",
+    "modified": 1679430954000,
+    "numViews": 44,
+    "owner": "dheusinkveld_NMHU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Pat8LQYI0Udhgy4G/arcgis/rest/services/HPCC_Powerlines_Buffer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

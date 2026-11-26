@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/qhynoVw5T9yqhTn0/arcgis/rest/services/USDM_tarrant_county_tx/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USDM_tarrant_county_tx' from 'USDM_tarrant_county_tx'. US Drought Monitor data for Tarrant County",
+  "format": "declarative",
+  "id": "arcgis.07ea5aa8655c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "USDM tarrant county tx",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "07ea5aa8655c4f309a7afc7ca367721b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=07ea5aa8655c4f309a7afc7ca367721b",
+    "layerName": "USDM_tarrant_county_tx",
+    "license": "see upstream item/service terms",
+    "modified": 1774457183000,
+    "numViews": 16,
+    "owner": "lori.lewis1_tccd",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/qhynoVw5T9yqhTn0/arcgis/rest/services/USDM_tarrant_county_tx/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/gfpXnknjcY6QHKhU/arcgis/rest/services/StreamOrder_Wshed_USGSite/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USGS_FortCollins' from 'StreamOrder_Wshed_USGSite'. StreamOrder, Watershed, and USGS Site location of Fort Collins. For use in Poudre Canyon Flash Flood study",
+  "format": "declarative",
+  "id": "arcgis.ea2c60cdb64a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "StreamOrder Wshed USGSite \u2014 USGS FortCollins",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ea2c60cdb64a4d7c907463f50543fab9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ea2c60cdb64a4d7c907463f50543fab9",
+    "layerName": "USGS_FortCollins",
+    "license": "see upstream item/service terms",
+    "modified": 1715194495000,
+    "numViews": 347,
+    "owner": "kast_deagis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/gfpXnknjcY6QHKhU/arcgis/rest/services/StreamOrder_Wshed_USGSite/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

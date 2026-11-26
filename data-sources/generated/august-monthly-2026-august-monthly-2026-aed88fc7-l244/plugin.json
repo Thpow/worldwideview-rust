@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/SXbDpmb7xQkk44JV/arcgis/rest/services/August_Monthly_2026/FeatureServer/244/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'August_Monthly_2026' from 'August_Monthly_2026'. August 2026 monthly TN Drought Monitor Forage Loss layer",
+  "format": "declarative",
+  "id": "arcgis.aed88fc7690f.l244",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "August Monthly 2026",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aed88fc7690f4de2b8978d0f91555a1e",
+    "arcgisLayerId": 244,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aed88fc7690f4de2b8978d0f91555a1e",
+    "layerName": "August_Monthly_2026",
+    "license": "see upstream item/service terms",
+    "modified": 1789136461000,
+    "numViews": 48,
+    "owner": "daniel.jones4_nrcs",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/SXbDpmb7xQkk44JV/arcgis/rest/services/August_Monthly_2026/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

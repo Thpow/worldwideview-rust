@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ak2bo87wLfUpMrt1/arcgis/rest/services/Watershed_Streams/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Stream_clip_merge' from 'Watershed_Streams'. These are the streams within the sub-watersheds that the sPower solar farm sites will be placed.",
+  "format": "declarative",
+  "id": "arcgis.411bdc7304cc.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Watershed Streams \u2014 Stream clip merge",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "411bdc7304cc4f289d72554c360740bb",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=411bdc7304cc4f289d72554c360740bb",
+    "layerName": "Stream_clip_merge",
+    "license": "see upstream item/service terms",
+    "modified": 1597255569658,
+    "numViews": 1373,
+    "owner": "bzizzami_urichmond",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ak2bo87wLfUpMrt1/arcgis/rest/services/Watershed_Streams/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

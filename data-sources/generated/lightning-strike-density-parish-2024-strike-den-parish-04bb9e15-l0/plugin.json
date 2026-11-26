@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/MvofhWK1i5zOJjuj/arcgis/rest/services/Lightning_Strike_density_parish_2024/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Strike_den_parish' from 'Lightning_Strike_density_parish_2024'. 2024 Lightning density by parish Severe Thunderstorms \u2013 Vector (Polygon) \u2013 Barbados",
+  "format": "declarative",
+  "id": "arcgis.04bb9e15965b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Lightning Strike density parish 2024 \u2014 Strike den parish",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "04bb9e15965b481e9b89d11ea1df2d04",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=04bb9e15965b481e9b89d11ea1df2d04",
+    "layerName": "Strike_den_parish",
+    "license": "see upstream item/service terms",
+    "modified": 1770144748000,
+    "numViews": 257,
+    "owner": "Barbados_MetGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/MvofhWK1i5zOJjuj/arcgis/rest/services/Lightning_Strike_density_parish_2024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

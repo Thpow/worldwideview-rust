@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/zzN1kKcv4jyJtkCg/arcgis/rest/services/Data_Centers_OC/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Data_Centers_OC' from 'Data Centers OC_redplot'. Manually plotted data center plots in Orange County.",
+  "format": "declarative",
+  "id": "arcgis.12e85035ce92.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Data Centers OC redplot \u2014 Data Centers OC",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "12e85035ce924b398a77656cf9e83dd0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=12e85035ce924b398a77656cf9e83dd0",
+    "layerName": "Data_Centers_OC",
+    "license": "see upstream item/service terms",
+    "modified": 1773329760000,
+    "numViews": 2130,
+    "owner": "nagatan_ucirvine",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/zzN1kKcv4jyJtkCg/arcgis/rest/services/Data_Centers_OC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

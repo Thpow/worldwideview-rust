@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/DN2fPfpggEPlLhP6/arcgis/rest/services/Arctic_Sea_Ice_Extent/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Arctic_Sea_Ice_Extent' from 'Arctic_Sea_Ice_Extent'. NOAA Arctic Sea Ice Extent (2023 maximum extent)",
+  "format": "declarative",
+  "id": "arcgis.82f50d878c98.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Arctic Sea Ice Extent (Megan.Blackwood@stantec.com stantec)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "82f50d878c98402cab6240fb4a628fae",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=82f50d878c98402cab6240fb4a628fae",
+    "layerName": "Arctic_Sea_Ice_Extent",
+    "license": "see upstream item/service terms",
+    "modified": 1793900331000,
+    "numViews": 3484,
+    "owner": "Megan.Blackwood@stantec.com_stantec",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/DN2fPfpggEPlLhP6/arcgis/rest/services/Arctic_Sea_Ice_Extent/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

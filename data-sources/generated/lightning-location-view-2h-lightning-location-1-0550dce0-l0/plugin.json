@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/yhXgFcLJESwFP7uY/arcgis/rest/services/lightning_location_1_view2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'lightning_location_1' from 'lightning_location_view_2h'.",
+  "format": "declarative",
+  "id": "arcgis.0550dce0ff73.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "lightning location view 2h \u2014 lightning location 1",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0550dce0ff7342e4bb408256e6baadcb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0550dce0ff7342e4bb408256e6baadcb",
+    "layerName": "lightning_location_1",
+    "license": "see upstream item/service terms",
+    "modified": 1602657438000,
+    "numViews": 1642,
+    "owner": "shonan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/yhXgFcLJESwFP7uY/arcgis/rest/services/lightning_location_1_view2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

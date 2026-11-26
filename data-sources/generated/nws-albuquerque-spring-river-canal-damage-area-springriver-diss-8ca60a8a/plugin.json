@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/SpringRiver_diss/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SpringRiver_diss' from 'NWS Albuquerque - Spring River Canal Damage Area'. An area extending to 15 feet above the Spring River Drainage Canal in Roswell, NM. This polygon represents an area that experienced extensive flash flood damage during the historic flash flooding event in Roswell October 18, 2024. ",
+  "format": "declarative",
+  "id": "arcgis.8ca60a8a4985.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "NWS Albuquerque - Spring River Canal Damage Area \u2014 SpringRiver diss",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8ca60a8a498548a29a27ab4dee954e44",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8ca60a8a498548a29a27ab4dee954e44",
+    "layerName": "SpringRiver_diss",
+    "license": "see upstream item/service terms",
+    "modified": 1735572538000,
+    "numViews": 670,
+    "owner": "NWS.ABQ_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/SpringRiver_diss/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

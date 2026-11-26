@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/gmEC1e2ecZnyynki/arcgis/rest/services/ADM_GWR_Settlements_Pt_00/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ADM_GWR_Settlements_Pt_00' from 'ADM_GWR_Settlements_Pt_00'. The intended uses as identified by the stakeholders of the CSDS are: An authoritative gazetteer of populated places in South Sudan A dataset for searching for settlement names (including alternative spellings) A GIS dataset that can be used in mapping for location and orientation of humanitarian teams A GIS dataset with PCODES that can provide repo",
+  "format": "declarative",
+  "id": "arcgis.b7101403d135.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "ADM GWR Settlements Pt 00",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b7101403d13544f8af5d0023e9067162",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b7101403d13544f8af5d0023e9067162",
+    "layerName": "ADM_GWR_Settlements_Pt_00",
+    "license": "see upstream item/service terms",
+    "modified": 1793962247000,
+    "numViews": 593,
+    "owner": "orlaithtyrrell_GWR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/gmEC1e2ecZnyynki/arcgis/rest/services/ADM_GWR_Settlements_Pt_00/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

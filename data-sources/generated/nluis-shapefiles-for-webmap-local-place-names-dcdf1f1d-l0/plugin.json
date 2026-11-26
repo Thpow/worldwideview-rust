@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/oRWmoPPtXpdPlArx/arcgis/rest/services/NLUIS_shapefiles_for_Webmap/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Local_Place_Names' from 'NLUIS_shapefiles_for_Webmap'.",
+  "format": "declarative",
+  "id": "arcgis.dcdf1f1de7aa.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "NLUIS shapefiles for Webmap \u2014 Local Place Names",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dcdf1f1de7aa4a60bb97d8f0cb42066b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dcdf1f1de7aa4a60bb97d8f0cb42066b",
+    "layerName": "Local_Place_Names",
+    "license": "see upstream item/service terms",
+    "modified": 1709239446000,
+    "numViews": 2025,
+    "owner": "tsagriff_kivia",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/oRWmoPPtXpdPlArx/arcgis/rest/services/NLUIS_shapefiles_for_Webmap/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

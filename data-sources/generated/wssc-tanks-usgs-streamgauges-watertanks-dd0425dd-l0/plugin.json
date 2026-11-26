@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/2AMmryypyA0xa1To/arcgis/rest/services/WSSC_Tanks_USGS_StreamGauges/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WaterTanks' from 'WSSC_Tanks_USGS_StreamGauges'. Click on tank or stream gauge and see stream gauge graph",
+  "format": "declarative",
+  "id": "arcgis.dd0425dd88e3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "WSSC Tanks USGS Stream Gauges \u2014 WaterTanks",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dd0425dd88e3426e816c4922350d7494",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dd0425dd88e3426e816c4922350d7494",
+    "layerName": "WaterTanks",
+    "license": "see upstream item/service terms",
+    "modified": 1770219609000,
+    "numViews": 2147,
+    "owner": "jkasprz@wsscwater.com",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/2AMmryypyA0xa1To/arcgis/rest/services/WSSC_Tanks_USGS_StreamGauges/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

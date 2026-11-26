@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/4XnW0LugjJEsZM3v/arcgis/rest/services/FEMA_NRI_CensusTracts_update/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FEMA_NRI_CensusTracts_update' from 'FEMA_NRI_CensusTracts_update'. The National Risk Index is a dataset and online tool to help illustrate the United States. communities most at risk for 18 hazard types: Avalanche, Coastal Flooding, Cold Wave, Drought, Earthquake, Hail, Heat Wave, Hurricane, Ice Storm, Landslide, Lightning, Riverine Flooding, Strong Wind, Tornado, Tsunami, Volcanic Activity, Wildfire, and Winter W",
+  "format": "declarative",
+  "id": "arcgis.265cd44e25a4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "FEMA NRI Census Tracts update",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "265cd44e25a44c1cbdd298ee923b9cd9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=265cd44e25a44c1cbdd298ee923b9cd9",
+    "layerName": "FEMA_NRI_CensusTracts_update",
+    "license": "see upstream item/service terms",
+    "modified": 1699297447000,
+    "numViews": 2157,
+    "owner": "sm863134_csungis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/4XnW0LugjJEsZM3v/arcgis/rest/services/FEMA_NRI_CensusTracts_update/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

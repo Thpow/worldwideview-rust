@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Tt2iDHouBsS4VJzu/arcgis/rest/services/L9_PC_90272/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'L9_PC_90272' from 'Post-Fire, Pacific Palisades (90272), Soil Moisture Index (Landsat 9, captured 04/20/25)'. Post-Pacific Palisades, with a PAIRWISE CLIP of the 90272 zip code, fire soil moisture index created using a derivative of the NWDI equation; the higher the value, the better soil moisture. Landsat 9 captured from 04/20/2025. Uploaded 1109 05/05/2025.",
+  "format": "declarative",
+  "id": "arcgis.74d719a5e4e1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NWDI equation",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "74d719a5e4e148a1927bc063f986b58c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=74d719a5e4e148a1927bc063f986b58c",
+    "layerName": "L9_PC_90272",
+    "license": "see upstream item/service terms",
+    "modified": 1747155859000,
+    "numViews": 1036,
+    "owner": "victor.norwid_ladbs",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Tt2iDHouBsS4VJzu/arcgis/rest/services/L9_PC_90272/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

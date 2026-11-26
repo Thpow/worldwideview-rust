@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/8k2PygHqghVevhzy/arcgis/rest/services/ESVA_Drought_2025/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'esva_2025_drought_labeled' from 'ESVA Drought 2025'. Extreme severity on the ESVA projections for 2025 from U.S. Drought Monitor",
+  "format": "declarative",
+  "id": "arcgis.520b09dbcb32.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "ESVA Drought 2025 \u2014 esva 2025 drought labeled",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "520b09dbcb3247d0ab4a73eaf7963ba2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=520b09dbcb3247d0ab4a73eaf7963ba2",
+    "layerName": "esva_2025_drought_labeled",
+    "license": "see upstream item/service terms",
+    "modified": 1745847420000,
+    "numViews": 3839,
+    "owner": "cw3vy_uvalibrary",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/8k2PygHqghVevhzy/arcgis/rest/services/ESVA_Drought_2025/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

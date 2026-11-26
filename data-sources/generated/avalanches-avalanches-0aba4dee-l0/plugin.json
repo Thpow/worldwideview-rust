@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/yhIfgvwxY3mhZjvt/arcgis/rest/services/Avalanches/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Avalanches' from 'Avalanches'. This data is created in support of the Asian Development Bank Project TA-9220 GEO: LIVABLE URBAN AREAS: INTEGRATED URBAN PLANS FOR BALANCED REGIONAL DEVELOPMENT.",
+  "format": "declarative",
+  "id": "arcgis.0aba4dee00b3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Avalanches",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0aba4dee00b341ef99162460b580bcce",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0aba4dee00b341ef99162460b580bcce",
+    "layerName": "Avalanches",
+    "license": "see upstream item/service terms",
+    "modified": 1773442701000,
+    "numViews": 845,
+    "owner": "Trista.Kobluskie_Otak",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/yhIfgvwxY3mhZjvt/arcgis/rest/services/Avalanches/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

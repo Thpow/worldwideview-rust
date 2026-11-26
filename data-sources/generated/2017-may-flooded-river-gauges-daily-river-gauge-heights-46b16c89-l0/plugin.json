@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/jWXb6JPWtBjOCalT/arcgis/rest/services/2017_may_flooded_river_gauges/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Daily River Gauge Heights' from '2017_may_flooded_river_gauges'. River gauges over flood stage for the State of Missouri. April 2017",
+  "format": "declarative",
+  "id": "arcgis.46b16c8918ca.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "2017 may flooded river gauges \u2014 Daily River Gauge Heights",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "46b16c8918ca409cbdf416642accd0c8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=46b16c8918ca409cbdf416642accd0c8",
+    "layerName": "Daily River Gauge Heights",
+    "license": "see upstream item/service terms",
+    "modified": 1782338255000,
+    "numViews": 2091,
+    "owner": "wolfeb_MOSEMA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/jWXb6JPWtBjOCalT/arcgis/rest/services/2017_may_flooded_river_gauges/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

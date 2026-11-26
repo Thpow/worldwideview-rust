@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Zxw8gI8UkHX9cIwx/arcgis/rest/services/ACR_802_Proof_of_Additionality/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cleared_for_LU_change' from 'ACR 802 Proof of Additionality'. This layer is derived from scanning Google Earth Pro historical satellite images to identify points of permanent land use change over time and sites of clearcuts through time. Land use changes include locations where forested areas were cleared for: housing, agriculture (poultry barns, pasture land, crop fields), and industrial uses (quarries, fact",
+  "format": "declarative",
+  "id": "arcgis.abb21a5f0ae6.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "ACR 802 Proof of Additionality \u2014 Cleared for LU change",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "abb21a5f0ae64be192cb5a9369b47280",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=abb21a5f0ae64be192cb5a9369b47280",
+    "layerName": "Cleared_for_LU_change",
+    "license": "see upstream item/service terms",
+    "modified": 1708438783000,
+    "numViews": 3312,
+    "owner": "tfranks2",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Zxw8gI8UkHX9cIwx/arcgis/rest/services/ACR_802_Proof_of_Additionality/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

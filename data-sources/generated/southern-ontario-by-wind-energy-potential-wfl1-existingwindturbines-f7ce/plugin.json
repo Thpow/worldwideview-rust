@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/EXyRv0dqed53BmG2/arcgis/rest/services/Southern_Ontario_by_Wind_Energy_Potential_WFL1/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ExistingWindTurbines' from 'Southern Ontario by Wind Energy Potential_WFL1'. renewable energy, wind farms, Southern Ontario",
+  "format": "declarative",
+  "id": "arcgis.f7cec373c8f4.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Southern Ontario by Wind Energy Potential \u2014 Existing Wind Turbines",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f7cec373c8f4455899acec1ead9316c8",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f7cec373c8f4455899acec1ead9316c8",
+    "layerName": "ExistingWindTurbines",
+    "license": "see upstream item/service terms",
+    "modified": 1732142889000,
+    "numViews": 3573,
+    "owner": "fernandz_UofGuelph7",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/EXyRv0dqed53BmG2/arcgis/rest/services/Southern_Ontario_by_Wind_Energy_Potential_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

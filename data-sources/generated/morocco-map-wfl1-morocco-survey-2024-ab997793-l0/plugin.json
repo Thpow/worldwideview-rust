@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/nWtIn5OJPjz4nWP7/arcgis/rest/services/Morocco_Map_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Morocco Survey 2024' from 'Morocco Map_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.ab9977936a3e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Morocco Map \u2014 Morocco Survey 2024",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ab9977936a3e4b138701ca5ec1809f2c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ab9977936a3e4b138701ca5ec1809f2c",
+    "layerName": "Morocco Survey 2024",
+    "license": "see upstream item/service terms",
+    "modified": 1745598931000,
+    "numViews": 791,
+    "owner": "cesar.alvarez@uni_a.de_uni_augsburg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/nWtIn5OJPjz4nWP7/arcgis/rest/services/Morocco_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

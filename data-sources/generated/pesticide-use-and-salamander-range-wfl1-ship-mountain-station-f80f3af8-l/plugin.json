@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/wXYNaciObHUosEnt/arcgis/rest/services/Pesticide_Use_and_Salamander_Range_WFL1/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ship Mountain Station' from 'Pesticide Use and Salamander Range_WFL1'. 2018 pesticide use in the Smith River watershed calculated in square feet of treated area divided by township is shown in yellow circles. The Del Norte salamander habitat range is shown with a lime green line.",
+  "format": "declarative",
+  "id": "arcgis.f80f3af822ea.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Pesticide Use and Salamander Range \u2014 Ship Mountain Station",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f80f3af822ea4b9bacf0bf2ea8fc9d1e",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f80f3af822ea4b9bacf0bf2ea8fc9d1e",
+    "layerName": "Ship Mountain Station",
+    "license": "see upstream item/service terms",
+    "modified": 1646960222000,
+    "numViews": 1179,
+    "owner": "mriddle01",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/wXYNaciObHUosEnt/arcgis/rest/services/Pesticide_Use_and_Salamander_Range_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

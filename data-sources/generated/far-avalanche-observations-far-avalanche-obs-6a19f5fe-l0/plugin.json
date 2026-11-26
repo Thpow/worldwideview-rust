@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/xYjDUN35YwdCEcMm/arcgis/rest/services/service_d0420614afc647ac8872af8d3cd41c17/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FAR_Avalanche_Obs' from 'FAR Avalanche Observations'.",
+  "format": "declarative",
+  "id": "arcgis.6a19f5fea0c9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "FAR Avalanche Observations \u2014 FAR Avalanche Obs (BGIS DT W20 Nathan Kneisel)",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6a19f5fea0c9409d8607563a88421e41",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6a19f5fea0c9409d8607563a88421e41",
+    "layerName": "FAR_Avalanche_Obs",
+    "license": "see upstream item/service terms",
+    "modified": 1592934711000,
+    "numViews": 1874,
+    "owner": "BGIS_DT_W20_NathanKneisel",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/xYjDUN35YwdCEcMm/arcgis/rest/services/service_d0420614afc647ac8872af8d3cd41c17/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

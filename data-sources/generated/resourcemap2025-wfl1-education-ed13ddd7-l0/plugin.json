@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/AHceMM1rgSTXkBhM/arcgis/rest/services/ResourceMap2025_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Education' from 'ResourceMap2025_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.ed13ddd73d28.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Resource Map2025 \u2014 Education",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ed13ddd73d284ae8bca1169d2d7ea13c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ed13ddd73d284ae8bca1169d2d7ea13c",
+    "layerName": "Education",
+    "license": "see upstream item/service terms",
+    "modified": 1759278095000,
+    "numViews": 4050,
+    "owner": "n01519791_UNFGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/AHceMM1rgSTXkBhM/arcgis/rest/services/ResourceMap2025_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

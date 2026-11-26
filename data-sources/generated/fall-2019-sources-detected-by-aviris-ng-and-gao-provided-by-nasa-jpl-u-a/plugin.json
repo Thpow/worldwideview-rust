@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/HJzJQeO8rbTv2jiF/arcgis/rest/services/JPL_and_UAZ_Sources_detected_by_AVARIS_NG_and_GAO/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sources' from 'Fall 2019 Sources detected by AVIRIS-NG and GAO provided by NASA-JPL / U. Arizona'. This dataset includes the aggregated emission sources detected during the Fall 2019 deployment of the AVIRIS-NG and GAO aircraft in the Permian Basin. Operator attribution as well as dates of first and last detection are determined by EDF and their details are available in the project methodology here: https://www.edf.org/sites/default/files/docume",
+  "format": "declarative",
+  "id": "arcgis.e647d5a50941.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Fall 2019 Sources detected by Aviris-NG and GAO provided by NASA-JPL / U. Arizona \u2014 Sources",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e647d5a509414280aa7a1fa9e04d5631",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e647d5a509414280aa7a1fa9e04d5631",
+    "layerName": "Sources",
+    "license": "see upstream item/service terms",
+    "modified": 1646765070000,
+    "numViews": 3577,
+    "owner": "StoneEnvironmental_edfmaps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/HJzJQeO8rbTv2jiF/arcgis/rest/services/JPL_and_UAZ_Sources_detected_by_AVARIS_NG_and_GAO/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

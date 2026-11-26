@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/fNDSmjeOehME2psY/arcgis/rest/services/RESS_Activities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RESS_Activities' from 'RESS Activities'. Through the Resilient Estuaries of the Salish Sea project, we are working to identify and restore estuaries that will provide crucial ecological hotspots as the oceans are altered from climate change. Estuaries are formed where the freshwater from rivers meets the saltwater ocean and mixes. They are important ecosystems for both the land and sea: t",
+  "format": "declarative",
+  "id": "arcgis.bc8eb96a1384.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "RESS Activities",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bc8eb96a1384491db0a48313af2262a7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bc8eb96a1384491db0a48313af2262a7",
+    "layerName": "RESS_Activities",
+    "license": "see upstream item/service terms",
+    "modified": 1773703463000,
+    "numViews": 2545,
+    "owner": "RESS_1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/fNDSmjeOehME2psY/arcgis/rest/services/RESS_Activities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

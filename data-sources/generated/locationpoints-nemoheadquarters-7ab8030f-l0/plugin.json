@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/U8xJBTiAx2RGR2e2/arcgis/rest/services/LocationPoints/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NEMOHeadquarters' from 'LocationPoints'. HQ and Observatory",
+  "format": "declarative",
+  "id": "arcgis.7ab8030f48f3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Location Points \u2014 NEMO Headquarters",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7ab8030f48f3420489c0003aad81804f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7ab8030f48f3420489c0003aad81804f",
+    "layerName": "NEMOHeadquarters",
+    "license": "see upstream item/service terms",
+    "modified": 1560502605000,
+    "numViews": 655,
+    "owner": "C.Wood_11_edinuniv",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/U8xJBTiAx2RGR2e2/arcgis/rest/services/LocationPoints/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/OoHBsnqevYljcMGr/arcgis/rest/services/Buffer_of_USA_Current_Wildfires___Caldor/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Buffer_of_USA_Current_Wildfires___Caldor' from 'Buffer_of_USA_Current_Wildfires___Caldor'. Feature layer generated from Buffer",
+  "format": "declarative",
+  "id": "arcgis.ee2da7416c28.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Buffer of USA Current Wildfires Caldor",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ee2da7416c2848848d5dc2404968b470",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ee2da7416c2848848d5dc2404968b470",
+    "layerName": "Buffer_of_USA_Current_Wildfires___Caldor",
+    "license": "see upstream item/service terms",
+    "modified": 1631810087000,
+    "numViews": 160,
+    "owner": "weirbj_JMU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/OoHBsnqevYljcMGr/arcgis/rest/services/Buffer_of_USA_Current_Wildfires___Caldor/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

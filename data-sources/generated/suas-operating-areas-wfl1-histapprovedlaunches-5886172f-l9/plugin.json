@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/TSIJRCUq2X813XVI/arcgis/rest/services/sUAS_Operating_Areas_WFL1/FeatureServer/9/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HistApprovedLaunches' from 'sUAS Operating Areas_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.5886172f74a8.l9",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "sUAS Operating Areas \u2014 Hist Approved Launches",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5886172f74a84a2e8b60e384df0e5c69",
+    "arcgisLayerId": 9,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5886172f74a84a2e8b60e384df0e5c69",
+    "layerName": "HistApprovedLaunches",
+    "license": "see upstream item/service terms",
+    "modified": 1741885557000,
+    "numViews": 2483,
+    "owner": "carter.kelly@westpoint.edu_usma",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/TSIJRCUq2X813XVI/arcgis/rest/services/sUAS_Operating_Areas_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

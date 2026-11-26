@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/Class_Airspace_low/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Class_Airspace_low_polygons' from 'Class_Airspace_low'. FAA Class Airspace layer filtered to only features that are 1200' or below",
+  "format": "declarative",
+  "id": "arcgis.cd41cc55ccc1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Class Airspace low \u2014 Class Airspace low polygons",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cd41cc55ccc144c3a66e4a022fe2538f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cd41cc55ccc144c3a66e4a022fe2538f",
+    "layerName": "Class_Airspace_low_polygons",
+    "license": "see upstream item/service terms",
+    "modified": 1701269281000,
+    "numViews": 2817,
+    "owner": "jakee_stoltz",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/mnhQTdIYDA7UoY2l/arcgis/rest/services/Class_Airspace_low/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

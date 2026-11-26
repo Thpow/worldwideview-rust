@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/dfT61c32c1gxWMZ8/arcgis/rest/services/survey123_a8177acbacf0409585401f012752947f_form/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'EFL soil Moisture_form'.",
+  "format": "declarative",
+  "id": "arcgis.ce8114752794.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "EFL soil Moisture form \u2014 survey",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ce8114752794447f8fd4c5941bd62ce7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ce8114752794447f8fd4c5941bd62ce7",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1719789481000,
+    "numViews": 6,
+    "owner": "stmarysadmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/dfT61c32c1gxWMZ8/arcgis/rest/services/survey123_a8177acbacf0409585401f012752947f_form/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

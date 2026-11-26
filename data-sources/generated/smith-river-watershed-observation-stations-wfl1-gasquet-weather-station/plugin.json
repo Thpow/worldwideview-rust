@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/wXYNaciObHUosEnt/arcgis/rest/services/Smith_River_Watershed_Observation_Stations_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Gasquet Weather Station' from 'Smith River Watershed Observation Stations_WFL1'. Precipitation stations, weather stations, and one stream gauge are shown inside the boundary of the Smith River watershed. ",
+  "format": "declarative",
+  "id": "arcgis.e86cf595429b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Smith River Watershed Observation Stations \u2014 Gasquet Weather Station",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e86cf595429b45ed86673cfb34efa6bb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e86cf595429b45ed86673cfb34efa6bb",
+    "layerName": "Gasquet Weather Station",
+    "license": "see upstream item/service terms",
+    "modified": 1645153915000,
+    "numViews": 236,
+    "owner": "mriddle01",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/wXYNaciObHUosEnt/arcgis/rest/services/Smith_River_Watershed_Observation_Stations_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

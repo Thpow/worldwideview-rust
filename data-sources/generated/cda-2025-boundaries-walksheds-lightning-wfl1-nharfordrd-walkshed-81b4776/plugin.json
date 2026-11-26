@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/tWqRedXf9fTJwrXB/arcgis/rest/services/CDA_2025_Boundaries___Walksheds_Lightning_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NHarfordRd_Walkshed' from 'CDA 2025 Boundaries _ Walksheds_Lightning_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.81b4776bdcf9.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "CDA 2025 Boundaries Walksheds Lightning \u2014 NHarfordRd Walkshed",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "81b4776bdcf941608bb0c0a39bf8d934",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=81b4776bdcf941608bb0c0a39bf8d934",
+    "layerName": "NHarfordRd_Walkshed",
+    "license": "see upstream item/service terms",
+    "modified": 1750800817000,
+    "numViews": 789,
+    "owner": "SRA_BDC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/tWqRedXf9fTJwrXB/arcgis/rest/services/CDA_2025_Boundaries___Walksheds_Lightning_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/BuDSiwZVG3gNaQUz/arcgis/rest/services/Wild_Orchids_Observatory_WFL1/FeatureServer/17/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'W2O' from 'Wild Orchids Observatory_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.ebb96b49eedd.l17",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Wild Orchids Observatory \u2014 W2O",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ebb96b49eedd4a39af1e06d3127296c2",
+    "arcgisLayerId": 17,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ebb96b49eedd4a39af1e06d3127296c2",
+    "layerName": "W2O",
+    "license": "see upstream item/service terms",
+    "modified": 1702208352000,
+    "numViews": 673,
+    "owner": "a.lamoliere.21_abdn",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/BuDSiwZVG3gNaQUz/arcgis/rest/services/Wild_Orchids_Observatory_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

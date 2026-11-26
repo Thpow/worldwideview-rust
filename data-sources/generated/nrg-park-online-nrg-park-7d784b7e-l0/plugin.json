@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/7xji3LyqWBR1PC5j/arcgis/rest/services/NRG_Park_ONLINE/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NRG_Park' from 'NRG_Park_ONLINE'. Critical Infrastructure around NRG Park, Houston in Southwest Region",
+  "format": "declarative",
+  "id": "arcgis.7d784b7e6799.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "NRG Park Online \u2014 NRG Park",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7d784b7e679947448727fee1a04bb160",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7d784b7e679947448727fee1a04bb160",
+    "layerName": "NRG_Park",
+    "license": "see upstream item/service terms",
+    "modified": 1493453167000,
+    "numViews": 1423,
+    "owner": "focususa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/7xji3LyqWBR1PC5j/arcgis/rest/services/NRG_Park_ONLINE/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

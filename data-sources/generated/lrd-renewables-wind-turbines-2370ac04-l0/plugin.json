@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-ap1.arcgis.com/vh59f3ZyAEAhnejO/arcgis/rest/services/LRD_Renewables/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wind_Turbines' from 'LRD_Renewables'. LRD FOI Renewables",
+  "format": "declarative",
+  "id": "arcgis.2370ac046186.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-multipoint"
+  ],
+  "name": "LRD Renewables \u2014 Wind Turbines",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2370ac04618649159ff15dea2b9b57cd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2370ac04618649159ff15dea2b9b57cd",
+    "layerName": "Wind_Turbines",
+    "license": "see upstream item/service terms",
+    "modified": 1726028313000,
+    "numViews": 3909,
+    "owner": "hutcheon@cfa.vic.gov.au_viccfa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-ap1.arcgis.com/vh59f3ZyAEAhnejO/arcgis/rest/services/LRD_Renewables/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

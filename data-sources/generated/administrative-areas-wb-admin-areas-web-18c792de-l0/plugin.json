@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/PreAgUje3h7wiyyM/arcgis/rest/services/Administrative_Areas_WB/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'admin_areas_web' from 'Administrative_Areas_WB'. Administrative boundaries of the Palestinian Authority in the West Bank downloaded from Humanitarian Data Exchange. The data is sourced from the Palestinian Authority Ministry of Planning and from the year 2016.",
+  "format": "declarative",
+  "id": "arcgis.18c792de484c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Administrative Areas WB \u2014 admin areas web",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "18c792de484c421a8cc64036900b43aa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=18c792de484c421a8cc64036900b43aa",
+    "layerName": "admin_areas_web",
+    "license": "see upstream item/service terms",
+    "modified": 1524627215000,
+    "numViews": 2031,
+    "owner": "CurleySp2018",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/PreAgUje3h7wiyyM/arcgis/rest/services/Administrative_Areas_WB/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

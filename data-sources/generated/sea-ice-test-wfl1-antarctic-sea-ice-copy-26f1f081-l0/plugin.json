@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/kfmqp6kwSeDnDKNY/arcgis/rest/services/Sea_ice_test_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'antarctic_sea_ice_copy' from 'Sea_ice_test_WFL1'. timeline ",
+  "format": "declarative",
+  "id": "arcgis.26f1f0814938.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Sea ice test \u2014 antarctic sea ice",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "26f1f0814938499580de3890db9dcad4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=26f1f0814938499580de3890db9dcad4",
+    "layerName": "antarctic_sea_ice_copy",
+    "license": "see upstream item/service terms",
+    "modified": 1684791328000,
+    "numViews": 29,
+    "owner": "r_held_cc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/kfmqp6kwSeDnDKNY/arcgis/rest/services/Sea_ice_test_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/QPnoxtBFXm6yYtyc/arcgis/rest/services/LightningStrikesSR/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LightningStrikesSR' from 'W10 - Lightning Strikes  '. A feature layer is created for collecting data on lightning strikes in Sedona, Arizona using mobile field maps. The layer allows users to capture location and attribute information on lightning strikes, and can be used to analyze patterns and trends.",
+  "format": "declarative",
+  "id": "arcgis.6e1e2e3d2fab.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "W10 - Lightning Strikes \u2014 Lightning Strikes SR",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6e1e2e3d2fab4bc9a2109bff22e0a5ec",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6e1e2e3d2fab4bc9a2109bff22e0a5ec",
+    "layerName": "LightningStrikesSR",
+    "license": "see upstream item/service terms",
+    "modified": 1746379226000,
+    "numViews": 335,
+    "owner": "snramos14",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/QPnoxtBFXm6yYtyc/arcgis/rest/services/LightningStrikesSR/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

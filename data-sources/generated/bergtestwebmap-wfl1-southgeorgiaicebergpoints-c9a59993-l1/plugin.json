@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/qTQ6qYkHpxlu0G82/arcgis/rest/services/BergTestWebMap_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SouthGeorgiaIcebergPOINTS' from 'BergTestWebMap_WFL1'. ICESat-2 Berg Test",
+  "format": "declarative",
+  "id": "arcgis.c9a599939c20.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Berg Test \u2014 South Georgia Iceberg Points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c9a599939c204ed985f31ba7b8d3e257",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c9a599939c204ed985f31ba7b8d3e257",
+    "layerName": "SouthGeorgiaIcebergPOINTS",
+    "license": "see upstream item/service terms",
+    "modified": 1648140479000,
+    "numViews": 177,
+    "owner": "jeun_UofMD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/qTQ6qYkHpxlu0G82/arcgis/rest/services/BergTestWebMap_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

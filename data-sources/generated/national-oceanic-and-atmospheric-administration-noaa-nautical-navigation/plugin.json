@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://coast.noaa.gov/arcgis/rest/services/Hosted/AtoNs/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Aids to Navigation' from 'National Oceanic and Atmospheric Administration NOAA Nautical Navigation Aids (NAVAID) Locations'. This data set identifies aids to navigation, or ATONs, such as lights, signals, buoys, and day beacons, that are intended to assist a navigator to determine position or safe course, or to warn of dangers or obstructions to navigation. The U.S. Coast Guard is responsible for ensuring that this network is up to date and functioning properly so recrea",
+  "format": "declarative",
+  "id": "arcgis.6fd632108b01.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "National Oceanic and Atmospheric Administration NOAA Nautical Navigation Aids (Navaid)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6fd632108b01400182846b0b0987eaee",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6fd632108b01400182846b0b0987eaee",
+    "layerName": "Aids to Navigation",
+    "license": "see upstream item/service terms",
+    "modified": 1763476758000,
+    "numViews": 238,
+    "owner": "amber.dashnaw.ctr",
+    "packageVersion": 1,
+    "serviceUrl": "https://coast.noaa.gov/arcgis/rest/services/Hosted/AtoNs/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/PreAgUje3h7wiyyM/arcgis/rest/services/Oslo_Areas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'oslo_borders_web' from 'Oslo_Areas'. Polygon layer downloaded from Humanitarian Data Exchange of the areas of control in the West Bank as determined by the Oslo Accords.",
+  "format": "declarative",
+  "id": "arcgis.b63c9b62ce6d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Oslo Areas \u2014 oslo borders web",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b63c9b62ce6d48b8b17969f7d97bc289",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b63c9b62ce6d48b8b17969f7d97bc289",
+    "layerName": "oslo_borders_web",
+    "license": "see upstream item/service terms",
+    "modified": 1524769312000,
+    "numViews": 2080,
+    "owner": "CurleySp2018",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/PreAgUje3h7wiyyM/arcgis/rest/services/Oslo_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

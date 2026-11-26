@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/KaHXE9OkiB9e63uE/arcgis/rest/services/60723845_NHI_Geographies_Community_Explorer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Natural Hazard Summaries - Census Designated Places' from 'Utah Natural Hazard Indicators By Geography'. Multi-scale Utah geography layers summarizing avalanche, earthquake, flooding, geologic hazard, wildfire, drought, and dam incident indicators. Current primary use case is the Natural Hazard Inventory Web Map.",
+  "format": "declarative",
+  "id": "arcgis.4fd46c9db537.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Utah Natural Hazard Indicators By Geography \u2014 Natural Hazard Summaries - Census Designated",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4fd46c9db53743fba40de71eb1a018ed",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4fd46c9db53743fba40de71eb1a018ed",
+    "layerName": "Natural Hazard Summaries - Census Designated Places",
+    "license": "see upstream item/service terms",
+    "modified": 1786731276000,
+    "numViews": 1799,
+    "owner": "austin.beck_utah_em",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/KaHXE9OkiB9e63uE/arcgis/rest/services/60723845_NHI_Geographies_Community_Explorer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

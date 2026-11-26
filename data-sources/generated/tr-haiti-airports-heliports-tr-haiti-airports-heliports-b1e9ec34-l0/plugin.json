@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/0HvWfm6i99NZFHqu/arcgis/rest/services/TR_Haiti_Airports_Heliports/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TR_Haiti_Airports_Heliports' from 'TR_Haiti_Airports_Heliports'.",
+  "format": "declarative",
+  "id": "arcgis.b1e9ec34782d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "TR Haiti Airports Heliports",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b1e9ec34782d4259a4b8b318b3109b18",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b1e9ec34782d4259a4b8b318b3109b18",
+    "layerName": "TR_Haiti_Airports_Heliports",
+    "license": "see upstream item/service terms",
+    "modified": 1629478019000,
+    "numViews": 947,
+    "owner": "ed.amrhein-tr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/0HvWfm6i99NZFHqu/arcgis/rest/services/TR_Haiti_Airports_Heliports/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

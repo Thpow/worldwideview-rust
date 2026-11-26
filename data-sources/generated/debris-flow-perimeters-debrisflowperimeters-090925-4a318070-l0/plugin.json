@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/DebrisFlowPerimeters_090925/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DebrisFlowPerimeters_090925' from 'Debris Flow Perimeters'. A feature layer of locations of burn scars and debris flow areas (as of 4/20/2026) across the state of Utah that have impacted a UDOT road or are currently being monitored by the UDOT Weather Operations group for a potential debris flow. New burn scars of note (as of 6/29/2026 8:00 AM): Cherry, Cottonwood, Iron, Tower, and Wild Goose. These fire pe",
+  "format": "declarative",
+  "id": "arcgis.4a31807090fe.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Debris Flow Perimeters \u2014 Debris Flow Perimeters 090925",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4a31807090fe4309a971702c651e4a3f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4a31807090fe4309a971702c651e4a3f",
+    "layerName": "DebrisFlowPerimeters_090925",
+    "license": "see upstream item/service terms",
+    "modified": 1791997617000,
+    "numViews": 872,
+    "owner": "coppermann@utah.gov_uplan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/DebrisFlowPerimeters_090925/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

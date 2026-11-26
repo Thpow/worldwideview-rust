@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/qTQ6qYkHpxlu0G82/arcgis/rest/services/Utility_Scale_Solar_Tax_Parcels_in_MD/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Transmission_Lines' from 'Utility Scale Solar Tax Parcels in MD'. All tax parcels, as of Feb 2024, involved with utility scale solar development in MD",
+  "format": "declarative",
+  "id": "arcgis.bc34da658f2a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Utility Scale Solar Tax Parcels in MD \u2014 Transmission Lines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bc34da658f2a4a94820c127197a1f3c5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bc34da658f2a4a94820c127197a1f3c5",
+    "layerName": "Transmission_Lines",
+    "license": "see upstream item/service terms",
+    "modified": 1707946247000,
+    "numViews": 3452,
+    "owner": "thilmany_UofMD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/qTQ6qYkHpxlu0G82/arcgis/rest/services/Utility_Scale_Solar_Tax_Parcels_in_MD/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

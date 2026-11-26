@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/hUHgAsZW6zMLPuqs/arcgis/rest/services/SIS_Network/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Unified Freight Gateway (SIS)' from 'SIS Network'. FL SIS Network, retrieved December 2025. Captures roads, railways, ports, and other features.",
+  "format": "declarative",
+  "id": "arcgis.0e3c5fd7e73a.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "SIS Network \u2014 Unified Freight Gateway (SIS)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0e3c5fd7e73a4ebdb84fc252a6eb4908",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0e3c5fd7e73a4ebdb84fc252a6eb4908",
+    "layerName": "Unified Freight Gateway (SIS)",
+    "license": "see upstream item/service terms",
+    "modified": 1768231672000,
+    "numViews": 461,
+    "owner": "rpg_kohl",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/hUHgAsZW6zMLPuqs/arcgis/rest/services/SIS_Network/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

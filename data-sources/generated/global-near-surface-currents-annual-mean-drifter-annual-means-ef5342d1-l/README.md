@@ -1,4 +1,4 @@
-# Global near-surface currents (annual mean) — drifter annual means
+# Global near-surface currents (annual mean) — drifter annual means (rgarnier esrifrance)
 
 WorldWideView Rust data-source package for `arcgis.ef5342d164ba.l0`.
 

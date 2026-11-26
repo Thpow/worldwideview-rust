@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/eUojMuy5Eg30NbG6/arcgis/rest/services/Solar_farm_no_development_sites_not_within_50m_of_roads/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'OverlayedFeatures' from 'Solar_farm_no_development_sites_not_within_50m_of_roads'. Feature layer generated from Overlay layers",
+  "format": "declarative",
+  "id": "arcgis.10dd3ff37715.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Solar farm no development sites not within 50m of roads \u2014 Overlayed Features",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "10dd3ff377154a249b441197fbdb38ea",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=10dd3ff377154a249b441197fbdb38ea",
+    "layerName": "OverlayedFeatures",
+    "license": "see upstream item/service terms",
+    "modified": 1702511651000,
+    "numViews": 107,
+    "owner": "19170505_OxfordBrookes",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/eUojMuy5Eg30NbG6/arcgis/rest/services/Solar_farm_no_development_sites_not_within_50m_of_roads/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

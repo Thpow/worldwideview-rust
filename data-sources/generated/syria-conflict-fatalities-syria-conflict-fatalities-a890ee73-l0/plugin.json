@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Syria_Conflict_Fatalities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Syria_Conflict_Fatalities' from 'Syria Conflict Fatalities'.",
+  "format": "declarative",
+  "id": "arcgis.a890ee733fb1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Syria Conflict Fatalities",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a890ee733fb14bc280135208cc9aa860",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a890ee733fb14bc280135208cc9aa860",
+    "layerName": "Syria_Conflict_Fatalities",
+    "license": "see upstream item/service terms",
+    "modified": 1624489790000,
+    "numViews": 4056,
+    "owner": "mstailey_asu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/0OPQIK59PJJqLK0A/arcgis/rest/services/Syria_Conflict_Fatalities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

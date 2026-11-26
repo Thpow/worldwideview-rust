@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/gfpXnknjcY6QHKhU/arcgis/rest/services/UpperPoudreWatershed_and_NWIS_site/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1999"
+  },
+  "description": "ArcGIS FeatureServer layer 'globalwatershedpoint' from 'UpperPoudreWatershed_and_NWIS_site'. NWIS location from Streamstats and watershed of the location",
+  "format": "declarative",
+  "id": "arcgis.2141e76a64f7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Upper Poudre Watershed and NWIS site \u2014 globalwatershedpoint",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1999
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2141e76a64f746c6b39844d35ff24a4f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2141e76a64f746c6b39844d35ff24a4f",
+    "layerName": "globalwatershedpoint",
+    "license": "see upstream item/service terms",
+    "modified": 1715194493000,
+    "numViews": 482,
+    "owner": "kast_deagis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/gfpXnknjcY6QHKhU/arcgis/rest/services/UpperPoudreWatershed_and_NWIS_site/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

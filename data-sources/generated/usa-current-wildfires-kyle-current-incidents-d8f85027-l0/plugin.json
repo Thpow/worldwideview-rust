@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services4.arcgis.com/qyXbcmIW5f9UB6HS/arcgis/rest/services/USA_Current_Wildfires_Kyle/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1999"
+  },
+  "description": "ArcGIS FeatureServer layer 'Current_Incidents' from 'USA Current Wildfires Kyle'. September 2, 2025",
+  "format": "declarative",
+  "id": "arcgis.d8f85027ad6e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "USA Current Wildfires Kyle \u2014 Current Incidents",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1999
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d8f85027ad6e4682816c6fd7a9c5cd9d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d8f85027ad6e4682816c6fd7a9c5cd9d",
+    "layerName": "Current_Incidents",
+    "license": "see upstream item/service terms",
+    "modified": 1756826619000,
+    "numViews": 149,
+    "owner": "1094489_JCH_JCHSci",
+    "packageVersion": 1,
+    "serviceUrl": "https://services4.arcgis.com/qyXbcmIW5f9UB6HS/arcgis/rest/services/USA_Current_Wildfires_Kyle/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

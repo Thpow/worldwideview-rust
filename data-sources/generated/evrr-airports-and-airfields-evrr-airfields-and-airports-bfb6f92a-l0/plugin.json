@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/k6qYKnqZtsY84sqK/arcgis/rest/services/EVRR_Airports_and_airfields/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EVRR airfields and airports' from 'EVRR_Airports_and_airfields'. EVRR airfields and airports",
+  "format": "declarative",
+  "id": "arcgis.bfb6f92a9c88.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "EVRR Airports and airfields \u2014 EVRR airfields and airports",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bfb6f92a9c884547806f597e01ed4566",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bfb6f92a9c884547806f597e01ed4566",
+    "layerName": "EVRR airfields and airports",
+    "license": "see upstream item/service terms",
+    "modified": 1421245766000,
+    "numViews": 1394,
+    "owner": "GPetersons",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/k6qYKnqZtsY84sqK/arcgis/rest/services/EVRR_Airports_and_airfields/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

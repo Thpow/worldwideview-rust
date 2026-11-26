@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/LvCBNZuwhTWWbvod/arcgis/rest/services/survey123_3d53d99884b94946bcc1067df1dd22c1_fieldworker/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'Feedback Form Lightning Talks_fieldworker'.",
+  "format": "declarative",
+  "id": "arcgis.e5b2a4adcc4b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Feedback Form Lightning Talks fieldworker \u2014 survey",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e5b2a4adcc4b49fd965c0bfe02316189",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e5b2a4adcc4b49fd965c0bfe02316189",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1583121272000,
+    "numViews": 294,
+    "owner": "yafmiharja",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/LvCBNZuwhTWWbvod/arcgis/rest/services/survey123_3d53d99884b94946bcc1067df1dd22c1_fieldworker/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/yuDfGMaoVTcDkkTj/arcgis/rest/services/EM3628NM_Sandbags/FeatureServer/20/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EM3628_Sandbags' from 'EM3628NM_Sandbags'. This layer displays the locations sandbag production, distribution, and staging/barricade locations for EM-3628-NM. This dataset is based off current operational needs and dynamics and is therefore subject to change.",
+  "format": "declarative",
+  "id": "arcgis.c06daaaff89f.l20",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "EM3628NM Sandbags \u2014 EM3628 Sandbags",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c06daaaff89f4b6b934a2806dd8a3d05",
+    "arcgisLayerId": 20,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c06daaaff89f4b6b934a2806dd8a3d05",
+    "layerName": "EM3628_Sandbags",
+    "license": "see upstream item/service terms",
+    "modified": 1772816353000,
+    "numViews": 394,
+    "owner": "admin_nmdhsem",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/yuDfGMaoVTcDkkTj/arcgis/rest/services/EM3628NM_Sandbags/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

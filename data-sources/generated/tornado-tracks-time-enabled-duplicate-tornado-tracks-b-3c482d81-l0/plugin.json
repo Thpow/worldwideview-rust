@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/V2PQwgZMTFfgM0Xu/arcgis/rest/services/Tornado_Tracks_Time_Enabled_Duplicate/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tornado_Tracks_B' from 'Tornado Tracks Time Enabled Duplicate'. This feature layer, utilizing data from the National Oceanic and Atmospheric Administration, displays tornadoes in the United States, Puerto Rico and U.S. Virgin Islands between 1950 and 2024. This layer is checked annually for updates. ",
+  "format": "declarative",
+  "id": "arcgis.3c482d81f4d3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Tornado Tracks Time Enabled Duplicate \u2014 Tornado Tracks B",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3c482d81f4d34f3dbd6d46caa0ff4862",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3c482d81f4d34f3dbd6d46caa0ff4862",
+    "layerName": "Tornado_Tracks_B",
+    "license": "see upstream item/service terms",
+    "modified": 1761229180000,
+    "numViews": 834,
+    "owner": "smarks27_virginiatech",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/V2PQwgZMTFfgM0Xu/arcgis/rest/services/Tornado_Tracks_Time_Enabled_Duplicate/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

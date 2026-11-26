@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/MRMS_24_Hour_Pass2_QPE_Ending_00Z_June_13_2025/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MRMS_24_Hour_Pass2_QPE_Ending_00Z_June_13_2025' from 'MRMS 24 Hour Pass2 QPE Ending 00Z June 13 2025'. Contour map of MRMS Pass 2 quantitative precipitation estimates for the 24 hours ending 00:00 UTC June 13, 2025.",
+  "format": "declarative",
+  "id": "arcgis.bead236c1f7c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "MRMS 24 Hour Pass2 QPE Ending 00Z June 13 2025",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bead236c1f7c42bb95eb257fa4369399",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bead236c1f7c42bb95eb257fa4369399",
+    "layerName": "MRMS_24_Hour_Pass2_QPE_Ending_00Z_June_13_2025",
+    "license": "see upstream item/service terms",
+    "modified": 1751306945000,
+    "numViews": 3557,
+    "owner": "NWS.EWX_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/MRMS_24_Hour_Pass2_QPE_Ending_00Z_June_13_2025/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

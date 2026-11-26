@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/96lfNAcn3OjhILZK/arcgis/rest/services/Street_Furniture_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ST_FURN_WATER_LEVEL_MONITORING' from 'Street Furniture_WFL1'. Collection of all the street furniture data in the precinct",
+  "format": "declarative",
+  "id": "arcgis.6e87af95ad14.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Street Furniture \u2014 ST FURN WATER LEVEL Monitoring",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6e87af95ad1448dca305c43065673d7d",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6e87af95ad1448dca305c43065673d7d",
+    "layerName": "ST_FURN_WATER_LEVEL_MONITORING",
+    "license": "see upstream item/service terms",
+    "modified": 1763342835000,
+    "numViews": 1730,
+    "owner": "SOPA_AssetManager",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/96lfNAcn3OjhILZK/arcgis/rest/services/Street_Furniture_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

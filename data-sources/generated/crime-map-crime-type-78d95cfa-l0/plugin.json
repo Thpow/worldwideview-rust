@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://pubgis.ci.lubbock.tx.us/server/rest/services/Police/Crime_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Crime Type' from 'Crime_Map'.",
+  "format": "declarative",
+  "id": "arcgis.78d95cfa0579.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Crime Map \u2014 Crime Type",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "78d95cfa057948f58b0f27db1f79cd5a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=78d95cfa057948f58b0f27db1f79cd5a",
+    "layerName": "Crime Type",
+    "license": "see upstream item/service terms",
+    "modified": 1554479116000,
+    "numViews": 151308,
+    "owner": "GISDS_CityofLubbock",
+    "packageVersion": 1,
+    "serviceUrl": "https://pubgis.ci.lubbock.tx.us/server/rest/services/Police/Crime_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

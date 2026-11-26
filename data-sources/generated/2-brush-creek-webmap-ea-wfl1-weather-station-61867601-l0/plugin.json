@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ZYK688A64hFRZ5yX/arcgis/rest/services/2_Brush_Creek_Webmap_EA_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Weather Station' from '2_Brush Creek_Webmap_EA_WFL1'. Brush Creek watershed map with a community science project and weather station at ETSU. It also shows USA flood hazard areas.",
+  "format": "declarative",
+  "id": "arcgis.61867601a65c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "2 Brush Creek Webmap EA \u2014 Weather Station",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "61867601a65c4a29af5ab70fa80b38ae",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=61867601a65c4a29af5ab70fa80b38ae",
+    "layerName": "Weather Station",
+    "license": "see upstream item/service terms",
+    "modified": 1704224001000,
+    "numViews": 3115,
+    "owner": "afriyie@etsu.edu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ZYK688A64hFRZ5yX/arcgis/rest/services/2_Brush_Creek_Webmap_EA_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/zAmy2uQQIuJsmD8h/arcgis/rest/services/Air_pollution_and_cancer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NO2 concentration (\u03bcm/m\u00b3) (monthly average 07/2019)' from 'Air pollution and cancer'. NO2 concentration at Urban Observatory air monitoring stations (monthly average for July 2019) and the incidence of cancers (2013-2017).",
+  "format": "declarative",
+  "id": "arcgis.aa4826ab571f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Air pollution and cancer",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aa4826ab571f48b3803c740a875d2e78",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aa4826ab571f48b3803c740a875d2e78",
+    "layerName": "NO2 concentration (\u03bcm/m\u00b3) (monthly average 07/2019)",
+    "license": "see upstream item/service terms",
+    "modified": 1585584949000,
+    "numViews": 1960,
+    "owner": "A.Zaforemska2_ncluni",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/zAmy2uQQIuJsmD8h/arcgis/rest/services/Air_pollution_and_cancer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

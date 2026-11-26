@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/BTAC_Public_Avalanche_Locations_Read_Only_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Avalanche Photo Location' from 'BTAC Public Avalanche Locations (Read Only View)'. Points and lines for publicly available avalanche locations for the Bridger-Teton National Forest Avalanche Center.",
+  "format": "declarative",
+  "id": "arcgis.165821b9aafc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "BTAC Public Avalanche Locations (Read Only View) \u2014 Avalanche Photo Location",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "165821b9aafc44368c1cc0c225f8e2e4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=165821b9aafc44368c1cc0c225f8e2e4",
+    "layerName": "Avalanche Photo Location",
+    "license": "see upstream item/service terms",
+    "modified": 1682105380000,
+    "numViews": 3419,
+    "owner": "USFSRegion04_BTNF",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/BTAC_Public_Avalanche_Locations_Read_Only_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/HvbabY0grzgZwGW1/arcgis/rest/services/Oregon_Drought_Conditions_/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Extreme Drought' from 'Oregon Drought Conditions '. This layer features an outline of theoretic drought conditions based on typical North American Drought Monitor categories.",
+  "format": "declarative",
+  "id": "arcgis.354da1f7cc54.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Oregon Drought Conditions \u2014 Extreme Drought",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "354da1f7cc544b04bc5be0271360e642",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=354da1f7cc544b04bc5be0271360e642",
+    "layerName": "Extreme Drought",
+    "license": "see upstream item/service terms",
+    "modified": 1771529314000,
+    "numViews": 196,
+    "owner": "A.Fuchs",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/HvbabY0grzgZwGW1/arcgis/rest/services/Oregon_Drought_Conditions_/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

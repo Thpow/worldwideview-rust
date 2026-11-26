@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/ztLwtMXzJMy86yJE/arcgis/rest/services/2024_Lake_Fire_Protective_Action_Polygon/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '2024_Lake_Fire_Protective_Action_Polygon' from '2024 Lake Fire Protective Action Polygon'. Created 9.18.24 by Yaneris Mu\u00f1iz. Includes Lake Fire burn scar, Values at Risk, other identified of concern. Expanded polygon boundaries on 10.3.24 to include additional locally identified values of concern.",
+  "format": "declarative",
+  "id": "arcgis.ace934628599.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "2024 Lake Fire Protective Action Polygon",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ace934628599458993c90d9094e1fc0f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ace934628599458993c90d9094e1fc0f",
+    "layerName": "2024_Lake_Fire_Protective_Action_Polygon",
+    "license": "see upstream item/service terms",
+    "modified": 1738973142000,
+    "numViews": 127,
+    "owner": "eoc_em_sbcoem",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/ztLwtMXzJMy86yJE/arcgis/rest/services/2024_Lake_Fire_Protective_Action_Polygon/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

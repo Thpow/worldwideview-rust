@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/2zdLB7oo67wV4Ezg/arcgis/rest/services/50_Nautical_Mile_Buffer_From_Ports/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '50 Nautical Mile Buffer From Ports' from '50_Nautical_Mile_Buffer_From_Ports'. This dataset is a 50nm buffer from Irish ports, and then clipped to Ireland's National Maritime Area. This buffer was used to set an upper limit on the distance that an area could be classified as an Offshore Renewable Energy Opportunity Area for wind farms during the National DMAP process.",
+  "format": "declarative",
+  "id": "arcgis.a56e66d827c3.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "50 Nautical Mile Buffer From Ports",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a56e66d827c34e9dac0a38d139e44f50",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a56e66d827c34e9dac0a38d139e44f50",
+    "layerName": "50 Nautical Mile Buffer From Ports",
+    "license": "see upstream item/service terms",
+    "modified": 1769078637000,
+    "numViews": 2178,
+    "owner": "pmarkey@marine.ie_ie_marine",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/2zdLB7oo67wV4Ezg/arcgis/rest/services/50_Nautical_Mile_Buffer_From_Ports/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

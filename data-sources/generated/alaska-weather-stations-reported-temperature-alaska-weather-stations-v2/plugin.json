@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/ajJK0gHOQuH68xkx/arcgis/rest/services/Alaska_Weather_Stations_-_Reported_Temperature/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'alaska_weather_stations_v2' from 'Alaska Weather Stations - Reported Temperature'. This service provides weather observation data from various Alaska weather stations, including temperature, wind conditions, and timestamps for temporal analysis.",
+  "format": "declarative",
+  "id": "arcgis.27117ef2c2d7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Alaska Weather Stations - Reported Temperature \u2014 alaska weather stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "27117ef2c2d74995a162708b8a2ac9d2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=27117ef2c2d74995a162708b8a2ac9d2",
+    "layerName": "alaska_weather_stations_v2",
+    "license": "see upstream item/service terms",
+    "modified": 1774023449000,
+    "numViews": 2956,
+    "owner": "mbarba3_arctic",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/ajJK0gHOQuH68xkx/arcgis/rest/services/Alaska_Weather_Stations_-_Reported_Temperature/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

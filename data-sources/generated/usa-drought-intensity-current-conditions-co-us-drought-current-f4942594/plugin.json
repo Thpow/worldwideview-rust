@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/NaFf4UaPo3IgQXqn/arcgis/rest/services/USA_Drought_Intensity_Current_Conditions_CO/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'US_Drought_Current' from 'USA Drought Intensity Current Conditions CO'. Current week's data that reveals the extent of drought condition across the United States from the U.S. Drought Monitor.",
+  "format": "declarative",
+  "id": "arcgis.f49425949736.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "USA Drought Intensity Current Conditions CO \u2014 US Drought Current",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f494259497364fd7a6b19d1922106a3b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f494259497364fd7a6b19d1922106a3b",
+    "layerName": "US_Drought_Current",
+    "license": "see upstream item/service terms",
+    "modified": 1715058074000,
+    "numViews": 163,
+    "owner": "ochoa.lalli",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/NaFf4UaPo3IgQXqn/arcgis/rest/services/USA_Drought_Intensity_Current_Conditions_CO/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -148,6 +148,15 @@ pub struct InstalledPlugin {
     pub updated_at: DateTime<Utc>,
 }
 
+pub async fn installed_plugin_exists(pool: &PgPool, plugin_id: &str) -> Result<bool, sqlx::Error> {
+    sqlx::query_scalar::<_, bool>(
+        r#"SELECT EXISTS(SELECT 1 FROM installed_plugins WHERE "pluginId"=$1)"#,
+    )
+    .bind(plugin_id)
+    .fetch_one(pool)
+    .await
+}
+
 pub async fn upsert_installed_plugin(
     pool: &PgPool,
     tenant_id: Option<&str>,

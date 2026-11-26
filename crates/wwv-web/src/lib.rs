@@ -54,6 +54,8 @@ extern "C" {
     fn render_plugin_entity(plugin_id: &str, entity: JsValue) -> JsValue;
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = getFilterDefinitions)]
     fn plugin_filter_definitions(plugin_id: &str) -> JsValue;
+    #[wasm_bindgen(js_namespace = ["window", "WwvPluginRuntime"], js_name = getAlertDefinitions)]
+    fn plugin_alert_definitions(plugin_id: &str) -> JsValue;
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = getSelectionBehavior)]
     fn plugin_selection_behavior(plugin_id: &str, entity: JsValue) -> JsValue;
     #[wasm_bindgen(js_namespace = WwvPluginCache, js_name = set)]
@@ -80,6 +82,29 @@ struct ManifestSummary {
     mcp_capabilities: Vec<String>,
 }
 
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct AlertFieldDefinition {
+    key: String,
+    label: String,
+    #[serde(rename = "type")]
+    field_type: String,
+    #[serde(default)]
+    operators: Option<Vec<String>>,
+}
+
+#[derive(Debug, Clone, Default)]
+struct AlertFormState {
+    open: bool,
+    plugin_id: String,
+    field_key: String,
+    op: String,
+    value_input: String,
+    name: String,
+    saving: bool,
+    error: Option<String>,
+}
+
 #[derive(Debug, Clone, Default)]
 struct DynamicPluginMeta {
     polling_interval_ms: u32,
@@ -97,6 +122,13 @@ struct FrontendState {
     catalog_manifests: BTreeMap<String, ManifestSummary>,
     dynamic_plugins: BTreeMap<String, DynamicPluginMeta>,
     alert_rules: Vec<Value>,
+    alert_definitions: BTreeMap<String, Vec<AlertFieldDefinition>>,
+    alert_rules_loading: bool,
+    alert_rules_error: Option<String>,
+    alert_unread_count: u32,
+    alert_panel_open: bool,
+    alert_form: AlertFormState,
+    alert_ui_revision: u64,
     alert_last_fired: BTreeMap<String, i64>,
     alert_toasts: Vec<Value>,
     last_playback_fetch_ms: i64,
@@ -190,6 +222,7 @@ impl FrontendState {
                     entity.id
                 );
                 let toast_id = uuid::Uuid::new_v4().to_string();
+                self.alert_unread_count += 1;
                 self.alert_toasts.push(serde_json::json!({
                     "id": toast_id,
                     "ruleName": rule.get("name").and_then(Value::as_str).unwrap_or("Alert"),
@@ -295,6 +328,7 @@ thread_local! {
     static STREAM_RECONNECT_ATTEMPTS: RefCell<u32> = const { RefCell::new(0) };
     static GLOBE_SESSION_ID: RefCell<Option<String>> = const { RefCell::new(None) };
     static STATE_SYNC_PENDING: RefCell<bool> = const { RefCell::new(false) };
+    static ALERT_RENDERED_REVISION: RefCell<u64> = const { RefCell::new(u64::MAX) };
 }
 
 fn document() -> web_sys::Document {
@@ -741,6 +775,283 @@ fn escape_html(value: &str) -> String {
         .replace('\'', "&#39;")
 }
 
+fn default_alert_operators(field_type: &str) -> &'static [&'static str] {
+    match field_type {
+        "number" => &["gt", "lt", "gte", "lte", "eq", "neq", "exists"],
+        "boolean" => &["eq", "neq", "exists"],
+        _ => &["eq", "neq", "contains", "exists"],
+    }
+}
+
+fn alert_operators(definition: &AlertFieldDefinition) -> Vec<String> {
+    definition.operators.clone().unwrap_or_else(|| {
+        default_alert_operators(&definition.field_type)
+            .iter()
+            .map(|value| (*value).to_owned())
+            .collect()
+    })
+}
+
+fn alert_operator_label(op: &str) -> &'static str {
+    match op {
+        "gt" => "greater than",
+        "lt" => "less than",
+        "gte" => "greater than or equal to",
+        "lte" => "less than or equal to",
+        "eq" => "equals",
+        "neq" => "does not equal",
+        "contains" => "contains",
+        "exists" => "exists",
+        _ => "unknown",
+    }
+}
+
+fn format_alert_value(value: Option<&Value>) -> String {
+    match value {
+        Some(Value::String(value)) => format!("\"{value}\""),
+        Some(Value::Bool(value)) => value.to_string(),
+        Some(Value::Number(value)) => value.to_string(),
+        _ => String::new(),
+    }
+}
+
+fn format_alert_condition(
+    condition: Option<&Value>,
+    definitions: &[AlertFieldDefinition],
+) -> String {
+    let Some(condition) = condition else {
+        return "Invalid condition".into();
+    };
+    let field = condition.get("field").and_then(Value::as_str).unwrap_or("");
+    let op = condition.get("op").and_then(Value::as_str).unwrap_or("");
+    if field.is_empty() || op.is_empty() {
+        return "Invalid condition".into();
+    }
+    let label = definitions
+        .iter()
+        .find(|definition| definition.key == field)
+        .map(|definition| definition.label.as_str())
+        .unwrap_or(field);
+    if op == "exists" {
+        format!("{} {}", label, alert_operator_label(op))
+    } else {
+        format!(
+            "{} {} {}",
+            label,
+            alert_operator_label(op),
+            format_alert_value(condition.get("value"))
+        )
+    }
+}
+
+fn initialize_alert_form(state: &mut FrontendState) {
+    let Some((plugin_id, definitions)) = state
+        .alert_definitions
+        .iter()
+        .find(|(_, definitions)| !definitions.is_empty())
+    else {
+        state.alert_form = AlertFormState {
+            open: true,
+            error: Some("No plugins with alert definitions are installed.".into()),
+            ..AlertFormState::default()
+        };
+        return;
+    };
+    let definition = &definitions[0];
+    let op = alert_operators(definition)
+        .first()
+        .cloned()
+        .unwrap_or_else(|| "eq".into());
+    let value_input = match definition.field_type.as_str() {
+        "number" => "0",
+        "boolean" => "true",
+        _ => "",
+    }
+    .to_owned();
+    let existing_name = state.alert_form.name.clone();
+    state.alert_form = AlertFormState {
+        open: true,
+        plugin_id: plugin_id.clone(),
+        field_key: definition.key.clone(),
+        op,
+        value_input,
+        name: existing_name,
+        saving: false,
+        error: None,
+    };
+}
+
+fn selected_alert_definition<'a>(state: &'a FrontendState) -> Option<&'a AlertFieldDefinition> {
+    state
+        .alert_definitions
+        .get(&state.alert_form.plugin_id)?
+        .iter()
+        .find(|definition| definition.key == state.alert_form.field_key)
+}
+
+fn render_alerts_panel(state: &FrontendState) {
+    let should_render = ALERT_RENDERED_REVISION.with(|slot| {
+        if *slot.borrow() == state.alert_ui_revision {
+            false
+        } else {
+            *slot.borrow_mut() = state.alert_ui_revision;
+            true
+        }
+    });
+    if !should_render {
+        return;
+    }
+    if let Some(badge) = document().get_element_by_id("alertBadge") {
+        if state.alert_unread_count == 0 {
+            let _ = badge.class_list().add_1("hidden");
+        } else {
+            let _ = badge.class_list().remove_1("hidden");
+            badge.set_text_content(Some(&if state.alert_unread_count > 9 {
+                "9+".into()
+            } else {
+                state.alert_unread_count.to_string()
+            }));
+        }
+    }
+    set_hidden("alertsPanel", !state.alert_panel_open);
+    let Some(body) = document().get_element_by_id("alertsPanelBody") else {
+        return;
+    };
+    let mut html = String::new();
+    if state.alert_rules_loading && state.alert_rules.is_empty() {
+        html.push_str(r#"<p class="alert-loading">Loading rules...</p>"#);
+    }
+    if let Some(error) = &state.alert_rules_error {
+        html.push_str(&format!(
+            r#"<p class="alert-error">{}</p>"#,
+            escape_html(error)
+        ));
+    }
+    if state.alert_rules.is_empty() && !state.alert_rules_loading {
+        html.push_str(r#"<div class="alert-empty"><p>No alert rules yet.</p><p>Create a rule to get notified when live plugin data matches a condition.</p></div>"#);
+    }
+    if !state.alert_rules.is_empty() {
+        html.push_str(r#"<ul class="alert-list">"#);
+        for rule in &state.alert_rules {
+            let id = rule.get("id").and_then(Value::as_str).unwrap_or("");
+            let plugin_id = rule.get("pluginId").and_then(Value::as_str).unwrap_or("");
+            let name = rule.get("name").and_then(Value::as_str).unwrap_or("Alert");
+            let enabled = rule
+                .get("enabled")
+                .and_then(Value::as_bool)
+                .unwrap_or(false);
+            let empty = Vec::new();
+            let definitions = state.alert_definitions.get(plugin_id).unwrap_or(&empty);
+            let condition = format_alert_condition(rule.get("condition"), definitions);
+            html.push_str(&format!(
+                r#"<li class="alert-rule"><div class="alert-rule__top"><span class="alert-rule__name">{}</span><button type="button" role="switch" aria-checked="{enabled}" class="alert-switch{}" data-alert-action="toggle" data-rule-id="{}" aria-label="Toggle rule"></button></div><div class="alert-rule__meta">{}</div><div class="alert-rule__condition">{}</div><button type="button" class="alert-delete" data-alert-action="delete" data-rule-id="{}">Delete</button></li>"#,
+                escape_html(name),
+                if enabled { " on" } else { "" },
+                escape_html(id),
+                escape_html(plugin_id),
+                escape_html(&condition),
+                escape_html(id)
+            ));
+        }
+        html.push_str("</ul>");
+    }
+    if state.alert_form.open {
+        if state.alert_definitions.is_empty() {
+            html.push_str(r#"<div class="alert-form"><p class="alert-empty">No plugins with alert definitions are installed.</p><button type="button" class="alert-cancel" data-alert-action="cancel">Cancel</button></div>"#);
+        } else {
+            let form = &state.alert_form;
+            html.push_str(r#"<div class="alert-form" data-testid="alert-rule-form">"#);
+            html.push_str(r#"<label>Plugin<select data-alert-field="plugin">"#);
+            for (plugin_id, _) in &state.alert_definitions {
+                let name = state
+                    .layer_names
+                    .get(plugin_id)
+                    .map(String::as_str)
+                    .unwrap_or(plugin_id);
+                html.push_str(&format!(
+                    r#"<option value="{}"{}>{}</option>"#,
+                    escape_html(plugin_id),
+                    if plugin_id == &form.plugin_id {
+                        " selected"
+                    } else {
+                        ""
+                    },
+                    escape_html(name)
+                ));
+            }
+            html.push_str("</select></label>");
+            let empty_defs = Vec::new();
+            let definitions = state
+                .alert_definitions
+                .get(&form.plugin_id)
+                .unwrap_or(&empty_defs);
+            html.push_str(r#"<label>Field<select data-alert-field="field">"#);
+            for definition in definitions {
+                html.push_str(&format!(
+                    r#"<option value="{}"{}>{}</option>"#,
+                    escape_html(&definition.key),
+                    if definition.key == form.field_key {
+                        " selected"
+                    } else {
+                        ""
+                    },
+                    escape_html(&definition.label)
+                ));
+            }
+            html.push_str("</select></label>");
+            if let Some(definition) = selected_alert_definition(state) {
+                html.push_str(r#"<label>Operator<select data-alert-field="op">"#);
+                for op in alert_operators(definition) {
+                    html.push_str(&format!(
+                        r#"<option value="{}"{}>{}</option>"#,
+                        escape_html(&op),
+                        if op == form.op { " selected" } else { "" },
+                        alert_operator_label(&op)
+                    ));
+                }
+                html.push_str("</select></label>");
+                if form.op != "exists" {
+                    let input_type = if definition.field_type == "number" {
+                        "number"
+                    } else {
+                        "text"
+                    };
+                    if definition.field_type == "boolean" {
+                        html.push_str(&format!(
+                            r#"<label>Value<select data-alert-field="value"><option value="true"{}>true</option><option value="false"{}>false</option></select></label>"#,
+                            if form.value_input != "false" { " selected" } else { "" },
+                            if form.value_input == "false" { " selected" } else { "" }
+                        ));
+                    } else {
+                        html.push_str(&format!(
+                            r#"<label>Value<input type="{input_type}" value="{}" data-alert-field="value" /></label>"#,
+                            escape_html(&form.value_input)
+                        ));
+                    }
+                }
+            }
+            html.push_str(&format!(
+                r#"<label>Rule name<input type="text" value="{}" data-alert-field="name" placeholder="Name this alert" /></label>"#,
+                escape_html(&form.name)
+            ));
+            if let Some(error) = &form.error {
+                html.push_str(&format!(
+                    r#"<p class="alert-error">{}</p>"#,
+                    escape_html(error)
+                ));
+            }
+            html.push_str(&format!(
+                r#"<div class="alert-form__actions"><button type="button" class="alert-create" data-alert-action="create"{}>{}</button><button type="button" class="alert-cancel" data-alert-action="cancel">Cancel</button></div></div>"#,
+                if form.saving { " disabled" } else { "" },
+                if form.saving { "Saving..." } else { "Create Rule" }
+            ));
+        }
+    } else {
+        html.push_str(r#"<button type="button" class="alert-create" data-alert-action="new">New Rule</button>"#);
+    }
+    body.set_inner_html(&html);
+}
+
 fn render_filter_panel(state: &FrontendState) {
     let Some(panel) = document().get_element_by_id("filterPanel") else {
         return;
@@ -981,6 +1292,7 @@ fn render_ui(state: &FrontendState) {
         let _ = list.append_child(&section);
     }
     render_filter_panel(state);
+    render_alerts_panel(state);
 }
 
 fn refresh_filtered_entities(state: &Rc<RefCell<FrontendState>>) {
@@ -1127,6 +1439,322 @@ fn apply_filter_control(state: &Rc<RefCell<FrontendState>>, element: &web_sys::E
     }
 }
 
+fn set_alert_form_defaults(state: &mut FrontendState, plugin_changed: bool, field_changed: bool) {
+    let plugin_id = state.alert_form.plugin_id.clone();
+    let Some(definitions) = state.alert_definitions.get(&plugin_id) else {
+        return;
+    };
+    if plugin_changed {
+        if let Some(first) = definitions.first() {
+            state.alert_form.field_key = first.key.clone();
+        }
+    }
+    let field_key = state.alert_form.field_key.clone();
+    let Some(definition) = definitions
+        .iter()
+        .find(|definition| definition.key == field_key)
+        .or_else(|| definitions.first())
+    else {
+        return;
+    };
+    if field_changed || plugin_changed {
+        state.alert_form.field_key = definition.key.clone();
+        state.alert_form.op = alert_operators(definition)
+            .first()
+            .cloned()
+            .unwrap_or_else(|| "eq".into());
+        state.alert_form.value_input = match definition.field_type.as_str() {
+            "number" => "0".into(),
+            "boolean" => "true".into(),
+            _ => String::new(),
+        };
+    }
+}
+
+fn submit_alert_form(state: Rc<RefCell<FrontendState>>) {
+    let payload = {
+        let borrowed = state.borrow();
+        let form = &borrowed.alert_form;
+        let Some(definition) = selected_alert_definition(&borrowed).cloned() else {
+            return;
+        };
+        if form.name.trim().is_empty() {
+            drop(borrowed);
+            let mut borrowed = state.borrow_mut();
+            borrowed.alert_form.error = Some("Give the rule a name.".into());
+            borrowed.alert_ui_revision += 1;
+            render_alerts_panel(&borrowed);
+            return;
+        }
+        if !alert_operators(&definition).contains(&form.op) {
+            drop(borrowed);
+            let mut borrowed = state.borrow_mut();
+            borrowed.alert_form.error =
+                Some("The chosen operator is not valid for this field type.".into());
+            borrowed.alert_ui_revision += 1;
+            render_alerts_panel(&borrowed);
+            return;
+        }
+        let mut condition = serde_json::json!({"field":form.field_key,"op":form.op});
+        if form.op != "exists" {
+            let parsed = match definition.field_type.as_str() {
+                "number" => match form.value_input.trim().parse::<f64>() {
+                    Ok(number) if form.value_input.trim() != "" => Value::from(number),
+                    _ => {
+                        drop(borrowed);
+                        let mut borrowed = state.borrow_mut();
+                        borrowed.alert_form.error = Some("Enter a valid number.".into());
+                        borrowed.alert_ui_revision += 1;
+                        render_alerts_panel(&borrowed);
+                        return;
+                    }
+                },
+                "boolean" => Value::from(form.value_input == "true"),
+                _ => Value::from(form.value_input.clone()),
+            };
+            condition["value"] = parsed;
+        }
+        serde_json::json!({
+            "pluginId": form.plugin_id,
+            "name": form.name.trim(),
+            "condition": condition,
+        })
+    };
+    {
+        let mut borrowed = state.borrow_mut();
+        borrowed.alert_form.saving = true;
+        borrowed.alert_form.error = None;
+        borrowed.alert_ui_revision += 1;
+        render_alerts_panel(&borrowed);
+    }
+    spawn_local(async move {
+        match post_json("/api/alerts", payload).await {
+            Ok(_) => {
+                {
+                    let mut borrowed = state.borrow_mut();
+                    borrowed.alert_form = AlertFormState::default();
+                    borrowed.alert_ui_revision += 1;
+                }
+                refresh_alert_rules(state.clone()).await;
+            }
+            Err(error) => {
+                let mut borrowed = state.borrow_mut();
+                borrowed.alert_form.saving = false;
+                borrowed.alert_form.error = Some(error);
+                borrowed.alert_ui_revision += 1;
+                render_alerts_panel(&borrowed);
+            }
+        }
+    });
+}
+
+fn apply_alert_action(state: &Rc<RefCell<FrontendState>>, element: &web_sys::Element) {
+    let Some(action) = element.get_attribute("data-alert-action") else {
+        return;
+    };
+    match action.as_str() {
+        "new" => {
+            let mut borrowed = state.borrow_mut();
+            initialize_alert_form(&mut borrowed);
+            borrowed.alert_ui_revision += 1;
+            render_alerts_panel(&borrowed);
+        }
+        "cancel" => {
+            let mut borrowed = state.borrow_mut();
+            borrowed.alert_form = AlertFormState::default();
+            borrowed.alert_ui_revision += 1;
+            render_alerts_panel(&borrowed);
+        }
+        "create" => submit_alert_form(state.clone()),
+        "toggle" => {
+            let Some(id) = element.get_attribute("data-rule-id") else {
+                return;
+            };
+            let Some(enabled) = state
+                .borrow()
+                .alert_rules
+                .iter()
+                .find(|rule| rule.get("id").and_then(Value::as_str) == Some(id.as_str()))
+                .and_then(|rule| rule.get("enabled").and_then(Value::as_bool))
+            else {
+                return;
+            };
+            let next = !enabled;
+            {
+                let mut borrowed = state.borrow_mut();
+                for rule in &mut borrowed.alert_rules {
+                    if rule.get("id").and_then(Value::as_str) == Some(id.as_str()) {
+                        rule["enabled"] = Value::from(next);
+                    }
+                }
+                borrowed.alert_ui_revision += 1;
+                render_alerts_panel(&borrowed);
+            }
+            let toggle_state = state.clone();
+            spawn_local(async move {
+                let result = patch_json(
+                    &format!("/api/alerts/{id}"),
+                    serde_json::json!({"enabled":next}),
+                )
+                .await;
+                if result.is_err() {
+                    refresh_alert_rules(toggle_state.clone()).await;
+                }
+            });
+        }
+        "delete" => {
+            let Some(id) = element.get_attribute("data-rule-id") else {
+                return;
+            };
+            let confirmed = web_sys::window()
+                .and_then(|window| window.confirm_with_message("Delete this alert rule?").ok())
+                .unwrap_or(false);
+            if !confirmed {
+                return;
+            }
+            let delete_state = state.clone();
+            spawn_local(async move {
+                if delete_json(&format!("/api/alerts/{id}")).await.is_ok() {
+                    refresh_alert_rules(delete_state).await;
+                }
+            });
+        }
+        _ => {}
+    }
+}
+
+fn apply_alert_field_input(
+    state: &Rc<RefCell<FrontendState>>,
+    element: &web_sys::Element,
+    select_change: bool,
+) {
+    let Some(field) = element.get_attribute("data-alert-field") else {
+        return;
+    };
+    let value = element
+        .dyn_ref::<web_sys::HtmlInputElement>()
+        .map(web_sys::HtmlInputElement::value)
+        .or_else(|| {
+            element
+                .dyn_ref::<web_sys::HtmlSelectElement>()
+                .map(web_sys::HtmlSelectElement::value)
+        })
+        .unwrap_or_default();
+    let mut rerender = false;
+    {
+        let mut borrowed = state.borrow_mut();
+        match field.as_str() {
+            "name" => borrowed.alert_form.name = value,
+            "value" => {
+                borrowed.alert_form.value_input = value;
+                rerender = select_change && borrowed.alert_form.op == "exists";
+            }
+            "op" if select_change => {
+                borrowed.alert_form.op = value;
+                rerender = true;
+            }
+            "field" if select_change => {
+                borrowed.alert_form.field_key = value;
+                set_alert_form_defaults(&mut borrowed, false, true);
+                rerender = true;
+            }
+            "plugin" if select_change => {
+                borrowed.alert_form.plugin_id = value;
+                set_alert_form_defaults(&mut borrowed, true, true);
+                rerender = true;
+            }
+            _ => {}
+        }
+        if rerender {
+            borrowed.alert_ui_revision += 1;
+            render_alerts_panel(&borrowed);
+        }
+    }
+}
+
+fn wire_alerts(state: &Rc<RefCell<FrontendState>>) {
+    if let Some(button) = document().get_element_by_id("alertsButton") {
+        let click_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            {
+                let mut borrowed = click_state.borrow_mut();
+                borrowed.alert_panel_open = !borrowed.alert_panel_open;
+                if borrowed.alert_panel_open {
+                    borrowed.alert_unread_count = 0;
+                }
+                borrowed.alert_ui_revision += 1;
+                render_alerts_panel(&borrowed);
+            }
+            if click_state.borrow().alert_panel_open {
+                let refresh_state = click_state.clone();
+                spawn_local(async move { refresh_alert_rules(refresh_state).await });
+            }
+        });
+        if let Some(element) = button.dyn_ref::<web_sys::HtmlElement>() {
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        }
+        onclick.forget();
+    }
+    if let Some(button) = document().get_element_by_id("alertsClose") {
+        let click_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            let mut borrowed = click_state.borrow_mut();
+            borrowed.alert_panel_open = false;
+            borrowed.alert_ui_revision += 1;
+            render_alerts_panel(&borrowed);
+        });
+        if let Some(element) = button.dyn_ref::<web_sys::HtmlElement>() {
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        }
+        onclick.forget();
+    }
+    let Some(panel) = document().get_element_by_id("alertsPanelBody") else {
+        return;
+    };
+    let click_state = state.clone();
+    let onclick =
+        Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+            let Some(target) = event.target() else {
+                return;
+            };
+            let Ok(element) = target.dyn_into::<web_sys::Element>() else {
+                return;
+            };
+            let Ok(Some(control)) = element.closest("[data-alert-action]") else {
+                return;
+            };
+            apply_alert_action(&click_state, &control);
+        });
+    let _ = panel.add_event_listener_with_callback("click", onclick.as_ref().unchecked_ref());
+    onclick.forget();
+
+    let input_state = state.clone();
+    let oninput = Closure::<dyn FnMut(web_sys::Event)>::new(move |event: web_sys::Event| {
+        let Some(target) = event.target() else {
+            return;
+        };
+        let Ok(element) = target.dyn_into::<web_sys::Element>() else {
+            return;
+        };
+        apply_alert_field_input(&input_state, &element, false);
+    });
+    let _ = panel.add_event_listener_with_callback("input", oninput.as_ref().unchecked_ref());
+    oninput.forget();
+
+    let change_state = state.clone();
+    let onchange = Closure::<dyn FnMut(web_sys::Event)>::new(move |event: web_sys::Event| {
+        let Some(target) = event.target() else {
+            return;
+        };
+        let Ok(element) = target.dyn_into::<web_sys::Element>() else {
+            return;
+        };
+        apply_alert_field_input(&change_state, &element, true);
+    });
+    let _ = panel.add_event_listener_with_callback("change", onchange.as_ref().unchecked_ref());
+    onchange.forget();
+}
+
 fn wire_filters(state: &Rc<RefCell<FrontendState>>) {
     let Some(panel) = document().get_element_by_id("filterPanel") else {
         return;
@@ -1242,6 +1870,66 @@ async fn post_json(url: &str, body: Value) -> Result<Value, String> {
             .and_then(Value::as_str)
             .unwrap_or("request failed");
         return Err(message.into());
+    }
+    Ok(value)
+}
+
+async fn patch_json(url: &str, body: Value) -> Result<Value, String> {
+    let headers = web_sys::Headers::new().map_err(|_| "headers unavailable")?;
+    headers
+        .set("Content-Type", "application/json")
+        .map_err(|_| "header rejected")?;
+    let init = web_sys::RequestInit::new();
+    init.set_method("PATCH");
+    init.set_headers(&headers);
+    init.set_body(&JsValue::from_str(&body.to_string()));
+    let response_value = wasm_bindgen_futures::JsFuture::from(
+        web_sys::window()
+            .ok_or("missing window")?
+            .fetch_with_str_and_init(url, &init),
+    )
+    .await
+    .map_err(|_| "fetch failed".to_string())?;
+    let response: web_sys::Response = response_value.dyn_into().map_err(|_| "invalid response")?;
+    let json_promise = response.json().map_err(|_| "json unavailable")?;
+    let value = wasm_bindgen_futures::JsFuture::from(json_promise)
+        .await
+        .map_err(|_| "json parse failed")?;
+    let value: Value = serde_wasm_bindgen::from_value(value).map_err(|err| err.to_string())?;
+    if !response.ok() {
+        return Err(value
+            .get("message")
+            .or_else(|| value.get("error"))
+            .and_then(Value::as_str)
+            .unwrap_or("request failed")
+            .into());
+    }
+    Ok(value)
+}
+
+async fn delete_json(url: &str) -> Result<Value, String> {
+    let init = web_sys::RequestInit::new();
+    init.set_method("DELETE");
+    let response_value = wasm_bindgen_futures::JsFuture::from(
+        web_sys::window()
+            .ok_or("missing window")?
+            .fetch_with_str_and_init(url, &init),
+    )
+    .await
+    .map_err(|_| "fetch failed".to_string())?;
+    let response: web_sys::Response = response_value.dyn_into().map_err(|_| "invalid response")?;
+    let json_promise = response.json().map_err(|_| "json unavailable")?;
+    let value = wasm_bindgen_futures::JsFuture::from(json_promise)
+        .await
+        .map_err(|_| "json parse failed")?;
+    let value: Value = serde_wasm_bindgen::from_value(value).map_err(|err| err.to_string())?;
+    if !response.ok() {
+        return Err(value
+            .get("message")
+            .or_else(|| value.get("error"))
+            .and_then(Value::as_str)
+            .unwrap_or("request failed")
+            .into());
     }
     Ok(value)
 }
@@ -1506,13 +2194,28 @@ fn schedule_alert_toast_dismissal(toast_id: String) {
 }
 
 async fn refresh_alert_rules(state: Rc<RefCell<FrontendState>>) {
-    if let Ok(value) = fetch_json("/api/alerts").await {
-        let rules = value
-            .get("rules")
-            .and_then(Value::as_array)
-            .cloned()
-            .unwrap_or_default();
-        state.borrow_mut().alert_rules = rules;
+    state.borrow_mut().alert_rules_loading = true;
+    match fetch_json("/api/alerts").await {
+        Ok(value) => {
+            let rules = value
+                .get("rules")
+                .and_then(Value::as_array)
+                .cloned()
+                .unwrap_or_default();
+            let mut borrowed = state.borrow_mut();
+            borrowed.alert_rules = rules;
+            borrowed.alert_rules_loading = false;
+            borrowed.alert_rules_error = None;
+            borrowed.alert_ui_revision += 1;
+            render_alerts_panel(&borrowed);
+        }
+        Err(error) => {
+            let mut borrowed = state.borrow_mut();
+            borrowed.alert_rules_loading = false;
+            borrowed.alert_rules_error = Some(error);
+            borrowed.alert_ui_revision += 1;
+            render_alerts_panel(&borrowed);
+        }
     }
 }
 
@@ -1688,6 +2391,10 @@ async fn sync_marketplace_plugins(state: Rc<RefCell<FrontendState>>) {
             plugin_filter_definitions(&plugin_id),
         )
         .unwrap_or_default();
+        let alert_definitions = serde_wasm_bindgen::from_value::<Vec<AlertFieldDefinition>>(
+            plugin_alert_definitions(&plugin_id),
+        )
+        .unwrap_or_default();
         {
             let mut borrowed = state.borrow_mut();
             borrowed.dynamic_plugins.insert(
@@ -1712,6 +2419,12 @@ async fn sync_marketplace_plugins(state: Rc<RefCell<FrontendState>>) {
                 borrowed
                     .filter_definitions
                     .insert(plugin_id.clone(), definitions);
+            }
+            if !alert_definitions.is_empty() {
+                borrowed
+                    .alert_definitions
+                    .insert(plugin_id.clone(), alert_definitions);
+                borrowed.alert_ui_revision += 1;
             }
             borrowed
                 .catalog_manifests
@@ -2471,6 +3184,7 @@ pub fn start() {
         onclick.forget();
     }
     wire_filters(&state);
+    wire_alerts(&state);
     if let Some(button) = document().get_element_by_id("detailsClose") {
         let click_state = state.clone();
         let onclick = Closure::<dyn FnMut()>::new(move || {

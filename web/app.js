@@ -281,6 +281,12 @@ window.WwvPluginRuntime = {
     try { return managed.instance.getFilterDefinitions() || []; } catch { return []; }
   },
 
+  getAlertDefinitions(pluginId) {
+    const managed = this.plugins.get(pluginId);
+    if (!managed || typeof managed.instance.getAlertDefinitions !== "function") return [];
+    try { return managed.instance.getAlertDefinitions() || []; } catch { return []; }
+  },
+
   async invokePluginTool(pluginId, rawToolName, args) {
     const managed = this.plugins.get(pluginId);
     const plugin = managed?.instance || managed;

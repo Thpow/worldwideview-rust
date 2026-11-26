@@ -7,8 +7,8 @@ use axum::routing::{get, patch, post};
 use axum::Router;
 use serde_json::{json, Value};
 use wwv_persistence::{
-    alert_rule_exists, create_alert_event, create_alert_rule, delete_alert_rule, list_alert_rules,
-    recent_alert_event_exists, update_alert_rule,
+    alert_rule_exists, create_alert_event, create_alert_rule, delete_alert_rule,
+    installed_plugin_exists, list_alert_rules, recent_alert_event_exists, update_alert_rule,
 };
 
 fn error(status: StatusCode, code: &str, message: &str) -> (StatusCode, Json<Value>) {
@@ -91,6 +91,28 @@ fn validate_condition(value: &Value) -> Option<String> {
     None
 }
 
+async fn is_known_plugin_id(state: &AppState, plugin_id: &str) -> bool {
+    if ["earthquakes", "geojson", "iss", "weather"].contains(&plugin_id)
+        || state.store.has_layer(plugin_id)
+        || state
+            .manifests
+            .iter()
+            .any(|manifest| manifest.id == plugin_id)
+    {
+        return true;
+    }
+    let local_plugin = std::path::Path::new("web/plugins-local").join(plugin_id);
+    if local_plugin.join("plugin.mjs").exists() || local_plugin.join("manifest.json").exists() {
+        return true;
+    }
+    if let Some(database) = state.database.as_ref() {
+        if let Ok(true) = installed_plugin_exists(database.pool(), plugin_id).await {
+            return true;
+        }
+    }
+    false
+}
+
 async fn list_rules(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -146,7 +168,7 @@ async fn create_rule(
             &message,
         ));
     }
-    if !state.store.has_layer(plugin_id) {
+    if !is_known_plugin_id(&state, plugin_id).await {
         return Err(error(
             StatusCode::UNPROCESSABLE_ENTITY,
             "unknown_plugin",

@@ -67,6 +67,89 @@ const entityChunkProcessor = {
   },
 };
 
+
+const hiResIconCache = new Map();
+const hiResIconPending = new Map();
+const hiResLoadQueue = [];
+let hiResActiveLoads = 0;
+const HIRES_MAX_CONCURRENT = 4;
+const HIRES_ICON_INSET = 0.12;
+const HIRES_BG_RADIUS_RATIO = 1.0;
+const HIRES_DEFAULT_BG = "rgba(15, 23, 42, 0.55)";
+
+function iconBaseSize() {
+  return window.innerWidth <= 768 ? 32 : 48;
+}
+
+function drainHiResQueue() {
+  while (hiResActiveLoads < HIRES_MAX_CONCURRENT && hiResLoadQueue.length > 0) {
+    hiResActiveLoads += 1;
+    hiResLoadQueue.shift()();
+  }
+}
+
+function hiResIcon(srcUrl, bgColor = HIRES_DEFAULT_BG) {
+  const baseSize = iconBaseSize();
+  const key = `${srcUrl}::${bgColor}::${baseSize}`;
+  if (hiResIconCache.has(key)) return Promise.resolve(hiResIconCache.get(key));
+  if (hiResIconPending.has(key)) return hiResIconPending.get(key);
+  const promise = new Promise((resolve) => {
+    hiResLoadQueue.push(() => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        const dpr = window.devicePixelRatio || 1;
+        const pxSize = Math.round(baseSize * dpr);
+        const canvas = document.createElement("canvas");
+        canvas.width = pxSize;
+        canvas.height = pxSize;
+        const ctx = canvas.getContext("2d");
+        const cx = pxSize / 2;
+        ctx.beginPath();
+        ctx.arc(cx, cx, cx * HIRES_BG_RADIUS_RATIO, 0, Math.PI * 2);
+        ctx.fillStyle = bgColor;
+        ctx.fill();
+        const iconSize = Math.round(pxSize * (1 - HIRES_ICON_INSET * 2));
+        const offset = Math.round(pxSize * HIRES_ICON_INSET);
+        ctx.drawImage(img, offset, offset, iconSize, iconSize);
+        const dataUrl = canvas.toDataURL("image/png");
+        hiResIconCache.set(key, dataUrl);
+        hiResIconPending.delete(key);
+        hiResActiveLoads -= 1;
+        drainHiResQueue();
+        resolve(dataUrl);
+      };
+      img.onerror = () => {
+        hiResIconPending.delete(key);
+        hiResActiveLoads -= 1;
+        drainHiResQueue();
+        resolve(srcUrl);
+      };
+      img.src = srcUrl;
+    });
+    drainHiResQueue();
+  });
+  hiResIconPending.set(key, promise);
+  return promise;
+}
+
+function hiResIconSync(srcUrl) {
+  return hiResIconCache.get(`${srcUrl}::${HIRES_DEFAULT_BG}::${iconBaseSize()}`);
+}
+
+function applyHiResIcon(primitive, srcUrl) {
+  const resolved = hiResIconSync(srcUrl) ?? srcUrl;
+  if (primitive.image !== resolved) primitive.image = resolved;
+  if (resolved === srcUrl) {
+    hiResIcon(srcUrl).then((url) => {
+      if (primitive && !primitive.isDestroyed?.()) {
+        primitive.image = url;
+        viewer?.scene?.requestRender();
+      }
+    });
+  }
+}
+
 function cachedColor(css, fallback = Cesium.Color.CYAN) {
   if (!css) return fallback;
   if (!colorCache.has(css)) colorCache.set(css, Cesium.Color.fromCssColorString(css));
@@ -745,9 +828,9 @@ function upsertPrimitive(row) {
     const primitive = useBillboard
       ? billboards.add({
           ...common,
-          image: options.iconUrl,
-          width: 32,
-          height: 32,
+          image: hiResIconSync(options.iconUrl) ?? options.iconUrl,
+          width: iconBaseSize(),
+          height: iconBaseSize(),
           scale: options.iconScale ?? DEFAULT_BILLBOARD_SCALE,
           verticalOrigin: Cesium.VerticalOrigin.CENTER,
           horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
@@ -775,6 +858,7 @@ function upsertPrimitive(row) {
       key,
     };
     rendered.set(key, item);
+    if (kind === "billboard") applyHiResIcon(primitive, options.iconUrl);
     resetMotion(item, position, entity);
   } else {
     const primitive = item.primitive;
@@ -782,7 +866,9 @@ function upsertPrimitive(row) {
     primitive.disableDepthTestDistance = disableDepthTestDistance;
     primitive.distanceDisplayCondition = ddc;
     if (kind === "billboard") {
-      primitive.image = options.iconUrl;
+      primitive.width = iconBaseSize();
+      primitive.height = iconBaseSize();
+      applyHiResIcon(primitive, options.iconUrl);
       primitive.rotation = options.rotation ? -Cesium.Math.toRadians(options.rotation) : 0;
       primitive.scale = options.iconScale ?? DEFAULT_BILLBOARD_SCALE;
       primitive.color = options._isAutoSVG ? Cesium.Color.WHITE : color;

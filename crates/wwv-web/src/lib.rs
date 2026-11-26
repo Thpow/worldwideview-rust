@@ -3065,17 +3065,148 @@ fn intel_row(label: &str, value_html: &str) -> String {
     )
 }
 
+fn clean_stream_url(url: &str) -> String {
+    url.trim_start_matches("video:")
+        .trim_start_matches("image:")
+        .trim_start_matches("url:")
+        .trim()
+        .to_owned()
+}
+
+fn is_hls_url(url: &str) -> bool {
+    let lower = clean_stream_url(url).to_lowercase();
+    lower.ends_with(".m3u8") || lower.contains(".m3u8?")
+}
+
+fn host_or_ends(host: &str, domain: &str) -> bool {
+    host == domain || host.ends_with(&format!(".{domain}"))
+}
+
+fn is_known_video_platform(url: &str) -> bool {
+    let cleaned = clean_stream_url(url);
+    let Ok(parsed) = url::Url::parse(&cleaned) else {
+        let lower = cleaned.to_lowercase();
+        return lower.contains("/player/") || lower.contains(".html");
+    };
+    let host = parsed.host_str().unwrap_or_default().to_lowercase();
+    let path_query = format!(
+        "{}{}",
+        parsed.path().to_lowercase(),
+        parsed.query().unwrap_or_default().to_lowercase()
+    );
+    [
+        "youtube.com",
+        "youtu.be",
+        "youtube-nocookie.com",
+        "twitch.tv",
+        "vimeo.com",
+        "webcamera.pl",
+        "ivideon.com",
+        "rtsp.me",
+        "bnu.tv",
+    ]
+    .iter()
+    .any(|domain| host_or_ends(&host, domain))
+        || host.contains("player.")
+        || path_query.contains("/player/")
+        || path_query.contains(".html")
+}
+
+fn youtube_embed_url(url: &str) -> String {
+    let cleaned = clean_stream_url(url);
+    let Ok(mut parsed) = url::Url::parse(&cleaned) else {
+        return cleaned;
+    };
+    let host = parsed.host_str().unwrap_or_default().to_lowercase();
+    let allowed = [
+        "youtube.com",
+        "www.youtube.com",
+        "m.youtube.com",
+        "youtube-nocookie.com",
+        "www.youtube-nocookie.com",
+        "youtu.be",
+    ];
+    if !allowed.contains(&host.as_str()) {
+        return cleaned;
+    }
+    if host == "youtu.be" {
+        let id = parsed.path().trim_start_matches('/');
+        let mut embedded =
+            url::Url::parse(&format!("https://youtube.com/embed/{id}")).unwrap_or(parsed);
+        embedded
+            .query_pairs_mut()
+            .append_pair("autoplay", "1")
+            .append_pair("enablejsapi", "1");
+        return embedded.to_string();
+    }
+    if parsed.path() == "/watch" {
+        let video_id = parsed
+            .query_pairs()
+            .find(|(key, _)| key == "v")
+            .map(|(_, value)| value.into_owned())
+            .unwrap_or_default();
+        if !video_id.is_empty() {
+            parsed.set_path(&format!("/embed/{video_id}"));
+            parsed.set_query(None);
+        }
+    }
+    let mut pairs = parsed.query_pairs_mut();
+    pairs.append_pair("enablejsapi", "1");
+    if !cleaned.contains("autoplay=") {
+        pairs.append_pair("autoplay", "1");
+    }
+    drop(pairs);
+    parsed.to_string()
+}
+
+fn major_video_platform(url: &str) -> bool {
+    let Ok(parsed) = url::Url::parse(url) else {
+        return false;
+    };
+    let host = parsed.host_str().unwrap_or_default().to_lowercase();
+    [
+        "youtube.com",
+        "youtu.be",
+        "youtube-nocookie.com",
+        "twitch.tv",
+        "vimeo.com",
+    ]
+    .iter()
+    .any(|domain| host_or_ends(&host, domain))
+}
+
+fn proxied_stream_url(url: &str) -> String {
+    format!(
+        "/api/camera/proxy/stream?url={}",
+        urlencoding::encode(&clean_stream_url(url))
+    )
+}
+
+fn proxied_iframe_url(url: &str) -> String {
+    format!(
+        "/api/camera/proxy/iframe?url={}",
+        urlencoding::encode(&clean_stream_url(url))
+    )
+}
+
 fn render_floating_streams(state: &FrontendState) {
     let Some(root) = document().get_element_by_id("floatingStreamRoot") else {
         return;
     };
     let html = state.store.floating_streams.iter().map(|stream| {
-        let content = if stream.stream_type.as_deref() == Some("image") {
-            format!(r#"<img src="{}" alt="{}" draggable="false" />"#, escape_html(&stream.stream_url), escape_html(&stream.label))
-        } else if stream.is_iframe {
-            format!(r#"<iframe src="{}" title="{}"></iframe>"#, escape_html(&stream.stream_url), escape_html(&stream.label))
+        let cleaned_url = clean_stream_url(&stream.stream_url);
+        let content = if stream.stream_type.as_deref() == Some("image") && !is_hls_url(&cleaned_url) {
+            format!(r#"<img src="{}" alt="{}" draggable="false" />"#, escape_html(&proxied_stream_url(&cleaned_url)), escape_html(&stream.label))
+        } else if stream.is_iframe || is_known_video_platform(&cleaned_url) {
+            let embed = youtube_embed_url(&cleaned_url);
+            let (src, sandbox) = if major_video_platform(&embed) {
+                (embed, "")
+            } else {
+                (proxied_iframe_url(&embed), r#" sandbox="allow-scripts allow-presentation""#)
+            };
+            format!(r#"<iframe src="{}" title="{}"{} allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>"#, escape_html(&src), escape_html(&stream.label), sandbox)
         } else {
-            format!(r#"<video src="{}" title="{}" controls autoplay muted></video>"#, escape_html(&stream.stream_url), escape_html(&stream.label))
+            format!(r#"<video src="{}" title="{}" controls autoplay muted></video>"#, escape_html(&proxied_stream_url(&cleaned_url)), escape_html(&stream.label))
         };
         format!(
             r#"<div class="floating-window" data-stream-window="{id}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px"><div class="floating-window__header" data-stream-header="{id}"><span class="floating-window__title">{label}</span><button class="floating-window__close" data-close-stream="{id}" type="button">×</button></div><div class="floating-window__body">{content}</div><div class="floating-window__resize" data-resize-stream="{id}"></div></div>"#,

@@ -5,7 +5,7 @@ use crate::support::{
 use crate::xml_feeds::{
     parse_gdacs_rss, parse_georss, parse_kml, parse_ndbc_stations, parse_unesco_world_heritage,
 };
-use crate::EntitySource;
+use crate::{EntitySource, IngestError};
 use serde_json::Value;
 use std::fs;
 use std::io::{Cursor, Read};

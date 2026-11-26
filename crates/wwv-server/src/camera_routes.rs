@@ -63,6 +63,7 @@ impl CameraRegistry {
                 Arc::new(TflAdapter),
                 Arc::new(Ny511Adapter),
                 Arc::new(WsdotAdapter),
+                Arc::new(NcdotAdapter),
                 Arc::new(OsmSurveillanceAdapter),
             ],
             cache: RwLock::new(HashMap::new()),
@@ -606,6 +607,67 @@ impl WsdotAdapter {
                 ))
             })
             .collect())
+    }
+}
+
+simple_adapter!(
+    NcdotAdapter,
+    "ncdot",
+    "NCDOT (North Carolina)",
+    "United States — North Carolina"
+);
+impl NcdotAdapter {
+    async fn fetch_impl(&self, client: &reqwest::Client) -> Result<Vec<CameraFeature>, String> {
+        let response = client
+            .get("https://eapps.ncdot.gov/services/traffic-prod/v1/cameras")
+            .header("User-Agent", "WorldWideView/1.0")
+            .send()
+            .await
+            .map_err(|e| e.to_string())?;
+        if !response.status().is_success() {
+            return Err(format!("NCDOT bulk {}", response.status()));
+        }
+        let bulk = response
+            .json::<Vec<Value>>()
+            .await
+            .map_err(|e| e.to_string())?;
+        use futures_util::StreamExt;
+        let details = futures_util::stream::iter(
+            bulk.into_iter()
+                .filter_map(|b| b.get("id").and_then(Value::as_i64))
+                .map(|id| {
+                    let client = client.clone();
+                    async move {
+                        let url = format!(
+                            "https://eapps.ncdot.gov/services/traffic-prod/v1/cameras/{id}"
+                        );
+                        let response = client
+                            .get(url)
+                            .header("User-Agent", "WorldWideView/1.0")
+                            .send()
+                            .await
+                            .ok()?;
+                        if !response.status().is_success() {
+                            return None;
+                        }
+                        response.json::<Value>().await.ok()
+                    }
+                }),
+        )
+        .buffer_unordered(20)
+        .collect::<Vec<_>>()
+        .await;
+        Ok(details.into_iter().flatten().filter_map(|d|{
+            if d.get("status").and_then(Value::as_str).is_some_and(|v|v!="OK"){return None}
+            let (Some(lat),Some(lon))=(d.get("latitude").and_then(Value::as_f64),d.get("longitude").and_then(Value::as_f64))else{return None};
+            let stream=d.get("imageURL").cloned().unwrap_or(Value::Null);if !stream.is_string(){return None}
+            let id=d.get("id").and_then(Value::as_i64).unwrap_or_default();
+            let name=d.get("displayName").or_else(||d.get("locationName")).and_then(Value::as_str).unwrap_or("NCDOT camera");
+            let mut props=traffic_properties("ncdot",name,stream,Value::Null,"North Carolina","North Carolina","", "",d.get("locationName").and_then(Value::as_str).unwrap_or(""));
+            props["id"]=format!("ncdot-{id}").into();props["streamType"]="image".into();
+            props["extra"]=json!({"mileMarker":d.get("mileMarker"),"roadId":d.get("roadId"),"countyId":d.get("countyId"),"ncdotStatus":d.get("status")});
+            Some(CameraFeature::point(lon,lat,props))
+        }).collect())
     }
 }
 

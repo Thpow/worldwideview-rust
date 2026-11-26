@@ -14,8 +14,10 @@ use wasm_bindgen::JsCast;
 use wasm_bindgen_futures::spawn_local;
 use wwv_core::GeoEntity;
 
+pub mod budget;
 pub mod filters;
 pub mod state;
+use budget::{apply_entity_budget, resolve_layer_budget};
 use state::AppStore;
 
 #[wasm_bindgen]
@@ -49,16 +51,21 @@ impl FrontendState {
         format!("{}/{}", entity.plugin_id, entity.id)
     }
 
-    fn refresh_layer_counts(&mut self) {
-        let counts = self
-            .store
+    fn apply_budget_to_layer(&mut self, layer_id: &str) {
+        let Some(entities) = self.store.entities_by_plugin.get(layer_id).cloned() else {
+            return;
+        };
+        let budget = resolve_layer_budget(layer_id, &self.store.data_config.plugin_settings);
+        let result = apply_entity_budget(entities, budget);
+        self.store
             .entities_by_plugin
-            .iter()
-            .map(|(plugin_id, entities)| (plugin_id.clone(), entities.len()))
-            .collect::<Vec<_>>();
-        for (plugin_id, count) in counts {
-            self.store.init_layer(&plugin_id, true);
-            self.store.set_entity_count(&plugin_id, count);
+            .insert(layer_id.to_owned(), result.kept.clone());
+        self.store.init_layer(layer_id, true);
+        self.store.set_entity_count(layer_id, result.total_count);
+        if let Some(layer) = self.store.layers.get_mut(layer_id) {
+            layer.budget_cap = Some(result.budget_cap);
+            layer.rendered_count = Some(result.kept.len());
+            layer.budget_exceeded = Some(result.budget_exceeded);
         }
     }
 
@@ -71,21 +78,30 @@ impl FrontendState {
                 .or_default()
                 .push(entity);
         }
-        self.refresh_layer_counts();
+        let layer_ids = self
+            .store
+            .entities_by_plugin
+            .keys()
+            .cloned()
+            .collect::<Vec<_>>();
+        for layer_id in layer_ids {
+            self.apply_budget_to_layer(&layer_id);
+        }
     }
 
     fn replace_layer(&mut self, layer_id: &str, entities: Vec<GeoEntity>) {
         self.store
             .entities_by_plugin
             .insert(layer_id.to_owned(), entities);
-        self.refresh_layer_counts();
+        self.apply_budget_to_layer(layer_id);
     }
 
     fn upsert(&mut self, entity: GeoEntity) {
+        let plugin_id = entity.plugin_id.clone();
         let entities = self
             .store
             .entities_by_plugin
-            .entry(entity.plugin_id.clone())
+            .entry(plugin_id.clone())
             .or_default();
         if let Some(existing) = entities
             .iter_mut()
@@ -95,14 +111,14 @@ impl FrontendState {
         } else {
             entities.push(entity);
         }
-        self.refresh_layer_counts();
+        self.apply_budget_to_layer(&plugin_id);
     }
 
     fn remove(&mut self, layer_id: &str, entity_id: &str) {
         if let Some(entities) = self.store.entities_by_plugin.get_mut(layer_id) {
             entities.retain(|entity| entity.id != entity_id);
         }
-        self.refresh_layer_counts();
+        self.apply_budget_to_layer(layer_id);
     }
 
     fn layer_counts(&self) -> BTreeMap<String, usize> {

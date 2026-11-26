@@ -32,10 +32,11 @@ export interface InitOutput {
     readonly setLayerFetchedAt: (a: number, b: number, c: number, d: number) => void;
     readonly start: () => void;
     readonly updateCamera: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
-    readonly __wasm_bindgen_func_elem_1175: (a: number, b: number, c: number, d: any) => void;
-    readonly __wasm_bindgen_func_elem_254: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_254_11: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_257: (a: number, b: number) => void;
+    readonly __wasm_bindgen_func_elem_1197: (a: number, b: number, c: number, d: any) => void;
+    readonly __wasm_bindgen_func_elem_258: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_258_11: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_258_12: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_262: (a: number, b: number) => void;
     readonly __wbindgen_export: (a: number, b: number) => number;
     readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_export3: (a: number, b: number, c: number) => void;

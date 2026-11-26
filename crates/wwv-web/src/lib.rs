@@ -12,7 +12,7 @@ use std::rc::Rc;
 use wasm_bindgen::prelude::*;
 use wasm_bindgen::JsCast;
 use wasm_bindgen_futures::spawn_local;
-use wwv_core::filters::{apply_filters, FilterDefinition, FilterValue};
+use wwv_core::filters::{apply_filters, FilterDefinition, FilterDefinitionType, FilterValue};
 use wwv_core::{GeoEntity, RenderingConfig};
 
 pub mod alerts;
@@ -101,6 +101,7 @@ struct FrontendState {
     alert_toasts: Vec<Value>,
     last_playback_fetch_ms: i64,
     timeline_availability: BTreeMap<String, Vec<(f64, f64)>>,
+    filter_collapsed: BTreeMap<String, bool>,
 }
 
 impl FrontendState {
@@ -730,6 +731,169 @@ Properties
     set_text("detailsContent", &details);
 }
 
+fn escape_html(value: &str) -> String {
+    value
+        .replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+        .replace('\'', "&#39;")
+}
+
+fn render_filter_panel(state: &FrontendState) {
+    let Some(panel) = document().get_element_by_id("filterPanel") else {
+        return;
+    };
+    let enabled = state
+        .dynamic_plugins
+        .keys()
+        .filter(|id| {
+            state
+                .store
+                .layers
+                .get(*id)
+                .is_some_and(|layer| layer.enabled)
+                && state
+                    .filter_definitions
+                    .get(*id)
+                    .is_some_and(|definitions| !definitions.is_empty())
+        })
+        .cloned()
+        .collect::<Vec<_>>();
+    if enabled.is_empty() {
+        panel.set_inner_html(r#"<p class="filter-empty">Enable a layer to see its filters.</p>"#);
+        return;
+    }
+    let mut html = String::new();
+    for plugin_id in enabled {
+        let Some(definitions) = state.filter_definitions.get(&plugin_id) else {
+            continue;
+        };
+        let active = state.store.filters.get(&plugin_id);
+        let active_count = active.map(BTreeMap::len).unwrap_or(0);
+        let collapsed = state
+            .filter_collapsed
+            .get(&plugin_id)
+            .copied()
+            .unwrap_or(false);
+        let plugin_name = state
+            .layer_names
+            .get(&plugin_id)
+            .map(String::as_str)
+            .unwrap_or(&plugin_id);
+        html.push_str(&format!(
+            r#"<section class="filter-section" data-plugin-id="{}"><button type="button" class="filter-section__header" data-filter-action="collapse" data-plugin="{}"><span class="filter-section__name">{}</span>"#,
+            escape_html(&plugin_id),
+            escape_html(&plugin_id),
+            escape_html(plugin_name)
+        ));
+        if active_count > 0 {
+            html.push_str(&format!(
+                r#"<span class="filter-badge">{active_count}</span>"#
+            ));
+        }
+        html.push_str(&format!(
+            r#"<span class="filter-section__chevron {}">▸</span></button>"#,
+            if collapsed {
+                ""
+            } else {
+                "filter-section__chevron--open"
+            }
+        ));
+        if !collapsed {
+            html.push_str(r#"<div class="filter-section__body">"#);
+            for definition in definitions {
+                let value = active.and_then(|filters| filters.get(&definition.id));
+                let label = escape_html(&definition.label);
+                let plugin = escape_html(&plugin_id);
+                let filter = escape_html(&definition.id);
+                match definition.filter_type {
+                    FilterDefinitionType::Text => {
+                        let current = match value {
+                            Some(FilterValue::Text { value }) => value.as_str(),
+                            _ => "",
+                        };
+                        html.push_str(&format!(
+                            r#"<div class="filter-control"><label class="filter-control__label">{label}</label><input class="filter-control__input" type="text" placeholder="Search {}..." value="{}" data-filter-action="text" data-plugin="{plugin}" data-filter="{filter}" /></div>"#,
+                            escape_html(&definition.label.to_lowercase()),
+                            escape_html(current)
+                        ));
+                    }
+                    FilterDefinitionType::Select => {
+                        let selected = match value {
+                            Some(FilterValue::Select { values }) => values.clone(),
+                            _ => Vec::new(),
+                        };
+                        html.push_str(&format!(
+                            r#"<div class="filter-control"><label class="filter-control__label">{label}</label><div class="filter-chips">"#
+                        ));
+                        for option in definition.options.clone().unwrap_or_default() {
+                            let class = if selected.contains(&option.value) {
+                                "filter-chip filter-chip--active"
+                            } else {
+                                "filter-chip"
+                            };
+                            html.push_str(&format!(
+                                r#"<button type="button" class="{class}" data-filter-action="select" data-plugin="{plugin}" data-filter="{filter}" data-value="{}">{}</button>"#,
+                                escape_html(&option.value),
+                                escape_html(&option.label)
+                            ));
+                        }
+                        html.push_str("</div></div>");
+                    }
+                    FilterDefinitionType::Range => {
+                        if let Some(range) = &definition.range {
+                            let (min_val, max_val) = match value {
+                                Some(FilterValue::Range { min, max }) => (*min, *max),
+                                _ => (range.min, range.max),
+                            };
+                            let span = range.max - range.min;
+                            let left = if span != 0.0 {
+                                ((min_val - range.min) / span * 100.0).clamp(0.0, 100.0)
+                            } else {
+                                0.0
+                            };
+                            let right = if span != 0.0 {
+                                (100.0 - ((max_val - range.min) / span * 100.0)).clamp(0.0, 100.0)
+                            } else {
+                                0.0
+                            };
+                            html.push_str(&format!(
+                                r#"<div class="filter-control"><label class="filter-control__label">{label}: {min_val} – {max_val}</label><div class="filter-range"><div class="filter-range__track-bg"></div><div class="filter-range__track-highlight" style="left:{left}%;right:{right}%"></div><input type="range" class="filter-range__slider filter-range__slider--min" min="{}" max="{}" step="{}" value="{min_val}" data-filter-action="range-min" data-plugin="{plugin}" data-filter="{filter}" /><input type="range" class="filter-range__slider filter-range__slider--max" min="{}" max="{}" step="{}" value="{max_val}" data-filter-action="range-max" data-plugin="{plugin}" data-filter="{filter}" /></div></div>"#,
+                                range.min, range.max, range.step, range.min, range.max, range.step
+                            ));
+                        }
+                    }
+                    FilterDefinitionType::Boolean => {
+                        let (text, class) = match value {
+                            Some(FilterValue::Boolean { value: true }) => {
+                                ("Yes", "filter-toggle filter-toggle--on")
+                            }
+                            Some(FilterValue::Boolean { value: false }) => {
+                                ("No", "filter-toggle filter-toggle--off")
+                            }
+                            _ => ("All", "filter-toggle"),
+                        };
+                        html.push_str(&format!(
+                            r#"<div class="filter-control filter-control--row"><label class="filter-control__label">{label}</label><button type="button" class="{class}" data-filter-action="boolean" data-plugin="{plugin}" data-filter="{filter}">{text}</button></div>"#
+                        ));
+                    }
+                    FilterDefinitionType::Unknown => {}
+                }
+            }
+            if active_count > 0 {
+                html.push_str(&format!(
+                    r#"<button type="button" class="filter-clear-btn" data-filter-action="clear" data-plugin="{}">Clear Filters</button>"#,
+                    escape_html(&plugin_id)
+                ));
+            }
+            html.push_str("</div>");
+        }
+        html.push_str("</section>");
+    }
+    panel.set_inner_html(&html);
+}
+
 fn render_ui(state: &FrontendState) {
     set_text("entityCount", &state.entity_count().to_string());
     render_details(state);
@@ -815,6 +979,188 @@ fn render_ui(state: &FrontendState) {
         let _ = section.append_child(&toggle);
         let _ = list.append_child(&section);
     }
+    render_filter_panel(state);
+}
+
+fn refresh_filtered_entities(state: &Rc<RefCell<FrontendState>>) {
+    {
+        let borrowed = state.borrow();
+        render_entities(&borrowed);
+    }
+    schedule_debounced_globe_state_sync(state);
+}
+
+fn apply_filter_control(state: &Rc<RefCell<FrontendState>>, element: &web_sys::Element) {
+    let Some(action) = element.get_attribute("data-filter-action") else {
+        return;
+    };
+    let Some(plugin_id) = element.get_attribute("data-plugin") else {
+        return;
+    };
+    let filter_id = element.get_attribute("data-filter").unwrap_or_default();
+    let input_value = element
+        .dyn_ref::<web_sys::HtmlInputElement>()
+        .map(web_sys::HtmlInputElement::value);
+    let mut full_sync = false;
+    let mut apply_change = false;
+    {
+        let mut borrowed = state.borrow_mut();
+        match action.as_str() {
+            "collapse" => {
+                let current = borrowed
+                    .filter_collapsed
+                    .get(&plugin_id)
+                    .copied()
+                    .unwrap_or(false);
+                borrowed.filter_collapsed.insert(plugin_id, !current);
+                full_sync = true;
+            }
+            "clear" => {
+                borrowed.store.clear_filters(&plugin_id);
+                full_sync = true;
+                apply_change = true;
+            }
+            "text" => {
+                if let Some(value) = input_value {
+                    borrowed
+                        .store
+                        .set_filter(&plugin_id, &filter_id, FilterValue::Text { value });
+                    apply_change = true;
+                }
+            }
+            "select" => {
+                if let Some(value) = element.get_attribute("data-value") {
+                    let mut values = borrowed
+                        .store
+                        .filters
+                        .get(&plugin_id)
+                        .and_then(|filters| filters.get(&filter_id))
+                        .and_then(|filter| match filter {
+                            FilterValue::Select { values } => Some(values.clone()),
+                            _ => None,
+                        })
+                        .unwrap_or_default();
+                    if let Some(index) = values.iter().position(|item| item == &value) {
+                        values.remove(index);
+                    } else {
+                        values.push(value);
+                    }
+                    borrowed.store.set_filter(
+                        &plugin_id,
+                        &filter_id,
+                        FilterValue::Select { values },
+                    );
+                    full_sync = true;
+                    apply_change = true;
+                }
+            }
+            "range-min" | "range-max" => {
+                if let Some(raw) = input_value.and_then(|value| value.parse::<f64>().ok()) {
+                    let Some(definition) =
+                        borrowed
+                            .filter_definitions
+                            .get(&plugin_id)
+                            .and_then(|definitions| {
+                                definitions
+                                    .iter()
+                                    .find(|definition| definition.id == filter_id)
+                            })
+                    else {
+                        return;
+                    };
+                    let Some(range) = &definition.range else {
+                        return;
+                    };
+                    let (mut min, mut max) = borrowed
+                        .store
+                        .filters
+                        .get(&plugin_id)
+                        .and_then(|filters| filters.get(&filter_id))
+                        .and_then(|filter| match filter {
+                            FilterValue::Range { min, max } => Some((*min, *max)),
+                            _ => None,
+                        })
+                        .unwrap_or((range.min, range.max));
+                    if action == "range-min" {
+                        min = raw.min(max);
+                    } else {
+                        max = raw.max(min);
+                    }
+                    borrowed.store.set_filter(
+                        &plugin_id,
+                        &filter_id,
+                        FilterValue::Range { min, max },
+                    );
+                    apply_change = true;
+                }
+            }
+            "boolean" => {
+                let next = match borrowed
+                    .store
+                    .filters
+                    .get(&plugin_id)
+                    .and_then(|filters| filters.get(&filter_id))
+                {
+                    Some(FilterValue::Boolean { value: true }) => false,
+                    _ => true,
+                };
+                borrowed.store.set_filter(
+                    &plugin_id,
+                    &filter_id,
+                    FilterValue::Boolean { value: next },
+                );
+                full_sync = true;
+                apply_change = true;
+            }
+            _ => {}
+        }
+    }
+    if apply_change {
+        if full_sync {
+            sync(state);
+        } else {
+            refresh_filtered_entities(state);
+        }
+    } else if full_sync {
+        render_filter_panel(&state.borrow());
+    }
+}
+
+fn wire_filters(state: &Rc<RefCell<FrontendState>>) {
+    let Some(panel) = document().get_element_by_id("filterPanel") else {
+        return;
+    };
+    let click_state = state.clone();
+    let onclick =
+        Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+            let Some(target) = event.target() else {
+                return;
+            };
+            let Ok(element) = target.dyn_into::<web_sys::Element>() else {
+                return;
+            };
+            let Ok(Some(control)) = element.closest("[data-filter-action]") else {
+                return;
+            };
+            apply_filter_control(&click_state, &control);
+        });
+    let _ = panel.add_event_listener_with_callback("click", onclick.as_ref().unchecked_ref());
+    onclick.forget();
+
+    let input_state = state.clone();
+    let oninput = Closure::<dyn FnMut(web_sys::Event)>::new(move |event: web_sys::Event| {
+        let Some(target) = event.target() else {
+            return;
+        };
+        let Ok(element) = target.dyn_into::<web_sys::Element>() else {
+            return;
+        };
+        if element.get_attribute("data-filter-action").is_some() {
+            apply_filter_control(&input_state, &element);
+        }
+    });
+    let _ = panel.add_event_listener_with_callback("input", oninput.as_ref().unchecked_ref());
+    oninput.forget();
 }
 
 fn schedule_debounced_globe_state_sync(state: &Rc<RefCell<FrontendState>>) {
@@ -2055,6 +2401,7 @@ pub fn start() {
         }
         onclick.forget();
     }
+    wire_filters(&state);
     if let Some(button) = document().get_element_by_id("detailsClose") {
         let click_state = state.clone();
         let onclick = Closure::<dyn FnMut()>::new(move || {

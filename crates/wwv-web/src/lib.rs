@@ -3025,6 +3025,73 @@ fn open_image_stream(
     render_floating_streams(&state.borrow());
 }
 
+fn update_floating_drag(state: &Rc<RefCell<FrontendState>>, client_x: f64, client_y: f64) {
+    let drag = state.borrow().floating_drag.clone();
+    let Some((id, resizing, ox, oy)) = drag else {
+        return;
+    };
+    {
+        let mut borrowed = state.borrow_mut();
+        if resizing {
+            if let Some(stream) = borrowed
+                .store
+                .floating_streams
+                .iter()
+                .find(|stream| stream.id == id)
+            {
+                let width = (stream.size.width + client_x - ox).max(300.0);
+                let height = (stream.size.height + client_y - oy).max(200.0);
+                borrowed.store.update_floating_stream(
+                    &id,
+                    None,
+                    Some(state::StreamSize { width, height }),
+                );
+                borrowed.floating_drag = Some((id.clone(), true, client_x, client_y));
+            }
+        } else {
+            borrowed.store.update_floating_stream(
+                &id,
+                Some(state::ScreenPosition {
+                    x: client_x - ox,
+                    y: client_y - oy,
+                }),
+                None,
+            );
+        }
+    }
+    if let Some(window_element) = document()
+        .query_selector(&format!("[data-stream-window='{id}']"))
+        .ok()
+        .flatten()
+        .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let borrowed = state.borrow();
+        if let Some(stream) = borrowed
+            .store
+            .floating_streams
+            .iter()
+            .find(|stream| stream.id == id)
+        {
+            window_element
+                .style()
+                .set_property("left", &format!("{}px", stream.position.x))
+                .ok();
+            window_element
+                .style()
+                .set_property("top", &format!("{}px", stream.position.y))
+                .ok();
+            window_element
+                .style()
+                .set_property("width", &format!("{}px", stream.size.width))
+                .ok();
+            window_element
+                .style()
+                .set_property("height", &format!("{}px", stream.size.height))
+                .ok();
+        }
+    }
+}
+
 fn wire_floating_streams(state: &Rc<RefCell<FrontendState>>) {
     if let Some(root) = document().get_element_by_id("floatingStreamRoot") {
         let mouse_state = state.clone();
@@ -3080,6 +3147,58 @@ fn wire_floating_streams(state: &Rc<RefCell<FrontendState>>) {
             element.set_onmousedown(Some(onmousedown.as_ref().unchecked_ref()));
         }
         onmousedown.forget();
+        let touch_state = state.clone();
+        let ontouchstart =
+            Closure::<dyn FnMut(web_sys::TouchEvent)>::new(move |event: web_sys::TouchEvent| {
+                let Some(target) = event.target() else { return };
+                let Ok(element) = target.dyn_into::<web_sys::Element>() else {
+                    return;
+                };
+                if element
+                    .closest("[data-close-stream]")
+                    .ok()
+                    .flatten()
+                    .is_some()
+                {
+                    return;
+                }
+                let Some(touch) = event.touches().get(0) else {
+                    return;
+                };
+                if let Ok(Some(resize)) = element.closest("[data-resize-stream]") {
+                    if let Some(id) = resize.get_attribute("data-resize-stream") {
+                        event.prevent_default();
+                        event.stop_propagation();
+                        touch_state.borrow_mut().floating_drag =
+                            Some((id, true, touch.client_x() as f64, touch.client_y() as f64));
+                    }
+                    return;
+                }
+                if let Ok(Some(header)) = element.closest("[data-stream-header]") {
+                    if let Some(id) = header.get_attribute("data-stream-header") {
+                        event.prevent_default();
+                        let position = touch_state
+                            .borrow()
+                            .store
+                            .floating_streams
+                            .iter()
+                            .find(|stream| stream.id == id)
+                            .map(|stream| stream.position);
+                        if let Some(position) = position {
+                            touch_state.borrow_mut().floating_drag = Some((
+                                id,
+                                false,
+                                touch.client_x() as f64 - position.x,
+                                touch.client_y() as f64 - position.y,
+                            ));
+                        }
+                    }
+                }
+            });
+        if let Some(element) = root.dyn_ref::<web_sys::HtmlElement>() {
+            element.set_ontouchstart(Some(ontouchstart.as_ref().unchecked_ref()));
+        }
+        ontouchstart.forget();
         let click_state = state.clone();
         let onclick =
             Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
@@ -3185,6 +3304,28 @@ fn wire_floating_streams(state: &Rc<RefCell<FrontendState>>) {
         });
         window.set_onmouseup(Some(onmouseup.as_ref().unchecked_ref()));
         onmouseup.forget();
+        let touch_move_state = state.clone();
+        let ontouchmove =
+            Closure::<dyn FnMut(web_sys::TouchEvent)>::new(move |event: web_sys::TouchEvent| {
+                if touch_move_state.borrow().floating_drag.is_none() {
+                    return;
+                }
+                event.prevent_default();
+                if let Some(touch) = event.touches().get(0) {
+                    update_floating_drag(
+                        &touch_move_state,
+                        touch.client_x() as f64,
+                        touch.client_y() as f64,
+                    );
+                }
+            });
+        window.set_ontouchmove(Some(ontouchmove.as_ref().unchecked_ref()));
+        ontouchmove.forget();
+        let touch_up_state = state.clone();
+        let ontouchend =
+            Closure::<dyn FnMut()>::new(move || touch_up_state.borrow_mut().floating_drag = None);
+        window.set_ontouchend(Some(ontouchend.as_ref().unchecked_ref()));
+        ontouchend.forget();
     }
     if let Some(panel) = document().get_element_by_id("configPanel") {
         let click_state = state.clone();

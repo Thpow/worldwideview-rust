@@ -407,6 +407,35 @@ impl AppStore {
             .entity_count = count;
     }
 
+    pub fn set_layer_enabled(&mut self, plugin_id: &str, enabled: bool) {
+        self.layers.entry(plugin_id.to_owned()).or_default().enabled = enabled;
+    }
+
+    /// Shared upstream layer activation semantics: disabling a layer stops its
+    /// lifecycle, clears its entities, and clears hover/selection for that layer.
+    pub fn set_layer_active(&mut self, plugin_id: &str, enabled: bool) {
+        self.set_layer_enabled(plugin_id, enabled);
+        if !enabled {
+            self.clear_entities(plugin_id);
+            self.set_entity_count(plugin_id, 0);
+            if self
+                .hovered_entity
+                .as_ref()
+                .is_some_and(|entity| entity.plugin_id == plugin_id)
+            {
+                self.hovered_entity = None;
+                self.hovered_screen_position = None;
+            }
+            if self
+                .selected_entity
+                .as_ref()
+                .is_some_and(|entity| entity.plugin_id == plugin_id)
+            {
+                self.set_selected_entity(None);
+            }
+        }
+    }
+
     pub fn remove_layer(&mut self, plugin_id: &str) {
         self.layers.remove(plugin_id);
     }

@@ -57,6 +57,7 @@ impl FrontendState {
             .map(|(plugin_id, entities)| (plugin_id.clone(), entities.len()))
             .collect::<Vec<_>>();
         for (plugin_id, count) in counts {
+            self.store.init_layer(&plugin_id, true);
             self.store.set_entity_count(&plugin_id, count);
         }
     }
@@ -126,7 +127,17 @@ impl FrontendState {
     }
 
     fn entities(&self) -> Vec<&GeoEntity> {
-        self.store.entities_by_plugin.values().flatten().collect()
+        self.store
+            .entities_by_plugin
+            .iter()
+            .filter(|(plugin_id, _)| {
+                self.store
+                    .layers
+                    .get(*plugin_id)
+                    .is_some_and(|layer| layer.enabled)
+            })
+            .flat_map(|(_, entities)| entities)
+            .collect()
     }
 }
 
@@ -209,6 +220,7 @@ fn render_ui(state: &FrontendState) {
             continue;
         };
         section.set_class_name("layer");
+        let _ = section.set_attribute("data-plugin-id", &id);
         let Ok(title) = document().create_element("strong") else {
             continue;
         };
@@ -226,8 +238,23 @@ fn render_ui(state: &FrontendState) {
             "{} entities",
             counts.get(&id).copied().unwrap_or(0)
         )));
+        let Ok(toggle) = document().create_element("button") else {
+            continue;
+        };
+        let enabled = state
+            .store
+            .layers
+            .get(&id)
+            .is_some_and(|layer| layer.enabled);
+        toggle.set_class_name(if enabled {
+            "layer-toggle active"
+        } else {
+            "layer-toggle"
+        });
+        toggle.set_text_content(Some(if enabled { "enabled" } else { "disabled" }));
         let _ = section.append_child(&title);
         let _ = section.append_child(&count);
+        let _ = section.append_child(&toggle);
         let _ = list.append_child(&section);
     }
 }
@@ -262,10 +289,9 @@ async fn refresh_layers(state: Rc<RefCell<FrontendState>>) {
         Ok(Value::Array(rows)) => {
             for row in rows {
                 if let Ok(manifest) = serde_json::from_value::<ManifestSummary>(row) {
-                    state
-                        .borrow_mut()
-                        .layer_names
-                        .insert(manifest.id, manifest.name);
+                    let mut borrowed = state.borrow_mut();
+                    borrowed.store.init_layer(&manifest.id, true);
+                    borrowed.layer_names.insert(manifest.id, manifest.name);
                 }
             }
             sync(&state);
@@ -406,6 +432,42 @@ pub fn start() {
         let _ = button.dyn_ref::<web_sys::HtmlElement>().map(|element| {
             element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
         });
+        onclick.forget();
+    }
+    if let Some(list) = document().get_element_by_id("layerList") {
+        let click_state = state.clone();
+        let onclick =
+            Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+                let Some(target) = event.target() else {
+                    return;
+                };
+                let Ok(element) = target.dyn_into::<web_sys::Element>() else {
+                    return;
+                };
+                let Ok(Some(button)) = element.closest(".layer-toggle") else {
+                    return;
+                };
+                let Ok(Some(section)) = button.closest("[data-plugin-id]") else {
+                    return;
+                };
+                let Some(plugin_id) = section.get_attribute("data-plugin-id") else {
+                    return;
+                };
+                let enabled = click_state
+                    .borrow()
+                    .store
+                    .layers
+                    .get(&plugin_id)
+                    .is_some_and(|layer| layer.enabled);
+                click_state
+                    .borrow_mut()
+                    .store
+                    .set_layer_active(&plugin_id, !enabled);
+                sync(&click_state);
+            });
+        if let Some(element) = list.dyn_ref::<web_sys::HtmlElement>() {
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        }
         onclick.forget();
     }
     connect(state);

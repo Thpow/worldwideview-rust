@@ -1,0 +1,133 @@
+use crate::{BoundingBox, GeoEntity};
+use serde::Serialize;
+use std::collections::HashMap;
+use std::sync::{Arc, RwLock};
+
+#[derive(Debug, Clone, Serialize)]
+pub struct EntitySummary {
+    pub total_entities: usize,
+    pub layers: HashMap<String, usize>,
+}
+
+#[derive(Clone, Default)]
+pub struct EntityStore {
+    inner: Arc<RwLock<HashMap<String, HashMap<String, GeoEntity>>>>,
+}
+
+impl EntityStore {
+    pub fn upsert(&self, entity: GeoEntity) {
+        let mut guard = self.inner.write().expect("entity store poisoned");
+        guard
+            .entry(entity.layer_id.clone())
+            .or_default()
+            .insert(entity.id.clone(), entity);
+    }
+
+    pub fn replace_layer(&self, layer_id: &str, entities: Vec<GeoEntity>) {
+        let mut guard = self.inner.write().expect("entity store poisoned");
+        let layer = guard.entry(layer_id.to_owned()).or_default();
+        layer.clear();
+        for entity in entities {
+            layer.insert(entity.id.clone(), entity);
+        }
+    }
+
+    pub fn remove(&self, layer_id: &str, entity_id: &str) -> bool {
+        let mut guard = self.inner.write().expect("entity store poisoned");
+        guard
+            .get_mut(layer_id)
+            .and_then(|layer| layer.remove(entity_id))
+            .is_some()
+    }
+
+    pub fn all_entities(&self) -> Vec<GeoEntity> {
+        self.inner
+            .read()
+            .expect("entity store poisoned")
+            .values()
+            .flat_map(|layer| layer.values().cloned())
+            .collect()
+    }
+
+    pub fn layer_entities(&self, layer_id: &str) -> Vec<GeoEntity> {
+        self.inner
+            .read()
+            .expect("entity store poisoned")
+            .get(layer_id)
+            .map(|layer| layer.values().cloned().collect())
+            .unwrap_or_default()
+    }
+
+    pub fn search(&self, query: &str, layer_id: Option<&str>) -> Vec<GeoEntity> {
+        let query = query.to_ascii_lowercase();
+        self.inner
+            .read()
+            .expect("entity store poisoned")
+            .iter()
+            .filter(|(layer, _)| layer_id.is_none_or(|wanted| *layer == wanted))
+            .flat_map(|(_, entities)| entities.values())
+            .filter(|entity| {
+                query.is_empty()
+                    || entity.id.to_ascii_lowercase().contains(&query)
+                    || entity
+                        .label
+                        .as_deref()
+                        .unwrap_or_default()
+                        .to_ascii_lowercase()
+                        .contains(&query)
+            })
+            .cloned()
+            .collect()
+    }
+
+    pub fn region(&self, bbox: BoundingBox, layer_id: Option<&str>) -> Vec<GeoEntity> {
+        self.inner
+            .read()
+            .expect("entity store poisoned")
+            .iter()
+            .filter(|(layer, _)| layer_id.is_none_or(|wanted| *layer == wanted))
+            .flat_map(|(_, entities)| entities.values())
+            .filter(|entity| bbox.contains(&entity.position))
+            .cloned()
+            .collect()
+    }
+
+    pub fn summary(&self) -> EntitySummary {
+        let guard = self.inner.read().expect("entity store poisoned");
+        EntitySummary {
+            total_entities: guard.values().map(HashMap::len).sum(),
+            layers: guard.iter().map(|(k, v)| (k.clone(), v.len())).collect(),
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::GeoPosition;
+    use chrono::Utc;
+
+    fn entity(id: &str, layer: &str, lon: f64) -> GeoEntity {
+        GeoEntity::new(id, layer, GeoPosition::new(0.0, lon).unwrap(), Utc::now())
+    }
+
+    #[test]
+    fn replacement_clears_stale_entities() {
+        let store = EntityStore::default();
+        store.replace_layer("x", vec![entity("a", "x", 1.0)]);
+        store.replace_layer("x", vec![entity("b", "x", 2.0)]);
+        let entities = store.layer_entities("x");
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].id, "b");
+    }
+
+    #[test]
+    fn search_matches_label_or_id() {
+        let store = EntityStore::default();
+        let mut e = entity("abc", "x", 1.0);
+        e.label = Some("Raleigh".into());
+        store.upsert(e);
+        assert_eq!(store.search("rale", None).len(), 1);
+        assert_eq!(store.search("zz", None).len(), 0);
+    }
+}

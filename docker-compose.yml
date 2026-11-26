@@ -1,0 +1,10 @@
+services:
+  worldwideview-rust:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      WWV_BIND: 0.0.0.0:8080
+      WWV_ENABLE_LIVE_INGEST: "true"
+      RUST_LOG: info
+    restart: unless-stopped

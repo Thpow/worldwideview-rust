@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WorldWideView Rust</title>
+    <link rel="stylesheet" href="https://cesium.com/downloads/cesiumjs/releases/1.109/Build/Cesium/Widgets/widgets.css" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <div id="cesiumContainer" aria-label="Interactive 3D globe"></div>
+      <header class="hud topbar">
+        <div>
+          <p class="eyebrow">WorldWideView Rust</p>
+          <h1>Global intelligence globe</h1>
+        </div>
+        <div class="status">
+          <span id="connectionDot" class="dot offline"></span>
+          <span id="connectionText">connecting</span>
+        </div>
+      </header>
+      <aside class="hud panel">
+        <div class="panel-header">
+          <p class="eyebrow">Live layers</p>
+          <button id="refreshButton" type="button">Refresh</button>
+        </div>
+        <div id="layerList" class="layer-list"></div>
+        <div class="summary">
+          <span>Entities</span>
+          <strong id="entityCount">0</strong>
+        </div>
+      </aside>
+      <footer class="hud attribution">
+        Rust API · CesiumJS rendering bridge · Natural Earth II imagery
+      </footer>
+    </main>
+    <script src="https://cesium.com/downloads/cesiumjs/releases/1.109/Build/Cesium/Cesium.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+use std::time::Duration;
+use tracing::info;
+use wwv_ingest::{IngestScheduler, IssPositionSource, SourceRegistration, UsgsEarthquakeSource};
+use wwv_server::{router, AppState};
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    tracing_subscriber::fmt()
+        .with_env_filter(
+            tracing_subscriber::EnvFilter::try_from_default_env().unwrap_or_else(|_| "info".into()),
+        )
+        .init();
+
+    let mut scheduler = IngestScheduler::new();
+    let usgs_url = std::env::var("WWV_USGS_URL")
+        .unwrap_or_else(|_| wwv_ingest::usgs::DEFAULT_USGS_URL.to_owned());
+    let iss_url = std::env::var("WWV_ISS_URL")
+        .unwrap_or_else(|_| wwv_ingest::iss::DEFAULT_ISS_URL.to_owned());
+    scheduler.register(SourceRegistration::new(
+        UsgsEarthquakeSource::new(usgs_url),
+        Duration::from_secs(60),
+    ));
+    scheduler.register(SourceRegistration::new(
+        IssPositionSource::new(iss_url),
+        Duration::from_secs(10),
+    ));
+
+    let manifests = scheduler.manifests();
+    let state = AppState::new(manifests);
+
+    if std::env::var("WWV_ENABLE_LIVE_INGEST").as_deref() == Ok("true") {
+        scheduler.start(state.store.clone(), state.bus.clone());
+        info!("live ingestion enabled");
+    } else {
+        info!("live ingestion disabled; set WWV_ENABLE_LIVE_INGEST=true to enable public feed polling");
+    }
+
+    let bind = std::env::var("WWV_BIND").unwrap_or_else(|_| "127.0.0.1:8080".into());
+    let listener = tokio::net::TcpListener::bind(&bind).await?;
+    info!(%bind, "WorldWideView Rust server listening");
+    axum::serve(listener, router(state)).await?;
+    Ok(())
+}

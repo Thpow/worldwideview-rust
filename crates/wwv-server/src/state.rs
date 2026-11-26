@@ -1,0 +1,52 @@
+use serde::{Deserialize, Serialize};
+use std::sync::{Arc, RwLock};
+use std::time::Instant;
+use wwv_core::{DataBus, EntityStore, GeoPosition, PluginManifest};
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "action", rename_all = "kebab-case")]
+pub enum GlobeCommand {
+    FlyTo {
+        position: GeoPosition,
+        #[serde(default)]
+        height_meters: Option<f64>,
+    },
+    ToggleLayer {
+        layer_id: String,
+        enabled: bool,
+    },
+    SelectEntity {
+        layer_id: String,
+        entity_id: String,
+    },
+}
+
+#[derive(Clone)]
+pub struct AppState {
+    pub store: EntityStore,
+    pub bus: DataBus,
+    pub manifests: Arc<Vec<PluginManifest>>,
+    pub commands: Arc<RwLock<Vec<GlobeCommand>>>,
+    pub started_at: Instant,
+}
+
+impl AppState {
+    pub fn new(manifests: Vec<PluginManifest>) -> Self {
+        Self {
+            store: EntityStore::default(),
+            bus: DataBus::default(),
+            manifests: Arc::new(manifests),
+            commands: Arc::new(RwLock::new(vec![])),
+            started_at: Instant::now(),
+        }
+    }
+
+    pub fn record_command(&self, command: GlobeCommand) {
+        let mut commands = self.commands.write().expect("command log poisoned");
+        commands.push(command);
+        if commands.len() > 256 {
+            let excess = commands.len() - 256;
+            commands.drain(..excess);
+        }
+    }
+}

@@ -1,0 +1,23 @@
+[package]
+name = "wwv-server"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+axum.workspace = true
+chrono.workspace = true
+futures-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+wwv-core = { path = "../wwv-core" }
+wwv-ingest = { path = "../wwv-ingest" }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }

@@ -1,0 +1,129 @@
+use crate::{EntitySource, IngestError};
+use async_trait::async_trait;
+use chrono::DateTime;
+use serde_json::Value;
+use wwv_core::{
+    DataSourceConfig, EntityKind, GeoEntity, GeoPosition, PluginCategory, PluginFormat,
+    PluginManifest, PluginType, RenderingConfig, TrustTier,
+};
+
+pub const DEFAULT_ISS_URL: &str = "http://api.open-notify.org/iss-now.json";
+
+pub struct IssPositionSource {
+    client: reqwest::Client,
+    url: String,
+    manifest: PluginManifest,
+}
+
+impl IssPositionSource {
+    pub fn new(url: impl Into<String>) -> Self {
+        Self {
+            client: reqwest::Client::new(),
+            url: url.into(),
+            manifest: PluginManifest {
+                id: "core.iss".into(),
+                name: "International Space Station".into(),
+                version: "0.1.0".into(),
+                description: Some("Live ISS position from Open Notify".into()),
+                plugin_type: PluginType::DataLayer,
+                format: PluginFormat::Declarative,
+                trust: TrustTier::BuiltIn,
+                capabilities: vec!["data:own".into(), "network:fetch".into()],
+                category: PluginCategory::Space,
+                icon: None,
+                data_source: Some(DataSourceConfig {
+                    url: DEFAULT_ISS_URL.into(),
+                    method: "GET".into(),
+                    poll_interval_seconds: 5,
+                    format: "json".into(),
+                    headers: None,
+                    array_path: None,
+                    stream_url: None,
+                }),
+                field_mapping: None,
+                data_file: None,
+                rendering: Some(RenderingConfig {
+                    entity_type: "model".into(),
+                    color: Some("#22d3ee".into()),
+                    icon: None,
+                    cluster_enabled: false,
+                    cluster_distance: None,
+                    max_entities: Some(1),
+                }),
+                entry: None,
+                assets: vec![],
+                extends: vec![],
+                mcp_tools: vec![],
+                mcp_capabilities: vec!["point-layer".into(), "space".into()],
+                local_data: vec![],
+            },
+        }
+    }
+
+    pub fn parse_payload(payload: &Value) -> Result<Vec<GeoEntity>, IngestError> {
+        let latitude = payload
+            .pointer("/iss_position/latitude")
+            .and_then(Value::as_str)
+            .and_then(|raw| raw.parse::<f64>().ok())
+            .ok_or_else(|| IngestError::Malformed("ISS latitude missing".into()))?;
+        let longitude = payload
+            .pointer("/iss_position/longitude")
+            .and_then(Value::as_str)
+            .and_then(|raw| raw.parse::<f64>().ok())
+            .ok_or_else(|| IngestError::Malformed("ISS longitude missing".into()))?;
+        let unix = payload
+            .get("timestamp")
+            .and_then(Value::as_i64)
+            .ok_or_else(|| IngestError::Malformed("ISS timestamp missing".into()))?;
+        let timestamp = DateTime::from_timestamp(unix, 0)
+            .ok_or_else(|| IngestError::Malformed("ISS timestamp out of range".into()))?;
+        let position = GeoPosition::new(latitude, longitude)
+            .map_err(|err| IngestError::Malformed(err.to_string()))?
+            .with_altitude(420_000.0);
+        let mut entity = GeoEntity::new("iss", "core.iss", position, timestamp);
+        entity.kind = EntityKind::Satellite;
+        entity.label = Some("International Space Station".into());
+        entity
+            .properties
+            .insert("altitudeKm".into(), Value::from(420));
+        Ok(vec![entity])
+    }
+}
+
+#[async_trait]
+impl EntitySource for IssPositionSource {
+    fn manifest(&self) -> &PluginManifest {
+        &self.manifest
+    }
+
+    async fn fetch_entities(&self) -> Result<Vec<GeoEntity>, IngestError> {
+        let payload = self
+            .client
+            .get(&self.url)
+            .send()
+            .await?
+            .error_for_status()?
+            .json()
+            .await?;
+        Self::parse_payload(&payload)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn parses_open_notify_payload() {
+        let payload = json!({
+            "timestamp": 1_700_000_000_i64,
+            "iss_position": {"latitude": "35.7", "longitude": "-78.6"},
+            "message": "success"
+        });
+        let entities = IssPositionSource::parse_payload(&payload).unwrap();
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].id, "iss");
+        assert_eq!(entities[0].position.altitude_meters, Some(420_000.0));
+    }
+}

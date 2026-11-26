@@ -216,3 +216,236 @@ pub async fn create_setup_token(
         .await?;
     Ok(raw)
 }
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ProvisionedAccount {
+    #[serde(rename = "userId")]
+    pub user_id: String,
+    #[serde(rename = "organizationId")]
+    pub organization_id: String,
+    #[serde(rename = "rawToken")]
+    pub raw_token: String,
+}
+
+fn slug_base(email: &str) -> String {
+    let mut slug = String::new();
+    let mut last_dash = false;
+    for ch in email.chars() {
+        if ch.is_ascii_alphanumeric() || ch == '-' {
+            slug.push(ch.to_ascii_lowercase());
+            last_dash = false;
+        } else if !last_dash {
+            slug.push('-');
+            last_dash = true;
+        }
+    }
+    slug.trim_matches('-').to_owned()
+}
+
+fn setup_token_parts(
+    user_id: &str,
+    organization_id: &str,
+) -> (String, String, String, String, String) {
+    let raw = hex::encode(rand::random::<[u8; 32]>());
+    let hash = hex::encode(Sha256::digest(raw.as_bytes()));
+    (
+        Uuid::new_v4().to_string(),
+        hash,
+        user_id.to_owned(),
+        organization_id.to_owned(),
+        raw,
+    )
+}
+
+async fn next_available_slug_tx(
+    tx: &mut sqlx::Transaction<'_, sqlx::Postgres>,
+    email: &str,
+) -> Result<String, sqlx::Error> {
+    let base = slug_base(email);
+    for attempt in 0..100 {
+        let candidate = if attempt == 0 {
+            base.clone()
+        } else {
+            format!("{base}-{attempt}")
+        };
+        let exists: bool =
+            sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM organization WHERE slug=$1)")
+                .bind(&candidate)
+                .fetch_one(&mut **tx)
+                .await?;
+        if !exists {
+            return Ok(candidate);
+        }
+    }
+    Ok(format!("{}-{}", base, Uuid::new_v4().simple()))
+}
+
+async fn insert_setup_token_tx(
+    tx: &mut sqlx::Transaction<'_, sqlx::Postgres>,
+    user_id: &str,
+    organization_id: &str,
+) -> Result<String, sqlx::Error> {
+    let (id, hash, user_id, organization_id, raw) = setup_token_parts(user_id, organization_id);
+    sqlx::query(r#"INSERT INTO setup_tokens (id,"tokenHash","userId","organizationId","expiresAt") VALUES ($1,$2,$3,$4,now()+interval '24 hours')"#)
+        .bind(id)
+        .bind(hash)
+        .bind(user_id)
+        .bind(organization_id)
+        .execute(&mut **tx)
+        .await?;
+    Ok(raw)
+}
+
+async fn ensure_credential_account_tx(
+    tx: &mut sqlx::Transaction<'_, sqlx::Postgres>,
+    user_id: &str,
+    email: &str,
+    password_hash: &str,
+) -> Result<(), sqlx::Error> {
+    let exists: bool = sqlx::query_scalar(
+        r#"SELECT EXISTS(SELECT 1 FROM account WHERE "userId"=$1 AND "providerId"='credential')"#,
+    )
+    .bind(user_id)
+    .fetch_one(&mut **tx)
+    .await?;
+    if !exists {
+        sqlx::query(r#"INSERT INTO account (id,"userId","accountId","providerId",password) VALUES ($1,$2,$3,'credential',$4)"#)
+            .bind(Uuid::new_v4().to_string())
+            .bind(user_id)
+            .bind(email)
+            .bind(password_hash)
+            .execute(&mut **tx)
+            .await?;
+    }
+    Ok(())
+}
+
+async fn provision_existing_account(
+    pool: &PgPool,
+    email: &str,
+    name: &str,
+) -> Result<Option<ProvisionedAccount>, sqlx::Error> {
+    let placeholder = format!("{}{}", Uuid::new_v4().simple(), Uuid::new_v4().simple());
+    let password_hash = crate::hash_password(&placeholder)
+        .map_err(|error| sqlx::Error::Protocol(error.to_string()))?;
+    for _attempt in 0..3 {
+        let mut tx = pool.begin().await?;
+        let user_id = match sqlx::query_scalar::<_, String>(
+            r#"SELECT id FROM "user" WHERE email=$1 FOR UPDATE"#,
+        )
+        .bind(email)
+        .fetch_optional(&mut *tx)
+        .await?
+        {
+            Some(id) => id,
+            None => {
+                tx.rollback().await?;
+                return Ok(None);
+            }
+        };
+        let membership_ids = sqlx::query_scalar::<_, String>(
+            r#"SELECT "organizationId" FROM member WHERE "userId"=$1 ORDER BY "createdAt" ASC"#,
+        )
+        .bind(&user_id)
+        .fetch_all(&mut *tx)
+        .await?;
+        let mut organization_id = None;
+        for candidate in membership_ids {
+            let live: bool =
+                sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM organization WHERE id=$1)")
+                    .bind(&candidate)
+                    .fetch_one(&mut *tx)
+                    .await?;
+            if live {
+                organization_id = Some(candidate);
+                break;
+            }
+        }
+        if organization_id.is_none() {
+            let slug = next_available_slug_tx(&mut tx, email).await?;
+            let org_id = Uuid::new_v4().to_string();
+            sqlx::query("INSERT INTO organization (id,name,slug) VALUES ($1,$2,$3)")
+                .bind(&org_id)
+                .bind(format!("{name}'s Workspace"))
+                .bind(slug)
+                .execute(&mut *tx)
+                .await?;
+            sqlx::query(r#"INSERT INTO member (id,"organizationId","userId",role) VALUES ($1,$2,$3,'owner')"#)
+                .bind(Uuid::new_v4().to_string())
+                .bind(&org_id)
+                .bind(&user_id)
+                .execute(&mut *tx)
+                .await?;
+            organization_id = Some(org_id);
+        }
+        let organization_id = organization_id.expect("organization assigned");
+        ensure_credential_account_tx(&mut tx, &user_id, email, &password_hash).await?;
+        let raw_token = insert_setup_token_tx(&mut tx, &user_id, &organization_id).await?;
+        tx.commit().await?;
+        return Ok(Some(ProvisionedAccount {
+            user_id,
+            organization_id,
+            raw_token,
+        }));
+    }
+    Ok(None)
+}
+
+pub async fn provision_account(
+    pool: &PgPool,
+    email: &str,
+    name: &str,
+) -> Result<Option<ProvisionedAccount>, sqlx::Error> {
+    if user_id_by_email(pool, email).await?.is_some() {
+        return provision_existing_account(pool, email, name).await;
+    }
+    let placeholder = format!("{}{}", Uuid::new_v4().simple(), Uuid::new_v4().simple());
+    let password_hash = crate::hash_password(&placeholder)
+        .map_err(|error| sqlx::Error::Protocol(error.to_string()))?;
+    for _attempt in 0..3 {
+        let mut tx = pool.begin().await?;
+        let user_id = Uuid::new_v4().to_string();
+        let created = sqlx::query(r#"INSERT INTO "user" (id,name,email,"emailVerified",role) VALUES ($1,$2,$3,false,'user')"#)
+            .bind(&user_id)
+            .bind(name)
+            .bind(email)
+            .execute(&mut *tx)
+            .await;
+        if let Err(error) = created {
+            tx.rollback().await?;
+            if error
+                .as_database_error()
+                .and_then(|db| db.code().map(|code| code == "23505"))
+                .unwrap_or(false)
+            {
+                return provision_existing_account(pool, email, name).await;
+            }
+            return Err(error);
+        }
+        ensure_credential_account_tx(&mut tx, &user_id, email, &password_hash).await?;
+        let slug = next_available_slug_tx(&mut tx, email).await?;
+        let organization_id = Uuid::new_v4().to_string();
+        sqlx::query("INSERT INTO organization (id,name,slug) VALUES ($1,$2,$3)")
+            .bind(&organization_id)
+            .bind(format!("{name}'s Workspace"))
+            .bind(slug)
+            .execute(&mut *tx)
+            .await?;
+        sqlx::query(
+            r#"INSERT INTO member (id,"organizationId","userId",role) VALUES ($1,$2,$3,'owner')"#,
+        )
+        .bind(Uuid::new_v4().to_string())
+        .bind(&organization_id)
+        .bind(&user_id)
+        .execute(&mut *tx)
+        .await?;
+        let raw_token = insert_setup_token_tx(&mut tx, &user_id, &organization_id).await?;
+        tx.commit().await?;
+        return Ok(Some(ProvisionedAccount {
+            user_id,
+            organization_id,
+            raw_token,
+        }));
+    }
+    Ok(None)
+}

@@ -281,9 +281,58 @@ async fn internal_workspace(
     })))
 }
 
+async fn provision_account_route(
+    State(state): State<AppState>,
+    method: Method,
+    OriginalUri(uri): OriginalUri,
+    headers: HeaderMap,
+    body: Bytes,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    verify_cross_service_request(&state, &method, uri.path(), &headers, &body)
+        .await
+        .map_err(|_| unauthorized())?;
+    let body: Value = serde_json::from_slice(&body)
+        .map_err(|_| error(StatusCode::BAD_REQUEST, "Invalid JSON body"))?;
+    let email = body
+        .get("email")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    let name = body.get("name").and_then(Value::as_str).unwrap_or_default();
+    let hub_user_id = body
+        .get("hubUserId")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    if email.is_empty() || name.is_empty() || hub_user_id.is_empty() {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "Missing required fields: email, name, hubUserId",
+        ));
+    }
+    let Some(account) = wwv_persistence::provision_account(
+        db(&state)?.pool(),
+        &email.trim().to_ascii_lowercase(),
+        name,
+    )
+    .await
+    .map_err(|_| error(StatusCode::INTERNAL_SERVER_ERROR, "Internal server error"))?
+    else {
+        return Err((
+            StatusCode::CONFLICT,
+            Json(
+                json!({"error":"Provisioning could not be completed, retry","code":"PROVISION_INCOMPLETE"}),
+            ),
+        ));
+    };
+    Ok(Json(json!({
+        "setupToken":account.raw_token,
+        "setupUrl":format!("/setup?token={}",account.raw_token),
+    })))
+}
+
 pub fn instance_router() -> Router<AppState> {
     Router::new()
         .route("/api/instance", get(list_instances).post(create_instance))
+        .route("/api/provision", post(provision_account_route))
         .route("/api/instance/{id}", delete(delete_instance))
         .route("/api/instance/{id}/status", get(instance_status))
         .route("/api/instance/{id}/tier", post(instance_tier))

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/OSvSLSpuEnbSu0lj/arcgis/rest/services/PaceStops/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Pace Stops' from 'PaceStops'. Pace Bus Stops in Lake County, Illinois",
+  "format": "declarative",
+  "id": "arcgis.be27bc1e9ca6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "PaceStops: Pace Stops",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "be27bc1e9ca646d392e54b43a0614368",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=be27bc1e9ca646d392e54b43a0614368",
+    "layerName": "Pace Stops",
+    "license": "see upstream item/service terms",
+    "modified": 1773841549000,
+    "numViews": 1719515,
+    "owner": "LakeCounty_ForestPreserves",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/OSvSLSpuEnbSu0lj/arcgis/rest/services/PaceStops/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

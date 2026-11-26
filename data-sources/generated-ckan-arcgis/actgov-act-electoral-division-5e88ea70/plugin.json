@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_ACT_Electoral_Division/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " In preparation for the 19 October 2024 ACT Legislative Assembly election, the Electoral Act 1992 provides that a redistribution of ACT Legislative Assembly electorates must begin as soon as practicable 2 years before the date of an ACT election. The redistribution determined the boundaries and names for 5 electorates, each with 5 members, for the 2024 ACT Legislative Assembly election. The Augmented Electoral Commission Final Determination Instrument was notified on 14 September 2023 and the final report tabled in the Assembly on 24 October 2023. The Augmented Electoral Commission determined the boundaries for the 2024 ACT Legislative Assembly election as follows: Brindabella, a five-Member electorate comprising the district of Tuggeranong and the districts of Booth, Cotter River, Paddy\u2019s",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.5e88ea7043",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ACTGOV ACT Electoral Division: ACTGOV ACT Electoral Division",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "actgov-act-electoral-division",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_ACT_Electoral_Division/FeatureServer/0",
+    "layerName": "ACTGOV ACT Electoral Division",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_ACT_Electoral_Division/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

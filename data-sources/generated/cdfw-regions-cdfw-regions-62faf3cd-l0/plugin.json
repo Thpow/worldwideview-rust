@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Uq9r85Potqm3MfRV/arcgis/rest/services/CDFW_Regions_wm/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CDFW Regions' from 'CDFW Regions'. This layer is intended to be used for general allocation of department responsibilities such as environmental review of proposed projects, streambed alteration agreements, threatened and endangered species consultations, law enforcement, and related activities. Jurisdictional assignments of project reviews and Departmental programs may vary from pu",
+  "format": "declarative",
+  "id": "arcgis.62faf3cdf574.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "CDFW Regions: CDFW Regions",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "62faf3cdf574427b95c0367d9c750475",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=62faf3cdf574427b95c0367d9c750475",
+    "layerName": "CDFW Regions",
+    "license": "see upstream item/service terms",
+    "modified": 1718836196000,
+    "numViews": 1770823,
+    "owner": "cdfwgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Uq9r85Potqm3MfRV/arcgis/rest/services/CDFW_Regions_wm/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

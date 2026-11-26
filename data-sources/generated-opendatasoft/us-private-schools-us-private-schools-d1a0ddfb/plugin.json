@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/us-private-schools/exports/json?limit=5000"
+  },
+  "description": " This Private Schools feature dataset is composed of private elementary and secondary education facilities in the United States as defined by the Private School Survey (PSS, https://nces.ed.gov/surveys/pss/), National Center for Education Statistics (NCES, https://nces.ed.gov), US Department of Education for the 2017-2018 school year. This includes all prekindergarten through 12th grade schools as tracked by the PSS. This feature class contains all MEDS/MEDS+ as approved by NGA. Complete field and attribute information is available in the \u201dEntities and Attributes\u201d metadata section. Geographical coverage is depicted in the thumbnail above and detailed in the Place Keyword section of the metadata. This release includes the addition of 2675 new records, modifications to the spatial location a",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "address": "address",
+      "city": "city",
+      "name": "name",
+      "ncesid": "ncesid",
+      "objectid": "objectid",
+      "state": "state",
+      "zip": "zip",
+      "zip4": "zip4"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.usprivateschools.d1a0ddfb",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "US Private Schools",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "us-private-schools",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/us-private-schools/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

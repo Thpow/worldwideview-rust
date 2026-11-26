@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/XYg2eF8UuxZVuVmF/arcgis/rest/services/Florida_State_Forests_2021_View/FeatureServer/23/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'State Forest Boundaries 2021' from 'Florida_State_Forests_2021_View'. View layer of FFS State Forests from 2021 State Forest Geodatabases. Separate View layer intended for Public View.",
+  "format": "declarative",
+  "id": "arcgis.375773c5b4cf.l23",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Florida_State_Forests_2021_View: State Forest Boundaries 2021",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "375773c5b4cf4727b40153cb763dfb72",
+    "arcgisLayerId": 23,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=375773c5b4cf4727b40153cb763dfb72",
+    "layerName": "State Forest Boundaries 2021",
+    "license": "see upstream item/service terms",
+    "modified": 1705017602000,
+    "numViews": 1246383,
+    "owner": "karyna.bugos_ffsfm",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/XYg2eF8UuxZVuVmF/arcgis/rest/services/Florida_State_Forests_2021_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

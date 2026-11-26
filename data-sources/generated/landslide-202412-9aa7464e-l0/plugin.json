@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/D8JllYrM6IjqoX8o/arcgis/rest/services/landslide_202412/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '\u7802\u9632\u4e09\u6cd5_\u6025\u50be\u659c\u5730\u5d29\u58ca\u5371\u967a\u533a\u57df' from 'landslide_202412'. \u571f\u7802\u6cd5202412",
+  "format": "declarative",
+  "id": "arcgis.9aa7464e4e0f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "landslide_202412: \u7802\u9632\u4e09\u6cd5_\u6025\u50be\u659c\u5730\u5d29\u58ca\u5371\u967a\u533a\u57df",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9aa7464e4e0f40c18336dd3816ad9c7c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9aa7464e4e0f40c18336dd3816ad9c7c",
+    "layerName": "\u7802\u9632\u4e09\u6cd5_\u6025\u50be\u659c\u5730\u5d29\u58ca\u5371\u967a\u533a\u57df",
+    "license": "see upstream item/service terms",
+    "modified": 1776386528000,
+    "numViews": 1259160,
+    "owner": "hamamatsu_kikikanrika",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/D8JllYrM6IjqoX8o/arcgis/rest/services/landslide_202412/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

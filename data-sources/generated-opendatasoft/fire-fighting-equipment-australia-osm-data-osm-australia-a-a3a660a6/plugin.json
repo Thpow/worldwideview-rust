@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/osm-australia-anti-fire-device/exports/json?limit=5000"
+  },
+  "description": " This dataset geolocates fire fighting equipment in Australia. It is based on OpenStreetMap data, which is then compiled and processed by Opendatasoft. It is updated monthly to retrieve the most recent OpenStreetMap elements. Fields prefixed with 'meta_' are additional information produced by ODS. These include data about the history of elements as well as their administrative divisions. Other fields are based on the Geodatamine implementation. Tags The OSM tags used to extract this data are: emergency with the value 'dry_riser_inlet', 'fire_extinguisher', 'fire_flapper', 'fire_hose', 'fire_hydrant', 'water_tank', 'fire_water_pond', 'suction_point' fire_hydrant:type for the fire hydrant type fire_hydrant:pressure and fire_hydrant:diameter for fire hydrant attributes (pressure and diameter)",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "meta_name_sub",
+    "latitude": "meta_geo_point.lat",
+    "longitude": "meta_geo_point.lon",
+    "properties": {
+      "colour": "colour",
+      "couplings": "couplings",
+      "diameter": "diameter",
+      "fire_hydrant_type": "fire_hydrant_type",
+      "flow_rate": "flow_rate",
+      "pressure": "pressure",
+      "type": "type",
+      "water_source": "water_source"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.osmaustraliaantifiredevice.a3a660a6",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "opendatasoft"
+  ],
+  "name": "Fire Fighting Equipment - Australia - OSM data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "osm-australia-anti-fire-device",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "meta_geo_point",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/osm-australia-anti-fire-device/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

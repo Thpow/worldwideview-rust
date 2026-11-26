@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/osm-new-zealand-bank/exports/json?limit=5000"
+  },
+  "description": " This dataset geolocates banking establishments and Automated Teller Machines (ATMs) in New Zealand. It is based on OpenStreetMap data, which is then compiled and processed by Opendatasoft. It is updated monthly to retrieve the most recent OpenStreetMap elements. Fields prefixed with 'meta_' are additional information produced by ODS. These include data about the history of elements as well as their administrative divisions. Other fields are based on the Geodatamine implementation. Tags The OSM tags used to extract this data are: amenity has the value 'bank' or 'atm' name for the bank name brand , operator to retrieve brand and operator values and brand:wikidata for the brand's Wikidata identifier opening_hours for opening hours wheelchair for accessibility for people with reduced mobility",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "meta_geo_point.lat",
+    "longitude": "meta_geo_point.lon",
+    "properties": {
+      "bank_id_code": "bank_id_code",
+      "brand": "brand",
+      "has_atm": "has_atm",
+      "name": "name",
+      "opening_hours": "opening_hours",
+      "operator": "operator",
+      "type": "type",
+      "wheelchair": "wheelchair"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.osmnewzealandbank.e24d6763",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Banks and ATMs - New Zealand - OSM data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "osm-new-zealand-bank",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "meta_geo_point",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/osm-new-zealand-bank/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

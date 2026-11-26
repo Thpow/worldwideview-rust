@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/healthref-france-finess-historic/exports/json?limit=5000"
+  },
+  "description": " \u00c9volution de l'offre sanitaire et sociale en France depuis 2004 : toutes les extractions annuelles du r\u00e9pertoire FINESS (h\u00f4pitaux, EHPAD, pharmacies, laboratoires, centres de sant\u00e9\u2026), avec pour chaque ann\u00e9e l'adresse, la cat\u00e9gorie, le mode de financement et la g\u00e9olocalisation des \u00e9tablissements. Enrichissement Normalisation des syst\u00e8mes de projection des coordonn\u00e9es Ajout de l'epci/commune/r\u00e9gion \u00e0 partir du code INSEE de la commune Vous pouvez retrouver l'extraction la plus r\u00e9cente des \u00e9tablissements du domaine sanitaire et social \u00e0 healthref-france-finess . Source : data.gouv.fr ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_name",
+    "latitude": "coord.lat",
+    "longitude": "coord.lon",
+    "properties": {
+      "compldistrib": "compldistrib",
+      "complrs": "complrs",
+      "nofinessej": "nofinessej",
+      "nofinesset": "nofinesset",
+      "numvoie": "numvoie",
+      "rs": "rs",
+      "rslongue": "rslongue",
+      "typvoie": "typvoie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.healthreffrancefinesshistoric.07b0dbdc",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Historique des \u00e9tablissements du domaine sanitaire et social en France",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "healthref-france-finess-historic",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coord",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/healthref-france-finess-historic/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

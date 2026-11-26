@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/FGr1D95XCGALKXqM/arcgis/rest/services/SedimentaryBasins_US_EIA/FeatureServer/109/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Lower 48 Sedimentary Basins' from 'Sedimentary Basins'. Sedimentary basins associated with the EIA shale plays as of February 2024. Sedimentary basin which do not have shale plays as of publication date are not included in this file. Sources for the basins include the US Geological Survey, DrillingInfo Inc., and state agencies such as the WY Geological Survey.",
+  "format": "declarative",
+  "id": "arcgis.6542690951ca.l109",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Sedimentary Basins: Lower 48 Sedimentary Basins",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6542690951ca45f2a3c23a4325153d7d",
+    "arcgisLayerId": 109,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6542690951ca45f2a3c23a4325153d7d",
+    "layerName": "Lower 48 Sedimentary Basins",
+    "license": "see upstream item/service terms",
+    "modified": 1739903259000,
+    "numViews": 1544298,
+    "owner": "EIA.gov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/FGr1D95XCGALKXqM/arcgis/rest/services/SedimentaryBasins_US_EIA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

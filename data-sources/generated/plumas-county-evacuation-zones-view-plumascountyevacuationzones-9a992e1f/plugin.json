@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/3t3QfTXFRFX44zo8/arcgis/rest/services/Plumas_County_Evacuation_Zones_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PlumasCountyEvacuationZones' from 'Plumas County Evacuation Zones View'. Plumas County Evac Zones",
+  "format": "declarative",
+  "id": "arcgis.9a992e1ffb2f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Plumas County Evacuation Zones View: PlumasCountyEvacuationZones",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9a992e1ffb2f49d89d2636365d047c16",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9a992e1ffb2f49d89d2636365d047c16",
+    "layerName": "PlumasCountyEvacuationZones",
+    "license": "see upstream item/service terms",
+    "modified": 1662049532000,
+    "numViews": 1769859,
+    "owner": "gstrelecki1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/3t3QfTXFRFX44zo8/arcgis/rest/services/Plumas_County_Evacuation_Zones_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

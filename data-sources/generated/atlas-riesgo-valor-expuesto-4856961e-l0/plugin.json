@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/YVLx8xYoDXKccDfJ/arcgis/rest/services/ATLAS_RIESGO/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Valor Expuesto' from 'ATLAS_RIESGO'. Este archivo contine los mapas de riesgo y amenaza a nivel nacional.",
+  "format": "declarative",
+  "id": "arcgis.4856961ea93f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "ATLAS_RIESGO: Valor Expuesto",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4856961ea93f485a9fa972c6be0b6ccc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4856961ea93f485a9fa972c6be0b6ccc",
+    "layerName": "Valor Expuesto",
+    "license": "see upstream item/service terms",
+    "modified": 1700249955000,
+    "numViews": 1361521,
+    "owner": "andres.sanabria_UNGRD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/YVLx8xYoDXKccDfJ/arcgis/rest/services/ATLAS_RIESGO/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

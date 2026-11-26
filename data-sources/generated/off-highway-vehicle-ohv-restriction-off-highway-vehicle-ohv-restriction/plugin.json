@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Eb8P5h4CJk8utIBz/arcgis/rest/services/off_highway_vehicle_ohv_restriction/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Off Highway Vehicle (OHV)  Restriction' from 'Off Highway Vehicle (OHV) - Restriction'. Off Highway Vehicle (OHV) Restriction Polygons within the Forest Protection Area for the province of Alberta. The Fire Control Orders which include the Forest Area Closures, Fire Bans, Fire Restrictions and the Fire Advisories for the province of Alberta are included in the Alberta Fire Ban System service.",
+  "format": "declarative",
+  "id": "arcgis.5cf8a703e015.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Off Highway Vehicle (OHV) - Restriction: Off Highway Vehicle (OHV)  Restriction",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5cf8a703e0154d9c8dac9a6ffa963a2d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5cf8a703e0154d9c8dac9a6ffa963a2d",
+    "layerName": "Off Highway Vehicle (OHV)  Restriction",
+    "license": "see upstream item/service terms",
+    "modified": 1741281686000,
+    "numViews": 1814880,
+    "owner": "WMBappServices",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Eb8P5h4CJk8utIBz/arcgis/rest/services/off_highway_vehicle_ohv_restriction/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

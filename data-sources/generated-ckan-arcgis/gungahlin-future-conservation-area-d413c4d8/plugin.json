@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/Strategic_Assessment_Areas/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "Strategic assessments allow broader project areas to be assessed and then subject to a single approval process under the EPBC Act. The dataset shows the entire area considered under a strategic assessment as well as areas identified for development and conservation. Three strategic assessments have been completed in the ACT \u2013 Gungahlin, Molonglo Valley and West Belconnen. For further information please visit the strategic assessments webpage.",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.d413c4d8d5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "Gungahlin Future Conservation Area: Gungahlin_Future_Conservation_Area",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 1,
+    "ckanPackage": "gungahlin-future-conservation-area",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/Strategic_Assessment_Areas/FeatureServer/1",
+    "layerName": "Gungahlin_Future_Conservation_Area",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/Strategic_Assessment_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

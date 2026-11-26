@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/base-nationale-des-lieux-de-covoiturage-france/exports/json?limit=5000"
+  },
+  "description": " Cette Base Nationale des Lieux de Covoiturage est r\u00e9guli\u00e8rement mise \u00e0 jour par l'\u00e9quipe du Point d'acc\u00e8s national. Ces donn\u00e9es permettent aux d\u00e9veloppeurs et aux applications de covoiturage de fournir une information fiable sur les points de rencontre o\u00f9 les conducteurs peuvent s\u2019arr\u00eater et stationner en toute s\u00e9curit\u00e9. Enrichissement Ce jeu de donn\u00e9es a \u00e9t\u00e9 enrichi par les geo points des lieux de stationnement, et des informations sur les d\u00e9partements et r\u00e9gions des lieux. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "spot_name",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "id_local": "id_local",
+      "spot_address": "spot_address",
+      "spot_com": "spot_com",
+      "spot_com_code": "spot_com_code",
+      "spot_id": "spot_id",
+      "spot_name": "spot_name",
+      "spot_type": "spot_type",
+      "update_date": "update_date"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.basenationaledeslieuxdecovoituragefr.054d2732",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Base Nationale des Lieux de Covoiturage en France",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "base-nationale-des-lieux-de-covoiturage-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/base-nationale-des-lieux-de-covoiturage-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

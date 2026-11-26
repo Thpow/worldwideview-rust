@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/bpe-2017/exports/json?limit=5000"
+  },
+  "description": " La base permanente des \u00e9quipements (BPE) contient pour chaque territoire la liste des \u00e9quipements et des services rendus \u00e0 la population. Cette base permet de mesurer la pr\u00e9sence ou l'absence d'un \u00e9quipement, la densit\u00e9 d'un \u00e9quipement ou un indicateur de disponibilit\u00e9 d'un \u00e9quipement du point de vue des habitants. Ces donn\u00e9es sont disponibles par r\u00e9gion, d\u00e9partement, commune ou quartier IRIS. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_dep",
+    "latitude": "geopoint.lat",
+    "longitude": "geopoint.lon",
+    "properties": {
+      "categorie": "categorie",
+      "codgeo": "codgeo",
+      "dep": "dep",
+      "equipement": "equipement",
+      "libgeo": "libgeo",
+      "reg": "reg",
+      "type_dequipement": "type_dequipement",
+      "value": "value"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bpe2017.1b9dae3c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Base permanente des \u00e9quipements 2017",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bpe-2017",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geopoint",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/bpe-2017/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

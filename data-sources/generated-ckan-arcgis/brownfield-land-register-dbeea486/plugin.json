@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/JtnQeuyCu9jAVmWl/arcgis/rest/services/Brownfield_Land_Register/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " The Council published its most recent brownfield land register in December 2024. It identifies brownfield sites with the potential to accommodate&nbsp; around 7,260&nbsp; new homes across the borough. The register is updated annually. Registers are in two parts. This register forms Part 1, which includes all brownfield sites in the borough deemed appropriate for housing. Part 2 allows Councils to grant Permission in Principle. The Council has not started work on Part 2 of its register at the current time. The Part 1 register does not allocate land or assume that planning permission will be granted for housing or any other form of development. More information on brownfield registers is available in national planning practice guidance. ",
+  "format": "declarative",
+  "id": "ckan-arcgis.ukgov.dbeea48637",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "Brownfield Land Register: Brownfield Register 2025",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 1,
+    "ckanPackage": "brownfield-land-register31",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://opendata.wigan.gov.uk/datasets/af8bb2c44d0a4c338dd08f2fb35b2b3d_1",
+    "layerName": "Brownfield Register 2025",
+    "license": "see upstream terms",
+    "packageVersion": 1,
+    "portal": "uk-gov",
+    "serviceUrl": "https://services3.arcgis.com/JtnQeuyCu9jAVmWl/arcgis/rest/services/Brownfield_Land_Register/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

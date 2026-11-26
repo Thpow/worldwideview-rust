@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Horse_Paddock_Assets/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " This polygon dataset shows the location of public horse holding paddocks owned by the ACT Government in the ACT. Areas may be managed by a contractor on behalf of the Government. Data shows operational areas and should not be used to define legal boundaries. Assets are either owned or managed by ACT Parks and Conservation Service (PCS), Environment and Sustainable Development Directorate (CED). Attributes include paddock name, location description, asset sub-type (paddock, yard, tree plantation, lane) and paddock size (sqm). These assets are captured and maintained in the asset database through the works as executed (WAE) handover process or in response to boundary or land use changes. ",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.76a87364f6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ACTGOV Horse Paddock Assets: ACTGOV Horse Paddock Assets",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 1,
+    "ckanPackage": "actgov-horse-paddock-assets1",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Horse_Paddock_Assets/FeatureServer/1",
+    "layerName": "ACTGOV Horse Paddock Assets",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Horse_Paddock_Assets/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

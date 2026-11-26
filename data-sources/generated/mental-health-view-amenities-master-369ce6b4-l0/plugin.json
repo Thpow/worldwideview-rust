@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/w9x0fkENXvuWZY26/arcgis/rest/services/Mental_Health_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Amenities_MASTER' from 'Mental Health view'. Mental Health SVT for amenities for new campus map experience",
+  "format": "declarative",
+  "id": "arcgis.369ce6b42354.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Mental Health view: Amenities_MASTER",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "369ce6b423544a17ba50bcb0cf39d72a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=369ce6b423544a17ba50bcb0cf39d72a",
+    "layerName": "Amenities_MASTER",
+    "license": "see upstream item/service terms",
+    "modified": 1759337394000,
+    "numViews": 1282962,
+    "owner": "TRECS_PUB",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/w9x0fkENXvuWZY26/arcgis/rest/services/Mental_Health_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

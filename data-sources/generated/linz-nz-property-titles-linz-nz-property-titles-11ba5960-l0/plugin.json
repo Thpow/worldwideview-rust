@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Property_Titles/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LINZ NZ Property Titles' from 'LINZ NZ Property Titles'. LINZ NZ Property Titles (Current) provides title information (excluding ownership) where there is a relationship to one or more primary parcels. A Record of Title is a record of a property's owners, legal description and the rights and responsibilities registered against the title.",
+  "format": "declarative",
+  "id": "arcgis.11ba5960f1d7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "LINZ NZ Property Titles: LINZ NZ Property Titles",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "11ba5960f1d7472781310ad93ff2d9c6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=11ba5960f1d7472781310ad93ff2d9c6",
+    "layerName": "LINZ NZ Property Titles",
+    "license": "see upstream item/service terms",
+    "modified": 1792096389000,
+    "numViews": 1510376,
+    "owner": "administrator_LINZ",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Property_Titles/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

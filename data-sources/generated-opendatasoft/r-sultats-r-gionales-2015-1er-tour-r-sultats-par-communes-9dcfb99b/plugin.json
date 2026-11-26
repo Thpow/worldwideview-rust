@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/regionales-2015-1tour-communes/exports/json?limit=5000"
+  },
+  "description": "R\u00e9sultats du 1er tour des \u00e9lections r\u00e9gionales, de l\u2019Assembl\u00e9e de Corse et des assembl\u00e9es de Guyane et de Martinique du 6 d\u00e9cembre 2015 par communes. R\u00e9sultats de la soir\u00e9e \u00e9lectorale, sous r\u00e9serve de corrections \u00e9ventuelles des commissions de recensement.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_tete_de_liste",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "abs_ins": "abs_ins",
+      "abstentions": "abstentions",
+      "code_de_la_commune": "code_de_la_commune",
+      "code_du_departement": "code_du_departement",
+      "date_de_l_export": "date_de_l_export",
+      "inscrits": "inscrits",
+      "libelle_de_la_commune": "libelle_de_la_commune",
+      "libelle_du_departement": "libelle_du_departement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.regionales20151tourcommunes.9dcfb99b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9sultats R\u00e9gionales 2015 - 1er tour - r\u00e9sultats par communes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "regionales-2015-1tour-communes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/regionales-2015-1tour-communes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

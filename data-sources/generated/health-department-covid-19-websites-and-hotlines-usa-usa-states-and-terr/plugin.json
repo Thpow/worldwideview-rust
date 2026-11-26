@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/8ZpVMShClf8U8dae/arcgis/rest/services/USA__states_and_territories_with_health_department_coronavirus_websites_and_hotlines/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USA__states_and_territories_with_health_department_coronavirus_websites_and_hotlines' from 'Health department COVID-19 websites and hotlines - USA'. All US states and territories with health department name, URL, Coronavirus-specific URL, and hotline number.",
+  "format": "declarative",
+  "id": "arcgis.edb5c18baae7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Health department COVID-19 websites and hotlines - USA: USA__states_and_territories_with_health_department_coronavirus_w",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "edb5c18baae74a8b8c47283e9f4b04e0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=edb5c18baae74a8b8c47283e9f4b04e0",
+    "layerName": "USA__states_and_territories_with_health_department_coronavirus_websites_and_hotlines",
+    "license": "see upstream item/service terms",
+    "modified": 1589991665000,
+    "numViews": 1765047,
+    "owner": "htorpey_GC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/8ZpVMShClf8U8dae/arcgis/rest/services/USA__states_and_territories_with_health_department_coronavirus_websites_and_hotlines/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

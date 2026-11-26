@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_FLOOD_EXTENT/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "Along with other jurisdictions in Australia, the ACT is moving toward national best practice in flood risk management. This is the most comprehensive review of Canberra\u2019s catchments and their associated flood risk to date. A 1% Annual Exceedance Probability (AEP) flood is a flood which has a 1% chance of occurring in any year. This means that if you experienced a 1% AEP flood last year, the chance of experiencing a similar flood this year is still 1%.It used to be known as 1 in 100 year flood, but this term is misleading as it suggests such a flood will only occur once every 100 years. See more about riverine flooding in the Australian Capital Territory. See some frequently asked questions and answers relating to flooding. Floodplain data on this website: 1. Is provided for information pur",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.b96d0cc284",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ACTGOV FLOOD EXTENT MODEL: 1 in 100 year Flood model extent (1% AEP)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "actgov-flood-extent-model",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_FLOOD_EXTENT/FeatureServer/0",
+    "layerName": "1 in 100 year Flood model extent (1% AEP)",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_FLOOD_EXTENT/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

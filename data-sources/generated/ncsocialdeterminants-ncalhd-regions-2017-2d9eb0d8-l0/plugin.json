@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/iFBq2AW9XO0jYYF7/arcgis/rest/services/NCSocialDeterminants/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NCALHD Regions 2017' from 'NCSocialDeterminants'. Social Determinants of Health (SDOH) for the State and each NC Local Health Department Region",
+  "format": "declarative",
+  "id": "arcgis.2d9eb0d8341a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NCSocialDeterminants: NCALHD Regions 2017",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2d9eb0d8341a459d9d8423b90a515e36",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2d9eb0d8341a459d9d8423b90a515e36",
+    "layerName": "NCALHD Regions 2017",
+    "license": "see upstream item/service terms",
+    "modified": 1522766929000,
+    "numViews": 1274424,
+    "owner": "denright",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/iFBq2AW9XO0jYYF7/arcgis/rest/services/NCSocialDeterminants/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

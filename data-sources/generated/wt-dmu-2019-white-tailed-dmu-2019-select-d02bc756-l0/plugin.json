@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/WT_DMU_2019/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'White_tailed_DMU_2019_select' from 'WT_DMU_2019'. White-tailed Deer Management Unit (DMU) boundaries. DMU are the scale at which TPWD monitors white-tailed deer populations. Last Updated 2019.",
+  "format": "declarative",
+  "id": "arcgis.d02bc75643b4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "WT_DMU_2019: White_tailed_DMU_2019_select",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d02bc75643b44506a42885076b32756a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d02bc75643b44506a42885076b32756a",
+    "layerName": "White_tailed_DMU_2019_select",
+    "license": "see upstream item/service terms",
+    "modified": 1692400251000,
+    "numViews": 1622613,
+    "owner": "nancy.heger@tpwd.texas.gov_TPWD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/1mtXwieMId59thmg/arcgis/rest/services/WT_DMU_2019/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

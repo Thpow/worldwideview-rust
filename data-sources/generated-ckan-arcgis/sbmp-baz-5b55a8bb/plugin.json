@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/SBMP_BAZ/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "Part of the Strategic Bushfire Management Plan - Bushfire Abatement Zone Under the Emergencies Act, the Commissioner has declared a BAZ. The BAZ surrounds Canberra and extends west towards the Murrumbidgee River. It is a subset of the BPA, and was developed to identify rural areas where specific measures are required to reduce risk to life and property to the built-up area of Canberra. These measures include land-use constraints, planning requirements for land managers (both public and private) and pre-incident planning for bushfires. The BAZ will be reviewed as required to reflect changes in land use and tenure, and will be approved by the Commissioner. Creative Common By Attribution 4.0 (Australian Capital Territory) Please read Data Terms and Conditions statement before use of the data.",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.5b55a8bb12",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "SBMP BAZ: Bushfire Abatement Zone",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "sbmp-baz",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/SBMP_BAZ/FeatureServer/0",
+    "layerName": "Bushfire Abatement Zone",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/SBMP_BAZ/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

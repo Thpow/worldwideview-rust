@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/hydrographie-cours-deau/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es d\u00e9taille les portions de cours d'eau, r\u00e9els ou fictifs, permanents ou temporaires, naturels ouartificiels, homog\u00e8nes pour l'ensemble des attributs qui la concernent, et qui n'inclut pas de confluent, pr\u00e9sents dans le th\u00e8me Hydrographie de le BD TOPO \u00ae Le th\u00e8me Hydrographie de le BD TOPO \u00ae contient le r\u00e9seau hydrographique : les cours d\u2019eau, les surfaces d\u2019eau, les r\u00e9servoirs et autres points d\u2019eau. Ce th\u00e8me comprend \u00e9galement les hydronymes. La version BD TOPO \u00ae correspond \u00e0 la version publi\u00e9e par IGN en octobre 2018. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "epci_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "artif": "artif",
+      "fictif": "fictif",
+      "franchisst": "franchisst",
+      "id": "id",
+      "nom": "nom",
+      "pos_sol": "pos_sol",
+      "prec_alti": "prec_alti",
+      "prec_plani": "prec_plani"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.hydrographiecoursdeau.f32f8768",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Hydrographie : Cours d'eau",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "hydrographie-cours-deau",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/hydrographie-cours-deau/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

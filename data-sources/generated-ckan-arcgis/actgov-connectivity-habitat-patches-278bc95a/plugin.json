@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Connectivity_Habitat_Patches/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " Habitat Patches: The patches have been identified through use of an effective habitat area analysis. This analysis reflects the generalist habitat condition assigned to every 15m grid cell across the ACT region and the context or combined habitat values of the grids that surround it or are in its near vicinity. Patches are defined by polygons that include all adjoining grid cells that are in the highest 20% for spatial context for all grid cells across the ACT Region. The legend indicates patches that are >10ha or that are from 5 \u2013 10 ha. Indicates resource availability for an animal at that cell. The ACT connectivity mapping was undertaken by the NSW Office of Environment and Heritage. A full study report has been produced, and is entitled Fine Scale Modelling of Fauna Habitat and Connec",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.278bc95ab4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ACTGOV Connectivity Habitat Patches: ACT Connectivity Habitat Patches",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "actgov-connectivity-habitat-patches",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Connectivity_Habitat_Patches/FeatureServer/0",
+    "layerName": "ACT Connectivity Habitat Patches",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Connectivity_Habitat_Patches/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

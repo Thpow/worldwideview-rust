@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Plant_Community_Type_PCT_Public/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " Overview PCTs are spatial polygons that define the type and extent of known vegetation communities within the ACT pctCode . PCTs have been further stratified into 'zones' pctZone, which reflect the ecological condition of PCTs relative to benchmark thresholds. The ecological condition of a vegetation community, or a 'zone' pctZone, is assessed using the attributes that define Threatened Ecological Communities (TECs) under the Commonwealth Environment Protection and Biodiversity Conservation Act 1999 (EPBC Act) and the ACT Nature Conservation Act 2014 (NC Act). Condition zones can be used to identify sites of high quality for conservation protection (e.g. nature reserve) and candidate sites for offsetting. PCTs can also be used to interrogate the spatial distribution and condition of all m",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.7df52c879e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ACTGOV Plant Community Type PCT Open Data: ACT Plant Community Type PCT Zone Map",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 1,
+    "ckanPackage": "actgov-plant-community-type-pct-open-data",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Plant_Community_Type_PCT_Public/FeatureServer/1",
+    "layerName": "ACT Plant Community Type PCT Zone Map",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Plant_Community_Type_PCT_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

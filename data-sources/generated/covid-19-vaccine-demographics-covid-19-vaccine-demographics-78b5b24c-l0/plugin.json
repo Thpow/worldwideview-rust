@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/1vIhDJwtG5eNmiqX/arcgis/rest/services/Vaccination_Demographics/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'COVID-19 Vaccine Demographics' from 'COVID-19 Vaccine Demographics'. This data supports the Emergency Operation Center COVID-19. It displays COVID-19 vaccination demographics and information for the San Diego County.",
+  "format": "declarative",
+  "id": "arcgis.78b5b24cb951.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "COVID-19 Vaccine Demographics: COVID-19 Vaccine Demographics",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "78b5b24cb9514306b32aa41c9c19a66e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=78b5b24cb9514306b32aa41c9c19a66e",
+    "layerName": "COVID-19 Vaccine Demographics",
+    "license": "see upstream item/service terms",
+    "modified": 1671747541000,
+    "numViews": 1431422,
+    "owner": "cosd.hhsa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/1vIhDJwtG5eNmiqX/arcgis/rest/services/Vaccination_Demographics/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

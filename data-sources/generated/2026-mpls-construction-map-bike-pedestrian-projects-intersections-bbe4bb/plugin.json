@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/2026_Mpls_Construction_Map/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bike/Pedestrian Projects (Intersections)' from '2026_Mpls_Construction_Map'. 2026 City of Minneapolis Projects",
+  "format": "declarative",
+  "id": "arcgis.bbe4bbf81616.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-multipoint"
+  ],
+  "name": "2026_Mpls_Construction_Map: Bike/Pedestrian Projects (Intersections)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bbe4bbf816164d49981fbb9930ac02d4",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryMultipoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bbe4bbf816164d49981fbb9930ac02d4",
+    "layerName": "Bike/Pedestrian Projects (Intersections)",
+    "license": "see upstream item/service terms",
+    "modified": 1792166454000,
+    "numViews": 1792862,
+    "owner": "Sam.Dry@minneapolismn.gov_cityoflakes",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/2026_Mpls_Construction_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/annuaire-des-professionnels-de-sante/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es est issu du traitement des donn\u00e9es de l'annuaire sant\u00e9 publi\u00e9 par la Caisse nationale d'assurance maladie ( https://data.opendatasoft.com/explore/dataset/mede... ). Chaque enregistrement correspond \u00e0 un professionnel de sant\u00e9 exer\u00e7ant en France et d\u00e9taille : - La profession du professionnel de sant\u00e9 - Sa localisation et ses coordonn\u00e9es - La nature de son activit\u00e9 et la convention sous laquelle il exerce - Les actes techniques qu'il r\u00e9alise Ce jeu de donn\u00e9es n'est plus mis \u00e0 jour ; pour des donn\u00e9es actualis\u00e9es, veuillez utiliser ce jeu de donn\u00e9es . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "dep_name",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "adresse3": "adresse3",
+      "adresse4": "adresse4",
+      "civilite": "civilite",
+      "code_postal": "code_postal",
+      "code_profession": "code_profession",
+      "libelle_profession": "libelle_profession",
+      "nom": "nom",
+      "telephone": "telephone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.annuairedesprofessionnelsdesante.b8295556",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Annuaire et localisation des professionnels de sant\u00e9",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "annuaire-des-professionnels-de-sante",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/annuaire-des-professionnels-de-sante/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

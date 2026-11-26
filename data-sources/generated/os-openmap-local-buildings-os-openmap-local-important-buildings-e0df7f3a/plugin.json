@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/qHLhLQrcvEnxjtPr/arcgis/rest/services/OS_OpenMap_Local_Buildings/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'OS OpenMap Local Important Buildings' from 'OS OpenMap Local Buildings'. This feature service presents the Open Map Local buildings and important buildings layers from Ordnance Survey (OS). With coverage of England, Wales, and Scotland this dataset provides a simple overview of building shape and size. Data from October 2026 provided by Ordnance Survey.",
+  "format": "declarative",
+  "id": "arcgis.e0df7f3ac3a6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "OS OpenMap Local Buildings: OS OpenMap Local Important Buildings",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e0df7f3ac3a64e8d96f312dfc3f757b6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e0df7f3ac3a64e8d96f312dfc3f757b6",
+    "layerName": "OS OpenMap Local Important Buildings",
+    "license": "see upstream item/service terms",
+    "modified": 1794925387000,
+    "numViews": 1249256,
+    "owner": "EsriUKContent",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/qHLhLQrcvEnxjtPr/arcgis/rest/services/OS_OpenMap_Local_Buildings/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

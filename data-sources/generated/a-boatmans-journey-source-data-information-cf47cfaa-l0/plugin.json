@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/dYoxQ9gPdVpFX6Th/arcgis/rest/services/DigitalMap_Grand/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Information' from 'A Boatmans Journey Source Data'. This layer should not be used for any other purpose except as the source data for A Boatmans Journey StoryMap",
+  "format": "declarative",
+  "id": "arcgis.cf47cfaa2461.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "A Boatmans Journey Source Data: Information",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cf47cfaa24614680acdd04fe6421c08a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cf47cfaa24614680acdd04fe6421c08a",
+    "layerName": "Information",
+    "license": "see upstream item/service terms",
+    "modified": 1775828132000,
+    "numViews": 1312202,
+    "owner": "WaterwaysIre",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/dYoxQ9gPdVpFX6Th/arcgis/rest/services/DigitalMap_Grand/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

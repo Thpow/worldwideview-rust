@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/UHCP_Fragmentation_Map/FeatureServer/20/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "Urban Habitat Connectivity Project (UHCP) Short description: A package of data containing potential habitat and fragmentation for eight species groups in the urban ACT. Each species group has two layer files. Connected habitat layers show potential core and corridor habitat for the species group, and connectivity/fragmentation between these habitat patches. Remnant patches layers contain areas which are predicted to be fragmented and inaccessible for the species group, but may be important for restoration activities. These layers are outputs of ecological connectivity modelling and have been developed using spatial data representing habitat and connectivity requirements specific to the species group. The following attributes are available in the data table for Connected Habitat layers: Spe",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.3cc32ae2f6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "Native Bees Remnant Patches: Native Bees Remnant Patches",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 20,
+    "ckanPackage": "native-bees-remnant-patches",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/UHCP_Fragmentation_Map/FeatureServer/20",
+    "layerName": "Native Bees Remnant Patches",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/UHCP_Fragmentation_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

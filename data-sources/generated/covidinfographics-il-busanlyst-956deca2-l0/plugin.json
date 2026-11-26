@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Ggva1SWphWGX4bb8/arcgis/rest/services/CovidInfographics/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'IL_BusAnlyst' from 'CovidInfographics'. Links to Business Analyst infographics",
+  "format": "declarative",
+  "id": "arcgis.956deca29ecd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "CovidInfographics: IL_BusAnlyst",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "956deca29ecd41c695201d3e425e8b53",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=956deca29ecd41c695201d3e425e8b53",
+    "layerName": "IL_BusAnlyst",
+    "license": "see upstream item/service terms",
+    "modified": 1586467686000,
+    "numViews": 1908071,
+    "owner": "wiuhighwayman",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Ggva1SWphWGX4bb8/arcgis/rest/services/CovidInfographics/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -10,7 +10,7 @@ The goal is **1000+ fully integrated Earth data-source plugins** covering as man
 2. **Automatic coordinate detection** for common JSON/CSV schemas (`latitude`/`lat`/`y`, `longitude`/`lon`/`lng`/`x`, nested GeoJSON-style locations), so long-tail open-data endpoints need only a declarative package.
 3. **Explicit field mappings** for high-value nonstandard feeds such as OpenSky state vectors and Launch Library pad coordinates.
 4. **Repo-ready packages** in `data-sources/`: every source has its own directory containing `plugin.json` and `README.md`, and each directory can become an independent private repository.
-5. **Generated long-tail packages** from public ArcGIS FeatureServer catalogs. ArcGIS is a common protocol across thousands of public agencies, so one robust adapter can integrate many independently operated world datasets.
+5. **Generated long-tail packages** from public ArcGIS FeatureServer catalogs, OpenDataSoft portals, and CKAN-catalogued ArcGIS services. These common protocols span thousands of public agencies, so a small set of robust adapters can integrate many independently operated world datasets.
 
 This is not a static list bolted onto the server. It is an extensible package system: source repositories can be added, removed, refreshed, or selectively activated without changing Rust code unless a genuinely new wire format appears.
 
@@ -75,7 +75,10 @@ The synchronization path is:
 ```bash
 python3 tools/generate_core_sources.py       # first-party curated packages
 python3 tools/harvest_arcgis_sources.py      # generated ArcGIS long-tail catalog
-python3 tools/sync_data_sources.py           # both, target 1000 generated packages by default
+python3 tools/harvest_socrata_sources.py     # validated Socrata catalog
+python3 tools/harvest_opendatasoft_sources.py # validated OpenDataSoft catalog
+python3 tools/harvest_ckan_arcgis_sources.py  # CKAN ArcGIS supplement
+python3 tools/sync_data_sources.py           # all generated catalogs
 cargo test -p wwv-ingest
 ```
 
@@ -90,9 +93,11 @@ When the Rust entity, manifest, validation, rendering, or streaming contract cha
 
 ## Current package families
 
-Current synchronized catalog: **1699 packages** (31 curated core + 1000 generated ArcGIS + 500 validated Socrata + 168 generated USGS water), generated from 22445 discovered candidate ArcGIS services and 1840 geospatial-looking Socrata datasets.
+Current synchronized catalog: **2699 packages** (31 curated core + 1500 generated ArcGIS + 500 validated Socrata + 168 generated USGS water + 250 validated OpenDataSoft + 250 CKAN ArcGIS), generated from 22444 discovered candidate ArcGIS services, 1840 geospatial-looking Socrata datasets, 2317 OpenDataSoft geospatial candidates, and CKAN-catalogued ArcGIS resources. 2697 are loadable without optional API keys; NASA FIRMS and OpenAQ are key-gated.
 
 
 - `data-sources/core`: curated high-value global/near-global feeds such as earthquakes/ISS (native built-ins), NASA EONET, NOAA alerts/buoys/tides/aurora, GDACS, OpenSky, ADS-B aggregators, Launch Library, PeeringDB, RIPE Atlas, OurAirports, WRI power plants, Natural Earth, submarine cable landing points, UNESCO, World Bank, optional NASA FIRMS, and optional OpenAQ.
 - `data-sources/generated`: machine-generated ArcGIS FeatureServer packages spanning hazards, weather, environment, ocean, infrastructure, aviation, conflict/security, human geography, economy, space, and science.
+- `data-sources/generated-opendatasoft`: validated point-bearing OpenDataSoft datasets, capped at 5000 exported records per poll.
+- `data-sources/generated-ckan-arcgis`: incremental CKAN-catalogued ArcGIS services deduplicated against the primary ArcGIS harvest.
 - `data-sources/community`: reserved for independently maintained private source repositories.

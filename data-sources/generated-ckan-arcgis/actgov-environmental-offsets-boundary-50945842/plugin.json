@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_ENVIRONMENTAL_OFFSETS_BOUNDARY/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " What is the resource? This layer contains environmental offset which have been granted approval under the EPBC act (approved). Environmental offsets are additional land that will be protected from future development and managed to maintain or enhance the matters of national environmental significance in accordance with the Environment Protection and Biodiversity Conservation ACT 1999. To see more information on Environmental offsets visit: https://www.environment.act.gov.au/ACT-parks-conservation/environmental-offsets Who created the resource? The ACT Parks and Conservation Service (PCS) is the primary land manager of offset sites within the ACT, on behalf of the ACT Government. PCS has collated the environmental offset boundary datasets and continues to curate this dataset. Offset bounda",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.50945842e8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ACTGOV Environmental Offsets Boundary: ACTGOV ENVIRONMENTAL OFFSETS BOUNDARY",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 5,
+    "ckanPackage": "actgov-environmental-offsets-boundary",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_ENVIRONMENTAL_OFFSETS_BOUNDARY/FeatureServer/5",
+    "layerName": "ACTGOV ENVIRONMENTAL OFFSETS BOUNDARY",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_ENVIRONMENTAL_OFFSETS_BOUNDARY/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

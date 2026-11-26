@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/points-et-lignes-de-vue-remarquables-en-wallonie/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es localise les lieux ou les lignes de vue d'o\u00f9 on peut jouir d'une vue remarquable sur le paysage. Les points de vue remarquables (PVR) sont introduits dans l'Article 40 du CWATUPE qui pr\u00e9cise que \"le Plan de secteur peut comporter, en surimpression aux zones d'affectation, des points de vue remarquables\". L'Article 450/20 du CWATUPE d\u00e9finit \"le p\u00e9rim\u00e8tre de point de vue remarquable comme visant \u00e0 maintenir des vues exceptionnelles sur un paysage b\u00e2ti ou non b\u00e2ti. Les actes et travaux soumis \u00e0 permis peuvent y \u00eatre soit interdits, soit subordonn\u00e9s \u00e0 des conditions propres \u00e0 \u00e9viter de mettre en p\u00e9ril la vue remarquable\". Au niveau cartographique, tous les \u00e9l\u00e9ments du jeu de donn\u00e9es sont repr\u00e9sent\u00e9s par des lignes : - Les points de vue sont repr\u00e9sent\u00e9s par deux segments qui ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "label",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arrondissement": "arrondissement",
+      "canton": "canton",
+      "commune": "commune",
+      "label": "label",
+      "ordre": "ordre",
+      "orient": "orient",
+      "province": "province",
+      "rem": "rem"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pointsetlignesdevueremarquablesenwal.f90529d9",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Points et Lignes de Vue Remarquables  en Wallonie",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "points-et-lignes-de-vue-remarquables-en-wallonie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/points-et-lignes-de-vue-remarquables-en-wallonie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

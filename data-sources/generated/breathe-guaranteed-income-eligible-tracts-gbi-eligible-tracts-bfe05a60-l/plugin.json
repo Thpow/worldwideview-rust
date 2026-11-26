@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/GBI_Eligible_Tracts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'gbi_eligible_tracts' from 'Breathe (Guaranteed Income) Eligible Tracts'. Breathe \u2013 LA County\u2019s Guaranteed Income Program: Eligible census tracts based on tract median income and COVID need tier **This layer depreciated as geographic eligibility is now based solely on AMI, not COVID need tier**",
+  "format": "declarative",
+  "id": "arcgis.bfe05a6031dc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Breathe (Guaranteed Income) Eligible Tracts: gbi_eligible_tracts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bfe05a6031dc4251bdd039f15e457cb0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bfe05a6031dc4251bdd039f15e457cb0",
+    "layerName": "gbi_eligible_tracts",
+    "license": "see upstream item/service terms",
+    "modified": 1648580651000,
+    "numViews": 1788442,
+    "owner": "SJulius@isd.lacounty.gov_lacounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/GBI_Eligible_Tracts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

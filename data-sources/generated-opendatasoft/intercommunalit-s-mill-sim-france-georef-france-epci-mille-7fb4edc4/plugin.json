@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/georef-france-epci-millesime/exports/json?limit=5000"
+  },
+  "description": " Contours des intercommunalit\u00e9s \u00e0 fiscalit\u00e9 propre (EPCI) de France m\u00e9tropolitaine et des DROM, mill\u00e9sim\u00e9s depuis 2015 : m\u00e9tropoles, communaut\u00e9s urbaines, communaut\u00e9s d'agglom\u00e9ration et communaut\u00e9s de communes, soit environ 1 250 EPCI. Ce jeu de donn\u00e9es fait partie du r\u00e9f\u00e9rentiel g\u00e9ographique Huwise (Georef) , utilis\u00e9 par les processeurs et outils de la plateforme pour les jointures spatiales, le g\u00e9ocodage et la cartographie. Les contours sont reconstruits chaque ann\u00e9e en assemblant les communes membres de chaque EPCI, d'apr\u00e8s la composition communale publi\u00e9e par l'INSEE. Enrichissements Nature juridique de l'EPCI (m\u00e9tropole, communaut\u00e9 urbaine, d'agglom\u00e9ration ou de communes) Code courant de l'EPCI, pour suivre les fusions d'une ann\u00e9e \u00e0 l'autre Rattachement aux d\u00e9partements et r\u00e9gions cou",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "reg_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "dep_code": "dep_code",
+      "dep_name": "dep_name",
+      "epci_code": "epci_code",
+      "epci_current_code": "epci_current_code",
+      "epci_name": "epci_name",
+      "reg_code": "reg_code",
+      "reg_name": "reg_name",
+      "year": "year"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.georeffranceepcimillesime.7fb4edc4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Intercommunalit\u00e9s - Mill\u00e9sim\u00e9 - France",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "georef-france-epci-millesime",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/georef-france-epci-millesime/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

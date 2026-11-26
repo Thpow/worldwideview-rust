@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Mature_Trees_2020/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "This dataset shows mature tree crown polygons across Canberra, Australian Capital Territory (ACT) derived from 2020 LiDAR Canopy Height Model. Mature Tree crowns are defined as those larger than 100m2 canopy footprint, and higher than 8 metres tall. Includes native and non-native tree representation and estimates height. Also see Mature Tree Centre Points. Methods: The canopy dataset is derived from LiDAR (Light Detection and Ranging) data captured by Aerometrex and the ACT Government (available here) at 12ppm over the ACT and region in April 2020. Tree crowns were delineated using a one metre 2020 LiDAR Canopy Height Model (CHM) via a marker-controlled watershed delineation method (Popescu & Wynn 2004; Plowright & Roussel 2020).A 3X3 low pass smoothing algorithm was applied to the CHM ras",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.f7e4b6cc4d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ACTGOV Mature Tree 2020 Crowns: ACT Mature Trees 2020",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "actgov-mature-tree-2020-crowns",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Mature_Trees_2020/FeatureServer/0",
+    "layerName": "ACT Mature Trees 2020",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Mature_Trees_2020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

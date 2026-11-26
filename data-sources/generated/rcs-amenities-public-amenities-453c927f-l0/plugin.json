@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/WLyMuW006nKOfa5Z/arcgis/rest/services/RCS_Amenities_PUBLIC/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Amenities' from 'RCS_Amenities_PUBLIC'. This layer is used to share the amenities conditions of the Rideau Canal Skateway with the Public.",
+  "format": "declarative",
+  "id": "arcgis.453c927fd23c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "RCS_Amenities_PUBLIC: Amenities",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "453c927fd23c49c598b6375d9bd9f1de",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=453c927fd23c49c598b6375d9bd9f1de",
+    "layerName": "Amenities",
+    "license": "see upstream item/service terms",
+    "modified": 1767105031000,
+    "numViews": 1496582,
+    "owner": "NCC_CCN",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/WLyMuW006nKOfa5Z/arcgis/rest/services/RCS_Amenities_PUBLIC/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

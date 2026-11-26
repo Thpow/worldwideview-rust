@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/PCHfdHz4GlDNAhBb/arcgis/rest/services/CES3FINAL_AGOL/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CES3_0June2018update' from 'CalEnviroScreen 3.0 Results'. CalEnviroScreen has been updated as of October 2021. For more information on version 4.0, go here: https://oehha.ca.gov/calenviroscreen/report/calenviroscreen-40 CalEnviroScreen version 3.0, updated June 2018. For more information about the update, go to the CalEnviroScreen website at: https://oehha.ca.gov/calenviroscreen/report/calenviroscreen-30",
+  "format": "declarative",
+  "id": "arcgis.98b9a819a670.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "CalEnviroScreen 3.0 Results: CES3_0June2018update",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "98b9a819a670470c96babc63d6857959",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=98b9a819a670470c96babc63d6857959",
+    "layerName": "CES3_0June2018update",
+    "license": "see upstream item/service terms",
+    "modified": 1716583841000,
+    "numViews": 1520738,
+    "owner": "Kelsey.Ranjbar_OEHHA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/PCHfdHz4GlDNAhBb/arcgis/rest/services/CES3FINAL_AGOL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

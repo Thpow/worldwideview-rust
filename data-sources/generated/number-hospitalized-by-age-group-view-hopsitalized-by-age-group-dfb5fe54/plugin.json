@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/I9nxaBNNOyopX343/arcgis/rest/services/Number_Hospitalized_by_Age_Group_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hopsitalized_by_Age_Group' from 'Number_Hospitalized_by_Age_Group_view'. Number of People Hospitalized from COVID 19 by age",
+  "format": "declarative",
+  "id": "arcgis.dfb5fe54a16c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Number_Hospitalized_by_Age_Group_view: Hopsitalized_by_Age_Group",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dfb5fe54a16c47ecbb02c32b364e0f7a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dfb5fe54a16c47ecbb02c32b364e0f7a",
+    "layerName": "Hopsitalized_by_Age_Group",
+    "license": "see upstream item/service terms",
+    "modified": 1714407883000,
+    "numViews": 1299273,
+    "owner": "MCGIS_mappingmonroe",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/I9nxaBNNOyopX343/arcgis/rest/services/Number_Hospitalized_by_Age_Group_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

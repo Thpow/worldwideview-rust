@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/SBMP_FMZ/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "Strategic Bushfire Management Plan - Fire Management Zones In the SBMP, Fire Management Zones are identified as a subset of BPAs where measurable fuel management treatments are applied. The location and alignment of these zones reflect the risk of bushfires starting and spreading, and impacting on life, property and other assets. Fire Management Zones form an integral part of the ACT Government\u2019s approach to mitigating bushfire risk. The zones established include Inner and Outer Asset Protection Zones, Strategic Firefighting Advantage Zones, Landscape Fire Management Zones, Agricultural Fire Management Zones and Aboriginal Fire Management Zones. Fire Management Zones are the link between the SBMP and the on-ground implementation of fuel management practices and are defined by the ACT Bushf",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.dcd32989f9",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "SBMP FMZ: Fire_Management_Zones_all",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "sbmp-fmz",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/SBMP_FMZ/FeatureServer/0",
+    "layerName": "Fire_Management_Zones_all",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/SBMP_FMZ/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/osm-france-parking-area/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es g\u00e9olocalise les parkings et lieux de stationnement en France pour tout type de v\u00e9hicule (voiture, moto, v\u00e9lo). Il liste aussi les aires de covoiturage ou autopartage. Les champs de ce jeu de donn\u00e9es respectent le sch\u00e9ma des lieux de stationnement du r\u00e9f\u00e9rentiel des donn\u00e9es publiques de schema.data.gouv.fr . Tous les champs pr\u00e9sents dans le sch\u00e9ma n'ont pas forc\u00e9ment tous des tags d\u00e9di\u00e9s dans OpenStreetMap. Il se base sur les donn\u00e9es OpenStreetMap, qui sont ensuite compil\u00e9es et trait\u00e9es par Opendatasoft. Il est mis \u00e0 jour de mani\u00e8re mensuel afin de r\u00e9cup\u00e9rer les \u00e9l\u00e9ments OpenStreetMap les plus r\u00e9cents. Les champs pr\u00e9fix\u00e9s avec 'meta_' sont des informations suppl\u00e9mentaires produites par ODS. On y trouve des donn\u00e9es relatives \u00e0 l'historique des \u00e9l\u00e9ments ainsi qu'\u00e0 leurs div",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "meta_geo_point.lat",
+    "longitude": "meta_geo_point.lon",
+    "properties": {
+      "gratuit": "gratuit",
+      "name": "name",
+      "nb_places": "nb_places",
+      "nb_pmr": "nb_pmr",
+      "nb_pr": "nb_pr",
+      "nb_voitures_electriques": "nb_voitures_electriques",
+      "type_ouvrage": "type_ouvrage",
+      "type_usagers": "type_usagers"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.osmfranceparkingarea.078d0135",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Parkings et stationnements - France - donn\u00e9es OSM",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "osm-france-parking-area",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "meta_geo_point",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/osm-france-parking-area/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

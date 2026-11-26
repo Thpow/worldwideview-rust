@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/patrimoine-wallon-sites/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9e reprend la localisation des sites patrimoniaux en Wallonie : - Appartenant au Patrimoine Mondial : Ces sites sont inscrits au patrimoine de l'UNESCO - Appartenant aux biens class\u00e9s exceptionnels. Ces biens exceptionnels pr\u00e9sentent un int\u00e9r\u00eat majeur. La liste est \u00e9tablie par Arr\u00eat\u00e9 du Gouvernement wallon (AGW - 7 f\u00e9vrier 2013). Elle est r\u00e9vis\u00e9e tous les trois ans. La liste de biens pr\u00e9sent\u00e9e correspond au patrimopine exceptionnel \u00e9tabli en 2017. Ainsi, un site appartenant \u00e0 la fois aux biens exceptionnels et aux biens mondiaux apparaissent deux fois dans le jeu de donn\u00e9es. Les sites patrimoniaux sont class\u00e9s en trois parties : les ensembles architecturaux, les sites arch\u00e9ologiques, et les autres sites ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "filename",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codecarto": "codecarto",
+      "filename": "filename",
+      "histo": "histo",
+      "libelle": "libelle",
+      "liendoc": "liendoc",
+      "province": "province",
+      "referentie": "referentie",
+      "superfha": "superfha"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.patrimoinewallonsites.a2392614",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Patrimoine Wallon - Sites",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 10000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "patrimoine-wallon-sites",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/patrimoine-wallon-sites/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

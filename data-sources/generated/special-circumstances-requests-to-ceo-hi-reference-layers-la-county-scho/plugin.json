@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/SpecialCircumstancesCEOHIReferenceLayers/FeatureServer/11/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LA County Schools (CA Department of Education)' from 'Special Circumstances Requests to CEO-HI Reference Layers'. This hosted feature layer will be used to auto-populate Law Enforcement Station Boundary, Service Planning Area, and Supervisorial District Information in the Los Angeles County Homeless Encampment Automated Request Submission Survey123 Forms.",
+  "format": "declarative",
+  "id": "arcgis.2eac83563818.l11",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Special Circumstances Requests to CEO-HI Reference Layers: LA County Schools (CA Department of Education)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2eac8356381847c0b56176af7f393934",
+    "arcgisLayerId": 11,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2eac8356381847c0b56176af7f393934",
+    "layerName": "LA County Schools (CA Department of Education)",
+    "license": "see upstream item/service terms",
+    "modified": 1748880114000,
+    "numViews": 1556286,
+    "owner": "ceohi_hears_lacounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/SpecialCircumstancesCEOHIReferenceLayers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

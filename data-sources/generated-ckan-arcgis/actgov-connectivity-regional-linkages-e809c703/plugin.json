@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Connectivity_Regional_Linkages_Poly/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " This dataset shows the modelled regional connectivity links for generalist species (birds and small mammals). Based local corridor values based on least cost paths through a local links dataset (see Barrett and Love 2012) at 2012. Categories indicate quality of regional connectivity between larger high value habitat patches. Dataset has been re-categorised from the original raster data source to eliminate \"no value\" cells and converted to a vector. Regional Linkage Value: This layer is derived from a two-step process. The first process is a \u201cjoin the dots\u201d links analysis using 550,000 paths between point pairs selected at random. Points were grouped in high value woodland habitat patches only. This least cost pathway analysis was then run through the local links paths, that is regional li",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.e809c7037c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ACTGOV Connectivity Regional Linkages: ACT Connectivity Regional Linkages",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 0,
+    "ckanPackage": "actgov-connectivity-regional-linkages",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Connectivity_Regional_Linkages_Poly/FeatureServer/0",
+    "layerName": "ACT Connectivity Regional Linkages",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_Connectivity_Regional_Linkages_Poly/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

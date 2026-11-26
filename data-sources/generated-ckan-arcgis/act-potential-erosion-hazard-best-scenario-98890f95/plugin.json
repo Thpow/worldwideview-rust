@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_HGL_Hydrogeological_Landscapes/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": " The focus of this dataset is the Australian Capital Territory (ACT). It contains digital spatial data developed to assist in land management decision making in the ACT. The dataset contains hazard ratings for land salinity, stream salt load and stream EC as well as overall salinity hazard for each HGL unit. Information about landscape functions and appropriate salinity management strategies are also listed. Hyperlinks to full management descriptions for each HGL unit are provided. The Hydrogeological Landscape (HGL) concept provides a structure for understanding how differences in salinity are expressed across the landscape. A HGL spatially differentiates areas with similar salt stores and pathways for salt mobilisation. The process of delineating a HGL relies on the integration of a numb",
+  "format": "declarative",
+  "id": "ckan-arcgis.augov.98890f9570",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon",
+    "ckan"
+  ],
+  "name": "ACT Potential Erosion Hazard (Best scenario): ACT Potential Erosion Hazard (Best scenario)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisLayerId": 4,
+    "ckanPackage": "act-potential-erosion-hazard-best-scenario",
+    "generatedBy": "tools/harvest_ckan_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_HGL_Hydrogeological_Landscapes/FeatureServer/4",
+    "layerName": "ACT Potential Erosion Hazard (Best scenario)",
+    "license": "Other",
+    "packageVersion": 1,
+    "portal": "au-gov",
+    "serviceUrl": "https://services1.arcgis.com/E5n4f1VY84i0xSjy/arcgis/rest/services/ACTGOV_HGL_Hydrogeological_Landscapes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-arcgis-feature-layer"
+  }
+}

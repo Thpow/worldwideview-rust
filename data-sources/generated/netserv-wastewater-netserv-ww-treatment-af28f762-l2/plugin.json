@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/ocUCNI2h4moKOpKX/arcgis/rest/services/Netserv_WasteWater/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NETSERV_WW_TREATMENT' from 'Netserv_WasteWater'. Netserv Waste Water",
+  "format": "declarative",
+  "id": "arcgis.af28f762793a.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Netserv_WasteWater: NETSERV_WW_TREATMENT",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "af28f762793a4259ab709cd913e2a158",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=af28f762793a4259ab709cd913e2a158",
+    "layerName": "NETSERV_WW_TREATMENT",
+    "license": "see upstream item/service terms",
+    "modified": 1690350157000,
+    "numViews": 1966030,
+    "owner": "QUU_GIS_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/ocUCNI2h4moKOpKX/arcgis/rest/services/Netserv_WasteWater/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

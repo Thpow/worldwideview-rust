@@ -196,6 +196,12 @@ struct FrontendState {
     service_key_status: BTreeMap<String, String>,
     service_key_errors: BTreeMap<String, String>,
     service_key_generation: BTreeMap<String, u64>,
+    personal_api_keys: Vec<Value>,
+    personal_api_keys_loading: bool,
+    personal_api_key_error: String,
+    personal_api_key_token: Option<String>,
+    personal_api_key_copied: bool,
+    personal_key_revoke_confirm: Option<String>,
     service_key_needs_reload: bool,
     floating_drag: Option<(String, bool, f64, f64)>,
 }
@@ -5152,6 +5158,361 @@ fn schedule_service_key_verify(state: Rc<RefCell<FrontendState>>, service: Strin
     closure.forget();
 }
 
+fn personal_key_date(value: Option<&Value>) -> String {
+    value
+        .and_then(Value::as_str)
+        .and_then(|raw| chrono::DateTime::parse_from_rfc3339(raw).ok())
+        .map(|date| date.format("%b %d, %Y").to_string())
+        .unwrap_or_else(|| "unknown".into())
+}
+
+fn personal_key_last_used(value: Option<&Value>) -> String {
+    let Some(raw) = value.and_then(Value::as_str) else {
+        return "Never used".into();
+    };
+    let Ok(date) = chrono::DateTime::parse_from_rfc3339(raw) else {
+        return "Never used".into();
+    };
+    let days = (chrono::Utc::now() - date.with_timezone(&chrono::Utc)).num_days();
+    if days <= 0 {
+        "Last used today".into()
+    } else if days == 1 {
+        "Last used 1 day ago".into()
+    } else {
+        format!("Last used {days} days ago")
+    }
+}
+
+fn copy_text_to_clipboard(text: &str) {
+    let encoded = serde_json::to_string(text).unwrap_or_else(|_| "\"\"".into());
+    let _ = js_sys::eval(&format!(
+        "navigator.clipboard&&navigator.clipboard.writeText({encoded})"
+    ));
+}
+
+fn agent_connect_values(token: &str) -> (String, String, String, String) {
+    let origin = web_sys::window()
+        .and_then(|window| window.location().origin().ok())
+        .unwrap_or_else(|| "http://localhost".into());
+    let endpoint = format!("{origin}/api/mcp");
+    let mcp = serde_json::json!({"mcpServers":{"worldwideview":{"url":endpoint,"headers":{"Authorization":format!("Bearer {token}")}}}});
+    let mcp_json = serde_json::to_string_pretty(&mcp).unwrap_or_default();
+    let authorization = format!("Bearer {token}");
+    let tools = [
+        ("search_entities", "find entities across active plugin data"),
+        ("get_entity_details", "inspect one entity in detail"),
+        (
+            "list_available_plugins",
+            "list streaming plugins and current counts",
+        ),
+        (
+            "query_plugin_data",
+            "query plugin entities by filters or bbox",
+        ),
+        ("geocode_location", "geocode a place through Nominatim"),
+        ("fly_to", "move the camera to coordinates or a bounding box"),
+        ("pan_globe", "pan the globe camera"),
+        ("zoom_globe", "zoom the globe camera"),
+        ("set_camera", "set exact camera position"),
+        ("toggle_layer", "enable or disable a layer"),
+        ("set_filter", "apply a plugin filter"),
+        ("clear_filters", "clear filters"),
+        ("get_plugin_filters", "inspect available plugin filters"),
+        ("investigate_area", "geocode and investigate a target area"),
+        ("find_nearby_entities", "find entities near coordinates"),
+        ("get_globe_context", "inspect active globe context"),
+    ];
+    let mut brief = format!("WorldWideView MCP -- agent setup brief\nEdition: local\n\nEndpoint: {endpoint}\n\nAuth: every request carries the header \"Authorization: Bearer <your token>\"; the token never goes in the URL. The token appears exactly once in this brief -- already filled in below -- and never becomes part of a URL.\n\nClaude Desktop and Cursor read this \"mcpServers\" object:\n{mcp_json}\n\nOne-line connection check:\ncurl -sS {endpoint} -H \"Authorization: Bearer <TOKEN>\" -H \"Content-Type: application/json\" -H \"Accept: application/json, text/event-stream\" -d '{{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}}'\n\nTools this instance exposes ({}):\n", tools.len());
+    for (name, summary) in tools {
+        brief.push_str(&format!("  {name} -- {summary}\n"));
+    }
+    brief.push_str("\nPlugin tools appear alongside these as \"<pluginId>__<toolName>\" once a browser tab has loaded that plugin; re-call tools/list for the current set.\nLocal edition: the app must be running for any tool to answer, and command tools need a signed-in globe tab.");
+    (endpoint, mcp_json, authorization, brief)
+}
+
+fn render_personal_api_keys(state: &FrontendState) {
+    if let Some(list) = document().get_element_by_id("personalApiKeysList") {
+        let html = if state.personal_api_keys_loading {
+            r#"<div class="keys-help">Loading…</div>"#.to_owned()
+        } else if state.personal_api_keys.is_empty() && state.personal_api_key_error.is_empty() {
+            r#"<div class="keys-help">No API keys yet<br/>Generate a key to authenticate API and MCP requests.</div>"#.to_owned()
+        } else {
+            state.personal_api_keys.iter().map(|key|{
+                let id=escape_html(key.get("id").and_then(Value::as_str).unwrap_or(""));
+                let name=escape_html(key.get("name").and_then(Value::as_str).unwrap_or("API Key"));
+                let created=personal_key_date(key.get("createdAt"));
+                let used=personal_key_last_used(key.get("lastUsedAt"));
+                if state.personal_key_revoke_confirm.as_deref()==Some(id.as_str()) {
+                    format!(r#"<div class="personal-key-row"><div><strong>{name}</strong><small>Created {created} · {used}</small></div><div><button type="button" class="danger" data-personal-revoke-confirm="{id}">Revoke?</button><button type="button" data-personal-revoke-cancel="1">Cancel</button></div></div>"#)
+                } else {
+                    format!(r#"<div class="personal-key-row"><div><strong>{name}</strong><small>Created {created} · {used}</small></div><button type="button" title="Revoke key" data-personal-revoke="{id}">🗑</button></div>"#)
+                }
+            }).collect::<String>()
+        };
+        list.set_inner_html(&html);
+    }
+    if let Some(error) = document().get_element_by_id("personalApiKeyError") {
+        error.set_text_content(Some(&state.personal_api_key_error));
+    }
+    if let Some(reveal) = document().get_element_by_id("personalApiKeyReveal") {
+        reveal
+            .class_list()
+            .toggle_with_force("hidden", state.personal_api_key_token.is_none())
+            .ok();
+    }
+    let display_token = state
+        .personal_api_key_token
+        .clone()
+        .unwrap_or_else(|| "wwv_<prefix>.<secret>".into());
+    if let Some(input) = document()
+        .get_element_by_id("personalApiKeyToken")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+    {
+        input.set_value(state.personal_api_key_token.as_deref().unwrap_or(""));
+    }
+    let (endpoint, mcp_json, authorization, brief) = agent_connect_values(&display_token);
+    if let Some(input) = document()
+        .get_element_by_id("connectEndpoint")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+    {
+        input.set_value(&endpoint);
+    }
+    if let Some(input) = document()
+        .get_element_by_id("connectAuthorization")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+    {
+        input.set_value(&authorization);
+    }
+    if let Some(input) = document()
+        .get_element_by_id("connectMcpJson")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlTextAreaElement>().ok())
+    {
+        input.set_value(&mcp_json);
+    }
+    if let Some(input) = document()
+        .get_element_by_id("connectAgentBrief")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlTextAreaElement>().ok())
+    {
+        input.set_value(&brief);
+    }
+    if let Some(button) = document().get_element_by_id("personalApiKeyCopy") {
+        button.set_text_content(Some(if state.personal_api_key_copied {
+            "Copied!"
+        } else {
+            "Copy"
+        }));
+    }
+    if let Some(button) = document()
+        .get_element_by_id("personalApiKeyGenerate")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlButtonElement>().ok())
+    {
+        button.set_disabled(state.personal_api_keys.len() >= 3);
+    }
+}
+
+fn load_personal_api_keys(state: Rc<RefCell<FrontendState>>) {
+    {
+        let mut borrowed = state.borrow_mut();
+        borrowed.personal_api_keys_loading = true;
+        borrowed.personal_api_key_error.clear();
+        render_personal_api_keys(&borrowed);
+    }
+    spawn_local(async move {
+        let result = fetch_json("/api/api-keys").await;
+        let mut borrowed = state.borrow_mut();
+        borrowed.personal_api_keys_loading = false;
+        match result {
+            Ok(value) => {
+                borrowed.personal_api_keys = value
+                    .get("keys")
+                    .and_then(Value::as_array)
+                    .cloned()
+                    .unwrap_or_default();
+                borrowed.personal_api_key_error.clear();
+            }
+            Err(_) => {
+                borrowed.personal_api_key_error =
+                    "Could not load keys. Try closing and reopening this panel.".into();
+            }
+        }
+        render_personal_api_keys(&borrowed);
+    });
+}
+
+fn wire_personal_api_keys(state: &Rc<RefCell<FrontendState>>) {
+    load_personal_api_keys(state.clone());
+    if let Some(button) = document()
+        .get_element_by_id("personalApiKeyGenerate")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let generate_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            if generate_state.borrow().personal_api_keys.len() >= 3 {
+                return;
+            }
+            let name = document()
+                .get_element_by_id("personalApiKeyName")
+                .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+                .map(|input| input.value())
+                .unwrap_or_default();
+            let async_state = generate_state.clone();
+            spawn_local(async move {
+                let result =
+                    post_json("/api/api-keys", serde_json::json!({"name":name.trim()})).await;
+                let mut borrowed = async_state.borrow_mut();
+                match result {
+                    Ok(value) => {
+                        if let Some(key) = value.get("key") {
+                            borrowed.personal_api_keys.insert(0, key.clone());
+                            borrowed.personal_api_key_token = key
+                                .get("fullToken")
+                                .and_then(Value::as_str)
+                                .map(str::to_owned);
+                            borrowed.personal_api_key_error.clear();
+                            if let Some(input) = document()
+                                .get_element_by_id("personalApiKeyName")
+                                .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+                            {
+                                input.set_value("");
+                            }
+                        }
+                    }
+                    Err(error) => {
+                        borrowed.personal_api_key_error = if error.contains("max") {
+                            "Maximum of 3 keys reached".into()
+                        } else {
+                            "Failed to generate key. Please try again.".into()
+                        };
+                    }
+                }
+                render_personal_api_keys(&borrowed);
+            });
+        });
+        button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+    if let Some(list) = document().get_element_by_id("personalApiKeysList") {
+        let click_state = state.clone();
+        let onclick =
+            Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+                let Some(target) = event.target() else { return };
+                let Ok(element) = target.dyn_into::<web_sys::Element>() else {
+                    return;
+                };
+                if let Ok(Some(button)) = element.closest("[data-personal-revoke]") {
+                    if let Some(id) = button.get_attribute("data-personal-revoke") {
+                        let mut borrowed = click_state.borrow_mut();
+                        borrowed.personal_key_revoke_confirm = Some(id);
+                        render_personal_api_keys(&borrowed);
+                    }
+                    return;
+                }
+                if element
+                    .closest("[data-personal-revoke-cancel]")
+                    .ok()
+                    .flatten()
+                    .is_some()
+                {
+                    let mut borrowed = click_state.borrow_mut();
+                    borrowed.personal_key_revoke_confirm = None;
+                    render_personal_api_keys(&borrowed);
+                    return;
+                }
+                if let Ok(Some(button)) = element.closest("[data-personal-revoke-confirm]") {
+                    if let Some(id) = button.get_attribute("data-personal-revoke-confirm") {
+                        let async_state = click_state.clone();
+                        spawn_local(async move {
+                            let result = delete_json(&format!("/api/api-keys/{id}")).await;
+                            let mut borrowed = async_state.borrow_mut();
+                            if result.is_ok() {
+                                borrowed.personal_api_keys.retain(|key| {
+                                    key.get("id").and_then(Value::as_str) != Some(id.as_str())
+                                });
+                            }
+                            borrowed.personal_key_revoke_confirm = None;
+                            render_personal_api_keys(&borrowed);
+                        });
+                    }
+                }
+            });
+        let _ = list.add_event_listener_with_callback("click", onclick.as_ref().unchecked_ref());
+        onclick.forget();
+    }
+    if let Some(button) = document()
+        .get_element_by_id("personalApiKeyCopy")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let copy_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            let token = copy_state.borrow().personal_api_key_token.clone();
+            if let Some(token) = token {
+                copy_text_to_clipboard(&token);
+                let mut borrowed = copy_state.borrow_mut();
+                borrowed.personal_api_key_copied = true;
+                render_personal_api_keys(&borrowed);
+            }
+        });
+        button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+    if let Some(button) = document()
+        .get_element_by_id("personalApiKeyDone")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let done_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            let mut borrowed = done_state.borrow_mut();
+            borrowed.personal_api_key_token = None;
+            borrowed.personal_api_key_copied = false;
+            render_personal_api_keys(&borrowed);
+        });
+        button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        onclick.forget();
+    }
+    if let Some(tab) = document().get_element_by_id("keysTab") {
+        let copy_state = state.clone();
+        let onclick =
+            Closure::<dyn FnMut(web_sys::MouseEvent)>::new(move |event: web_sys::MouseEvent| {
+                let Some(target) = event.target() else { return };
+                let Ok(element) = target.dyn_into::<web_sys::Element>() else {
+                    return;
+                };
+                if let Ok(Some(button)) = element.closest("[data-copy-connect]") {
+                    if let Some(id) = button.get_attribute("data-copy-connect") {
+                        let text = document()
+                            .get_element_by_id(&id)
+                            .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+                            .map(|input| input.value())
+                            .or_else(|| {
+                                document()
+                                    .get_element_by_id(&id)
+                                    .and_then(|e| e.dyn_into::<web_sys::HtmlTextAreaElement>().ok())
+                                    .map(|input| input.value())
+                            });
+                        if let Some(text) = text {
+                            copy_text_to_clipboard(&text);
+                            button.set_text_content(Some("Copied!"));
+                            let reset = button.clone();
+                            let closure = Closure::<dyn FnMut()>::once(move || {
+                                reset.set_text_content(Some("Copy"))
+                            });
+                            let _ = web_sys::window()
+                                .expect("window")
+                                .set_timeout_with_callback_and_timeout_and_arguments_0(
+                                    closure.as_ref().unchecked_ref(),
+                                    1500,
+                                );
+                            closure.forget();
+                        }
+                    }
+                }
+            });
+        let _ = tab.add_event_listener_with_callback("click", onclick.as_ref().unchecked_ref());
+        onclick.forget();
+    }
+    render_personal_api_keys(&state.borrow());
+}
+
 fn wire_service_keys(state: &Rc<RefCell<FrontendState>>) {
     if let Some(storage) = local_storage() {
         for (service, storage_key) in SERVICE_KEY_DEFINITIONS {
@@ -6745,6 +7106,7 @@ pub fn start() {
     wire_data_config_panel(&state);
     wire_feedback(&state);
     wire_service_keys(&state);
+    wire_personal_api_keys(&state);
     wire_floating_streams(&state);
     set_config_tab("intel");
     let plugins_state = state.clone();

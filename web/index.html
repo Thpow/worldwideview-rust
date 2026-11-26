@@ -55,7 +55,19 @@
         <div id="favoritesTab" class="sidebar-tab hidden"><div id="favoritesList" class="favorites-list"></div></div>
         <div id="pluginsTab" class="sidebar-tab hidden"><div id="pluginList" class="plugin-list"></div></div>
         <div id="keysTab" class="sidebar-tab hidden">
-          <div class="keys-section"><div class="keys-title">Service Keys</div><div class="keys-help">Optional — if set, your key is used instead of the shared default. Keys are stored only in your browser.</div>
+          <div class="keys-section"><div class="keys-title">API &amp; MCP Access</div><div class="keys-help">Personal bearer keys for authenticating API and MCP requests. Stored server-side.</div>
+            <div id="personalApiKeysList" class="personal-keys-list"></div>
+            <input id="personalApiKeyName" class="personal-key-name" type="text" placeholder="Name this key (optional)" autocomplete="off" spellcheck="false" />
+            <button id="personalApiKeyGenerate" class="keys-clear" type="button">Generate API Key</button>
+            <div id="personalApiKeyError" class="key-status invalid"></div>
+            <div id="personalApiKeyReveal" class="personal-key-reveal hidden"><div class="personal-key-warning">Copy this key now. You won’t be able to see it again. Never commit it to source control or share it publicly.</div><div class="key-input-row"><input id="personalApiKeyToken" readonly type="text"/><button id="personalApiKeyCopy" type="button">Copy</button></div><button id="personalApiKeyDone" class="keys-clear" type="button">Done, I’ve saved it</button></div>
+            <div class="keys-title connect-title">Connect your agent</div><div class="keys-help">Use the URL and token below to connect Claude Desktop, Cursor, or VS Code to this globe. Command/control tools require this signed-in globe tab to stay open.</div>
+            <div class="connect-copy-block"><label>mcpServers config block</label><textarea id="connectMcpJson" readonly></textarea><button type="button" data-copy-connect="connectMcpJson">Copy</button></div>
+            <div class="connect-copy-block"><label>Endpoint URL</label><input id="connectEndpoint" readonly type="text"/><button type="button" data-copy-connect="connectEndpoint">Copy</button></div>
+            <div class="connect-copy-block"><label>Authorization header value</label><input id="connectAuthorization" readonly type="text"/><button type="button" data-copy-connect="connectAuthorization">Copy</button></div>
+            <div class="connect-copy-block"><label>Agent setup brief</label><textarea id="connectAgentBrief" readonly class="connect-brief"></textarea><button type="button" data-copy-connect="connectAgentBrief">Copy</button></div>
+            <div class="connect-coming">Claude Code CLI support is coming soon. <span>Coming soon</span></div>
+            <div class="keys-title connect-title">Service Keys</div><div class="keys-help">Optional — if set, your key is used instead of the shared default. Keys are stored only in your browser.</div>
             <div class="key-row" data-key-service="google_maps"><label>Google Maps API Key</label><div class="key-input-row"><input id="key-google_maps" type="password" placeholder="AIza..." autocomplete="new-password" /><button type="button" data-key-visible="google_maps">Show</button><button type="button" data-key-verify="google_maps">Verify</button></div><div class="key-status" data-key-status="google_maps"></div></div>
             <div class="key-row" data-key-service="nasa_firms"><label>NASA FIRMS API Key</label><div class="key-input-row"><input id="key-nasa_firms" type="password" placeholder="Enter your FIRMS MAP_KEY" autocomplete="new-password" /><button type="button" data-key-visible="nasa_firms">Show</button><button type="button" data-key-verify="nasa_firms">Verify</button></div><div class="key-status" data-key-status="nasa_firms"></div></div>
             <div id="keysReloadNotice" class="keys-reload hidden"><span>Google Maps key updated. Reload required.</span><button id="keysReloadButton" type="button">Reload</button></div>
@@ -185,8 +197,8 @@
       </footer>
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
-    <script src="/cesium-bridge.js?v=0.94.0"></script>
+    <script src="/cesium-bridge.js?v=0.95.0"></script>
     <script src="/api/public-config.js"></script>
-    <script type="module" src="/app.js?v=0.94.0"></script>
+    <script type="module" src="/app.js?v=0.95.0"></script>
   </body>
 </html>

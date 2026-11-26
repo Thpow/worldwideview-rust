@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.marincounty.gov/resource/63v5-xmvb.json?$limit=5000"
+  },
+  "description": "Counts of ranger-reported incidents by calendar month by various categories of infractions and by park or preserve.  Rangers and law enforcement personnel enter these incidents into an internal tracking system.  Data spans a rolling, seven year period beginning seven years before the last update date. \r \r The data includes monthly counts of citations and field identifications.",
+  "format": "declarative",
+  "id": "socrata.63v5xmvb.32b717a2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "Park and Preserve Incidents, Reported by Rangers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "emergency incidents",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.marincounty.gov/d/63v5-xmvb",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "63v5-xmvb",
+    "sourceDomain": "data.marincounty.gov",
+    "updateStrategy": "poll"
+  }
+}

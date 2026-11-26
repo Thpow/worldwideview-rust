@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/Manitoba_Regional_Health_Authorities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RHAs' from 'Manitoba Regional Health Authorities'. RHAs/Health Regions are geographic areas which are used to define populations and catchment areas for the administration and delivery of health services. This file provides RHA boundaries for cartographic and analytical purposes.",
+  "format": "declarative",
+  "id": "arcgis.f73a8ed3aa6d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Manitoba Regional Health Authorities: RHAs",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f73a8ed3aa6d4d02b5d1ae259fbe33b5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f73a8ed3aa6d4d02b5d1ae259fbe33b5",
+    "layerName": "RHAs",
+    "license": "see upstream item/service terms",
+    "modified": 1666800014000,
+    "numViews": 15778038,
+    "owner": "Manitoba_Government",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/Manitoba_Regional_Health_Authorities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

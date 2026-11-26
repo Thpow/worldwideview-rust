@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.nola.gov/resource/hjcd-grvu.json?$limit=5000"
+  },
+  "description": "An Occupational or General Business license is required if you will be conducting business in Orleans Parish. This list shows businesses that have completed the licensing process and does not include businesses that have been issued a Temporary Occupational License. More information on business services here: http://www.nola.gov/onestop/business/occupational-general-business/occupational-general-business-license/. Data provided by Bureau of Revenue.",
+  "format": "declarative",
+  "id": "socrata.hjcdgrvu.31abe4ab",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Occupational Business Licenses",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "business license",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.nola.gov/d/hjcd-grvu",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "hjcd-grvu",
+    "sourceDomain": "data.nola.gov",
+    "updateStrategy": "poll"
+  }
+}

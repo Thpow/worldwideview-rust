@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.pa.gov/resource/rz3v-i9kh.json?$limit=5000"
+  },
+  "description": "This list contains children on the Pennsylvania Department of Human Services (DHS), Office of Child Development and Early Learning (OCDEL), Child Care Works (CCW) subsidized child care program, Low Income waiting list. The waiting list numbers may vary throughout the year due to funding, eligibility of applicants and children leaving the program. In rare instances where a child is in a shared custody situation, this child may appear on the waiting list more than once. DISCLAIMER: The information posted only reflects data tabulated using the last day of each month. Office of Child Development and Early Learning (OCDEL) can only confirm the accuracy of the specific data displayed and shall not be held liable or assume any responsibility for any improper use or interpretation of the informati",
+  "format": "declarative",
+  "id": "socrata.rz3vi9kh.0b444886",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Child Care Waiting List SFY 2019 - Current Statewide Human Services",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "workforce",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.pa.gov/d/rz3v-i9kh",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "rz3v-i9kh",
+    "sourceDomain": "data.pa.gov",
+    "updateStrategy": "poll"
+  }
+}

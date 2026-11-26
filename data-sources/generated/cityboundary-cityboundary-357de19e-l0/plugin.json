@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/w657bnjzrjguNyOy/arcgis/rest/services/CityBoundary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CityBoundary' from 'CityBoundary'. REQUIRED: A summary of the intentions with which the data set was developed.",
+  "format": "declarative",
+  "id": "arcgis.357de19e02e0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "CityBoundary: CityBoundary",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "357de19e02e04c0f8e32e8795b163ddc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=357de19e02e04c0f8e32e8795b163ddc",
+    "layerName": "CityBoundary",
+    "license": "see upstream item/service terms",
+    "modified": 1525320983000,
+    "numViews": 3078284,
+    "owner": "GISServiceCenter",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/w657bnjzrjguNyOy/arcgis/rest/services/CityBoundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

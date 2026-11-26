@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.norfolk.gov/resource/ykcq-76im.json?$limit=5000"
+  },
+  "description": "This dataset contains information pertaining to the Better Buildings Challenge, an initiative created by the U.S. Department of Energy with the objective of reducing overall energy consumption. Aligned with the City of Norfolk\u2019s Climate Action Plan, the City Council adopted a resolution in 2022 to achieve a 20% reduction in energy consumption by the year 2032 across 127 selected properties within Norfolk\u2019s building portfolio, totaling approximately 6,000,000 square feet. This action solidified Norfolk\u2019s commitment to the Better Buildings Challenge.  This dataset utilizes data from 2019 as the baseline year. Energy tracking tools, specifically EnergyCAP and EnergySTAR Portfolio Manager, are utilized to measure various metrics related to energy usage in the 127 properties. The primary indica",
+  "format": "declarative",
+  "id": "socrata.ykcq76im.2486aa0e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Better Buildings Challenge Properties",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "climate",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.norfolk.gov/d/ykcq-76im",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ykcq-76im",
+    "sourceDomain": "data.norfolk.gov",
+    "updateStrategy": "poll"
+  }
+}

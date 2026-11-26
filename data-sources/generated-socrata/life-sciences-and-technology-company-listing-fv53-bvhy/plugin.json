@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cambridgema.gov/resource/fv53-bvhy.json?$limit=5000"
+  },
+  "description": "The Cambridge Community Development Department (CDD) compiles a listing of life sciences and technology companies that are located in Cambridge, MA annually. The company data is gathered from various sources, including:  \u2022Industry organizations (e.g., MassBio) \u2022Company websites and LinkedIn profiles \u2022Incubator company listings (e.g., The Engine, Flagship Pioneering) \u2022Business information platforms such as Crunchbase, Pitchbook, and Dun & Bradstreet \u2022Company research and reporting undertaken on ongoing basis by CDD staff.  This listing was last updated in December 2025.",
+  "format": "declarative",
+  "id": "socrata.fv53bvhy.13eff600",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Life Sciences and Technology Company Listing",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "economic development",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cambridgema.gov/d/fv53-bvhy",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "fv53-bvhy",
+    "sourceDomain": "data.cambridgema.gov",
+    "updateStrategy": "poll"
+  }
+}

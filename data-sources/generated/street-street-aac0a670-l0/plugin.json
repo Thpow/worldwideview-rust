@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ags3.scgov.net/server/rest/services/Hosted/Street/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Street' from 'Street'. The Street layer contains all streets, roads, drives and highways for Sarasota County. The layer is segmented by subtype, speed limit, address range, and maintenance entity.",
+  "format": "declarative",
+  "id": "arcgis.aac0a6700a8f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Street: Street",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "aac0a6700a8f42398682e691de2f5348",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=aac0a6700a8f42398682e691de2f5348",
+    "layerName": "Street",
+    "license": "see upstream item/service terms",
+    "modified": 1795336268000,
+    "numViews": 8144465,
+    "owner": "dcoley_sarco",
+    "packageVersion": 1,
+    "serviceUrl": "https://ags3.scgov.net/server/rest/services/Hosted/Street/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

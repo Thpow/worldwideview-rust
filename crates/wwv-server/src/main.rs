@@ -1,7 +1,10 @@
 use std::time::Duration;
 use tracing::info;
 use wwv_core::Edition;
-use wwv_ingest::{IngestScheduler, IssPositionSource, SourceRegistration, UsgsEarthquakeSource};
+use wwv_ingest::{
+    register_external_sources, IngestScheduler, IssPositionSource, SourceRegistration,
+    UsgsEarthquakeSource,
+};
 use wwv_persistence::{ApiKeySigner, Database};
 use wwv_server::{router, AppState};
 
@@ -27,8 +30,27 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         Duration::from_secs(10),
     ));
 
+    let external_sources = register_external_sources(&mut scheduler);
+    if !external_sources.active_ids.is_empty() {
+        info!(
+            external_sources = external_sources.active_ids.len(),
+            "external data-source packages registered"
+        );
+    }
+
     let manifests = scheduler.manifests();
     let mut state = AppState::new(manifests);
+    state.data_source_catalog = std::sync::Arc::new(serde_json::json!({
+        "profile": std::env::var("WWV_DATA_SOURCE_PROFILE").unwrap_or_else(|_| "core".into()),
+        "roots": wwv_ingest::external_source_roots(),
+        "totalDiscovered": external_sources.total_discovered,
+        "activeCount": external_sources.active_ids.len(),
+        "inactiveCount": external_sources.inactive_ids.len(),
+        "disabledCount": external_sources.disabled_ids.len(),
+        "activeIds": external_sources.active_ids,
+        "inactiveIds": external_sources.inactive_ids,
+        "disabledIds": external_sources.disabled_ids,
+    }));
     if let Ok(database_url) = std::env::var("DATABASE_URL") {
         let database = Database::connect(&database_url).await?;
         database.migrate().await?;

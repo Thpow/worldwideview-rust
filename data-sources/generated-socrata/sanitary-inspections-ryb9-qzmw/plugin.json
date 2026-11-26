@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cambridgema.gov/resource/ryb9-qzmw.json?$limit=5000"
+  },
+  "description": "This dataset contains the findings of restaurant sanitary inspections carried out by the City of Cambridge's Inspectional Services Department. Inspectors visit establishments at least once every six months for routine inspections. The dataset includes the results of inspections that resulted in sanitary violation citations as well as records of inspections that discovered no sanitary violations. If no code number list listed for a given row, then that inspection resulted in no citations. Note that a case may have multiple violations.",
+  "format": "declarative",
+  "id": "socrata.ryb9qzmw.c42758b6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Sanitary Inspections",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "food inspection",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cambridgema.gov/d/ryb9-qzmw",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ryb9-qzmw",
+    "sourceDomain": "data.cambridgema.gov",
+    "updateStrategy": "poll"
+  }
+}

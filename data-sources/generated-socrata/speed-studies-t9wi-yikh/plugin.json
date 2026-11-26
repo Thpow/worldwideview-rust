@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.norfolk.gov/resource/t9wi-yikh.json?$limit=5000"
+  },
+  "description": "This dataset contains the results of traffic engineering studies conducted on streets in Norfolk. Residents can apply for a speed hump or speed table to be installed via MyNorfolk. Upon receipt of the request, the Department of Transportation schedules a traffic engineering study to determine the level of speeding and traffic volume. If the prevailing 85th percentile speed is at least 8 miles per hour above the posted speed limit, then a street segment qualifies for a speed hump if the traffic volume is between 500-3,000 vehicles per day, or a speed table if the volume is between 1,000-4,000 vehicles per day. These qualifiers do not guarantee a speed hump/table but are the initial qualifiers to move forward in the process. There are several more steps required to complete the process of in",
+  "format": "declarative",
+  "id": "socrata.t9wiyikh.42e58d21",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Speed Studies",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic sensor",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.norfolk.gov/d/t9wi-yikh",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "t9wi-yikh",
+    "sourceDomain": "data.norfolk.gov",
+    "updateStrategy": "poll"
+  }
+}

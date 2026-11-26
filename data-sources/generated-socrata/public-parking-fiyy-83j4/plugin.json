@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.weho.org/resource/fiyy-83j4.json?$limit=5000"
+  },
+  "description": "View listing of the City\u2019s parking garages, lots and public valet stations.",
+  "format": "declarative",
+  "id": "socrata.fiyy83j4.5734e08c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Public Parking",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "park",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.weho.org/d/fiyy-83j4",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "fiyy-83j4",
+    "sourceDomain": "data.weho.org",
+    "updateStrategy": "poll"
+  }
+}

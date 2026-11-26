@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.ny.gov/resource/mxu7-dpdx.json?$limit=5000"
+  },
+  "description": "Discover the breadth of data collected by the state which is local in nature. Search by county and municipality and discover, explore, and download local data.  With a click, find local data across a broad range of categories from health to transportation, from recreation to economic development; find local farmer\u2019s markets, child care regulated facilities, craft beverages, solar installations, food service establishment inspections, and much more.",
+  "format": "declarative",
+  "id": "socrata.mxu7dpdx.46359672",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Local Data Index",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "food inspection",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.ny.gov/d/mxu7-dpdx",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "mxu7-dpdx",
+    "sourceDomain": "data.ny.gov",
+    "updateStrategy": "poll"
+  }
+}

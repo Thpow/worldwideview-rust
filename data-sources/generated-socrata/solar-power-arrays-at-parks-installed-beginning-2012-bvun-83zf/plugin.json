@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.ny.gov/resource/bvun-83zf.json?$limit=5000"
+  },
+  "description": "This dataset includes all solar photovoltaic projects installed at State Parks or Historic Sites since the first project was installed in 2012. It includes the year of completion, Park region, facility name, project title, whether the project is grid-connected or off-grid, system capacity in kilowatts (1,000 watts), and the utility company for that facility.",
+  "format": "declarative",
+  "id": "socrata.bvun83zf.506d7c6d",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Solar Power Arrays at Parks Installed: Beginning 2012",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "power",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.ny.gov/d/bvun-83zf",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "bvun-83zf",
+    "sourceDomain": "data.ny.gov",
+    "updateStrategy": "poll"
+  }
+}

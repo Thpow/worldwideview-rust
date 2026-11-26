@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/QzuqnWYL9YGM618L/arcgis/rest/services/ABFE_PONCE_ADVISORY_DATA_PONCE_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Shoreline_Ponce' from 'ABFE PONCE ADVISORY DATA PONCE'.",
+  "format": "declarative",
+  "id": "arcgis.1ed753de53c8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "ABFE PONCE ADVISORY DATA PONCE: Shoreline_Ponce",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1ed753de53c84e4fa13a4aa17bbe6ab4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1ed753de53c84e4fa13a4aa17bbe6ab4",
+    "layerName": "Shoreline_Ponce",
+    "license": "see upstream item/service terms",
+    "modified": 1685646966000,
+    "numViews": 2507885,
+    "owner": "Poncegis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/QzuqnWYL9YGM618L/arcgis/rest/services/ABFE_PONCE_ADVISORY_DATA_PONCE_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

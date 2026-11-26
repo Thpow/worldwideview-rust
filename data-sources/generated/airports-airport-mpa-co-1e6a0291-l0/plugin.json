@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/wEula7SYiezXcdRv/arcgis/rest/services/Airport_MPA_CO/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Airport_MPA_CO' from 'Airports'.",
+  "format": "declarative",
+  "id": "arcgis.1e6a029122c5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Airports: Airport_MPA_CO",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1e6a029122c549b985b5a6a57e340a9d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1e6a029122c549b985b5a6a57e340a9d",
+    "layerName": "Airport_MPA_CO",
+    "license": "see upstream item/service terms",
+    "modified": 1759171190000,
+    "numViews": 2285062,
+    "owner": "bogren_MariposaCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/wEula7SYiezXcdRv/arcgis/rest/services/Airport_MPA_CO/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

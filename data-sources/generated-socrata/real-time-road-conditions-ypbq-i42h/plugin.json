@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datahub.austintexas.gov/resource/ypbq-i42h.json?$limit=5000"
+  },
+  "description": "Austin Transportation & Public Works maintains road condition sensors across the city which monitor the temperature and surface condition of roadways. These sensors enable our Mobility Management Center to stay apprised of potential roadway freezing events and intervene when necessary.  This data is updated continuously every 5 minutes.  See also, the data descriptions from <a href=\"https://github.com/cityofaustin/atd-road-conditions/blob/production/5433-3X-manual.pdf\" target=\"_blank\">the sensor's instruction manual</a>.  <a aria-label=\"View the City of Austin Open Data Terms of Use in a new window\" href=\"https://data.austintexas.gov/stories/s/ranj-cccq\" target=\"_blank\">City of Austin Open Data Terms of Use</a>",
+  "format": "declarative",
+  "id": "socrata.ypbqi42h.948a1ced",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Real-Time Road Conditions",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "road condition",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.austintexas.gov/d/ypbq-i42h",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ypbq-i42h",
+    "sourceDomain": "datahub.austintexas.gov",
+    "updateStrategy": "poll"
+  }
+}

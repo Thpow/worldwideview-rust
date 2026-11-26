@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/YfqBAUM5nWR3yhGP/arcgis/rest/services/GLtrails_roads/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Trail' from 'NCWRC Game Land Trails Roads'. NCWRC Game Land Trails and Roads.",
+  "format": "declarative",
+  "id": "arcgis.beeb37cb6868.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "NCWRC Game Land Trails Roads: Trail",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "beeb37cb686842798793fe9bbcb75590",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=beeb37cb686842798793fe9bbcb75590",
+    "layerName": "Trail",
+    "license": "see upstream item/service terms",
+    "modified": 1779317653000,
+    "numViews": 4833800,
+    "owner": "anna.stefanowicz@ncwildlife.gov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/YfqBAUM5nWR3yhGP/arcgis/rest/services/GLtrails_roads/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

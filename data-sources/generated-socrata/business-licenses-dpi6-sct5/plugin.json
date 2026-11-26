@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.norfolk.gov/resource/dpi6-sct5.json?$limit=5000"
+  },
+  "description": "This dataset includes all new business licenses issued by the Commissioner of the Revenue and opened from January 1, 2019 to present. Please note that this does not include business licenses opened prior to 2019, business license renewals, or indicate if a business is no longer in operation. This dataset will be updated on weekdays.",
+  "format": "declarative",
+  "id": "socrata.dpi6sct5.c84f3269",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Business Licenses",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "business license",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.norfolk.gov/d/dpi6-sct5",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "dpi6-sct5",
+    "sourceDomain": "data.norfolk.gov",
+    "updateStrategy": "poll"
+  }
+}

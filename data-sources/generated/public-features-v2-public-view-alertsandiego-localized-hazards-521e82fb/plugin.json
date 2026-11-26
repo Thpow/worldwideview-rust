@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/1vIhDJwtG5eNmiqX/arcgis/rest/services/public_features_v2_public_view_AlertSanDiego/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Localized Hazards' from 'public_features_v2 public view AlertSanDiego'. Public feed of emergency public information from the County of San Diego Office of Emergency Services (OES). Fire, evacuation, and other hazard boundaries are approximate and can change rapidly. This map is based on official mapping sources that show rough footprints of active emergencies and emergency notification areas from responding agencies th",
+  "format": "declarative",
+  "id": "arcgis.521e82fb258e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "public_features_v2 public view AlertSanDiego: Localized Hazards",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "521e82fb258e4108bc3ef3fd244e0e5c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=521e82fb258e4108bc3ef3fd244e0e5c",
+    "layerName": "Localized Hazards",
+    "license": "see upstream item/service terms",
+    "modified": 1771892460000,
+    "numViews": 13549571,
+    "owner": "oes_services",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/1vIhDJwtG5eNmiqX/arcgis/rest/services/public_features_v2_public_view_AlertSanDiego/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

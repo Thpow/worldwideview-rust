@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.kcmo.org/resource/ri7d-shs3.json?$limit=5000"
+  },
+  "description": "This dataset provides information on large city-owned buildings, including 2015 environmental impacts (energy, water, greenhouse gas emissions) and energy costs, and property characteristics (square feet, year built, property use type). The data was collected and published per the Energy Empowerment Ordinance. \r \r Energy data is reported in thousand British Thermal Units (kBTU), normalizing all fuel types into a common energy unit.\r \r Read more at http://kcmo.gov/kcgreen/benchmarking/. An annual report with data analysis will be published each December beginning in 2016.",
+  "format": "declarative",
+  "id": "socrata.ri7dshs3.849b2c7d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Energy, Air & Climate Impacts of City-Owned Buildings in Kansas City, MO (2015)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "climate",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.kcmo.org/d/ri7d-shs3",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ri7d-shs3",
+    "sourceDomain": "data.kcmo.org",
+    "updateStrategy": "poll"
+  }
+}

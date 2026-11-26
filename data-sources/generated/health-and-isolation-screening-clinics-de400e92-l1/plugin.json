@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/O1Rm75XW8zZczaHP/arcgis/rest/services/Health_and_Isolation/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Screening Clinics' from 'Health_and_Isolation'. COVID 19",
+  "format": "declarative",
+  "id": "arcgis.de400e928a6f.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Health_and_Isolation: Screening Clinics",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "de400e928a6f4d53bd110f9b82dd21c7",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=de400e928a6f4d53bd110f9b82dd21c7",
+    "layerName": "Screening Clinics",
+    "license": "see upstream item/service terms",
+    "modified": 1621318837000,
+    "numViews": 11105194,
+    "owner": "nicholas.narayan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/O1Rm75XW8zZczaHP/arcgis/rest/services/Health_and_Isolation/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.novascotia.ca/resource/f84a-3hfv.json?$limit=5000"
+  },
+  "description": "A list of provincial museum sites with the location of each site.",
+  "format": "declarative",
+  "id": "socrata.f84a3hfv.4cf4c067",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Nova Scotia Museum - Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "tourism",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.novascotia.ca/d/f84a-3hfv",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "f84a-3hfv",
+    "sourceDomain": "data.novascotia.ca",
+    "updateStrategy": "poll"
+  }
+}

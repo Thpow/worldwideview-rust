@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/Commodity_Point_of_Distribution_(public)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Point layer' from 'Commodity Point of Distribution (Public)'. A public view of Commodity Point of Distribution (Editing), where the Status field is defined as \"Open\" in the view definition.",
+  "format": "declarative",
+  "id": "arcgis.ce3e66aea620.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Commodity Point of Distribution (Public): Point layer",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ce3e66aea620461f97948ebfc5ecb7c1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ce3e66aea620461f97948ebfc5ecb7c1",
+    "layerName": "Point layer",
+    "license": "see upstream item/service terms",
+    "modified": 1785538468000,
+    "numViews": 7276655,
+    "owner": "eocgisfc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/Commodity_Point_of_Distribution_(public)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

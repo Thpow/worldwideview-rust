@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cincinnati-oh.gov/resource/ehdi-ajku.json?$limit=5000"
+  },
+  "description": "Data Description: This data set contains all license & use permits issued by City of Cincinnati departments (including Buildings & Inspections; Cincinnati Fire Department; Cincinnati Health Department; Transportation & Engineering; and Finance Department). Licenses range from food service operation, to open flame permits, to swimming pool licenses. This data set also contains licenses & use permits issued by other Hamilton County jurisdictions.  Data Creation: All data is input by the respective licensing agencies, and stored by Cincinnati Area Geographic Information Systems (CAGIS). This data is also available on the CAGIS Property Activity Report website: http://cagismaps.hamilton-co.org/PropertyActivity/cagisreport  Data Created By: CAGIS  Refresh Frequency: Daily  Data Dictionary: A da",
+  "format": "declarative",
+  "id": "socrata.ehdiajku.724062c1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Licenses (and Use Permits)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "food inspection",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cincinnati-oh.gov/d/ehdi-ajku",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ehdi-ajku",
+    "sourceDomain": "data.cincinnati-oh.gov",
+    "updateStrategy": "poll"
+  }
+}

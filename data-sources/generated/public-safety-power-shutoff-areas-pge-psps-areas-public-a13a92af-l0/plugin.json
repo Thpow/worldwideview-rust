@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/eqsXlDArbs19VWhn/arcgis/rest/services/PGE_PSPS_Areas_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PGE_PSPS_AREAS_PUBLIC' from 'Public Safety Power Shutoff Areas'. PGE Public Safety Power Shutoff Areas",
+  "format": "declarative",
+  "id": "arcgis.a13a92af2a32.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Public Safety Power Shutoff Areas: PGE_PSPS_AREAS_PUBLIC",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a13a92af2a3243ff83d251ecf210d861",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a13a92af2a3243ff83d251ecf210d861",
+    "layerName": "PGE_PSPS_AREAS_PUBLIC",
+    "license": "see upstream item/service terms",
+    "modified": 1784068141000,
+    "numViews": 11781916,
+    "owner": "PGE_PublicData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/eqsXlDArbs19VWhn/arcgis/rest/services/PGE_PSPS_Areas_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

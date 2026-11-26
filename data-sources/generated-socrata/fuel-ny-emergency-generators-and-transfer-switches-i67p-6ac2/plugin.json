@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.ny.gov/resource/i67p-6ac2.json?$limit=5000"
+  },
+  "description": "NYSERDA deployed Emergency Generators and Transfer Switches at Retail Gas Stations as part of the Fuel-NY initiative through its Gas Station Back-up Power Program and Permanent Generator Program using FEMA Hazard Mitigation Grant Program funding. This dataset is a complete listing of all installations under the two programs, which ran from 6/1/2013 through 1/26/2019. This dataset contains business names, locations, and the type of installation for program participants.  These efforts improved the resiliency of the retail gasoline system in the downstate New York area by providing back up power options to gas stations.   These stations have either the capability to easily accept backup power or have a backup generator permanently installed on site. The equipment allows the stations to mitig",
+  "format": "declarative",
+  "id": "socrata.i67p6ac2.c281bfb7",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "Fuel-NY Emergency Generators and Transfer Switches",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "severe weather",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.ny.gov/d/i67p-6ac2",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "i67p-6ac2",
+    "sourceDomain": "data.ny.gov",
+    "updateStrategy": "poll"
+  }
+}

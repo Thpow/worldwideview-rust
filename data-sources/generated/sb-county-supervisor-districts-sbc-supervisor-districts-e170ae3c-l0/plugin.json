@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/zaLZMEOGUnUT78nG/arcgis/rest/services/SB_County_Supervisor_Districts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SBC Supervisor_Districts' from 'SB County Supervisor Districts'. SB County Supervisor Districts - 2020 Census",
+  "format": "declarative",
+  "id": "arcgis.e170ae3cb084.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "SB County Supervisor Districts: SBC Supervisor_Districts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e170ae3cb084427aaa902d9b81e4b99f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e170ae3cb084427aaa902d9b81e4b99f",
+    "layerName": "SBC Supervisor_Districts",
+    "license": "see upstream item/service terms",
+    "modified": 1777310474000,
+    "numViews": 3804021,
+    "owner": "dphdata_SBCPH",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/zaLZMEOGUnUT78nG/arcgis/rest/services/SB_County_Supervisor_Districts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/1vIhDJwtG5eNmiqX/arcgis/rest/services/public_features/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Localized Hazards' from 'public_features'. Public feed of emergency public information from the County of San Diego Office of Emergency Services",
+  "format": "declarative",
+  "id": "arcgis.03354cc40435.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "public_features: Localized Hazards",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "03354cc404354cb083d44f9c3339f2b7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=03354cc404354cb083d44f9c3339f2b7",
+    "layerName": "Localized Hazards",
+    "license": "see upstream item/service terms",
+    "modified": 1755297074000,
+    "numViews": 2048667,
+    "owner": "oes_services",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/1vIhDJwtG5eNmiqX/arcgis/rest/services/public_features/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

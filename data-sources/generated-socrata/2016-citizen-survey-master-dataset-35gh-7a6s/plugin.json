@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cstx.gov/resource/35gh-7a6s.json?$limit=5000"
+  },
+  "description": "Conducted by National Service Research. Participants rated various city services, quality of life issues, community characteristics, and project priorities.",
+  "format": "declarative",
+  "id": "socrata.35gh7a6s.03a205bc",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "socrata-open-data"
+  ],
+  "name": "2016 Citizen Survey - Master Dataset",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a855f7",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "research station",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cstx.gov/d/35gh-7a6s",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "35gh-7a6s",
+    "sourceDomain": "data.cstx.gov",
+    "updateStrategy": "poll"
+  }
+}

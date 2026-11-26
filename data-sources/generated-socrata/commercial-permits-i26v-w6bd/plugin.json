@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.montgomerycountymd.gov/resource/i26v-w6bd.json?$limit=5000"
+  },
+  "description": "Data for all Commercial Building Permits issued since 2000, including status and work performed.\r \r Update Frequency:  Daily",
+  "format": "declarative",
+  "id": "socrata.i26vw6bd.ec92bfaf",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Commercial Permits",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "construction permit",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.montgomerycountymd.gov/d/i26v-w6bd",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "i26v-w6bd",
+    "sourceDomain": "data.montgomerycountymd.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cincinnati-oh.gov/resource/gubx-p4qi.json?$limit=5000"
+  },
+  "description": "Data Description: This dataset contains information on the Department of Community and Economic Development's (DCED) Requests for Proposals (RFPs) for city-owned property and City owned parcels that are available for purchase. This dataset is maintained by DCED.  For more information on the RFPs, visit https://choosecincy.com/opportunities/rfp/  Data Creation: Updated based on DCED\u2019s record of city owned properties  Data Created By: DCED  Refresh Frequency: Daily  CincyInsights: The City of Cincinnati maintains an interactive dashboard portal, CincyInsights in addition to our Open Data in an effort to increase access and usage of city data. This data set has an associated dashboard available here: https://insights.cincinnati-oh.gov/stories/s/eqxp-z2ew  Data Dictionary: A data dictionary pr",
+  "format": "declarative",
+  "id": "socrata.gubxp4qi.1f30067a",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "DCED Properties and RFPs",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "property",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cincinnati-oh.gov/d/gubx-p4qi",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "gubx-p4qi",
+    "sourceDomain": "data.cincinnati-oh.gov",
+    "updateStrategy": "poll"
+  }
+}

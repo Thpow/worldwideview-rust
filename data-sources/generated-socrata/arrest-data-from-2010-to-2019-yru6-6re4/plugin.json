@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.lacity.org/resource/yru6-6re4.json?$limit=5000"
+  },
+  "description": "******Notice: Transition to NIBRS-Compliant Arrest Data Reporting The Los Angeles Police Department (LAPD) has completed its transition from the legacy Records Management System, which reported crime and arrest data under Uniform Crime Reporting (UCR) standards, to a modernized system fully aligned with the National Incident-Based Reporting System (NIBRS). This effort is part of LAPD\u2019s ongoing commitment to modernize data reporting and enhance transparency. We are currently developing a new NIBRS Arrest dataset to align with the NIBRS standards. As a result, the existing Arrest Data from 2010 to 2019 dataset will no longer receive updates. It will remain available on the portal for historical reference only. Once the new NIBRS Arrest dataset is complete, it will be published on the Los Ang",
+  "format": "declarative",
+  "id": "socrata.yru66re4.42af841f",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Arrest Data from 2010 to 2019",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "crime incidents",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.lacity.org/d/yru6-6re4",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "yru6-6re4",
+    "sourceDomain": "data.lacity.org",
+    "updateStrategy": "poll"
+  }
+}

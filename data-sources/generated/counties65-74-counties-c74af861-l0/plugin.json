@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/mpVYz37anSdrK4d8/arcgis/rest/services/Counties65_74/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Counties' from 'Counties65_74'. counties vaccinating 65 to 74 y.o.'s",
+  "format": "declarative",
+  "id": "arcgis.c74af8613d66.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Counties65_74: Counties",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c74af8613d66429f83b50b4e4edb83be",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c74af8613d66429f83b50b4e4edb83be",
+    "layerName": "Counties",
+    "license": "see upstream item/service terms",
+    "modified": 1767385162000,
+    "numViews": 6708297,
+    "owner": "ADHS_GIS_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/mpVYz37anSdrK4d8/arcgis/rest/services/Counties65_74/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

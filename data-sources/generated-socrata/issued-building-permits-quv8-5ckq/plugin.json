@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datahub.austintexas.gov/resource/quv8-5ckq.json?$limit=5000"
+  },
+  "description": "This point shapefile contains data regarding building permits issued by the Development Services Department in the City of Austin jurisdiction from 2006 onwards. This information is updated quarterly. Data in this dataset has been retrieved both from the City's Application MANagement and Data Automation(AMANDA) database. The dataset contains information regarding location, proposed uses, valuation, number of units, square footage etc, if available.",
+  "format": "declarative",
+  "id": "socrata.quv85ckq.01fc8e6c",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Issued Building Permits",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "building permits",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.austintexas.gov/d/quv8-5ckq",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "quv8-5ckq",
+    "sourceDomain": "datahub.austintexas.gov",
+    "updateStrategy": "poll"
+  }
+}

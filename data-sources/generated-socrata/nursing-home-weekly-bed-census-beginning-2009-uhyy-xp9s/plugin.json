@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://health.data.ny.gov/resource/uhyy-xp9s.json?$limit=5000"
+  },
+  "description": "The Nursing Home Census historic data is the most comprehensive nursing home data available and is suitable for trending. Available bed and occupancy information is self-reported and is not audited by the Department of Health. <p> The Department of Health requires nursing homes to complete electronic filing of each facility's licensed nursing home beds and availability by bed category on a weekly basis. This dataset is refreshed monthly. </p>",
+  "format": "declarative",
+  "id": "socrata.uhyyxp9s.7050f943",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Nursing Home Weekly Bed Census: Beginning 2009",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "census",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://health.data.ny.gov/d/uhyy-xp9s",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "uhyy-xp9s",
+    "sourceDomain": "health.data.ny.gov",
+    "updateStrategy": "poll"
+  }
+}

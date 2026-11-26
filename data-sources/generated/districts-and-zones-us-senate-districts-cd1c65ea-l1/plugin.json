@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/0lW6bjFI0RIjy5uB/arcgis/rest/services/Districts_and_Zones/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'US Senate Districts' from 'Districts and Zones'. US Congress, State Senate, State House, School Board Zones, Constable Zones, Commission Districts, Elementary School, Middle School, High School, Lebanon Special School District",
+  "format": "declarative",
+  "id": "arcgis.cd1c65ea3c7c.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Districts and Zones: US Senate Districts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cd1c65ea3c7c43d8a91c2679443c7b5a",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cd1c65ea3c7c43d8a91c2679443c7b5a",
+    "layerName": "US Senate Districts",
+    "license": "see upstream item/service terms",
+    "modified": 1647977171000,
+    "numViews": 4076411,
+    "owner": "jphillips",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/0lW6bjFI0RIjy5uB/arcgis/rest/services/Districts_and_Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

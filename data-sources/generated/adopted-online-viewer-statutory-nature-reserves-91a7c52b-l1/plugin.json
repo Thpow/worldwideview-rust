@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/CI1e5PKQXvJgmJK8/arcgis/rest/services/Adopted_Online_Viewer/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Statutory Nature Reserves' from 'Adopted_Online_Viewer'. Adopted Development Plan 2017-2023.Published",
+  "format": "declarative",
+  "id": "arcgis.91a7c52b95f3.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Adopted_Online_Viewer: Statutory Nature Reserves",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "91a7c52b95f3417f9e826a4021a0edb5",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=91a7c52b95f3417f9e826a4021a0edb5",
+    "layerName": "Statutory Nature Reserves",
+    "license": "see upstream item/service terms",
+    "modified": 1548771101000,
+    "numViews": 45003572,
+    "owner": "FingalAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/CI1e5PKQXvJgmJK8/arcgis/rest/services/Adopted_Online_Viewer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

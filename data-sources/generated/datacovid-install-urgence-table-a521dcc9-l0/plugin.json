@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/RkhyeW7cqOfSjlQG/arcgis/rest/services/DataCovid/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Install_Urgence_Table' from 'DataCovid'. Service contenant les couches contenu dans le tableau de bord ",
+  "format": "declarative",
+  "id": "arcgis.a521dcc95b61.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "DataCovid: Install_Urgence_Table",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a521dcc95b614baa88614f4f005f1511",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a521dcc95b614baa88614f4f005f1511",
+    "layerName": "Install_Urgence_Table",
+    "license": "see upstream item/service terms",
+    "modified": 1620042575000,
+    "numViews": 2093228,
+    "owner": "benoit.lalonde_ulaval",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/RkhyeW7cqOfSjlQG/arcgis/rest/services/DataCovid/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://cos-data.seattle.gov/resource/9bjs-7a7w.json?$limit=5000"
+  },
+  "description": "Under the current business process, every seizure (4th Amendment of the US Constitution) conducted under the evidentiary standard of Probable Cause (PC) is documented in the RMS (Mark43). In addition to physical arrests made by officers, the system is configured to capture warrants, and summons arrests (where the officer is affecting a PC seizure on the authority of someone else (the court) and administrative arrest types that document updates to the identity of the subject who was arrested and additional charges. In total, 12 types of arrest are captured in the source.  Note: This data set includes counts of arrest reports written which are distinct from physical, in-custody events.  All counts herein reflect either total counts of arrest reports by the selected filter parameters, and/or ",
+  "format": "declarative",
+  "id": "socrata.9bjs7a7w.12284f1e",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "SPD Arrest Data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "police calls",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://cos-data.seattle.gov/d/9bjs-7a7w",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "9bjs-7a7w",
+    "sourceDomain": "cos-data.seattle.gov",
+    "updateStrategy": "poll"
+  }
+}

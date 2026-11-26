@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/t6lYS2Pmd8iVx1fy/arcgis/rest/services/ADAM_Earthquake_And_Tropical_Storm_Events/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'adam_eq_events' from 'ADAM Earthquake And Tropical Storm Events'. Active events",
+  "format": "declarative",
+  "id": "arcgis.cc13f1d8fc80.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "ADAM Earthquake And Tropical Storm Events: adam_eq_events",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cc13f1d8fc804a0585da16faa41f6a7f",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cc13f1d8fc804a0585da16faa41f6a7f",
+    "layerName": "adam_eq_events",
+    "license": "see upstream item/service terms",
+    "modified": 1792066613000,
+    "numViews": 5028060,
+    "owner": "adam.aws_unwfp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/t6lYS2Pmd8iVx1fy/arcgis/rest/services/ADAM_Earthquake_And_Tropical_Storm_Events/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

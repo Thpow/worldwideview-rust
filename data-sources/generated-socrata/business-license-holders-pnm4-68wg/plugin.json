@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.kcmo.org/resource/pnm4-68wg.json?$limit=5000"
+  },
+  "description": "A business operating in the city must obtain an occupational license.  This requirement applies to business entities regardless of their size or composition:  corporation, partnership, association, company, individual, or any other type of business arrangement.  A few professions, which are licensed by the state--most notably doctors, dentists, and lawyers--are not required to have occupational licenses.  To verify if you need a business/occupational license, contact the Business License section at (816) 513-1135.",
+  "format": "declarative",
+  "id": "socrata.pnm468wg.f4f4e1ab",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Business License Holders",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "business license",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.kcmo.org/d/pnm4-68wg",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "pnm4-68wg",
+    "sourceDomain": "data.kcmo.org",
+    "updateStrategy": "poll"
+  }
+}

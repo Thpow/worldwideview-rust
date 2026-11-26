@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/SaBe5HMtmnbqSWlu/arcgis/rest/services/Ukraine_Water_Features/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'gis_osm_water_a_free_1' from 'Ukraine Water Features'. Water features in Ukraine taken from OSM data. Updated April 11, 2023. ",
+  "format": "declarative",
+  "id": "arcgis.c1b723f83f97.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Ukraine Water Features: gis_osm_water_a_free_1",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c1b723f83f974b869f8a5fd198ac0f5e",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c1b723f83f974b869f8a5fd198ac0f5e",
+    "layerName": "gis_osm_water_a_free_1",
+    "license": "see upstream item/service terms",
+    "modified": 1682899716000,
+    "numViews": 54339192,
+    "owner": "gbarros_understandingwar",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/SaBe5HMtmnbqSWlu/arcgis/rest/services/Ukraine_Water_Features/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

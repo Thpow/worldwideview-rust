@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/yG5s3afENB5iO9fj/arcgis/rest/services/MapPLUTO_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MAPPLUTO' from 'MapPLUTO'. MapPLUTO contains extensive land use and geographic data at the tax lot level. MapPLUTO has over seventy data fields containing three basic types of data: tax lot characteristics, building characteristics, and geographic/political/administrative districts. This version is clipped to the shoreline and does not contain lots completely or partially un",
+  "format": "declarative",
+  "id": "arcgis.0722ee41c725.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "MapPLUTO: MAPPLUTO",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0722ee41c725425f8f2c19b15b6c3422",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0722ee41c725425f8f2c19b15b6c3422",
+    "layerName": "MAPPLUTO",
+    "license": "see upstream item/service terms",
+    "modified": 1789977755000,
+    "numViews": 2886611,
+    "owner": "maps.nyc.data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/yG5s3afENB5iO9fj/arcgis/rest/services/MapPLUTO_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

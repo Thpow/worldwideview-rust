@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/Combined_Statewide_Evacuation_Layer_view_for_3D/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Combined_Statewide_Evacuation_Layer_polygons' from 'Combined Statewide Evacuation Layer view for 3D'. CAL FIRE hosted feature service showing evacuation status levels for the state of California. Information provided in this layer comes from Genasys, Perimeter, county, and local emergency services team, including Fire, Police, and Community Managers. Data are updated every 15 minutes.",
+  "format": "declarative",
+  "id": "arcgis.9be87abf402b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Combined Statewide Evacuation Layer view for 3D: Combined_Statewide_Evacuation_Layer_polygons",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9be87abf402b40f6bb703f6d7a2b39c5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9be87abf402b40f6bb703f6d7a2b39c5",
+    "layerName": "Combined_Statewide_Evacuation_Layer_polygons",
+    "license": "see upstream item/service terms",
+    "modified": 1779422172000,
+    "numViews": 4171575,
+    "owner": "ITS.GIS.CALFIRE",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/jUJYIo9tSA7EHvfZ/arcgis/rest/services/Combined_Statewide_Evacuation_Layer_view_for_3D/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

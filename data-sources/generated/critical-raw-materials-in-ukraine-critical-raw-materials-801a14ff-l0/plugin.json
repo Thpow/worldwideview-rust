@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/SaBe5HMtmnbqSWlu/arcgis/rest/services/Critical_Raw_Materials/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Critical Raw Materials' from 'Critical Raw Materials in Ukraine'. Data from Ministry of Environmental Protection and Natural Resources of Ukraine: https://www.geo.gov.ua/wp-content/uploads/presentations/en/investment-opportunities-in-exploration-production-strategic-and-critical-minerals.pdf",
+  "format": "declarative",
+  "id": "arcgis.801a14ffd978.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Critical Raw Materials in Ukraine: Critical Raw Materials",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "801a14ffd978459e9970f5a1d4c1dfe9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=801a14ffd978459e9970f5a1d4c1dfe9",
+    "layerName": "Critical Raw Materials",
+    "license": "see upstream item/service terms",
+    "modified": 1790203499000,
+    "numViews": 27434850,
+    "owner": "thestudyofwar",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/SaBe5HMtmnbqSWlu/arcgis/rest/services/Critical_Raw_Materials/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

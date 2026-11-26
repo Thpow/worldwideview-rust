@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/dEKgZETqwmDAh1rP/arcgis/rest/services/Flood_study_locations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flood study locations' from 'Flood study locations'. This dataset, provides the locations of flood studies completed inside the Brisbane City Council local government area. This layer contributes to Flood Information Online. Council is committed to ensuring we have the latest flood modelling data to help manage flood risk in Brisbane. Flood studies provide Council with technical data to inform policy",
+  "format": "declarative",
+  "id": "arcgis.625a28497f9e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Flood study locations: Flood study locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "625a28497f9e42e3bb68fe598c410aef",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=625a28497f9e42e3bb68fe598c410aef",
+    "layerName": "Flood study locations",
+    "license": "see upstream item/service terms",
+    "modified": 1722482169000,
+    "numViews": 5299223,
+    "owner": "BrisbaneCityCouncil",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/dEKgZETqwmDAh1rP/arcgis/rest/services/Flood_study_locations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

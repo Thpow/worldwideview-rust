@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://bronx.lehman.cuny.edu/resource/6d4u-qybd.json?$limit=5000"
+  },
+  "description": "all facilities and locations administered by the NYC Department of Parks and Recreation. This includes parks, baseball and other playing fields, gardens, beaches, and others. Please refer to SelFac_datainfo.pdf for facility type definition. Refer to types: 1511, 1512, 1513, 1514, 1515",
+  "format": "declarative",
+  "id": "socrata.6d4uqybd.ba5bed69",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Bronx Parks And Recreation",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "park",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://bronx.lehman.cuny.edu/d/6d4u-qybd",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "6d4u-qybd",
+    "sourceDomain": "bronx.lehman.cuny.edu",
+    "updateStrategy": "poll"
+  }
+}

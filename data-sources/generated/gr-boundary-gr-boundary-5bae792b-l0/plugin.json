@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/L81TiOwAPO1ZvU9b/arcgis/rest/services/GR_Boundary/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GR_Boundary' from 'GR_Boundary'.",
+  "format": "declarative",
+  "id": "arcgis.5bae792bcfec.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "GR_Boundary: GR_Boundary",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5bae792bcfec48529e15b8083f7eaded",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5bae792bcfec48529e15b8083f7eaded",
+    "layerName": "GR_Boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1739301037000,
+    "numViews": 4698288,
+    "owner": "mdeemer@grand_rapids.mi.us_grandrapids",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/L81TiOwAPO1ZvU9b/arcgis/rest/services/GR_Boundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

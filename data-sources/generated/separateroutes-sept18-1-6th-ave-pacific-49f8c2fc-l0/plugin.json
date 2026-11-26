@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/fBDXdj7Zh91YF2mv/arcgis/rest/services/SeparateRoutes_Mar18/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '1 6th Ave-Pacific' from 'SeparateRoutes_Sept18'. Pierce Transit routes. Every route as a separate feature class",
+  "format": "declarative",
+  "id": "arcgis.49f8c2fcc4ce.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "SeparateRoutes_Sept18: 1 6th Ave-Pacific",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "49f8c2fcc4ce48df82ebbd3dda174ca6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=49f8c2fcc4ce48df82ebbd3dda174ca6",
+    "layerName": "1 6th Ave-Pacific",
+    "license": "see upstream item/service terms",
+    "modified": 1654883763000,
+    "numViews": 2343744,
+    "owner": "joperez_piercetransit",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/fBDXdj7Zh91YF2mv/arcgis/rest/services/SeparateRoutes_Mar18/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

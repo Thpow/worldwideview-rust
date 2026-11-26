@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.pa.gov/resource/umiz-nsja.json?$limit=5000"
+  },
+  "description": "This dataset contains summary information by county on Incidents involving Drug and Alcohol reported use in Schools.   School categories are Public School, Charter, Intermediate, Vo-Tech, Non-Public and other.  The data count fields are suppressed when less than 11.  The data and more information is also published and searchable online on the https://www.education.pa.gov/Schools/safeschools/Pages/default.aspx website under School Safety.  Here are the infraction codes and definitions that are utilized within this report as found within appendix Z of the PIMS manual:  http://www.education.pa.gov/Documents/Teachers-Administrators/PIMS/PIMS%20Manuals/2017-2018%20PIMS%20Manual%20Vol%202.pdf",
+  "format": "declarative",
+  "id": "socrata.umiznsja.00972194",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Safe Schools Drug and Alcohol Use 2012 - Current School Year County Education",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "security incident",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.pa.gov/d/umiz-nsja",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "umiz-nsja",
+    "sourceDomain": "data.pa.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/1zMvnKPOaJL3HeC7/arcgis/rest/services/38North/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Banking_Finance_Points' from '38North'. Master hosted feature layer with sync capabilities.",
+  "format": "declarative",
+  "id": "arcgis.13f489b908b3.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "38North: Banking_Finance_Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "13f489b908b34014b990a3c5df5ddb12",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=13f489b908b34014b990a3c5df5ddb12",
+    "layerName": "Banking_Finance_Points",
+    "license": "see upstream item/service terms",
+    "modified": 1583349091000,
+    "numViews": 9301697,
+    "owner": "38NorthMKae",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/1zMvnKPOaJL3HeC7/arcgis/rest/services/38North/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

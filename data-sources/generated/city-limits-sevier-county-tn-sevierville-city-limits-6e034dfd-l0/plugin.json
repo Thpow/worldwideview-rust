@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Qu4yM4JJvNoC2GKw/arcgis/rest/services/City_Limits_Sevier_County_TN/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sevierville City Limits' from 'City_Limits_Sevier_County_TN'. City Limits in Sevier County, TN.",
+  "format": "declarative",
+  "id": "arcgis.6e034dfd8741.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "City_Limits_Sevier_County_TN: Sevierville City Limits",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6e034dfd87414910a8203d643c9d6781",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6e034dfd87414910a8203d643c9d6781",
+    "layerName": "Sevierville City Limits",
+    "license": "see upstream item/service terms",
+    "modified": 1745612641000,
+    "numViews": 2907759,
+    "owner": "swhaley",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Qu4yM4JJvNoC2GKw/arcgis/rest/services/City_Limits_Sevier_County_TN/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

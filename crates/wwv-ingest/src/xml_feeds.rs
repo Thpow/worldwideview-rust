@@ -1,0 +1,218 @@
+use crate::support::{parse_timestamp_str, valid_coordinates};
+use chrono::Utc;
+use serde_json::{Map, Value};
+use wwv_core::GeoEntity;
+
+fn decode_xml(raw: &str) -> String {
+    raw.replace("&amp;", "&")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&quot;", "\"")
+        .replace("&apos;", "'")
+        .trim()
+        .to_owned()
+}
+
+fn attr<'a>(tag: &'a str, name: &str) -> Option<&'a str> {
+    let needle = format!("{name}=\"");
+    let start = tag.find(&needle)? + needle.len();
+    let rest = &tag[start..];
+    let end = rest.find('"')?;
+    Some(&rest[..end])
+}
+
+fn tag_value(xml: &str, tag: &str) -> Option<String> {
+    let open = format!("<{tag}");
+    let start = xml.find(&open)?;
+    let content_start = xml[start..].find('>')? + start + 1;
+    let close = format!("</{tag}>");
+    let end = xml[content_start..].find(&close)? + content_start;
+    Some(decode_xml(&xml[content_start..end]))
+}
+
+fn empty_to_none(value: Option<String>) -> Option<String> {
+    value.filter(|value| !value.trim().is_empty())
+}
+
+fn insert_string(properties: &mut Map<String, Value>, key: &str, value: Option<String>) {
+    if let Some(value) = empty_to_none(value) {
+        properties.insert(key.into(), Value::String(value));
+    }
+}
+
+pub fn parse_ndbc_stations(xml: &str, plugin_id: &str, limit: usize) -> Vec<GeoEntity> {
+    xml.split("<station ")
+        .skip(1)
+        .take(limit)
+        .filter_map(|chunk| {
+            let tag = chunk.split_once('>').map(|(head, _)| head).unwrap_or(chunk);
+            let id = attr(tag, "id")?;
+            let latitude = attr(tag, "lat")?.parse::<f64>().ok()?;
+            let longitude = attr(tag, "lon")?.parse::<f64>().ok()?;
+            if !valid_coordinates(latitude, longitude) {
+                return None;
+            }
+            let mut entity = GeoEntity::new(
+                format!("{plugin_id}-{id}"),
+                plugin_id,
+                latitude,
+                longitude,
+                Utc::now(),
+            );
+            entity.altitude = attr(tag, "elev").and_then(|value| value.parse::<f64>().ok());
+            entity.label = attr(tag, "name").map(decode_xml);
+            let mut properties = Map::new();
+            for key in [
+                "owner",
+                "pgm",
+                "type",
+                "met",
+                "currents",
+                "waterquality",
+                "dart",
+            ] {
+                if let Some(value) = attr(tag, key) {
+                    properties.insert(key.into(), Value::String(decode_xml(value)));
+                }
+            }
+            entity.properties = properties;
+            Some(entity)
+        })
+        .collect()
+}
+
+pub fn parse_gdacs_rss(xml: &str, plugin_id: &str, limit: usize) -> Vec<GeoEntity> {
+    xml.split("<item>")
+        .skip(1)
+        .take(limit)
+        .filter_map(|item| {
+            let item = item
+                .split_once("</item>")
+                .map(|(head, _)| head)
+                .unwrap_or(item);
+            let latitude = tag_value(item, "geo:lat")?.parse::<f64>().ok()?;
+            let longitude = tag_value(item, "geo:long")?.parse::<f64>().ok()?;
+            if !valid_coordinates(latitude, longitude) {
+                return None;
+            }
+            let guid = tag_value(item, "guid").unwrap_or_else(|| format!("{latitude},{longitude}"));
+            let timestamp = tag_value(item, "gdacs:fromdate")
+                .or_else(|| tag_value(item, "pubDate"))
+                .and_then(|value| parse_timestamp_str(&value))
+                .unwrap_or_else(Utc::now);
+            let mut entity = GeoEntity::new(
+                format!("{plugin_id}-{guid}"),
+                plugin_id,
+                latitude,
+                longitude,
+                timestamp,
+            );
+            entity.label = tag_value(item, "title");
+            let mut properties = Map::new();
+            for (key, tag) in [
+                ("description", "description"),
+                ("link", "link"),
+                ("published", "pubDate"),
+                ("event_type", "gdacs:eventtype"),
+                ("event_id", "gdacs:eventid"),
+                ("episode_id", "gdacs:episodeid"),
+                ("alert_level", "gdacs:alertlevel"),
+                ("alert_score", "gdacs:alertscore"),
+                ("severity", "gdacs:severity"),
+                ("country", "gdacs:country"),
+                ("iso3", "gdacs:iso3"),
+                ("from_date", "gdacs:fromdate"),
+                ("to_date", "gdacs:todate"),
+                ("is_current", "gdacs:iscurrent"),
+                ("cap", "gdacs:cap"),
+                ("icon", "gdacs:icon"),
+            ] {
+                insert_string(&mut properties, key, tag_value(item, tag));
+            }
+            entity.properties = properties;
+            Some(entity)
+        })
+        .collect()
+}
+
+pub fn parse_unesco_world_heritage(xml: &str, plugin_id: &str, limit: usize) -> Vec<GeoEntity> {
+    xml.split("<row>")
+        .skip(1)
+        .take(limit)
+        .filter_map(|row| {
+            let row = row
+                .split_once("</row>")
+                .map(|(head, _)| head)
+                .unwrap_or(row);
+            let poi = row.split_once("<poi>").map(|(_, tail)| tail)?;
+            let latitude = tag_value(poi, "latitude")?.parse::<f64>().ok()?;
+            let longitude = tag_value(poi, "longitude")?.parse::<f64>().ok()?;
+            if !valid_coordinates(latitude, longitude) {
+                return None;
+            }
+            let id = tag_value(row, "unique_number")
+                .or_else(|| tag_value(row, "id_number"))
+                .unwrap_or_else(|| format!("{latitude},{longitude}"));
+            let mut entity = GeoEntity::new(
+                format!("{plugin_id}-{id}"),
+                plugin_id,
+                latitude,
+                longitude,
+                Utc::now(),
+            );
+            entity.label = tag_value(row, "site");
+            let mut properties = Map::new();
+            for (key, tag) in [
+                ("id_number", "id_number"),
+                ("http_url", "http_url"),
+                ("image_url", "image_url"),
+                ("iso_code", "iso_code"),
+                ("regions", "regions"),
+                ("category", "category"),
+                ("criteria", "criteria_txt"),
+                ("date_inscribed", "date_inscribed"),
+                ("secondary_dates", "secondary_dates"),
+                ("short_description", "short_description"),
+                ("states", "states"),
+                ("transnational", "transnational"),
+                ("danger", "danger"),
+            ] {
+                insert_string(&mut properties, key, tag_value(row, tag));
+            }
+            entity.properties = properties;
+            Some(entity)
+        })
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_ndbc_station_attributes() {
+        let xml = r#"<stations><station id="13001" lat="12" lon="-23" elev="0" name="NE Extension" owner="Test" type="buoy"/></stations>"#;
+        let entities = parse_ndbc_stations(xml, "test.ndbc", 10);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].latitude, 12.0);
+        assert_eq!(entities[0].longitude, -23.0);
+        assert_eq!(entities[0].label.as_deref(), Some("NE Extension"));
+    }
+
+    #[test]
+    fn parses_gdacs_namespaced_point() {
+        let xml = r#"<rss><channel><item><title>Green earthquake</title><guid>EQ1</guid><pubDate>Wed, 25 Nov 2026 01:52:01 GMT</pubDate><geo:lat>-63.1</geo:lat><geo:long>170.9</geo:long><gdacs:eventtype>EQ</gdacs:eventtype></item></channel></rss>"#;
+        let entities = parse_gdacs_rss(xml, "test.gdacs", 10);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].latitude, -63.1);
+        assert_eq!(entities[0].longitude, 170.9);
+    }
+
+    #[test]
+    fn parses_unesco_first_poi() {
+        let xml = r#"<query><row><id_number>1133</id_number><unique_number>2513</unique_number><geolocations><poi><latitude>38.1</latitude><longitude>15.9</longitude></poi></geolocations><site>Beech Forests</site></row></query>"#;
+        let entities = parse_unesco_world_heritage(xml, "test.unesco", 10);
+        assert_eq!(entities.len(), 1);
+        assert_eq!(entities[0].label.as_deref(), Some("Beech Forests"));
+    }
+}

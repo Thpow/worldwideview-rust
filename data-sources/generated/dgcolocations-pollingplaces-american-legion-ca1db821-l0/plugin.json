@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/wb2dkDj6yTkvZmS4/arcgis/rest/services/DGCOLocations_PollingPlaces/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'American Legion' from 'DGCOLocations_PollingPlaces'.",
+  "format": "declarative",
+  "id": "arcgis.ca1db821fee5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "DGCOLocations_PollingPlaces: American Legion",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ca1db821fee54c8390d001b61fdd2b5b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ca1db821fee54c8390d001b61fdd2b5b",
+    "layerName": "American Legion",
+    "license": "see upstream item/service terms",
+    "modified": 1727896818000,
+    "numViews": 27290245,
+    "owner": "mwiseman_dgco",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/wb2dkDj6yTkvZmS4/arcgis/rest/services/DGCOLocations_PollingPlaces/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

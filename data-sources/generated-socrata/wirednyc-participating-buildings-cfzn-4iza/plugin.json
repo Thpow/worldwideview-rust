@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/cfzn-4iza.json?$limit=5000"
+  },
+  "description": "This dataset contains information for certified and non-certified buildings that are participating in the WiredNYC program.  These buildings are all publicly viewable on the WiredNYC website.",
+  "format": "declarative",
+  "id": "socrata.cfzn4iza.f6404210",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "socrata-open-data"
+  ],
+  "name": "WiredNYC \u2013 Participating Buildings",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a855f7",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "satellite",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/cfzn-4iza",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "cfzn-4iza",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

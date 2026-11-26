@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://maps.brucecounty.on.ca/arcgisserver/rest/services/public/forests_parks_wa2/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fathom Five Boundary' from 'Forests and Parks'. Parkland, forests, and golf courses",
+  "format": "declarative",
+  "id": "arcgis.7aa0cb9af08d.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Forests and Parks: Fathom Five Boundary",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7aa0cb9af08d4cea99f6ae76c0d6a9d1",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7aa0cb9af08d4cea99f6ae76c0d6a9d1",
+    "layerName": "Fathom Five Boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1663786309000,
+    "numViews": 2540614,
+    "owner": "jkraemer@brucecounty.on.ca_brucecounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://maps.brucecounty.on.ca/arcgisserver/rest/services/public/forests_parks_wa2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

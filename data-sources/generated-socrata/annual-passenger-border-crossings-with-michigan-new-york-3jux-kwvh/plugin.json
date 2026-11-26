@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.bts.gov/resource/3jux-kwvh.json?$limit=5000"
+  },
+  "description": "This data is reported by each respective bridge crossing management authority for a combined total of both directions of travel for border crossings to Canada from Michigan and New York.",
+  "format": "declarative",
+  "id": "socrata.3juxkwvh.c2dcf567",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Annual Passenger Border Crossings with Michigan & New York",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "border crossing",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.bts.gov/d/3jux-kwvh",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "3jux-kwvh",
+    "sourceDomain": "data.bts.gov",
+    "updateStrategy": "poll"
+  }
+}

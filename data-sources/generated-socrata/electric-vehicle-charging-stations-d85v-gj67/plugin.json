@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.norfolk.gov/resource/d85v-gj67.json?$limit=5000"
+  },
+  "description": "This dataset contains locations of electric vehicle charging stations in Norfolk, VA as reported by the U.S. Department of Energy in their Alternative Fuels Data Center.   Aligned with the City of Norfolk\u2019s Climate Action Plan goal to increase energy efficiency, implement clean energy, and reduce vehicle reliance, electric vehicle charging stations will support the transition to a zero-emissions transportation sector. As electric vehicles become more common in Norfolk, this dataset will allow residents to locate charging stations based on type of charging port, access times, address, and other criteria.   If you are aware of an electric vehicle charging port that is not listed, please submit a request via the Department of Energy\u2019s Electric Vehicle Charging Station Locator to help us maint",
+  "format": "declarative",
+  "id": "socrata.d85vgj67.4f51eea2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Electric Vehicle Charging Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "electric vehicle charging",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.norfolk.gov/d/d85v-gj67",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "d85v-gj67",
+    "sourceDomain": "data.norfolk.gov",
+    "updateStrategy": "poll"
+  }
+}

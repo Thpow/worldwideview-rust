@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datacatalog.cookcountyil.gov/resource/c49d-89sn.json?$limit=5000"
+  },
+  "description": "This data set includes property locations and attached spatial data for all Cook County parcels. Spatial matching was based on parcel centroids. Older properties may be missing latitude and longitude data because they are not contained in the most recent parcel shape layer. Brand new properties may be missing a mailing/property address because the postal service has not yet assigned the property an address. Data attached to each PIN is the most recent available. For example, Census tract data is drawn from the 2014-2018 5-year American Community Survey.  The code and sources used to construct this data can be located on GitLab. See data notes for link.",
+  "format": "declarative",
+  "id": "socrata.c49d89sn.86d5aa54",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "Assessor [Archived 05-11-2022] - Property Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "flood",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datacatalog.cookcountyil.gov/d/c49d-89sn",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "c49d-89sn",
+    "sourceDomain": "datacatalog.cookcountyil.gov",
+    "updateStrategy": "poll"
+  }
+}

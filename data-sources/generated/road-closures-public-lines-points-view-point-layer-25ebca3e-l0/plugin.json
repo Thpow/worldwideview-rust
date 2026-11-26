@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Mn9RcWO3YYOeWUyC/arcgis/rest/services/Road_Closures_Public_Lines_Points_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Point layer' from 'Road_Closures_Public_Lines_Points_view'.",
+  "format": "declarative",
+  "id": "arcgis.25ebca3ebac5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Road_Closures_Public_Lines_Points_view: Point layer",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "25ebca3ebac5482f81d06f8689f3d2d2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=25ebca3ebac5482f81d06f8689f3d2d2",
+    "layerName": "Point layer",
+    "license": "see upstream item/service terms",
+    "modified": 1726783390000,
+    "numViews": 8538829,
+    "owner": "venturacountysheriff",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Mn9RcWO3YYOeWUyC/arcgis/rest/services/Road_Closures_Public_Lines_Points_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

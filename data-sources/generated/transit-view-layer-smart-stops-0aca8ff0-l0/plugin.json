@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/lQlymWSQoJ6CRYhh/arcgis/rest/services/Transit_View_Layer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SMART_Stops' from 'Transit View Layer'. SMART Routes and Stops",
+  "format": "declarative",
+  "id": "arcgis.0aca8ff03fa1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Transit View Layer: SMART_Stops",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0aca8ff03fa14177958a3678f1bc6a83",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0aca8ff03fa14177958a3678f1bc6a83",
+    "layerName": "SMART_Stops",
+    "license": "see upstream item/service terms",
+    "modified": 1598468823000,
+    "numViews": 4390467,
+    "owner": "jhc4_CampusServices",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/lQlymWSQoJ6CRYhh/arcgis/rest/services/Transit_View_Layer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

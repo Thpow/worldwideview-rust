@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Zs2aNLFN00jrS4gG/arcgis/rest/services/Boundaries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RPD Parks' from 'Boundaries'. Supervisor Districts, Parks, Open Space, County Boundaries and SF Zip codes",
+  "format": "declarative",
+  "id": "arcgis.a6772ec7d1f2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Boundaries: RPD Parks",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a6772ec7d1f243b69e81982a15c8a02c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a6772ec7d1f243b69e81982a15c8a02c",
+    "layerName": "RPD Parks",
+    "license": "see upstream item/service terms",
+    "modified": 1733866326000,
+    "numViews": 9336710,
+    "owner": "nancy.milholland_sfdem",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Zs2aNLFN00jrS4gG/arcgis/rest/services/Boundaries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

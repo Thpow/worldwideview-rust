@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://cos-data.seattle.gov/resource/rke9-rsvs.json?$limit=5000"
+  },
+  "description": "Notice: This dataset will soon be deprecated. Please transition to the replacement dataset available at https://data.seattle.gov/Transportation/Paid-Parking-Occupancy-Last-30-Days-/xkas-9n43/about_data  The City of Seattle has created an on-street paid parking occupancy data set and is providing access to this data set for public use for research and entrepreneurial purposes under the City\u2019s Open Data Program. This data set contains the last 30 days of paid occupancy records (after the seven day data delay).",
+  "format": "declarative",
+  "id": "socrata.rke9rsvs.c2a0d7a8",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "socrata-open-data"
+  ],
+  "name": "Paid Parking Occupancy (Last 30 Days)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a855f7",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "research station",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://cos-data.seattle.gov/d/rke9-rsvs",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "rke9-rsvs",
+    "sourceDomain": "cos-data.seattle.gov",
+    "updateStrategy": "poll"
+  }
+}

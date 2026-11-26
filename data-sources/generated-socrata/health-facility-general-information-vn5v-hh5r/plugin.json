@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://health.data.ny.gov/resource/vn5v-hh5r.json?$limit=5000"
+  },
+  "description": "This dataset contains the locations of Article 28, Article 36, Article 40, and Article 7 health care facilities and programs from the Health Facilities Information System (HFIS). Article 28 facilities are hospitals, nursing homes, diagnostic treatment centers and midwifery birth centers. Article 36 facilities are certified home health care agencies, licensed home care services agencies, and long term home health care programs. Article 40 facilities are hospices. Article 7 are licensed adult care facilities.   The dataset currently only contains the locations of hospitals and hospital extension clinics. The data for the remaining facility types will be added in the future.",
+  "format": "declarative",
+  "id": "socrata.vn5vhh5r.29ff6dd6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Health Facility General Information",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "health facility",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://health.data.ny.gov/d/vn5v-hh5r",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "vn5v-hh5r",
+    "sourceDomain": "health.data.ny.gov",
+    "updateStrategy": "poll"
+  }
+}

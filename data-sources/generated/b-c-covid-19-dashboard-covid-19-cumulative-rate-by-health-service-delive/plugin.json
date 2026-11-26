@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/BC_COVID19_Dashboard_Cases_by_Health_Service_Delivery_Areas_HSDA_VIEW/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HSDA_2018' from 'B.C. COVID-19 Dashboard - COVID-19 Cumulative Rate by Health Service Delivery Area (Retired)'. The B.C. COVID-19 Dashboard has been retired and will no longer be updated. Health Service Delivery Areas (HSDA), British Columbia, Canada, showing the cumulative rate per 100,000 population of COVID-19 cases.",
+  "format": "declarative",
+  "id": "arcgis.8a6e9a3e3991.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "B.C. COVID-19 Dashboard - COVID-19 Cumulative Rate by Health Service Delivery Area (Retired): HSDA_2018",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8a6e9a3e399141e9be799982066edc44",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8a6e9a3e399141e9be799982066edc44",
+    "layerName": "HSDA_2018",
+    "license": "see upstream item/service terms",
+    "modified": 1682027125000,
+    "numViews": 11243059,
+    "owner": "BC.COVID19.EDIT",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/xeMpV7tU1t4KD3Ei/arcgis/rest/services/BC_COVID19_Dashboard_Cases_by_Health_Service_Delivery_Areas_HSDA_VIEW/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

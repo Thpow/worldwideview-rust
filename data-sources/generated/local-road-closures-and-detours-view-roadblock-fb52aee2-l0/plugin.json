@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/AzdpqVmJ5GjGWCoI/arcgis/rest/services/Local_Road_Closures_and_Detours_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RoadBlock' from 'Local Road Closures and Detours View'. Temporary road closures, detours and road blocks are required for both planned and unplanned activities. This layer is intended to update the Comprehensive Viewer dynamically. ",
+  "format": "declarative",
+  "id": "arcgis.fb52aee22cb3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Local Road Closures and Detours View: RoadBlock",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fb52aee22cb34347b6cd31da8974865b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fb52aee22cb34347b6cd31da8974865b",
+    "layerName": "RoadBlock",
+    "license": "see upstream item/service terms",
+    "modified": 1758024685000,
+    "numViews": 2095234,
+    "owner": "FC.GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/AzdpqVmJ5GjGWCoI/arcgis/rest/services/Local_Road_Closures_and_Detours_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

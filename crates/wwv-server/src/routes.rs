@@ -15,7 +15,7 @@ use axum::response::sse::{Event, KeepAlive, Sse};
 use axum::response::Json;
 use axum::routing::{get, post};
 use axum::Router;
-use chrono::{DateTime, Utc};
+use chrono::Utc;
 use futures_util::StreamExt;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -39,6 +39,7 @@ pub fn router(state: AppState) -> Router {
                 .route("/api/health/readiness", get(readiness))
                 .route("/api/layers", get(layers))
                 .route("/api/plugins/manifests", get(layers))
+                .route("/api/data-sources/catalog", get(data_source_catalog))
                 .route("/api/entities/summary", get(entity_summary))
                 .route("/api/v1/entities/search", get(search_entities))
                 .route("/api/v1/entities/region", get(region_entities))
@@ -88,6 +89,10 @@ async fn layers(State(state): State<AppState>) -> Json<Vec<PluginManifest>> {
 
 async fn entity_summary(State(state): State<AppState>) -> Json<EntitySummary> {
     Json(state.store.summary())
+}
+
+async fn data_source_catalog(State(state): State<AppState>) -> Json<Value> {
+    Json(state.data_source_catalog.as_ref().clone())
 }
 
 #[derive(Debug, Serialize)]

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/EqeJa4qarrKQeBKb/arcgis/rest/services/CITIES_Ciutats/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PRE_cities_points' from 'CITIES_Ciutats'. Ciutats de smou. Es carreguen via cron.",
+  "format": "declarative",
+  "id": "arcgis.8e82d437dc87.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "CITIES_Ciutats: PRE_cities_points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8e82d437dc87457fa71bff288e2be7fa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8e82d437dc87457fa71bff288e2be7fa",
+    "layerName": "PRE_cities_points",
+    "license": "see upstream item/service terms",
+    "modified": 1732876064000,
+    "numViews": 87925265,
+    "owner": "SMOUBSM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/EqeJa4qarrKQeBKb/arcgis/rest/services/CITIES_Ciutats/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

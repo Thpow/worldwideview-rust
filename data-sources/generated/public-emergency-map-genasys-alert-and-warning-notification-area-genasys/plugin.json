@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Public_Emergency_Map_GENASYS_Alert_Warning_Area/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'GENASYS_Alert_Warning_Area' from 'Public Emergency Map GENASYS Alert and Warning Notification Area'. This is the hosted feature layer view of the current Evacuation Warning and Order zone information from the Genasys system. The view is filtered to only show Evacuation Warning and Evacuation Order records. Updates are checked every 10 minutes. ",
+  "format": "declarative",
+  "id": "arcgis.e8285c6509ec.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Public Emergency Map GENASYS Alert and Warning Notification Area: GENASYS_Alert_Warning_Area",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e8285c6509ec4269b5cd2aef02f41c8f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e8285c6509ec4269b5cd2aef02f41c8f",
+    "layerName": "GENASYS_Alert_Warning_Area",
+    "license": "see upstream item/service terms",
+    "modified": 1785877248000,
+    "numViews": 3461252,
+    "owner": "laco_eoc_services",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Public_Emergency_Map_GENASYS_Alert_Warning_Area/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

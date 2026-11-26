@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/91hXl6NfvLGEi8x5/arcgis/rest/services/Idaho_City_Taxing_Districts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Annexations' from 'Idaho State Taxing Districts'. 2025-2026 Taxing Districts in Idaho. This dataset is updated yearly, usually in early March. The Idaho State Tax Commission is not responsible for any errors or issues with this data. Do not use in 911 CAD system. V9",
+  "format": "declarative",
+  "id": "arcgis.84e3400d0fc2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Idaho State Taxing Districts: Annexations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "84e3400d0fc248c8a1be649f368da958",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=84e3400d0fc248c8a1be649f368da958",
+    "layerName": "Annexations",
+    "license": "see upstream item/service terms",
+    "modified": 1786055768000,
+    "numViews": 6323769,
+    "owner": "Idaho_State_Tax_Comm",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/91hXl6NfvLGEi8x5/arcgis/rest/services/Idaho_City_Taxing_Districts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

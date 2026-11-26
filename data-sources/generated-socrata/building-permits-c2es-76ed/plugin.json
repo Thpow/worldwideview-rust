@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.calgary.ca/resource/c2es-76ed.json?$limit=5000"
+  },
+  "description": "Building permit applications made to The City of Calgary's Planning & Development department.  For general requests please contact propertyresearch@calgary.ca. Visit the Calgary.ca <a href=\"http://www.calgary.ca/PDA/pd/Pages/Permits/Building-permits/Building-permit-process-frequently-asked-questions.aspx\">building permit process FAQ</a> to learn more about The City's building permit process.",
+  "format": "declarative",
+  "id": "socrata.c2es76ed.511b9637",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Building Permits",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "construction permit",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.calgary.ca/d/c2es-76ed",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "c2es-76ed",
+    "sourceDomain": "data.calgary.ca",
+    "updateStrategy": "poll"
+  }
+}

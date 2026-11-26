@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Eb8P5h4CJk8utIBz/arcgis/rest/services/alberta_fire_ban_system/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Forest Area Closure' from 'Alberta Fire Ban System'. Alberta Fire Ban System Service to provide a representation of all Fire Control Orders which include the Forest Area Closures, Fire Bans, Fire Restrictions and the Fire Advisories for the province of Alberta. The Off Highway Vehicle (OHV) Restrictions for the province of Alberta are included in a separate service. ",
+  "format": "declarative",
+  "id": "arcgis.5a0209956cae.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Alberta Fire Ban System: Forest Area Closure",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5a0209956cae4ce4b90106ee4b49bdd4",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5a0209956cae4ce4b90106ee4b49bdd4",
+    "layerName": "Forest Area Closure",
+    "license": "see upstream item/service terms",
+    "modified": 1741280013000,
+    "numViews": 7138890,
+    "owner": "WMBappServices",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Eb8P5h4CJk8utIBz/arcgis/rest/services/alberta_fire_ban_system/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

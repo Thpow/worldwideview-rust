@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/M0t0HPE53pFK525U/arcgis/rest/services/Bus_Terminals_of_NJ_Transit/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bus Terminals of NJ Transit' from 'Bus Terminals of NJ Transit'. List of NJT Bus Terminals and prominent park and rides.",
+  "format": "declarative",
+  "id": "arcgis.96cae656a37a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Bus Terminals of NJ Transit: Bus Terminals of NJ Transit",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "96cae656a37a4eea8a2b473efd81f613",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=96cae656a37a4eea8a2b473efd81f613",
+    "layerName": "Bus Terminals of NJ Transit",
+    "license": "see upstream item/service terms",
+    "modified": 1688757625000,
+    "numViews": 2522472,
+    "owner": "NJT_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/M0t0HPE53pFK525U/arcgis/rest/services/Bus_Terminals_of_NJ_Transit/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

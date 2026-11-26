@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/9NSsJKjbseNHCAQD/arcgis/rest/services/ISGS_ILMINES/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Coal Mine Entries' from 'Illinois Coal Mines (ILMines)'. A statewide Illinois collection of coal mine, mine entrance, buffer, and reference layers used to document mining history and support mine-related mapping and review.",
+  "format": "declarative",
+  "id": "arcgis.99e37e95d46e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Illinois Coal Mines (ILMines): Coal Mine Entries",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "99e37e95d46e46179c702caab192d487",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=99e37e95d46e46179c702caab192d487",
+    "layerName": "Coal Mine Entries",
+    "license": "see upstream item/service terms",
+    "modified": 1795204226000,
+    "numViews": 4627712,
+    "owner": "amyers76_PRI",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/9NSsJKjbseNHCAQD/arcgis/rest/services/ISGS_ILMINES/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

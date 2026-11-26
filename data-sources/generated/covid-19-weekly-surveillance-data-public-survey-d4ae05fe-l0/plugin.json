@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Weekly_Bexar_County_CoVID19_Surveillance_Data_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'COVID-19 Weekly Surveillance Data Public'. Weekly Bexar County CoVID-19 surveillance data for public viewing and download.",
+  "format": "declarative",
+  "id": "arcgis.d4ae05fe721c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "COVID-19 Weekly Surveillance Data Public: survey",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d4ae05fe721c420789604e54abfed6af",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d4ae05fe721c420789604e54abfed6af",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1655136322000,
+    "numViews": 3407995,
+    "owner": "sc16337",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/Weekly_Bexar_County_CoVID19_Surveillance_Data_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

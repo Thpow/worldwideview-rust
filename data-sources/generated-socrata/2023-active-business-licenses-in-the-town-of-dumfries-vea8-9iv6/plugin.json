@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.dumfriesva.gov/resource/vea8-9iv6.json?$limit=5000"
+  },
+  "description": "This data set includes all active business license information found registered in the Town of Dumfries as of April 1, 2023. This data will be updated yearly in April.",
+  "format": "declarative",
+  "id": "socrata.vea89iv6.28887868",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "2023 Active Business Licenses in the Town of Dumfries",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "business license",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.dumfriesva.gov/d/vea8-9iv6",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "vea8-9iv6",
+    "sourceDomain": "data.dumfriesva.gov",
+    "updateStrategy": "poll"
+  }
+}

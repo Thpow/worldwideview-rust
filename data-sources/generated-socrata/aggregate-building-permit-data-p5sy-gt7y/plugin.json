@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.winnipeg.ca/resource/p5sy-gt7y.json?$limit=5000"
+  },
+  "description": "Aggregate construction values for building permits, divided by year, neighbourhood and permit type (commercial vs non-commercial).  Any row with a single permit count has it's construction value removed, to maintain privacy for permit holders. These rows are then summed into a row with a neighbourhood of 'WINNIPEG OMITTED CONSTRUCTION VALUE'.  The location is a centre point of the indicated neighbourhood.  To see details of building permits (without construction value) please visit https://data.winnipeg.ca/Development-Approvals-Building-Permits-Inspections/Detailed-Building-Permit-Data/it4w-cpf4/data  The detailed and aggregate building permit data has been revised because of a minor over-statement of approved dwelling units, and the counting methodology has been updated for more precision",
+  "format": "declarative",
+  "id": "socrata.p5sygt7y.06a118a1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Aggregate Building Permit Data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "construction permit",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.winnipeg.ca/d/p5sy-gt7y",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "p5sy-gt7y",
+    "sourceDomain": "data.winnipeg.ca",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/bwohQix8s7zRvYC9/arcgis/rest/services/WildfireStatus_2024_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WildfireStatus' from 'WildfireStatus_2026_view'. Wildfire status view layer for use on Wildfires Hub 2026 ",
+  "format": "declarative",
+  "id": "arcgis.02aecb4fc9b5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "WildfireStatus_2026_view: WildfireStatus",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "02aecb4fc9b54b7bbd9965738b3b42eb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=02aecb4fc9b54b7bbd9965738b3b42eb",
+    "layerName": "WildfireStatus",
+    "license": "see upstream item/service terms",
+    "modified": 1782506667000,
+    "numViews": 2211716,
+    "owner": "Yukon.government.wildfire",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/bwohQix8s7zRvYC9/arcgis/rest/services/WildfireStatus_2024_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

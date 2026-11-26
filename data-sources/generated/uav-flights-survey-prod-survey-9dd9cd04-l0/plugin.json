@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/w9x0fkENXvuWZY26/arcgis/rest/services/UAV_Flights_Survey_PROD/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'UAV Flights Survey PROD'.",
+  "format": "declarative",
+  "id": "arcgis.9dd9cd04e729.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "UAV Flights Survey PROD: survey",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#60a5fa",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9dd9cd04e7294261880357051f3b38ae",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9dd9cd04e7294261880357051f3b38ae",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1702999173000,
+    "numViews": 2847420,
+    "owner": "TRECS_PUB",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/w9x0fkENXvuWZY26/arcgis/rest/services/UAV_Flights_Survey_PROD/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

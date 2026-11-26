@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "arrayPath": "results",
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://api.gbif.org/v1/occurrence/search?limit=300&has_coordinate=true&has_geospatial_issue=false"
+  },
+  "description": "Global biodiversity occurrence records with coordinates from the Global Biodiversity Information Facility.",
+  "fieldMapping": {
+    "id": "key",
+    "label": "species",
+    "latitude": "decimalLatitude",
+    "longitude": "decimalLongitude",
+    "properties": {},
+    "timestamp": "eventDate"
+  },
+  "format": "declarative",
+  "id": "earth.gbif-species-occurrences",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence"
+  ],
+  "name": "GBIF Species Occurrences",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#65a30d",
+    "entityType": "point",
+    "maxEntities": 300
+  },
+  "trust": "built-in",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "generatedBy": "tools/generate_core_sources.py",
+    "homepage": "https://www.gbif.org/",
+    "license": "public/open data",
+    "packageVersion": 1,
+    "updateStrategy": "poll"
+  }
+}

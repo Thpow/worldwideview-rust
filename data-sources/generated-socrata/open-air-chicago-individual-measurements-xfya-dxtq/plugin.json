@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofchicago.org/resource/xfya-dxtq.json?$limit=5000"
+  },
+  "description": "Sensors deployed throughout the City by Open Air Chicago measuring fine particulate matter 2.5 (PM2.5) and nitrogen dioxide (NO2). All sensors collect data on PM2.5 and NO2. Six sensors also collect data on black carbon (BC) and current weather conditions.  Each row in this dataset reflects a single measurement from a single Clarity Node-S sensor. The data are sensor-based and not for regulatory purposes. The individual measurements in this dataset are the highest-resolution measurements, derived from single readings taken by a Clarity Node-S. They are timestamped to reflect the exact moment they were recorded, for example 12:56:21 UTC.  There are related datasets linked below that aggregate by hour or day.  <b>Special Note: As of the launch date of this dataset, the black carbon modules a",
+  "format": "declarative",
+  "id": "socrata.xfyadxtq.63ccb86c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Open Air Chicago Individual Measurements",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "air quality",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofchicago.org/d/xfya-dxtq",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "xfya-dxtq",
+    "sourceDomain": "data.cityofchicago.org",
+    "updateStrategy": "poll"
+  }
+}

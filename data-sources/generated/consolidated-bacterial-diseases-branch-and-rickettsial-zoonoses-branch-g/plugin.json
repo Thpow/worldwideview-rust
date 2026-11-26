@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/ZvidGQkLaDJxRSJ2/arcgis/rest/services/BDB_2022_Update/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BDB_2022_Update' from 'Consolidated Bacterial Diseases Branch and Rickettsial Zoonoses Branch Geodata, 2019-2022'. Feature layer generated from running the Join Features solution to create a file including the case counts by county for selected tickborne diseases in the United States. ",
+  "format": "declarative",
+  "id": "arcgis.a630273e98c9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Consolidated Bacterial Diseases Branch and Rickettsial Zoonoses Branch Geodata, 2019-2022: BDB_2022_Update",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a630273e98c94e05ab8ea5660c1c8a0a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a630273e98c94e05ab8ea5660c1c8a0a",
+    "layerName": "BDB_2022_Update",
+    "license": "see upstream item/service terms",
+    "modified": 1787079958000,
+    "numViews": 3360684,
+    "owner": "data_cdc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/ZvidGQkLaDJxRSJ2/arcgis/rest/services/BDB_2022_Update/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

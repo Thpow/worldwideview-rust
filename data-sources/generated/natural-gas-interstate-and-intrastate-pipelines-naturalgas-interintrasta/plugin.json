@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/Natural_Gas_Interstate_and_Intrastate_Pipelines_1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NaturalGas_InterIntrastate_Pipelines_US_EIA' from 'Natural Gas Interstate and Intrastate Pipelines'. This feature layer, utilizing data from the Energy Information Administration, displays the major natural gas transmission pipelines in the United States, including interstate, intrastate, and gathering pipelines. This layer is checked monthly for updates.",
+  "format": "declarative",
+  "id": "arcgis.9833ca6c8103.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Natural Gas Interstate and Intrastate Pipelines: NaturalGas_InterIntrastate_Pipelines_US_EIA",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9833ca6c8103490b8ad145a30f0522ee",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9833ca6c8103490b8ad145a30f0522ee",
+    "layerName": "NaturalGas_InterIntrastate_Pipelines_US_EIA",
+    "license": "see upstream item/service terms",
+    "modified": 1790098804000,
+    "numViews": 3985902,
+    "owner": "Federal_User_Community",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/Natural_Gas_Interstate_and_Intrastate_Pipelines_1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

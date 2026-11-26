@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/4RQmZZ0yaZkGR1zy/arcgis/rest/services/Vaccination_Dashboard_AGOL_v4_PUBLIC_VIEW/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Providers' from 'Vaccination Dashboard AGOL v4 PUBLIC_VIEW'. Vaccination Dashboard AGOL v4 PUBLIC",
+  "format": "declarative",
+  "id": "arcgis.51d4c310f1fe.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Vaccination Dashboard AGOL v4 PUBLIC_VIEW: Providers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "51d4c310f1fe4d83a63e2b47acb77898",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=51d4c310f1fe4d83a63e2b47acb77898",
+    "layerName": "Providers",
+    "license": "see upstream item/service terms",
+    "modified": 1636427317000,
+    "numViews": 20766619,
+    "owner": "esrigis_adph",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/4RQmZZ0yaZkGR1zy/arcgis/rest/services/Vaccination_Dashboard_AGOL_v4_PUBLIC_VIEW/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

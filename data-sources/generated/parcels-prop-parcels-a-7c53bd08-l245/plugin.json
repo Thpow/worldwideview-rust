@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_PROP_PARCELS_A/FeatureServer/245/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PROP_PARCELS_A' from 'Parcels'. To show parcels within the City and County of Denver as they are represented graphically. The geometry of this data is not of survey quality and should not be used for survey purposes. It is for general reference purposes only.",
+  "format": "declarative",
+  "id": "arcgis.7c53bd089413.l245",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Parcels: PROP_PARCELS_A",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7c53bd0894134e80ae1e478c0789bf49",
+    "arcgisLayerId": 245,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7c53bd0894134e80ae1e478c0789bf49",
+    "layerName": "PROP_PARCELS_A",
+    "license": "see upstream item/service terms",
+    "modified": 1795608857000,
+    "numViews": 3381072,
+    "owner": "The_City_and_County_of_Denver",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_PROP_PARCELS_A/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

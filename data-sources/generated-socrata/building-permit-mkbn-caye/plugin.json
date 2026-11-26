@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.marincounty.gov/resource/mkbn-caye.json?$limit=5000"
+  },
+  "description": "Detailed information about each residential or commercial building permit processed by, and under the jurisdiction of, Marin County.  Data is updated daily and covers the time period beginning January 1, 2014 until the present.  \r \r Simpler permits, which are issued on demand, have issued dates but do not have received dates nor plan approval dates.  \r \r More complex permits that involve permit inspections, and often involve building plans that must be approved, have a received date, an issued date and often a plan approval date.  The received date is the date a permit application is received.  The issued date is the date the permit has been fully approved and issued, and may be many weeks or months after the received date.\r \r The related <a href=\"https://data.marincounty.org/County-Govern",
+  "format": "declarative",
+  "id": "socrata.mkbncaye.9a7d8e39",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Building Permit",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "construction permit",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.marincounty.gov/d/mkbn-caye",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "mkbn-caye",
+    "sourceDomain": "data.marincounty.gov",
+    "updateStrategy": "poll"
+  }
+}

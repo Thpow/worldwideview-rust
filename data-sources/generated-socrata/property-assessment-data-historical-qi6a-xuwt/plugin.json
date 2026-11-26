@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/qi6a-xuwt.json?$limit=5000"
+  },
+  "description": "This dataset contains the historical assessed value of properties within the City of Edmonton. It is effective from 2012-01-01 until 2025-12-31.  The information is collected for property assessment interpretation purposes only.  The City of Edmonton does not warrant or guarantee the completeness and accuracy of the information presented. The City of Edmonton does not assume responsibility nor accept any liability arising from any use of the information other than for property assessment interpretation.  Last updated 2026-01-12T08:05:00-07:00.  The City of Edmonton has shifted the delivery of legal and title parcel mapping to the provincial government and their designated partners. As of November 1st, 2021, the City will no longer provide datasets with land parcel boundary polygon geometry",
+  "format": "declarative",
+  "id": "socrata.qi6axuwt.0cb0b1ef",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Property Assessment Data (Historical)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "property",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/qi6a-xuwt",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "qi6a-xuwt",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

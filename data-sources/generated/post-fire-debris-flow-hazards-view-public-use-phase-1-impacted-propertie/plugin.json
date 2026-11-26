@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Post-Fire_Debris_Flow_Hazards_View_(Public_Use)/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Phase 1 Impacted Properties' from 'Post-Fire Debris Flow Hazards View (Public Use)'. The data in this hosted feature layer view is displayed for public use in the Los Angeles County Public Works Post-Fire Debris Flow Hazards Map and can be consumed in other LA County Emergency Viewers. This layer offers enhanced performance for the authoritative map service source: https://dpw.gis.lacounty.gov/dpw/rest/services/PostFireDebrisFlowHa",
+  "format": "declarative",
+  "id": "arcgis.c940b2937a7e.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Post-Fire Debris Flow Hazards View (Public Use): Phase 1 Impacted Properties",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c940b2937a7e4554bccc436c92bef195",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c940b2937a7e4554bccc436c92bef195",
+    "layerName": "Phase 1 Impacted Properties",
+    "license": "see upstream item/service terms",
+    "modified": 1794847001000,
+    "numViews": 16791007,
+    "owner": "dpwgis_lacounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Post-Fire_Debris_Flow_Hazards_View_(Public_Use)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/3BIBAkkTYicFwv1e/arcgis/rest/services/WAYEO_WebMap_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Senate Districts' from 'WAYEO_WebMap_WFL1'. Updated web map for WAYEO, created March 2022. Updated layers include Congress, Indiana House, Indiana Senate, County Council, and County Commissioner. Updates Feb 2025: County Council, Townships, School Boards.",
+  "format": "declarative",
+  "id": "arcgis.92242dc49492.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "WAYEO_WebMap_WFL1: Senate Districts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "92242dc49492424f8378103b52bfa480",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=92242dc49492424f8378103b52bfa480",
+    "layerName": "Senate Districts",
+    "license": "see upstream item/service terms",
+    "modified": 1742324728000,
+    "numViews": 3489805,
+    "owner": "Prem_GIO_Broadband",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/3BIBAkkTYicFwv1e/arcgis/rest/services/WAYEO_WebMap_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

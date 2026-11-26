@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.ct.gov/resource/qem9-rt8k.json?$limit=5000"
+  },
+  "description": "This dataset contains Connecticut Fire Department Incidents as reported to the National Fire Department Incident Reporting System (NFIRS).  Note that some years have far more entries than other years.  In particular, they detail \"False Alarm and False Calls\" and \"Rescue and Emergency Medical Service (EMS) Incidents\"  NFIRS collects details on Fire, HazMat and EMS incidences nationwide, detailing the type of incident, where it occurred, the resources used to mitigate it and more, with a goal of understanding the nature and causes of the incidents. Information is also collected on the number of civilian or firefighter casualties and an estimate of property loss.  Participation in NFIRS is voluntary.    Data is released yearly, with a considerable delay.  Each Incidence is assigned a 3 digit ",
+  "format": "declarative",
+  "id": "socrata.qem9rt8k.94980cd2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "Connecticut Fire Department Incidents (2012-2022)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "fire incidents",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.ct.gov/d/qem9-rt8k",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "qem9-rt8k",
+    "sourceDomain": "data.ct.gov",
+    "updateStrategy": "poll"
+  }
+}

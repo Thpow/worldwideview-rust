@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.brla.gov/resource/pbin-pcm7.json?$limit=5000"
+  },
+  "description": "Crime incident reports beginning January 1, 2021. Includes records for all crimes such as burglaries (vehicle, residential and non-residential), robberies (individual and business), auto theft, homicides and other crimes against people, property and society that occurred within the City of Baton Rouge and responded to by the Baton Rouge Police Department.    Please see the disclaimer attachment in the About section of the primer page.  For Crime Incidents prior to 1/1/2021 visit the Legacy Baton Rouge Police Crime Incident dataset at https://data.brla.gov/Public-Safety/Legacy-Baton-Rouge-Police-Crime-Incidents/fabb-cnnu.",
+  "format": "declarative",
+  "id": "socrata.pbinpcm7.7b18a36f",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Baton Rouge Police Crime Incidents",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "crime incidents",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.brla.gov/d/pbin-pcm7",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "pbin-pcm7",
+    "sourceDomain": "data.brla.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Mn9RcWO3YYOeWUyC/arcgis/rest/services/Evacuation_Perimeters_-_Public_Maps/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'New Incidents' from 'Evacuation_Perimeters_Public_Maps'. New evacuation areas",
+  "format": "declarative",
+  "id": "arcgis.a11bd667db7c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Evacuation_Perimeters_Public_Maps: New Incidents",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a11bd667db7c4d01a07ab662ccb20dbe",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a11bd667db7c4d01a07ab662ccb20dbe",
+    "layerName": "New Incidents",
+    "license": "see upstream item/service terms",
+    "modified": 1736537521000,
+    "numViews": 4891987,
+    "owner": "venturacountysheriff",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Mn9RcWO3YYOeWUyC/arcgis/rest/services/Evacuation_Perimeters_-_Public_Maps/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

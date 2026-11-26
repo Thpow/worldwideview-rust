@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.bloomington.in.gov/resource/jr6a-uyr5.json?$limit=5000"
+  },
+  "description": "Fire Department responses to calls for service.  <b>NERIS Changes - Sept. 22, 2026</b> On August 12, 2026, the National Emergency Response Information System (NERIS) launched a public incident dataset. Bloomington Fire Department\u2019s incident data may be accessed on the <a href=\"https://neris.fsri.org/public\">NERIS public portal</a> through a map viewer, exported CSV, and API.  Since more comprehensive data is available through the NERIS public portal, we are no longer updating the NFIRS dataset since it conforms to an obsolete reporting standard.  If data you are looking for is not found in the NERIS public portal or the reports provided to the <a href=\"https://bloomington.in.gov/boards/public-safety/meetings\">Board of Public Safety</a> by BFD, then consider making a FOIA request through <a",
+  "format": "declarative",
+  "id": "socrata.jr6auyr5.f527993d",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "NFIRS Fire Incident Responses",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "fire incidents",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.bloomington.in.gov/d/jr6a-uyr5",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "jr6a-uyr5",
+    "sourceDomain": "data.bloomington.in.gov",
+    "updateStrategy": "poll"
+  }
+}

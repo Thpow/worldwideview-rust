@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/WzFsmainVTuD5KML/arcgis/rest/services/Boroughs_Census_Areas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Boroughs_Census_Areas' from 'Boroughs_Census_Areas_lowpopmerge'.",
+  "format": "declarative",
+  "id": "arcgis.9d2d7974d703.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Boroughs_Census_Areas_lowpopmerge: Boroughs_Census_Areas",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9d2d7974d70349e0912e81bb3dd68735",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9d2d7974d70349e0912e81bb3dd68735",
+    "layerName": "Boroughs_Census_Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1631122811000,
+    "numViews": 5964140,
+    "owner": "mack.wood_Alaska_DHSS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/WzFsmainVTuD5KML/arcgis/rest/services/Boroughs_Census_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

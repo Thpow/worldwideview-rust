@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://usc.data.socrata.com/resource/atat-mmad.json?$limit=5000"
+  },
+  "description": "Lookup/CrossWalk for Census Tract Number and Location and Neighborhood overlap of Center Point. The Neighborhood relationship is determined using https://docs.safe.com/fme/2017.1/html/FME_Desktop_Documentation/FME_Transformers/Transformers/centerpointextractor.htm where the center point is the point that is in the center of the feature's bounding box and when a center point of a tract was not found for a tract in a neighborhood, it uses a point that is guaranteed to be inside the area.",
+  "format": "declarative",
+  "id": "socrata.atatmmad.dcfc1ee0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Census Tract Locations (LA)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "census",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://usc.data.socrata.com/d/atat-mmad",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "atat-mmad",
+    "sourceDomain": "usc.data.socrata.com",
+    "updateStrategy": "poll"
+  }
+}

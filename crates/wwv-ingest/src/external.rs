@@ -1,0 +1,430 @@
+use crate::support::{
+    parse_auto_csv, parse_csv_records, parse_json_bytes, BytesParser, CsvRecordMapping, HttpSource,
+    JsonRecordMapping,
+};
+use crate::xml_feeds::{parse_gdacs_rss, parse_ndbc_stations, parse_unesco_world_heritage};
+use crate::{EntitySource, IngestError};
+use serde_json::Value;
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use std::time::Duration;
+use tracing::{debug, warn};
+use wwv_core::PluginManifest;
+
+#[derive(Clone)]
+pub struct ExternalSource {
+    pub source: Arc<HttpSource>,
+    pub interval: Duration,
+    pub package_path: PathBuf,
+}
+
+fn interpolate_env(raw: &str) -> Result<String, String> {
+    let mut output = String::new();
+    let mut rest = raw;
+    while let Some(start) = rest.find("${") {
+        output.push_str(&rest[..start]);
+        let after = &rest[start + 2..];
+        let Some(end) = after.find('}') else {
+            return Err("unterminated ${VAR} reference".into());
+        };
+        let name = &after[..end];
+        let value =
+            std::env::var(name).map_err(|_| format!("missing environment variable {name}"))?;
+        output.push_str(&value);
+        rest = &after[end + 1..];
+    }
+    output.push_str(rest);
+    Ok(output)
+}
+
+fn field_mapping(
+    mapping: &wwv_core::FieldMapping,
+    array_path: Option<String>,
+) -> JsonRecordMapping {
+    JsonRecordMapping {
+        array_path: array_path.map(Into::into),
+        id: mapping.id.clone().into(),
+        latitude: mapping.latitude.clone().into(),
+        longitude: mapping.longitude.clone().into(),
+        label: mapping.label.clone().map(Into::into),
+        timestamp: mapping.timestamp.clone().map(Into::into),
+        altitude: mapping.altitude.clone().map(Into::into),
+        heading: mapping.heading.clone().map(Into::into),
+        speed: mapping.speed.clone().map(Into::into),
+        properties: mapping
+            .properties
+            .iter()
+            .map(|(output_name, path)| (output_name.clone().into(), path.clone().into()))
+            .collect(),
+        limit: 5_000,
+    }
+}
+
+fn parser_for_manifest(manifest: &PluginManifest) -> Result<BytesParser, String> {
+    let format = manifest
+        .data_source
+        .as_ref()
+        .map(|source| source.format.to_ascii_lowercase())
+        .unwrap_or_else(|| "json".into());
+    let plugin_id = manifest.id.clone();
+    let limit = manifest
+        .rendering
+        .as_ref()
+        .and_then(|rendering| rendering.max_entities)
+        .unwrap_or(5_000) as usize;
+
+    if format == "csv" || format == "text/csv" {
+        if let Some(mapping) = &manifest.field_mapping {
+            let mapping = CsvRecordMapping {
+                id: mapping.id.clone().into(),
+                latitude: mapping.latitude.clone().into(),
+                longitude: mapping.longitude.clone().into(),
+                label: mapping.label.clone().map(Into::into),
+                altitude: mapping.altitude.clone().map(Into::into),
+                timestamp: mapping.timestamp.clone().map(Into::into),
+                limit,
+            };
+            return Ok(Arc::new(move |bytes| {
+                parse_csv_records(bytes, &mapping, &plugin_id)
+            }));
+        }
+        return Ok(Arc::new(move |bytes| {
+            parse_auto_csv(bytes, &plugin_id, limit)
+        }));
+    }
+
+    if matches!(format.as_str(), "gdacs-rss" | "ndbc-xml" | "unesco-xml") {
+        return Ok(Arc::new(move |bytes| {
+            let text = std::str::from_utf8(bytes).map_err(|err| {
+                IngestError::Malformed(format!("XML payload is not UTF-8: {err}"))
+            })?;
+            Ok(match format.as_str() {
+                "gdacs-rss" => parse_gdacs_rss(text, &plugin_id, limit),
+                "ndbc-xml" => parse_ndbc_stations(text, &plugin_id, limit),
+                "unesco-xml" => parse_unesco_world_heritage(text, &plugin_id, limit),
+                _ => vec![],
+            })
+        }));
+    }
+
+    let array_path = manifest
+        .data_source
+        .as_ref()
+        .and_then(|source| source.array_path.clone());
+    let mapping = manifest
+        .field_mapping
+        .as_ref()
+        .map(|mapping| field_mapping(mapping, array_path));
+    Ok(Arc::new(move |bytes| {
+        let effective_format = if mapping.is_some() && format == "json" {
+            "json-mapped"
+        } else {
+            format.as_str()
+        };
+        let mut mapping = mapping.clone();
+        if let Some(mapping) = mapping.as_mut() {
+            mapping.limit = limit;
+        }
+        parse_json_bytes(bytes, &plugin_id, effective_format, mapping.as_ref(), limit)
+    }))
+}
+
+fn source_from_manifest(path: &Path, manifest: PluginManifest) -> Result<ExternalSource, String> {
+    manifest.validate().map_err(|err| err.to_string())?;
+    let data_source = manifest
+        .data_source
+        .clone()
+        .ok_or_else(|| "manifest has no dataSource".to_owned())?;
+    if let Some(requirements) = &manifest.requires {
+        for env_var in &requirements.env_vars {
+            if std::env::var(env_var)
+                .ok()
+                .filter(|value| !value.is_empty())
+                .is_none()
+            {
+                return Err(format!(
+                    "required environment variable {env_var} is not set"
+                ));
+            }
+        }
+    }
+    let mut url = interpolate_env(&data_source.url)?;
+    if let Some(auth) = &data_source.auth {
+        if auth.auth_type == "query" {
+            let value = std::env::var(&auth.env_var)
+                .map_err(|_| format!("missing auth environment variable {}", auth.env_var))?;
+            if !value.is_empty() {
+                let separator = if url.contains('?') { '&' } else { '?' };
+                url = format!(
+                    "{url}{separator}{}={}",
+                    auth.key,
+                    urlencoding::encode(&value)
+                );
+            }
+        }
+    }
+    let parser = parser_for_manifest(&manifest)?;
+    let mut source = HttpSource::new(url, manifest.clone(), parser);
+    if let Some(headers) = &data_source.headers {
+        for (name, value) in headers {
+            source = source.with_header(name.clone(), interpolate_env(value)?);
+        }
+    }
+    if let Some(auth) = &data_source.auth {
+        if auth.auth_type == "header" {
+            let value = std::env::var(&auth.env_var)
+                .map_err(|_| format!("missing auth environment variable {}", auth.env_var))?;
+            source = source.with_header(auth.key.clone(), value);
+        }
+    }
+    Ok(ExternalSource {
+        source: Arc::new(source),
+        interval: Duration::from_millis(data_source.poll_interval_ms.max(1_000)),
+        package_path: path.to_path_buf(),
+    })
+}
+
+fn visit_manifest_files(root: &Path, depth: usize, output: &mut Vec<PathBuf>) {
+    if depth > 4 || !root.is_dir() {
+        return;
+    }
+    for filename in ["plugin.json", "wwv-plugin.json"] {
+        let candidate = root.join(filename);
+        if candidate.is_file() {
+            output.push(candidate);
+        }
+    }
+    let Ok(entries) = fs::read_dir(root) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        let name = entry.file_name();
+        let name = name.to_string_lossy();
+        if path.is_dir() && !matches!(name.as_ref(), ".git" | "target" | "node_modules") {
+            visit_manifest_files(&path, depth + 1, output);
+        }
+    }
+}
+
+pub fn load_source_package(path: &Path) -> Result<ExternalSource, String> {
+    let text = fs::read_to_string(path).map_err(|err| format!("read failed: {err}"))?;
+    let raw: Value = serde_json::from_str(&text).map_err(|err| format!("invalid JSON: {err}"))?;
+    let manifest: PluginManifest =
+        serde_json::from_value(raw).map_err(|err| format!("invalid plugin manifest: {err}"))?;
+    source_from_manifest(path, manifest)
+}
+
+pub fn load_external_sources(root: &Path) -> Vec<ExternalSource> {
+    let mut files = Vec::new();
+    visit_manifest_files(root, 0, &mut files);
+    files.sort();
+    let mut loaded = Vec::new();
+    for file in files {
+        let result = (|| {
+            let text = fs::read_to_string(&file).map_err(|err| format!("read failed: {err}"))?;
+            let raw: Value =
+                serde_json::from_str(&text).map_err(|err| format!("invalid JSON: {err}"))?;
+            let manifest: PluginManifest = serde_json::from_value(raw)
+                .map_err(|err| format!("invalid plugin manifest: {err}"))?;
+            source_from_manifest(&file, manifest)
+        })();
+        match result {
+            Ok(source) => {
+                debug!(path = %file.display(), "loaded external data source");
+                loaded.push(source);
+            }
+            Err(err) => warn!(path = %file.display(), error = %err, "skipped external data source"),
+        }
+    }
+    loaded
+}
+
+pub fn external_source_roots() -> Vec<PathBuf> {
+    let configured =
+        std::env::var("WWV_DATA_SOURCE_DIRS").unwrap_or_else(|_| "data-sources".into());
+    configured
+        .split(':')
+        .map(str::trim)
+        .filter(|part| !part.is_empty())
+        .map(PathBuf::from)
+        .collect()
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct ExternalRegistrationReport {
+    pub total_discovered: usize,
+    pub active_ids: Vec<String>,
+    pub inactive_ids: Vec<String>,
+    pub disabled_ids: Vec<String>,
+}
+
+/// Register external source packages with environment-driven activation controls.
+///
+/// `WWV_DATA_SOURCE_PROFILE` is `core` by default: first-party curated packages
+/// under `data-sources/core`. Use `generated`, `all`, or comma-separated profiles.
+/// `WWV_ENABLED_SOURCES` and `WWV_DISABLED_SOURCES` accept comma-separated plugin ids
+/// and override profile inclusion/exclusion.
+pub fn register_external_sources(
+    scheduler: &mut crate::IngestScheduler,
+) -> ExternalRegistrationReport {
+    let profile_raw = std::env::var("WWV_DATA_SOURCE_PROFILE").unwrap_or_else(|_| "core".into());
+    let profiles: Vec<&str> = profile_raw.split(',').map(str::trim).collect();
+    let explicit_enabled = std::env::var("WWV_ENABLED_SOURCES").ok().map(|raw| {
+        raw.split(',')
+            .map(str::trim)
+            .filter(|id| !id.is_empty())
+            .map(str::to_owned)
+            .collect::<Vec<_>>()
+    });
+    let disabled = std::env::var("WWV_DISABLED_SOURCES")
+        .ok()
+        .map(|raw| {
+            raw.split(',')
+                .map(str::trim)
+                .filter(|id| !id.is_empty())
+                .map(str::to_owned)
+                .collect::<Vec<_>>()
+        })
+        .unwrap_or_default();
+
+    let mut report = ExternalRegistrationReport::default();
+    for root in external_source_roots() {
+        for external in load_external_sources(&root) {
+            let id = external.source.manifest().id.clone();
+            report.total_discovered += 1;
+            if disabled.iter().any(|disabled_id| disabled_id == &id) {
+                report.disabled_ids.push(id);
+                continue;
+            }
+            let path = external.package_path.to_string_lossy();
+            let profile_match = profiles.iter().any(|profile| {
+                *profile == "all"
+                    || path.split('/').any(|component| {
+                        component == *profile
+                            || component
+                                .strip_prefix(profile)
+                                .is_some_and(|suffix| suffix.starts_with('-'))
+                            || component
+                                .strip_prefix("generated-")
+                                .is_some_and(|suffix| suffix == *profile)
+                    })
+            });
+            let explicit_match = explicit_enabled
+                .as_ref()
+                .is_some_and(|enabled| enabled.iter().any(|enabled_id| enabled_id == &id));
+            let active = profile_match || explicit_match;
+            scheduler.register(crate::SourceRegistration {
+                source: external.source,
+                interval: external.interval,
+                enabled: active,
+            });
+            if active {
+                report.active_ids.push(id);
+            } else {
+                report.inactive_ids.push(id);
+            }
+        }
+    }
+    report
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn core_packages_parse_and_load_without_required_keys() {
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data-sources/core");
+        let loaded = load_external_sources(&root);
+        assert!(
+            loaded.len() >= 24,
+            "expected at least 24 no-key core packages, got {}",
+            loaded.len()
+        );
+        assert!(loaded
+            .iter()
+            .any(|source| source.source.manifest().id == "earth.nasa-eonet-events"));
+    }
+
+    #[test]
+    fn generated_arcgis_packages_have_unique_valid_manifests() {
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data-sources/generated");
+        if !root.exists() {
+            return;
+        }
+        let loaded = load_external_sources(&root);
+        let mut ids = std::collections::HashSet::new();
+        for source in &loaded {
+            assert!(ids.insert(source.source.manifest().id.clone()));
+            assert_eq!(
+                source
+                    .source
+                    .manifest()
+                    .data_source
+                    .as_ref()
+                    .unwrap()
+                    .format,
+                "arcgis-json"
+            );
+        }
+        assert!(
+            loaded.len() >= 1_000,
+            "expected generated ArcGIS catalog to remain at 1000+ packages, got {}",
+            loaded.len()
+        );
+    }
+    #[test]
+    fn generated_socrata_packages_have_unique_valid_manifests() {
+        let root =
+            PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../data-sources/generated-socrata");
+        if !root.exists() {
+            return;
+        }
+        let loaded = load_external_sources(&root);
+        let mut ids = std::collections::HashSet::new();
+        for source in &loaded {
+            assert!(ids.insert(source.source.manifest().id.clone()));
+            assert_eq!(
+                source
+                    .source
+                    .manifest()
+                    .data_source
+                    .as_ref()
+                    .unwrap()
+                    .format,
+                "json"
+            );
+        }
+        assert!(
+            loaded.len() >= 500,
+            "expected generated Socrata catalog to remain at 500+ packages, got {}",
+            loaded.len()
+        );
+    }
+    #[test]
+    fn generated_usgs_water_packages_have_unique_valid_manifests() {
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../data-sources/generated-usgs-water");
+        if !root.exists() {
+            return;
+        }
+        let loaded = load_external_sources(&root);
+        let mut ids = std::collections::HashSet::new();
+        for source in &loaded {
+            assert!(ids.insert(source.source.manifest().id.clone()));
+            assert_eq!(
+                source
+                    .source
+                    .manifest()
+                    .data_source
+                    .as_ref()
+                    .unwrap()
+                    .format,
+                "json-mapped"
+            );
+        }
+        assert_eq!(loaded.len(), 168);
+    }
+}

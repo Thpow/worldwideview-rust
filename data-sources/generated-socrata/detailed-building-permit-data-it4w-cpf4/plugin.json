@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.winnipeg.ca/resource/it4w-cpf4.json?$limit=5000"
+  },
+  "description": "City of Winnipeg building permits issued since 2010, containing most information about the permit with the exception of declared construction value. For definitions of the building permit status, please see https://ppdportal.winnipeg.ca/Permits/PropertyPermitSearch/SearchFAQ.jsp To see aggregate declared construction value of permits, see this dataset: https://data.winnipeg.ca/Development-Approvals-Building-Permits-Inspections/Aggregate-Building-Permit-Data/p5sy-gt7y/data  The detailed and aggregate building permit data has been revised because of a minor over-statement of approved dwelling units, and the counting methodology has been updated for more precision in reporting multi-family dwellings. Data before November 14, 2022 has not been updated.",
+  "format": "declarative",
+  "id": "socrata.it4wcpf4.c2d5e060",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Detailed Building Permit Data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "construction permit",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.winnipeg.ca/d/it4w-cpf4",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "it4w-cpf4",
+    "sourceDomain": "data.winnipeg.ca",
+    "updateStrategy": "poll"
+  }
+}

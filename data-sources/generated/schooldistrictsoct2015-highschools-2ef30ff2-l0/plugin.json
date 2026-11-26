@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/LIEind9C2d6XYeOY/arcgis/rest/services/SchoolDistrictsOct2015/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HighSchools' from 'SchoolDistrictsOct2015'. School Districts of Tazewell County, Illinois",
+  "format": "declarative",
+  "id": "arcgis.2ef30ff2e707.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "SchoolDistrictsOct2015: HighSchools",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2ef30ff2e7074efbacc89a0320024643",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2ef30ff2e7074efbacc89a0320024643",
+    "layerName": "HighSchools",
+    "license": "see upstream item/service terms",
+    "modified": 1756137236000,
+    "numViews": 2423456,
+    "owner": "dhamm_TazewellCounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/LIEind9C2d6XYeOY/arcgis/rest/services/SchoolDistrictsOct2015/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://datahub.austintexas.gov/resource/6yd9-yz29.json?$limit=5000"
+  },
+  "description": "This dataset is no longer actively maintained, because the devices referenced in this dataset have been removed from operation.  This dataset contains information about travel sensors in Austin, TX. Travel sensors are owned and operated by Austin Transportation and Public Works and are used to monitor traffic conditions across the city.   The output of these sensors is available for download in the following datasets: - <a href=\"/d/i626-g7ub\" target = \"_blank\">Radar traffic counts related to this dataset with the 'KITS ID' value of a wavetronix travel sensor</a> - <a href=\"/d/qnpj-zrb9\" target=\"_blank\">Individual Address Records</a> - <a href=\"/d/x44q-icha/\" target=\"_blank\">Individual Traffic Matches</a> - <a href=\"/d/v7zg-5jg9\" target=\"_blank\">Traffic Summary Records</a>  You may visit th",
+  "format": "declarative",
+  "id": "socrata.6yd9yz29.c5e19e93",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Travel Sensors",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 5000
+  },
+  "trust": "community",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic sensor",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.austintexas.gov/d/6yd9-yz29",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "6yd9-yz29",
+    "sourceDomain": "datahub.austintexas.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/wdTkTU0MdZbNBEZy/arcgis/rest/services/COVID19_Cases_PublicView/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'COVID19_ReportingArea_Cases_pts' from 'COVID19_Cases_PublicView'. COVID-19 cases impact in the cities, postal communities and county-wide in Bastrop County, TX.",
+  "format": "declarative",
+  "id": "arcgis.01de0030fafd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "COVID19_Cases_PublicView: COVID19_ReportingArea_Cases_pts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "01de0030fafd4f02a1b6d079ac66fc41",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=01de0030fafd4f02a1b6d079ac66fc41",
+    "layerName": "COVID19_ReportingArea_Cases_pts",
+    "license": "see upstream item/service terms",
+    "modified": 1607993220000,
+    "numViews": 4608262,
+    "owner": "Admin_BasCoGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/wdTkTU0MdZbNBEZy/arcgis/rest/services/COVID19_Cases_PublicView/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

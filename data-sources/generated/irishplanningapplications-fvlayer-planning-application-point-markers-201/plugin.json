@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/NzlPQPKn5QF9v2US/arcgis/rest/services/IrishPlanningApplications_FVLayer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Planning Application Point Markers (2010 onwards)' from 'IrishPlanningApplications_FVLayer'. This dataset contains the merged Planning Registers of participating Irish Local Authorities and includes Planning Applications received since 2010.",
+  "format": "declarative",
+  "id": "arcgis.b8be795e927a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "IrishPlanningApplications_FVLayer: Planning Application Point Markers (2010 onwards)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b8be795e927a4f168722578b8df7890b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b8be795e927a4f168722578b8df7890b",
+    "layerName": "Planning Application Point Markers (2010 onwards)",
+    "license": "see upstream item/service terms",
+    "modified": 1628073608000,
+    "numViews": 2141242,
+    "owner": "esri_tsa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/NzlPQPKn5QF9v2US/arcgis/rest/services/IrishPlanningApplications_FVLayer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -436,6 +436,19 @@ fn render_timeline(state: &FrontendState) {
     if let Some(input) = timeline_input("playbackMode") {
         input.set_checked(playback);
     }
+    if let Some(select) = document()
+        .get_element_by_id("timelineWindow")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlSelectElement>().ok())
+    {
+        let value = match state.store.time_window {
+            state::TimeWindow::OneHour => "1h",
+            state::TimeWindow::SixHours => "6h",
+            state::TimeWindow::TwentyFourHours => "24h",
+            state::TimeWindow::FortyEightHours => "48h",
+            state::TimeWindow::SevenDays => "7d",
+        };
+        select.set_value(value);
+    }
     if let Some(button) = document().get_element_by_id("timelinePlay") {
         let _ = button.set_attribute("disabled", if playback { "" } else { "disabled" });
         if playback {
@@ -669,6 +682,32 @@ fn wire_timeline(state: &Rc<RefCell<FrontendState>>) {
             element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
         }
         onclick.forget();
+    }
+    if let Some(select) = document()
+        .get_element_by_id("timelineWindow")
+        .and_then(|element| element.dyn_into::<web_sys::HtmlSelectElement>().ok())
+    {
+        let control_state = state.clone();
+        let onchange = Closure::<dyn FnMut()>::new(move || {
+            let window = document()
+                .get_element_by_id("timelineWindow")
+                .and_then(|element| element.dyn_into::<web_sys::HtmlSelectElement>().ok())
+                .map(|select| select.value())
+                .and_then(|value| match value.as_str() {
+                    "1h" => Some(state::TimeWindow::OneHour),
+                    "6h" => Some(state::TimeWindow::SixHours),
+                    "24h" => Some(state::TimeWindow::TwentyFourHours),
+                    "48h" => Some(state::TimeWindow::FortyEightHours),
+                    "7d" => Some(state::TimeWindow::SevenDays),
+                    _ => None,
+                });
+            let Some(window) = window else { return };
+            control_state.borrow_mut().store.set_time_window(window);
+            render_timeline(&control_state.borrow());
+            refresh_enabled_dynamic_plugins(&control_state);
+        });
+        select.set_onchange(Some(onchange.as_ref().unchecked_ref()));
+        onchange.forget();
     }
     if let Some(select) = document()
         .get_element_by_id("timelineSpeed")

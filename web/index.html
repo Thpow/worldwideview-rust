@@ -52,6 +52,11 @@
               <input id="playbackMode" type="checkbox" />
               Playback Mode
             </label>
+            <label class="timeline__window-label">Window
+              <select id="timelineWindow" class="btn" aria-label="Time window">
+                <option value="1h">1h</option><option value="6h">6h</option><option value="24h" selected>24h</option><option value="48h">48h</option><option value="7d">7d</option>
+              </select>
+            </label>
           </div>
           <div class="timeline__row">
             <div class="timeline__playback">
@@ -83,6 +88,6 @@
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
     <script src="/cesium-bridge.js"></script>
-    <script type="module" src="/app.js?v=0.53.0"></script>
+    <script type="module" src="/app.js?v=0.54.0"></script>
   </body>
 </html>

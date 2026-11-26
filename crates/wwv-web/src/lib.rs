@@ -1571,6 +1571,32 @@ pub fn globe_ready() {
     schedule_timeout(2_700, || add_body_class("boot-controls"));
 }
 
+fn render_error_toast(state: &FrontendState) {
+    if let Some(toast) = document().get_element_by_id("errorToast") {
+        if let Some(message) = &state.store.error_toast_message {
+            let _ = toast.class_list().remove_1("hidden");
+            if let Some(text) = document().get_element_by_id("errorToastMessage") {
+                text.set_text_content(Some(message));
+            }
+        } else {
+            let _ = toast.class_list().add_1("hidden");
+        }
+    }
+}
+
+fn show_error_toast(state: &Rc<RefCell<FrontendState>>, message: String) {
+    state.borrow_mut().store.error_toast_message = Some(message.clone());
+    render_error_toast(&state.borrow());
+    let timeout_state = state.clone();
+    schedule_timeout(6_000, move || {
+        let mut borrowed = timeout_state.borrow_mut();
+        if borrowed.store.error_toast_message.as_ref() == Some(&message) {
+            borrowed.store.error_toast_message = None;
+            render_error_toast(&borrowed);
+        }
+    });
+}
+
 fn render_details(state: &FrontendState) {
     let Some(panel) = document().get_element_by_id("detailsPanel") else {
         return;
@@ -3940,6 +3966,11 @@ pub fn plugin_data_update(plugin_id: String, entities: JsValue) {
 #[wasm_bindgen(js_name = pluginError)]
 pub fn plugin_error(plugin_id: String, message: String) {
     warn(&format!("plugin {plugin_id} error: {message}"));
+    APP_STATE.with(|slot| {
+        if let Some(state) = slot.borrow().as_ref() {
+            show_error_toast(state, format!("Plugin {plugin_id}: {message}"));
+        }
+    });
 }
 
 #[wasm_bindgen(js_name = updateSeederHealth)]
@@ -4171,6 +4202,17 @@ pub fn start() {
     wire_search(&state);
     wire_camera_stats(&state);
     render_camera_stats(&state.borrow());
+    if let Some(button) = document().get_element_by_id("errorToastDismiss") {
+        let dismiss_state = state.clone();
+        let onclick = Closure::<dyn FnMut()>::new(move || {
+            dismiss_state.borrow_mut().store.error_toast_message = None;
+            render_error_toast(&dismiss_state.borrow());
+        });
+        if let Some(element) = button.dyn_ref::<web_sys::HtmlElement>() {
+            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+        }
+        onclick.forget();
+    }
     wire_timeline(&state);
     render_timeline(&state.borrow());
     schedule_timeline_tick(state.clone());

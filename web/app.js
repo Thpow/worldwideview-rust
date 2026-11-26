@@ -198,6 +198,110 @@ document.addEventListener("visibilitychange", () => {
 });
 
 
+
+window.WwvPannableViews = {
+  states: new WeakMap(),
+  state(el) {
+    if (!this.states.has(el)) this.states.set(el, { zoom: 1, panX: 0, panY: 0, pointers: new Map(), panning: false, startX: 0, startY: 0, panStartX: 0, panStartY: 0, pinchDistance: null, pinchZoom: 1 });
+    return this.states.get(el);
+  },
+  clampPan(x, y, zoom) {
+    if (zoom <= 1) return { x: 0, y: 0 };
+    const limit = ((zoom - 1) / zoom) * 50;
+    return { x: Math.max(-limit, Math.min(limit, x)), y: Math.max(-limit, Math.min(limit, y)) };
+  },
+  apply(el) {
+    const state = this.state(el);
+    const content = el.querySelector(".pannable-view__content");
+    const zoomBadge = el.querySelector(".pannable-view__zoom");
+    const reset = el.querySelector(".pannable-view__reset");
+    if (content) content.style.transform = `scale(${state.zoom}) translate(${state.panX}%, ${state.panY}%)`;
+    if (zoomBadge) { zoomBadge.textContent = `${state.zoom.toFixed(1)}×`; zoomBadge.classList.toggle("hidden", state.zoom <= 1.01); }
+    if (reset) reset.classList.toggle("hidden", state.zoom <= 1.01);
+    el.classList.toggle("pannable-view--panning", state.panning);
+    el.style.cursor = state.zoom > 1.01 ? (state.panning ? "grabbing" : "grab") : "default";
+  },
+  distance(pointers) {
+    const points = Array.from(pointers.values());
+    if (points.length < 2) return 0;
+    return Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
+  },
+  center(pointers) {
+    const points = Array.from(pointers.values());
+    return { x: points.reduce((sum, p) => sum + p.x, 0) / points.length, y: points.reduce((sum, p) => sum + p.y, 0) / points.length };
+  },
+};
+document.addEventListener("wheel", (event) => {
+  const el = event.target.closest?.("[data-pannable]");
+  if (!el) return;
+  event.stopPropagation();
+  const state = window.WwvPannableViews.state(el);
+  const delta = event.deltaY > 0 ? -0.15 : 0.15;
+  state.zoom = Math.max(1, Math.min(8, state.zoom + delta * state.zoom));
+  if (state.zoom <= 1) { state.panX = 0; state.panY = 0; }
+  else Object.assign(state, (({x,y})=>({panX:x,panY:y}))(window.WwvPannableViews.clampPan(state.panX, state.panY, state.zoom)));
+  window.WwvPannableViews.apply(el);
+}, { passive: true, capture: true });
+document.addEventListener("pointerdown", (event) => {
+  const el = event.target.closest?.("[data-pannable]");
+  if (!el || event.target.closest?.(".pannable-view__reset")) return;
+  event.preventDefault();
+  event.target.setPointerCapture?.(event.pointerId);
+  const state = window.WwvPannableViews.state(el);
+  state.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+  if (state.pointers.size === 1 && state.zoom > 1) {
+    state.panning = true; state.startX = event.clientX; state.startY = event.clientY; state.panStartX = state.panX; state.panStartY = state.panY;
+  } else if (state.pointers.size === 2) {
+    state.panning = false; state.pinchDistance = window.WwvPannableViews.distance(state.pointers); state.pinchZoom = state.zoom;
+    const center = window.WwvPannableViews.center(state.pointers); state.startX = center.x; state.startY = center.y; state.panStartX = state.panX; state.panStartY = state.panY;
+  }
+  window.WwvPannableViews.apply(el);
+});
+document.addEventListener("pointermove", (event) => {
+  const el = event.target.closest?.("[data-pannable]");
+  if (!el) return;
+  const state = window.WwvPannableViews.state(el);
+  if (!state.pointers.has(event.pointerId)) return;
+  state.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+  const rect = el.getBoundingClientRect();
+  if (state.pointers.size === 1 && state.panning) {
+    const dx = (((event.clientX - state.startX) / rect.width) * 100) / state.zoom;
+    const dy = (((event.clientY - state.startY) / rect.height) * 100) / state.zoom;
+    const pan = window.WwvPannableViews.clampPan(state.panStartX + dx, state.panStartY + dy, state.zoom);
+    state.panX = pan.x; state.panY = pan.y;
+  } else if (state.pointers.size === 2 && state.pinchDistance) {
+    const scale = window.WwvPannableViews.distance(state.pointers) / state.pinchDistance;
+    state.zoom = Math.max(1, Math.min(8, state.pinchZoom * scale));
+    const center = window.WwvPannableViews.center(state.pointers);
+    const dx = (((center.x - state.startX) / rect.width) * 100) / state.zoom;
+    const dy = (((center.y - state.startY) / rect.height) * 100) / state.zoom;
+    const pan = window.WwvPannableViews.clampPan(state.panStartX + dx, state.panStartY + dy, state.zoom);
+    state.panX = state.zoom <= 1 ? 0 : pan.x; state.panY = state.zoom <= 1 ? 0 : pan.y;
+  }
+  window.WwvPannableViews.apply(el);
+});
+for (const type of ["pointerup", "pointercancel"]) document.addEventListener(type, (event) => {
+  const el = event.target.closest?.("[data-pannable]");
+  if (!el) return;
+  const state = window.WwvPannableViews.state(el);
+  state.pointers.delete(event.pointerId);
+  if (state.pointers.size < 2) state.pinchDistance = null;
+  if (state.pointers.size === 1) {
+    const remaining = Array.from(state.pointers.values())[0];
+    state.startX = remaining.x; state.startY = remaining.y; state.panStartX = state.panX; state.panStartY = state.panY; state.panning = state.zoom > 1;
+  }
+  if (!state.pointers.size) state.panning = false;
+  window.WwvPannableViews.apply(el);
+});
+document.addEventListener("click", (event) => {
+  const reset = event.target.closest?.(".pannable-view__reset");
+  if (!reset) return;
+  const el = reset.closest("[data-pannable]");
+  const state = window.WwvPannableViews.state(el);
+  state.zoom = 1; state.panX = 0; state.panY = 0; state.panning = false;
+  window.WwvPannableViews.apply(el);
+});
+
 window.WwvHlsPlayer = {
   instances: new Map(),
   hydrate(root = document) {

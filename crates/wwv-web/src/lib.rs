@@ -3396,7 +3396,7 @@ fn render_floating_streams(state: &FrontendState) {
     let html = state.store.floating_streams.iter().map(|stream| {
         let cleaned_url = clean_stream_url(&stream.stream_url);
         let content = if stream.stream_type.as_deref() == Some("image") && !is_hls_url(&cleaned_url) {
-            format!(r#"<img src="{}" alt="{}" draggable="false" data-image-stream="true" />"#, escape_html(&proxied_stream_url(&cleaned_url)), escape_html(&stream.label))
+            format!(r#"<div class="pannable-view" data-pannable="true"><div class="pannable-view__content"><img src="{}" alt="{}" draggable="false" data-image-stream="true" /></div><div class="pannable-view__zoom hidden">1.0×</div><button class="pannable-view__reset hidden" type="button" title="Reset zoom">↺</button></div>"#, escape_html(&proxied_stream_url(&cleaned_url)), escape_html(&stream.label))
         } else if stream.is_iframe || is_known_video_platform(&cleaned_url) {
             let embed = youtube_embed_url(&cleaned_url);
             let (src, sandbox) = if major_video_platform(&embed) {

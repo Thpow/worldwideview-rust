@@ -421,7 +421,7 @@ mod tests {
 
     fn manifest() -> PluginManifest {
         PluginManifest {
-            id: "core.earthquakes".into(),
+            id: "earthquakes".into(),
             name: "Earthquakes".into(),
             version: "0.1.0".into(),
             description: None,

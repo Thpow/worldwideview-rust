@@ -22,7 +22,7 @@ impl UsgsEarthquakeSource {
             client: reqwest::Client::new(),
             url: url.into(),
             manifest: PluginManifest {
-                id: "core.earthquakes".into(),
+                id: "earthquakes".into(),
                 name: "Earthquakes".into(),
                 version: "0.1.0".into(),
                 description: Some("USGS real-time earthquake feed".into()),
@@ -116,7 +116,7 @@ impl UsgsEarthquakeSource {
                     "earthquake coordinates out of range".into(),
                 ));
             }
-            let mut entity = GeoEntity::new(id, "core.earthquakes", latitude, longitude, timestamp);
+            let mut entity = GeoEntity::new(id, "earthquakes", latitude, longitude, timestamp);
             entity.altitude = Some(depth_meters);
             entity.label = Some(place.to_owned());
             if let Value::Object(map) = properties {
@@ -170,7 +170,7 @@ mod tests {
         let entities = UsgsEarthquakeSource::parse_geojson(&payload).unwrap();
         assert_eq!(entities.len(), 1);
         assert_eq!(entities[0].id, "us7000test");
-        assert_eq!(entities[0].plugin_id, "core.earthquakes");
+        assert_eq!(entities[0].plugin_id, "earthquakes");
         assert_eq!(entities[0].altitude, Some(9_500.0));
     }
 }

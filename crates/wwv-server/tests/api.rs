@@ -10,7 +10,7 @@ use wwv_server::{router, AppState};
 
 fn test_state() -> AppState {
     AppState::new(vec![PluginManifest {
-        id: "core.earthquakes".into(),
+        id: "earthquakes".into(),
         name: "Earthquakes".into(),
         version: "0.1.0".into(),
         description: None,
@@ -55,7 +55,7 @@ async fn health_endpoint_reports_ok() {
 #[tokio::test]
 async fn entity_search_rejects_unauthenticated_requests() {
     let state = test_state();
-    let mut entity = GeoEntity::new("eq-1", "core.earthquakes", 35.0, -78.0, Utc::now());
+    let mut entity = GeoEntity::new("eq-1", "earthquakes", 35.0, -78.0, Utc::now());
     entity.label = Some("Test quake".into());
     state.store.upsert(entity);
 
@@ -90,7 +90,7 @@ async fn region_search_rejects_unauthenticated_requests() {
     let state = test_state();
     state.store.upsert(GeoEntity::new(
         "eq-1",
-        "core.earthquakes",
+        "earthquakes",
         35.0,
         -78.0,
         Utc::now(),

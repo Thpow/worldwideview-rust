@@ -15,6 +15,7 @@ use wasm_bindgen_futures::spawn_local;
 use wwv_core::filters::{apply_filters, FilterDefinition, FilterValue};
 use wwv_core::{GeoEntity, RenderingConfig};
 
+pub mod alerts;
 pub mod budget;
 pub mod globe_command;
 pub mod globe_snapshot;
@@ -85,6 +86,8 @@ struct FrontendState {
     filter_definitions: BTreeMap<String, Vec<FilterDefinition>>,
     catalog_manifests: BTreeMap<String, ManifestSummary>,
     dynamic_plugins: BTreeMap<String, DynamicPluginMeta>,
+    alert_rules: Vec<Value>,
+    alert_last_fired: BTreeMap<String, i64>,
 }
 
 impl FrontendState {
@@ -130,7 +133,67 @@ impl FrontendState {
         }
     }
 
+    fn evaluate_alert_matches(&mut self, plugin_id: &str, entities: &[GeoEntity]) {
+        if entities.is_empty() || self.alert_rules.is_empty() {
+            return;
+        }
+        let rules = self
+            .alert_rules
+            .iter()
+            .filter(|rule| {
+                rule.get("enabled")
+                    .and_then(Value::as_bool)
+                    .unwrap_or(false)
+                    && rule.get("pluginId").and_then(Value::as_str) == Some(plugin_id)
+            })
+            .cloned()
+            .collect::<Vec<_>>();
+        if rules.is_empty() {
+            return;
+        }
+        let now = js_sys::Date::now() as i64;
+        for entity in entities {
+            for rule in &rules {
+                if !alerts::evaluate_rule(rule, entity) {
+                    continue;
+                }
+                let Some(rule_id) = rule.get("id").and_then(Value::as_str) else {
+                    continue;
+                };
+                let key = format!("{rule_id}:{}", entity.id);
+                if self
+                    .alert_last_fired
+                    .get(&key)
+                    .is_some_and(|last| now - *last < 60_000)
+                {
+                    continue;
+                }
+                self.alert_last_fired.insert(key, now);
+                let summary = format!(
+                    "{} matched {} entity {}",
+                    rule.get("name").and_then(Value::as_str).unwrap_or("Alert"),
+                    plugin_id,
+                    entity.id
+                );
+                let body = serde_json::json!({
+                    "ruleId": rule_id,
+                    "pluginId": plugin_id,
+                    "entityId": entity.id,
+                    "summary": summary,
+                });
+                spawn_local(async move {
+                    let _ = post_json("/api/alerts/events", body).await;
+                });
+            }
+        }
+        if self.alert_last_fired.len() > 500 {
+            let cutoff = now - 60_000;
+            self.alert_last_fired.retain(|_, fired| *fired >= cutoff);
+        }
+    }
+
     fn replace_layer(&mut self, layer_id: &str, entities: Vec<GeoEntity>) {
+        self.evaluate_alert_matches(layer_id, &entities);
         self.store
             .entities_by_plugin
             .insert(layer_id.to_owned(), entities);
@@ -139,6 +202,7 @@ impl FrontendState {
 
     fn upsert(&mut self, entity: GeoEntity) {
         let plugin_id = entity.plugin_id.clone();
+        self.evaluate_alert_matches(&plugin_id, std::slice::from_ref(&entity));
         let entities = self
             .store
             .entities_by_plugin
@@ -853,6 +917,35 @@ fn trigger_dynamic_plugin_fetch(state: Rc<RefCell<FrontendState>>, plugin_id: St
             )),
         }
     });
+}
+
+async fn refresh_alert_rules(state: Rc<RefCell<FrontendState>>) {
+    if let Ok(value) = fetch_json("/api/alerts").await {
+        let rules = value
+            .get("rules")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
+        state.borrow_mut().alert_rules = rules;
+    }
+}
+
+fn schedule_alert_rules_refresh(state: Rc<RefCell<FrontendState>>) {
+    let tick_state = state.clone();
+    let closure = Closure::<dyn FnMut()>::once(move || {
+        let next_state = tick_state.clone();
+        spawn_local(async move {
+            refresh_alert_rules(next_state.clone()).await;
+            schedule_alert_rules_refresh(next_state);
+        });
+    });
+    let _ = web_sys::window()
+        .expect("window")
+        .set_timeout_with_callback_and_timeout_and_arguments_0(
+            closure.as_ref().unchecked_ref(),
+            60_000,
+        );
+    closure.forget();
 }
 
 fn schedule_dynamic_plugin_fetch(
@@ -1608,6 +1701,9 @@ pub fn start() {
     spawn_local(async move { refresh_layers(refresh_state).await });
     let marketplace_state = state.clone();
     spawn_local(async move { sync_marketplace_plugins(marketplace_state).await });
+    let alert_state = state.clone();
+    spawn_local(async move { refresh_alert_rules(alert_state).await });
+    schedule_alert_rules_refresh(state.clone());
     if let Some(button) = document().get_element_by_id("refreshButton") {
         let click_state = state.clone();
         let onclick = Closure::<dyn FnMut()>::new(move || {

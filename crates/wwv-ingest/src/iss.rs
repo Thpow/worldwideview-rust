@@ -21,7 +21,7 @@ impl IssPositionSource {
             client: reqwest::Client::new(),
             url: url.into(),
             manifest: PluginManifest {
-                id: "core.iss".into(),
+                id: "iss".into(),
                 name: "International Space Station".into(),
                 version: "0.1.0".into(),
                 description: Some("Live ISS position from Where the ISS at".into()),
@@ -92,7 +92,7 @@ impl IssPositionSource {
             .get("altitude")
             .and_then(Value::as_f64)
             .map(|kilometers| kilometers * 1_000.0);
-        let mut entity = GeoEntity::new("iss", "core.iss", latitude, longitude, timestamp);
+        let mut entity = GeoEntity::new("iss", "iss", latitude, longitude, timestamp);
         entity.altitude = altitude_meters;
         entity.speed = payload.get("velocity").and_then(Value::as_f64);
         entity.label = payload

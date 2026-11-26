@@ -29,7 +29,7 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - Marketplace JWT grant/callback/PKCE/credential encryption, verified-registry trust stamping, sideload/update checks, and complete CORS behavior remain incomplete.
 - Cloud tenant provisioning, workspace/instance/tier synchronization, cross-service nonce validation, setup-token completion, JWT/JWKS ticket issuance, organization/admin Better Auth plugin surfaces, and rate limiting remain incomplete.
 - Alert event read endpoints, auth revoke/keys verify/setup status, feedback, GlitchTip tunnel, agent publish/stream, camera extract/proxy/iframe/stream/test, and several system endpoints are absent or partial.
-- The scaffold still uses invented `core.earthquakes`/`core.iss` channel identifiers for live local ingestion; upstream production data channels are primarily external data-engine plugins.
+- The scaffold still uses invented `earthquakes`/`iss` channel identifiers for live local ingestion; upstream production data channels are primarily external data-engine plugins.
 - PostgreSQL-backed integration tests, frontend parity tests, load tests, security tests, and end-to-end browser validation are not yet complete.
 
 Do not make this repository public until these gaps are closed or explicitly accepted and the full parity validation passes.

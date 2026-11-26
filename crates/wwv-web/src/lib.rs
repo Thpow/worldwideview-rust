@@ -16,6 +16,7 @@ use wwv_core::GeoEntity;
 
 pub mod budget;
 pub mod filters;
+pub mod playback;
 pub mod state;
 use budget::{apply_entity_budget, resolve_layer_budget};
 use state::AppStore;

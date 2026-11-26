@@ -70,7 +70,7 @@ extern "C" {
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = getSelectionBehavior)]
     fn plugin_selection_behavior(plugin_id: &str, entity: JsValue) -> JsValue;
     #[wasm_bindgen(js_namespace = WwvPluginCache, js_name = set)]
-    fn cache_plugin_set(plugin_id: &str, entities: JsValue);
+    fn cache_plugin_set(plugin_id: &str, entities: JsValue, ttl_ms: f64);
     #[wasm_bindgen(js_namespace = WwvPluginCache, js_name = get)]
     fn cache_plugin_get(plugin_id: &str) -> js_sys::Promise;
     #[wasm_bindgen(js_namespace = WwvPluginStreamClient, js_name = subscribe)]
@@ -185,6 +185,7 @@ struct FrontendState {
     layer_search_query: String,
     source_catalog_search_query: String,
     marketplace_plugins: Vec<Value>,
+    active_config_tab: String,
 }
 
 impl FrontendState {
@@ -300,11 +301,15 @@ impl FrontendState {
 
     fn replace_layer(&mut self, layer_id: &str, entities: Vec<GeoEntity>) {
         self.evaluate_alert_matches(layer_id, &entities);
-        if self.dynamic_plugins.contains_key(layer_id) {
+        if self.dynamic_plugins.contains_key(layer_id) && self.store.data_config.cache_enabled {
             let entities_js = entities
                 .serialize(&serde_wasm_bindgen::Serializer::json_compatible())
                 .unwrap_or(JsValue::NULL);
-            cache_plugin_set(layer_id, entities_js);
+            cache_plugin_set(
+                layer_id,
+                entities_js,
+                self.store.data_config.cache_max_age as f64,
+            );
         }
         self.store
             .entities_by_plugin
@@ -1824,7 +1829,6 @@ fn render_alerts_panel(state: &FrontendState) {
             }));
         }
     }
-    set_hidden("alertsPanel", !state.alert_panel_open);
     let Some(body) = document().get_element_by_id("alertsPanelBody") else {
         return;
     };
@@ -2123,6 +2127,7 @@ fn render_ui(state: &FrontendState) {
     render_favorites(state);
     render_geojson_import(state);
     render_plugin_management(state);
+    render_data_config(state);
     if let Some(stack) = document().get_element_by_id("alertToastStack") {
         stack.set_inner_html("");
         for toast in &state.alert_toasts {
@@ -2630,17 +2635,14 @@ fn wire_alerts(state: &Rc<RefCell<FrontendState>>) {
         let onclick = Closure::<dyn FnMut()>::new(move || {
             {
                 let mut borrowed = click_state.borrow_mut();
-                borrowed.alert_panel_open = !borrowed.alert_panel_open;
-                if borrowed.alert_panel_open {
-                    borrowed.alert_unread_count = 0;
-                }
+                borrowed.alert_panel_open = true;
+                borrowed.alert_unread_count = 0;
                 borrowed.alert_ui_revision += 1;
                 render_alerts_panel(&borrowed);
             }
-            if click_state.borrow().alert_panel_open {
-                let refresh_state = click_state.clone();
-                spawn_local(async move { refresh_alert_rules(refresh_state).await });
-            }
+            set_config_tab("alerts");
+            let refresh_state = click_state.clone();
+            spawn_local(async move { refresh_alert_rules(refresh_state).await });
         });
         if let Some(element) = button.dyn_ref::<web_sys::HtmlElement>() {
             element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
@@ -2893,6 +2895,251 @@ fn set_hidden(id: &str, hidden: bool) {
         } else {
             let _ = element.class_list().remove_1("hidden");
         }
+    }
+}
+
+fn set_config_tab(tab: &str) {
+    for (panel_id, button_id, name) in [
+        ("configIntelTab", "configTabIntel", "intel"),
+        ("configFiltersTab", "configTabFilters", "filters"),
+        ("configOverlayTab", "configTabOverlay", "overlay"),
+        ("configAlertsTab", "configTabAlerts", "alerts"),
+    ] {
+        let active = tab == name;
+        if let Some(element) = document().get_element_by_id(panel_id) {
+            element
+                .class_list()
+                .toggle_with_force("hidden", !active)
+                .ok();
+        }
+        if let Some(element) = document().get_element_by_id(button_id) {
+            element
+                .class_list()
+                .toggle_with_force("panel-tab--active", active)
+                .ok();
+        }
+    }
+    APP_STATE.with(|slot| {
+        if let Some(state) = slot.borrow().as_ref() {
+            state.borrow_mut().active_config_tab = tab.to_owned();
+        }
+    });
+}
+
+fn render_data_config(state: &FrontendState) {
+    if let Some(intel) = document().get_element_by_id("configIntelContent") {
+        if let Some(entity) = &state.store.selected_entity {
+            intel.set_text_content(Some(&format!(
+                "{}\n\nPlugin: {}\nLatitude: {:.5}\nLongitude: {:.5}\nAltitude: {}\nTimestamp: {}",
+                entity.label.as_deref().unwrap_or("Unnamed entity"),
+                entity.plugin_id,
+                entity.latitude,
+                entity.longitude,
+                entity
+                    .altitude
+                    .map(|value| format!("{value:.0} m"))
+                    .unwrap_or_else(|| "—".into()),
+                entity.timestamp.to_rfc3339(),
+            )));
+        } else {
+            intel.set_inner_html(r#"<div class="config-empty">Select an entity on the globe to view intelligence details.</div>"#);
+        }
+    }
+    let config = &state.store.data_config;
+    if let Some(input) = document()
+        .get_element_by_id("cacheEnabled")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+    {
+        input.set_checked(config.cache_enabled);
+    }
+    for (id, value) in [
+        ("cacheMaxAge", config.cache_max_age as f64),
+        (
+            "maxConcurrentRequests",
+            config.max_concurrent_requests as f64,
+        ),
+        ("retryAttempts", config.retry_attempts as f64),
+    ] {
+        if let Some(input) = document()
+            .get_element_by_id(id)
+            .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+        {
+            input.set_value(&format!("{value:.0}"));
+        }
+    }
+    for element in selector_elements("[data-exp-feature]") {
+        let Ok(input) = element.dyn_into::<web_sys::HtmlInputElement>() else {
+            continue;
+        };
+        let checked = match input.get_attribute("data-exp-feature").as_deref() {
+            Some("predictive_loading") => config.experimental_features.predictive_loading,
+            Some("realtime_streaming") => config.experimental_features.realtime_streaming,
+            Some("clustering_enabled") => config.experimental_features.clustering_enabled,
+            Some("show_timeline_highlight") => config.experimental_features.show_timeline_highlight,
+            _ => false,
+        };
+        input.set_checked(checked);
+    }
+    if let Some(container) = document().get_element_by_id("activeLayerConfigs") {
+        let rows = config.polling_intervals.iter().filter(|(plugin_id, _)| {
+            state.store.layers.get(*plugin_id).is_some_and(|layer| layer.enabled)
+        }).map(|(plugin_id, interval)| {
+            let name = state.layer_names.get(plugin_id).map(String::as_str).unwrap_or(plugin_id);
+            format!(
+                r#"<div class="active-layer-config"><div class="active-layer-config__name">{} Layer</div><label>Polling Interval (ms)<input data-polling-plugin="{}" type="number" value="{}" /></label></div>"#,
+                escape_html(name), escape_html(plugin_id), interval
+            )
+        }).collect::<String>();
+        if rows.is_empty() {
+            container.set_inner_html(r#"<div class="config-empty">No layers enabled. Turn on a layer to configure it.</div>"#);
+        } else {
+            container.set_inner_html(&rows);
+        }
+    }
+}
+
+fn numeric_input_value(id: &str) -> Option<u64> {
+    document()
+        .get_element_by_id(id)
+        .and_then(|element| element.dyn_into::<web_sys::HtmlInputElement>().ok())
+        .and_then(|input| input.value().parse::<u64>().ok())
+}
+
+fn wire_data_config_panel(state: &Rc<RefCell<FrontendState>>) {
+    for (id, tab) in [
+        ("configTabIntel", "intel"),
+        ("configTabFilters", "filters"),
+        ("configTabOverlay", "overlay"),
+        ("configTabAlerts", "alerts"),
+    ] {
+        if let Some(button) = document()
+            .get_element_by_id(id)
+            .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
+        {
+            let onclick = Closure::<dyn FnMut()>::new(move || set_config_tab(tab));
+            button.set_onclick(Some(onclick.as_ref().unchecked_ref()));
+            onclick.forget();
+        }
+    }
+    if let Some(input) = document()
+        .get_element_by_id("cacheEnabled")
+        .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+    {
+        let input_state = state.clone();
+        let onchange = Closure::<dyn FnMut()>::new(move || {
+            if let Some(input) = document()
+                .get_element_by_id("cacheEnabled")
+                .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+            {
+                input_state.borrow_mut().store.data_config.cache_enabled = input.checked();
+            }
+        });
+        input.set_onchange(Some(onchange.as_ref().unchecked_ref()));
+        onchange.forget();
+    }
+    for (id, field) in [
+        ("cacheMaxAge", "cache"),
+        ("maxConcurrentRequests", "concurrent"),
+        ("retryAttempts", "retry"),
+    ] {
+        if let Some(input) = document()
+            .get_element_by_id(id)
+            .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+        {
+            let input_state = state.clone();
+            let onchange = Closure::<dyn FnMut()>::new(move || {
+                let Some(value) = numeric_input_value(id) else {
+                    return;
+                };
+                let mut borrowed = input_state.borrow_mut();
+                match field {
+                    "cache" => borrowed.store.data_config.cache_max_age = value,
+                    "concurrent" => {
+                        borrowed.store.data_config.max_concurrent_requests = value as u32
+                    }
+                    "retry" => borrowed.store.data_config.retry_attempts = value as u32,
+                    _ => {}
+                }
+            });
+            input.set_onchange(Some(onchange.as_ref().unchecked_ref()));
+            onchange.forget();
+        }
+    }
+    for element in selector_elements("[data-exp-feature]") {
+        let Ok(input) = element.dyn_into::<web_sys::HtmlInputElement>() else {
+            continue;
+        };
+        let Some(feature) = input.get_attribute("data-exp-feature") else {
+            continue;
+        };
+        let input_state = state.clone();
+        let onchange = Closure::<dyn FnMut()>::new(move || {
+            let Some(input) = document()
+                .query_selector(&format!("[data-exp-feature='{feature}']"))
+                .ok()
+                .flatten()
+                .and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok())
+            else {
+                return;
+            };
+            let mut borrowed = input_state.borrow_mut();
+            match feature.as_str() {
+                "predictive_loading" => {
+                    borrowed
+                        .store
+                        .data_config
+                        .experimental_features
+                        .predictive_loading = input.checked()
+                }
+                "realtime_streaming" => {
+                    borrowed
+                        .store
+                        .data_config
+                        .experimental_features
+                        .realtime_streaming = input.checked()
+                }
+                "clustering_enabled" => {
+                    borrowed
+                        .store
+                        .data_config
+                        .experimental_features
+                        .clustering_enabled = input.checked()
+                }
+                "show_timeline_highlight" => {
+                    borrowed
+                        .store
+                        .data_config
+                        .experimental_features
+                        .show_timeline_highlight = input.checked()
+                }
+                _ => {}
+            }
+        });
+        input.set_onchange(Some(onchange.as_ref().unchecked_ref()));
+        onchange.forget();
+    }
+    if let Some(container) = document().get_element_by_id("activeLayerConfigs") {
+        let input_state = state.clone();
+        let oninput = Closure::<dyn FnMut(web_sys::Event)>::new(move |event: web_sys::Event| {
+            let Some(target) = event.target() else { return };
+            let Ok(input) = target.dyn_into::<web_sys::HtmlInputElement>() else {
+                return;
+            };
+            let Some(plugin_id) = input.get_attribute("data-polling-plugin") else {
+                return;
+            };
+            let Ok(interval) = input.value().parse::<u64>() else {
+                return;
+            };
+            input_state
+                .borrow_mut()
+                .store
+                .set_polling_interval(&plugin_id, interval);
+        });
+        if let Some(element) = container.dyn_ref::<web_sys::HtmlElement>() {
+            element.set_oninput(Some(oninput.as_ref().unchecked_ref()));
+        }
+        oninput.forget();
     }
 }
 
@@ -3198,13 +3445,17 @@ fn trigger_dynamic_plugin_fetch(state: Rc<RefCell<FrontendState>>, plugin_id: St
     }
     state.borrow_mut().store.set_layer_loading(&plugin_id, true);
     spawn_local(async move {
-        if let Ok(cached) = wasm_bindgen_futures::JsFuture::from(cache_plugin_get(&plugin_id)).await
-        {
-            let entities =
-                serde_wasm_bindgen::from_value::<Vec<GeoEntity>>(cached).unwrap_or_default();
-            if !entities.is_empty() {
-                state.borrow_mut().replace_layer(&plugin_id, entities);
-                sync(&state);
+        let cache_enabled = state.borrow().store.data_config.cache_enabled;
+        if cache_enabled {
+            if let Ok(cached) =
+                wasm_bindgen_futures::JsFuture::from(cache_plugin_get(&plugin_id)).await
+            {
+                let entities =
+                    serde_wasm_bindgen::from_value::<Vec<GeoEntity>>(cached).unwrap_or_default();
+                if !entities.is_empty() {
+                    state.borrow_mut().replace_layer(&plugin_id, entities);
+                    sync(&state);
+                }
             }
         }
         let time_range = {
@@ -3376,7 +3627,16 @@ fn schedule_dynamic_plugin_fetch(
                     }
                 }
             }
-            schedule_dynamic_plugin_fetch(next_state, next_plugin, interval_ms);
+            let configured_interval = next_state
+                .borrow()
+                .store
+                .data_config
+                .polling_intervals
+                .get(&next_plugin)
+                .copied()
+                .unwrap_or(interval_ms as u64)
+                .clamp(1_000, 3_600_000) as u32;
+            schedule_dynamic_plugin_fetch(next_state, next_plugin, configured_interval);
         });
     });
     let _ = web_sys::window()
@@ -3511,6 +3771,12 @@ async fn sync_marketplace_plugins(state: Rc<RefCell<FrontendState>>) {
                 borrowed.alert_ui_revision += 1;
             }
             borrowed
+                .store
+                .data_config
+                .polling_intervals
+                .entry(plugin_id.clone())
+                .or_insert(interval_ms as u64);
+            borrowed
                 .catalog_manifests
                 .insert(plugin_id.clone(), summary.clone());
         }
@@ -3604,7 +3870,7 @@ fn persist_map_config(config: &state::MapConfig) {
         "showOsmBuildings": config.show_osm_buildings,
         "weatherOverlay": config.weather_overlay,
     });
-    document()
+    let _ = document()
         .unchecked_into::<web_sys::HtmlDocument>()
         .set_cookie(&format!(
             "wwv_graphics={}; path=/; max-age=31536000",
@@ -4075,19 +4341,6 @@ fn confirm_geojson_import(state: Rc<RefCell<FrontendState>>) {
 }
 
 fn wire_geojson_import(state: &Rc<RefCell<FrontendState>>) {
-    let bind_click = |id: &str, handler: Box<dyn Fn()>, state: Rc<RefCell<FrontendState>>| {
-        if let Some(element) = document()
-            .get_element_by_id(id)
-            .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
-        {
-            let onclick = Closure::<dyn FnMut()>::new(move || {
-                let _ = &state;
-                handler();
-            });
-            element.set_onclick(Some(onclick.as_ref().unchecked_ref()));
-            onclick.forget();
-        }
-    };
     if let Some(button) = document()
         .get_element_by_id("openGeojsonImport")
         .and_then(|e| e.dyn_into::<web_sys::HtmlElement>().ok())
@@ -4253,10 +4506,6 @@ fn wire_layer_search(state: &Rc<RefCell<FrontendState>>) {
         input.set_oninput(Some(oninput.as_ref().unchecked_ref()));
         oninput.forget();
     }
-}
-
-fn favorite_key(entity: &GeoEntity) -> (String, String) {
-    (entity.id.clone(), entity.plugin_id.clone())
 }
 
 fn render_favorites(state: &FrontendState) {
@@ -5207,6 +5456,8 @@ pub fn start() {
     wire_geojson_import(&state);
     wire_layer_search(&state);
     wire_plugin_management(&state);
+    wire_data_config_panel(&state);
+    set_config_tab("intel");
     let plugins_state = state.clone();
     spawn_local(async move { refresh_plugin_management(plugins_state).await });
     render_geojson_import(&state.borrow());

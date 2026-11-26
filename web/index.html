@@ -46,10 +46,6 @@
           </div>
           <input id="layerSearch" class="layer-search" type="search" placeholder="Search layers…" /><div class="source-catalog"><input id="sourceCatalogSearch" class="layer-search" type="search" placeholder="Search inactive sources…" /><select id="sourceCatalogSelect" aria-label="Inactive data sources"><option value="">Activate a data source…</option></select><button id="sourceActivateButton" type="button">Activate</button></div>
           <div id="layerList" class="layer-list"></div>
-          <section class="filter-area" aria-label="Dynamic data filters">
-            <p class="eyebrow">Data filters</p>
-            <div id="filterPanel" class="filter-panel"></div>
-          </section>
           <div class="summary">
             <span>Entities</span>
             <strong id="entityCount">0</strong>
@@ -93,6 +89,31 @@
           </div>
         </div>
       </aside>
+      <aside id="configPanel" class="hud config-panel" aria-label="Data configuration">
+        <div class="sidebar-title">Data Configuration</div>
+        <div class="panel-tabs config-tabs" role="tablist">
+          <button id="configTabIntel" class="panel-tab panel-tab--active" type="button" title="Intel">Intel</button>
+          <button id="configTabFilters" class="panel-tab" type="button" title="Filters">Filters</button>
+          <button id="configTabOverlay" class="panel-tab" type="button" title="Config & Overlay">Config</button>
+          <button id="configTabAlerts" class="panel-tab" type="button" title="Alerts">Alerts</button>
+        </div>
+        <div id="configIntelTab" class="config-tab"><div class="config-section-title">Intelligence</div><div id="configIntelContent" class="config-intel"></div></div>
+        <div id="configFiltersTab" class="config-tab hidden"><div class="config-section-title">Entity Filters</div><div id="filterPanel" class="filter-panel"></div></div>
+        <div id="configOverlayTab" class="config-tab hidden">
+          <div class="config-section-title">Active Layer Configs</div><div id="activeLayerConfigs"></div>
+          <div class="config-section-title">Cache & Limits</div>
+          <label class="config-row"><span>Enable Cache</span><input id="cacheEnabled" type="checkbox" /></label>
+          <label class="config-row"><span>Cache Max Age (ms)</span><input id="cacheMaxAge" type="number" /></label>
+          <label class="config-row"><span>Max Concurrent Req</span><input id="maxConcurrentRequests" type="number" /></label>
+          <label class="config-row"><span>Retry Attempts</span><input id="retryAttempts" type="number" /></label>
+          <div class="config-section-title">Experimental Features</div>
+          <label class="config-row"><span>Predictive Loading</span><input data-exp-feature="predictive_loading" type="checkbox" /></label>
+          <label class="config-row"><span>Realtime Streaming</span><input data-exp-feature="realtime_streaming" type="checkbox" /></label>
+          <label class="config-row"><span>Clustering</span><input data-exp-feature="clustering_enabled" type="checkbox" /></label>
+          <label class="config-row"><span>Timeline Data Highlights</span><input data-exp-feature="show_timeline_highlight" type="checkbox" /></label>
+        </div>
+        <div id="configAlertsTab" class="config-tab hidden"><div class="config-section-title">Alerts</div><div id="alertsPanelBody"></div></div>
+      </aside>
       <aside id="authPanel" class="hud auth-panel hidden" aria-label="Account sign in">
         <div class="panel-header"><p class="eyebrow">Account access</p><button id="authClose" type="button">Close</button></div>
         <label>Display name<input id="authName" type="text" autocomplete="name" /></label>
@@ -126,10 +147,6 @@
           <div class="timeline__time-labels"><span id="timelineStart" class="timeline__time"></span><span id="timelineCurrent" class="timeline__time timeline__time--current"></span><span id="timelineEnd" class="timeline__time"></span></div>
         </div>
       </aside>
-      <aside id="alertsPanel" class="hud alerts-panel hidden" aria-label="Alert rules">
-        <div class="panel-header"><p class="eyebrow">Alert rules</p><button id="alertsClose" type="button">Close</button></div>
-        <div id="alertsPanelBody"></div>
-      </aside>
       <aside id="detailsPanel" class="hud details hidden" aria-label="Selected entity details">
         <div class="panel-header">
           <p class="eyebrow">Entity intel</p>
@@ -156,7 +173,7 @@
       </footer>
     </main>
     <script src="/vendor/cesium/Cesium.js"></script>
-    <script src="/cesium-bridge.js?v=0.72.1"></script>
-    <script type="module" src="/app.js?v=0.72.1"></script>
+    <script src="/cesium-bridge.js?v=0.73.0"></script>
+    <script type="module" src="/app.js?v=0.73.0"></script>
   </body>
 </html>

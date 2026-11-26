@@ -47,9 +47,21 @@ window.WwvPluginStreamClient = {
   engine(pluginUrl) {
     const key = pluginUrl;
     if (!this.engines.has(key)) {
-      this.engines.set(key, { ws: null, subscriptions: new Set(), reconnectAttempts: 0, reconnectTimer: null, cleanupTimer: null, stableTimer: null, frozen: false });
+      this.engines.set(key, { ws: null, subscriptions: new Set(), reconnectAttempts: 0, reconnectTimer: null, cleanupTimer: null, stableTimer: null, frozen: false, awaitingWelcome: false, authTimeoutTimer: null });
     }
     return this.engines.get(key);
+  },
+  ticketAuthEnabledForPlugin(pluginId) {
+    const configured = Array.isArray(window.WWV_TICKET_AUTH_PLUGINS) ? window.WWV_TICKET_AUTH_PLUGINS : [];
+    return configured.includes(pluginId);
+  },
+  async fetchPluginTicket(pluginId) {
+    const response = await fetch(`/api/auth/ticket?pluginId=${encodeURIComponent(pluginId)}`);
+    if (!response.ok) throw new Error(`ticket fetch failed (${response.status})`);
+    const data = await response.json();
+    if (data.noCredential) return null;
+    if (!data.token) throw new Error("ticket response missing token");
+    return data.token;
   },
   connect(url) {
     const engine = this.engines.get(url);
@@ -59,13 +71,36 @@ window.WwvPluginStreamClient = {
     ws.onopen = () => {
       clearTimeout(engine.stableTimer);
       engine.stableTimer = setTimeout(() => { engine.reconnectAttempts = 0; }, 5000);
-      for (const pluginId of engine.subscriptions) this.send(engine, { action: "subscribe", pluginId });
+      const ticketPlugin = [...engine.subscriptions].find((id) => this.ticketAuthEnabledForPlugin(id));
+      if (!ticketPlugin) {
+        for (const pluginId of engine.subscriptions) this.send(engine, { action: "subscribe", pluginId });
+        return;
+      }
+      engine.awaitingWelcome = true;
+      this.fetchPluginTicket(ticketPlugin).then((ticket) => {
+        if (!ticket) {
+          engine.awaitingWelcome = false;
+          for (const pluginId of engine.subscriptions) this.send(engine, { action: "subscribe", pluginId });
+          return;
+        }
+        this.send(engine, { type: "auth", v: 1, token: ticket });
+        clearTimeout(engine.authTimeoutTimer);
+        engine.authTimeoutTimer = setTimeout(() => {
+          if (engine.awaitingWelcome) engine.ws?.close();
+        }, 3000);
+      }).catch((error) => {
+        console.error("plugin ticket fetch failed", error);
+        engine.ws?.close();
+      });
     };
     ws.onmessage = (event) => {
       try { this.handleFrame(JSON.parse(event.data)); } catch (error) { console.error("plugin stream frame failed", error); }
     };
     ws.onclose = () => {
       if (engine.ws === ws) engine.ws = null;
+      engine.awaitingWelcome = false;
+      clearTimeout(engine.authTimeoutTimer);
+      engine.authTimeoutTimer = null;
       clearTimeout(engine.stableTimer);
       engine.stableTimer = null;
       if (!engine.subscriptions.size || engine.frozen) return;
@@ -85,7 +120,7 @@ window.WwvPluginStreamClient = {
     engine.cleanupTimer = null;
     engine.subscriptions.add(pluginId);
     this.connect(url);
-    this.send(engine, { action: "subscribe", pluginId });
+    if (!engine.awaitingWelcome) this.send(engine, { action: "subscribe", pluginId });
   },
   unsubscribe(pluginId, url) {
     const engine = this.engines.get(url);
@@ -102,6 +137,16 @@ window.WwvPluginStreamClient = {
     }
   },
   handleFrame(frame) {
+    if (frame.type === "welcome") {
+      for (const engine of this.engines.values()) {
+        if (!engine.awaitingWelcome) continue;
+        engine.awaitingWelcome = false;
+        clearTimeout(engine.authTimeoutTimer);
+        engine.authTimeoutTimer = null;
+        for (const pluginId of engine.subscriptions) this.send(engine, { action: "subscribe", pluginId });
+      }
+      return;
+    }
     if (!frame.pluginId) return;
     const pluginId = this.normalizePluginId(frame.pluginId);
     if (frame.type === "status") {

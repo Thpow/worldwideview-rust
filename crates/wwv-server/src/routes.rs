@@ -69,6 +69,7 @@ pub fn router(state: AppState) -> Router {
                 .route("/api/mcp/invocations", get(drain_mcp_invocations))
                 .route("/api/mcp/results", post(write_mcp_result))
                 .route("/api/stream", get(stream_events))
+                .route("/api/public-config.js", get(public_config_js))
                 .route("/api/globe/commands/stream", get(stream_globe_commands))
                 .fallback_service(
                     SetResponseHeaderLayer::overriding(
@@ -80,6 +81,26 @@ pub fn router(state: AppState) -> Router {
                 .layer(TraceLayer::new_for_http()),
         )
         .with_state(state)
+}
+
+async fn public_config_js() -> ([(header::HeaderName, &'static str); 1], String) {
+    let configured = std::env::var("WWV_TICKET_AUTH_PLUGINS").unwrap_or_default();
+    let plugins = configured
+        .split(',')
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+        .collect::<Vec<_>>();
+    let body = format!(
+        "window.WWV_TICKET_AUTH_PLUGINS={};",
+        serde_json::to_string(&plugins).unwrap_or_else(|_| "[]".into())
+    );
+    (
+        [(
+            header::CONTENT_TYPE,
+            "application/javascript; charset=utf-8",
+        )],
+        body,
+    )
 }
 
 async fn health(State(state): State<AppState>) -> Json<Value> {

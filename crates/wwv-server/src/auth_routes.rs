@@ -308,6 +308,29 @@ async fn verify_key(
     Ok(Json(result))
 }
 
+async fn plugin_ticket(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    axum::extract::Query(query): axum::extract::Query<std::collections::HashMap<String, String>>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    if authenticate_session(&state, &headers).await.is_none() {
+        return Err((
+            StatusCode::UNAUTHORIZED,
+            Json(json!({"error":"Unauthorized"})),
+        ));
+    }
+    if query.get("pluginId").is_none_or(|id| id.is_empty()) {
+        return Err((
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"Missing pluginId"})),
+        ));
+    }
+    // Marketplace credential exchange is not yet configured in the Rust
+    // translation; upstream returns this exact no-credential branch when the
+    // user has not connected a marketplace credential.
+    Ok(Json(json!({"noCredential":true})))
+}
+
 pub fn auth_router() -> Router<AppState> {
     Router::new()
         .route("/api/ba/sign-up/email", post(sign_up_email))
@@ -320,4 +343,5 @@ pub fn auth_router() -> Router<AppState> {
         )
         .route("/api/auth/revoke", post(revoke_sessions))
         .route("/api/keys/verify", post(verify_key))
+        .route("/api/auth/ticket", get(plugin_ticket))
 }

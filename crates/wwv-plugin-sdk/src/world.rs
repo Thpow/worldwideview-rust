@@ -20,13 +20,7 @@ pub type SettingsCallback = Arc<dyn Fn(&str) -> Option<Value> + Send + Sync>;
 pub type PlaybackModeCallback = Arc<dyn Fn() -> bool + Send + Sync>;
 pub type CurrentTimeCallback = Arc<dyn Fn() -> DateTime<Utc> + Send + Sync>;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub enum Edition {
-    Local,
-    Cloud,
-    Demo,
-}
+pub use wwv_core::Edition;
 
 /// Host-provided plugin execution context. Function-valued upstream context
 /// properties are represented as sharable callbacks; the wire-visible data and

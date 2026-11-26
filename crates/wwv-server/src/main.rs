@@ -1,6 +1,8 @@
 use std::time::Duration;
 use tracing::info;
+use wwv_core::Edition;
 use wwv_ingest::{IngestScheduler, IssPositionSource, SourceRegistration, UsgsEarthquakeSource};
+use wwv_persistence::{ApiKeySigner, Database};
 use wwv_server::{router, AppState};
 
 #[tokio::main]
@@ -26,7 +28,28 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     ));
 
     let manifests = scheduler.manifests();
-    let state = AppState::new(manifests);
+    let mut state = AppState::new(manifests);
+    if let Ok(database_url) = std::env::var("DATABASE_URL") {
+        let database = Database::connect(&database_url).await?;
+        database.migrate().await?;
+        let edition = match std::env::var("NEXT_PUBLIC_WWV_EDITION")
+            .or_else(|_| std::env::var("WWV_EDITION"))
+            .as_deref()
+        {
+            Ok("cloud") => Edition::Cloud,
+            Ok("demo") => Edition::Demo,
+            _ => Edition::Local,
+        };
+        let signer = ApiKeySigner::from_env(edition)?;
+        let secure_cookies = std::env::var("NEXT_PUBLIC_APP_URL")
+            .or_else(|_| std::env::var("BETTER_AUTH_URL"))
+            .map(|url| url.starts_with("https://"))
+            .unwrap_or(false);
+        state = state.with_auth(database, signer, secure_cookies);
+        info!("PostgreSQL persistence and auth enabled");
+    } else {
+        info!("DATABASE_URL not set; auth and persistence endpoints return 503");
+    }
 
     if std::env::var("WWV_ENABLE_LIVE_INGEST").as_deref() == Ok("true") {
         scheduler.start(state.store.clone(), state.bus.clone());

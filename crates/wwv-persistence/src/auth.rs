@@ -1,0 +1,370 @@
+use base64::engine::general_purpose::URL_SAFE_NO_PAD;
+use base64::Engine;
+use chrono::{DateTime, Utc};
+use hmac::{Hmac, Mac};
+use rand::RngCore;
+use serde::{Deserialize, Serialize};
+use sha2::Sha256;
+use sqlx::{FromRow, PgPool};
+use subtle::ConstantTimeEq;
+use uuid::Uuid;
+use wwv_core::Edition;
+
+type HmacSha256 = Hmac<Sha256>;
+
+#[derive(Debug, thiserror::Error)]
+pub enum AuthError {
+    #[error(
+        "API_KEY_HMAC_SECRET must be set and distinct from BETTER_AUTH_SECRET in {edition} edition"
+    )]
+    MissingDistinctSigningKey { edition: &'static str },
+    #[error("API_KEY_HMAC_SECRET (or BETTER_AUTH_SECRET) must be set")]
+    MissingSigningKey,
+    #[error(transparent)]
+    Database(#[from] sqlx::Error),
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct GeneratedKey {
+    pub prefix: String,
+    pub secret: String,
+    pub hashed_secret: String,
+    pub full_token: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct AuthenticatedKey {
+    pub user_id: String,
+    pub key_id: String,
+}
+
+#[derive(Clone)]
+pub struct ApiKeySigner {
+    signing_key: String,
+}
+
+impl ApiKeySigner {
+    pub fn from_env(edition: Edition) -> Result<Self, AuthError> {
+        let dedicated = std::env::var("API_KEY_HMAC_SECRET").ok();
+        let fallback = std::env::var("BETTER_AUTH_SECRET").ok();
+        match edition {
+            Edition::Cloud | Edition::Demo => {
+                let Some(key) = dedicated.filter(|value| !value.is_empty()) else {
+                    return Err(AuthError::MissingDistinctSigningKey {
+                        edition: edition.as_str(),
+                    });
+                };
+                if fallback.as_deref() == Some(key.as_str()) {
+                    return Err(AuthError::MissingDistinctSigningKey {
+                        edition: edition.as_str(),
+                    });
+                }
+                Ok(Self { signing_key: key })
+            }
+            Edition::Local => {
+                let key = dedicated
+                    .or(fallback)
+                    .filter(|value| !value.is_empty())
+                    .ok_or(AuthError::MissingSigningKey)?;
+                Ok(Self { signing_key: key })
+            }
+        }
+    }
+
+    pub fn hmac_hex(&self, secret: &str) -> String {
+        let mut mac = HmacSha256::new_from_slice(self.signing_key.as_bytes())
+            .expect("HMAC accepts keys of any size");
+        mac.update(secret.as_bytes());
+        hex::encode(mac.finalize().into_bytes())
+    }
+
+    pub fn generate_api_key(&self) -> GeneratedKey {
+        let mut prefix_bytes = [0u8; 6];
+        rand::rng().fill_bytes(&mut prefix_bytes);
+        let mut secret_bytes = [0u8; 32];
+        rand::rng().fill_bytes(&mut secret_bytes);
+        let prefix = format!("wwv_{}", URL_SAFE_NO_PAD.encode(prefix_bytes));
+        let secret = URL_SAFE_NO_PAD.encode(secret_bytes);
+        let hashed_secret = self.hmac_hex(&secret);
+        GeneratedKey {
+            full_token: format!("{prefix}.{secret}"),
+            prefix,
+            secret,
+            hashed_secret,
+        }
+    }
+
+    /// Direct translation of upstream `authenticateApiKey` token parsing and
+    /// constant-work comparison. It returns `None` for malformed tokens,
+    /// lookup misses, database failures, and invalid secrets.
+    pub async fn authenticate_api_key(
+        &self,
+        pool: &PgPool,
+        authorization: Option<&str>,
+    ) -> Option<AuthenticatedKey> {
+        let header = authorization?.strip_prefix("Bearer ")?.trim();
+        let (prefix, secret) = header.split_once('.')?;
+        let row = sqlx::query_as::<_, UserApiKeySecretRow>(
+            r#"SELECT id, "userId", "hashedSecret" FROM user_api_keys WHERE prefix = $1"#,
+        )
+        .bind(prefix)
+        .fetch_optional(pool)
+        .await
+        .ok()?;
+        let supplied = hex::decode(self.hmac_hex(secret)).ok()?;
+        let stored_hex = row
+            .as_ref()
+            .map(|row| row.hashed_secret.clone())
+            .unwrap_or_else(|| self.hmac_hex("__wwv_dummy__"));
+        let stored = hex::decode(stored_hex).ok()?;
+        let valid = supplied.ct_eq(&stored).unwrap_u8() == 1;
+        let row = row?;
+        if !valid {
+            return None;
+        }
+        // Upstream intentionally does not block the request on lastUsedAt.
+        let pool = pool.clone();
+        let id = row.id.clone();
+        tokio::spawn(async move {
+            let _ = sqlx::query(r#"UPDATE user_api_keys SET "lastUsedAt" = now() WHERE id = $1"#)
+                .bind(id)
+                .execute(&pool)
+                .await;
+        });
+        Some(AuthenticatedKey {
+            user_id: row.user_id,
+            key_id: row.id,
+        })
+    }
+}
+
+#[derive(FromRow)]
+struct UserApiKeySecretRow {
+    id: String,
+    #[sqlx(rename = "userId")]
+    user_id: String,
+    #[sqlx(rename = "hashedSecret")]
+    hashed_secret: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
+pub struct User {
+    pub id: String,
+    pub name: String,
+    pub email: String,
+    #[sqlx(rename = "emailVerified")]
+    #[serde(rename = "emailVerified")]
+    pub email_verified: bool,
+    pub image: Option<String>,
+    pub role: String,
+    #[sqlx(rename = "createdAt")]
+    #[serde(rename = "createdAt")]
+    pub created_at: DateTime<Utc>,
+    #[sqlx(rename = "updatedAt")]
+    #[serde(rename = "updatedAt")]
+    pub updated_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
+pub struct Session {
+    pub id: String,
+    #[sqlx(rename = "userId")]
+    #[serde(rename = "userId")]
+    pub user_id: String,
+    pub token: String,
+    #[sqlx(rename = "expiresAt")]
+    #[serde(rename = "expiresAt")]
+    pub expires_at: DateTime<Utc>,
+}
+
+pub async fn create_session(
+    pool: &PgPool,
+    user_id: &str,
+    token: &str,
+    expires_at: DateTime<Utc>,
+) -> Result<Session, sqlx::Error> {
+    let id = Uuid::new_v4().to_string();
+    sqlx::query_as::<_, Session>(
+        r#"INSERT INTO session (id, "userId", token, "expiresAt") VALUES ($1,$2,$3,$4)
+        RETURNING id, "userId", token, "expiresAt""#,
+    )
+    .bind(&id)
+    .bind(user_id)
+    .bind(token)
+    .bind(expires_at)
+    .fetch_one(pool)
+    .await
+}
+
+pub async fn get_session_user(pool: &PgPool, token: &str) -> Result<Option<User>, sqlx::Error> {
+    sqlx::query_as::<_, User>(
+        r#"SELECT u.id,u.name,u.email,u."emailVerified",u.image,u.role,u."createdAt",u."updatedAt"
+        FROM session s JOIN "user" u ON u.id = s."userId"
+        WHERE s.token = $1 AND s."expiresAt" > now()"#,
+    )
+    .bind(token)
+    .fetch_optional(pool)
+    .await
+}
+
+pub async fn insert_user_api_key(
+    pool: &PgPool,
+    user_id: &str,
+    tenant_id: Option<&str>,
+    name: &str,
+    key: &GeneratedKey,
+) -> Result<String, sqlx::Error> {
+    let id = Uuid::new_v4().to_string();
+    sqlx::query(
+        r#"INSERT INTO user_api_keys (id,"userId","tenantId",prefix,"hashedSecret",name) VALUES ($1,$2,$3,$4,$5,$6)"#,
+    )
+    .bind(&id)
+    .bind(user_id)
+    .bind(tenant_id)
+    .bind(&key.prefix)
+    .bind(&key.hashed_secret)
+    .bind(name)
+    .execute(pool)
+    .await?;
+    Ok(id)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn generated_key_matches_upstream_shape() {
+        let signer = ApiKeySigner {
+            signing_key: "test-signing-key".into(),
+        };
+        let key = signer.generate_api_key();
+        assert!(key.prefix.starts_with("wwv_"));
+        assert_eq!(key.prefix.len(), 12);
+        assert_eq!(key.secret.len(), 43);
+        assert_eq!(key.full_token, format!("{}.{}", key.prefix, key.secret));
+        assert_eq!(key.hashed_secret.len(), 64);
+    }
+}
+
+#[derive(Debug, thiserror::Error)]
+pub enum CredentialError {
+    #[error("password is too weak")]
+    WeakPassword,
+    #[error("invalid email or password")]
+    InvalidCredentials,
+    #[error(transparent)]
+    Database(#[from] sqlx::Error),
+    #[error(transparent)]
+    PasswordHash(#[from] bcrypt::BcryptError),
+}
+
+/// Minimum zxcvbn-style score in upstream (`MIN_PASSWORD_SCORE = 2`). Rust does
+/// not share the exact zxcvbn-ts dictionaries, so this foundation preserves
+/// the score threshold and uses a conservative structural estimate until the
+/// dedicated scoring crate/wasm bundle is translated.
+pub fn evaluate_password_strength(password: &str) -> (u8, String) {
+    if password.is_empty() {
+        return (0, "Password is empty.".into());
+    }
+    let mut classes = 0;
+    classes += password.bytes().any(|b| b.is_ascii_lowercase()) as u8;
+    classes += password.bytes().any(|b| b.is_ascii_uppercase()) as u8;
+    classes += password.bytes().any(|b| b.is_ascii_digit()) as u8;
+    classes += password.bytes().any(|b| !b.is_ascii_alphanumeric()) as u8;
+    let score = if password.len() >= 16 && classes >= 3 {
+        4
+    } else if password.len() >= 10 && classes >= 2 {
+        3
+    } else if password.len() >= 8 {
+        2
+    } else if password.len() >= 6 {
+        1
+    } else {
+        0
+    };
+    let feedback = match score {
+        4 | 3 => "Password is strong.".into(),
+        2 => "Password is acceptable.".into(),
+        _ => "Password is too weak.".into(),
+    };
+    (score, feedback)
+}
+
+pub fn hash_password(password: &str) -> Result<String, CredentialError> {
+    let (score, _) = evaluate_password_strength(password);
+    if score < 2 {
+        return Err(CredentialError::WeakPassword);
+    }
+    Ok(bcrypt::hash(password, bcrypt::DEFAULT_COST)?)
+}
+
+pub fn verify_password(password: &str, hash: &str) -> Result<bool, CredentialError> {
+    Ok(bcrypt::verify(password, hash)?)
+}
+
+pub async fn create_user_with_password(
+    pool: &PgPool,
+    name: &str,
+    email: &str,
+    password: &str,
+) -> Result<User, CredentialError> {
+    let password_hash = hash_password(password)?;
+    let user_id = Uuid::new_v4().to_string();
+    let account_id = Uuid::new_v4().to_string();
+    let mut tx = pool.begin().await?;
+    let user = sqlx::query_as::<_, User>(
+        r#"INSERT INTO "user" (id,name,email) VALUES ($1,$2,$3)
+        RETURNING id,name,email,"emailVerified",image,role,"createdAt","updatedAt""#,
+    )
+    .bind(&user_id)
+    .bind(name)
+    .bind(email)
+    .fetch_one(&mut *tx)
+    .await?;
+    sqlx::query(
+        r#"INSERT INTO account (id,"userId","accountId","providerId",password) VALUES ($1,$2,$3,'credential',$4)"#,
+    )
+    .bind(account_id)
+    .bind(&user_id)
+    .bind(&user_id)
+    .bind(password_hash)
+    .execute(&mut *tx)
+    .await?;
+    tx.commit().await?;
+    Ok(user)
+}
+
+#[derive(FromRow)]
+struct CredentialRow {
+    #[sqlx(rename = "userId")]
+    user_id: String,
+    password: Option<String>,
+}
+
+/// Credential verification against the Better Auth-compatible `account` table.
+/// Missing users, missing credential accounts, malformed hashes, and wrong
+/// passwords all collapse to `InvalidCredentials`.
+pub async fn authenticate_password(
+    pool: &PgPool,
+    email: &str,
+    password: &str,
+) -> Result<String, CredentialError> {
+    let row = sqlx::query_as::<_, CredentialRow>(
+        r#"SELECT a."userId",a.password FROM account a JOIN "user" u ON u.id=a."userId"
+        WHERE u.email=$1 AND a."providerId"='credential'"#,
+    )
+    .bind(email)
+    .fetch_optional(pool)
+    .await?;
+    let Some(row) = row else {
+        return Err(CredentialError::InvalidCredentials);
+    };
+    let Some(hash) = row.password else {
+        return Err(CredentialError::InvalidCredentials);
+    };
+    if !verify_password(password, &hash).unwrap_or(false) {
+        return Err(CredentialError::InvalidCredentials);
+    }
+    Ok(row.user_id)
+}

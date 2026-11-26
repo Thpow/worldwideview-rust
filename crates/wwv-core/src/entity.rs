@@ -117,3 +117,23 @@ mod tests {
         assert!(json.get("position").is_none());
     }
 }
+
+/// Runtime deployment edition wire value shared by auth, plugins, and server
+/// configuration.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Edition {
+    Local,
+    Cloud,
+    Demo,
+}
+
+impl Edition {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Local => "local",
+            Self::Cloud => "cloud",
+            Self::Demo => "demo",
+        }
+    }
+}

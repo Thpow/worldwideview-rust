@@ -6,7 +6,7 @@ pub mod store;
 pub mod validation;
 
 pub use bus::{DataBus, LayerEvent};
-pub use entity::{GeoEntity, GeoPosition};
+pub use entity::{Edition, GeoEntity, GeoPosition};
 pub use manifest::{
     parse_wwv_manifest_value, DataSourceAuth, DataSourceConfig, FieldMapping,
     LocalDataSourceDeclaration, McpToolDeclaration, PluginCategory, PluginCompatibility,

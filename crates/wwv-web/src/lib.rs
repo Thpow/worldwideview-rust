@@ -88,6 +88,14 @@ struct ManifestSummary {
     #[serde(default)]
     trust: Option<String>,
     #[serde(default)]
+    description: Option<String>,
+    #[serde(default)]
+    icon: Option<String>,
+    #[serde(default)]
+    entry: Option<String>,
+    #[serde(default)]
+    category: Option<String>,
+    #[serde(default)]
     rendering: Option<RenderingConfig>,
     #[serde(rename = "mcpTools", default)]
     mcp_tools: Vec<Value>,
@@ -2760,91 +2768,240 @@ fn render_ui(state: &FrontendState) {
             ids.push(id.clone())
         }
     }
+    ids.sort_by(|left, right| {
+        let category_of = |id: &String| {
+            state
+                .catalog_manifests
+                .get(id)
+                .and_then(|manifest| manifest.category.clone())
+                .unwrap_or_else(|| "custom".into())
+        };
+        let name_of = |id: &String| {
+            state
+                .catalog_manifests
+                .get(id)
+                .map(|manifest| manifest.name.clone())
+                .or_else(|| state.layer_names.get(id).cloned())
+                .unwrap_or_else(|| id.clone())
+        };
+        category_of(left)
+            .cmp(&category_of(right))
+            .then_with(|| name_of(left).cmp(&name_of(right)))
+    });
     let query = state.layer_search_query.trim().to_lowercase();
+    let mut current_category: Option<String> = None;
     for id in ids {
+        let manifest = state.catalog_manifests.get(&id);
         if !query.is_empty() {
-            let name = state
-                .layer_names
-                .get(&id)
-                .map(String::as_str)
+            let name = manifest
+                .map(|manifest| manifest.name.as_str())
+                .or_else(|| state.layer_names.get(&id).map(String::as_str))
                 .unwrap_or(&id);
             if !name.to_lowercase().contains(&query) && !id.to_lowercase().contains(&query) {
                 continue;
             }
         }
-        let Ok(section) = document().create_element("section") else {
-            continue;
-        };
-        section.set_class_name("layer");
-        let _ = section.set_attribute("data-plugin-id", &id);
-        let Ok(title) = document().create_element("strong") else {
-            continue;
-        };
-        title.set_text_content(Some(
-            state
-                .layer_names
-                .get(&id)
-                .map(String::as_str)
-                .unwrap_or(&id),
-        ));
-        let Ok(count) = document().create_element("span") else {
-            continue;
-        };
-        let loading = state
-            .store
-            .layers
-            .get(&id)
-            .is_some_and(|layer| layer.loading);
-        count.set_text_content(Some(&if loading {
-            "loading…".into()
+        let layer = state.store.layers.get(&id);
+        let enabled = layer.is_some_and(|layer| layer.enabled);
+        let loading = layer.is_some_and(|layer| layer.loading);
+        let count = layer.map(|layer| layer.entity_count).unwrap_or(0);
+        let name = manifest
+            .map(|manifest| manifest.name.as_str())
+            .or_else(|| state.layer_names.get(&id).map(String::as_str))
+            .unwrap_or(&id);
+        let description = manifest
+            .and_then(|manifest| manifest.description.as_deref())
+            .unwrap_or("");
+        let icon = manifest
+            .and_then(|manifest| manifest.icon.as_deref())
+            .unwrap_or("");
+        let icon_html = if icon.starts_with('/') {
+            format!(
+                r#"<img src="{}" alt="" width="18" height="18" />"#,
+                escape_html(icon)
+            )
+        } else if !icon.is_empty() && icon.chars().any(|ch| !ch.is_ascii()) {
+            escape_html(icon)
         } else {
-            format!("{} entities", counts.get(&id).copied().unwrap_or(0))
-        }));
-        let Ok(toggle) = document().create_element("button") else {
-            continue;
+            "📦".into()
         };
-        let enabled = state
-            .store
-            .layers
-            .get(&id)
-            .is_some_and(|layer| layer.enabled);
-        toggle.set_class_name(if enabled {
-            "layer-toggle active"
+        let entry = manifest
+            .and_then(|manifest| manifest.entry.as_deref())
+            .unwrap_or("");
+        let trust_html = if entry.starts_with("/plugins-local/")
+            || entry.starts_with("http://localhost")
+            || entry.starts_with("http://127.0.0.1")
+        {
+            r#"<span class="layer-item__local-icon" title="Local plugin">🔧</span>"#.to_owned()
+        } else if manifest.and_then(|manifest| manifest.trust.as_deref()) == Some("unverified") {
+            r#"<span class="layer-item__unverified-icon" title="Unverified plugin, use at your own risk">⚠</span>"#.to_owned()
         } else {
-            "layer-toggle"
-        });
-        toggle.set_text_content(Some(if enabled { "enabled" } else { "disabled" }));
-        let _ = section.append_child(&title);
-        let _ = section.append_child(&count);
-        if let Some(health) = state.store.seeder_health.get(&id) {
-            if let Ok(badge) = document().create_element("span") {
-                let (class, label, title_text) = if let Some(error) = &health.last_error {
-                    (
-                        "seeder-health-badge seeder-health-badge--error",
-                        "error",
-                        format!("Seeder error: {error}"),
-                    )
-                } else if health.stale {
-                    (
-                        "seeder-health-badge seeder-health-badge--stale",
-                        "stale",
-                        "Seeder is stale (last run exceeded its expected freshness window)".into(),
-                    )
+            String::new()
+        };
+        let count_html = if enabled && !loading && count > 0 {
+            format!(r#"<span class="layer-item__count">{}</span>"#, count)
+        } else {
+            String::new()
+        };
+        let freshness_html = layer
+            .and_then(|layer| layer.fetched_at.as_deref())
+            .filter(|_| enabled && !loading)
+            .and_then(|fetched| {
+                let parsed = chrono::DateTime::parse_from_rfc3339(fetched).ok()?;
+                let age_ms = (chrono::Utc::now() - parsed.with_timezone(&chrono::Utc))
+                    .num_milliseconds()
+                    .max(0);
+                let tier = if age_ms < 300_000 {
+                    "fresh"
+                } else if age_ms < 900_000 {
+                    "aging"
                 } else {
-                    (
-                        "seeder-health-badge seeder-health-badge--live",
-                        "live",
-                        "Seeder is live".into(),
-                    )
+                    "stale"
                 };
-                badge.set_class_name(class);
-                badge.set_text_content(Some(label));
-                let _ = badge.set_attribute("title", &title_text);
-                let _ = section.append_child(&badge);
+                Some(format!(
+                    r#"<span class="layer-item__freshness layer-item__freshness--{tier}" title="Data fetched at {} (server time)">{}</span>"#,
+                    escape_html(fetched),
+                    parsed.format("%H:%M:%SZ")
+                ))
+            })
+            .unwrap_or_default();
+        let budget_html = if enabled
+            && !loading
+            && layer
+                .and_then(|layer| layer.budget_exceeded)
+                .unwrap_or(false)
+        {
+            format!(
+                r#"<span class="layer-item__budget-badge" aria-label="Entity budget exceeded">rendering {} of {}</span>"#,
+                layer
+                    .and_then(|layer| layer.rendered_count)
+                    .unwrap_or(count),
+                count
+            )
+        } else {
+            String::new()
+        };
+        let empty_html = if enabled && !loading && count == 0 {
+            let rows = if let Some(health) = state.store.seeder_health.get(&id) {
+                [
+                    (
+                        "Seeder has never run successfully.",
+                        health.last_run.is_none(),
+                    ),
+                    (
+                        "Seeder is stale — it has not refreshed within its expected window.",
+                        health.stale,
+                    ),
+                    (
+                        "Seeder reported an error on its last run.",
+                        health.last_error.is_some(),
+                    ),
+                    (
+                        "Seeder has accumulated repeated failures.",
+                        health.failure_count > 0,
+                    ),
+                ]
+                .iter()
+                .map(|(label, suspect)| {
+                    format!(
+                        r#"<li class="seeder-empty-checklist__row{}"><span>{}</span>{}</li>"#,
+                        if *suspect {
+                            " seeder-empty-checklist__row--suspect"
+                        } else {
+                            ""
+                        },
+                        if *suspect { "✕" } else { "✓" },
+                        escape_html(label)
+                    )
+                })
+                .collect::<String>()
+            } else {
+                r#"<li class="seeder-empty-checklist__row"><span>?</span>No seeder health reported yet — check that the data engine is running.</li><li class="seeder-empty-checklist__row"><span>?</span>Tip: enable the Data Layers toggle and wait for the seeder to run for the first time.</li>"#.to_owned()
+            };
+            format!(
+                r#"<details class="seeder-empty-checklist"><summary>Why is my layer empty?</summary><ul class="seeder-empty-checklist__rows">{rows}</ul></details>"#
+            )
+        } else {
+            String::new()
+        };
+        let health_html = if let Some(health) = state.store.seeder_health.get(&id) {
+            let (class, label, title_text) = if let Some(error) = &health.last_error {
+                (
+                    "seeder-health-badge seeder-health-badge--error",
+                    "error",
+                    format!("Seeder error: {error}"),
+                )
+            } else if health.stale {
+                (
+                    "seeder-health-badge seeder-health-badge--stale",
+                    "stale",
+                    "Seeder is stale (last run exceeded its expected freshness window)".into(),
+                )
+            } else {
+                (
+                    "seeder-health-badge seeder-health-badge--live",
+                    "live",
+                    "Seeder is live".into(),
+                )
+            };
+            format!(
+                r#"<span class="{class}" title="{}">{label}</span>"#,
+                escape_html(&title_text)
+            )
+        } else {
+            String::new()
+        };
+        let spinner = if enabled && loading {
+            r#"<span class="layer-item__spinner" aria-label="Loading"></span>"#
+        } else {
+            ""
+        };
+        let toggle_class = if enabled {
+            "layer-toggle layer-item__toggle layer-item__toggle--on active"
+        } else {
+            "layer-toggle layer-item__toggle"
+        };
+        let toggle_label = if enabled { "enabled" } else { "disabled" };
+        let category = manifest
+            .and_then(|manifest| manifest.category.as_deref())
+            .unwrap_or("custom");
+        let category_label = match category {
+            "aviation" => "Aviation",
+            "maritime" => "Maritime",
+            "natural-disaster" => "Natural Disasters",
+            "conflict" => "Conflict",
+            "infrastructure" => "Infrastructure",
+            "cyber" => "Cyber",
+            "economic" => "Economic",
+            "custom" => "Custom",
+            other => other,
+        };
+        let category_header = if current_category.as_deref() == Some(category) {
+            String::new()
+        } else {
+            current_category = Some(category.to_owned());
+            format!(
+                r#"<div class="layer-category-label">{}</div>"#,
+                escape_html(category_label)
+            )
+        };
+        let html = format!(
+            r#"{category_header}<section class="layer layer-item{}" data-plugin-id="{}"><span class="layer-item__icon">{icon_html}</span><div class="layer-item__info"><div class="layer-item__header"><strong class="layer-item__name">{}</strong>{trust_html}</div><div class="layer-item__desc">{}</div><div class="layer-item__footer">{count_html}{freshness_html}{budget_html}{health_html}{empty_html}</div></div>{spinner}<button class="{toggle_class}" type="button">{toggle_label}</button></section>"#,
+            if state.store.highlight_layer_id.as_deref() == Some(id.as_str()) {
+                " layer-item--selected"
+            } else {
+                ""
+            },
+            escape_html(&id),
+            escape_html(name),
+            escape_html(description)
+        );
+        if let Ok(holder) = document().create_element("div") {
+            holder.set_inner_html(&html);
+            while let Some(child) = holder.first_child() {
+                let _ = list.append_child(&child);
             }
         }
-        let _ = section.append_child(&toggle);
-        let _ = list.append_child(&section);
     }
     render_filter_panel(state);
     render_alerts_panel(state);
@@ -8131,28 +8288,54 @@ pub fn start() {
                 let Ok(element) = target.dyn_into::<web_sys::Element>() else {
                     return;
                 };
-                let Ok(Some(button)) = element.closest(".layer-toggle") else {
+                if let Ok(Some(button)) = element.closest(".layer-toggle") {
+                    let Ok(Some(section)) = button.closest("[data-plugin-id]") else {
+                        return;
+                    };
+                    let Some(plugin_id) = section.get_attribute("data-plugin-id") else {
+                        return;
+                    };
+                    let enabled = click_state
+                        .borrow()
+                        .store
+                        .layers
+                        .get(&plugin_id)
+                        .is_some_and(|layer| layer.enabled);
+                    {
+                        let mut borrowed = click_state.borrow_mut();
+                        borrowed.store.set_layer_active(&plugin_id, !enabled);
+                        if !enabled {
+                            borrowed.store.highlight_layer_id = Some(plugin_id.clone());
+                            borrowed.store.set_selected_entity(None);
+                            borrowed.store.config_panel_open = true;
+                            borrowed.store.active_config_tab = state::ConfigTab::Intel;
+                            borrowed.active_config_tab = "intel".into();
+                        }
+                    }
+                    sync_dynamic_plugin_stream(&click_state, &plugin_id);
+                    if !enabled {
+                        trigger_dynamic_plugin_fetch(click_state.clone(), plugin_id.clone());
+                    }
+                    sync(&click_state);
                     return;
-                };
-                let Ok(Some(section)) = button.closest("[data-plugin-id]") else {
+                }
+                let Ok(Some(section)) = element.closest("[data-plugin-id]") else {
                     return;
                 };
                 let Some(plugin_id) = section.get_attribute("data-plugin-id") else {
                     return;
                 };
-                let enabled = click_state
-                    .borrow()
-                    .store
-                    .layers
-                    .get(&plugin_id)
-                    .is_some_and(|layer| layer.enabled);
-                click_state
-                    .borrow_mut()
-                    .store
-                    .set_layer_active(&plugin_id, !enabled);
-                sync_dynamic_plugin_stream(&click_state, &plugin_id);
-                if !enabled {
-                    trigger_dynamic_plugin_fetch(click_state.clone(), plugin_id.clone());
+                {
+                    let mut borrowed = click_state.borrow_mut();
+                    let selected =
+                        borrowed.store.highlight_layer_id.as_deref() == Some(plugin_id.as_str());
+                    borrowed.store.highlight_layer_id = (!selected).then(|| plugin_id.clone());
+                    if !selected {
+                        borrowed.store.set_selected_entity(None);
+                        borrowed.store.config_panel_open = true;
+                        borrowed.store.active_config_tab = state::ConfigTab::Intel;
+                        borrowed.active_config_tab = "intel".into();
+                    }
                 }
                 sync(&click_state);
             });

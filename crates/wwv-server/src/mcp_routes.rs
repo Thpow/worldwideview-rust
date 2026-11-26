@@ -58,6 +58,21 @@ fn enqueue_session_command(
     Ok(session_id)
 }
 
+fn active_catalog(state: &AppState, user_id: &str) -> Option<(String, Value)> {
+    let session_id = state.resolve_active_session_id(user_id)?;
+    let catalog = state.read_session_catalog(user_id, &session_id)?;
+    Some((session_id, catalog))
+}
+
+fn append_catalog_tools(tools: &mut Vec<Value>, catalog: Option<&Value>) {
+    if let Some(entries) = catalog
+        .and_then(|catalog| catalog.get("tools"))
+        .and_then(Value::as_array)
+    {
+        tools.extend(entries.iter().cloned());
+    }
+}
+
 async fn mcp_post(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -85,15 +100,54 @@ async fn mcp_post(
         }}))),
         "ping" => Ok(Json(json!({"jsonrpc":"2.0","id":id,"result":{}}))),
         "notifications/initialized" => Ok(Json(json!({"jsonrpc":"2.0","id":id,"result":{}}))),
-        "tools/list" => Ok(Json(json!({"jsonrpc":"2.0","id":id,"result":{"tools":[
-            tool("search_entities","Search globally streamed entities by text",json!({"type":"object","properties":{"query":{"type":"string"},"pluginId":{"type":"string"},"limit":{"type":"number"}},"required":["query"]})),
-            tool("get_entities_in_region","Get streamed entities inside a WGS84 bounding box",json!({"type":"object","properties":{"north":{"type":"number"},"south":{"type":"number"},"east":{"type":"number"},"west":{"type":"number"},"pluginId":{"type":"string"},"limit":{"type":"number"}},"required":["north","south","east","west"]})),
-            tool("list_available_plugins","List plugin channels currently streaming on this globe",json!({"type":"object","properties":{}})),
-            tool("pan_globe","Fly the active globe browser camera to coordinates",json!({"type":"object","properties":{"lat":{"type":"number"},"lon":{"type":"number"},"alt":{"type":"number"},"heading":{"type":"number"},"pitch":{"type":"number"},"duration":{"type":"number"},"sessionId":{"type":"string"}},"required":["lat","lon","alt"]})),
-            tool("focus_entity","Point the active globe camera at a known entity or coordinate",json!({"type":"object","properties":{"entityId":{"type":"string"},"pluginId":{"type":"string"},"lat":{"type":"number"},"lon":{"type":"number"},"sessionId":{"type":"string"}}})),
-            tool("toggle_layer","Enable or disable a plugin data layer on the globe",json!({"type":"object","properties":{"layerId":{"type":"string"},"enabled":{"type":"boolean"},"sessionId":{"type":"string"}},"required":["layerId"]})),
-            tool("set_timeline","Set globe timeline position, time window, or playback mode",json!({"type":"object","properties":{"currentTime":{"type":"string"},"timeWindow":{"type":"string","enum":["1h","6h","24h","48h","7d"]},"isPlaybackMode":{"type":"boolean"},"sessionId":{"type":"string"}}})),
-        ]}}))),
+        "tools/list" => {
+            let mut tools = vec![
+                tool(
+                    "search_entities",
+                    "Search globally streamed entities by text",
+                    json!({"type":"object","properties":{"query":{"type":"string"},"pluginId":{"type":"string"},"limit":{"type":"number"}},"required":["query"]}),
+                ),
+                tool(
+                    "get_entities_in_region",
+                    "Get streamed entities inside a WGS84 bounding box",
+                    json!({"type":"object","properties":{"north":{"type":"number"},"south":{"type":"number"},"east":{"type":"number"},"west":{"type":"number"},"pluginId":{"type":"string"},"limit":{"type":"number"}},"required":["north","south","east","west"]}),
+                ),
+                tool(
+                    "list_available_plugins",
+                    "List plugin channels currently streaming on this globe",
+                    json!({"type":"object","properties":{}}),
+                ),
+                tool(
+                    "pan_globe",
+                    "Fly the active globe browser camera to coordinates",
+                    json!({"type":"object","properties":{"lat":{"type":"number"},"lon":{"type":"number"},"alt":{"type":"number"},"heading":{"type":"number"},"pitch":{"type":"number"},"duration":{"type":"number"},"sessionId":{"type":"string"}},"required":["lat","lon","alt"]}),
+                ),
+                tool(
+                    "focus_entity",
+                    "Point the active globe camera at a known entity or coordinate",
+                    json!({"type":"object","properties":{"entityId":{"type":"string"},"pluginId":{"type":"string"},"lat":{"type":"number"},"lon":{"type":"number"},"sessionId":{"type":"string"}}}),
+                ),
+                tool(
+                    "toggle_layer",
+                    "Enable or disable a plugin data layer on the globe",
+                    json!({"type":"object","properties":{"layerId":{"type":"string"},"enabled":{"type":"boolean"},"sessionId":{"type":"string"}},"required":["layerId"]}),
+                ),
+                tool(
+                    "set_timeline",
+                    "Set globe timeline position, time window, or playback mode",
+                    json!({"type":"object","properties":{"currentTime":{"type":"string"},"timeWindow":{"type":"string","enum":["1h","6h","24h","48h","7d"]},"isPlaybackMode":{"type":"boolean"},"sessionId":{"type":"string"}}}),
+                ),
+            ];
+            append_catalog_tools(
+                &mut tools,
+                active_catalog(&state, &user_id)
+                    .map(|(_, catalog)| catalog)
+                    .as_ref(),
+            );
+            Ok(Json(
+                json!({"jsonrpc":"2.0","id":id,"result":{"tools":tools}}),
+            ))
+        }
         "resources/list" => Ok(Json(json!({"jsonrpc":"2.0","id":id,"result":{"resources":[
             {"uri":"globe://layers","name":"Loaded layers","mimeType":"application/json"},
             {"uri":"globe://sessions","name":"Active globe browser sessions","mimeType":"application/json"}
@@ -305,7 +359,60 @@ async fn mcp_post(
                     let plugins=state.manifests.iter().map(|m|json!({"id":m.id,"name":m.name,"streaming":state.store.has_layer(&m.id)})).collect::<Vec<_>>();
                     Ok(text_result(id, json!({"plugins":plugins})))
                 }
-                _ => Ok(rpc_error(id, -32601, "Tool not found")),
+                _ => {
+                    let Some((session_id, catalog)) = active_catalog(&state, &user_id) else {
+                        return Ok(rpc_error(id, -32601, "Tool not found"));
+                    };
+                    let declared =
+                        catalog
+                            .get("tools")
+                            .and_then(Value::as_array)
+                            .is_some_and(|tools| {
+                                tools.iter().any(|entry| {
+                                    entry.get("namespacedName").and_then(Value::as_str)
+                                        == Some(name)
+                                        || entry.get("name").and_then(Value::as_str) == Some(name)
+                                })
+                            });
+                    if !declared {
+                        return Ok(rpc_error(id, -32601, "Tool not found"));
+                    }
+                    let invocation = json!({
+                        "requestId": uuid::Uuid::new_v4().to_string(),
+                        "tool": name,
+                        "args": args,
+                    });
+                    if serde_json::to_string(&invocation)
+                        .map(|value| value.len() > 64 * 1024)
+                        .unwrap_or(true)
+                    {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":false,"error":"args payload too large"}),
+                        ));
+                    }
+                    let request_id = invocation
+                        .get("requestId")
+                        .and_then(Value::as_str)
+                        .unwrap_or_default()
+                        .to_owned();
+                    state.enqueue_tool_invocation(&user_id, &session_id, invocation);
+                    let started = std::time::Instant::now();
+                    loop {
+                        if let Some(result) =
+                            state.take_tool_result(&user_id, &session_id, &request_id)
+                        {
+                            return Ok(text_result(id, result));
+                        }
+                        if started.elapsed() >= std::time::Duration::from_secs(10) {
+                            return Ok(text_result(
+                                id,
+                                json!({"success":false,"error":"Plugin tool did not respond before the deadline."}),
+                            ));
+                        }
+                        tokio::time::sleep(std::time::Duration::from_millis(250)).await;
+                    }
+                }
             }
         }
         _ => Ok(rpc_error(id, -32601, "Method not found")),

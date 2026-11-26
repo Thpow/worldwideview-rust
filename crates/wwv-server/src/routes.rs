@@ -49,8 +49,12 @@ pub fn router(state: AppState) -> Router {
                     "/api/globe/commands",
                     get(drain_commands).post(submit_command),
                 )
-                .route("/api/mcp/catalog", get(mcp_catalog))
-                .route("/api/mcp/invocations", post(mcp_invoke))
+                .route(
+                    "/api/mcp/catalog",
+                    get(read_mcp_catalog).post(publish_mcp_catalog),
+                )
+                .route("/api/mcp/invocations", get(drain_mcp_invocations))
+                .route("/api/mcp/results", post(write_mcp_result))
                 .route("/api/stream", get(stream_events))
                 .route("/api/globe/commands/stream", get(stream_events))
                 .fallback_service(ServeDir::new("web"))
@@ -466,62 +470,179 @@ async fn submit_command(
     )
 }
 
-async fn mcp_catalog() -> Json<Value> {
-    Json(json!({
-        "server": "worldwideview-rust",
-        "protocol": "wwv-mcp-foundation",
-        "tools": [
-            {
-                "name": "globe_get_state",
-                "description": "Read layer and entity counts plus uptime",
-                "inputSchema": {"type": "object", "properties": {}}
-            },
-            {
-                "name": "entities_search",
-                "description": "Search normalized geospatial entities by label or identifier",
-                "inputSchema": {"type": "object", "properties": {"q": {"type": "string"}, "layer": {"type": "string"}}}
-            },
-            {
-                "name": "entities_region",
-                "description": "Query entities inside a WGS84 bounding box",
-                "inputSchema": {"type": "object", "properties": {"min_lat": {"type": "number"}, "min_lon": {"type": "number"}, "max_lat": {"type": "number"}, "max_lon": {"type": "number"}}, "required": ["min_lat", "min_lon", "max_lat", "max_lon"]}
-            },
-
-        ]
-    }))
+fn catalog_body_valid(body: &Value) -> bool {
+    body.get("tools").is_some_and(Value::is_array)
+        && body.get("capabilities").is_some_and(Value::is_array)
+        && body
+            .get("filterDefinitions")
+            .is_none_or(|value| value.is_object())
 }
 
-async fn mcp_invoke(State(state): State<AppState>, Json(body): Json<Value>) -> Json<Value> {
-    let tool = body.get("tool").and_then(Value::as_str).unwrap_or_default();
-    let arguments = body.get("arguments").cloned().unwrap_or_else(|| json!({}));
-    match tool {
-        "globe_get_state" => Json(json!({"ok": true, "result": state.store.summary()})),
-        "entities_search" => {
-            let q = arguments.get("q").and_then(Value::as_str).unwrap_or("");
-            let layer = arguments.get("layer").and_then(Value::as_str);
-            Json(json!({"ok": true, "result": state.store.search(q, layer)}))
-        }
-        "entities_region" => {
-            let bbox = BoundingBox {
-                min_latitude: arguments
-                    .get("min_lat")
-                    .and_then(Value::as_f64)
-                    .unwrap_or(-90.0),
-                min_longitude: arguments
-                    .get("min_lon")
-                    .and_then(Value::as_f64)
-                    .unwrap_or(-180.0),
-                max_latitude: arguments
-                    .get("max_lat")
-                    .and_then(Value::as_f64)
-                    .unwrap_or(90.0),
-                max_longitude: arguments
-                    .get("max_lon")
-                    .and_then(Value::as_f64)
-                    .unwrap_or(180.0),
-            };
-            Json(json!({"ok": true, "result": state.store.region(bbox, None)}))
-        }
-        _ => Json(json!({"ok": false, "error": format!("unknown tool `{tool}`")})),
+async fn publish_mcp_catalog(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> (StatusCode, Json<Value>) {
+    let Some((user_id, _key_id)) = authenticate_request(&state, &headers).await else {
+        return (
+            StatusCode::UNAUTHORIZED,
+            Json(json!({"error":"Unauthorized"})),
+        );
+    };
+    if serde_json::to_string(&body)
+        .map(|text| text.len() > 64 * 1024)
+        .unwrap_or(true)
+    {
+        return (
+            StatusCode::PAYLOAD_TOO_LARGE,
+            Json(json!({"error":"Payload too large"})),
+        );
     }
+    if !catalog_body_valid(&body) {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"Invalid catalog"})),
+        );
+    }
+    let session_id = match body
+        .get("sessionId")
+        .and_then(Value::as_str)
+        .filter(|value| !value.is_empty())
+    {
+        Some(value) if valid_session_id(value) => value.to_owned(),
+        Some(_) => {
+            return (
+                StatusCode::BAD_REQUEST,
+                Json(json!({"error":"invalid sessionId"})),
+            )
+        }
+        None => match state.resolve_active_session_id(&user_id) {
+            Some(value) => value,
+            None => {
+                return (
+                    StatusCode::BAD_REQUEST,
+                    Json(json!({"error":"No active session"})),
+                )
+            }
+        },
+    };
+    let catalog = json!({
+        "tools": body.get("tools").cloned().unwrap_or_else(|| json!([])),
+        "capabilities": body.get("capabilities").cloned().unwrap_or_else(|| json!([])),
+        "filterDefinitions": body.get("filterDefinitions").cloned().unwrap_or_else(|| json!({})),
+    });
+    state.publish_session_catalog(&user_id, &session_id, catalog);
+    (
+        StatusCode::OK,
+        Json(json!({"ok":true,"sessionId":session_id})),
+    )
+}
+
+async fn read_mcp_catalog(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Query(query): Query<std::collections::HashMap<String, String>>,
+) -> (StatusCode, Json<Value>) {
+    let Some((user_id, _key_id)) = authenticate_request(&state, &headers).await else {
+        return (
+            StatusCode::UNAUTHORIZED,
+            Json(json!({"error":"Unauthorized"})),
+        );
+    };
+    let session_id = query
+        .get("sessionId")
+        .cloned()
+        .or_else(|| state.resolve_active_session_id(&user_id));
+    let Some(session_id) = session_id else {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"No active session"})),
+        );
+    };
+    if !valid_session_id(&session_id) {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"invalid sessionId"})),
+        );
+    }
+    let catalog = state
+        .read_session_catalog(&user_id, &session_id)
+        .unwrap_or(Value::Null);
+    (StatusCode::OK, Json(json!({"catalog":catalog})))
+}
+
+async fn drain_mcp_invocations(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Query(query): Query<std::collections::HashMap<String, String>>,
+) -> (StatusCode, Json<Value>) {
+    let Some((user_id, _key_id)) = authenticate_request(&state, &headers).await else {
+        return (
+            StatusCode::UNAUTHORIZED,
+            Json(json!({"error":"Unauthorized"})),
+        );
+    };
+    let Some(session_id) = query.get("sessionId") else {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"invalid sessionId"})),
+        );
+    };
+    if !valid_session_id(session_id) {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"invalid sessionId"})),
+        );
+    }
+    let invocations = state.drain_tool_invocations(&user_id, session_id);
+    (StatusCode::OK, Json(json!({"invocations":invocations})))
+}
+
+async fn write_mcp_result(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> (StatusCode, Json<Value>) {
+    let Some((user_id, _key_id)) = authenticate_request(&state, &headers).await else {
+        return (
+            StatusCode::UNAUTHORIZED,
+            Json(json!({"error":"Unauthorized"})),
+        );
+    };
+    let Some(session_id) = body.get("sessionId").and_then(Value::as_str) else {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"invalid sessionId"})),
+        );
+    };
+    let Some(request_id) = body.get("requestId").and_then(Value::as_str) else {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"requestId is required"})),
+        );
+    };
+    if !valid_session_id(session_id) || request_id.is_empty() {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"invalid sessionId"})),
+        );
+    }
+    if !state.owns_tool_invocation(&user_id, session_id, request_id) {
+        return (
+            StatusCode::FORBIDDEN,
+            Json(json!({"error":"requestId is not owned by this session"})),
+        );
+    }
+    let result = body.get("result").cloned().unwrap_or(Value::Null);
+    if serde_json::to_string(&result)
+        .map(|text| text.len() > 512 * 1024)
+        .unwrap_or(true)
+    {
+        return (
+            StatusCode::PAYLOAD_TOO_LARGE,
+            Json(json!({"error":"result payload too large"})),
+        );
+    }
+    state.write_tool_result(&user_id, session_id, request_id, result);
+    (StatusCode::OK, Json(json!({"ok":true})))
 }

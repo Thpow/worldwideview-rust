@@ -41,6 +41,8 @@ extern "C" {
     fn set_highlight(selected: &str, hovered: &str);
     #[wasm_bindgen(js_namespace = WwvCesiumBridge, js_name = flyTo)]
     fn fly_to(lat: f64, lng: f64, alt: f64, heading: f64, pitch: f64, duration: f64);
+    #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = invokePluginTool)]
+    fn invoke_plugin_tool(plugin_id: &str, raw_tool_name: &str, args: JsValue) -> js_sys::Promise;
     #[wasm_bindgen(js_namespace = console)]
     fn warn(value: &str);
 }
@@ -51,6 +53,10 @@ struct ManifestSummary {
     name: String,
     #[serde(default)]
     rendering: Option<RenderingConfig>,
+    #[serde(rename = "mcpTools", default)]
+    mcp_tools: Vec<Value>,
+    #[serde(rename = "mcpCapabilities", default)]
+    mcp_capabilities: Vec<String>,
 }
 
 #[derive(Default)]
@@ -653,21 +659,58 @@ fn wire_auth(state: &Rc<RefCell<FrontendState>>, session_id: &str) {
     spawn_local(async move { refresh_session_ui().await });
 }
 
+async fn publish_mcp_catalog(manifests: &[ManifestSummary]) {
+    let mut capabilities = manifests
+        .iter()
+        .flat_map(|manifest| manifest.mcp_capabilities.iter().cloned())
+        .collect::<Vec<_>>();
+    capabilities.sort();
+    capabilities.dedup();
+    let tools = manifests
+        .iter()
+        .flat_map(|manifest| {
+            manifest.mcp_tools.iter().filter_map(move |tool| {
+                let name = tool.get("name").and_then(Value::as_str)?;
+                Some(serde_json::json!({
+                    "namespacedName": format!("{}__{}", manifest.id, name),
+                    "pluginId": manifest.id,
+                    "description": tool.get("description").and_then(Value::as_str).unwrap_or_default(),
+                    "inputSchema": tool.get("inputSchema").cloned().unwrap_or_else(|| serde_json::json!({"type":"object"})),
+                    "mcpCapabilities": if manifest.mcp_capabilities.is_empty() { Value::Null } else { serde_json::json!(manifest.mcp_capabilities) },
+                }))
+            })
+        })
+        .collect::<Vec<_>>();
+    if tools.is_empty() {
+        return;
+    }
+    let payload = serde_json::json!({
+        "tools": tools,
+        "capabilities": capabilities,
+    });
+    let _ = post_json("/api/mcp/catalog", payload).await;
+}
+
 async fn refresh_layers(state: Rc<RefCell<FrontendState>>) {
     match fetch_json("/api/layers").await {
         Ok(Value::Array(rows)) => {
-            for row in rows {
-                if let Ok(manifest) = serde_json::from_value::<ManifestSummary>(row) {
-                    let mut borrowed = state.borrow_mut();
-                    borrowed.store.init_layer(&manifest.id, true);
-                    if let Some(rendering) = manifest.rendering {
-                        borrowed
-                            .layer_renderings
-                            .insert(manifest.id.clone(), rendering);
-                    }
-                    borrowed.layer_names.insert(manifest.id, manifest.name);
+            let manifests = rows
+                .into_iter()
+                .filter_map(|row| serde_json::from_value::<ManifestSummary>(row).ok())
+                .collect::<Vec<_>>();
+            for manifest in &manifests {
+                let mut borrowed = state.borrow_mut();
+                borrowed.store.init_layer(&manifest.id, true);
+                if let Some(rendering) = manifest.rendering.clone() {
+                    borrowed
+                        .layer_renderings
+                        .insert(manifest.id.clone(), rendering);
                 }
+                borrowed
+                    .layer_names
+                    .insert(manifest.id.clone(), manifest.name.clone());
             }
+            publish_mcp_catalog(&manifests).await;
             sync(&state);
         }
         Ok(_) => {}
@@ -694,6 +737,87 @@ fn time_window_from_str(value: &str) -> Option<state::TimeWindow> {
         "7d" => Some(state::TimeWindow::SevenDays),
         _ => None,
     }
+}
+
+fn js_error_message(error: JsValue) -> String {
+    error
+        .as_string()
+        .or_else(|| {
+            js_sys::Reflect::get(&error, &JsValue::from_str("message"))
+                .ok()
+                .and_then(|value| value.as_string())
+        })
+        .unwrap_or_else(|| "unknown error".into())
+}
+
+async fn execute_mcp_invocation(session_id: String, invocation: Value) {
+    let Some(request_id) = invocation.get("requestId").and_then(Value::as_str) else {
+        return;
+    };
+    let tool = invocation
+        .get("tool")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    let args = invocation
+        .get("args")
+        .cloned()
+        .unwrap_or_else(|| serde_json::json!({}));
+    let result = if let Some((plugin_id, raw_tool_name)) = tool.split_once("__") {
+        match serde_wasm_bindgen::to_value(&args) {
+            Ok(args_js) => {
+                let promise = invoke_plugin_tool(plugin_id, raw_tool_name, args_js);
+                match wasm_bindgen_futures::JsFuture::from(promise).await {
+                    Ok(value) => {
+                        serde_wasm_bindgen::from_value::<Value>(value).unwrap_or(Value::Null)
+                    }
+                    Err(error) => serde_json::json!({
+                        "error": format!("Plugin tool execution failed: {}", js_error_message(error))
+                    }),
+                }
+            }
+            Err(_) => serde_json::json!({"error":"Plugin tool arguments could not be serialized"}),
+        }
+    } else {
+        serde_json::json!({"error":format!("Malformed tool name (no namespace separator): {tool}")})
+    };
+    let _ = post_json(
+        "/api/mcp/results",
+        serde_json::json!({
+            "requestId": request_id,
+            "sessionId": session_id,
+            "result": result,
+        }),
+    )
+    .await;
+}
+
+fn schedule_mcp_relay(session_id: String) {
+    let poll_session = session_id.clone();
+    let closure = Closure::<dyn FnMut()>::once(move || {
+        let next_session = poll_session.clone();
+        spawn_local(async move {
+            if let Ok(value) =
+                fetch_json(&format!("/api/mcp/invocations?sessionId={next_session}")).await
+            {
+                let invocations = value
+                    .get("invocations")
+                    .and_then(Value::as_array)
+                    .cloned()
+                    .unwrap_or_default();
+                for invocation in invocations {
+                    execute_mcp_invocation(next_session.clone(), invocation).await;
+                }
+            }
+            schedule_mcp_relay(next_session);
+        });
+    });
+    let _ = web_sys::window()
+        .expect("window")
+        .set_timeout_with_callback_and_timeout_and_arguments_0(
+            closure.as_ref().unchecked_ref(),
+            1500,
+        );
+    closure.forget();
 }
 
 fn apply_globe_command(state: Rc<RefCell<FrontendState>>, command: &Value) {
@@ -1144,6 +1268,7 @@ pub fn start() {
     spawn_local(async move { push_globe_state(push_state, push_session).await });
     schedule_globe_state_sync(state.clone(), session_id.clone());
     schedule_command_poll(state.clone(), session_id.clone());
+    schedule_mcp_relay(session_id.clone());
     wire_auth(&state, &session_id);
     wire_timeline(&state);
     render_timeline(&state.borrow());

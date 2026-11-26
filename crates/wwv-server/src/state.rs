@@ -25,6 +25,10 @@ pub struct AppState {
     pub commands: Arc<RwLock<Vec<Value>>>,
     pub globe_states: Arc<RwLock<HashMap<(String, String), GlobeSessionState>>>,
     pub command_queues: Arc<RwLock<HashMap<(String, String), Vec<QueuedGlobeCommand>>>>,
+    pub session_catalogs: Arc<RwLock<HashMap<(String, String), (Value, i64)>>>,
+    pub tool_invocations: Arc<RwLock<HashMap<(String, String), Vec<Value>>>>,
+    pub tool_results: Arc<RwLock<HashMap<(String, String, String), (Value, i64)>>>,
+    pub invocation_owners: Arc<RwLock<HashMap<(String, String, String), i64>>>,
     pub started_at: Instant,
     pub http_client: reqwest::Client,
     pub database: Option<Database>,
@@ -42,6 +46,10 @@ impl AppState {
             commands: Arc::new(RwLock::new(vec![])),
             globe_states: Arc::new(RwLock::new(HashMap::new())),
             command_queues: Arc::new(RwLock::new(HashMap::new())),
+            session_catalogs: Arc::new(RwLock::new(HashMap::new())),
+            tool_invocations: Arc::new(RwLock::new(HashMap::new())),
+            tool_results: Arc::new(RwLock::new(HashMap::new())),
+            invocation_owners: Arc::new(RwLock::new(HashMap::new())),
             started_at: Instant::now(),
             http_client: reqwest::Client::new(),
             database: None,
@@ -61,6 +69,90 @@ impl AppState {
         self.api_key_signer = Some(signer);
         self.secure_cookies = secure_cookies;
         self
+    }
+
+    pub fn publish_session_catalog(&self, user_id: &str, session_id: &str, catalog: Value) {
+        self.session_catalogs
+            .write()
+            .expect("session catalogs poisoned")
+            .insert(
+                (user_id.into(), session_id.into()),
+                (catalog, Utc::now().timestamp_millis()),
+            );
+    }
+
+    pub fn read_session_catalog(&self, user_id: &str, session_id: &str) -> Option<Value> {
+        let now = Utc::now().timestamp_millis();
+        self.session_catalogs
+            .read()
+            .expect("session catalogs poisoned")
+            .get(&(user_id.into(), session_id.into()))
+            .filter(|(_, published_at)| now - *published_at < 120_000)
+            .map(|(catalog, _)| catalog.clone())
+    }
+
+    pub fn enqueue_tool_invocation(&self, user_id: &str, session_id: &str, invocation: Value) {
+        if let Some(request_id) = invocation.get("requestId").and_then(Value::as_str) {
+            self.invocation_owners
+                .write()
+                .expect("invocation owners poisoned")
+                .insert(
+                    (user_id.into(), session_id.into(), request_id.into()),
+                    Utc::now().timestamp_millis(),
+                );
+        }
+        self.tool_invocations
+            .write()
+            .expect("tool invocations poisoned")
+            .entry((user_id.into(), session_id.into()))
+            .or_default()
+            .push(invocation);
+    }
+
+    pub fn drain_tool_invocations(&self, user_id: &str, session_id: &str) -> Vec<Value> {
+        self.tool_invocations
+            .write()
+            .expect("tool invocations poisoned")
+            .remove(&(user_id.into(), session_id.into()))
+            .unwrap_or_default()
+    }
+
+    pub fn owns_tool_invocation(&self, user_id: &str, session_id: &str, request_id: &str) -> bool {
+        let now = Utc::now().timestamp_millis();
+        self.invocation_owners
+            .read()
+            .expect("invocation owners poisoned")
+            .get(&(user_id.into(), session_id.into(), request_id.into()))
+            .is_some_and(|owned_at| now - *owned_at < 300_000)
+    }
+
+    pub fn write_tool_result(
+        &self,
+        user_id: &str,
+        session_id: &str,
+        request_id: &str,
+        result: Value,
+    ) {
+        self.tool_results
+            .write()
+            .expect("tool results poisoned")
+            .insert(
+                (user_id.into(), session_id.into(), request_id.into()),
+                (result, Utc::now().timestamp_millis()),
+            );
+    }
+
+    pub fn take_tool_result(
+        &self,
+        user_id: &str,
+        session_id: &str,
+        request_id: &str,
+    ) -> Option<Value> {
+        self.tool_results
+            .write()
+            .expect("tool results poisoned")
+            .remove(&(user_id.into(), session_id.into(), request_id.into()))
+            .map(|(result, _)| result)
     }
 
     pub fn write_globe_state(&self, user_id: &str, session_id: &str, snapshot: Value) {

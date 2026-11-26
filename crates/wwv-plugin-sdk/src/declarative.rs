@@ -6,15 +6,17 @@
 
 use crate::loaders::{map_geojson_to_entities, map_json_to_entities};
 use crate::types::{CesiumEntityOptions, LayerConfig, TimeRange};
+use crate::world::{PluginContext, WorldPlugin};
 use reqwest::header::{HeaderMap, HeaderName, HeaderValue};
 use reqwest::Method;
 use serde_json::Value;
 use wwv_core::{GeoEntity, PluginCategory, PluginManifest};
 
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct DeclarativePlugin {
     manifest: PluginManifest,
     client: reqwest::Client,
+    context: Option<PluginContext>,
     pub id: String,
     pub name: String,
     pub description: String,
@@ -34,6 +36,7 @@ impl DeclarativePlugin {
             version: manifest.version.clone(),
             manifest,
             client: reqwest::Client::new(),
+            context: None,
         }
     }
 
@@ -213,6 +216,54 @@ impl DeclarativePlugin {
 }
 
 use crate::PluginError;
+
+#[async_trait::async_trait]
+impl WorldPlugin for DeclarativePlugin {
+    fn id(&self) -> &str {
+        &self.id
+    }
+
+    fn name(&self) -> &str {
+        &self.name
+    }
+
+    fn description(&self) -> &str {
+        &self.description
+    }
+
+    fn category(&self) -> &str {
+        self.category.as_str()
+    }
+
+    fn version(&self) -> &str {
+        &self.version
+    }
+
+    async fn initialize(&mut self, ctx: PluginContext) -> Result<(), PluginError> {
+        self.context = Some(ctx);
+        Ok(())
+    }
+
+    fn destroy(&mut self) {
+        self.context = None;
+    }
+
+    async fn fetch(&self, time_range: &TimeRange) -> Result<Vec<GeoEntity>, PluginError> {
+        Ok(DeclarativePlugin::fetch(self, time_range).await)
+    }
+
+    fn get_polling_interval(&self) -> u64 {
+        DeclarativePlugin::get_polling_interval(self)
+    }
+
+    fn get_layer_config(&self) -> LayerConfig {
+        DeclarativePlugin::get_layer_config(self)
+    }
+
+    fn render_entity(&self, entity: &GeoEntity) -> CesiumEntityOptions {
+        DeclarativePlugin::render_entity(self, entity)
+    }
+}
 
 #[cfg(test)]
 mod tests {

@@ -8,6 +8,7 @@ pub mod auth;
 pub mod declarative;
 pub mod loaders;
 pub mod types;
+pub mod world;
 
 use async_trait::async_trait;
 use wwv_core::GeoEntity;
@@ -15,6 +16,7 @@ use wwv_core::GeoEntity;
 pub use auth::*;
 pub use declarative::DeclarativePlugin;
 pub use types::*;
+pub use world::*;
 pub use wwv_core::{
     DataSourceAuth, DataSourceConfig, FieldMapping, LocalDataSourceDeclaration, McpToolDeclaration,
     PluginCategory, PluginCompatibility, PluginFormat, PluginManifest, PluginRequirements,

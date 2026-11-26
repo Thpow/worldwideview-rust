@@ -365,3 +365,41 @@ mod tests {
         assert_eq!(plugin.render_entity().size, Some(8.0));
     }
 }
+
+#[async_trait::async_trait]
+impl wwv_plugin_sdk::WorldPlugin for GeoJsonImporterPlugin {
+    fn id(&self) -> &str {
+        &self.id
+    }
+    fn name(&self) -> &str {
+        &self.name
+    }
+    fn description(&self) -> &str {
+        &self.description
+    }
+    fn category(&self) -> &str {
+        &self.category
+    }
+    fn version(&self) -> &str {
+        &self.version
+    }
+
+    async fn fetch(
+        &self,
+        time_range: &wwv_plugin_sdk::TimeRange,
+    ) -> Result<Vec<GeoEntity>, wwv_plugin_sdk::PluginError> {
+        Ok(GeoJsonImporterPlugin::fetch(self, time_range).await)
+    }
+
+    fn get_polling_interval(&self) -> u64 {
+        GeoJsonImporterPlugin::get_polling_interval(self)
+    }
+
+    fn get_layer_config(&self) -> wwv_plugin_sdk::LayerConfig {
+        GeoJsonImporterPlugin::get_layer_config(self)
+    }
+
+    fn render_entity(&self, _entity: &GeoEntity) -> wwv_plugin_sdk::CesiumEntityOptions {
+        GeoJsonImporterPlugin::render_entity(self)
+    }
+}

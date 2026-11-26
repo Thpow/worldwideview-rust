@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/traffic-lights0/exports/geojson"
+  },
+  "description": "This dataset describes the location of traffic lights in the City of Ballarat.",
+  "format": "declarative",
+  "id": "ckan-open.australia.cb485950c0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Traffic Lights \u2014 Geojson (australia)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "traffic-lights1",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/traffic-lights0",
+    "license": "Other (Open)",
+    "modified": "2026-01-07T05:19:41.785054",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "b5eba808-4573-50e6-8a5c-657fc32b3c76",
+    "resourceName": "GEOJSON",
+    "resourceUrl": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/traffic-lights0/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

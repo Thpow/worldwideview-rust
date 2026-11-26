@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofchicago.org/resource/etqr-sz5x.json?$limit=5000"
+  },
+  "description": "Small Business Improvement Fund data includes all projects that have received a final grant payment since January, 2001. SBIF uses TIF revenues to provide reimbursement grants to small commercial and industrial businesses and property owners to help fund permanent improvements to their buildings and improve the appearance of their neighborhoods.",
+  "format": "declarative",
+  "id": "socrata.etqrsz5x.5f631f7f",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Financial Incentive Projects - Small Business Improvement Fund (SBIF)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "development project",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofchicago.org/d/etqr-sz5x",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "etqr-sz5x",
+    "sourceDomain": "data.cityofchicago.org",
+    "updateStrategy": "poll"
+  }
+}

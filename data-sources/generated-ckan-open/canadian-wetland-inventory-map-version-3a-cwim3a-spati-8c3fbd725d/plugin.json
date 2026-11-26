@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://datacube.services.geo.ca/stac/api/collections/canadian-wetland-inventory"
+  },
+  "description": "The third generation of high resolution 10-m wetland inventory map of Canada, covering an approximate area of one billion hectares, was generated using multi-year (2016-2020), multi-source imagery (Sentinel-1, Sentinel-2, ALOS PALSAR-2, and SRTM) Earth Observation (EO) data as well as environmental features. Over 8800 wetland polygons were processed within an object-based random forest classification scheme on the Google Earth Engine cloud computing platform. The average overall accuracy of 90.5% is an increase of 4.7% over CWIM2. CWIM Versions: The Canadian Wetland Inventory Map (CWIM) is an extension of work started at Memorial University to produce a Newfoundland and Labrador wetland inventory during 2015-2018 which was significantly funded by Environment and Climate Change Canada. The ",
+  "format": "declarative",
+  "id": "ckan-open.canada.8c3fbd725d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Canadian Wetland Inventory Map Version 3A (CWIM3A) \u2014 Spatio Temporal Asset Catalog (STAC)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "87127901-bd6d-46de-9142-e1362d980174",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://datacube.services.geo.ca/stac/api/collections/canadian-wetland-inventory",
+    "license": "Open Government Licence - Canada",
+    "modified": "2024-12-06T14:24:00.839219",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "6956db43-8d12-4c01-a619-578f05329813",
+    "resourceName": "SpatioTemporal Asset Catalog (STAC) Application Programming Interface (API)",
+    "resourceUrl": "https://datacube.services.geo.ca/stac/api/collections/canadian-wetland-inventory",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

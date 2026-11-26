@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/deefd1d7-7184-44c7-83aa-ec0db91aad27/attachments/health-even-sante-2016-ongoing-rpt-pac-dfo-mpo-aquaculture-fra.csv"
+  },
+  "description": "This report provides a summary of fish health events reported by aquaculture companies to Fisheries and Oceans Canada (DFO). A fish health event is any suspected or active disease that occurs within an aquaculture facility that requires the involvement of a veterinarian and warrants mitigation measures (e.g., treatment, quarantine, reduction in density). As a condition of licence, company veterinarians must notify DFO within seven days of any fish health event on a farm and provide a preliminary or confirmed farm-level diagnosis as well as details on any sampling, monitoring or mitigation measures planned or performed. Historical data are available from 2016 to the present. Prior to this time, fish health event reporting was not required by conditions of licence. The terminology used in th",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.1f4f9cfa93",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Fish health events at British Columbia marine finfish aquaculture sites \u2014 Data - Fish health",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "deefd1d7-7184-44c7-83aa-ec0db91aad27",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/deefd1d7-7184-44c7-83aa-ec0db91aad27/attachments/health-even-sante-2016-ongoing-rpt-pac-dfo-mpo-aquaculture-fra.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2026-09-24T15:50:17",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "416c2235-6d6a-390b-bb26-916913da6996",
+    "resourceName": "Data - Fish health events - French",
+    "resourceUrl": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/deefd1d7-7184-44c7-83aa-ec0db91aad27/attachments/health-even-sante-2016-ongoing-rpt-pac-dfo-mpo-aquaculture-fra.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

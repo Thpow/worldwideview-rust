@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/action-culturelle-musiques-au-lycee-2011-2013/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es concerne les aides accord\u00e9es depuis 2011 dans le cadre du dispositif d'action culturelle \"Musiques au lyc\u00e9e\". Ce dispositif encourage les pratiques musicales amateurs dans le cadre du lyc\u00e9e. Il permet aussi d\u2019informer les jeunes sur les m\u00e9tiers artistiques et techniques des musiques actuelles. Informations compl\u00e9mentaires sur le dispositif : B\u00e9n\u00e9ficiaires - Sc\u00e8nes g\u00e9n\u00e9ralistes investies dans un projet de diffusion des musiques actuelles. - Lieux sp\u00e9cialement d\u00e9di\u00e9s aux musiques actuelles. - Structures organisatrices d\u2019\u00e9v\u00e9nements. - Collectivit\u00e9s territoriales qui d\u00e9veloppent une politique culturelle en faveur des musiques actuelles. Conditions d\u2019\u00e9ligibilit\u00e9 - Proposer une action se d\u00e9roulant en \u00cele-de-France et sur la dur\u00e9e de l\u2019ann\u00e9e scolaire. - Cr\u00e9er un partenariat ent",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_administrative_du_tiers_beneficiaire",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "beneficiaire": "beneficiaire",
+      "commission": "commission",
+      "dossier": "dossier",
+      "exercice_de_la_premiere_decision": "exercice_de_la_premiere_decision",
+      "famille_de_procedure_du_dossier": "famille_de_procedure_du_dossier",
+      "localisation_projet": "localisation_projet",
+      "montant_vote": "montant_vote",
+      "type_de_tiers": "type_de_tiers"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.actionculturellemusiquesaulycee20112.7dacd3a7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Action culturelle \"Musiques au Lyc\u00e9e\" 2011-2014",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "action-culturelle-musiques-au-lycee-2011-2013",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/action-culturelle-musiques-au-lycee-2011-2013/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

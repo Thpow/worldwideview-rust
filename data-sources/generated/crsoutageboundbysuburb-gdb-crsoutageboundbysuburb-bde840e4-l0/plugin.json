@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/r3QPSoe8NcYXWOTi/arcgis/rest/services/CRSOutageBoundbySuburb_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CRSoutageBoundBySuburb' from 'CRSOutageBoundbySuburb_gdb'.",
+  "format": "declarative",
+  "id": "arcgis.bde840e49d54.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "CR Soutage Bound By Suburb",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bde840e49d544f5ab26be3a55e034297",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bde840e49d544f5ab26be3a55e034297",
+    "layerName": "CRSoutageBoundBySuburb",
+    "license": "see upstream item/service terms",
+    "modified": 1774095261000,
+    "numViews": 8350,
+    "owner": "samcreek_pwc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/r3QPSoe8NcYXWOTi/arcgis/rest/services/CRSOutageBoundbySuburb_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

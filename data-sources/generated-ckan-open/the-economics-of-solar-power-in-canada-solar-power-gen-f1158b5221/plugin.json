@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.neb-one.gc.ca/ouvert/energie/production-d-energie-solaire-et-seuils-de-rentabilite-par-type-de-projet-et-collectivite-jeu-de-donnees.csv"
+  },
+  "description": "This dataset contains estimates of power generation and economic breakevens for solar-power projects at various scales and installation costs in most communities in Canada.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.f1158b5221",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "The Economics of Solar Power in Canada \u2014 Solar-power generation and breakeven economics by",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "7b569daa-59cd-4c14-8ffe-6bc8ebe8d8bb",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.neb-one.gc.ca/ouvert/energie/production-d-energie-solaire-et-seuils-de-rentabilite-par-type-de-projet-et-collectivite-jeu-de-donnees.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2018-11-29T20:44:36.023151",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "a938ae7c-4b4e-41bb-b816-2ad10b23e191",
+    "resourceName": "Solar-power generation and breakeven economics by project type and community",
+    "resourceUrl": "https://www.neb-one.gc.ca/ouvert/energie/production-d-energie-solaire-et-seuils-de-rentabilite-par-type-de-projet-et-collectivite-jeu-de-donnees.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

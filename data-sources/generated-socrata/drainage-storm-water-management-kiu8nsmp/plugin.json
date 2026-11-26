@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/kiu8-nsmp.json?$limit=5000"
+  },
+  "description": "The location and boundaries of Storm Water Lakes in the City of Edmonton.\r \r The City of Edmonton provides this information based on the records retained by the City of Edmonton with respect to the matters.  The City of Edmonton provides no warranty or representation as to whether the information is correct, accurate or free from error and whether it is otherwise suitable for your use or purpose.",
+  "format": "declarative",
+  "id": "socrata.kiu8nsmp.03ee7720",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Drainage - Storm Water Management",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "lake",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/kiu8-nsmp",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "kiu8-nsmp",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

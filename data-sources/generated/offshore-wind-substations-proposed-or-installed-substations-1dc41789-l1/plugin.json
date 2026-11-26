@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/G5Ma95RzqJRPKsWL/arcgis/rest/services/Offshore_Wind_-_Proposed_or_Installed_Substations/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Substations' from 'Offshore Wind - Substations (Proposed or Installed)'. These data represent the proposed or final location of one or more substations supporting an offshore wind farm project. Substations can be those within the offshore lease area or onshore. Proposed locations are subject to change and often represent more than one possible design option for a single project.",
+  "format": "declarative",
+  "id": "arcgis.1dc4178929e2.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Offshore Wind - Substations (Proposed or Installed) \u2014 Substations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1dc4178929e2447a82e369d219b8eb52",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1dc4178929e2447a82e369d219b8eb52",
+    "layerName": "Substations",
+    "license": "see upstream item/service terms",
+    "modified": 1775226548000,
+    "numViews": 17583,
+    "owner": "BOEM_GeoSEAS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/G5Ma95RzqJRPKsWL/arcgis/rest/services/Offshore_Wind_-_Proposed_or_Installed_Substations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

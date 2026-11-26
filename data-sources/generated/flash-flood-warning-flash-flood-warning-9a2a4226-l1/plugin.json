@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/ztLwtMXzJMy86yJE/arcgis/rest/services/Flash_Flood_Warning/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flash Flood Warning' from 'Flash Flood Warning'. Santa Barbara County Flash Flood Warning Area. February 2nd 2024 at 3:30PM",
+  "format": "declarative",
+  "id": "arcgis.9a2a42269177.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Flash Flood Warning",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9a2a4226917741c7a8847c038236bf1e",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9a2a4226917741c7a8847c038236bf1e",
+    "layerName": "Flash Flood Warning",
+    "license": "see upstream item/service terms",
+    "modified": 1707090249000,
+    "numViews": 19977,
+    "owner": "eoc_gissupport_sbcoem",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/ztLwtMXzJMy86yJE/arcgis/rest/services/Flash_Flood_Warning/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

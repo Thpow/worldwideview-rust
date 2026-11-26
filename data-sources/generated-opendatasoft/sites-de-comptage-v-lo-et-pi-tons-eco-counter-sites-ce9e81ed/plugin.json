@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/eco-counter-sites/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9es compl\u00e9mentaires sur les sites de comptage v\u00e9lo/pi\u00e9tons \u00e0 Rennes. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "customsiteid": "customsiteid",
+      "domain0": "domain0",
+      "domainid": "domainid",
+      "id": "id",
+      "latitude": "latitude",
+      "longitude": "longitude",
+      "name": "name",
+      "usertype": "usertype"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.ecocountersites.ce9e81ed",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Sites de comptage v\u00e9lo et pi\u00e9tons",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "eco-counter-sites",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/eco-counter-sites/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

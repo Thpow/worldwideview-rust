@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/COVID_MD_GoVax_Mobile_ByCountyDose_Totals_Feature/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'COVID_MD_County_GoVaxMobile' from 'COVID_MD_GoVax_Mobile_ByCountyDose_Totals_Feature'. The cumulative number of COVID-19 vaccinations among Maryland residents at GoVax Mobile Sites.",
+  "format": "declarative",
+  "id": "arcgis.63c38c6316c5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "COVID MD GoVax Mobile By County Dose Totals Feature \u2014 COVID MD County GoVaxMobile",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "63c38c6316c54a52b1d785896844f386",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=63c38c6316c54a52b1d785896844f386",
+    "layerName": "COVID_MD_County_GoVaxMobile",
+    "license": "see upstream item/service terms",
+    "modified": 1778771737000,
+    "numViews": 6433,
+    "owner": "GIS.MDEM@maryland.gov_maryland",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/njFNhDsUCentVYJW/arcgis/rest/services/COVID_MD_GoVax_Mobile_ByCountyDose_Totals_Feature/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

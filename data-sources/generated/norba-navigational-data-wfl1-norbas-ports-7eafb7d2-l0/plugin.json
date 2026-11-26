@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/VMWQjhvXSDW1SmzX/arcgis/rest/services/NORBA_Navigational_Dasta_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NORBAs_Ports' from 'NORBA Navigational Data_WFL1'. Northern Ohio River Navigational Data",
+  "format": "declarative",
+  "id": "arcgis.7eafb7d25d42.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "NORBA Navigational Data \u2014 NORBAs Ports",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7eafb7d25d42498eabaa8f7aa62175ef",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7eafb7d25d42498eabaa8f7aa62175ef",
+    "layerName": "NORBAs_Ports",
+    "license": "see upstream item/service terms",
+    "modified": 1757700822000,
+    "numViews": 10010,
+    "owner": "mpaprock",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/VMWQjhvXSDW1SmzX/arcgis/rest/services/NORBA_Navigational_Dasta_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

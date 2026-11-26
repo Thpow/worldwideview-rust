@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/July4probs/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'July4probs' from 'Probability of Rain on July4th (1981-2010)'. These data contain the historic probability of there being at least a tenth of an inch of rain on July 4 based on the 1981-2010 U.S. Climate Normals from NOAA's National Centers for Environmental Information. ",
+  "format": "declarative",
+  "id": "arcgis.a3475efd6dda.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "July4probs",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a3475efd6dda43c690a456dd01c8d5fb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a3475efd6dda43c690a456dd01c8d5fb",
+    "layerName": "July4probs",
+    "license": "see upstream item/service terms",
+    "modified": 1648843756000,
+    "numViews": 19876,
+    "owner": "oar.cee_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/July4probs/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

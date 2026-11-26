@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/rZL2YPlohtwSQBWu/arcgis/rest/services/SBAS_Upper_Texas_Coast/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Fluxes for Upper_Texas_Coast' from 'SBAS_Upper_Texas_Coast'. Upper_Texas_Coast is a Macro sediment budget. This budget is located on the Upper Texas Coast from the Sabine Pass to the Matagorda Ship Channel.",
+  "format": "declarative",
+  "id": "arcgis.dbe4ed78c67f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "SBAS Upper Texas Coast \u2014 Fluxes for Upper Texas Coast",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dbe4ed78c67f4edd8b08e7a345b1803e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dbe4ed78c67f4edd8b08e7a345b1803e",
+    "layerName": "Fluxes for Upper_Texas_Coast",
+    "license": "see upstream item/service terms",
+    "modified": 1726606281000,
+    "numViews": 15127,
+    "owner": "aleksandra.ostojic_chl",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/rZL2YPlohtwSQBWu/arcgis/rest/services/SBAS_Upper_Texas_Coast/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

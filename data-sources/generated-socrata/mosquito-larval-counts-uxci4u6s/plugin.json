@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/uxci-4u6s.json?$limit=5000"
+  },
+  "description": "Records of pools (bodies of water) sampled by city staff for presence of mosquito larvae.",
+  "format": "declarative",
+  "id": "socrata.uxci4u6s.1b31a68f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Mosquito Larval Counts",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "water monitoring",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/uxci-4u6s",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "uxci-4u6s",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

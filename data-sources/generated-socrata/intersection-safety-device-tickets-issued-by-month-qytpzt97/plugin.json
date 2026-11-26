@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/qytp-zt97.json?$limit=5000"
+  },
+  "description": "This dataset contains the location (the approximate latitude/longitude of the Intersection Safety Device), the number of tickets issued at the various speed ranges in excess of the enforce speed limit and the number of tickets issued for red light violations by month of enforcement.",
+  "format": "declarative",
+  "id": "socrata.qytpzt97.61fe8001",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Intersection Safety Device Tickets Issued (by Month)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "intersection",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/qytp-zt97",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "qytp-zt97",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

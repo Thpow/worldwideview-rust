@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/0ZRg6WRC7mxSLyKX/arcgis/rest/services/FBCounties4_23/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FB_Mobility_Metrics' from 'Facebook for Good: Mobility Data (Latest Available)'. Measure of relative travel and how much people stayed home provided by Facebook Data for Good. Data is updated daily, is county-level and compares mobility in the date listed with two weeks prior to the COVID19 outbreak. ",
+  "format": "declarative",
+  "id": "arcgis.48cd4d3e22df.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Facebook for Good \u2014 FB Mobility Metrics",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "48cd4d3e22df4ec2b45c8d9b882aa685",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=48cd4d3e22df4ec2b45c8d9b882aa685",
+    "layerName": "FB_Mobility_Metrics",
+    "license": "see upstream item/service terms",
+    "modified": 1609545607000,
+    "numViews": 6745,
+    "owner": "napsgCS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/0ZRg6WRC7mxSLyKX/arcgis/rest/services/FBCounties4_23/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

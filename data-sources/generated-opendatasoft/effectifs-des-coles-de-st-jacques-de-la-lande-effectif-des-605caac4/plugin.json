@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/effectif-des-ecoles-de-st-jacques-de-la-lande/exports/json?limit=5000"
+  },
+  "description": " Tableau des effectifs scolaires des \u00e9coles de St-Jacques de la Lande de 1993 \u00e0 2018. L'\u00e9cole Gabriel P\u00e9ri n\u2019accueille que des maternelles et l'\u00e9cole Olympe de Gouges que des primaires. * L'\u00e9cole Olympe de Gouges se pr\u00e9nommait avant : l'\u00e9cole de la Croix Verte. Le changement de nom a eu lieu \u00e0 la rencontr\u00e9e 2016. ** Le groupe scolaire Suzanne Lacore est constitu\u00e9 de l'\u00e9cole du Haut-Bois (du CE1 au CM2) et de l'\u00e9cole Suzanne Lacore (de la maternelle au CE2). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_des_ecoles",
+    "latitude": "coordonnees_geo.lat",
+    "longitude": "coordonnees_geo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "annee_scolaire": "annee_scolaire",
+      "c_p": "c_p",
+      "grande_section": "grande_section",
+      "moyenne_section": "moyenne_section",
+      "nom_des_ecoles": "nom_des_ecoles",
+      "petite_section": "petite_section",
+      "toute_petite_section": "toute_petite_section"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.effectifdesecolesdestjacquesdelaland.605caac4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Effectifs des \u00e9coles de St-Jacques de la Lande",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "effectif-des-ecoles-de-st-jacques-de-la-lande",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geo",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/effectif-des-ecoles-de-st-jacques-de-la-lande/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

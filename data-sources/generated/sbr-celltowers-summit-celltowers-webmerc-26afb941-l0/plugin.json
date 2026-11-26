@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/RpUtm89cWZfyYWZf/arcgis/rest/services/SBR_CellTowers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Summit_CellTowers_WEBMERC' from 'SBR_CellTowers'. SBR 2013 Cell Towers",
+  "format": "declarative",
+  "id": "arcgis.26afb94112e1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "SBR CellTowers \u2014 Summit CellTowers Webmerc",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "26afb94112e145bc928a73888ec76626",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=26afb94112e145bc928a73888ec76626",
+    "layerName": "Summit_CellTowers_WEBMERC",
+    "license": "see upstream item/service terms",
+    "modified": 1502392551000,
+    "numViews": 20974,
+    "owner": "admin_sbr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/RpUtm89cWZfyYWZf/arcgis/rest/services/SBR_CellTowers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

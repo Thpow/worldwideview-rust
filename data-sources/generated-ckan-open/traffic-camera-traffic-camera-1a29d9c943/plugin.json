@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://ws.mapserver.transports.gouv.qc.ca/swtq?service=wfs&version=2.0.0&request=getfeature&typename=ms:infos_cameras&outfile=Camera&srsname=EPSG:4326&outputformat=geojson"
+  },
+  "description": "Location of traffic cameras under the responsibility of the Ministry of Transport and Sustainable Mobility. These cameras are located at strategic locations on the road network to ensure the safety of road users. Each camera has a URL that allows you to view the video stream of images. The cameras available are those displayed on the interactive map of Quebec 511.**This third party metadata element was translated using an automated translation tool (Amazon Translate).**",
+  "format": "declarative",
+  "id": "ckan-open.canada.1a29d9c943",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Traffic camera",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "d2f1dce5-35c5-4bb5-a54c-3b8ec9ac9de9",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ws.mapserver.transports.gouv.qc.ca/swtq?service=wfs&version=2.0.0&request=getfeature&typename=ms:infos_cameras&outfile=Camera&srsname=EPSG:4326&outputformat=geojson",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-05-27T19:07:34.141903",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "8351d90e-444c-41a4-b139-105dc01a2b70",
+    "resourceName": "Traffic camera",
+    "resourceUrl": "https://ws.mapserver.transports.gouv.qc.ca/swtq?service=wfs&version=2.0.0&request=getfeature&typename=ms:infos_cameras&outfile=Camera&srsname=EPSG:4326&outputformat=geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

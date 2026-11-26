@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/sbUjYcF5FKWKRP5Q/arcgis/rest/services/Fishing_Spots_and_Zoning_Sunfish/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Artificial Reef Structures' from 'Fishing Spots and Zoning Sunfish'. Fish Habitats and Marine Park Zones",
+  "format": "declarative",
+  "id": "arcgis.dd94a3e94281.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Fishing Spots and Zoning Sunfish \u2014 Artificial Reef Structures",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dd94a3e942814c4794250e5050cb3fe0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dd94a3e942814c4794250e5050cb3fe0",
+    "layerName": "Artificial Reef Structures",
+    "license": "see upstream item/service terms",
+    "modified": 1689564531000,
+    "numViews": 14830,
+    "owner": "mwalker_seqcatchments",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/sbUjYcF5FKWKRP5Q/arcgis/rest/services/Fishing_Spots_and_Zoning_Sunfish/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

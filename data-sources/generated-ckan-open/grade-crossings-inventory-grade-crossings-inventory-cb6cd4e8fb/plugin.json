@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://open.canada.ca/data/api/action/datastore_search?resource_id=a53fda5b-134f-449d-a639-9b896065fc21&limit=5000"
+  },
+  "description": "The list of grade crossings produced by this system provides an inventory of the location and characteristics of the railway crossings in Canada. It is part of the information that the Railway Safety Oversight Program uses in assessing risk and compliance with applicable regulatory requirements. This information is being made public as part of the Government of Canada\u2019s efforts to increase transparency and openness. Please refer to additional information for further context (PDF).",
+  "format": "declarative",
+  "id": "ckan-open.canada.cb6cd4e8fb",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Grade Crossings Inventory",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "d0f54727-6c0b-4e5a-aa04-ea1463cf9f4c",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "{u'fr': u'http://www.tc.gc.ca/fra/securiteferroviaire/securiteferroviaire-333.htm', u'en': u'http://www.tc.gc.ca/eng/railsafety/railsafety-333.htm'}",
+    "license": "Open Government Licence - Canada",
+    "modified": "2024-10-09T15:29:18.152152",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "a53fda5b-134f-449d-a639-9b896065fc21",
+    "resourceName": "Grade Crossings Inventory",
+    "resourceUrl": "https://open.canada.ca/data/dataset/d0f54727-6c0b-4e5a-aa04-ea1463cf9f4c/resource/a53fda5b-134f-449d-a639-9b896065fc21/download/en-grade-crossing-inventory-2023-update.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

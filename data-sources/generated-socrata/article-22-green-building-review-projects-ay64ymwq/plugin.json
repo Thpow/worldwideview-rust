@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cambridgema.gov/resource/ay64-ymwq.json?$limit=5000"
+  },
+  "description": "Profiles of development projects that are subject to Section 22.20 \u2013 Green Building Requirements of the Zoning Ordinance.  Green Building Requirements ensures that major new projects and substantially rehabilitated buildings are planned, designed and constructed using environmentally sustainable and energy-efficient practices. The green building ordinance uses sustainable building rating systems such as LEED, Phius, PHI and Enterprise Green Communities as technical frameworks to ensure that buildings throughout the City achieve a higher level in building energy use and efficiency, sustainability, and resiliency. Certification by the rating agency is NOT required, but project developers must provide documentation and signed affidavits from a Green Building Professional that confirm that the",
+  "format": "declarative",
+  "id": "socrata.ay64ymwq.76b35cc5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Article 22 Green Building Review Projects",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "solar installation",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cambridgema.gov/d/ay64-ymwq",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ay64-ymwq",
+    "sourceDomain": "data.cambridgema.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/pbmLC0kii9WWwA29/arcgis/rest/services/Cattle_2004_to_2022/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LivestockCattle_FeatureClass' from 'Cattle 2004 to 2022'. Ontario Livestock Statistical Data - Number of Cattle 2022 (February 2023)",
+  "format": "declarative",
+  "id": "arcgis.966903fe4e53.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Livestock Cattle Feature Class",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "966903fe4e5340d5aaaea7d42a3ab58e",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=966903fe4e5340d5aaaea7d42a3ab58e",
+    "layerName": "LivestockCattle_FeatureClass",
+    "license": "see upstream item/service terms",
+    "modified": 1676302747000,
+    "numViews": 13458,
+    "owner": "OMAFRAGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/pbmLC0kii9WWwA29/arcgis/rest/services/Cattle_2004_to_2022/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

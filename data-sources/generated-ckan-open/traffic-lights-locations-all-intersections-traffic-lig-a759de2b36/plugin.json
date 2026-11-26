@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://donnees.montreal.ca/dataset/02ebdab9-cbf3-4f56-8c29-79fa0ed0ed2e/resource/e69f6f40-8241-4f21-b104-b2091d1cf122/download/feux-circulation.csv"
+  },
+  "description": "This file contains the location of all traffic lights managed by the City of Montreal. The file contains the reference number of the intersection where the light is located, the names of the two streets that form the intersection, and the geographic coordinates of the center point of the intersection.**This third party metadata element was translated using an automated translation tool (Amazon Translate).**",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.a759de2b36",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Traffic lights \u2014 locations all intersections \u2014 Traffic lights (canada)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "02ebdab9-cbf3-4f56-8c29-79fa0ed0ed2e",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://donnees.montreal.ca/dataset/02ebdab9-cbf3-4f56-8c29-79fa0ed0ed2e/resource/e69f6f40-8241-4f21-b104-b2091d1cf122/download/feux-circulation.csv",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-09-02T18:06:49.339468",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "f4005f7b-9603-4415-bfe3-0f7796f8e5c2",
+    "resourceName": "Traffic lights",
+    "resourceUrl": "https://donnees.montreal.ca/dataset/02ebdab9-cbf3-4f56-8c29-79fa0ed0ed2e/resource/e69f6f40-8241-4f21-b104-b2091d1cf122/download/feux-circulation.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

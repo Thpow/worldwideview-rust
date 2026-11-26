@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://opendata.maryland.gov/d/i2gq-ynez
 - Portal domain: `opendata.maryland.gov`
 - Resource ID: `i2gq-ynez`
-- Discovery term: `airport`
+- Discovery term: `waterway`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

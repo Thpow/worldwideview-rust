@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.norfolk.gov/resource/pic8-i2xr.json?$limit=5000"
+  },
+  "description": "The City of Norfolk\u2019s street sweeping program is designed to remove pollutants such as oil, grease, nutrients, and sediment from the roadway before entering the stormwater system. It supports Norfolk\u2019s initiative for cleaner waterways by reducing pollution and nuisance flooding, minimizing stormwater runoff, and collecting approximately 6,682 tons of debris per year.  While the goal of the program is to ensure street sweeping occurs once per month for all neighborhoods, the program is currently experiencing delays due to long lead times on equipment repairs, hiring challenges, and inclement weather. The street sweeping schedule will be temporarily revised to a quarterly rotation until equipment challenges can be addressed. Areas with enforcement signage will continue to be swept monthly, a",
+  "format": "declarative",
+  "id": "socrata.pic8i2xr.105b723d",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Street Sweeping Schedule",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "stormwater",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.norfolk.gov/d/pic8-i2xr",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "pic8-i2xr",
+    "sourceDomain": "data.norfolk.gov",
+    "updateStrategy": "poll"
+  }
+}

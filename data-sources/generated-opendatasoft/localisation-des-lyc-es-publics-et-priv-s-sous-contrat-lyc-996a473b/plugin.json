@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/lyc_pu_pr_region_iledefrance_wgs84/exports/json?limit=5000"
+  },
+  "description": " Lyc\u00e9es publics EPLE, EREA, ERPD + cit\u00e9 mixte d\u00e9partementale + cit\u00e9 mixte r\u00e9gionale financ\u00e9s R\u00e9gion \u00cele-de-France Lyc\u00e9es priv\u00e9s sous contrat EN ou autres. Nota : Les coll\u00e8ges (y-c ceux de cit\u00e9s mixtes), les \u00e9tablissements d'\u00c9tat, et les structures semi-autonomes (lyc\u00e9e autog\u00e9r\u00e9, la ville pour \u00e9cole, ...) ont \u00e9t\u00e9 exclus de ce champ. M\u00e9tadonn\u00e9es ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "denom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "com_cod": "com_cod",
+      "nature_c": "nature_c",
+      "nature_l": "nature_l",
+      "numero_uai": "numero_uai",
+      "objectid": "objectid",
+      "secteur_c": "secteur_c",
+      "secteur_l": "secteur_l",
+      "sigle": "sigle"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lycpuprregioniledefrancewgs84.996a473b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Localisation des lyc\u00e9es publics et priv\u00e9s sous contrat (lyc\u00e9es, EREA, ERPD) R\u00e9gion \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lyc_pu_pr_region_iledefrance_wgs84",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/lyc_pu_pr_region_iledefrance_wgs84/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

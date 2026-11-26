@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/I2eWXOndpF9m8oKC/arcgis/rest/services/Park_Features/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Park_Features' from 'Clackamas County Park Features and Amenities'. Detailed park feature data for Clackamas County, Oregon, showcasing a variety of recreational amenities such as playgrounds, boat launches, and picnic areas to support public use and management.",
+  "format": "declarative",
+  "id": "arcgis.922a201d7634.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Clackamas County Park Features and Amenities \u2014 Park Features",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "922a201d76344b71bdf7840ffcffef81",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=922a201d76344b71bdf7840ffcffef81",
+    "layerName": "Park_Features",
+    "license": "see upstream item/service terms",
+    "modified": 1782842534000,
+    "numViews": 18862,
+    "owner": "Aaron@CCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/I2eWXOndpF9m8oKC/arcgis/rest/services/Park_Features/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

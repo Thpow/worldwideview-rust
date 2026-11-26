@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/dYoxQ9gPdVpFX6Th/arcgis/rest/services/Barge_Turning_Point_(Public_View)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Barge Turning Point' from 'Barge Turning Point'. This GIS layer identifies designated turning points for barges along navigable canals and waterways. These locations, often referred to as winding holes, are critical for safe and efficient maneuvering of long vessels such as narrowboats and barges.",
+  "format": "declarative",
+  "id": "arcgis.7a9dc71d5ea7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Barge Turning Point",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7a9dc71d5ea7477b92f8681c2ccc53c0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7a9dc71d5ea7477b92f8681c2ccc53c0",
+    "layerName": "Barge Turning Point",
+    "license": "see upstream item/service terms",
+    "modified": 1785164341000,
+    "numViews": 14556,
+    "owner": "WaterwaysIre",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/dYoxQ9gPdVpFX6Th/arcgis/rest/services/Barge_Turning_Point_(Public_View)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

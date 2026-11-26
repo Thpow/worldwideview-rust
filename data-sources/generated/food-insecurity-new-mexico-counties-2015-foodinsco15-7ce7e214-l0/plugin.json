@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/LGtNQDlIZBdntoA9/arcgis/rest/services/FOODINSCO15/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FOODINSCO15' from 'Food Insecurity, New Mexico, Counties, 2015'. Map the Meal Gap's food insecurity rates are determined using county data from the Current Population Survey on individuals in food insecure households and other sources. THIS LAYER REPLACES FOODINSCO (2012).",
+  "format": "declarative",
+  "id": "arcgis.7ce7e2147d2a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Food Insecurity, New Mexico, Counties, 2015 \u2014 Foodinsco15",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7ce7e2147d2a4a6faeab9dc68a19b291",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7ce7e2147d2a4a6faeab9dc68a19b291",
+    "layerName": "FOODINSCO15",
+    "license": "see upstream item/service terms",
+    "modified": 1751486437000,
+    "numViews": 6267,
+    "owner": "EMcRae_NMCDC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/LGtNQDlIZBdntoA9/arcgis/rest/services/FOODINSCO15/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

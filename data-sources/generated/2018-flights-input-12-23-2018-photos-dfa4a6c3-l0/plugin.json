@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/cGI8zn9Oo7U9dF6z/arcgis/rest/services/2018_Flights/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '12/23/2018 Photos' from '2018_Flights_Input'. This Feature Service displays the locations of, and links to, aerial photos captured by the Pipeline Air Force along the West Virginia and western Virginia portions of the Atlantic Coast Pipeline route in 2018.",
+  "format": "declarative",
+  "id": "arcgis.dfa4a6c3e18b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "2018 Flights Input",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dfa4a6c3e18b4d44ac4c98f61f028fa2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dfa4a6c3e18b4d44ac4c98f61f028fa2",
+    "layerName": "12/23/2018 Photos",
+    "license": "see upstream item/service terms",
+    "modified": 1650400130000,
+    "numViews": 21629,
+    "owner": "CSI_TEAM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/cGI8zn9Oo7U9dF6z/arcgis/rest/services/2018_Flights/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

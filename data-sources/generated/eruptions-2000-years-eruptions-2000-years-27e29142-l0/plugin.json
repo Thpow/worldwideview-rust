@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/EYwUC8SxXDiz08ND/arcgis/rest/services/eruptions_2000_years/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'eruptions_2000_years' from 'eruptions_2000_years'.",
+  "format": "declarative",
+  "id": "arcgis.27e291424e48.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "eruptions 2000 years",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "27e291424e48424aa4a6a4b94565ad0f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=27e291424e48424aa4a6a4b94565ad0f",
+    "layerName": "eruptions_2000_years",
+    "license": "see upstream item/service terms",
+    "modified": 1437467903000,
+    "numViews": 12564,
+    "owner": "raphael.heath",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/EYwUC8SxXDiz08ND/arcgis/rest/services/eruptions_2000_years/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

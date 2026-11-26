@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/zfe/exports/json?limit=5000"
+  },
+  "description": "Cette couche repr\u00e9sente le p\u00e9rim\u00e8tre de la Zone \u00e0 Faibles Emissions mobilit\u00e9 (ZFE-m) de Rennes M\u00e9tropole. Celle-ci empi\u00e8te sur les communes de Rennes, Saint-Gr\u00e9goire, Cesson-S\u00e9vign\u00e9, Chantepie et Noyal-Ch\u00e2tillon-sur-Seiche. Les zones \u00e0 faibles \u00e9missions mobilit\u00e9 (ZFE ou ZFE-m) sont des territoires dans lesquels la circulation de certains v\u00e9hicules peut \u00eatre restreinte afin de r\u00e9duire la pollution de l'air. Les v\u00e9hicules y circulant doivent disposer d'une vignette Crit'Air attestant qu'ils ont l'autorisation de circuler.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "url_site_information",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_debut": "date_debut",
+      "date_fin": "date_fin",
+      "gml_id": "gml_id",
+      "id": "id",
+      "vp_critair": "vp_critair",
+      "vp_horaires": "vp_horaires",
+      "vul_critair": "vul_critair",
+      "vul_horaires": "vul_horaires"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zfe.42885120",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Zone \u00e0 Faibles Emissions mobilit\u00e9 (ZFE-m) de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zfe",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/zfe/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

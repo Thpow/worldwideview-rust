@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/0vd30ZJwMECKNLFu/arcgis/rest/services/Spotter_buoy_data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Spotter buoy data' from 'Spotter buoy data'.",
+  "format": "declarative",
+  "id": "arcgis.e73fa9d895c2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Spotter buoy data",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e73fa9d895c249ac96d7c00cc708f0cd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e73fa9d895c249ac96d7c00cc708f0cd",
+    "layerName": "Spotter buoy data",
+    "license": "see upstream item/service terms",
+    "modified": 1764706762000,
+    "numViews": 7369,
+    "owner": "wkochtitzky_UNE_USA54",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/0vd30ZJwMECKNLFu/arcgis/rest/services/Spotter_buoy_data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/murs-dexpression-libre-street-art-et-graffitis-sur-le-territoire-de-la-ville-de-/exports/json?limit=5000"
+  },
+  "description": "Cette couche de donn\u00e9es localise et d\u00e9crit les murs d\u00e9di\u00e9s \u00e0 l'expression libre (Street Art et graffitis) sur le territoire de la Ville de Rennes.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_mur",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "gml_id": "gml_id",
+      "id": "id",
+      "id_voi_rva": "id_voi_rva",
+      "nom_mur": "nom_mur",
+      "nom_voie": "nom_voie",
+      "num_adr": "num_adr",
+      "num_quart": "num_quart"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.mursdexpressionlibrestreetartetgraff.d562d515",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Murs d'expression libre (Street Art et graffitis) sur le territoire de la Ville de Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "murs-dexpression-libre-street-art-et-graffitis-sur-le-territoire-de-la-ville-de-",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/murs-dexpression-libre-street-art-et-graffitis-sur-le-territoire-de-la-ville-de-/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

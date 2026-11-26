@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.brla.gov/resource/7ixm-mnvx.json?$limit=5000"
+  },
+  "description": "This dataset includes all requests for service received from the City-Parish 311 Call Center, including requests for service submitted online and through the Red Stick 311 mobile application, dating back to January 1, 2016. Submitter names, phone numbers, and e-mail addresses are redacted for privacy purposes. Data is updated daily from the Public Works Business Office and 311 Call Center.\r \r Phone numbers are redacted to protect the contact information and privacy of citizens by replacing raw digits with XXX-XXX-XXXX. For any questions about this process, please contact opendata@brgov.com.",
+  "format": "declarative",
+  "id": "socrata.7ixmmnvx.5f36ceaa",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "311 Citizen Requests for Service",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "311 service request",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.brla.gov/d/7ixm-mnvx",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "7ixm-mnvx",
+    "sourceDomain": "data.brla.gov",
+    "updateStrategy": "poll"
+  }
+}

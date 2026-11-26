@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/licences_2014/exports/json?limit=5000"
+  },
+  "description": " Le recensement annuel des licences aupr\u00e8s des f\u00e9d\u00e9rations sportives agr\u00e9\u00e9es par le minist\u00e8re en charge des sports permet de mesurer le niveau et l\u2019\u00e9volution dans le temps de la pratique sportive encadr\u00e9e. Ces statistiques fournissent un \u00e9clairage pour les politiques publiques de d\u00e9veloppement du sport, tant au niveau national que territorial. Il s'agit d'un recensement au lieu d'habitation de la personne et non au lieu de pratique. Les donn\u00e9es ne sont pas disponibles pour l'ensemble des f\u00e9d\u00e9rations. Un certain nombre d'entre elles ne disposaient pas de donn\u00e9es totalement g\u00e9o_localisables \u00e0 la commune permettant une exploitation exhaustive. (Donn\u00e9es mises \u00e0 jour le 15 d\u00e9cembre 2016, filtr\u00e9es sur l'\u00cele-de-France) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "newcog2",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "fed_2014": "fed_2014",
+      "l_0_4_2014": "l_0_4_2014",
+      "l_0_4_h_2014": "l_0_4_h_2014",
+      "l_2014": "l_2014",
+      "l_f_2014": "l_f_2014",
+      "libgeo": "libgeo",
+      "lic_h_2014": "lic_h_2014",
+      "newcog2": "newcog2"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.licences2014.851a0ea7",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Recensement des licences par f\u00e9d\u00e9ration sportive et par commune",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "licences_2014",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/licences_2014/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

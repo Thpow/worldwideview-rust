@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/RQG3sksSXcoDoIfj/arcgis/rest/services/ship_success_stories_since_feb2024/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'ship_success_stories_since_feb2024'. A view of SHIP success stories submitted since February 2024",
+  "format": "declarative",
+  "id": "arcgis.5c74c6785219.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "ship success stories since feb2024 \u2014 survey",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5c74c67852194fc2a7f36854fd4ec9b5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5c74c67852194fc2a7f36854fd4ec9b5",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1729191106000,
+    "numViews": 18855,
+    "owner": "U_of_M_guest3_MDH",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/RQG3sksSXcoDoIfj/arcgis/rest/services/ship_success_stories_since_feb2024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

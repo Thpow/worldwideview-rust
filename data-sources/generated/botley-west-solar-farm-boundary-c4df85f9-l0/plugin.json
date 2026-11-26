@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/xp9Zp1x3lMKYLC14/arcgis/rest/services/Botley_West_Solar_Farm/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Boundary' from 'Botley West Solar Farm'.",
+  "format": "declarative",
+  "id": "arcgis.c4df85f979c1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Botley West Solar Farm \u2014 Boundary",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c4df85f979c14497bc639611acef5cb8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c4df85f979c14497bc639611acef5cb8",
+    "layerName": "Boundary",
+    "license": "see upstream item/service terms",
+    "modified": 1718028209000,
+    "numViews": 10474,
+    "owner": "CContext-Design-Team",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/xp9Zp1x3lMKYLC14/arcgis/rest/services/Botley_West_Solar_Farm/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

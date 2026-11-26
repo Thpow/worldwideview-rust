@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/QnAlpI4OtHhbgGN9/arcgis/rest/services/Map1_LAYERS_1/FeatureServer/21/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'g37_electric_transmission_centers' from 'Map1 LAYERS 1'.",
+  "format": "declarative",
+  "id": "arcgis.2e8c359ccd7d.l21",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Map1 Layers 1 \u2014 g37 electric transmission centers",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2e8c359ccd7d472a9e8ca516862eb614",
+    "arcgisLayerId": 21,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2e8c359ccd7d472a9e8ca516862eb614",
+    "layerName": "g37_electric_transmission_centers",
+    "license": "see upstream item/service terms",
+    "modified": 1674880370000,
+    "numViews": 21950,
+    "owner": "emelendez_HC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/QnAlpI4OtHhbgGN9/arcgis/rest/services/Map1_LAYERS_1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

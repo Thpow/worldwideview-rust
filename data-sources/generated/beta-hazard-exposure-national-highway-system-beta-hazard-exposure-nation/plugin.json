@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Hazard_Exposure_National_Highway_System/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BETA - Hazard Exposure: National Highway System' from 'BETA - Hazard Exposure: National Highway System'. BETA - Hazard Exposure: National Highway System provides a nationally consistent overview of transportation infrastructure and assets with geographic exposure to natural hazards based on historic occurrence and modeled likelihood. This geospatial dataset enables decision-makers and practitioners to prioritize critical infrastructure like airports, ",
+  "format": "declarative",
+  "id": "arcgis.bb23ce4dbbe8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "BETA - Hazard Exposure \u2014 National Highway System",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bb23ce4dbbe84d2dbed39f5cc11b6cb2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bb23ce4dbbe84d2dbed39f5cc11b6cb2",
+    "layerName": "BETA - Hazard Exposure: National Highway System",
+    "license": "see upstream item/service terms",
+    "modified": 1761149074000,
+    "numViews": 8785,
+    "owner": "USDOT_BTS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Hazard_Exposure_National_Highway_System/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

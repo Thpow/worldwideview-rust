@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/star_arrets_physiques_actifs/exports/json?limit=5000"
+  },
+  "description": "Localisation des arr\u00eats physiques desservis par les lignes r\u00e9guli\u00e8res du r\u00e9seau STAR. Un arr\u00eat physique correspond a la position du mobilier urbain. Des attributs donnent la liste des lignes qui desservent l'arr\u00eat, en distinguant les lignes urbaines / m\u00e9tropolitaines et les lignes scolaires. D'autres attributs donnent des informations sur le type de mobilier (abribus ou poteau), l'\u00e9quipement (\u00e9clairage, banc, corbeille) et l'accessibilit\u00e9 aux personnes \u00e0 mobilit\u00e9 r\u00e9duite. Utilisation \u00e0 privil\u00e9gier pour les grandes \u00e9chelles. Pr\u00e9f\u00e9rer les arr\u00eats logiques pour les moyennes et petites \u00e9chelles.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomcommune",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "ap_adresse": "ap_adresse",
+      "ap_datedeb": "ap_datedeb",
+      "ap_datemaj": "ap_datemaj",
+      "ap_timeo": "ap_timeo",
+      "codeinseecommune": "codeinseecommune",
+      "desserte": "desserte",
+      "id": "id",
+      "nomcommune": "nomcommune"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stararretsphysiquesactifs.2a4b4847",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Arr\u00eats physiques du r\u00e9seau STAR de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "star_arrets_physiques_actifs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/star_arrets_physiques_actifs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/2exN3kG1f2h7coIQ/arcgis/rest/services/Misc_Items_for_Flash_Flood_Project/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AOI Main Cities' from 'Misc Items for Flash Flood Project'.",
+  "format": "declarative",
+  "id": "arcgis.ea8b47554096.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Misc Items for Flash Flood Project \u2014 AOI Main Cities",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ea8b475540964c12ac5e1ac765bee018",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ea8b475540964c12ac5e1ac765bee018",
+    "layerName": "AOI Main Cities",
+    "license": "see upstream item/service terms",
+    "modified": 1786386382000,
+    "numViews": 5565,
+    "owner": "u1427237@utah.edu_UofU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/2exN3kG1f2h7coIQ/arcgis/rest/services/Misc_Items_for_Flash_Flood_Project/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

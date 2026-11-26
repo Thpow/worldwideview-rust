@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.delaware.gov/resource/3s4n-3up9.json?$limit=5000"
+  },
+  "description": "Database of Notices of Intent (NOI) to apply for coverage under the National Pollutant Discharge Elimination System (NPDES) general permit for storm water discharges associated with construction activity. A record of planned construction activities that might cause storm water discharges.",
+  "format": "declarative",
+  "id": "socrata.3s4n3up9.78d296b0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Storm Water Notices of Intent",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "stormwater",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.delaware.gov/d/3s4n-3up9",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "3s4n-3up9",
+    "sourceDomain": "data.delaware.gov",
+    "updateStrategy": "poll"
+  }
+}

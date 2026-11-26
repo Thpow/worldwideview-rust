@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/jardin_partage_vdr/exports/json?limit=5000"
+  },
+  "description": "Cette couche localise les jardins partag\u00e9s install\u00e9s sur le domaine public et ayant fait l'objet d'une autorisation et/ou d'un conventionnement avec la Ville de Rennes. Certains jardins partag\u00e9s issus d'une initiative priv\u00e9e peuvent \u00e9galement figurer dans cette couche.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "date_creation": "date_creation",
+      "date_maj": "date_maj",
+      "gml_id": "gml_id",
+      "id": "id",
+      "id_gestion": "id_gestion",
+      "localisation": "localisation",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.jardinpartagevdr.7771f782",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Jardins partag\u00e9s sur Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "jardin_partage_vdr",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/jardin_partage_vdr/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

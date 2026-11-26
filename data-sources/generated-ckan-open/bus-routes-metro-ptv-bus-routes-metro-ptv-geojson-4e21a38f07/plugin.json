@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/dev-bus-routes-metro-ptv/exports/geojson"
+  },
+  "description": "This dataset provides information on Metro Bus routes that describes the route, destination stop, travel time &amp; days, first/last stop, number of stops, and service provider in the City of Casey. Sourced from the Public Transport Victoria.",
+  "format": "declarative",
+  "id": "ckan-open.australia.4e21a38f07",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Bus Routes Metro (PTV) \u2014 Bus Routes Metro (PTV) Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bus-routes-metro-ptv",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/dev-bus-routes-metro-ptv",
+    "license": "Other (Open)",
+    "modified": "2024-02-28T02:05:44.058247",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "5f81d62e-5e90-47fe-a22c-0a8a3bc48cea",
+    "resourceName": "Bus Routes Metro (PTV) GEOJSON",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/dev-bus-routes-metro-ptv/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

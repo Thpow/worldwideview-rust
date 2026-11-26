@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/dQQCC5HsocVNGmxM/arcgis/rest/services/Cumberland_Water_Mains/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cumberland_Water_Mains' from 'Cumberland Water Mains'. REQUIRED: A summary of the intentions with which the data set was developed.",
+  "format": "declarative",
+  "id": "arcgis.3a914bf04396.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Cumberland Water Mains",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3a914bf04396468b891f5be440c6d7ad",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3a914bf04396468b891f5be440c6d7ad",
+    "layerName": "Cumberland_Water_Mains",
+    "license": "see upstream item/service terms",
+    "modified": 1746638930000,
+    "numViews": 23467,
+    "owner": "jsquires_alleganygis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/dQQCC5HsocVNGmxM/arcgis/rest/services/Cumberland_Water_Mains/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

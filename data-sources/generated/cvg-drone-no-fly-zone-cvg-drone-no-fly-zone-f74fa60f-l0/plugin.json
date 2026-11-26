@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/kleO5B3qko1eLO4Z/arcgis/rest/services/CVG_Drone_No_Fly_Zone/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CVG Drone No Fly Zone' from 'CVG Drone No Fly Zone'. Area representations of the drone no-fly zones established by the CVG airport",
+  "format": "declarative",
+  "id": "arcgis.f74fa60f29b4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "CVG Drone No Fly Zone",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f74fa60f29b44fc193fd1a54db9e22db",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f74fa60f29b44fc193fd1a54db9e22db",
+    "layerName": "CVG Drone No Fly Zone",
+    "license": "see upstream item/service terms",
+    "modified": 1795099168000,
+    "numViews": 8837,
+    "owner": "sgay_BCPC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/kleO5B3qko1eLO4Z/arcgis/rest/services/CVG_Drone_No_Fly_Zone/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

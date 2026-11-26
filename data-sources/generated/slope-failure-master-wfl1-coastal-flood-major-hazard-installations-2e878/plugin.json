@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/HO0zfySJshlD6Twu/arcgis/rest/services/Slope_failure_master_WFL1/FeatureServer/33/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'coastal_flood_Major hazard installations' from 'Slope_failure_master_WFL1'. Slope failure",
+  "format": "declarative",
+  "id": "arcgis.2e87830d5140.l33",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Slope failure master \u2014 coastal flood Major hazard installations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2e87830d51404c0596878f9d69e4cdaf",
+    "arcgisLayerId": 33,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2e87830d51404c0596878f9d69e4cdaf",
+    "layerName": "coastal_flood_Major hazard installations",
+    "license": "see upstream item/service terms",
+    "modified": 1540216648000,
+    "numViews": 14947,
+    "owner": "makhosazane.motaung_ethekwini",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/HO0zfySJshlD6Twu/arcgis/rest/services/Slope_failure_master_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

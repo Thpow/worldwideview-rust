@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/bureaux-de-vote/exports/json?limit=5000"
+  },
+  "description": " Contours des bureaux de vote de la commune de Strasbourg \u00e0 jour des arr\u00eat\u00e9s de 2025 ( arr\u00eat\u00e9 et arr\u00eat\u00e9 modificatif ) Le bureau 601A est un bureau fictif pour l'inscription de certain nombre de cas particuliers. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "bv_hex": "bv_hex",
+      "canton": "canton",
+      "circonscription": "circonscription",
+      "complement": "complement",
+      "id_bureau": "id_bureau",
+      "lieu": "lieu",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bureauxdevote.0856216e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Contours des bureaux de vote",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bureaux-de-vote",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/bureaux-de-vote/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

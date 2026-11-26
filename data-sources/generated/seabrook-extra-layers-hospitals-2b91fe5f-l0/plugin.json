@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/TXaY625xGc0yvAuQ/arcgis/rest/services/Seabrook_Extra_Layers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hospitals' from 'Seabrook_Extra_Layers'. Key Layers for Seabrook Power Plant",
+  "format": "declarative",
+  "id": "arcgis.2b91fe5f66e2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Seabrook Extra Layers \u2014 Hospitals",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2b91fe5f66e24397b0502136ae2a290e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2b91fe5f66e24397b0502136ae2a290e",
+    "layerName": "Hospitals",
+    "license": "see upstream item/service terms",
+    "modified": 1525705115000,
+    "numViews": 13118,
+    "owner": "dlkocis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/TXaY625xGc0yvAuQ/arcgis/rest/services/Seabrook_Extra_Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofchicago.org/resource/f7f2-ggz5.json?$limit=5000"
+  },
+  "description": "List of locations in NE Illinois, NW Indiana, and SE Wisconsin where alternative vehicle fuels are available.  For a Chicago-only filtered view, see https://data.cityofchicago.org/d/fi3z-jc3f. For more detailed descriptions of fields, see http://developer.nrel.gov/docs/transportation/alt-fuel-stations-v1.",
+  "format": "declarative",
+  "id": "socrata.f7f2ggz5.b2506e63",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Alternative Fuel Locations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "electric vehicle charging station",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofchicago.org/d/f7f2-ggz5",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "f7f2-ggz5",
+    "sourceDomain": "data.cityofchicago.org",
+    "updateStrategy": "poll"
+  }
+}

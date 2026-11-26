@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/xYjDUN35YwdCEcMm/arcgis/rest/services/service_7d93791c3bcf4e8583708bedeaa70496/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RCR_FAR_Avalanche_Observations_RPT' from 'RCR FAR Avalanche Observations '.",
+  "format": "declarative",
+  "id": "arcgis.898ee46c612a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "RCR FAR Avalanche Observations \u2014 RCR FAR Avalanche Observations RPT",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "898ee46c612a455b82e7ed4bc3d9411a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=898ee46c612a455b82e7ed4bc3d9411a",
+    "layerName": "RCR_FAR_Avalanche_Observations_RPT",
+    "license": "see upstream item/service terms",
+    "modified": 1614359035000,
+    "numViews": 7770,
+    "owner": "BGIS_DT_W20_NathanKneisel",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/xYjDUN35YwdCEcMm/arcgis/rest/services/service_7d93791c3bcf4e8583708bedeaa70496/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

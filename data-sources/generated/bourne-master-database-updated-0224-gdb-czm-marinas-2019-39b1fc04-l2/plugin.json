@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/jQzK0xrymXTV2FDt/arcgis/rest/services/Bourne_Master_Database_Updated_0224_gdb/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CZM_Marinas_2019' from 'Bourne_Master_Database_Updated_0224_gdb'.",
+  "format": "declarative",
+  "id": "arcgis.39b1fc04e37c.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Bourne Master Database Updated 0224 \u2014 CZM Marinas 2019",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "39b1fc04e37c416fad563683f52234e4",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=39b1fc04e37c416fad563683f52234e4",
+    "layerName": "CZM_Marinas_2019",
+    "license": "see upstream item/service terms",
+    "modified": 1707751610000,
+    "numViews": 16025,
+    "owner": "jacquelyn.claver@gza.com_GZA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/jQzK0xrymXTV2FDt/arcgis/rest/services/Bourne_Master_Database_Updated_0224_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

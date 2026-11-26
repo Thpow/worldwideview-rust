@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/ISqEHdhr3detVO9I/arcgis/rest/services/TasmanRoute_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RoadtoTasmanGlacier' from 'TasmanRoute_WFL1'. Route to Tasman Glacier",
+  "format": "declarative",
+  "id": "arcgis.e65bcb62a33d.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "TasmanRoute \u2014 Roadto Tasman Glacier",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e65bcb62a33d41569e15abed67590eb0",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e65bcb62a33d41569e15abed67590eb0",
+    "layerName": "RoadtoTasmanGlacier",
+    "license": "see upstream item/service terms",
+    "modified": 1659494875000,
+    "numViews": 4476,
+    "owner": "gos19_UCNZ",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/ISqEHdhr3detVO9I/arcgis/rest/services/TasmanRoute_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

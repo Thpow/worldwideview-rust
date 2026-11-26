@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/etat-des-ascenseurs/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es liste l'ensemble des ascenseurs disponibles dans les gares et stations d'\u00cele-de-France. Chaque ascenseur est pr\u00e9sent sur une zone de correspondance du r\u00e9f\u00e9rentiel des arr\u00eats d'\u00cele-de-France. Les informations pr\u00e9sentes sur ce jeu de donn\u00e9es proviennent des tours de gare des agents RATP et SNCF, elles sont collect\u00e9es et publi\u00e9es 3 fois par jour Documentation Une documentation relative aux ascenseurs est disponible. Consulter la documentation sur les ascenseurs ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "zdcname",
+    "latitude": "centroidzdc.lat",
+    "longitude": "centroidzdc.lon",
+    "properties": {
+      "liftid": "liftid",
+      "liftreason": "liftreason",
+      "liftsituation": "liftsituation",
+      "liftstatus": "liftstatus",
+      "privateelevatorid": "privateelevatorid",
+      "zdcid": "zdcid",
+      "zdcxepsg2154": "zdcxepsg2154",
+      "zdcyepsg2154": "zdcyepsg2154"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.etatdesascenseurs.8c57825f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "\u00c9tat des ascenseurs dans les gares et stations d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "etat-des-ascenseurs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "centroidzdc",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/etat-des-ascenseurs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

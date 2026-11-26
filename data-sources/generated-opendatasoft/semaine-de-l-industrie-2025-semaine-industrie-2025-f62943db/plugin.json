@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/semaine-industrie-2025/exports/json?limit=5000"
+  },
+  "description": " Rendez-vous annuel incontournable entre l\u2019enseignement et le monde professionnel, la Semaine de l\u2019industrie vise \u00e0 promouvoir les m\u00e9tiers et savoir-faire de ce secteur aupr\u00e8s des coll\u00e9giens, lyc\u00e9ens, apprentis et demandeurs d\u2019emploi. Cette nouvelle \u00e9dition se d\u00e9roule du 17 au 23 novembre 2025 (avec une tol\u00e9rance pour les \u00e9v\u00e9nements organis\u00e9s 15 jours avant et apr\u00e8s). Cette quatorzi\u00e8me \u00e9dition doit permettre d\u2019\u00e9clairer les choix d\u2019orientation des jeunes, filles et gar\u00e7ons \u2013 coll\u00e9giens, lyc\u00e9ens, apprentis et demandeurs d\u2019emplois \u2013 en les invitant \u00e0 d\u00e9couvrir les m\u00e9tiers, les opportunit\u00e9s de carri\u00e8re et les hommes et les femmes qui font l\u2019industrie, loin des clich\u00e9s forg\u00e9s dans l\u2019imaginaire collectif. Le pr\u00e9sent jeu de donn\u00e9es recense les \u00e9v\u00e8nements qui se d\u00e9roulent en \u00cele-de-France entre le",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "location_name",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "activites_industrielles_label": "activites_industrielles_label",
+      "description": "description",
+      "organisateur_de_levenement": "organisateur_de_levenement",
+      "profil_de_lorganisateur_de_levenement_label": "profil_de_lorganisateur_de_levenement_label",
+      "slug": "slug",
+      "title": "title",
+      "type_devenement_label": "type_devenement_label",
+      "uid": "uid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.semaineindustrie2025.f62943db",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Semaine de l'industrie 2025",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "semaine-industrie-2025",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/semaine-industrie-2025/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.cityofnewyork.us/d/cwy2-px8b
 - Portal domain: `data.cityofnewyork.us`
 - Resource ID: `cwy2-px8b`
-- Discovery term: `fire incidents`
+- Discovery term: `fire calls`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

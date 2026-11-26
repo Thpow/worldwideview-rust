@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://donnees.montreal.ca/dataset/584de76b-13b9-47ea-af12-0c37b8eb5de5/resource/f82f00c0-baed-4fa1-8b01-6ed60146d102/download/comptages_vehicules_cyclistes_pietons.csv"
+  },
+  "description": "Counts of vehicles, cyclists and pedestrians at the majority of intersections equipped with traffic lights, as well as some intersections where the installation of lights was under consideration. For each of these intersections, all located in the 19 boroughs, the number of vehicles and pedestrians was recorded at different times of a typical day. Counts may sometimes not take into account certain users (pedestrians, cyclists, trucks for example). NOTE: since 2009, the surveys also include the passage of cyclists. The counts were carried out as part of the harmonization of fires. These are therefore counts from the central services and they do not include the counts made by the boroughs.**This third party metadata element was translated using an automated translation tool (Amazon Translate",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "timestamp": "Date"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.f35336150d",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Counting vehicles, cyclists, and pedestrians at intersections equipped with traffic lights (canada)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "584de76b-13b9-47ea-af12-0c37b8eb5de5",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://donnees.montreal.ca/dataset/584de76b-13b9-47ea-af12-0c37b8eb5de5/resource/f82f00c0-baed-4fa1-8b01-6ed60146d102/download/comptages_vehicules_cyclistes_pietons.csv",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-11-25T19:04:25.434204",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "a858b0dd-1555-43c1-9230-b454e0a7b12f",
+    "resourceName": "Vehicle, cyclist and pedestrian counts (last 3 years)",
+    "resourceUrl": "https://donnees.montreal.ca/dataset/584de76b-13b9-47ea-af12-0c37b8eb5de5/resource/f82f00c0-baed-4fa1-8b01-6ed60146d102/download/comptages_vehicules_cyclistes_pietons.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

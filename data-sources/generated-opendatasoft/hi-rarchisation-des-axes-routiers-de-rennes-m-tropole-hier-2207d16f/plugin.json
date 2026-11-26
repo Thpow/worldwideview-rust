@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/hierarchisation_axe_routier/exports/json?limit=5000"
+  },
+  "description": "Cette couche repr\u00e9sente la hi\u00e9rarchisation des voiries de Rennes M\u00e9tropole. Cette derni\u00e8re hi\u00e9rarchise les tron\u00e7ons du r\u00e9seau routier qu'elle g\u00e8re dans un souci d'adapter son niveau de service aux enjeux de circulation, de s\u00e9curit\u00e9 et de gestion. 2 types de hi\u00e9rarchisation sont propos\u00e9s : La hi\u00e9rarchisation de la Direction de la Voirie qui se d\u00e9compose en 5 niveaux : - Route nationale ; - R\u00e9seau de transit ; - R\u00e9seau structurant ; - R\u00e9seau de distribution ; - R\u00e9seau de desserte. =&gt; Le \"R\u00e9seau de transit\" correspond au r\u00e9seau strat\u00e9gique comportant 4 axes convergeant vers Rennes et la deuxi\u00e8me ceinture rennaise (anciennes routes d\u00e9partementales de cat\u00e9gorie A et B) ; =&gt; Le \"R\u00e9seau structurant\" correspond au r\u00e9seau structurant la m\u00e9tropole et les communes (anciennes routes d\u00e9partementa",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "denomination",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "denomination": "denomination",
+      "domaine": "domaine",
+      "gestionnaire": "gestionnaire",
+      "gml_id": "gml_id",
+      "hierarchie_dv": "hierarchie_dv",
+      "hierarchie_troncon": "hierarchie_troncon",
+      "id": "id",
+      "id_troncon": "id_troncon"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.hierarchisationaxeroutier.2207d16f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Hi\u00e9rarchisation des axes routiers de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "hierarchisation_axe_routier",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/hierarchisation_axe_routier/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

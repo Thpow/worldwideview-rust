@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/compteur-bordeaux-inno-campus/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es contient les comptages v\u00e9lo et voiture effectu\u00e9s dans le cadre d'une exp\u00e9rimentation avec la mise en place d'un capteur vid\u00e9o sur le territoire de Bordeaux Inno Campus. Cette exp\u00e9rimentation a eu lieu sur 3 mois entre le 3/11/2020 et le 31/01/2021. Le r\u00e9sultat est restitu\u00e9 sur la forme d'un comptage toutes les 15 minutes du nombre de v\u00e9hicules observ\u00e9s dans cet intervalle de temps suivant le lieu (sur la piste cyclable ou sur la route) et le sens de circulation (vers Pessac Saige ou vers Europarc). La captation s'est faite avenue Gustave Eiffel, entre autre pour permettre \u00e0 Atos d'exp\u00e9rimenter en conditions r\u00e9elles une nouvelle technologie de comptage. Il y aune anomalie sur les valeurs du 7/12/2020 \u00e0 21h et du 26/01/2021 \u00e0 14h45. Ces valeurs repr\u00e9sentent l'agr\u00e9gat des v",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "type",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "comptage_15m": "comptage_15m",
+      "datemodified": "datemodified",
+      "description": "description",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.compteurbordeauxinnocampus.de381fff",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Compteur Bordeaux Inno Campus",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "compteur-bordeaux-inno-campus",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/compteur-bordeaux-inno-campus/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

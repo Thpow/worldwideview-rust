@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/AfAsr0V4hHFWm0h5/arcgis/rest/services/Patagonian_Glaciers_(PATICE)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Glaciers' from 'Patagonian Glaciers (PATICE)'. The PATICE database includes information on around 1000 glaciers in Patagonia today.",
+  "format": "declarative",
+  "id": "arcgis.41e357a89a5a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Patagonian Glaciers (Patice) \u2014 Glaciers",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "41e357a89a5a4add8ff6a0824dbc83eb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=41e357a89a5a4add8ff6a0824dbc83eb",
+    "layerName": "Glaciers",
+    "license": "see upstream item/service terms",
+    "modified": 1584392202000,
+    "numViews": 7064,
+    "owner": "Bethan.Davies",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/AfAsr0V4hHFWm0h5/arcgis/rest/services/Patagonian_Glaciers_(PATICE)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

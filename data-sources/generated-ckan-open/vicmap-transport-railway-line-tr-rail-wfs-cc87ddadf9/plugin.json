@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Acl_cad_line&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "This layer is part of Vicmap Transport and contains line and point features delineating railway features. Includes; Railway Exits, Railway Yards, Railway Bridges, Railway Tunnels, Railways &amp; Tramways.",
+  "format": "declarative",
+  "id": "ckan-open.australia.cc87ddadf9",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Vicmap Transport - Railway Line \u2014 TR RAIL WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "vicmap-transport-railway-line",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2026-07-25T07:15:00.650547",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "bd6725c9-85ad-4959-8fb6-30636b978a50",
+    "resourceName": "TR_RAIL WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "open-data-platform:cl_cad_line",
+    "wfsVersion": "2.0.0"
+  }
+}

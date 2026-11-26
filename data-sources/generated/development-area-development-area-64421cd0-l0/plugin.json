@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/FoNeaE7T0zfL3Ub1/arcgis/rest/services/Development_Area/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Development Area' from 'Development Area'. Project and Development Areas to house drone images",
+  "format": "declarative",
+  "id": "arcgis.64421cd08658.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Development Area",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "64421cd0865844c18fb5762922a34505",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=64421cd0865844c18fb5762922a34505",
+    "layerName": "Development Area",
+    "license": "see upstream item/service terms",
+    "modified": 1738100960000,
+    "numViews": 4496,
+    "owner": "JCJones@RepublicGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/FoNeaE7T0zfL3Ub1/arcgis/rest/services/Development_Area/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/OwVO8oKCUjTngz5f/arcgis/rest/services/Lowery_Creek_Files/FeatureServer/10/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Dams' from 'Lowery Creek Files'.",
+  "format": "declarative",
+  "id": "arcgis.f24fa0143c01.l10",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Lowery Creek Files \u2014 Dams",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f24fa0143c0141d7b05b4e2176fb76ef",
+    "arcgisLayerId": 10,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f24fa0143c0141d7b05b4e2176fb76ef",
+    "layerName": "Dams",
+    "license": "see upstream item/service terms",
+    "modified": 1703795007000,
+    "numViews": 8626,
+    "owner": "SWWisRegPlanning",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/OwVO8oKCUjTngz5f/arcgis/rest/services/Lowery_Creek_Files/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

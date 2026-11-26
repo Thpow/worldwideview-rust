@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.montgomerycountymd.gov/resource/3fq7-5mdv.json?$limit=5000"
+  },
+  "description": "Floodplain District Permits control floodplain development and other activities within areas defined as floodplains in the Montgomery County Code. The requirements are in place for the protection of people and property from flooding and to preserve environmental quality. A floodplain district is any area that is subject to inundation in a 100-year storm and includes any waterway with a drainage area of 30 acres or more.  Update Frequency : Daily",
+  "format": "declarative",
+  "id": "socrata.3fq75mdv.73d342df",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "socrata-open-data"
+  ],
+  "name": "DPS - Floodplain Status Request",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "floodplain",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.montgomerycountymd.gov/d/3fq7-5mdv",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "3fq7-5mdv",
+    "sourceDomain": "data.montgomerycountymd.gov",
+    "updateStrategy": "poll"
+  }
+}

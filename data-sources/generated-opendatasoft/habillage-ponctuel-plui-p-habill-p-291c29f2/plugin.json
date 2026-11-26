@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/p_habill_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Les \u00e9l\u00e9ments d'habillage sont des \u00e9critures en rapport avec une disposition r\u00e9glementaire (largeur de voie, cote, nom des communes voisines) ou des \u00e9l\u00e9ments g\u00e9om\u00e9triques surfaciques, lin\u00e9aires ou ponctuels indicatifs, habillant les documents graphiques du PLU en vue de leur \u00e9dition. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG T\u00e9l\u00e9chargement du PLU au format CNIG 2017 T\u00e9l\u00e9chargement au format Geopackage (GPKG) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ident",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "geom_err": "geom_err",
+      "geom_o": "geom_o",
+      "gid": "gid",
+      "ident": "ident",
+      "idurba": "idurba",
+      "mdate": "mdate",
+      "nattrac": "nattrac"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.phabillp.291c29f2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Habillage ponctuel (PLUi)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "p_habill_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/p_habill_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

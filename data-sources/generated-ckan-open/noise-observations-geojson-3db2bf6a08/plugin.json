@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/noise-observations/exports/geojson"
+  },
+  "description": "This dataset describes observations made of sound pressure by sensors distributed in Ballarat. The information was collected in real time by the sensors. The intended use of the information is to inform the public of the historical measured observations of sound pressure in Ballarat. The dataset is typically updated every 15 minutes. The City of Ballarat is not an official source of weather information. These observations are provided to the public for informative purposes only. Use other channels for official meteorological observations and forecasts.",
+  "format": "declarative",
+  "id": "ckan-open.australia.3db2bf6a08",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Noise Observations \u2014 Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "noise-observations1",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/noise-observations",
+    "license": "Other (Open)",
+    "modified": "2024-06-25T18:05:02.241508",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "1198e7d6-bbea-4d55-8c38-f4efcd598820",
+    "resourceName": "GEOJSON",
+    "resourceUrl": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/noise-observations/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/ubdi-jgw2.json?$limit=5000"
+  },
+  "description": "City Building Energy Usage Data.",
+  "format": "declarative",
+  "id": "socrata.ubdijgw2.8823f574",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "DCAS Managed Building Energy Usage",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "energy",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/ubdi-jgw2",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ubdi-jgw2",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

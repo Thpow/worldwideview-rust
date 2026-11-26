@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/trambus-station-site/exports/json?limit=5000"
+  },
+  "description": "Cette couche de lignes repr\u00e9sente le trajet en mode pi\u00e9ton entre une station du r\u00e9seau trambus en projet et une s\u00e9lection de sites d'int\u00e9r\u00eats. L'attribut 'version' permet d'identifier la version des donn\u00e9es consultable. Des r\u00e9visions sont en effet possibles \u00e0 tout moment.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "station_nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "id": "id",
+      "site_id": "site_id",
+      "site_nom": "site_nom",
+      "station_nom": "station_nom",
+      "station_x": "station_x",
+      "station_y": "station_y",
+      "version": "version"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.trambusstationsite.30178257",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Projet trambus de Rennes M\u00e9tropole \u2014 \u00e9quipements desservis par station",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "trambus-station-site",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/trambus-station-site/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

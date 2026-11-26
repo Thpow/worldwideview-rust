@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gnb.socrata.com/api/geospatial/vif5-f8vr?method=export&format=GeoJSON"
+  },
+  "description": "Ascophyllum nodosum, locally known as rockweed, is harvested in the Bay of Fundy and is managed by limiting harvest within sectors and through area closures. Closed areas are closed year-round and include: exclusion areas for management, research, conservation, transportation or security purposes; study sites that are set aside for study purposes; and long term reference areas that are control sites for potential experiments linked to rockweed and it\u2019s associated biota. Special rockweed management areas have a delayed opening (July 1st) to conserve seabird populations and avoid harvesting during their breeding season. Only the sectors southwest of the Saint John Harbour are actively harvested.",
+  "format": "declarative",
+  "id": "ckan-open.canada.e424efd9fa",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Rockweed Closed Areas \u2014 Rockweed Closed Areas (Geojson)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "8e0e7a77-80bc-b20a-9d64-bbb0c536a0c6",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gnb.socrata.com/api/geospatial/vif5-f8vr?method=export&format=GeoJSON",
+    "license": "Open Government Licence - New Brunswick",
+    "modified": "2026-11-25T15:01:26.244826",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "2f14abcb-e954-4d93-9d22-d6a947f71711",
+    "resourceName": "Rockweed Closed Areas (Geojson)",
+    "resourceUrl": "https://gnb.socrata.com/api/geospatial/vif5-f8vr?method=export&format=GeoJSON",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

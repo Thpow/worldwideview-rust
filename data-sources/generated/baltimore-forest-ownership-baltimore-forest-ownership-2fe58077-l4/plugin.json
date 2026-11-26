@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/Baltimore_Ownership_Parcels/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Baltimore Forest Ownership' from 'Baltimore Forest Ownership'. Baltimore forest patch polygons by ownership category: Federal, State, Municipal, Commercial or Industrial, Institutional and Private Residential.",
+  "format": "declarative",
+  "id": "arcgis.2fe58077d656.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "Baltimore Forest Ownership",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2fe58077d6564dd9a07126c85603feab",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2fe58077d6564dd9a07126c85603feab",
+    "layerName": "Baltimore Forest Ownership",
+    "license": "see upstream item/service terms",
+    "modified": 1769020410000,
+    "numViews": 5078,
+    "owner": "USFSNorthResearchStation",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/Baltimore_Ownership_Parcels/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

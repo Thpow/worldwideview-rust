@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/viabilite-hivernale-etat-de-traitement-du-reseau-routier/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense l'\u00e9tat d'avancement des op\u00e9rations de d\u00e9neigement de la voirie, op\u00e9r\u00e9es par le service de la propret\u00e9 urbaine. Les agents du service renseignent en direct l'\u00e9tat d'avancement pour chaque itin\u00e9raire de viabilit\u00e9 hivernale. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "circuit",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "circuit": "circuit",
+      "commune": "commune",
+      "depart": "depart",
+      "etat": "etat",
+      "etatexp": "etatexp",
+      "h": "h",
+      "itineraire_secondaire": "itineraire_secondaire",
+      "priorite": "priorite"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.viabilitehivernaleetatdetraitementdu.e297172e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Viabilit\u00e9 hivernale - Etat de d\u00e9neigement du r\u00e9seau routier",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "viabilite-hivernale-etat-de-traitement-du-reseau-routier",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/viabilite-hivernale-etat-de-traitement-du-reseau-routier/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

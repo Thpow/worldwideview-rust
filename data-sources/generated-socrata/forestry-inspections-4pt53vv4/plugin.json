@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/4pt5-3vv4.json?$limit=5000"
+  },
+  "description": "Record of Forestry inspections for NYC Parks & Recreation. Inspections are initiated by a service request or internal process and may result in a work order.   Inspections are used to record field observations.  ForMS 2.0 requires that Inspections can only be created from either a Tree Point or Planting Space based on the asset in question.  Inspection types vary depending on the inspector\u2019s workflow:  \u2022 level 1 (limited visual) \u2022 level 2 (basic)  \u2022 level 3 (advanced) \u2022 Re-inspection \u2022 Sidewalk Rating (Trees and Sidewalks Inspections) \u2022 General \u2013 Planting Space (Street Tree Planting Inspections)  This dataset can be joined to the Forestry Tree Points dataset by joining TreePointGlobalID from Forestry Inspections to GLOBALID from Forestry Tree Points.  User guide: https://docs.google.com/do",
+  "format": "declarative",
+  "id": "socrata.4pt53vv4.16793576",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Forestry Inspections",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "forestry",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/4pt5-3vv4",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "4pt5-3vv4",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

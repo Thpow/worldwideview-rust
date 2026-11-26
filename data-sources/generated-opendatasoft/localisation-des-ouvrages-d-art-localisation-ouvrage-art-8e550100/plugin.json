@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/localisation_ouvrage_art/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es contient l'ensemble des ouvrages d'art inventori\u00e9s dont le d\u00e9partement des ouvrages d'art de l'Eurom\u00e9tropole de Strasbourg est gestionnaire ou propri\u00e9taire. Sont recens\u00e9s notamment des ponts, buses, passerelles, passages inf\u00e9rieurs, tunnels et divers murs de sout\u00e8nement ou de quai. Il n'inclut pas les ouvrages de comp\u00e9tence communale hors Strasbourg ou des ouvrages dont la gestion est assur\u00e9e par d'autres collectivit\u00e9s ou organismes (SNCF, PAS etc). Point d\u2019attention : cette donn\u00e9e n\u2019est pas mise \u00e0 jour en temps r\u00e9el, et des d\u00e9calages peuvent ainsi appara\u00eetre. Ce jeu est mis \u00e0 jour tous les mois. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "oanom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "franchisnom": "franchisnom",
+      "id_oa": "id_oa",
+      "oanom": "oanom",
+      "oatype": "oatype"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.localisationouvrageart.8e550100",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Localisation des ouvrages d'art",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "localisation_ouvrage_art",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/localisation_ouvrage_art/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

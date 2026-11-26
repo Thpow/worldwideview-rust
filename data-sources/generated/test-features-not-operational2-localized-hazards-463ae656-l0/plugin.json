@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/1vIhDJwtG5eNmiqX/arcgis/rest/services/public_features_BACKUP1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Localized Hazards' from 'Test_Features_Not_Operational2'. This is a temporary test feature service. Data is for testing only and does not indicate a real emergency.",
+  "format": "declarative",
+  "id": "arcgis.463ae6564009.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Test Features Not Operational2 \u2014 Localized Hazards",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "463ae656400944fcb2c5be73ff64071c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=463ae656400944fcb2c5be73ff64071c",
+    "layerName": "Localized Hazards",
+    "license": "see upstream item/service terms",
+    "modified": 1602096987000,
+    "numViews": 23369,
+    "owner": "oes_services",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/1vIhDJwtG5eNmiqX/arcgis/rest/services/public_features_BACKUP1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

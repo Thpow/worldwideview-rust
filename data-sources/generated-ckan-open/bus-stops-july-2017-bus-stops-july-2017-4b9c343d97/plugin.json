@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.data.act.gov.au/api/v3/views/4wpr-6t4f/query.geojson?accessType=DOWNLOAD"
+  },
+  "description": "Point location data of ACTION bus stops within the ACT as of July 2017",
+  "format": "declarative",
+  "id": "ckan-open.australia.4b9c343d97",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Bus Stops July 2017 (australia)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "4wpr-6t4f",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.data.act.gov.au/api/v3/views/4wpr-6t4f/query.geojson?accessType=DOWNLOAD",
+    "license": "Other",
+    "modified": "2026-09-30T16:19:04.927965",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "e4998c2b-9e08-4cac-940e-8d7455aa9f7d",
+    "resourceName": "Bus_Stops_July_2017",
+    "resourceUrl": "https://www.data.act.gov.au/api/v3/views/4wpr-6t4f/query.geojson?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/operation-daccompagnement-des-lyceens-pour-la-mise-en-oeuvre-de-clubs-theatre/exports/json?limit=5000"
+  },
+  "description": " Liste des \u00e9tablissements concern\u00e9 par le dispositif d'accompagnement des lyc\u00e9ens pour la mise en oeuvre de Clubs Th\u00e9\u00e2tre. Un march\u00e9 public pass\u00e9 entre la R\u00e9gion et les CEMEA vise \u00e0 assurer l\u2019accompagnement des lyc\u00e9ens et apprentis pour la mise en \u0153uvre de Clubs th\u00e9\u00e2tre dans les lyc\u00e9es et CFA de la R\u00e9gion \u00cele-de-France. L\u2019objectif final de l\u2019op\u00e9ration est d\u2019aboutir \u00e0 la mise en place, par les \u00e9l\u00e8ves franciliens, de Clubs th\u00e9\u00e2tre au sein de leurs \u00e9tablissements scolaires et de leur permettre de les g\u00e9rer et de les animer de fa\u00e7on autonome. Favoriser les initiatives des lyc\u00e9ens et apprentis franciliens autour de la pratique th\u00e9\u00e2trale, d\u00e9velopper leur savoir et leur capacit\u00e9 cr\u00e9ative dans le cadre d\u2019un groupe, permettre la cr\u00e9ation et assurer l\u2019accompagnement de Clubs th\u00e9\u00e2tre au sein des lyc\u00e9",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_l_etablissement_scolaire_beneficiaire",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "nom_de_l_etablissement_scolaire_beneficiaire": "nom_de_l_etablissement_scolaire_beneficiaire",
+      "type": "type",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.operationdaccompagnementdeslyceenspo.566ba1f9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Accompagnement des lyc\u00e9ens pour les Clubs Th\u00e9\u00e2tre",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "operation-daccompagnement-des-lyceens-pour-la-mise-en-oeuvre-de-clubs-theatre",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/operation-daccompagnement-des-lyceens-pour-la-mise-en-oeuvre-de-clubs-theatre/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

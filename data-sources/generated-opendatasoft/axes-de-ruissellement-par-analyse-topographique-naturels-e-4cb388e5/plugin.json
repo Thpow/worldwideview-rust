@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/axe_ruissellement/exports/json?limit=5000"
+  },
+  "description": "Dans le cadre de l'\u00e9tude de ruissellement actuellement men\u00e9e par Rennes M\u00e9tropole (2023-2025), une premi\u00e8re analyse du fonctionnement hydraulique a \u00e9t\u00e9 r\u00e9alis\u00e9e \u00e0 l\u2019\u00e9chelle globale de son territoire. Sur la base des formes du terrain naturel, les axes de ruissellement ou cheminements de l'eau ont \u00e9t\u00e9 cartographi\u00e9s en distinguant : =&gt; Les axes de ruissellement naturels, soit le trac\u00e9 du cheminement des eaux \u00e0 plus ou moins forte vitesse. Ces axes ont \u00e9t\u00e9 trac\u00e9s en consid\u00e9rant diff\u00e9rentes hypoth\u00e8ses de taille de surfaces actives contributives les alimentant en amont (de 1, 5, 20 et 100 ha). Il convient de garder \u00e0 l\u2019esprit que le trac\u00e9 de ces axes s\u2019appuie uniquement sur les formes du terrain naturel nu (les b\u00e2timents, les murets, haies et \u00e9l\u00e9ments de v\u00e9g\u00e9tation ayant \u00e9t\u00e9 filtr\u00e9s du MNT) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "id_ax_ruis": "id_ax_ruis",
+      "longueur": "longueur",
+      "surf_active_ha": "surf_active_ha",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.axeruissellement.4cb388e5",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Axes de ruissellement par analyse topographique (naturels et anthropique) sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "axe_ruissellement",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/axe_ruissellement/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

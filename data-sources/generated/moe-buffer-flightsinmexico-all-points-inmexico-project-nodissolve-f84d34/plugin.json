@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/AgwDJMQH12AGieWa/arcgis/rest/services/MOE_Buffer_FlightsInMexico/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'All_Points_InMexico_Project_NoDissolve' from 'MOE_Buffer_FlightsInMexico'. 10km MOE buffer for points in mexico.",
+  "format": "declarative",
+  "id": "arcgis.f84d34f1daf8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "MOE Buffer Flights In Mexico \u2014 All Points InMexico Project NoDissolve",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f84d34f1daf84d1cb575dc6ddeb53cde",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f84d34f1daf84d1cb575dc6ddeb53cde",
+    "layerName": "All_Points_InMexico_Project_NoDissolve",
+    "license": "see upstream item/service terms",
+    "modified": 1522357852000,
+    "numViews": 23439,
+    "owner": "CVaillancourt_EsriMedia",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/AgwDJMQH12AGieWa/arcgis/rest/services/MOE_Buffer_FlightsInMexico/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

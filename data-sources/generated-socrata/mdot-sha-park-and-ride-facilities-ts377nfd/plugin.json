@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://opendata.maryland.gov/resource/ts37-7nfd.json?$limit=5000"
+  },
+  "description": "Point features which represent the locations of Park and Ride Facilities owned and maintained by the Maryland Department of Transportation State Highway Administration (MDOT SHA). Also included within the data is Park and Ride Usage Survey statistics, which are taken twice a year during the Spring and Fall seasons.   Park and Ride Facilities data is updated and published on a Bi-annual basis, after each Park and Ride Usage Survey is taken. This data is for the year 2016.",
+  "format": "declarative",
+  "id": "socrata.ts377nfd.805c5c61",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "MDOT SHA Park and Ride Facilities",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "parking lot",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://opendata.maryland.gov/d/ts37-7nfd",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ts37-7nfd",
+    "sourceDomain": "opendata.maryland.gov",
+    "updateStrategy": "poll"
+  }
+}

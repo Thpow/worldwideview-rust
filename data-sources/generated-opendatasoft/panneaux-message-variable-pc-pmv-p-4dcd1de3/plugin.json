@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/pc_pmv_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Le jeu de donn\u00e9es fait r\u00e9f\u00e9rence \u00e0 la localisation des panneaux \u00e0 messages variables (PMV) de Bordeaux M\u00e9tropole. Ceux-ci servent \u00e0 informer en temps r\u00e9el les usagers des \u00e9v\u00e8nements les plus impacts sur la circulation, notamment les fermetures \u00e0 la circulation du pont Jacques Chaban Delmas, mais \u00e9galement d\u2019autres \u00e9l\u00e9ments pouvant contraindre la circulation (inondations, travaux, manifestations culturelles ou sportives majeures pouvant bloquer certaines voies principales\u2026). Le jeu de donn\u00e9es int\u00e8gre l\u2019information textuelle communiqu\u00e9e en temps r\u00e9el sur les PMV en cas d\u2019\u00e9v\u00e8nement. Ce jeu de donn\u00e9e est rafraichi toutes les : 5 Minute(s) . Attention, pour des raisons de performance, ce jeu de donn\u00e9es (onglets Tableau, Carte, Analyse et Export) peut \u00eatre mis \u00e0 jour moins f",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "ident",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "gid": "gid",
+      "ident": "ident",
+      "mdate": "mdate",
+      "page1": "page1",
+      "page2": "page2"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pcpmvp.4dcd1de3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Panneaux \u00e0 message variable",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "pc_pmv_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/pc_pmv_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

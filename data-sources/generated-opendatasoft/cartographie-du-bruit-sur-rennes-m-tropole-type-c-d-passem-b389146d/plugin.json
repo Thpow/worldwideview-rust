@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/cartographie-du-bruit-2021-sur-rennes-metropole-type-c-depassements-de-seuil0/exports/json?limit=5000"
+  },
+  "description": "Couche d'isophones indiquant les d\u00e9passements de seuil de diff\u00e9rentes sources de bruit (routier, ferr\u00e9 et industriel) sur 24h (Lden) et la nuit (Ln). Les courbes d'isophones pour le r\u00e9seau ferr\u00e9 ont \u00e9t\u00e9 mises \u00e0 jour en 2023 pour tenir compte de la mise en production de la nouvelle LGV et de la ligne B du m\u00e9tro.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee": "annee",
+      "from": "from",
+      "gml_id": "gml_id",
+      "objectid": "objectid",
+      "period": "period",
+      "to": "to",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cartographiedubruit2021surrennesmetr.b389146d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cartographie du bruit sur Rennes M\u00e9tropole - type c d\u00e9passements de seuil",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cartographie-du-bruit-2021-sur-rennes-metropole-type-c-depassements-de-seuil0",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/cartographie-du-bruit-2021-sur-rennes-metropole-type-c-depassements-de-seuil0/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

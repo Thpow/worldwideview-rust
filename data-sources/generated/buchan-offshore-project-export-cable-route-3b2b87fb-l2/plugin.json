@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/0Y21YQtNXlWIxKxA/arcgis/rest/services/Buchan_Offshore_Project/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Export Cable Route' from 'Buchan Offshore Project'. The Buchan Offshore Wind Farm Project Data. Including Array Area, Export Corridor, Cable Route and Indicative IRC Area.",
+  "format": "declarative",
+  "id": "arcgis.3b2b87fb3bed.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Buchan Offshore Project \u2014 Export Cable Route",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3b2b87fb3bed4c82ad1c6e09c3e26170",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3b2b87fb3bed4c82ad1c6e09c3e26170",
+    "layerName": "Export Cable Route",
+    "license": "see upstream item/service terms",
+    "modified": 1755858372000,
+    "numViews": 12440,
+    "owner": "buchanGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/0Y21YQtNXlWIxKxA/arcgis/rest/services/Buchan_Offshore_Project/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

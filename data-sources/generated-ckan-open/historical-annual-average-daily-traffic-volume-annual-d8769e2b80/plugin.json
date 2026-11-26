@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://opendata.transport.vic.gov.au/dataset/26fafd1a-8d59-4da0-93cd-29f371147d8f/resource/425799c9-658c-41cf-b9b0-6c9a145856cf/download/yearly_aadt_volume_2019.geojson"
+  },
+  "description": "Historical Annual Average Daily Traffic Volume datasets (2001 -&gt; 2019) provides annual average daily traffic (AADT) volume data for all vehicles and heavy vehicles in each direction on each road segment on the Victoria declared road network. The data is either estimated through data processes or actual volumes from data collection. ",
+  "format": "declarative",
+  "id": "ckan-open.australia.d8769e2b80",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Historical Annual Average Daily Traffic Volume \u2014 Annual Average Daily Traffic Volume - 2019",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "historical-annual-average-daily-traffic-volume",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.transport.vic.gov.au/dataset/26fafd1a-8d59-4da0-93cd-29f371147d8f/resource/425799c9-658c-41cf-b9b0-6c9a145856cf/download/yearly_aadt_volume_2019.geojson",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2025-06-24T01:00:30.152451",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "425799c9-658c-41cf-b9b0-6c9a145856cf",
+    "resourceName": "Annual Average Daily Traffic Volume - 2019",
+    "resourceUrl": "https://opendata.transport.vic.gov.au/dataset/26fafd1a-8d59-4da0-93cd-29f371147d8f/resource/425799c9-658c-41cf-b9b0-6c9a145856cf/download/yearly_aadt_volume_2019.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

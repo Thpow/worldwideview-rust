@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoserver.imas.utas.edu.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=imas%3ANR1_CMCrawford_Monitoring_program_GV&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "We implemented a monitoring program developed by Crawford and White (2006), which was designed to assess the current condition of six key estuaries in NW Tasmania: Port Sorell, the Leven, Inglis, Black, Montagu and Arthur River estuaries. This study considered a range of water quality and ecological indictors commonly used to monitor estuaries. These included: salinity, temperature, dissolved oxygen, turbidity, pH, nutrients (nitrate + nitrite, dissolved reactive phosphorus and ammonia), silica molybdate reactive and chlorophyll a for the water column; chlorophyll a and macroinvertebrate community structure amongst the sediments.",
+  "format": "declarative",
+  "id": "ckan-open.australia.1e73719f3a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Developing an estuary monitoring program in North-West Tasmania \u2014 DATA Access - Estuary",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "developing-an-estuary-monitoring-program-in-north-west-tasmania5",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoserver.imas.utas.edu.au/geoserver/wfs?version=1.0.0&request=GetFeature&typeName=imas:NR1_CMCrawford_Monitoring_program_GV&outputFormat=csv",
+    "license": "notspecified",
+    "modified": "2026-09-28T07:42:18.247152",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "ad91b005-fb77-4b1e-8814-a27b44a94265",
+    "resourceName": "DATA ACCESS - Estuary monitoring data [direct download]",
+    "resourceUrl": "https://geoserver.imas.utas.edu.au/geoserver/wfs?version=1.0.0&request=GetFeature&typeName=imas:NR1_CMCrawford_Monitoring_program_GV&outputFormat=csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "imas:NR1_CMCrawford_Monitoring_program_GV",
+    "wfsVersion": "2.0.0"
+  }
+}

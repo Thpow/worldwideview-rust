@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/PHia28eJFSKIteha/arcgis/rest/services/Soil_Moisture_Content/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Soil_Moisture' from 'Soil Moisture Content'.",
+  "format": "declarative",
+  "id": "arcgis.d22c6047765f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Soil Moisture Content \u2014 Soil Moisture",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d22c6047765f4272b9ce1a34552fc0fa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d22c6047765f4272b9ce1a34552fc0fa",
+    "layerName": "Soil_Moisture",
+    "license": "see upstream item/service terms",
+    "modified": 1603169592000,
+    "numViews": 4307,
+    "owner": "s3603187_RMITUniversity",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/PHia28eJFSKIteha/arcgis/rest/services/Soil_Moisture_Content/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

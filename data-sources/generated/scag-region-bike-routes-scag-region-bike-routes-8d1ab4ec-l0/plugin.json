@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/kXwWWeP6QRuTrV6b/arcgis/rest/services/SCAG_Region_Bike_Routes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SCAG Region Bike Routes' from 'SCAG Region Bike Routes'. Bike routes found within the entire area of SCAG's jurisdiction.",
+  "format": "declarative",
+  "id": "arcgis.8d1ab4ecd5b9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "SCAG Region Bike Routes",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8d1ab4ecd5b94f7685cda3237a2a6084",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8d1ab4ecd5b94f7685cda3237a2a6084",
+    "layerName": "SCAG Region Bike Routes",
+    "license": "see upstream item/service terms",
+    "modified": 1626224870000,
+    "numViews": 5255,
+    "owner": "sohrabmikanik",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/kXwWWeP6QRuTrV6b/arcgis/rest/services/SCAG_Region_Bike_Routes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

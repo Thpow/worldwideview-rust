@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/courbes_niveau/exports/json?limit=5000"
+  },
+  "description": "Couche de lignes repr\u00e9sentant les isohypses r\u00e9sultant de l'exploitation d'un Mod\u00e8le Num\u00e9rique de Terrain sur le territoire de Rennes M\u00e9tropole. Le MNT utilis\u00e9 pour g\u00e9n\u00e9rer les isohypses n'affiche pas les variations altim\u00e9triques dues aux ouvrages d'art (ex : sur un pont, l'altitude indiqu\u00e9e correspond \u00e0 celle du sol sous le tablier). Une isohypse est une ligne imaginaire reliant tous les points d'un MNT ayant une m\u00eame altitude. On les appelle plus commun\u00e9ment \"courbes de niveaux\" en cartographie. Les courbes de niveaux sont espac\u00e9es de 2 m\u00e8tres. Un champ nomm\u00e9 \"m_dix\" permet de filtrer les courbes tous les 10 m\u00e8tres. Le champ \"altitude\" contient la valeur d'altitude repr\u00e9sent\u00e9e par l'isoligne.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "altitude": "altitude",
+      "gml_id": "gml_id",
+      "m_deux": "m_deux",
+      "m_dix": "m_dix",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.courbesniveau.dcf23ac8",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Courbes de niveaux sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "courbes_niveau",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/courbes_niveau/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

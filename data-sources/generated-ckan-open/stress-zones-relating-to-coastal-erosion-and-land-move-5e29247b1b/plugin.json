@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoegl.msp.gouv.qc.ca/apis/wss/complet.fcgi?service=wfs&version=1.1.0&request=getfeature&typename=dpp_zemt_index_s&outputformat=geojson&srsName=epsg:4326"
+  },
+  "description": "The mapping of areas of constraint relating to coastal erosion as well as the mapping of areas of constraint relating to coastal erosion and land movements (ZEMT) locate the parts of territory where the standards relating to coastal erosion and land movements, prescribed by the Government of Quebec, must apply. Coastal erosion constraint areas include only one type of zone, zone E. This type of zone extends inland from a georeferenced coastline. Essentially, this constraint zone corresponds to the plots of land that must be governed, due to the setback that the coast could suffer as a result of coastal erosion. ZEMTs include protective bands where different interventions must be regulated. These constraint zones correspond to the land plots that must be governed, due to the retreat that th",
+  "format": "declarative",
+  "id": "ckan-open.canada.5e29247b1b",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Stress zones relating to coastal erosion and land movements (ZEMT) \u2014 ZEMT mapping index",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "b4b3b270-3b55-44be-9df4-2041ad918c58",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoegl.msp.gouv.qc.ca/apis/wss/complet.fcgi?service=wfs&version=1.1.0&request=getfeature&typename=dpp_zemt_index_s&outputformat=geojson&srsName=epsg:4326",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-11-25T19:05:49.494402",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "ccb42007-475d-4afa-9d2c-746dd2344fe2",
+    "resourceName": "ZEMT mapping index",
+    "resourceUrl": "https://geoegl.msp.gouv.qc.ca/apis/wss/complet.fcgi?service=wfs&version=1.1.0&request=getfeature&typename=dpp_zemt_index_s&outputformat=geojson&srsName=epsg:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/YKu9KTHe0ln1JUmf/arcgis/rest/services/CityWater/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Do Not Operate Valves' from 'CityWater'. Water utility",
+  "format": "declarative",
+  "id": "arcgis.bbda1b0bbd13.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "CityWater \u2014 Do Not Operate Valves",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bbda1b0bbd1341278f234e68557886eb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bbda1b0bbd1341278f234e68557886eb",
+    "layerName": "Do Not Operate Valves",
+    "license": "see upstream item/service terms",
+    "modified": 1694527561000,
+    "numViews": 20790,
+    "owner": "MAGICAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/YKu9KTHe0ln1JUmf/arcgis/rest/services/CityWater/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

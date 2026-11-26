@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/wwKl7HyGwhVWeWyy/arcgis/rest/services/Bili_Transhumance/FeatureServer/58/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'bili_transhumance_ICCN' from 'Bili Transhumance'. Transhumance routes in Bili Uele region. Source: AWF, ICCN, 2023. Informed by aerial and field survey data and satellite imagery. ",
+  "format": "declarative",
+  "id": "arcgis.15477940daea.l58",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polyline"
+  ],
+  "name": "Bili Transhumance \u2014 bili transhumance ICCN",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "15477940daea4557929ac0b9f0d459a1",
+    "arcgisLayerId": 58,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=15477940daea4557929ac0b9f0d459a1",
+    "layerName": "bili_transhumance_ICCN",
+    "license": "see upstream item/service terms",
+    "modified": 1706666402000,
+    "numViews": 9455,
+    "owner": "dgwilliams",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/wwKl7HyGwhVWeWyy/arcgis/rest/services/Bili_Transhumance/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/4pYHyjjOPNwIcnDB/arcgis/rest/services/Combined_FII_and_built_environment_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Points_of_Interest' from 'Combined FII and built environment_WFL1'. Food insecurity index and built environment/obesity",
+  "format": "declarative",
+  "id": "arcgis.41dced16edcd.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Combined FII and built environment \u2014 Points of Interest",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "41dced16edcd4bad9a3388252767a0d3",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=41dced16edcd4bad9a3388252767a0d3",
+    "layerName": "Points_of_Interest",
+    "license": "see upstream item/service terms",
+    "modified": 1786653321000,
+    "numViews": 14447,
+    "owner": "fu_ghost",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/4pYHyjjOPNwIcnDB/arcgis/rest/services/Combined_FII_and_built_environment_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

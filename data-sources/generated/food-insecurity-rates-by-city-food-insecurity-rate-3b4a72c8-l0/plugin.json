@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/pi92neJBIYwD4ZnJ/arcgis/rest/services/CY2020_Food_Insecurity_Rate/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Food Insecurity Rate' from 'Food Insecurity Rates by City'. Food insecurity rate projections for 2021 from Feeding America",
+  "format": "declarative",
+  "id": "arcgis.3b4a72c8f7cb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Food Insecurity Rates by City \u2014 Food Insecurity Rate",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3b4a72c8f7cb48e4890697a64844113f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3b4a72c8f7cb48e4890697a64844113f",
+    "layerName": "Food Insecurity Rate",
+    "license": "see upstream item/service terms",
+    "modified": 1649681247000,
+    "numViews": 9392,
+    "owner": "gbfbarcadmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/pi92neJBIYwD4ZnJ/arcgis/rest/services/CY2020_Food_Insecurity_Rate/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

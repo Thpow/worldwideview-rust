@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/3R3y1KXaPJ9BFnsU/arcgis/rest/services/Water_Resources/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Stream_Gauge_Stations' from 'Water Resources'. - The attribute table for all the datasets contains key information about each feature. - The occurrence of a feature does not necessarily mean that it is being used as a resource for the WRA or the island. - No data is to be shared or edited without permission from the Water Resources Authority. - Most datasets are updated frequently so the datase",
+  "format": "declarative",
+  "id": "arcgis.2685fd405303.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Water Resources \u2014 Stream Gauge Stations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2685fd405303486eac471ff543f7ae20",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2685fd405303486eac471ff543f7ae20",
+    "layerName": "Stream_Gauge_Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1708433431000,
+    "numViews": 4808,
+    "owner": "nepaportal_GOJ",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/3R3y1KXaPJ9BFnsU/arcgis/rest/services/Water_Resources/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

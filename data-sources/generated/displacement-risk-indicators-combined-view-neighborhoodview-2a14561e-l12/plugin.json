@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/NeighborhoodView/FeatureServer/12/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NeighborhoodView' from 'Displacement Risk Indicators Combined View'. Combined view of each of the most recent displacement risk indicators",
+  "format": "declarative",
+  "id": "arcgis.2a14561e129a.l12",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Displacement Risk Indicators Combined View \u2014 Neighborhood View",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2a14561e129a470d83d6dbb2792a5c7f",
+    "arcgisLayerId": 12,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2a14561e129a470d83d6dbb2792a5c7f",
+    "layerName": "NeighborhoodView",
+    "license": "see upstream item/service terms",
+    "modified": 1790713304000,
+    "numViews": 5053,
+    "owner": "Planning_SeattleCityGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/NeighborhoodView/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/sv_chem_l/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es non graphique issu du Syst\u00e8mes d'Aide \u00e0 l'Exploitation et d'Information des Voyageurs (SAEIV) repr\u00e9sente les variantes de chemins de lignes emprunt\u00e9s par les v\u00e9hicules du r\u00e9seau TBM. Un chemin de ligne est une suite ordonn\u00e9e de tron\u00e7ons cons\u00e9cutifs, avec un sens (Aller ou retour). Ce jeu de donn\u00e9es peut \u00eatre mis en relation avec Course d'un v\u00e9hicule sur un chemin , Ligne commerciale SAEIV , Tron\u00e7on \u00e9l\u00e9mentaire de parcours , Tron\u00e7on de d\u00e9viation , Arr\u00eat physique sur le r\u00e9seau , Horaires de bus pour les 14 jours \u00e0 venir et V\u00e9hicule en service sur le r\u00e9seau Ce jeu de donn\u00e9e est rafraichi toutes les : 1 Heure(s) . Attention, pour des raisons de performance, ce jeu de donn\u00e9es (onglets Tableau, Carte, Analyse et Export) peut \u00eatre mis \u00e0 jour moins fr\u00e9quemmen",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gid": "gid",
+      "groupe": "groupe",
+      "libelle": "libelle",
+      "principal": "principal",
+      "rs_sv_ligne_a": "rs_sv_ligne_a",
+      "sens": "sens",
+      "vehicule": "vehicule",
+      "via": "via"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.svcheml.faa3b5fd",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Chemin d'une ligne SAEIV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sv_chem_l",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/sv_chem_l/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

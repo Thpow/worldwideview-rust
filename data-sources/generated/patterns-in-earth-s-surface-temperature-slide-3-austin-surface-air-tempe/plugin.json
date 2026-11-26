@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/WSiUmUhlFx4CtMBB/arcgis/rest/services/AustinSurfaceAirTemperature_2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AustinSurfaceAirTemperature_1' from 'Patterns in Earth's Surface Temperature - (Slide 3) - Austin Surface Air Temperature Layer'. This layer includes locations of weather stations that recorded the surface air temperature on August 18th, 2020 courtesy of Texmesonet. This layer is featured in the Patterns in Earth's Surface Temperature Interactive Model. ",
+  "format": "declarative",
+  "id": "arcgis.7da4b756bab5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Patterns in Earth's Surface Temperature - (Slide 3) - Austin Surface Air Temperature Layer",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7da4b756bab54808b02df882de981bf9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7da4b756bab54808b02df882de981bf9",
+    "layerName": "AustinSurfaceAirTemperature_1",
+    "license": "see upstream item/service terms",
+    "modified": 1701201389000,
+    "numViews": 22492,
+    "owner": "aautore_NASA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/WSiUmUhlFx4CtMBB/arcgis/rest/services/AustinSurfaceAirTemperature_2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/defibrillateurs-dans-les-gares-sncf-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense les d\u00e9fibrillateurs automatis\u00e9s externes (DAE) pr\u00e9sents dans les gares de voyageurs SNCF situ\u00e9es en \u00cele-de-France, enrichis du nom et des caract\u00e9ristiques de la gare d'implantation. Il r\u00e9sulte du croisement de deux jeux de donn\u00e9es ouverts publi\u00e9s par SNCF : le jeu D\u00e9fibrillateurs , qui expose les \u00e9quipements DAE des gares de voyageurs (nom du DAE, code gare, position g\u00e9ographique, localisation) ; le jeu Gares de voyageurs , qui d\u00e9crit l'ensemble des gares de voyageurs (nom, trigramme, segment DRG, position, code commune INSEE, code UIC). Le croisement, op\u00e9r\u00e9 sur le code gare, permet de restreindre les donn\u00e9es aux seuls \u00e9quipements franciliens et d'y associer le nom de la gare, son trigramme, sa commune (code INSEE) et son ou ses codes UIC. Chaque enregistrement c",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_gare",
+    "latitude": "position_geographique.lat",
+    "longitude": "position_geographique.lon",
+    "properties": {
+      "code_commune": "code_commune",
+      "code_gare": "code_gare",
+      "code_uic": "code_uic",
+      "localisation": "localisation",
+      "nom": "nom",
+      "nom_gare": "nom_gare",
+      "trigramme": "trigramme"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.defibrillateursdanslesgaressncfilede.de901c70",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9fibrillateurs dans les gares SNCF d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "defibrillateurs-dans-les-gares-sncf-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "position_geographique",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/defibrillateurs-dans-les-gares-sncf-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

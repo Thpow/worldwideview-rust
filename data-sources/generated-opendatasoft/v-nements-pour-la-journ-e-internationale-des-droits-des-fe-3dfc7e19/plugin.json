@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/agenda-journee-droits-des-femmes/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense les actions organis\u00e9es par les partenaires de la R\u00e9gion \u00e0 l'occasion de la journ\u00e9e du 8 mars 2024, Journ\u00e9e internationale des droits des femmes. La R\u00e9gion soutient les acteurs du territoire francilien qui apportent des r\u00e9ponses concr\u00e8tes et adapt\u00e9es en mati\u00e8re de lutte pour l\u2019\u00e9galit\u00e9 femmes-hommes et contre les violences sexistes et sexuelles. Sur l\u2019ensemble des politiques r\u00e9gionales, ce sont plus de 8 millions d\u2019euros qui ont \u00e9t\u00e9 d\u00e9di\u00e9s en 2023 \u00e0 ces sujets. C\u2019est notamment au travers de dispositifs d\u00e9di\u00e9s \u00e0 l\u2019\u00e9galit\u00e9 femmes/hommes et la lutte contre les violences faites aux femmes, aux femmes en difficult\u00e9 et \u00e0 l\u2019aide aux victimes, que la R\u00e9gion soutient les personnes morales de droit priv\u00e9 \u00e0 but non lucratif \u0153uvrant pour les droits des femmes en \u00cele-de-France.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_l_evenement",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "code_postal": "code_postal",
+      "date_et_horaires": "date_et_horaires",
+      "description": "description",
+      "lieu_ndeg_et_nom_de_la_voie": "lieu_ndeg_et_nom_de_la_voie",
+      "nom_de_l_evenement": "nom_de_l_evenement",
+      "type": "type",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.agendajourneedroitsdesfemmes.3dfc7e19",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9v\u00e9nements pour la Journ\u00e9e internationale des droits des femmes du 8 mars",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "agenda-journee-droits-des-femmes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/agenda-journee-droits-des-femmes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

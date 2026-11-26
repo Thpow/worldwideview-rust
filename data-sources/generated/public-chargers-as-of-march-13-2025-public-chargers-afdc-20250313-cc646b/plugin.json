@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/bWPjFyq029ChCGur/arcgis/rest/services/public_chargers_afdc_20250313/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'public_chargers_afdc_20250313' from 'Public Chargers (as of March 13, 2025)'. Public electric vehicle charging stations in California as of March 13, 2025. Data downloaded from the U.S. Department of Energy's Alternative Fuels Data Center, available at https://afdc.energy.gov/stations#/find/nearest. ",
+  "format": "declarative",
+  "id": "arcgis.cc646bb5050d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Public Chargers (as of March 13, 2025)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cc646bb5050d4276a7283612c7a24228",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cc646bb5050d4276a7283612c7a24228",
+    "layerName": "public_chargers_afdc_20250313",
+    "license": "see upstream item/service terms",
+    "modified": 1786637540000,
+    "numViews": 6476,
+    "owner": "THoang_CAEnergy",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/bWPjFyq029ChCGur/arcgis/rest/services/public_chargers_afdc_20250313/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

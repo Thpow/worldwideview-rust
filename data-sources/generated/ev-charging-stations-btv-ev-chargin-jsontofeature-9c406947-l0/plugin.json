@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/1bO0c7PxQdsGidPK/arcgis/rest/services/EV_Charging_Stations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BTV_EV_Chargin_JSONToFeature' from 'EV Charging Stations'. EV charging stations in Burlington. This data is created and maintained by the US Department of Energy Alternative Fuels Data Center. Credits: US Dept of Energy. Link: https://afdc.energy.gov/stations/#/find/nearest?fuel=ELEC",
+  "format": "declarative",
+  "id": "arcgis.9c40694727cf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "EV Charging Stations \u2014 BTV EV Chargin JSON To Feature",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9c40694727cf4df899fa5ce5972a2c92",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9c40694727cf4df899fa5ce5972a2c92",
+    "layerName": "BTV_EV_Chargin_JSONToFeature",
+    "license": "see upstream item/service terms",
+    "modified": 1769625185000,
+    "numViews": 8262,
+    "owner": "wrich@burlingtonvt.gov",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/1bO0c7PxQdsGidPK/arcgis/rest/services/EV_Charging_Stations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

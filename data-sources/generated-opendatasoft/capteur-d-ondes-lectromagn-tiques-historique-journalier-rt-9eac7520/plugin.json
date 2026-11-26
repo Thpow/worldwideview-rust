@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/rt_ondeelectro_p_histo_jour/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es pr\u00e9sente l'historique des mesures journali\u00e8res moyennes pour les diff\u00e9rents capteurs d'ondes \u00e9lectromagn\u00e9tiques. Il est construit \u00e0 partir du webservice d'agr\u00e9gation propos\u00e9 par Bordeaux M\u00e9tropole. Une jointure a \u00e9t\u00e9 effectu\u00e9e avec le jeu de donn\u00e9es Capteur d'ondes \u00e9lectromagn\u00e9tiques afin de r\u00e9cup\u00e9rer des informations suppl\u00e9mentaires du capteur et notamment la localisation et la date de cr\u00e9ation (cdate). Les capteurs ne sont plus actifs depuis le 1er janvier 2026. Ce jeu de donn\u00e9e a donc \u00e9t\u00e9 mill\u00e9sim\u00e9. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "etat": "etat",
+      "gid": "gid",
+      "ident": "ident",
+      "mesure": "mesure",
+      "nom": "nom",
+      "time": "time",
+      "urlimage": "urlimage"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.rtondeelectrophistojour.9eac7520",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Capteur d'ondes \u00e9lectromagn\u00e9tiques - historique journalier",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "rt_ondeelectro_p_histo_jour",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/rt_ondeelectro_p_histo_jour/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

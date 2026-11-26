@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/eWXuVNWo2CeQsfkn/arcgis/rest/services/FFS_fiResponse_Current_Wildfires/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ERESPONSE_FL.dbo.EXT_FL_CURRENT_WILDFIRES_V' from 'FFS_fiResponse_Current_Wildfires'. Current wildfires in Florida Forest Service fiResponse deployment.",
+  "format": "declarative",
+  "id": "arcgis.a46e19ea8299.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "FFS fiResponse Current Wildfires",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a46e19ea8299477db63b337834e05f8c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a46e19ea8299477db63b337834e05f8c",
+    "layerName": "ERESPONSE_FL.dbo.EXT_FL_CURRENT_WILDFIRES_V",
+    "license": "see upstream item/service terms",
+    "modified": 1685025354000,
+    "numViews": 15417,
+    "owner": "spainpublish_technosylva",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/eWXuVNWo2CeQsfkn/arcgis/rest/services/FFS_fiResponse_Current_Wildfires/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

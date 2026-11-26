@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofchicago.org/resource/j4h8-ug9m.json?$limit=5000"
+  },
+  "description": "Applications for preapprovals for Additional Dwelling Units (ADUs) received by the Department of Housing pursuant to the December 2020 ADU Ordinance. After issuance of an ADU preapproval, the owner must obtain a building permit from the Department of Buildings before constructing an ADU.  Due to changes in the underlying data, the previous version of <a href=\"https://data.cityofchicago.org/Buildings/Additional-Dwelling-Unit-Preapproval-Applications-/xbwc-ntpx/about_data\" target=\"_blank\" rel=\"noopener noreferrer\">ADU Preapproval Applications Dataset</a> is being retired. The historical dataset is still available for viewing but will no longer be updated.   For a map of the eligible areas, please see https://data.cityofchicago.org/Buildings/Additional-Dwelling-Unit-Areas-Map/n8dk-kjjn  For m",
+  "format": "declarative",
+  "id": "socrata.j4h8ug9m.20f40720",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Additional Dwelling Unit Preapproval Applications",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "short term rental",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofchicago.org/d/j4h8-ug9m",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "j4h8-ug9m",
+    "sourceDomain": "data.cityofchicago.org",
+    "updateStrategy": "poll"
+  }
+}

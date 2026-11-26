@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.calgary.ca/resource/sizs-hgef.json?$limit=5000"
+  },
+  "description": "Transportation Infrastructure (TI) is responsible for many of the major road construction projects that take place in Calgary. Major road construction projects include construction of new roadways, rehabilitation and upgrades to existing roadways, intersection upgrades, and installation of interchanges.  Other road construction projects taking place in Calgary may be the responsibility of the Roads Business Unit or the Province of Alberta. The Province oversees the operation and maintenance of Deerfoot Trail and is constructing the Calgary Ring Road.  For more information on Provincial road projects visit <a href=\"http://www.transportation.alberta.ca/4.htm\">Alberta Transportation.</a>",
+  "format": "declarative",
+  "id": "socrata.sizshgef.8a045359",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Road Construction Projects",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "intersection",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.calgary.ca/d/sizs-hgef",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "sizs-hgef",
+    "sourceDomain": "data.calgary.ca",
+    "updateStrategy": "poll"
+  }
+}

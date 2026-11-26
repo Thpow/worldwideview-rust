@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/velo_projete_troncon/exports/json?limit=5000"
+  },
+  "description": " Pour plus d'informations vous pouvez consulter la fiche de m\u00e9tadonn\u00e9es . Ce jeu de donn\u00e9es est mis \u00e0 jour tous les trois mois. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "aap": "aap",
+      "date_maj": "date_maj",
+      "gid": "gid",
+      "id_tr_velo_projete": "id_tr_velo_projete",
+      "priorite": "priorite",
+      "programmation": "programmation",
+      "remarque": "remarque",
+      "troncon_existant": "troncon_existant"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.veloprojetetroncon.d84b619f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Am\u00e9nagements cyclables programm\u00e9s",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "velo_projete_troncon",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/velo_projete_troncon/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://datahub.transportation.gov/resource/e9cn-jdnu.json?$limit=5000"
+  },
+  "description": "This dataset contains timestamped Basic Safety Messages (BSMs) collected from connected vehicles operating in Utah from vendor PANASONIC as part of the ITS JPO's Traffic Signal Change and Clearance Interval Pooled Fund Study. The data includes GPS location, speed, heading, accelerations, and brake status at 10 Hz frequency. These BSMs were transmitted from vehicles equipped with aftermarket onboard units (OBUs) and have been anonymized. The dataset supports research related to vehicle kinematics during signal change intervals and interactions with traffic signal states.",
+  "format": "declarative",
+  "id": "socrata.e9cnjdnu.b376a92b",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Traffic Signal Change and Clearance Interval Pooled Fund Study Utah BSM Trajectories",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic signal",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.transportation.gov/d/e9cn-jdnu",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "e9cn-jdnu",
+    "sourceDomain": "datahub.transportation.gov",
+    "updateStrategy": "poll"
+  }
+}

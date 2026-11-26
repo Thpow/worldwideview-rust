@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.launceston.tas.gov.au/api/download/v1/items/88c111aa0a3843799d5767584b4ed0c7/geojson?layers=7"
+  },
+  "description": "No description available.",
+  "format": "declarative",
+  "id": "ckan-open.australia.c1c26c7698",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Road Classification \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "road-classification",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.launceston.tas.gov.au/api/download/v1/items/88c111aa0a3843799d5767584b4ed0c7/geojson?layers=7",
+    "license": "Other",
+    "modified": "2026-06-25T08:34:57.010563",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "f9df6542-3054-46d2-8c3a-c6b18d19b575",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://opendata.launceston.tas.gov.au/api/download/v1/items/88c111aa0a3843799d5767584b4ed0c7/geojson?layers=7",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

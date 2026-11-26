@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/mNte0tFkUghRwpjo/arcgis/rest/services/d3_data_maps/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Power_plants' from 'd3_data_maps'.",
+  "format": "declarative",
+  "id": "arcgis.5c78d6daf5ac.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "d3 data maps \u2014 Power plants",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5c78d6daf5ac4509b49d026d62bcbc52",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5c78d6daf5ac4509b49d026d62bcbc52",
+    "layerName": "Power_plants",
+    "license": "see upstream item/service terms",
+    "modified": 1788630999000,
+    "numViews": 4944,
+    "owner": "harsh_AM_REAS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/mNte0tFkUghRwpjo/arcgis/rest/services/d3_data_maps/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

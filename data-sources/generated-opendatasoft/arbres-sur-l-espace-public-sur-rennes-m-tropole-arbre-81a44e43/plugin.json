@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/arbre/exports/json?limit=5000"
+  },
+  "description": "Cette couche de donn\u00e9es repr\u00e9sente les arbres situ\u00e9s dans les espaces g\u00e9r\u00e9s par les services des communes de Rennes M\u00e9tropole. Tout type d'arbre (alignement, ornement, \u2026) est repr\u00e9sent\u00e9 de mani\u00e8re singuli\u00e8re sous forme de point. Chaque commune de la m\u00e9tropole g\u00e8re sa donn\u00e9e sur son territoire. Le service DTIG de Rennes M\u00e9tropole en assure la gestion technique. Les informations attributaires principales d'un arbre sont : - son nom commun - sa d\u00e9nomination latine ou taxon d\u00e9taill\u00e9e en genre, esp\u00e8ce et vari\u00e9t\u00e9 - sa fonction : alignement, ornement, totem,... - son type de taille - des informations de biodiversit\u00e9 - la hauteur en m\u00e8tres - la circonf\u00e9rence en centim\u00e8tres ainsi que diverses dates de gestion (plantation, entretien). L'exhaustivit\u00e9 de cette couche d\u00e9pend de l'implication et de l'in",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commun",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "fonction": "fonction",
+      "genre": "genre",
+      "gml_id": "gml_id",
+      "id": "id",
+      "nom_commun": "nom_commun",
+      "secteur": "secteur",
+      "type_taille": "type_taille"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.arbre.81a44e43",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Arbres sur l'espace public sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "arbre",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/arbre/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

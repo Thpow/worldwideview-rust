@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/emprises-parkings-plus-de-1500-m/exports/json?limit=5000"
+  },
+  "description": " Couche des emprises des parkings de plus de 1500 m\u00b2 en 2021 sur le p\u00e9rim\u00e8tre de la r\u00e9gion \u00cele-de-France. Un potentiel solaire a \u00e9t\u00e9 estim\u00e9 sur chaque parking de la couche. R\u00e9capitulatif La d\u00e9tection de parkings sur la photographie a\u00e9rienne de l'IGN en 2021 a \u00e9t\u00e9 r\u00e9alis\u00e9e \u00e0 l'aide d'une m\u00e9thode d'intelligence artificielle bas\u00e9e sur un mod\u00e8le entra\u00een\u00e9 \u00e0 partir de la base de donn\u00e9es des parkings 2018. Afin de calculer le potentiel solaire des parkings, ces derniers ont \u00e9t\u00e9 extrud\u00e9s de 3 m\u00e8tres, ce qui permet de repr\u00e9senter leur volume dans l'espace tridimensionnel. Par la suite, une estimation de l'irradiation solaire a \u00e9t\u00e9 effectu\u00e9e sur ces parkings. Cela permet de quantifier l'\u00e9nergie solaire re\u00e7ue par ces surfaces et d'\u00e9valuer leur potentiel pour l'installation de syst\u00e8mes solaires photov",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomcom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "altitude": "altitude",
+      "angle": "angle",
+      "extrusion": "extrusion",
+      "id_parking": "id_parking",
+      "objectid": "objectid",
+      "source": "source",
+      "verifie": "verifie",
+      "zone": "zone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.emprisesparkingsplusde1500m.6854e719",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Emprises des parkings de plus de 1500 m\u00b2",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "emprises-parkings-plus-de-1500-m",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/emprises-parkings-plus-de-1500-m/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

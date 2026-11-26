@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.novascotia.ca/resource/en23-iwca.json?$limit=5000"
+  },
+  "description": "Provincial listing of permanent liquor licenses and physical addresses",
+  "format": "declarative",
+  "id": "socrata.en23iwca.85f19072",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Permanent Liquor Licenses",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "liquor license",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.novascotia.ca/d/en23-iwca",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "en23-iwca",
+    "sourceDomain": "data.novascotia.ca",
+    "updateStrategy": "poll"
+  }
+}

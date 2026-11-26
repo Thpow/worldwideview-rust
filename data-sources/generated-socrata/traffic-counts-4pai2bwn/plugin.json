@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://citydata.mesaaz.gov/resource/4pai-2bwn.json?$limit=5000"
+  },
+  "description": "The Average Weekday Traffic Volume is a count of the number of vehicle axle pairs (a car has 2 axles) passing through a given location on an average weekday. This is the traffic volume over a one-day weekday period and is a summary of the data that is collected in 15-minute intervals. The 15-minute interval traffic volumes for a particular location are available through Mesa\u2019s Interactive Traffic Count Map application at https://gis.mesaaz.gov/TrafficCounts",
+  "format": "declarative",
+  "id": "socrata.4pai2bwn.38410dd8",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Traffic Counts",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic count",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://citydata.mesaaz.gov/d/4pai-2bwn",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "4pai-2bwn",
+    "sourceDomain": "citydata.mesaaz.gov",
+    "updateStrategy": "poll"
+  }
+}

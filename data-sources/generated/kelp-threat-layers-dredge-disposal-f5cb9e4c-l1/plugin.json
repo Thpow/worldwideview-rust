@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/J1Locv0GPOt6yBRR/arcgis/rest/services/Kelp_Threat_Layers/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Dredge Disposal' from 'Kelp Threat Layers'.",
+  "format": "declarative",
+  "id": "arcgis.f5cb9e4ce26e.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Kelp Threat Layers \u2014 Dredge Disposal",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f5cb9e4ce26e4c9f8fd11be5d32a29b1",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f5cb9e4ce26e4c9f8fd11be5d32a29b1",
+    "layerName": "Dredge Disposal",
+    "license": "see upstream item/service terms",
+    "modified": 1762282614000,
+    "numViews": 10774,
+    "owner": "kbogue137",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/J1Locv0GPOt6yBRR/arcgis/rest/services/Kelp_Threat_Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

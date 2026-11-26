@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/road-segment/exports/geojson"
+  },
+  "description": "GisGeoDbPres.MAPBASE.RoadSegmentDetails",
+  "format": "declarative",
+  "id": "ckan-open.australia.ca818427eb",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Road Segment \u2014 Road Segment Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "road-segment",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/road-segment",
+    "license": "Other (Open)",
+    "modified": "2024-02-07T21:51:57.393256",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "38253392-827d-43c8-b49f-fc0a6239877c",
+    "resourceName": "Road Segment GEOJSON",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/road-segment/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

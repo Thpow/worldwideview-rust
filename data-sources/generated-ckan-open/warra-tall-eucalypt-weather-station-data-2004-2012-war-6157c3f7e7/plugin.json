@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://shared.tern.org.au/attachment/f285e70c-fcb0-4350-a8f3-9f8541e372d8/Warra_Tall_Eucalypt_Weather_Station_data.csv"
+  },
+  "description": "Data on weather conditions at the Warra Tall Eucalypt site collected between 2004 - 2012. Data includes daily maximum and minimum temperatures, wind speed, wind direction, rainfall and humidity.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.6157c3f7e7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Warra Tall Eucalypt Weather Station data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "warra-tall-eucalypt-weather-station-data-2004-2012",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://shared.tern.org.au/attachment/f285e70c-fcb0-4350-a8f3-9f8541e372d8/Warra_Tall_Eucalypt_Weather_Station_data.csv",
+    "license": "notspecified",
+    "modified": "2026-06-10T18:18:17.861664",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "3249c463-5fc1-4bb3-9a14-0ac086f47264",
+    "resourceName": "Warra_Tall_Eucalypt_Weather_Station_data",
+    "resourceUrl": "https://shared.tern.org.au/attachment/f285e70c-fcb0-4350-a8f3-9f8541e372d8/Warra_Tall_Eucalypt_Weather_Station_data.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

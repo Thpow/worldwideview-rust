@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gisweb.bozeman.net/arcgis/rest/services/Open_Data/Contours/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Contours (1 ft)' from 'Contours (1 ft)'. The purpose of this data is to show locations of one-foot contour data based off the 5/25/2018 LiDAR data collection flight for the City of Bozeman.",
+  "format": "declarative",
+  "id": "arcgis.672cdb53e350.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "Contours (1 ft)",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "672cdb53e3504660ad25644f7644d0dc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=672cdb53e3504660ad25644f7644d0dc",
+    "layerName": "Contours (1 ft)",
+    "license": "see upstream item/service terms",
+    "modified": 1674257011000,
+    "numViews": 16344,
+    "owner": "Bozeman_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://gisweb.bozeman.net/arcgis/rest/services/Open_Data/Contours/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

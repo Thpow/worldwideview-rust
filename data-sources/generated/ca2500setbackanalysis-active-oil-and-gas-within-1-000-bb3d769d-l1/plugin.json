@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/CA2500SetbackAnalysis/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Active Oil and Gas within 1,000'' from 'CA2500SetbackAnalysis'. The layers in the map show how setback regulations would impact oil and gas wells in California. Wells within setback distances of 1,000'; 1,500'; and 2,500' from residences and other occupied structures such as hospitals and schools.",
+  "format": "declarative",
+  "id": "arcgis.bb3d769de8ae.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "CA2500 Setback Analysis \u2014 Active Oil and Gas within 1,000'",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bb3d769de8ae4ae49260a3f64e16d802",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bb3d769de8ae4ae49260a3f64e16d802",
+    "layerName": "Active Oil and Gas within 1,000'",
+    "license": "see upstream item/service terms",
+    "modified": 1523246677000,
+    "numViews": 9001,
+    "owner": "Ferrar@FracTracker.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/CA2500SetbackAnalysis/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

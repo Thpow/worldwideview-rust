@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/to_courb_l/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente les courbes de niveau du terrain de Bordeaux M\u00e9tropole issues de l'acquisition a\u00e9roport\u00e9e photogramm\u00e9trique et lasergramm\u00e9trique de l'\u00e9t\u00e9 2016 sur le territoire de Bordeaux M\u00e9tropole plus un d\u00e9bord de 300 m. Les courbes de niveau du terrain servent \u00e0 la repr\u00e9sentation cartographique du relief. Elles sont le r\u00e9sultat de l'extraction automatique, \u00e0 partir d'un mod\u00e8le num\u00e9rique de terrain simplifi\u00e9, des lignes form\u00e9es par les points du terrain situ\u00e9s \u00e0 la m\u00eame altitude. L'\u00e9quidistance entre chaque courbe de niveau est de 50 cm. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "geom_err",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cat_dig": "cat_dig",
+      "cdate": "cdate",
+      "code_commune": "code_commune",
+      "commune": "commune",
+      "geom_err": "geom_err",
+      "gid": "gid",
+      "mdate": "mdate",
+      "z": "z"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tocourbl.6952a275",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Courbe de niveau 2016",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "to_courb_l",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/to_courb_l/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

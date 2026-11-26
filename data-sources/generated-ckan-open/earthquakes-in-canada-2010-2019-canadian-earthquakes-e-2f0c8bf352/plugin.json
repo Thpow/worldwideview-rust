@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ftp.maps.canada.ca/pub/nrcan_rncan/Earthquakes_Tremblement-de-terre/canadian-earthquakes_tremblements-de-terre-canadien/eqarchive-en.csv"
+  },
+  "description": "Historical earthquakes recorded by Earthquakes Canada. This dataset contains the earthquakes recorded in decade 2010. However, the National Earthquake Database makes available seismic bulletin data from 1985 and onward. For a complete listing of current and historical earthquakes, visit https://www.earthquakescanada.nrcan.gc.ca/.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "timestamp": "date"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.2f0c8bf352",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Canadian Earthquakes (English) (d011d6)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "2c3672b6-4c17-4ff5-9861-29e2dd6d03b3",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ftp.maps.canada.ca/pub/nrcan_rncan/Earthquakes_Tremblement-de-terre/canadian-earthquakes_tremblements-de-terre-canadien/eqarchive-en.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2022-02-26T15:27:00.172274",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "f9fefce6-f183-4e7c-9917-2e210ad09fd4",
+    "resourceName": "Canadian Earthquakes (English)",
+    "resourceUrl": "https://ftp.maps.canada.ca/pub/nrcan_rncan/Earthquakes_Tremblement-de-terre/canadian-earthquakes_tremblements-de-terre-canadien/eqarchive-en.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

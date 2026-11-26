@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data-1-hobartcc.opendata.arcgis.com/api/download/v1/items/0e2216aa17cd4f1db6cb77a99ec59916/csv?layers=0"
+  },
+  "description": "City of Hobart Street Lighting sample data. Data extracted from Ordital classified asset photos. Ordital images can be viewed via the Ordital image portal: Username: photoviewer@hobartcity.com.au Password: Ordital@2020.",
+  "fieldMapping": {
+    "id": "ID",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.a21737c526",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Street Lighting (sample data) \u2014 CSV (australia)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "street-lighting-sample-data",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data-1-hobartcc.opendata.arcgis.com/api/download/v1/items/0e2216aa17cd4f1db6cb77a99ec59916/csv?layers=0",
+    "license": "Other",
+    "modified": "2025-06-24T21:11:10.734987",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "1805bd52-02b1-460a-ae09-ece82d2f4069",
+    "resourceName": "CSV",
+    "resourceUrl": "https://data-1-hobartcc.opendata.arcgis.com/api/download/v1/items/0e2216aa17cd4f1db6cb77a99ec59916/csv?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

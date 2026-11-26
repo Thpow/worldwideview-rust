@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/V9zL6jzLdVCgrx6S/arcgis/rest/services/Wharf_Furniture/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bitumen Discharge Pit' from 'Wharf_Furniture'. Feature layer showing all wharf furniture on the main Napier Port site",
+  "format": "declarative",
+  "id": "arcgis.77b03777f8a9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Wharf Furniture \u2014 Bitumen Discharge Pit",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "77b03777f8a948e8ab6e427d83eac3c8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=77b03777f8a948e8ab6e427d83eac3c8",
+    "layerName": "Bitumen Discharge Pit",
+    "license": "see upstream item/service terms",
+    "modified": 1580849897000,
+    "numViews": 7592,
+    "owner": "matthewj_napierport",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/V9zL6jzLdVCgrx6S/arcgis/rest/services/Wharf_Furniture/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

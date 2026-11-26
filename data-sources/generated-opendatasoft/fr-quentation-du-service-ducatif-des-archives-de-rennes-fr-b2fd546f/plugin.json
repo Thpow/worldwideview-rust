@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/frequentation-du-service-educatif-des-archives-de-rennes/exports/json?limit=5000"
+  },
+  "description": "OpenDataSoft geospatial dataset.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_postale_adr",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee_scolaire": "annee_scolaire",
+      "commune": "commune",
+      "etablissement": "etablissement",
+      "id_organisme": "id_organisme",
+      "lieu_de_l_atelier": "lieu_de_l_atelier",
+      "niveau_scolaire": "niveau_scolaire",
+      "nombre_d_eleves": "nombre_d_eleves",
+      "thematique_de_l_atelier": "thematique_de_l_atelier"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.frequentationduserviceeducatifdesarc.b2fd546f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Fr\u00e9quentation du service \u00e9ducatif des Archives de Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "frequentation-du-service-educatif-des-archives-de-rennes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/frequentation-du-service-educatif-des-archives-de-rennes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

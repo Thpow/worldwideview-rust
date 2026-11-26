@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/S9th0jAJ7bqgIRjw/arcgis/rest/services/IPV_DIVISION/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'IPV_DIVISION' from 'IPV_DIVISION'. Intimate Partner Violence Map Layer by Division",
+  "format": "declarative",
+  "id": "arcgis.9ba48485388e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "IPV Division",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9ba48485388e49159c68358b36006a7d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9ba48485388e49159c68358b36006a7d",
+    "layerName": "IPV_DIVISION",
+    "license": "see upstream item/service terms",
+    "modified": 1794320915000,
+    "numViews": 7719,
+    "owner": "TorontoPoliceService",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/S9th0jAJ7bqgIRjw/arcgis/rest/services/IPV_DIVISION/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

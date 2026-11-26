@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/FNsEJ848HT5uDOHD/arcgis/rest/services/Storm_Tide_Pathway_Marthas_Vineyard___Inundation_Extent_Planes/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '4.5ft MLLW Total Water Level' from 'Storm Tide Pathway Martha's Vineyard - Inundation Extent Planes'. Based on the Storm Tide Pathways (STP) project of 2022 for Martha's Vineyard, these are the inundation planes that correspond to the respective Total Water Levels relative to vertical datum MLLW (Mean Lowwer Low Water). Each 'plane' covers the full spatial extent of flooding given a Total Water Level of X feet MLLW. Per the stormtides.org website: ",
+  "format": "declarative",
+  "id": "arcgis.b75be122198f.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Storm Tide Pathway Martha's Vineyard - Inundation Extent Planes \u2014 4.5ft MLLW Total Water Level",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b75be122198f4b509bb0fae4e892fdba",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b75be122198f4b509bb0fae4e892fdba",
+    "layerName": "4.5ft MLLW Total Water Level",
+    "license": "see upstream item/service terms",
+    "modified": 1703960657000,
+    "numViews": 22439,
+    "owner": "mvdukes",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/FNsEJ848HT5uDOHD/arcgis/rest/services/Storm_Tide_Pathway_Marthas_Vineyard___Inundation_Extent_Planes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

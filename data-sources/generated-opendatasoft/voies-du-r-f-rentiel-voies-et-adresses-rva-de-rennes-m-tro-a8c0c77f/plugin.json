@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/voies-du-referentiel-voies-et-adresses-de-rennes-metropole/exports/json?limit=5000"
+  },
+  "description": "Rennes M\u00e9tropole dispose depuis 2013 d'un R\u00e9f\u00e9rentiel Voies et Adresses (RVA) sur les communes de la M\u00e9tropole. Les voies sont une des composantes de ce r\u00e9f\u00e9rentiel repr\u00e9sent\u00e9es sous forme de multilignes. La g\u00e9om\u00e9trie des voies est compos\u00e9e d'un ou plusieurs tron\u00e7ons du RVA agr\u00e9g\u00e9s par le m\u00eame identifiant de voie. Pour les sp\u00e9cifications de g\u00e9om\u00e9trie et de topologie, se r\u00e9f\u00e9rer \u00e0 la fiche de m\u00e9tadonn\u00e9es sur les Tron\u00e7ons de voies du R\u00e9f\u00e9rentiel Voies et Adresses (RVA) de Rennes M\u00e9tropole (UUID = dcb56c40-d9cd-4f0f-9d89-faa55959ce45). Parmi les attributs : - id_voie : Identifiant RVA unique de la voie - fantoir : Identifiant Fantoir attribu\u00e9 par le service Cadastre de la DGFiP (si fantoir_statut = vrai) - dans le cas contraire, attribution automatique par Rennes M\u00e9tropole - code_insee : le c",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "date_modif": "date_modif",
+      "denomination": "denomination",
+      "fantoir": "fantoir",
+      "gml_id": "gml_id",
+      "id_voie": "id_voie",
+      "nom": "nom",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.voiesdureferentielvoiesetadressesder.a8c0c77f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Voies du R\u00e9f\u00e9rentiel Voies et Adresses (RVA) de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "voies-du-referentiel-voies-et-adresses-de-rennes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/voies-du-referentiel-voies-et-adresses-de-rennes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

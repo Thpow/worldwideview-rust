@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.orcities.org/resource/2wew-eeq2.json?$limit=5000"
+  },
+  "description": "List of Cities with Police Departments and respective FTE as of 2013.",
+  "format": "declarative",
+  "id": "socrata.2weweeq2.7f90d56e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "socrata-open-data"
+  ],
+  "name": "Police Departments and Total Employees",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "beach",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.orcities.org/d/2wew-eeq2",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "2wew-eeq2",
+    "sourceDomain": "data.orcities.org",
+    "updateStrategy": "poll"
+  }
+}

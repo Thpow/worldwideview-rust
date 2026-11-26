@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/IMdJDKFYUN1k5T2P/arcgis/rest/services/Boundary/FeatureServer/9/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Boundary_County' from 'Boundary'. Wallowa County Boundary Layers",
+  "format": "declarative",
+  "id": "arcgis.edba08573145.l9",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Boundary \u2014 Boundary County",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "edba0857314546be8bf86bdc87d8c31b",
+    "arcgisLayerId": 9,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=edba0857314546be8bf86bdc87d8c31b",
+    "layerName": "Boundary_County",
+    "license": "see upstream item/service terms",
+    "modified": 1771458772000,
+    "numViews": 4501,
+    "owner": "apgis_wallowacounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/IMdJDKFYUN1k5T2P/arcgis/rest/services/Boundary/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

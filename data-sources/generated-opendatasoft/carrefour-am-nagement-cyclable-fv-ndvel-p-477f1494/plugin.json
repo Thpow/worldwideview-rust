@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/fv_ndvel_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es permet de mat\u00e9rialiser des \u00e9l\u00e9ments de rupture transversale dans la construction du filaire v\u00e9lo (FV_TRVEL_L) Par exemple, dans le cas d'un carrefour de voirie, il permet de raccorder les tron\u00e7ons du filaire v\u00e9lo qui sont situ\u00e9s lat\u00e9ralement \u00e0 une voie \u00e0 l'axe du filaire des voies (FV_TRONC_L) \u00e0 l'intersection des 2 rues et d'assurer ainsi la continuit\u00e9 du filaire. Ces \u00ab noeuds \u00bb d\u00e9limitent les tron\u00e7ons du filaire v\u00e9lo du SIG de Bordeaux M\u00e9tropole.&nbsp;&nbsp; Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "geom_o",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "code_commune": "code_commune",
+      "commune": "commune",
+      "geom_err": "geom_err",
+      "geom_o": "geom_o",
+      "gid": "gid",
+      "mdate": "mdate"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fvndvelp.477f1494",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Carrefour am\u00e9nagement cyclable",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fv_ndvel_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/fv_ndvel_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

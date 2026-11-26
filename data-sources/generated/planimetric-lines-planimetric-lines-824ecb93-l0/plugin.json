@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/hM5ymMLbxIyWTjn2/arcgis/rest/services/Planimetric_Lines/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Planimetric_Lines' from 'Planimetric Lines'. Data contains a compilation of polylines as identified by the feature type attribute along with aerial imagery year of planimetric capture. The planimetric capture is based on 2024 Imagery. Please click on \"Full Details\" for instruction on how to filter and download specific planimetric features. Note: This data is not to be used as a substitute fo",
+  "format": "declarative",
+  "id": "arcgis.824ecb935ce1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Planimetric Lines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "824ecb935ce14b0cb4c3ca1b6fc53bc6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=824ecb935ce14b0cb4c3ca1b6fc53bc6",
+    "layerName": "Planimetric_Lines",
+    "license": "see upstream item/service terms",
+    "modified": 1789656205000,
+    "numViews": 22060,
+    "owner": "MississaugaData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/hM5ymMLbxIyWTjn2/arcgis/rest/services/Planimetric_Lines/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

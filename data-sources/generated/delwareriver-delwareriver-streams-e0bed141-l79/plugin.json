@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/Q6wTdPdCh608iNrJ/arcgis/rest/services/DelwareRiver/FeatureServer/79/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DelwareRiver_Streams' from 'DelwareRiver'. Delware River Watershed",
+  "format": "declarative",
+  "id": "arcgis.e0bed14159c4.l79",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polyline"
+  ],
+  "name": "Delware River \u2014 Delware River Streams",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e0bed14159c44eb381d4bd70ab99944b",
+    "arcgisLayerId": 79,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e0bed14159c44eb381d4bd70ab99944b",
+    "layerName": "DelwareRiver_Streams",
+    "license": "see upstream item/service terms",
+    "modified": 1778249357000,
+    "numViews": 23234,
+    "owner": "michael.pegg.kdhe",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/Q6wTdPdCh608iNrJ/arcgis/rest/services/DelwareRiver/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/LT1iWT50Endhh6TU/arcgis/rest/services/Spaghetti_Plots/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Points' from 'Tropical Spaghetti Plots (N. America)'. The forecast model and model consensus tracks for an active tropical cyclone, with points along their path indicating the valid time.",
+  "format": "declarative",
+  "id": "arcgis.97fafff0dbc6.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Tropical Spaghetti Plots (N. America) \u2014 Points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "97fafff0dbc642e29429d931b456a96d",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=97fafff0dbc642e29429d931b456a96d",
+    "layerName": "Points",
+    "license": "see upstream item/service terms",
+    "modified": 1782113579000,
+    "numViews": 5546,
+    "owner": "jeffhuffman",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/LT1iWT50Endhh6TU/arcgis/rest/services/Spaghetti_Plots/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

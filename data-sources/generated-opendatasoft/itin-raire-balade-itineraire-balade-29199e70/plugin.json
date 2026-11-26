@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/itineraire_balade/exports/json?limit=5000"
+  },
+  "description": "Des propositions de circuits de promenade pour vous aider \u00e0 d\u00e9couvrir l'immense patrimoine naturel r\u00e9gional",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_b",
+    "latitude": "geom_x_y.lat",
+    "longitude": "geom_x_y.lon",
+    "properties": {
+      "id_promena": "id_promena",
+      "nom_b": "nom_b"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.itinerairebalade.29199e70",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Itin\u00e9raire balade",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "itineraire_balade",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geom_x_y",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/itineraire_balade/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

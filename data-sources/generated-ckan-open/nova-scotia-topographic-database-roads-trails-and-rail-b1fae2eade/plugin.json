@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.novascotia.ca/api/geospatial/a6gf-w68e?method=export&format=GeoJSON"
+  },
+  "description": "Part of the Nova Scotia Topographic Database (NSTDB), the roads and railroads theme layer is updated and maintained from aerial photography and collected in the field with mobile GPS, Field inspections verify road way types such as surface and number of lanes. Road feature codes and their descriptions are provided with the download in a NSTDB feature code table. Data download also available via GeoNova: https://nsgi.novascotia.ca/WSF_DDS/DDS.svc/DownloadFile?tkey=fhrTtdnDvfytwLz6&id=15 Map service view also available via GeoNova: https://nsgiwa.novascotia.ca/arcgis/rest/services/BASE/BASE_NSTDB_10k_Roads_UT83/MapServer?f=jsapi",
+  "format": "declarative",
+  "id": "ckan-open.canada.b1fae2eade",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Nova Scotia Topographic DataBase - Roads, Trails and Rails (Road Line Layer) \u2014 Nova Scotia",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "3e69e0cd-02f2-c425-1107-05a524cc0260",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.novascotia.ca/api/geospatial/a6gf-w68e?method=export&format=GeoJSON",
+    "license": "Open Government Licence \u2013 Nova Scotia",
+    "modified": "2026-11-11T17:35:59.501320",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "ca857848-8803-4769-8694-b6c487fd4125",
+    "resourceName": "Nova Scotia Topographic DataBase - Roads, Trails and Rails (Road Line Layer) (Geojson)",
+    "resourceUrl": "https://data.novascotia.ca/api/geospatial/a6gf-w68e?method=export&format=GeoJSON",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

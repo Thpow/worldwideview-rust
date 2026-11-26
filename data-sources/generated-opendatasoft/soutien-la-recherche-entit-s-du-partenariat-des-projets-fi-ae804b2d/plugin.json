@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/dim_map_projets_finances_entites_partenariat/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es n'est plus maintenu. Une nouvelle version plus compl\u00e8te a \u00e9t\u00e9 publi\u00e9e sur la plateforme : Soutien \u00e0 la recherche \u2013 Entit\u00e9s du partenariat dans un projet financ\u00e9 par le DIM MAP . Ce jeu de donn\u00e9es liste l'ensemble des entit\u00e9s constituant le partenariat des projets financ\u00e9s dans le cadre du DIM Mat\u00e9riaux anciens et patrimoniaux sur la p\u00e9riode 2017-2021. Chaque ligne correspond \u00e0 une entit\u00e9 impliqu\u00e9e dans le partenariat du projet financ\u00e9, une entit\u00e9 pouvant appara\u00eetre dans plusieurs projets. Le Domaine d\u2019Int\u00e9r\u00eat Majeur (DIM) Mat\u00e9riaux anciens et patrimoniaux constitue \u00e0 l\u2019\u00e9chelle de la R\u00e9gion \u00cele-de-France un r\u00e9seau de recherche qui \u00e9tudie les mat\u00e9riaux anciens (arch\u00e9ologie, pal\u00e9ontologie, histoire de l\u2019art, pal\u00e9o-environnements). Son originalit\u00e9 repose sur la collaboration",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "entite_nom",
+    "latitude": "entite_coordonnees_geographiques.lat",
+    "longitude": "entite_coordonnees_geographiques.lon",
+    "properties": {
+      "entite_acronyme": "entite_acronyme",
+      "entite_adresse": "entite_adresse",
+      "entite_nom": "entite_nom",
+      "entite_rnsr": "entite_rnsr",
+      "entite_role": "entite_role",
+      "entite_ror": "entite_ror",
+      "entite_siret": "entite_siret",
+      "projet_id": "projet_id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dimmapprojetsfinancesentitespartenar.ae804b2d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Soutien \u00e0 la recherche - Entit\u00e9s du partenariat des projets financ\u00e9s par le Domaine d\u2019int\u00e9r\u00eat",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dim_map_projets_finances_entites_partenariat",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "entite_coordonnees_geographiques",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/dim_map_projets_finances_entites_partenariat/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

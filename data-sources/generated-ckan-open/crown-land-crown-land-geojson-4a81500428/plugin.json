@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.novascotia.ca/api/geospatial/3nka-59nz?method=export&format=GeoJSON"
+  },
+  "description": "A spatial dataset of all Crown lands in Nova Scotia. Crown lands are all or any part of the land under the administration and control of the Minister of Natural Resources and Renewables as per the Crown Lands Act. The dataset includes land in which the Nova Scotia Department of Natural Resources and Renewables has full or partial interest. Data download also available via GeoNova: https://nsgi.novascotia.ca/WSF_DDS/DDS.svc/DownloadFile?tkey=fhrTtdnDvfytwLz6&id=87 Map service view also available via GeoNova: https://www.arcgis.com/home/webmap/viewer.html?url=https%3A%2F%2Fnsgiwa.novascotia.ca%2Farcgis%2Frest%2Fservices%2FPLAN%2FPLANCrownLandsWM84V1%2FMapServer&source=sd",
+  "format": "declarative",
+  "id": "ckan-open.canada.4a81500428",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Crown Land \u2014 Crown Land (Geojson)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "faef7b10-6357-8918-ad93-26d64ad82c83",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.novascotia.ca/api/geospatial/3nka-59nz?method=export&format=GeoJSON",
+    "license": "Open Government Licence \u2013 Nova Scotia",
+    "modified": "2026-11-11T17:33:17.554242",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "3e6dd1e3-25b0-4116-bab3-b2d40c298ae0",
+    "resourceName": "Crown Land (Geojson)",
+    "resourceUrl": "https://data.novascotia.ca/api/geospatial/3nka-59nz?method=export&format=GeoJSON",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

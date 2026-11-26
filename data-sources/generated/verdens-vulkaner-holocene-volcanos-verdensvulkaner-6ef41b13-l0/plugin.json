@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/w93fLDVxj2E1YqLk/arcgis/rest/services/Verdens_vulkaner/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Holocene_Volcanos_verdensvulkaner' from 'Verdens vulkaner'. Data er fra Living Atlas med titlen: Global Holocene Volcanoes\". Der er oprettet nye felter med dansk info i Pro og datalaget er genpubliceret. ",
+  "format": "declarative",
+  "id": "arcgis.6ef41b138b1d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Holocene Volcanos verdensvulkaner",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6ef41b138b1d43c2a1d96325fc0e4978",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6ef41b138b1d43c2a1d96325fc0e4978",
+    "layerName": "Holocene_Volcanos_verdensvulkaner",
+    "license": "see upstream item/service terms",
+    "modified": 1560288944000,
+    "numViews": 10120,
+    "owner": "Geoinfo_Skolegis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/w93fLDVxj2E1YqLk/arcgis/rest/services/Verdens_vulkaner/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

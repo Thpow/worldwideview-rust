@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/Q6wTdPdCh608iNrJ/arcgis/rest/services/Marmaton/FeatureServer/67/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Marmaton_Streams' from 'Marmaton'. Marmaton Watershed",
+  "format": "declarative",
+  "id": "arcgis.26a258ff309f.l67",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polyline"
+  ],
+  "name": "Marmaton \u2014 Marmaton Streams",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "26a258ff309f469d8234f8505fc8b377",
+    "arcgisLayerId": 67,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=26a258ff309f469d8234f8505fc8b377",
+    "layerName": "Marmaton_Streams",
+    "license": "see upstream item/service terms",
+    "modified": 1784033243000,
+    "numViews": 17883,
+    "owner": "michael.pegg.kdhe",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/Q6wTdPdCh608iNrJ/arcgis/rest/services/Marmaton/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/YFNj7IqppWGZsn5o/arcgis/rest/services/Public_Mooring_Program/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'The Moorings Program' from 'The Moorings Program '. This dataset represents the locations of public mooring buoys, for use by the public.",
+  "format": "declarative",
+  "id": "arcgis.55259e5a52bd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "The Moorings Program",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "55259e5a52bd46a9b37f717aafd01278",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=55259e5a52bd46a9b37f717aafd01278",
+    "layerName": "The Moorings Program",
+    "license": "see upstream item/service terms",
+    "modified": 1766496245000,
+    "numViews": 4831,
+    "owner": "dmdickinson_BDAGOV",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/YFNj7IqppWGZsn5o/arcgis/rest/services/Public_Mooring_Program/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

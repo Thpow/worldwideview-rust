@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/unite_urbaine_insee_2020_rm/exports/json?limit=5000"
+  },
+  "description": "La notion d\u2019unit\u00e9 urbaine repose sur la continuit\u00e9 du b\u00e2ti et le nombre d\u2019habitants. Les unit\u00e9s urbaines sont construites en France m\u00e9tropolitaine et dans les DOM d\u2019apr\u00e8s la d\u00e9finition suivante : une commune ou un ensemble de communes pr\u00e9sentant une zone de b\u00e2ti continu (pas de coupure de plus de 200 m\u00e8tres entre deux constructions) qui compte au moins 2 000 habitants. Si l\u2019unit\u00e9 urbaine se situe sur une seule commune, elle est d\u00e9nomm\u00e9e ville isol\u00e9e. Si l\u2019unit\u00e9 urbaine s\u2019\u00e9tend sur plusieurs communes, et si chacune de ces communes concentre plus de la moiti\u00e9 de sa population dans la zone de b\u00e2ti continu, elle est d\u00e9nomm\u00e9e agglom\u00e9ration multicommunale. Si une de ces communes concentre moins de la moiti\u00e9 de sa population dans la zone de b\u00e2ti continu mais qu\u2019elle y concentre 2 000 habitants ou",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "id_uu2020": "id_uu2020",
+      "lib_uu2020": "lib_uu2020",
+      "nb_com": "nb_com",
+      "type_uu": "type_uu"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.uniteurbaineinsee2020rm.85146ee0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Unit\u00e9s urbaines de l'Insee 2020 sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "unite_urbaine_insee_2020_rm",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/unite_urbaine_insee_2020_rm/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/yXXJ375WQNFfZcnW/arcgis/rest/services/People_of_Concern_UNHCR/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'wrl_prp_p_unhcr' from 'People of Concern UNHCR'. Point layer representing all people of concern location to UNHCR (Refugees, Internally displaced, returnees etc.) Displayed by population type and location type (SPHERE handbook adapted typology).",
+  "format": "declarative",
+  "id": "arcgis.9e56a35bcb46.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "People of Concern UNHCR \u2014 wrl prp p unhcr",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9e56a35bcb464d5799acae8a5b5ed458",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9e56a35bcb464d5799acae8a5b5ed458",
+    "layerName": "wrl_prp_p_unhcr",
+    "license": "see upstream item/service terms",
+    "modified": 1633003985000,
+    "numViews": 6201,
+    "owner": "GD_SLG",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/yXXJ375WQNFfZcnW/arcgis/rest/services/People_of_Concern_UNHCR/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

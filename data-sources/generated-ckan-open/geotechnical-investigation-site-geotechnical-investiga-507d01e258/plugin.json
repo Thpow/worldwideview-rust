@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ws.mapserver.transports.gouv.qc.ca/swtq?service=wfs&version=2.0.0&request=getfeature&typename=ms:site_inv_geotech_p&outfile=SiteInvestigationGeo&srsname=EPSG:4326&outputformat=geojson"
+  },
+  "description": "The term \u201cgeotechnical investigation site\u201d refers to locations where geotechnical (surveys and instrumentation) and geophysical data are available. This data includes: Geotechnical investigation sites (site_inv_geotech_p): Geotechnical surveys produced by or for the Ministry from the 1990s, from the active database of the Directorate of Geotechnics and Geology (DGG). Data is added as it is validated. This file is accompanied by a Stratigraphic Characteristics table (site_inv_geotech _STRATI.csv). This contains stratigraphic information for the majority of sites and can be linked to the location file using the \u201cNO_UNIQUE\u201d primary key. BDG geotechnical investigation sites (site_inv_geotech_bdg_p): Geotechnical drilling and drilling from an \u201cinactive\u201d database entrusted to the DGG by the Mini",
+  "format": "declarative",
+  "id": "ckan-open.canada.507d01e258",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Geotechnical investigation site",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "75b512a3-864a-424c-838c-2bd37523219a",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ws.mapserver.transports.gouv.qc.ca/swtq?service=wfs&version=2.0.0&request=getfeature&typename=ms:site_inv_geotech_p&outfile=SiteInvestigationGeo&srsname=EPSG:4326&outputformat=geojson",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-11-25T18:43:08.439911",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "14bf837b-0ef1-4c02-95a6-16898951b4d3",
+    "resourceName": "Geotechnical investigation site",
+    "resourceUrl": "https://ws.mapserver.transports.gouv.qc.ca/swtq?service=wfs&version=2.0.0&request=getfeature&typename=ms:site_inv_geotech_p&outfile=SiteInvestigationGeo&srsname=EPSG:4326&outputformat=geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

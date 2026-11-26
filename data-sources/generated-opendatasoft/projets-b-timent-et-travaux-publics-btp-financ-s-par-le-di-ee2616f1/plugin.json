@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/projets-btp-finances-zero-dechet-et-economie-circulaire/exports/json?limit=5000"
+  },
+  "description": " Pour atteindre les objectifs du Plan r\u00e9gional de pr\u00e9vention et de gestion des d\u00e9chets et de la Strat\u00e9gie r\u00e9gionale \u00e9conomie circulaire, la R\u00e9gion soutient des d\u00e9penses d'investissement pour des op\u00e9rations et projets et mati\u00e8re de pr\u00e9vention et de valorisation des d\u00e9chets du BTP. Ce jeu de donn\u00e9es d\u00e9crit l'ensemble des projets financ\u00e9s par le dispositif Z\u00e9ro d\u00e9chet et \u00e9conomie circulaire depuis 2016. Il permet de conna\u00eetre : nom du porteur type de structure d\u00e9partement ann\u00e9e d'attribution de la subvention nom du dispositif concern\u00e9 / nom de l'appel \u00e0 projet type de projet montant de la subvention r\u00e9gionale Ce jeu de donn\u00e9es est mis \u00e0 jour annuellement pour que les nouveaux projets subventionn\u00e9s puissent \u00eatre int\u00e9gr\u00e9s. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "code_insee_commune_name",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "annee_attribution": "annee_attribution",
+      "categorie_projet": "categorie_projet",
+      "description": "description",
+      "dispositif": "dispositif",
+      "id_projet": "id_projet",
+      "porteur_projet": "porteur_projet",
+      "structure": "structure",
+      "titre": "titre"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.projetsbtpfinanceszerodecheteteconom.ee2616f1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Projets B\u00e2timent et Travaux Publics (BTP) financ\u00e9s par le dispositif Z\u00e9ro d\u00e9chet et \u00e9conomie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "projets-btp-finances-zero-dechet-et-economie-circulaire",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/projets-btp-finances-zero-dechet-et-economie-circulaire/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

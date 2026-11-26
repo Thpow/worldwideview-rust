@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/wTcQ72xtx5Lnk2YJ/arcgis/rest/services/Warning_Siren_Map_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Warning Sirens' from 'Warning Siren Map_WFL1'. A GIS warning siren website provides an interactive map that displays the locations and coverage areas of all emergency warning sirens within a community. Users can zoom in to view specific siren placement, identify which siren serves their home or business, and see operational status updates during severe weather events. The site offers easy-to-un",
+  "format": "declarative",
+  "id": "arcgis.0c57752e7aa6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Warning Siren Map \u2014 Warning Sirens",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0c57752e7aa64307bc132c0d2893a37a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0c57752e7aa64307bc132c0d2893a37a",
+    "layerName": "Warning Sirens",
+    "license": "see upstream item/service terms",
+    "modified": 1764813349000,
+    "numViews": 18055,
+    "owner": "buchanancogis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/wTcQ72xtx5Lnk2YJ/arcgis/rest/services/Warning_Siren_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

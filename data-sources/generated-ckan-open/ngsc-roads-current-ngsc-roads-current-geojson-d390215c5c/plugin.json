@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/dataset/bc9f16b1-1a41-42f7-96f2-8cc50db08d61/resource/f5414ce3-2c77-406e-8145-2f0d1a49c64f/download/roads.geojson"
+  },
+  "description": "Current dataset of road network. September 2019 Polyline data for location of roads registered with council across the Northern Grampians Shire region. __Field Descriptions__ + __AssetID__ NGSC Asset ID + __Name__ Asset Name + __Type__ Asset Type - Sealed or unsealed + __Hierarchy__ Asset Hierarchy + __RMP_Respon__ Road Management Plan Responsible authority + __RMP_Mainta__ Road Management Plan Maintenance authority + __Route_Use__ Indicate bus, bdouble and strategic routes + __Zone__ Works department zone + __Road_group__ Group Name of assets + __gid__ NGSC Asset GID + __ExternalOS_ID__ NGSC Asset external system links + __External_ID__ Previous NGSC Asset ID *Data may not be available for all fields. Although all due care has been taken to ensure that this data is correct, no warranty is",
+  "format": "declarative",
+  "id": "ckan-open.australia.d390215c5c",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "NGSC Roads Current \u2014 NGSC Roads Current GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "ngsc-roads-current",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/bc9f16b1-1a41-42f7-96f2-8cc50db08d61/resource/f5414ce3-2c77-406e-8145-2f0d1a49c64f/download/roads.geojson",
+    "license": "Creative Commons Attribution 2.5 Australia",
+    "modified": "2021-06-07T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "f5414ce3-2c77-406e-8145-2f0d1a49c64f",
+    "resourceName": "NGSC Roads Current GeoJSON",
+    "resourceUrl": "https://data.gov.au/data/dataset/bc9f16b1-1a41-42f7-96f2-8cc50db08d61/resource/f5414ce3-2c77-406e-8145-2f0d1a49c64f/download/roads.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

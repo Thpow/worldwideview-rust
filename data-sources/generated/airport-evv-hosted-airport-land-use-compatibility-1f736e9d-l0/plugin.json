@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/hYnqO6a7TkujNqEg/arcgis/rest/services/Airport_EVV_Hosted/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Airport Land Use Compatibility' from 'Airport - EVV - Hosted'. Hosted Airport related layer for External ValleyViewer",
+  "format": "declarative",
+  "id": "arcgis.1f736e9d332a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Airport - EVV - Hosted \u2014 Airport Land Use Compatibility",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1f736e9d332a422db0c802a249536fa9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1f736e9d332a422db0c802a249536fa9",
+    "layerName": "Airport Land Use Compatibility",
+    "license": "see upstream item/service terms",
+    "modified": 1717536784000,
+    "numViews": 18132,
+    "owner": "GIS_SpokaneValley1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/hYnqO6a7TkujNqEg/arcgis/rest/services/Airport_EVV_Hosted/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/dpuc_parcelle/exports/json?limit=5000"
+  },
+  "description": " Ces donn\u00e9es alimentent la carte du Droit de Pr\u00e9emption Urbain Commercial et Artisanal d\u00e9finit par la Ville de Strasbourg et approuv\u00e9 lors du Conseil Municipal du 25 septembre 2023. Acc\u00e8s \u00e0 la carte ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_secteur_dpuc",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "idu": "idu",
+      "nom_commune": "nom_commune",
+      "nom_secteur_dpuc": "nom_secteur_dpuc",
+      "numero": "numero",
+      "section": "section"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dpucparcelle.a1c1632e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Droit de pr\u00e9emption commercial - parcelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dpuc_parcelle",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/dpuc_parcelle/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

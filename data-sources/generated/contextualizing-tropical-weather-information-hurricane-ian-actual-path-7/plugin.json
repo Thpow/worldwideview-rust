@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/S9R3NgKp66dTIzOU/arcgis/rest/services/Contextualizing_Tropical_Weather_Information_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hurricane Ian - Actual Path' from 'Contextualizing Tropical Weather Information'.",
+  "format": "declarative",
+  "id": "arcgis.71ceac0adea4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Contextualizing Tropical Weather Information \u2014 Hurricane Ian - Actual Path",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "71ceac0adea440fa89036b3417b6d10f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=71ceac0adea440fa89036b3417b6d10f",
+    "layerName": "Hurricane Ian - Actual Path",
+    "license": "see upstream item/service terms",
+    "modified": 1784126147000,
+    "numViews": 7940,
+    "owner": "arepsher_BentEar",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/S9R3NgKp66dTIzOU/arcgis/rest/services/Contextualizing_Tropical_Weather_Information_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

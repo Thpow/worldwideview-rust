@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/OwWrEnEHMDRIJssU/arcgis/rest/services/ANBC_Smoke_Control_Areas/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Antrim_smoke_control_areas' from 'ANBC Smoke Control Areas'. Smoke Control Areas for Antrim Town and Newtownabbey",
+  "format": "declarative",
+  "id": "arcgis.b32591ca2226.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "ANBC Smoke Control Areas \u2014 Antrim smoke control areas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b32591ca222645e1932f5b56de612a8e",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b32591ca222645e1932f5b56de612a8e",
+    "layerName": "Antrim_smoke_control_areas",
+    "license": "see upstream item/service terms",
+    "modified": 1703850934000,
+    "numViews": 10053,
+    "owner": "andrea.richardson_anbc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/OwWrEnEHMDRIJssU/arcgis/rest/services/ANBC_Smoke_Control_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

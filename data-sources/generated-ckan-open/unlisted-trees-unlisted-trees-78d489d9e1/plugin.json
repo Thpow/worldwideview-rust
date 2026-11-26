@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.donneesquebec.ca/recherche/dataset/31748ec7-0afb-41d9-8634-c4cb66390732/resource/bbfd43ed-dcf4-440c-8a1e-037f71682969/download/vdq-arbrenonrepertorie.csv"
+  },
+  "description": "Mapping of unlisted trees in Quebec City.**This third party metadata element was translated using an automated translation tool (Amazon Translate).**",
+  "fieldMapping": {
+    "id": "ID",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.78d489d9e1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Unlisted trees (canada)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "31748ec7-0afb-41d9-8634-c4cb66390732",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.donneesquebec.ca/recherche/dataset/31748ec7-0afb-41d9-8634-c4cb66390732/resource/bbfd43ed-dcf4-440c-8a1e-037f71682969/download/vdq-arbrenonrepertorie.csv",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-05-27T18:05:36.869674",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "e3d8aabe-5594-4b9d-9080-5200d19dfc71",
+    "resourceName": "Unlisted trees",
+    "resourceUrl": "https://www.donneesquebec.ca/recherche/dataset/31748ec7-0afb-41d9-8634-c4cb66390732/resource/bbfd43ed-dcf4-440c-8a1e-037f71682969/download/vdq-arbrenonrepertorie.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

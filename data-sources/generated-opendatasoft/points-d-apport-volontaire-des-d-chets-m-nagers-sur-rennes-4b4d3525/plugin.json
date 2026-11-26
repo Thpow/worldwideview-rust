@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/points-apport-volontaire/exports/json?limit=5000"
+  },
+  "description": "Points localisant les points d'apport volontaire (PAV) des d\u00e9chets m\u00e9nagers. Chaque point supporte un ou plusieurs flux de d\u00e9chets : verre (VE), journaux-magazine (JM), ordures m\u00e9nag\u00e8res (OM), multi-mat\u00e9riaux (MM), carton (CA), d\u00e9chets alimentaires (DA). La collecte en apport volontaire est compl\u00e9mentaire d'autres modes de collecte des d\u00e9chets m\u00e9nagers : porte-\u00e0-porte, apport en d\u00e9ch\u00e8terie.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_complete",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse_complete": "adresse_complete",
+      "code_insee": "code_insee",
+      "domaine": "domaine",
+      "flux_om": "flux_om",
+      "gml_id": "gml_id",
+      "id_pav": "id_pav",
+      "nb_flux": "nb_flux",
+      "typepav": "typepav"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pointsapportvolontaire.4b4d3525",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Points d'apport volontaire des d\u00e9chets m\u00e9nagers sur Rennes M\u00e9tropole (PAV)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "points-apport-volontaire",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/points-apport-volontaire/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

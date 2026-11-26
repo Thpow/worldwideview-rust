@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.cambridgema.gov/d/cmy2-saf4
 - Portal domain: `data.cambridgema.gov`
 - Resource ID: `cmy2-saf4`
-- Discovery term: `business license`
+- Discovery term: `restaurant inspection`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

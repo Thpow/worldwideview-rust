@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/vPc5XSUTt57AayTZ/arcgis/rest/services/High_Tide_Current/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'High_Tide_Current' from 'High Tide Current'. High Tide Line (2020)",
+  "format": "declarative",
+  "id": "arcgis.f1994b3c9b0b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "High Tide Current",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f1994b3c9b0b4048b9d324fcd03b0e94",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f1994b3c9b0b4048b9d324fcd03b0e94",
+    "layerName": "High_Tide_Current",
+    "license": "see upstream item/service terms",
+    "modified": 1742922907000,
+    "numViews": 14642,
+    "owner": "hannah.flint_ILP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/vPc5XSUTt57AayTZ/arcgis/rest/services/High_Tide_Current/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

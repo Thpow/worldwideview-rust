@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/RenewablePowerPlants_EU/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RenewablePowerPlants_EU' from 'Renewable Energy Power Plants - Europe'. The map shows locations of renewable power plants in the EU. Data taken from the Global Powerplant Database, updated June 2021: https://datasets.wri.org/dataset/globalpowerplantdatabase",
+  "format": "declarative",
+  "id": "arcgis.0e0350e007ad.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Renewable Energy Power Plants - Europe \u2014 Renewable Power Plants EU",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0e0350e007ad4aaf8d2d77b35f4efda8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0e0350e007ad4aaf8d2d77b35f4efda8",
+    "layerName": "RenewablePowerPlants_EU",
+    "license": "see upstream item/service terms",
+    "modified": 1648756611000,
+    "numViews": 23437,
+    "owner": "Ferrar@FracTracker.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/jDGuO8tYggdCCnUJ/arcgis/rest/services/RenewablePowerPlants_EU/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

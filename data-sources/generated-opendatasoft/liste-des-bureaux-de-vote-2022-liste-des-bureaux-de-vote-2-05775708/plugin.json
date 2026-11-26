@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/liste-des-bureaux-de-vote-2022/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es contient la liste des bureaux de vote de la ville de Strasbourg avec leur num\u00e9ro. Il existe un jeu de donn\u00e9es plus d\u00e9taill\u00e9 contenant les adresses et les positions ainsi qu'un jeu de donn\u00e9es des contours des secteurs de vote ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "cod_bureau",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cod_bureau": "cod_bureau",
+      "cod_lib_bureau": "cod_lib_bureau",
+      "lib_bureau": "lib_bureau"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedesbureauxdevote2022.05775708",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Liste des bureaux de vote 2022",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-bureaux-de-vote-2022",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/liste-des-bureaux-de-vote-2022/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

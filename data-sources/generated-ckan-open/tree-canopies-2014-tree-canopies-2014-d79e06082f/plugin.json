@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/tree-canopies-2014/exports/geojson"
+  },
+  "description": "Tree canopy within City of Melbourne mapped using 2014 aerial photos and LiDAR. The canopy polygons represent actual tree canopy extents on both private and public property across the city.",
+  "format": "declarative",
+  "id": "ckan-open.australia.d79e06082f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Tree canopies 2014",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "tree-canopies-20141",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/tree-canopies-2014/exports/geojson",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2026-10-01T14:27:25.184592",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "c3582d62-a3dd-45ca-884c-68a8bf01b590",
+    "resourceName": "Tree canopies 2014",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/tree-canopies-2014/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

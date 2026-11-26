@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/qovwaCdMoEzUUFzS/arcgis/rest/services/electric_grid_africa/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'electric_grid_africa' from 'electric_grid_africa'.  location and voltage of the electricity grid network of some parts of Africa. This dataset is part of the LEAP-RE project collection. For more information visit https://www.leap-re.eu/",
+  "format": "declarative",
+  "id": "arcgis.12582f39c3c1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "electric grid africa",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "12582f39c3c14f30a857f0c53f0a630a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=12582f39c3c14f30a857f0c53f0a630a",
+    "layerName": "electric_grid_africa",
+    "license": "see upstream item/service terms",
+    "modified": 1775223603000,
+    "numViews": 4330,
+    "owner": "hqmap_unhcr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/qovwaCdMoEzUUFzS/arcgis/rest/services/electric_grid_africa/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

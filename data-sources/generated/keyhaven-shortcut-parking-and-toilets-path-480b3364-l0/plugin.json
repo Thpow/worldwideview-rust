@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/ZUJny5hKfjWawizU/arcgis/rest/services/Keyhaven_shortcut_view/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Parking_and_Toilets_Path' from 'Keyhaven shortcut'. Recommended path from the car park to the launch point.",
+  "format": "declarative",
+  "id": "arcgis.480b33647297.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polyline"
+  ],
+  "name": "Keyhaven shortcut \u2014 Parking and Toilets Path",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "480b336472974793980c557b8ac9a211",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=480b336472974793980c557b8ac9a211",
+    "layerName": "Parking_and_Toilets_Path",
+    "license": "see upstream item/service terms",
+    "modified": 1662047249000,
+    "numViews": 22354,
+    "owner": "dwhitfieldadmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/ZUJny5hKfjWawizU/arcgis/rest/services/Keyhaven_shortcut_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

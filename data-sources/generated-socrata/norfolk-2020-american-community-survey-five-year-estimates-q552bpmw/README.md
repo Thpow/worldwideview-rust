@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.norfolk.gov/d/q552-bpmw
 - Portal domain: `data.norfolk.gov`
 - Resource ID: `q552-bpmw`
-- Discovery term: `satellite`
+- Discovery term: `fiber`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

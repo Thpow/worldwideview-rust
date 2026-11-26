@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/QkOAoxrOMDrLxoNk/arcgis/rest/services/BC_Moats_condition/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BC_Moats_polygone' from 'BC Moats condition'. Polygons representing the condition of the inner Iya in Benin City. Data is based on RGB drone LiDAR and a ground survey.",
+  "format": "declarative",
+  "id": "arcgis.bd3e4f68c2c0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "BC Moats condition \u2014 BC Moats polygone",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bd3e4f68c2c049e1a69826c5ab34f1cb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bd3e4f68c2c049e1a69826c5ab34f1cb",
+    "layerName": "BC_Moats_polygone",
+    "license": "see upstream item/service terms",
+    "modified": 1788532257000,
+    "numViews": 4435,
+    "owner": "IT_ADMIN_MOWAA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/QkOAoxrOMDrLxoNk/arcgis/rest/services/BC_Moats_condition/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

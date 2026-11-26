@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/6jEyBm2OMIBxuM1E/arcgis/rest/services/Precipitation_1991_to_2020_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'PRISM_Precip_WRIA1' from 'Precipitation 1991 to 2020'. Monthly 30-year \"normal\" dataset covering the conterminous U.S., averaged over the climatological period 1991-2020. Contains spatially gridded average annual precipitation at 800m grid cell resolution. ",
+  "format": "declarative",
+  "id": "arcgis.ce1310ef1a4a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "PRISM Precip WRIA1",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ce1310ef1a4a48b982028e99db0dafb1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ce1310ef1a4a48b982028e99db0dafb1",
+    "layerName": "PRISM_Precip_WRIA1",
+    "license": "see upstream item/service terms",
+    "modified": 1646690855000,
+    "numViews": 19905,
+    "owner": "WhatcomGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/6jEyBm2OMIBxuM1E/arcgis/rest/services/Precipitation_1991_to_2020_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

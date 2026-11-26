@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/declaration_utilite_publique/exports/json?limit=5000"
+  },
+  "description": "Cette couche de polygones recense les p\u00e9rim\u00e8tres de D\u00e9claration d'Utilit\u00e9 Publique (DUP) sur Rennes M\u00e9tropole. Une D\u00e9claration d'Utilit\u00e9 Publique (DUP) est une proc\u00e9dure administrative qui permet de r\u00e9aliser une op\u00e9ration d'am\u00e9nagement, telle que la cr\u00e9ation d'une infrastructure de communication, d'une \u00e9cole ou d'un lotissement par exemple, sur des terrains priv\u00e9s en les expropriant, pr\u00e9cis\u00e9ment pour cause d'utilit\u00e9 publique. Elle est obtenue \u00e0 l'issue d'une enqu\u00eate d'utilit\u00e9 publique. Cette proc\u00e9dure est n\u00e9cessaire en vertu du Code civil qui pr\u00e9voit (article 545) que \u00ab nul ne peut \u00eatre contraint de c\u00e9der sa propri\u00e9t\u00e9, si ce n'est pour cause d'utilit\u00e9 publique et moyennant une juste et pr\u00e9alable indemnit\u00e9 \u00bb. La d\u00e9claration d'utilit\u00e9 publique fait partie de la phase administrative de la pro",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_dup",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "datedecis": "datedecis",
+      "datedecism": "datedecism",
+      "datefin": "datefin",
+      "decis": "decis",
+      "gml_id": "gml_id",
+      "id_dup": "id_dup",
+      "nom_dup": "nom_dup"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.declarationutilitepublique.b543f0e8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9claration d'Utilit\u00e9 Publique (DUP) sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "declaration_utilite_publique",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/declaration_utilite_publique/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

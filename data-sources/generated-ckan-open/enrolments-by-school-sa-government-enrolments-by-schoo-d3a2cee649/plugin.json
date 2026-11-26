@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=7223f681-d340-4fc9-b92b-403d158f521f&limit=5000"
+  },
+  "description": "Enrolments in SA Government schools collected as part of the annual enrolment data collection in Term 3. Enrolments are full-time equivalents (FTE) from 2009. Important notes: To protect the confidentiality of students, where a school has 5 or less students, student enrolments are suppressed for that school. Nil enrolment FTE may indicate a school closure or amalgamation. Longitude and latitude for closed schools have not been provided. ",
+  "format": "declarative",
+  "id": "ckan-open.australia.d3a2cee649",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "SA Government enrolments by school",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "school-enrolments",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.sa.gov.au/data/dataset/d385385a-6d79-4ef7-ab0f-0cfc583469f6/resource/7223f681-d340-4fc9-b92b-403d158f521f/download/sa-governament-enrolments-by-school.csv",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2025-09-19T01:02:10.539981",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "7223f681-d340-4fc9-b92b-403d158f521f",
+    "resourceName": "SA Government enrolments by school",
+    "resourceUrl": "https://data.sa.gov.au/data/dataset/d385385a-6d79-4ef7-ab0f-0cfc583469f6/resource/7223f681-d340-4fc9-b92b-403d158f521f/download/sa-governament-enrolments-by-school.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/6Miy5NqQWjMYTGFY/arcgis/rest/services/CWF_overview/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Lightning Fires (acres)' from 'Clackamas Wildfires'. Location of wildfires (1992 - 2015) within a 30-mile buffer around the Clackamas River watershed outsie Portland, OR. Symbols represent the size of the fire but not the actual fire perimeter or shape. ",
+  "format": "declarative",
+  "id": "arcgis.a3cd0bc8dcbf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Clackamas Wildfires \u2014 Lightning Fires (acres)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a3cd0bc8dcbf4ff8bf4195f81c447a80",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a3cd0bc8dcbf4ff8bf4195f81c447a80",
+    "layerName": "Lightning Fires (acres)",
+    "license": "see upstream item/service terms",
+    "modified": 1551727803000,
+    "numViews": 4937,
+    "owner": "mcevoy2_pdxedu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/6Miy5NqQWjMYTGFY/arcgis/rest/services/CWF_overview/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

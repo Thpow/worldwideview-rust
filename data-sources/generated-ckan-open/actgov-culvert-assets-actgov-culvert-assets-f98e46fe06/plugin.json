@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.data.act.gov.au/api/v3/views/umik-dsg6/query.geojson?accessType=DOWNLOAD"
+  },
+  "description": "This polyline dataset shows the locations of Stormwater Culverts in the Australian Capital Territory. These assets are either owned or managed by City Services, City and Environment Directorate (CED). Assets managed and / or owned privately, by other ACT Government Directorates or by the Federal Government may not be included.Attributes include location description, suburb, ownership, maintained by, asset sub type (Corrugated Galvanised Steel: Multi Plate Pipe, Culvert Linked To Head And End Wall, Culvert Linked To Sump And End Wall, Culvert With Surcharge Sump And Gpt End, Precast Concrete: Crown + Base Culvert, Precast Concrete: Link Slab Culvert, Reinforced Concrete: Cast Insitu Culvert), material, length, width, height, grade, up and down invert levels and number of cells.These assets ",
+  "format": "declarative",
+  "id": "ckan-open.australia.f98e46fe06",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "ACTGOV Culvert Assets",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "umik-dsg6",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.data.act.gov.au/api/v3/views/umik-dsg6/query.geojson?accessType=DOWNLOAD",
+    "license": "notspecified",
+    "modified": "2026-09-30T16:46:04.205418",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "4c077181-f890-4e0a-89ad-278a4698050b",
+    "resourceName": "ACTGOV Culvert Assets",
+    "resourceUrl": "https://www.data.act.gov.au/api/v3/views/umik-dsg6/query.geojson?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/U0vgiXgwLpyQDfbW/arcgis/rest/services/PAWG_Situational_Awareness_Map_WFL1/FeatureServer/63/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Aircraft' from 'PAWG Situational Awareness Map_WFL1'. This map is a general purpose base map for Civil Air Patrol (CAP) Pennsylvania Wing (PAWG).",
+  "format": "declarative",
+  "id": "arcgis.cf7678b8a17b.l63",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "PAWG Situational Awareness Map \u2014 Aircraft",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cf7678b8a17b499e82260222bc0a1493",
+    "arcgisLayerId": 63,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cf7678b8a17b499e82260222bc0a1493",
+    "layerName": "Aircraft",
+    "license": "see upstream item/service terms",
+    "modified": 1581418405000,
+    "numViews": 12094,
+    "owner": "nhawley",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/U0vgiXgwLpyQDfbW/arcgis/rest/services/PAWG_Situational_Awareness_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

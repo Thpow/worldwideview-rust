@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofchicago.org/resource/vcv6-95ym.json?$limit=5000"
+  },
+  "description": "OUTDATED. See the current data at https://data.cityofchicago.org/d/wust-ytyg.  This dataset was replaced in November 2023. It is retained as a deprecated / historical version because it contains additional data elements that were difficult to maintain over time and therefore are not shown in the replacement dataset.  Comprehensive information about the Chicago Department of Public Health (CDPH)'s mental health clinics and community partners. Providers on this site offer free mental health services to Chicagoans regardless of ability to pay, immigration status, or health insurance. Information includes location of site(s), hours of operation, populations served, specific service types, and contact information.",
+  "format": "declarative",
+  "id": "socrata.vcv695ym.a878f466",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "CDPH Mental Health Resources ( November 2023)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "public health clinic",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofchicago.org/d/vcv6-95ym",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "vcv6-95ym",
+    "sourceDomain": "data.cityofchicago.org",
+    "updateStrategy": "poll"
+  }
+}

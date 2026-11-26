@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Ch1uR5ouFf8JDpk6/arcgis/rest/services/airportsolarProject/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'contour1ft' from 'airportsolarProject'. Airport Solar Farm",
+  "format": "declarative",
+  "id": "arcgis.b0f3047bd700.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "airportsolar Project \u2014 contour1ft",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b0f3047bd700496a8fce5b48eb43fc41",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b0f3047bd700496a8fce5b48eb43fc41",
+    "layerName": "contour1ft",
+    "license": "see upstream item/service terms",
+    "modified": 1519569442000,
+    "numViews": 23635,
+    "owner": "aeincmo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Ch1uR5ouFf8JDpk6/arcgis/rest/services/airportsolarProject/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

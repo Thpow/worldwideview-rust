@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/CellTower/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CLV_CellTower' from 'Cell Towers'. Cell Tower Locations",
+  "format": "declarative",
+  "id": "arcgis.a7990d9c9af3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Cell Towers \u2014 CLV CellTower",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a7990d9c9af34482a201a334a35f9d3c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a7990d9c9af34482a201a334a35f9d3c",
+    "layerName": "CLV_CellTower",
+    "license": "see upstream item/service terms",
+    "modified": 1712090051000,
+    "numViews": 5962,
+    "owner": "OfficeOfGIS_LasVegas",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/CellTower/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.lacity.org/resource/a4nt-4gca.json?$limit=5000"
+  },
+  "description": "Name, Location, Council District, Phone Number and Email Address for all 72 library branches. Static data.",
+  "format": "declarative",
+  "id": "socrata.a4nt4gca.14eaab13",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Library Branches",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "library",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.lacity.org/d/a4nt-4gca",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "a4nt-4gca",
+    "sourceDomain": "data.lacity.org",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/vPD5PVLI6sfkZ5E4/arcgis/rest/services/BBv6_BSL_Eligibility_Public_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BBv6_BSL_Eligibility' from 'BBv6_BSL_Eligibility Public View'. Iowa BBv6 Eligibility. Eligibility criteria for BEAD programs, visualizes broadband serviceable locations (BSL). All eligibility are based on available or enforeceable commitment speeds using reliable technologies as defined by the NTIA. These include fiber optic, coaxial cable, copper, licensed fixed wireless and licensed-by-rule fixed wireless.",
+  "format": "declarative",
+  "id": "arcgis.2625d59a03b2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "BBv6 BSL Eligibility Public View \u2014 BBv6 BSL Eligibility",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2625d59a03b2470d91e757035d2b8970",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2625d59a03b2470d91e757035d2b8970",
+    "layerName": "BBv6_BSL_Eligibility",
+    "license": "see upstream item/service terms",
+    "modified": 1737748358000,
+    "numViews": 24631,
+    "owner": "pwilkebrown_iowa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/vPD5PVLI6sfkZ5E4/arcgis/rest/services/BBv6_BSL_Eligibility_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

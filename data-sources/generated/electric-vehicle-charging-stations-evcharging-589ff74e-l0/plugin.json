@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/47GwVXZ9a8thrviM/arcgis/rest/services/PublicData_EVCharging/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EVCharging' from 'Electric Vehicle Charging Stations'. Publicly-accessible Electric Vehicle (EV) charging locations located in Bloomington, IN. ",
+  "format": "declarative",
+  "id": "arcgis.589ff74e3711.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Electric Vehicle Charging Stations \u2014 EVCharging",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "589ff74e3711433d878853e4c2dd9755",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=589ff74e3711433d878853e4c2dd9755",
+    "layerName": "EVCharging",
+    "license": "see upstream item/service terms",
+    "modified": 1778177323000,
+    "numViews": 7697,
+    "owner": "cob-gis_bloomingtonin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/47GwVXZ9a8thrviM/arcgis/rest/services/PublicData_EVCharging/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

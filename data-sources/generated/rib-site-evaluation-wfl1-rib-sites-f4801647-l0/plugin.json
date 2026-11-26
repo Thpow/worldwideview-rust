@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/hbtBppF7t3PpouVf/arcgis/rest/services/RIB_Site_Evaluation_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RIB Sites' from 'RIB Site Evaluation_WFL1'. RIB Site Evaluation - Drone Survey in the City of Winter Springs, FL",
+  "format": "declarative",
+  "id": "arcgis.f48016478b5f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "RIB Site Evaluation \u2014 RIB Sites",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f48016478b5f4994aa403a2a896eb4f4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f48016478b5f4994aa403a2a896eb4f4",
+    "layerName": "RIB Sites",
+    "license": "see upstream item/service terms",
+    "modified": 1683832406000,
+    "numViews": 4950,
+    "owner": "WinterSpringsGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/hbtBppF7t3PpouVf/arcgis/rest/services/RIB_Site_Evaluation_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

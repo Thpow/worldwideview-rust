@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/plan-de-voirie-acces-pietons-metro-et-parkings/exports/json?limit=5000"
+  },
+  "description": " Acc\u00e8s M\u00e9tro et Parking Il s\u2019agit de repr\u00e9senter l\u2019emprise de l\u2019escalier. Les murs et murets associ\u00e9s sont compris dans cette surface. Il s\u2019agit de la localisation des entr\u00e9es et sorties des stations de m\u00e9tro ou de parking et non pas des stations de m\u00e9tro ou de parking. Le Plan de Voirie de Paris : Le Plan de Voirie de Paris (PVP) est destin\u00e9 \u00e0 l'instruction technique des projets sur la voie publique, conform\u00e9ment au r\u00e8glement de voirie en vigueur. Chaque objet de l'espace public est repr\u00e9sent\u00e9 par un symbole r\u00e9f\u00e9renc\u00e9 dans la charte graphique topographique. Le syst\u00e8me de cordonn\u00e9es planim\u00e9triques d\u2019origine du PVP est le Lambert I-54 (Ville de Paris), re- projet\u00e9 en RGF93.CC49 puis en RGF93 \u2013 Lambert 93 (WKID 2154) dans le syst\u00e8me d\u2019information de la Ville, puis dans le syst\u00e8me de coordonn",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "igds_basename",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "igds_basename": "igds_basename",
+      "igds_level": "igds_level",
+      "igds_style": "igds_style",
+      "lib_classe": "lib_classe",
+      "lib_level": "lib_level",
+      "nom_fichier": "nom_fichier",
+      "num_pave": "num_pave",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.plandevoirieaccespietonsmetroetparki.040819c3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Plan de voirie - Acc\u00e8s pi\u00e9tons M\u00e9tro et Parkings",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plan-de-voirie-acces-pietons-metro-et-parkings",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/plan-de-voirie-acces-pietons-metro-et-parkings/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

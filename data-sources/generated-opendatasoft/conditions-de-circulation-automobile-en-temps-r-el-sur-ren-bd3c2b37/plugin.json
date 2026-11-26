@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/conditions-de-circulation-automobile-en-temps-reel-sur-rennes-metropole/exports/json?limit=5000"
+  },
+  "description": "Cette couche de lignes est une s\u00e9lection de tron\u00e7ons de voies du R\u00e9f\u00e9rentiel Voies et Adresses (voir m\u00e9tadonn\u00e9e associ\u00e9e) sur lesquels on appliquer des donn\u00e9es de trafic. Les donn\u00e9es de trafic en temps quasi r\u00e9el sont mises \u00e0 jour toutes les 3 minutes et sont fournies par la soci\u00e9t\u00e9 Autoroutes Trafic. Les donn\u00e9es source sont des donn\u00e9es Floating Car Data (FCD). Elles sont produites en temps r\u00e9el \u00e0 partir des donn\u00e9es de localisation GNSS (Global Navigation Satellite System) des v\u00e9hicules \u00e9quip\u00e9s de terminaux communicants ou applications Smartphones et circulant sur le r\u00e9seau routier \u00e9tudi\u00e9. La typologie des conditions de trafic (Traficolor, attribut fcd_trafic_status) est d\u00e9duit des vitesses moyennes calcul\u00e9es et des seuils de vitesses moyennes faisant basculer le Traficolor d\u2019un \u00e9tat \u00e0 un ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "denomination",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "denomination": "denomination",
+      "fcd_avg_speed": "fcd_avg_speed",
+      "fcd_datetime": "fcd_datetime",
+      "fcd_reliability": "fcd_reliability",
+      "fcd_travel_time": "fcd_travel_time",
+      "gml_id": "gml_id",
+      "id_rva_troncon_fcd_v1_1": "id_rva_troncon_fcd_v1_1",
+      "id_troncon": "id_troncon"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.conditionsdecirculationautomobileent.bd3c2b37",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Conditions de circulation automobile en temps r\u00e9el sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "conditions-de-circulation-automobile-en-temps-reel-sur-rennes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/conditions-de-circulation-automobile-en-temps-reel-sur-rennes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

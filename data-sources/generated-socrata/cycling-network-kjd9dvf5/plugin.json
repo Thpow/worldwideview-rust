@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.winnipeg.ca/resource/kjd9-dvf5.json?$limit=5000"
+  },
+  "description": "This data set comprises the on and off road cycling infrastructure that makes up the cycling network. It includes City owned infrastructure (e.g., multiuse paths and protected bike lanes) as well as some spur routes and other private infrastructure.  Cycling infrastructure type is defined here: https://legacy.winnipeg.ca/publicworks/pedestriansCycling/FacilityTypeDefinitions.stm",
+  "format": "declarative",
+  "id": "socrata.kjd9dvf5.7b81c3e4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Cycling Network",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "bike lane",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.winnipeg.ca/d/kjd9-dvf5",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "kjd9-dvf5",
+    "sourceDomain": "data.winnipeg.ca",
+    "updateStrategy": "poll"
+  }
+}

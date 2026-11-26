@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/uBVNRnvxMutOfx4V/arcgis/rest/services/Parks_and_Rec_view/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RadfordGISData.DBO.Point_Of_Interest' from 'Parks_and_Rec_view'.",
+  "format": "declarative",
+  "id": "arcgis.727c999f33c6.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Parks and Rec view",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "727c999f33c643dfa83974e137fa3e75",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=727c999f33c643dfa83974e137fa3e75",
+    "layerName": "RadfordGISData.DBO.Point_Of_Interest",
+    "license": "see upstream item/service terms",
+    "modified": 1685629376000,
+    "numViews": 14894,
+    "owner": "SHensley_gis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/uBVNRnvxMutOfx4V/arcgis/rest/services/Parks_and_Rec_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

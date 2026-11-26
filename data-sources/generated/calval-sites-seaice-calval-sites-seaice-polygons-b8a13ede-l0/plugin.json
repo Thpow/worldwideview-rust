@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/WSiUmUhlFx4CtMBB/arcgis/rest/services/calval_sites_seaice/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'calval_sites_seaice_polygons' from 'calval_sites_seaice'. This layer includes polygons of general sea ice Cal/Val sites.",
+  "format": "declarative",
+  "id": "arcgis.b8a13edea726.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "calval sites seaice \u2014 calval sites seaice polygons",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b8a13edea7264bf9905c05bc71f2ee6e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b8a13edea7264bf9905c05bc71f2ee6e",
+    "layerName": "calval_sites_seaice_polygons",
+    "license": "see upstream item/service terms",
+    "modified": 1788899278000,
+    "numViews": 5584,
+    "owner": "apeacoc1_NASA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/WSiUmUhlFx4CtMBB/arcgis/rest/services/calval_sites_seaice/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

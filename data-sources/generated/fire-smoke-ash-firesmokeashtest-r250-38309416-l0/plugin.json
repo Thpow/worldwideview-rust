@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/LT1iWT50Endhh6TU/arcgis/rest/services/Demo_Fire_Smoke_Ash/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FireSmokeAshTest_r250' from 'Fire, Smoke, Ash'. Identify and display location of fire and resulting smoke plume. Evaluate air quality and public health threats from major fires.",
+  "format": "declarative",
+  "id": "arcgis.38309416e036.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Fire, Smoke, Ash \u2014 Fire Smoke Ash Test r250",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "38309416e0364cfe94c66a7869a9bf67",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=38309416e0364cfe94c66a7869a9bf67",
+    "layerName": "FireSmokeAshTest_r250",
+    "license": "see upstream item/service terms",
+    "modified": 1782113611000,
+    "numViews": 6477,
+    "owner": "jeffhuffman",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/LT1iWT50Endhh6TU/arcgis/rest/services/Demo_Fire_Smoke_Ash/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

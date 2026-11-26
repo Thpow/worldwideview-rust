@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=92260912-87ab-442a-8e41-0a44ffdcf47a&limit=5000"
+  },
+  "description": "Daily river flows (ML/day) for a subset of river gauges throughout the Murray-Darling Basin with a modelled estimate of the contribution of Commonwealth environmental water. The evaluation of flow regimes is based on comparison of streamflow recorded at these gauges for the water year with streamflow that would have occurred in the absence of the Commonwealth water program. The Commonwealth environmental water contribution is estimated using a baseline modelling approach based on either point derivation, water accounting, and water planning information provided by CEWH, WaterNSW, GMW, and MDBA. Data for 2014 \u2013 2017 also includes an estimate of what flows would have been in the absence of river regulation (Flow Category = PRE). The modelling for these values was discontinued during the LTIM",
+  "format": "declarative",
+  "id": "ckan-open.australia.7e145e28f1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Flow-MER Daily Flows with CEW component",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "flow-mer-daily-flows-with-cew-component",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/37ed02cf-994c-4ca7-8846-6b26e88a26f5/resource/92260912-87ab-442a-8e41-0a44ffdcf47a/download/flow-mer_daily_flows_cew_component_2014-2023.csv",
+    "license": "Creative Commons Attribution Share Alike 4.0 International",
+    "modified": "2024-10-06T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "92260912-87ab-442a-8e41-0a44ffdcf47a",
+    "resourceName": "Flow-MER daily flows with CEW component 2014-2023",
+    "resourceUrl": "https://data.gov.au/data/dataset/37ed02cf-994c-4ca7-8846-6b26e88a26f5/resource/92260912-87ab-442a-8e41-0a44ffdcf47a/download/flow-mer_daily_flows_cew_component_2014-2023.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

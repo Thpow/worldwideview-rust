@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/cadastre-parcelles-sans-correspondance-avec-les-donnees-des-fichiers-fonciers/exports/json?limit=5000"
+  },
+  "description": "Cette couche de points permet d'identifier rapidement les parcelles cadastrales pour lesquelles il n'existe pas de donn\u00e9e fonci\u00e8re rattach\u00e9e issue des fichiers fonciers cadastraux (Majic 3). Cette couche n'est pas fournie par la DGFiP mais calcul\u00e9e par Rennes M\u00e9tropole \u00e0 chaque mise \u00e0 jour du cadastre.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "geo_commune": "geo_commune",
+      "geo_parcelle": "geo_parcelle",
+      "geo_section": "geo_section",
+      "gml_id": "gml_id",
+      "supf": "supf"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cadastreparcellessanscorrespondancea.1dba3a75",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cadastre \u2014 Parcelles sans correspondance avec les donn\u00e9es des fichiers fonciers",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cadastre-parcelles-sans-correspondance-avec-les-donnees-des-fichiers-fonciers",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/cadastre-parcelles-sans-correspondance-avec-les-donnees-des-fichiers-fonciers/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

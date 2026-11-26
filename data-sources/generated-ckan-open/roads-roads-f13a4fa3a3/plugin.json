@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.donneesquebec.ca/recherche/dataset/ce94a568-f0c7-45ed-9d7d-da7bc8da28f9/resource/e14bb913-e76a-4530-bdee-271f04fc97d1/download/voirie.csv"
+  },
+  "description": "Footprint of the elements of the roads of the City of Repentigny.**This third party metadata element was translated using an automated translation tool (Amazon Translate).**",
+  "fieldMapping": {
+    "id": "ID",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.f13a4fa3a3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Roads (2ffc4e)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "ce94a568-f0c7-45ed-9d7d-da7bc8da28f9",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.donneesquebec.ca/recherche/dataset/ce94a568-f0c7-45ed-9d7d-da7bc8da28f9/resource/e14bb913-e76a-4530-bdee-271f04fc97d1/download/voirie.csv",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-05-27T17:32:34.929393",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "708b2ffa-6ce5-4fca-906e-ffb500a4da41",
+    "resourceName": "Roads",
+    "resourceUrl": "https://www.donneesquebec.ca/recherche/dataset/ce94a568-f0c7-45ed-9d7d-da7bc8da28f9/resource/e14bb913-e76a-4530-bdee-271f04fc97d1/download/voirie.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/Tk0IbKIKhaoYn5sa/arcgis/rest/services/CommercialWaterway/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'commercial_waterway' from 'Commercial Waterways'. Waterway network lines extracted from the USACE National Waterway Network for the Great Lakes basin.",
+  "format": "declarative",
+  "id": "arcgis.a4940deebec8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Commercial Waterways \u2014 commercial waterway",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a4940deebec84fb9b6afa65afcbf891d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a4940deebec84fb9b6afa65afcbf891d",
+    "layerName": "commercial_waterway",
+    "license": "see upstream item/service terms",
+    "modified": 1788548886000,
+    "numViews": 17662,
+    "owner": "glc_esri",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/Tk0IbKIKhaoYn5sa/arcgis/rest/services/CommercialWaterway/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

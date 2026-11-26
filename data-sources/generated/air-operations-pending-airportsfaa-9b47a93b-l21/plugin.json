@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/apTfC6SUmnNfnxuF/arcgis/rest/services/Air_Operations/FeatureServer/21/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Pending_AirportsFAA' from 'Air Operations'. Potential Helicopter Landing Site Buffer, FAA pending airports and airzones clipped to Hillsborough County. Data published for the Air Operations webmap.",
+  "format": "declarative",
+  "id": "arcgis.9b47a93b8e5f.l21",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Air Operations \u2014 Pending AirportsFAA",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9b47a93b8e5f4c2ea8bc59ae224ddb4a",
+    "arcgisLayerId": 21,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9b47a93b8e5f4c2ea8bc59ae224ddb4a",
+    "layerName": "Pending_AirportsFAA",
+    "license": "see upstream item/service terms",
+    "modified": 1776361257000,
+    "numViews": 6086,
+    "owner": "ingrid.jourgensen.hc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/apTfC6SUmnNfnxuF/arcgis/rest/services/Air_Operations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

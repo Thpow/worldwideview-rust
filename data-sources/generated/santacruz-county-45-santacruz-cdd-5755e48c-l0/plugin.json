@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/iVWY5ObSXSes3SAB/arcgis/rest/services/SantaCruz_County_45/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SantaCruz_CDD' from 'SantaCruz_County_45'. Santa Cruz 4.5",
+  "format": "declarative",
+  "id": "arcgis.5755e48c7907.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "SantaCruz County 45 \u2014 SantaCruz CDD",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5755e48c79074b26b997b811e63acfc9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5755e48c79074b26b997b811e63acfc9",
+    "layerName": "SantaCruz_CDD",
+    "license": "see upstream item/service terms",
+    "modified": 1748275944000,
+    "numViews": 13081,
+    "owner": "limaw25",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/iVWY5ObSXSes3SAB/arcgis/rest/services/SantaCruz_County_45/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

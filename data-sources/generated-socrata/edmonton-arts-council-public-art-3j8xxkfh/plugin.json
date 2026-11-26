@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/3j8x-xkfh.json?$limit=5000"
+  },
+  "description": "<p>Edmonton\u2019s public art policy emphasizes the principles of public visibility and accessibility, diversity and inclusion, public art appreciation, and city-wide impact. Although the roots of the collection can be traced to 1957, the adoption of the first Public Art Policy in 1991 led to the creation of the official City of Edmonton Public Art Collection. Today, the Public Art Collection boasts more than 280 artworks by over 300 local, regional, national, and international artists. The Edmonton Arts Council administers the City of Edmonton Public Art Policy, and manages the Public Art Collection.</p>",
+  "format": "declarative",
+  "id": "socrata.3j8xxkfh.0ca91e77",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Edmonton Arts Council - Public Art",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "public art",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/3j8x-xkfh",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "3j8x-xkfh",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

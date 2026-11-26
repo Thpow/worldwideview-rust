@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/synthese_plui_2022/exports/json?limit=5000"
+  },
+  "description": "Il s'agit d'une synth\u00e8se des zonages du Plan Local d'Urbanisme Intercommunal (PLUi) de Rennes M\u00e9tropole au 31/12/2022. Elle est issue du PLUi opposable, en date du 31/12/2022, et saisie sur des outils SIG par Rennes M\u00e9tropole.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "aire_geo": "aire_geo",
+      "datevalid": "datevalid",
+      "gml_id": "gml_id",
+      "id_plui_synthese_2022": "id_plui_synthese_2022",
+      "id_rm": "id_rm",
+      "libelle": "libelle",
+      "perimetre_geo": "perimetre_geo",
+      "typezone": "typezone"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.syntheseplui2022.59c350ea",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Synth\u00e8se des zonages PLUi de Rennes M\u00e9tropole (d\u00e9cembre 2022 et d\u00e9cembre 2023)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "synthese_plui_2022",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/synthese_plui_2022/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

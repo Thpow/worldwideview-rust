@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/CiDFZRF8tPP0obyL/arcgis/rest/services/Municipalities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Municipalities' from 'Municipalities'. This datalayer was created for the purposes of providing an up-to-date polygon version of the city and town boundaries for the 351 municipalities of the Commonwealth of Massachusetts. Mapping was based on surveyed coordinates as recorded in the Harbor and Lands Commission Town Boundary Atlas, maintained by the survey section of MassDOT - Highway Di",
+  "format": "declarative",
+  "id": "arcgis.e08ce9cb25d4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Municipalities",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e08ce9cb25d446f3a00d68a658bd85f0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e08ce9cb25d446f3a00d68a658bd85f0",
+    "layerName": "Municipalities",
+    "license": "see upstream item/service terms",
+    "modified": 1739549716000,
+    "numViews": 15111,
+    "owner": "staff14",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/CiDFZRF8tPP0obyL/arcgis/rest/services/Municipalities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

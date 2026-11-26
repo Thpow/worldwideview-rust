@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/naissances-de-2004-a-2016/exports/json?limit=5000"
+  },
+  "description": " Les statistiques annuelles concernent les enfants n\u00e9s vivants ainsi que les jugements d\u00e9claratifs de naissance. Le lieu retenu pour la naissance est le domicile de la m\u00e8re et non pas le lieu de naissance. Les statistiques sont dress\u00e9es \u00e0 partir des bulletins statistiques de l'\u00e9tat civil \u00e9tablis par les maires, au moment et dans la commune o\u00f9 ont lieu les naissances et des transcriptions des jugements d\u00e9claratifs de naissance \u00e9tablis par les tribunaux. Niveau g\u00e9ographique : commune, arrondissement municipal (donn\u00e9es filtr\u00e9es sur l'\u00cele-de-France) Les statistiques de l'ann\u00e9e N sont propos\u00e9es dans la g\u00e9ographie communale en vigueur au 1 er janvier de l'ann\u00e9e N+1. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "dep_name",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codgeo": "codgeo",
+      "dep": "dep",
+      "libgeo_commune": "libgeo_commune",
+      "naisd08": "naisd08",
+      "naisd09": "naisd09",
+      "naisd10": "naisd10",
+      "nom_dept": "nom_dept",
+      "reg": "reg"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.naissancesde2004a2016.01079d27",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Naissances de 2008 \u00e0 2017",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "naissances-de-2004-a-2016",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/naissances-de-2004-a-2016/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

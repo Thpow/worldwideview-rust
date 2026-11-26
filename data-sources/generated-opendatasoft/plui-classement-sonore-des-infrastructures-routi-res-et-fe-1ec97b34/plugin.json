@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/plui-classement-sonore-des-infrastructures-routieres-et-ferroviaires/exports/json?limit=5000"
+  },
+  "description": "Ces secteurs recensent les secteurs affect\u00e9s par le bruit au regard des infrastructures terrestres (voies routi\u00e8res et ferr\u00e9es) ayant un impact sur la qualit\u00e9 de l'air et de nuisances sonores. Des zones de vigilance aux abords des axes routiers et ferr\u00e9s \u00e0 fort trafic, en appui du classement sonore des voies sont d\u00e9finies afin de limiter l'exposition des personnes sensibles \u00e0 la pollution de l'air : secteur de cat\u00e9gorie 1 (largeur : 300m) ; vecteur de cat\u00e9gorie 2 (largeur : 2500m) ; secteur de cat\u00e9gorie 3 (largeur : 100m) ; secteur de cat\u00e9gorie 4 (largeur : 30m) ; secteur de cat\u00e9gorie 5 (largeur : 10m) Les p\u00e9rim\u00e8tres concern\u00e9s sont report\u00e9s sur le plan des annexes du PLUi. Les r\u00e8gles qui s'appliquent aux parcelles sur ces secteurs sont indiqu\u00e9es dans les annexes (cf. \"classement sonore des",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "anc_objectid": "anc_objectid",
+      "code_insee": "code_insee",
+      "code_rm": "code_rm",
+      "gml_id": "gml_id",
+      "id_rm": "id_rm",
+      "idurba": "idurba",
+      "objectid": "objectid",
+      "typeinf": "typeinf"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pluiclassementsonoredesinfrastructur.1ec97b34",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "PLUi - Classement sonore des infrastructures routi\u00e8res et ferroviaires",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plui-classement-sonore-des-infrastructures-routieres-et-ferroviaires",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/plui-classement-sonore-des-infrastructures-routieres-et-ferroviaires/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

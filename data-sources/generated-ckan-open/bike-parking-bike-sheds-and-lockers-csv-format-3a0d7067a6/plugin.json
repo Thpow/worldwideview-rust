@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.transport.nsw.gov.au/data/dataset/c2dd41ef-e4d1-4c98-8e8f-d6c493360e5f/resource/00ef9313-2949-4695-90c1-0c2f40797918/download/bike_lockers_sheds.csv"
+  },
+  "description": "Bike sheds and lockers' locations, including latitude and longitude, quantity and asset IDs. Bike sheds and lockers help to keep your bicycle, helmet and associated equipment safe and protected from the weather. Bike sheds are enclosed shared shelters where you can store your bicycle out of the weather, free of charge. They accommodate between 12 and 55 bicycles, depending on requirements at the bike shed location. You don't have to pre-book a space. To gain entry to a bike shed, just link your Opal card and accept the Bike shed terms and conditions. Please note, spaces cannot be guaranteed inside a shed as they are provided on a first in first served basis Bike lockers are individual, lockable spaces to help keep your bike and associated equipment protected from weather, theft and vandali",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.3a0d7067a6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Bike Parking \u2014 Bike Sheds and Lockers - CSV Format",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "nsw-2-bike-parking",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.transport.nsw.gov.au/data/dataset/c2dd41ef-e4d1-4c98-8e8f-d6c493360e5f/resource/00ef9313-2949-4695-90c1-0c2f40797918/download/bike_lockers_sheds.csv",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2025-08-21T05:43:44",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "aee8aebd-0904-47da-bd82-ca7ec9fd53c5",
+    "resourceName": "Bike Sheds and Lockers - CSV Format",
+    "resourceUrl": "https://opendata.transport.nsw.gov.au/data/dataset/c2dd41ef-e4d1-4c98-8e8f-d6c493360e5f/resource/00ef9313-2949-4695-90c1-0c2f40797918/download/bike_lockers_sheds.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.novascotia.ca/api/views/qspp-qhb6/rows.csv?accessType=DOWNLOAD"
+  },
+  "description": "Oceanographic data from stationary moorings deployed as part of the Centre for Marine Applied Research's (CMAR) Coastal Monitoring Program.",
+  "fieldMapping": {
+    "id": "id",
+    "label": "station",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.5682fe467f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Queens County Water Quality Data \u2014 Queens County Water Quality Data (CSV)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "e7036f9a-f30c-9a5a-752b-81e39a0072fb",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.novascotia.ca/api/views/qspp-qhb6/rows.csv?accessType=DOWNLOAD",
+    "license": "Open Government Licence \u2013 Nova Scotia",
+    "modified": "2026-11-11T17:31:47.133207",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "00c03a84-2238-4761-8e4f-1e713f42b5bd",
+    "resourceName": "Queens County Water Quality Data (CSV)",
+    "resourceUrl": "https://data.novascotia.ca/api/views/qspp-qhb6/rows.csv?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

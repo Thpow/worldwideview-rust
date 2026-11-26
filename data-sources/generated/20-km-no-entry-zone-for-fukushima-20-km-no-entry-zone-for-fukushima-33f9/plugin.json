@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services4.arcgis.com/jrFk2Dy6GRgxmTji/arcgis/rest/services/20_km_no_entry_zone_for_Fukushima/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '20_km_no_entry_zone_for_Fukushima' from '20_km_no_entry_zone_for_Fukushima'. Feature layer generated from Buffer",
+  "format": "declarative",
+  "id": "arcgis.33f93ae4ab2c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "20 km no entry zone for Fukushima",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "33f93ae4ab2c4fcf8cf17007cb78714f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=33f93ae4ab2c4fcf8cf17007cb78714f",
+    "layerName": "20_km_no_entry_zone_for_Fukushima",
+    "license": "see upstream item/service terms",
+    "modified": 1605436387000,
+    "numViews": 9847,
+    "owner": "lurgancoll_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services4.arcgis.com/jrFk2Dy6GRgxmTji/arcgis/rest/services/20_km_no_entry_zone_for_Fukushima/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

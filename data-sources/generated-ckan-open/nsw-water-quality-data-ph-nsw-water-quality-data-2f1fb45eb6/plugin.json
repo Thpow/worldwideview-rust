@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "http://data.aodn.org.au/TERN/ACEF/Water_Quality/nsw_mer_wq6_all.csv"
+  },
+  "description": "NSW Water Quality Data pH",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude",
+    "timestamp": "date"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.2f1fb45eb6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "NSW Water Quality Data pH \u2014 NSW Water Quality data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "nsw-water-quality-data-ph",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://data.aodn.org.au/TERN/ACEF/Water_Quality/nsw_mer_wq6_all.csv",
+    "license": "notspecified",
+    "modified": "2025-06-23T10:22:47.055898",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "bc5e59af-1f83-4cb3-809b-f23f14ec4ff3",
+    "resourceName": "NSW Water Quality data",
+    "resourceUrl": "http://data.aodn.org.au/TERN/ACEF/Water_Quality/nsw_mer_wq6_all.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

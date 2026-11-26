@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/InfrastructureProjects_83cdc723dc4a4b729f6e023e54b41155/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Projects' from 'InfrastructureProjects'. A feature layer used to store infrastructure projects.",
+  "format": "declarative",
+  "id": "arcgis.6d9666ee34ad.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Infrastructure Projects (SDuncan HCP4)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6d9666ee34ad4f3498fb9f5a95dff825",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6d9666ee34ad4f3498fb9f5a95dff825",
+    "layerName": "Projects",
+    "license": "see upstream item/service terms",
+    "modified": 1790010705000,
+    "numViews": 22271,
+    "owner": "SDuncan_HCP4",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/InfrastructureProjects_83cdc723dc4a4b729f6e023e54b41155/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

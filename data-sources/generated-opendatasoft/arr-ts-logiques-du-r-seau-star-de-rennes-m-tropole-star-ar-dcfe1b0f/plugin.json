@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/star_arrets_logiques_actifs/exports/json?limit=5000"
+  },
+  "description": "Localisation des arr\u00eats logiques desservis par les lignes r\u00e9guli\u00e8res du r\u00e9seau STAR. Un arr\u00eat logique est plac\u00e9 sur un itin\u00e9raire de ligne et dessert un ou plusieurs arr\u00eats physiques (sens aller / sens retour). Un arr\u00eat logique sert aux calculs d'itin\u00e9raire sur le r\u00e9seau de transport. Aux moyennes et petites \u00e9chelles un arr\u00eat logique permet de montrer les arr\u00eats du r\u00e9seau.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "al_nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "al_auteur": "al_auteur",
+      "al_datemaj": "al_datemaj",
+      "al_id": "al_id",
+      "al_insee": "al_insee",
+      "al_nom": "al_nom",
+      "al_usage": "al_usage",
+      "gml_id": "gml_id",
+      "id": "id"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stararretslogiquesactifs.dcfe1b0f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Arr\u00eats logiques du r\u00e9seau STAR de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "star_arrets_logiques_actifs",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/star_arrets_logiques_actifs/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

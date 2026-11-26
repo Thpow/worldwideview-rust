@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/CHA2015_tobacco/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CHA2015_tobacco' from 'CHA2015_tobacco'. From the 2015 CHA: adult smoking prevalence, smoking-attributable mortality rate, and secondhand smoke exposure at home among children.",
+  "format": "declarative",
+  "id": "arcgis.e7abb8efb162.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "CHA2015 tobacco",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e7abb8efb1624bd3a22391967f32fd44",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e7abb8efb1624bd3a22391967f32fd44",
+    "layerName": "CHA2015_tobacco",
+    "license": "see upstream item/service terms",
+    "modified": 1613592998000,
+    "numViews": 14484,
+    "owner": "Jasmine.Jones@phila.gov_phl",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/CHA2015_tobacco/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

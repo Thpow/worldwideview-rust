@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoserver.imas.utas.edu.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=imas%3AOC_LPhillips_LittlePenguin_GPS_tracks_DATA&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "This data contains at-sea GPS tracks of little penguins (Eudyptula minor) tagged at three colonies around Storm Bay, Tasmania (Boronia Beach, Wedge Island and Bruny Island Neck) over the 2015/16 summer breeding season. This data was collected as part of an honours thesis submitted in 2016.",
+  "format": "declarative",
+  "id": "ckan-open.australia.8e2069c292",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Little penguin tracking in Storm Bay - Summer 2015/16 \u2014 DATA Access - Little Penguin tracking",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "little-penguin-tracking-in-storm-bay-summer-2015-162",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoserver.imas.utas.edu.au/geoserver/wfs?version=1.0.0&request=GetFeature&typeName=imas:OC_LPhillips_LittlePenguin_GPS_tracks_DATA&outputFormat=csv",
+    "license": "notspecified",
+    "modified": "2026-09-03T23:13:23.874677",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "953d849a-376d-4d85-95b8-428d355ada29",
+    "resourceName": "DATA ACCESS - Little Penguin tracking in Storm Bay [direct download]",
+    "resourceUrl": "https://geoserver.imas.utas.edu.au/geoserver/wfs?version=1.0.0&request=GetFeature&typeName=imas:OC_LPhillips_LittlePenguin_GPS_tracks_DATA&outputFormat=csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "imas:OC_LPhillips_LittlePenguin_GPS_tracks_DATA",
+    "wfsVersion": "2.0.0"
+  }
+}

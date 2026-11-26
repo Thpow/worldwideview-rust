@@ -1,4 +1,4 @@
-# Toilettes publiques
+# Toilettes publiques (opendata.paris.fr)
 
 WorldWideView data-source package generated from an OpenDataSoft portal.
 

@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/patrimoine_arbore_point_vert/exports/json?limit=5000"
+  },
+  "description": " Chaque arbre fait partie d'un point vert (encore appel\u00e9 \u2018unit\u00e9 de gestion) et dans certains cas d'un groupe arbor\u00e9. Le point vert est l'unit\u00e9 de r\u00e9f\u00e9rence utilis\u00e9e pour regrouper l'ensemble des patrimoines g\u00e9r\u00e9s par le service espace vert et de nature sur un site. Les points verts sont num\u00e9rot\u00e9s par un nombre entier de fa\u00e7on unique. Ce jeu de donn\u00e9es est mis \u00e0 jour tous les mois. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_pt_vert",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "nom_pt_vert": "nom_pt_vert",
+      "num_commune": "num_commune",
+      "num_pt_vert": "num_pt_vert"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.patrimoinearborepointvert.2e598988",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Patrimoine arbor\u00e9 \u2014 points verts",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "patrimoine_arbore_point_vert",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/patrimoine_arbore_point_vert/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

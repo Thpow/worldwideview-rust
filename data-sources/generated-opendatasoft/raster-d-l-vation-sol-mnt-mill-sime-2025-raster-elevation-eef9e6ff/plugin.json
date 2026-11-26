@@ -1,0 +1,54 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/raster_elevation_sol_2025/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es correspond au Mod\u00e8le Num\u00e9rique de Terrain (MNT) repr\u00e9sentant le terrain naturel sous forme de raster d\u2019\u00e9l\u00e9vation. La taille du pixel est de 50cm et sa valeur correspond \u00e0 l'altitude moyenne du sol. Les m\u00e9tadonn\u00e9es sont consultables via ce lien . Les donn\u00e9es peuvent \u00eatre t\u00e9l\u00e9charg\u00e9es au format TIF COG (Cloud Optimized GeoTIFF). Le fichier COG disponible sur notre serveur peut aussi \u00eatre consomm\u00e9 directement, sans t\u00e9l\u00e9chargement, sous forme de flux depuis les applications compatibles. Le LIDAR 2025 a \u00e9t\u00e9 subventionn\u00e9 par l\u2019union europ\u00e9enne dans le cadre du fonds europ\u00e9en FEDER. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "url_cog",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "url_cog": "url_cog"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.rasterelevationsol2025.eef9e6ff",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Raster d\u2019\u00e9l\u00e9vation SOL (MNT) \u2013 Mill\u00e9sime 2025",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "raster_elevation_sol_2025",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/raster_elevation_sol_2025/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

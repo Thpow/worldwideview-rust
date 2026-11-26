@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/BdBkthNLO9mzGAMO/arcgis/rest/services/Aircraft_Wrecks/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Aircraft Wrecks' from 'Aircraft Wrecks'. Aircraft Wrecks - data extracted from the Ship and Aircraft Wrecks HED Webservice on 28th May 2026. ",
+  "format": "declarative",
+  "id": "arcgis.eeea76b29aac.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Aircraft Wrecks",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eeea76b29aac4955951e135612fee6c7",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eeea76b29aac4955951e135612fee6c7",
+    "layerName": "Aircraft Wrecks",
+    "license": "see upstream item/service terms",
+    "modified": 1779963109000,
+    "numViews": 23030,
+    "owner": "Kerrie.Norton_DFCGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/BdBkthNLO9mzGAMO/arcgis/rest/services/Aircraft_Wrecks/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

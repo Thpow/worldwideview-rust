@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/0bf04c4e-d2b0-4188-9053-08dc4a7a2b03/attachments/incidental-accidentel-2011-ongoing-rpt-pac-dfo-mpo-aquaculture-eng.csv"
+  },
+  "description": "Fisheries and Oceans Canada\u2019s (DFO\u2019s) Conditions of Licence for finfish aquaculture include requirements to minimize harm to wild fish that swim into facilities. Facility operators must also maintain an incidental catch log, which is a record of wild fish caught at the facility during harvest and transfer events. This information is submitted to DFO and public reports are posted quarterly. The tables provided list the reported incidental catch of dead wild finfish and the year and month in which they were captured from B.C. marine finfish facilities during harvest and transfer events. Data are reported in the quarter in which the harvest activities ended and will not exist for farms that do not have fish on site or where no incidentally caught fish were recorded. We check this information ",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.f0ed0910e0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Data - incidental catch at BC marine finfish aquaculture sites (canada)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "0bf04c4e-d2b0-4188-9053-08dc4a7a2b03",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/0bf04c4e-d2b0-4188-9053-08dc4a7a2b03/attachments/incidental-accidentel-2011-ongoing-rpt-pac-dfo-mpo-aquaculture-eng.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2026-11-17T19:20:29",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "a179b80b-ec46-3262-8390-26bb3d0d8f38",
+    "resourceName": "Data - incidental catch at BC marine finfish aquaculture sites - English",
+    "resourceUrl": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/0bf04c4e-d2b0-4188-9053-08dc4a7a2b03/attachments/incidental-accidentel-2011-ongoing-rpt-pac-dfo-mpo-aquaculture-eng.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

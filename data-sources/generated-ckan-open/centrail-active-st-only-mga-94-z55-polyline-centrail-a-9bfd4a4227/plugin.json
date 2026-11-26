@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.data.act.gov.au/api/v3/views/vvwh-arih/query.geojson?accessType=DOWNLOAD"
+  },
+  "description": "A map of the Canberra Centenary Trail, a 145 kilometre selfguided loop trail for walkers and touring cyclists. The trail showcases Canberra and takes users on a journey between urban and rural environments.",
+  "format": "declarative",
+  "id": "ckan-open.australia.9bfd4a4227",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Centrail Active ST ONLY MGA 94 Z55 polyline",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "vvwh-arih",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.data.act.gov.au/api/v3/views/vvwh-arih/query.geojson?accessType=DOWNLOAD",
+    "license": "Other",
+    "modified": "2026-09-30T16:47:08.372583",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "7cdde681-ebe9-4d27-978b-04449efb88ed",
+    "resourceName": "Centrail Active ST ONLY MGA 94 Z55_polyline",
+    "resourceUrl": "https://www.data.act.gov.au/api/v3/views/vvwh-arih/query.geojson?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

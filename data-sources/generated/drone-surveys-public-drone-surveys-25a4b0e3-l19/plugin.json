@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/VGRM775aS3HJEeB7/arcgis/rest/services/Drone_Surveys_Public/FeatureServer/19/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Drone Surveys' from 'Drone Surveys Public'. Location of koalas detected by USC Detection Dogs for Conservation (DDC) Drone Surveys - public layer",
+  "format": "declarative",
+  "id": "arcgis.25a4b0e31a57.l19",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Drone Surveys Public \u2014 Drone Surveys",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "25a4b0e31a574423aebb94ad153fb525",
+    "arcgisLayerId": 19,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=25a4b0e31a574423aebb94ad153fb525",
+    "layerName": "Drone Surveys",
+    "license": "see upstream item/service terms",
+    "modified": 1746744691000,
+    "numViews": 18978,
+    "owner": "SallyChudleigh@USC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/VGRM775aS3HJEeB7/arcgis/rest/services/Drone_Surveys_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

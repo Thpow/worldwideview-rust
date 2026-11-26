@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoserver.imas.utas.edu.au/geoserver/redmap/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=RM_SIGHTING_VIEW_DATA&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "Redmap is a primarily a website that invites the community to spot, log and map marine species that are uncommon in their region, or along particular parts of their coast. The information collected is mapped and displayed on the site, demonstrating, in time, how species distributions may be changing. Sightings are divided into two categories \u2013 those with a photo that can be \u2018verified\u2019 by a marine biologist, and sightings without photos that we call community sightings (anecdotal). All the information collected, with and without photos, is mapped and will be used in the following years to map out a \u2018story\u2019 of changes occurring in our marine environment. The main data collected includes the species sighted (normally selected from a list comprising preselected species of interest), the locati",
+  "format": "declarative",
+  "id": "ckan-open.australia.eda05f9c6c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Redmap (Tasmania) - Sightings of Reptilian Species \u2014 Download Data [TAS Reptilian Species]",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "redmap-tasmania-sightings-of-reptilian-species3",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoserver.imas.utas.edu.au/geoserver/redmap/wfs?version=1.0.0&request=GetFeature&typeName=RM_SIGHTING_VIEW_DATA&outputFormat=CSV&CQL_FILTER=RM_REGION_ID=5%20AND%20SPECIES_CATEGORY_ID=4",
+    "license": "notspecified",
+    "modified": "2026-09-25T00:33:53.669709",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "602c4aa7-ed9e-4349-8db8-86e9c3e246c0",
+    "resourceName": "Download Data [TAS Reptilian Species]",
+    "resourceUrl": "https://geoserver.imas.utas.edu.au/geoserver/redmap/wfs?version=1.0.0&request=GetFeature&typeName=RM_SIGHTING_VIEW_DATA&outputFormat=CSV&CQL_FILTER=RM_REGION_ID=5%20AND%20SPECIES_CATEGORY_ID=4",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "RM_SIGHTING_VIEW_DATA",
+    "wfsVersion": "2.0.0"
+  }
+}

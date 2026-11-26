@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/intercommunalites_rurales_urbaines_region_ile_de_france/exports/json?limit=5000"
+  },
+  "description": " Indication du caract\u00e8re rural ou urbain des intercommunalit\u00e9s d'\u00cele-de-France suivant les crit\u00e8res de la R\u00e9gion \u00cele-de-France. La d\u00e9finition du caract\u00e8re rural vs urbain des intercommunalit\u00e9s a \u00e9t\u00e9 act\u00e9e par le la Direction g\u00e9n\u00e9rale des services mi-2016. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_epci": "code_epci",
+      "nom": "nom",
+      "nom_epci": "nom_epci",
+      "objectid": "objectid",
+      "type_epci": "type_epci",
+      "urb_rur": "urb_rur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.intercommunalitesruralesurbainesregi.282fc29c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Intercommunalit\u00e9s rurales / urbaines R\u00e9gion \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "intercommunalites_rurales_urbaines_region_ile_de_france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/intercommunalites_rurales_urbaines_region_ile_de_france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

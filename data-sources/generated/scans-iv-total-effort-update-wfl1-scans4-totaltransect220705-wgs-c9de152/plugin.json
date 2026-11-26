@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/CfCS5YmTt1pIrz0y/arcgis/rest/services/SCANS_IV_Total_Effort_update_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SCANS4_TotalTRANSECT220705_WGS' from 'SCANS_IV_Total_Effort_update_WFL1'. SCANS IV",
+  "format": "declarative",
+  "id": "arcgis.c9de15263abe.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "SCANS IV Total Effort update \u2014 Scans4 Total Transect220705 WGS",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c9de15263abe484fab2d06e0572e9b5a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c9de15263abe484fab2d06e0572e9b5a",
+    "layerName": "SCANS4_TotalTRANSECT220705_WGS",
+    "license": "see upstream item/service terms",
+    "modified": 1658828511000,
+    "numViews": 13529,
+    "owner": "Pelagis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/CfCS5YmTt1pIrz0y/arcgis/rest/services/SCANS_IV_Total_Effort_update_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

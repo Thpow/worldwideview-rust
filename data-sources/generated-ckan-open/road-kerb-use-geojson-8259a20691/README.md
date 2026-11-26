@@ -1,0 +1,13 @@
+# Road Kerb Use — GeoJSON
+
+WorldWideView data-source package generated from a CKAN open-data resource.
+
+- Plugin ID: `ckan-open.australia.8259a20691`
+- Portal: `australia`
+- CKAN package: `road-kerb-use`
+- Resource: `GeoJSON`
+- Source: https://data-1-hobartcc.opendata.arcgis.com/api/download/v1/items/56076d44725c4fb39fdab7609e2cd7a2/geojson?layers=0
+- Adapter: `geojson` (geojson)
+- License/terms: Other
+
+This package is repo-ready: copy it into a private repository and mount or vendor it beneath a directory listed in `WWV_DATA_SOURCE_DIRS`.

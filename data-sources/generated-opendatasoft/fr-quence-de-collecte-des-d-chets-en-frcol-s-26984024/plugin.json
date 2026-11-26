@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/en_frcol_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente les fr\u00e9quences de collecte des d\u00e9chets m\u00e9nagers sur territoire de Bordeaux M\u00e9tropole par zone g\u00e9ographique. Pour chaque zone, il est possible de conna\u00eetre les jours de collecte des bacs gris (ordures m\u00e9nag\u00e8res) et bacs verts (d\u00e9chets recyclables). Les fr\u00e9quences de collecte sont repr\u00e9sent\u00e9es par des zonages d\u00e9limit\u00e9s en fonction des rues concern\u00e9es. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "commune": "commune",
+      "geom_err": "geom_err",
+      "gid": "gid",
+      "jour_col": "jour_col",
+      "mdate": "mdate",
+      "passage": "passage",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.enfrcols.26984024",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Fr\u00e9quence de collecte des d\u00e9chets",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "en_frcol_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/en_frcol_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

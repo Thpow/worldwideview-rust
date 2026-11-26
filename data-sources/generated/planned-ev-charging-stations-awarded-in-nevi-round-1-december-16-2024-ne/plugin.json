@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/bWPjFyq029ChCGur/arcgis/rest/services/NEVI_EV_Charging_Stations_December162024/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NEVI_EV_Charging_Stations_December162024' from 'Planned EV Charging Stations Awarded in NEVI Round 1 (December 16 2024)'. Locations of EV charging stations awarded through Round 1 of California's NEVI funding program that are planned for deployment.",
+  "format": "declarative",
+  "id": "arcgis.b74ddf365fab.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Planned EV Charging Stations Awarded in NEVI Round 1 (December 16 2024) \u2014 NEVI EV Charging",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b74ddf365fab4a5b920a561467a16e26",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b74ddf365fab4a5b920a561467a16e26",
+    "layerName": "NEVI_EV_Charging_Stations_December162024",
+    "license": "see upstream item/service terms",
+    "modified": 1786636459000,
+    "numViews": 22944,
+    "owner": "BGallagh_CAEnergy",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/bWPjFyq029ChCGur/arcgis/rest/services/NEVI_EV_Charging_Stations_December162024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

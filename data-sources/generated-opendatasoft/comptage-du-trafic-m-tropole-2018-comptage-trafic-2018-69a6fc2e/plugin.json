@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/comptage_trafic_2018/exports/json?limit=5000"
+  },
+  "description": "Bordeaux M\u00e9tropole a install\u00e9 un r\u00e9seau de capteurs pour \u00e9valuer l'\u00e9tat de la circulation sur son territoire. Ce trafic peut \u00eatre consult\u00e9 en temps r\u00e9el sur http://sedeplacer.bordeaux-metropole.fr/ Ce jeu de donn\u00e9es peut \u00eatre mis en relation avec la localisation des compteurs de trafic \u00e0 partir de la r\u00e9f\u00e9rence du compteur (attribut capteur). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "vit_evo.lat",
+    "longitude": "vit_evo.lon",
+    "properties": {
+      "hpm": "hpm",
+      "hpm_val": "hpm_val",
+      "hps": "hps",
+      "hps_val": "hps_val",
+      "ident": "ident",
+      "mjo": "mjo",
+      "mjo_val": "mjo_val",
+      "pl_val": "pl_val"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.comptagetrafic2018.69a6fc2e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Comptage du trafic M\u00e9tropole 2018",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "comptage_trafic_2018",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "vit_evo",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/comptage_trafic_2018/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.bayareametro.gov/resource/mcq4-ezqk.json?$limit=5000"
+  },
+  "description": "The representation of real property areas, and may be combined with assessing and tax information. This feature class contains only parcels with a single APN and may include townhomes and may include condominums with a single APN.",
+  "format": "declarative",
+  "id": "socrata.mcq4ezqk.7df22eab",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Parcels by Owner",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "parcel",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.bayareametro.gov/d/mcq4-ezqk",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "mcq4-ezqk",
+    "sourceDomain": "data.bayareametro.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/TJruJkDTg7aeRw3Z/arcgis/rest/services/CO_Counties_Drought_Status/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'co_counties_drought_status_inventory' from 'CO Counties Drought Status'. County shapefile with current drought plan activation and drought plan inventory data",
+  "format": "declarative",
+  "id": "arcgis.ec14961cfa17.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "CO Counties Drought Status \u2014 co counties drought status inventory",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ec14961cfa174d4690289492d5fc5999",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ec14961cfa174d4690289492d5fc5999",
+    "layerName": "co_counties_drought_status_inventory",
+    "license": "see upstream item/service terms",
+    "modified": 1559243881000,
+    "numViews": 23523,
+    "owner": "rspies",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/TJruJkDTg7aeRw3Z/arcgis/rest/services/CO_Counties_Drought_Status/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

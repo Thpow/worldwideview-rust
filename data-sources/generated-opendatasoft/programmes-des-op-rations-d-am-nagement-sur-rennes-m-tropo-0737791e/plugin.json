@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/programme_operation_amenagement/exports/json?limit=5000"
+  },
+  "description": "Cette couche de donn\u00e9es contient les p\u00e9rim\u00e8tres de chaque programme d'une op\u00e9ration d'am\u00e9nagement (Zone d'Am\u00e9nagement Concert\u00e9, Zones d'Activit\u00e9s et secteurs diffus).",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "archive": "archive",
+      "commercialisation": "commercialisation",
+      "datesig": "datesig",
+      "diffusion_restreinte": "diffusion_restreinte",
+      "gml_id": "gml_id",
+      "id_emprise": "id_emprise",
+      "id_tabou": "id_tabou",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.programmeoperationamenagement.0737791e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Programmes des op\u00e9rations d'am\u00e9nagement sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "programme_operation_amenagement",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/programme_operation_amenagement/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

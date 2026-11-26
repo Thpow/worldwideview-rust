@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.gov.au/data/dataset/5d0b2a7a-2566-41fa-8cf5-5299275df83d/resource/1fcd12e1-9748-4496-a43e-670ab8e44a10/download/tzv_emergency_markers_20260611.csv"
+  },
+  "description": "Triple Zero Victoria (previously known as ESTA) . Emergency markers look like a street sign, have three letters and three numbers and have a green background and white text. Emergency markers are spaced at regular intervals within metropolitan Melbourne. Emergency markers enable the exact location of a Triple Zero Victoria (000) caller to be accurately identified. Markers are more than just signs. They are supported by GPS co- ordinates and within EST linked to an internal dataset of directional instructions enabling EST operators to provide directional information to police, fire, ambulance and VICSES advising of obstructions such as locked gates, road closures and quickest access points. ",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "LAT",
+    "longitude": "LON"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.0d0efeda79",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "000VIC Emergency Markers (ddaaad)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "000vic-em",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/5d0b2a7a-2566-41fa-8cf5-5299275df83d/resource/1fcd12e1-9748-4496-a43e-670ab8e44a10/download/tzv_emergency_markers_20260611.csv",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2026-06-12T03:42:14.298785",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "1fcd12e1-9748-4496-a43e-670ab8e44a10",
+    "resourceName": "TZV_EMERGENCY_MARKERS_20260611",
+    "resourceUrl": "https://data.gov.au/data/dataset/5d0b2a7a-2566-41fa-8cf5-5299275df83d/resource/1fcd12e1-9748-4496-a43e-670ab8e44a10/download/tzv_emergency_markers_20260611.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

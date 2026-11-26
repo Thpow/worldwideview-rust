@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/w9bQiB3uBRBK569Y/arcgis/rest/services/Aviation_Height_Restrictions/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Aviation_Height_Restrictions' from 'Aviation_Height_Restrictions'.",
+  "format": "declarative",
+  "id": "arcgis.5beae091b7a2.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Aviation Height Restrictions",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5beae091b7a244f69b5236e9394de34b",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5beae091b7a244f69b5236e9394de34b",
+    "layerName": "Aviation_Height_Restrictions",
+    "license": "see upstream item/service terms",
+    "modified": 1703194519000,
+    "numViews": 13121,
+    "owner": "emartin_cotea",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/w9bQiB3uBRBK569Y/arcgis/rest/services/Aviation_Height_Restrictions/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

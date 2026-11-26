@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.colorado.gov/resource/vhyu-69jb.json?$limit=5000"
+  },
+  "description": "Colorado residents and visitors are well served by dedicated volunteer search and rescue teams, but mission costs are often in the thousands of dollars. By purchasing a CORSAR card you are contributing to the Search and Rescue Fund, which will reimburse these teams for costs incurred in your search and rescue. Funds remaining at the end of the year are used to help pay for training and equipment for these teams. Anyone with a current hunting/fishing license, or boat, snowmobile, ATV registration is already covered by the fund.\r \r The card is not insurance and does not reimburse individuals nor does it pay for medical transport. Medical transport includes helicopter flights or ground ambulance. If aircraft are used as a search vehicle, those costs are reimbursed by the fund. If the aircraft",
+  "format": "declarative",
+  "id": "socrata.vhyu69jb.2164e00e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "socrata-open-data"
+  ],
+  "name": "Colorado Search & Rescue Card Vendors",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "boat",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.colorado.gov/d/vhyu-69jb",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "vhyu-69jb",
+    "sourceDomain": "data.colorado.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/3kfa-rvez.json?$limit=5000"
+  },
+  "description": "A permit is required to install, operate or construct any indoor or outdoor bathing establishment with a pool in New York City. This permit may also include saunas, steam rooms, or spray grounds  that are at the same location as the pool(s). This permit applies to bathing establishments owned or operated by city agencies, commercial interests or private entities including, but not limited to, public or private schools, corporations, hotels, motels, camps, apartment houses, condominiums, country clubs, gymnasia and health establishments. This dataset contains results of indoor and outdoor pool inspections.  </p> Due to the COVID-19 public health emergency, there were periods of time in 2020 when facilities were subject to mandatory closure orders or chose not to open, and inspections were s",
+  "format": "declarative",
+  "id": "socrata.3kfarvez.89263671",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "NYC Pool Inspections",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "permit inspection",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/3kfa-rvez",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "3kfa-rvez",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

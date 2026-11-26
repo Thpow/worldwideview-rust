@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/e0g9Bn7svpwwjKVO/arcgis/rest/services/Original_Tornado_Alley/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Original_Tornado_Alley' from 'Original_Tornado_Alley'. Original Tornado Alley approximate state boundaries based on image from Northern Illinois University. (2018, October 17). Study: U.S. Tornado frequency shifting eastward from Great Plains. Northern Illinois University Accessed September 24, 2023. https://newsroom.niu.edu/study-u-s-tornado-frequency-shifting-eastward-from-great-plains/ and Finch, A.",
+  "format": "declarative",
+  "id": "arcgis.5bc9a2707e9c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Original Tornado Alley",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5bc9a2707e9c42f9adb8eb3595af8214",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5bc9a2707e9c42f9adb8eb3595af8214",
+    "layerName": "Original_Tornado_Alley",
+    "license": "see upstream item/service terms",
+    "modified": 1695585031000,
+    "numViews": 13003,
+    "owner": "jcooney1@harpercollege.edu_GeographyDept",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/e0g9Bn7svpwwjKVO/arcgis/rest/services/Original_Tornado_Alley/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

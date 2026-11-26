@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/resultats_l17_2/exports/json?limit=5000"
+  },
+  "description": " R\u00e9sultats d\u00e9taill\u00e9s pour Rennes pour le deuxi\u00e8me tour de l'\u00e9lection l\u00e9gislative de 2017, par bureau de vote, au format CSV. Un bureau de vote appartient \u00e0 un lieu de vote, lui m\u00eame inscrit dans un canton qui appartient \u00e0 une circonscription. A la fin du fichier, des totaux sont effectu\u00e9s par canton, et par lieu de vote. Attention : les lieux de votes peuvent varier d'une \u00e9lection \u00e0 l'autre, ainsi que le d\u00e9coupage des cantons et circonscriptions. Il s'agit des r\u00e9sultats rennais exclusivement : les cantons et circonscriptions concernent souvent des territoires plus vastes que la seule ville de Rennes! ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_election",
+    "latitude": "geo_point.lat",
+    "longitude": "geo_point.lon",
+    "properties": {
+      "adresse_lieu": "adresse_lieu",
+      "code_election": "code_election",
+      "date_election": "date_election",
+      "niveau_detail": "niveau_detail",
+      "nom_election": "nom_election",
+      "nom_lieu": "nom_lieu",
+      "numero_lieu": "numero_lieu",
+      "numero_tour": "numero_tour"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.resultatsl172.ae306003",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9sultats des \u00e9lections l\u00e9gislatives 2017 \u00e0 Rennes Tour 2",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "resultats_l17_2",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/resultats_l17_2/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

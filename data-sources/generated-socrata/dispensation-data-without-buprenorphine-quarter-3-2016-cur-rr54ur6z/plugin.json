@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.pa.gov/resource/rr54-ur6z.json?$limit=5000"
+  },
+  "description": "View quarterly trends in opioid dispensation data for all Schedule II-V opioids.  Please see PDMP Data Technical Notes for additional details: https://www.health.pa.gov/topics/programs/PDMP/Pages/Data.aspx  More information from U.S. Department of Justice  https://www.deadiversion.usdoj.gov/schedules/ Schedule I Controlled Substances  Substances in this schedule have no currently accepted medical use in the United States, a lack of accepted safety for use under medical supervision, and a high potential for abuse. Some examples of substances listed in Schedule I are: heroin, lysergic acid diethylamide (LSD), marijuana (cannabis), peyote, methaqualone, and 3,4-methylenedioxymethamphetamine (\"Ecstasy\"). Schedule II/IIN Controlled Substances (2/2N)  Substances in this schedule have a high pote",
+  "format": "declarative",
+  "id": "socrata.rr54ur6z.8a41b24d",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Dispensation Data without Buprenorphine Quarter 3 2016 - Current Quarterly County Health",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "cannabis",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.pa.gov/d/rr54-ur6z",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "rr54-ur6z",
+    "sourceDomain": "data.pa.gov",
+    "updateStrategy": "poll"
+  }
+}

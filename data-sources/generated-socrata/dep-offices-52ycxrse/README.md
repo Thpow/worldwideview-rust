@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.pa.gov/d/52yc-xrse
 - Portal domain: `data.pa.gov`
 - Resource ID: `52yc-xrse`
-- Discovery term: `mining`
+- Discovery term: `disaster recovery`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

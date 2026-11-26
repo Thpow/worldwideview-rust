@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofchicago.org/resource/crg5-4zyp.json?$limit=5000"
+  },
+  "description": "Chicago's Building Code Scofflaw Ordinance (Section 2-92-416 of the Municipal Code of Chicago) prohibits the owners of buildings that are identified as \"priority buildings with serious and chronic code violations\" from being awarded City contracts, receiving financial assistance from the City, or having certain applications accepted or processed by the City. Buildings on the list are also subject to follow-up inspections by the Department of Buildings at least every 12 months, and once removed from the list, continuing inspections until the building receives two consecutive inspections, at least six months apart, during which no serious violations are found. The owners of buildings included on the list are designated as \"building code scofflaws.\"  Pursuant to the ordinance, as amended in 2",
+  "format": "declarative",
+  "id": "socrata.crg54zyp.7d80e353",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Building Code Scofflaw List",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "municipal building",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofchicago.org/d/crg5-4zyp",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "crg5-4zyp",
+    "sourceDomain": "data.cityofchicago.org",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.montgomerycountymd.gov/resource/bdky-n9r2.json?$limit=5000"
+  },
+  "description": "An Engineered Sediment Control Permit is required for certain construction activities. An Engineered Sediment Control application must be used for any project subject to sediment control permit requirements that includes stormwater management. If the project is for construction of a new home on an existing recorded lot, you may use an application for Engineered Sediment Control Permit for Single Family Lots; however, this type of application may not be used for construction of townhomes. Relatively minor land disturbing activities may be approved using a Small Land Disturbing Activities (SLDA) application instead of an engineered permit. Update Frequency : Daily",
+  "format": "declarative",
+  "id": "socrata.bdkyn9r2.86b8ed48",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Sediment Control Permits",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "stormwater",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.montgomerycountymd.gov/d/bdky-n9r2",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "bdky-n9r2",
+    "sourceDomain": "data.montgomerycountymd.gov",
+    "updateStrategy": "poll"
+  }
+}

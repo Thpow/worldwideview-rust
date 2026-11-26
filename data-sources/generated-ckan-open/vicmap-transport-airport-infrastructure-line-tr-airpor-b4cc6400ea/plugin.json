@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Atr_airport_infrastructure&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "This layer is part of Vicmap Transport and contains line features delineating airport infrastructure features. Includes; Airports &amp; Runways When capturing the Airport data for the state, some data was captured in polygon form some was captured in line form. To get a more complete portrayal of Airport data, this dataset should be used with the 'Airport Infrastucture Area (polygon) - Vicmap Transport' dataset.",
+  "format": "declarative",
+  "id": "ckan-open.australia.b4cc6400ea",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Vicmap Transport - Airport Infrastructure Line \u2014 TR Airport Infrastructure WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "vicmap-transport-airport-infrastructure-line",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2026-07-22T06:35:24.991451",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "f1a2248f-b589-47c6-bffa-5ed907dece2e",
+    "resourceName": "TR_AIRPORT_INFRASTRUCTURE WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "open-data-platform:tr_airport_infrastructure",
+    "wfsVersion": "2.0.0"
+  }
+}

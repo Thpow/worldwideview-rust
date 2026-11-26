@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.marincounty.gov/resource/kt5p-gqzy.json?$limit=5000"
+  },
+  "description": "Detailed information regarding the Gini index, in Marin County. Data is sourced from American Community Survey 5-Year Estimates, which is updated annually. This dataset is automatically updated by Socrata; please contact support@socrata.com if you encounter any questions or issues.",
+  "format": "declarative",
+  "id": "socrata.kt5pgqzy.1957f5c7",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Wealth and Housing Affordability",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "housing",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.marincounty.gov/d/kt5p-gqzy",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "kt5p-gqzy",
+    "sourceDomain": "data.marincounty.gov",
+    "updateStrategy": "poll"
+  }
+}

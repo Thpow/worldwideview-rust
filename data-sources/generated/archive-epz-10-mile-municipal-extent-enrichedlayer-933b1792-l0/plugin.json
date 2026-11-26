@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/xtuWQvb2YQnp0z3F/arcgis/rest/services/Nuclear_EPZ_Population/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EnrichedLayer' from 'Archive - EPZ 10-mile Municipal Extent'. This layer represents the municipality boundary extent of municipalities that fall within 10 miles of a nuclear power plant Emergency Planning Zone (EPZ).",
+  "format": "declarative",
+  "id": "arcgis.933b1792770e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Archive - EPZ 10-mile Municipal Extent \u2014 Enriched Layer",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "933b1792770e4e308205afed45c273b1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=933b1792770e4e308205afed45c273b1",
+    "layerName": "EnrichedLayer",
+    "license": "see upstream item/service terms",
+    "modified": 1778093717000,
+    "numViews": 4433,
+    "owner": "pema_gis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/xtuWQvb2YQnp0z3F/arcgis/rest/services/Nuclear_EPZ_Population/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

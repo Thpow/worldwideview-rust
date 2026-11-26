@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/Qxxbq4eMHRtqnBg4/arcgis/rest/services/DOC_Subs_Anchorage/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Anchorage_pts' from 'DOC Subs Anchorage'. Anchorage zones and points for vessels. ",
+  "format": "declarative",
+  "id": "arcgis.b18fbb82df41.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "DOC Subs Anchorage \u2014 Anchorage pts",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b18fbb82df4141409f4455a1526b346e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b18fbb82df4141409f4455a1526b346e",
+    "layerName": "Anchorage_pts",
+    "license": "see upstream item/service terms",
+    "modified": 1786314829000,
+    "numViews": 11963,
+    "owner": "Scott_Ethos",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/Qxxbq4eMHRtqnBg4/arcgis/rest/services/DOC_Subs_Anchorage/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

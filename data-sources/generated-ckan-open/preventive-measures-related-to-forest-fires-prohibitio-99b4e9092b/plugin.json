@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoegl.msp.gouv.qc.ca/apis/wss/complet.fcgi?service=wfs&version=1.1.0&request=getfeature&typename=msp_interdiction_circuler_foret_icaf&outputformat=geojson&srsName=epsg:4326"
+  },
+  "description": "__IMPORTANT NOTES__: * The official description of the territory targeted by preventive measures in connection with forest fires remains the one defined in __the decision of the Ministry of Internal Security (MSI) __ and published on the __Qu\u00e9bec.ca__ website (https://www.quebec.ca/securite-situations-urgence/urgences-sinistres-risques-naturels/quoi-faire-avant-pendant-apres-urgence-sinistre/feu-de-foret/decisions-concernant-les-interdictions-de-feux-a-ciel-ouvert-ou-dacces-au-territoire-en-cas-de-feux-de-foret) * The data published on this page is a cartographic representation of the official territory identified in the ministerial order to facilitate visualization and cannot be used for other purposes. * __If no measurements are in place__, no polygons will be displayed on the interactiv",
+  "format": "declarative",
+  "id": "ckan-open.canada.99b4e9092b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Preventive measures related to forest fires \u2014 Prohibition of movement and access to the forest",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "adfa340a-1781-48b1-ab17-2e1ca1b915df",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoegl.msp.gouv.qc.ca/apis/wss/complet.fcgi?service=wfs&version=1.1.0&request=getfeature&typename=msp_interdiction_circuler_foret_icaf&outputformat=geojson&srsName=epsg:4326",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-11-25T18:41:12.345508",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "93b9d362-3dcd-4072-91ec-388659fe7165",
+    "resourceName": "Prohibition of movement and access to the forest (ICAF)",
+    "resourceUrl": "https://geoegl.msp.gouv.qc.ca/apis/wss/complet.fcgi?service=wfs&version=1.1.0&request=getfeature&typename=msp_interdiction_circuler_foret_icaf&outputformat=geojson&srsName=epsg:4326",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

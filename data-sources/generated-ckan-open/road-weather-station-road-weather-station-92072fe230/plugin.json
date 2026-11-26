@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://ws.mapserver.transports.gouv.qc.ca/swtq?service=wfs&version=2.0.0&request=getfeature&typename=ms:histo_stations_meteoroutieres_tous&outfile=StationMeteoroutiere&srsname=EPSG:4326&outputformat=geojson"
+  },
+  "description": "Data on the depth of freezing and thawing in road pavements managed by the Ministry of Transport and Sustainable Mobility (MTMD). Since the 2008-2009 winter period, these data have been calculated using temperature measurements recorded by weather stations located on the Quebec road network. In particular, these stations are equipped with a 3.0 m long probe to measure the hourly average temperature at various levels in the roadway. Average freezing and thawing depth values are then calculated on a daily basis. It should be assumed that the data is specific to the location and date of measurement only. Any interpretation of the continuity of measurements in space and time is left to the discretion of the user. It is also important to note that the start and end dates of load restriction per",
+  "format": "declarative",
+  "id": "ckan-open.canada.92072fe230",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Road weather station",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "d7941cb1-69a8-4e8e-a117-6c0fd12c2037",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://ws.mapserver.transports.gouv.qc.ca/swtq?service=wfs&version=2.0.0&request=getfeature&typename=ms:histo_stations_meteoroutieres_tous&outfile=StationMeteoroutiere&srsname=EPSG:4326&outputformat=geojson",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-11-25T18:35:40.922195",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "8c0c28d4-0e61-401e-8800-ec0e1e775e18",
+    "resourceName": "Road weather station",
+    "resourceUrl": "https://ws.mapserver.transports.gouv.qc.ca/swtq?service=wfs&version=2.0.0&request=getfeature&typename=ms:histo_stations_meteoroutieres_tous&outfile=StationMeteoroutiere&srsname=EPSG:4326&outputformat=geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

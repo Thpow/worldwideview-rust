@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/ri_ictu_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente l'indice de confort thermique urbain agr\u00e9g\u00e9 \u00e0 la maille hexagonale de 250m sur le territoire de Bordeaux M\u00e9tropole. Ce jeu a \u00e9t\u00e9 r\u00e9alis\u00e9 \u00e0 partir du raster Indice de confort thermique urbain 2021 . Pour chaque hexagone est fourni l'indice de confort minimal, moyen, m\u00e9dian, maximal, le nombre et la somme pour l'ensemble des mesures contenues dans chaque maille. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "gid": "gid",
+      "ictu_count": "ictu_count",
+      "ictu_max": "ictu_max",
+      "ictu_mean": "ictu_mean",
+      "ictu_median": "ictu_median",
+      "ictu_min": "ictu_min",
+      "ictu_sum": "ictu_sum"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.riictus.c1dce54d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Indice de confort thermique urbain en 2021 agr\u00e9g\u00e9 \u00e0 la maille hexagonale de 250m",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ri_ictu_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/ri_ictu_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

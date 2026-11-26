@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/pEpADGtGAxLth6gk/arcgis/rest/services/HSG_Airport_Part77/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Part 77 Surface Lines' from 'HSG Airport Part 77 Surface'. 14 CFR Part 77 lines and polygon surfaces for tracking obstructions and similar issues in HSG airspace.",
+  "format": "declarative",
+  "id": "arcgis.6d612feaa39e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "HSG Airport Part 77 Surface \u2014 Part 77 Surface Lines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6d612feaa39e4118a7cf97d251974145",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6d612feaa39e4118a7cf97d251974145",
+    "layerName": "Part 77 Surface Lines",
+    "license": "see upstream item/service terms",
+    "modified": 1738769085000,
+    "numViews": 4791,
+    "owner": "HSC_GIS_ADMIN",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/pEpADGtGAxLth6gk/arcgis/rest/services/HSG_Airport_Part77/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

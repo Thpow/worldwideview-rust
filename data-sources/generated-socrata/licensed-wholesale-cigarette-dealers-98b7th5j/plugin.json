@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/98b7-th5j.json?$limit=5000"
+  },
+  "description": "Licensed cigarette agent-jobbers, sub-jobbers, or vending machine operators. New York City issues one license to act as a wholesale dealer in cigarettes and /or other tobacco product.\r \r NYC agent-jobbers, sub-jobbers, or vending machine operators must have a state license before applying for a city license. You cannot directly purchase cigarettes from manufacturers or other persons without both licenses. There are three types of wholesale cigarette dealers. They are stamping agents (also known as agent-jobbers), wholesale dealers (also known as sub-jobbers) and vending machine operators.",
+  "format": "declarative",
+  "id": "socrata.98b7th5j.c9844b5f",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Licensed Wholesale Cigarette Dealers",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "licenses",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/98b7-th5j",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "98b7-th5j",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

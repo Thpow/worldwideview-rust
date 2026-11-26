@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/dc_pav_borne_dalim/exports/json?limit=5000"
+  },
+  "description": " Les bornes de d\u00e9chets alimentaires (aussi appel\u00e9es collecteurs de biod\u00e9chets) correspondent aux conteneurs dans lesquels les usagers d\u00e9posent leurs d\u00e9chets alimentaires. Ce parc de contenants est g\u00e9r\u00e9 (placement, vidange et entretien) par le service Collecte et Valorisation des D\u00e9chets de l'Eurom\u00e9tropole. Les conteneurs sont r\u00e9partis dans les communes sur l\u2019espace publique ou tr\u00e8s rarement sur l'espace priv\u00e9. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_barre_abribac": "code_barre_abribac",
+      "commune": "commune",
+      "fournisseur": "fournisseur",
+      "id": "id",
+      "localisation": "localisation",
+      "num_empl_bio": "num_empl_bio",
+      "quartier": "quartier",
+      "vol_max": "vol_max"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dcpavbornedalim.3513cd56",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Bornes de d\u00e9chets alimentaires",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dc_pav_borne_dalim",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/dc_pav_borne_dalim/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

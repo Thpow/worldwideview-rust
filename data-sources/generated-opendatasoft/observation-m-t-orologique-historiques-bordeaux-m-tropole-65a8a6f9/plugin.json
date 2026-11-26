@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/observation-meteorologique-historiques-bordeaux-metropole-synop/exports/json?limit=5000"
+  },
+  "description": " Observations m\u00e9t\u00e9orologiques relev\u00e9es toutes les 3 heures depuis 2010 par les 62 principales stations de M\u00e9t\u00e9o-France, en m\u00e9tropole et en outre-mer : temp\u00e9rature, humidit\u00e9, vent, pression atmosph\u00e9rique, pr\u00e9cipitations, n\u00e9bulosit\u00e9, visibilit\u00e9 et temps pr\u00e9sent. Ces donn\u00e9es sont issues des messages internationaux d'observation en surface (SYNOP) circulant sur le syst\u00e8me mondial de t\u00e9l\u00e9communication (SMT) de l'Organisation M\u00e9t\u00e9orologique Mondiale (OMM). Les param\u00e8tres atmosph\u00e9riques sont mesur\u00e9s (temp\u00e9rature, humidit\u00e9, direction et force du vent, pression atmosph\u00e9rique, hauteur de pr\u00e9cipitations) ou observ\u00e9s (temps sensible, description des nuages, visibilit\u00e9) depuis la surface terrestre. Selon l'instrumentation et les sp\u00e9cificit\u00e9s locales, d'autres param\u00e8tres peuvent \u00eatre disponibles (hauteu",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "cod_tend": "cod_tend",
+      "date": "date",
+      "dd": "dd",
+      "ff": "ff",
+      "numer_sta": "numer_sta",
+      "pmer": "pmer",
+      "t": "t",
+      "tend": "tend"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.observationmeteorologiquehistoriques.65a8a6f9",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Observation m\u00e9t\u00e9orologique historiques Bordeaux M\u00e9tropole (SYNOP)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "observation-meteorologique-historiques-bordeaux-metropole-synop",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/observation-meteorologique-historiques-bordeaux-metropole-synop/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/zr3KAIbsRSUyARHG/arcgis/rest/services/CA_Tsunami_Evacuation_NonEvacuation_Areas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CA_Tsunami_Evacuation_NonEvacuation_Areas' from 'CA_Tsunami_Hazard_Evacuation_NonEvacuation_Areas'. Tsunami Hazard Evacuation Map data are intended for local jurisdictional, coastal evacuation planning uses only. The tsunami hazard evacuation area represents an area that could be evacuated during a tsunami event. The location of the tsunami hazard evacuation area was based on the Tsunami Inundation Maps for Emergency Planning (State of California",
+  "format": "declarative",
+  "id": "arcgis.cf87a0e202ff.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "CA Tsunami Hazard Evacuation Non Evacuation Areas \u2014 CA Tsunami Evacuation Non Evacuation Areas",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cf87a0e202ff4aceb94f29a339431cc4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cf87a0e202ff4aceb94f29a339431cc4",
+    "layerName": "CA_Tsunami_Evacuation_NonEvacuation_Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1649713261000,
+    "numViews": 15172,
+    "owner": "gis_cadoc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/zr3KAIbsRSUyARHG/arcgis/rest/services/CA_Tsunami_Evacuation_NonEvacuation_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/scot-surfaces-en-eau-et-boisees-utilisees-sur-la-cartographie-du-doo-du-scot-du-/exports/json?limit=5000"
+  },
+  "description": "Cette couche de polygones repr\u00e9sente les surfaces en eau et les espaces bois\u00e9s pr\u00e9sents sur le territoire du Pays de Rennes et utilis\u00e9s sur la carte du Document d'Orientations et d'Objectifs (DOO) du SCoT du Pays de Rennes. Cette donn\u00e9e est \u00e0 utiliser avec les autres couches constituant le SCoT du Pays de Rennes. Elle est \u00e0 consulter \u00e0 l'\u00e9chelle du 1:50000\u00e8me.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "nature": "nature",
+      "objectid": "objectid",
+      "st_area_shape": "st_area_shape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.scotsurfaceseneauetboiseesutiliseess.6ea39785",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "SCoT - Surfaces en eau et bois\u00e9es utilis\u00e9es sur la cartographie du DOO du SCoT du Pays de Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "scot-surfaces-en-eau-et-boisees-utilisees-sur-la-cartographie-du-doo-du-scot-du-",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/scot-surfaces-en-eau-et-boisees-utilisees-sur-la-cartographie-du-doo-du-scot-du-/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

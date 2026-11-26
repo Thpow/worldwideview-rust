@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.kingcounty.gov/resource/ekrj-dj2c.json?$limit=5000"
+  },
+  "description": "This dataset consists of stream water quality data from the King County Ambient Stream Monitoring program. The data are evaluated based on the water quality standards assigned to each site by the Washington Department of Ecology.",
+  "format": "declarative",
+  "id": "socrata.ekrjdj2c.e68845b1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "WQS Excursion Dataset",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "water monitoring",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.kingcounty.gov/d/ekrj-dj2c",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ekrj-dj2c",
+    "sourceDomain": "data.kingcounty.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/met_etablissement_rse/exports/json?limit=5000"
+  },
+  "description": " Entreprises ayant utilis\u00e9 l'outil d'auto-\u00e9valuation Bordeaux RSE ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_courant_denomination",
+    "latitude": "point_geo.lat",
+    "longitude": "point_geo.lon",
+    "properties": {
+      "adresse_numero_et_voie": "adresse_numero_et_voie",
+      "ban_x_lambert_93": "ban_x_lambert_93",
+      "code_naf": "code_naf",
+      "commune": "commune",
+      "hierarchie_naf": "hierarchie_naf",
+      "nom_courant_denomination": "nom_courant_denomination",
+      "siret": "siret",
+      "tranche_effectif_entreprise": "tranche_effectif_entreprise"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.metetablissementrse.ce5c80f7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Etablissements engag\u00e9s dans la RSE",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "met_etablissement_rse",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "point_geo",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/met_etablissement_rse/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

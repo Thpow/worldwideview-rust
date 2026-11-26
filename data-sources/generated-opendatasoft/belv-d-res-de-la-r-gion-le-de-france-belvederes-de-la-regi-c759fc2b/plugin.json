@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/belvederes-de-la-region-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Localisation et description pr\u00e9cises des points de vue pouvant \u00eatre qualifi\u00e9s de belv\u00e9d\u00e8res r\u00e9gionaux par une ou plusieurs des caract\u00e9ristiques suivantes : vision lointaine, panoramique et/ou dominante, notori\u00e9t\u00e9, am\u00e9nagement, qualit\u00e9 paysag\u00e8re ou enjeu r\u00e9gional des espaces vus. [ Situation 2025 ] L\u2019enjeu de donner \u00e0 voir la vue des belv\u00e9d\u00e8res n\u2019est pas seulement la compr\u00e9hension de la g\u00e9ographie r\u00e9gionale, mais aussi d\u2019offrir aux Franciliens un autre regard sur les paysages de leur quotidien, et de leur permettre de se les approprier (cf. Les Cahiers de l\u2019IAU, n\u00b0 159, pp. 41-43), dans l\u2019esprit de la Convention europ\u00e9enne du paysage. Le SDRIF-E dispose que \u00ab Les belv\u00e9d\u00e8res devront \u00eatre pr\u00e9serv\u00e9s sous forme d\u2019espaces accessibles, am\u00e9nag\u00e9s, et leur vue prot\u00e9g\u00e9e \u00bb (Orientations r\u00e9glementaire",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_belv",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "angle_vue": "angle_vue",
+      "date_verif": "date_verif",
+      "nom_belv": "nom_belv",
+      "objectid": "objectid",
+      "source": "source",
+      "sous_type": "sous_type",
+      "type": "type",
+      "type_verif": "type_verif"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.belvederesdelaregioniledefrance.c759fc2b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Belv\u00e9d\u00e8res de la r\u00e9gion \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "belvederes-de-la-region-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/belvederes-de-la-region-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

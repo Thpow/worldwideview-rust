@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/iFGeGXTAJXnjq0YN/arcgis/rest/services/Test2015/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Test2015' from '2015  Max. Sea Ice Extent'. Arctic sea ice extent for the month of March, the typical annual maximum of ice in this region.",
+  "format": "declarative",
+  "id": "arcgis.240152730c47.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "2015 Max. Sea Ice Extent \u2014 Test2015",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "240152730c474b62a05e8703d9304b70",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=240152730c474b62a05e8703d9304b70",
+    "layerName": "Test2015",
+    "license": "see upstream item/service terms",
+    "modified": 1694802322000,
+    "numViews": 8985,
+    "owner": "mm.sappleton",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/iFGeGXTAJXnjq0YN/arcgis/rest/services/Test2015/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

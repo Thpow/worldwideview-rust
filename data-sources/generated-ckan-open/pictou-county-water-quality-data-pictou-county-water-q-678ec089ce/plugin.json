@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.novascotia.ca/api/views/adpu-nyt8/rows.csv?accessType=DOWNLOAD&bom=true&format=true"
+  },
+  "description": "Oceanographic data from stationary moorings deployed as part of the Centre for Marine Applied Research's (CMAR) Coastal Monitoring Program.",
+  "fieldMapping": {
+    "id": "id",
+    "label": "station",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.678ec089ce",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Pictou County Water Quality Data \u2014 Pictou County Water Quality Data (CSV Excel)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "a8a09506-92b5-54a1-940f-94abf1fc1800",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.novascotia.ca/api/views/adpu-nyt8/rows.csv?accessType=DOWNLOAD&bom=true&format=true",
+    "license": "Open Government Licence \u2013 Nova Scotia",
+    "modified": "2026-11-11T17:33:13.135975",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "8ef6e3eb-9f24-42cd-82b8-5a2997ba4579",
+    "resourceName": "Pictou County Water Quality Data (CSV Excel)",
+    "resourceUrl": "https://data.novascotia.ca/api/views/adpu-nyt8/rows.csv?accessType=DOWNLOAD&bom=true&format=true",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

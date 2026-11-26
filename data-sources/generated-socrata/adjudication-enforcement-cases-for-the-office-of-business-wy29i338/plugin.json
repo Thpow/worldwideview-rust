@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.nola.gov/resource/wy29-i338.json?$limit=5000"
+  },
+  "description": "A dataset of all enforcement cases against parcels within six adjudication departments - Code Enforcement, Alcohol Beverage Outlets (ABO), Historic District and Landmarks Commission (HDLC), Vieux Carre Commission (VCC), Short Term Rentals (STR) and Zoning - from January 1st, 2018 to current day.",
+  "format": "declarative",
+  "id": "socrata.wy29i338.fda41847",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Adjudication Enforcement Cases for the Office of Business and External Services",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "short term rental",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.nola.gov/d/wy29-i338",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "wy29-i338",
+    "sourceDomain": "data.nola.gov",
+    "updateStrategy": "poll"
+  }
+}

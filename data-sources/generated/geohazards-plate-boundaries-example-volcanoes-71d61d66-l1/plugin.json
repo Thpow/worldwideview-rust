@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/zAmy2uQQIuJsmD8h/arcgis/rest/services/Geohazards/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Example Volcanoes' from 'Geohazards - Plate boundaries'. 2017",
+  "format": "declarative",
+  "id": "arcgis.71d61d66e5c8.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Geohazards - Plate boundaries \u2014 Example Volcanoes",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "71d61d66e5c84b7ab8a84bfb776fe103",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=71d61d66e5c84b7ab8a84bfb776fe103",
+    "layerName": "Example Volcanoes",
+    "license": "see upstream item/service terms",
+    "modified": 1498059696000,
+    "numViews": 10033,
+    "owner": "sarah.owen2_ncluni",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/zAmy2uQQIuJsmD8h/arcgis/rest/services/Geohazards/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://datahub.usac.org/d/7i5i-83qf
 - Portal domain: `datahub.usac.org`
 - Resource ID: `7i5i-83qf`
-- Discovery term: `broadband`
+- Discovery term: `school locations`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/BMYXNRlO25bzjZOb/arcgis/rest/services/NDDOT_Northern_Red_River_Flood_Study_Basedata_HFS/FeatureServer/20/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Road Reference Point - 1 mile (MN)' from 'NDDOT Northern Red River Flood Study Basedata HFS'. Partial list of basedata layers utilized in the Northern Red River Flood Study, published Aug 2024. Remaining basedata layers in web map were pulled from existing AGOL services hosted by other organizations. Republished Dec 2024 to included revised corridors.",
+  "format": "declarative",
+  "id": "arcgis.601e8ed65b67.l20",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "NDDOT Northern Red River Flood Study Basedata HFS \u2014 Road Reference Point - 1 mile (MN)",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "601e8ed65b674c45899f44f0c325fe87",
+    "arcgisLayerId": 20,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=601e8ed65b674c45899f44f0c325fe87",
+    "layerName": "Road Reference Point - 1 mile (MN)",
+    "license": "see upstream item/service terms",
+    "modified": 1776890413000,
+    "numViews": 23322,
+    "owner": "mquinlan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/BMYXNRlO25bzjZOb/arcgis/rest/services/NDDOT_Northern_Red_River_Flood_Study_Basedata_HFS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

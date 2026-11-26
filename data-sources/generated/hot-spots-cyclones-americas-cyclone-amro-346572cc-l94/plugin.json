@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/5T5nSi527N4F7luB/arcgis/rest/services/Hot_Spots_Cyclones_Americas/FeatureServer/94/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cyclone_AMRO' from 'Hot_Spots_Cyclones_Americas'. Global Cyclone Hazard Frequency and Distribution, v1 (1980 \u2013 2000) Center for Hazards and Risk Research - CHRR - Columbia University, Center for International Earth Science Information Network - CIESIN - Columbia University, International Bank for Reconstruction and Development - The World Bank, and United Nations Environment Programme Global Resou",
+  "format": "declarative",
+  "id": "arcgis.346572cc4c25.l94",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Hot Spots Cyclones Americas \u2014 Cyclone AMRO",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "346572cc4c254e259335cedd9ff47c42",
+    "arcgisLayerId": 94,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=346572cc4c254e259335cedd9ff47c42",
+    "layerName": "Cyclone_AMRO",
+    "license": "see upstream item/service terms",
+    "modified": 1665181724000,
+    "numViews": 18733,
+    "owner": "PAHO_PHE-HIM_GIS_Content",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/5T5nSi527N4F7luB/arcgis/rest/services/Hot_Spots_Cyclones_Americas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

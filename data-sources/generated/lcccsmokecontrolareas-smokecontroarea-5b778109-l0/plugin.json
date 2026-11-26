@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/pIqBr43vVZHPGSjI/arcgis/rest/services/LCCCSmokeControlAreas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SmokeControArea' from 'LCCCSmokeControlAreas'. Lisburn and Castlereagh City Council Smoke Control Areas.",
+  "format": "declarative",
+  "id": "arcgis.5b778109f1e3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "LCCC Smoke Control Areas \u2014 Smoke Contro Area",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5b778109f1e341b5b5042de3da54ef16",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5b778109f1e341b5b5042de3da54ef16",
+    "layerName": "SmokeControArea",
+    "license": "see upstream item/service terms",
+    "modified": 1750069108000,
+    "numViews": 6303,
+    "owner": "joseph.shearer_Lisburn",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/pIqBr43vVZHPGSjI/arcgis/rest/services/LCCCSmokeControlAreas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/9Qz94N8Zml9hnG84/arcgis/rest/services/Selah_HLA_Water_Points/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Selah Water Points - HLA' from 'Selah_HLA_Water_Points'. Selah water utility points provided by HLA",
+  "format": "declarative",
+  "id": "arcgis.e6243cf0a6e4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Selah HLA Water Points \u2014 Selah Water Points - HLA",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e6243cf0a6e44704ada80e0696d36c56",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e6243cf0a6e44704ada80e0696d36c56",
+    "layerName": "Selah Water Points - HLA",
+    "license": "see upstream item/service terms",
+    "modified": 1653497167000,
+    "numViews": 10596,
+    "owner": "YakimaGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/9Qz94N8Zml9hnG84/arcgis/rest/services/Selah_HLA_Water_Points/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

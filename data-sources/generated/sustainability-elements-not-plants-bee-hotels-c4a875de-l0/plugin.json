@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/eyU1lVcSnKSGItET/arcgis/rest/services/Sustainability_Elements_not_plants/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Bee Hotels' from 'Sustainability Elements_not plants'. Sustainability Elements on UMW Campus. Includes only non-plant features.",
+  "format": "declarative",
+  "id": "arcgis.c4a875de8311.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Sustainability Elements not plants \u2014 Bee Hotels",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c4a875de8311454fac8863a7d6800283",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c4a875de8311454fac8863a7d6800283",
+    "layerName": "Bee Hotels",
+    "license": "see upstream item/service terms",
+    "modified": 1591976735000,
+    "numViews": 5556,
+    "owner": "Alan.Griffith",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/eyU1lVcSnKSGItET/arcgis/rest/services/Sustainability_Elements_not_plants/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

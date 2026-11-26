@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/scot-les-infrastructures-dediees-aux-deplacements-utilisees-sur-la-cartographie-/exports/json?limit=5000"
+  },
+  "description": "Cette couche de lignes repr\u00e9sente les infrastructures d\u00e9di\u00e9es aux d\u00e9placements sur le territoire du Pays de Rennes. Le SCoT vise l\u2019optimisation de la gestion des voiries existantes, y compris lors de la cr\u00e9ation de nouvelles infrastructures. Les politiques locales de d\u00e9placements pr\u00e9voient une adaptation du r\u00e9seau de voirie en le hi\u00e9rarchisant. Cette couche de points permet de localiser le territoire de ViaSilva sur la carte du Document d'Orientations et d'Objectifs (DOO) du SCoT. Cette donn\u00e9e est \u00e0 utiliser avec les autres couches constituant le SCoT du Pays de Rennes. Elle est \u00e0 consulter \u00e0 l'\u00e9chelle du 1:50000\u00e8me.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "nat_scot": "nat_scot",
+      "nature": "nature",
+      "objectid": "objectid",
+      "st_length_shape": "st_length_shape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.scotlesinfrastructuresdedieesauxdepl.38e2b734",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "SCoT - Les infrastructures d\u00e9di\u00e9es aux d\u00e9placements utilis\u00e9es sur la cartographie du Document",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "scot-les-infrastructures-dediees-aux-deplacements-utilisees-sur-la-cartographie-",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/scot-les-infrastructures-dediees-aux-deplacements-utilisees-sur-la-cartographie-/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

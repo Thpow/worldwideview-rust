@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/wQnFk5ouCfPzTlPw/arcgis/rest/services/Stream_Flow_Rate_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Stream Guages' from 'Stream Flow Rate_WFL1'. This map depicts the stream flow rates in cfs, as reported from stream gauges throughout the state of Utah. ",
+  "format": "declarative",
+  "id": "arcgis.fc967913641f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Stream Flow Rate \u2014 Stream Guages",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fc967913641f4b89a010def362a55678",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fc967913641f4b89a010def362a55678",
+    "layerName": "Stream Guages",
+    "license": "see upstream item/service terms",
+    "modified": 1791923379000,
+    "numViews": 6124,
+    "owner": "scondon@esri.com_prof_services",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/wQnFk5ouCfPzTlPw/arcgis/rest/services/Stream_Flow_Rate_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

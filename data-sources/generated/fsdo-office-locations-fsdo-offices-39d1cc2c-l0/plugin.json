@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/geBQ3ULfATqBs2UF/arcgis/rest/services/_FSDO_Offices_pipeline_fs_2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer ' FSDO Offices' from 'FSDO Office Locations'. This service maps the locations and details of FAA Flight Standards District Offices across the United States.",
+  "format": "declarative",
+  "id": "arcgis.39d1cc2c9372.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "FSDO Office Locations \u2014 FSDO Offices",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "39d1cc2c93724af0a389656b5a6397ab",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=39d1cc2c93724af0a389656b5a6397ab",
+    "layerName": " FSDO Offices",
+    "license": "see upstream item/service terms",
+    "modified": 1789575525000,
+    "numViews": 21259,
+    "owner": "Dennis.Nicholas@faa.gov_faagis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/geBQ3ULfATqBs2UF/arcgis/rest/services/_FSDO_Offices_pipeline_fs_2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

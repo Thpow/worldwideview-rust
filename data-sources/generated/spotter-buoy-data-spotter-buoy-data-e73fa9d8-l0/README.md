@@ -1,0 +1,19 @@
+# Spotter buoy data
+
+WorldWideView Rust data-source package for `arcgis.e73fa9d895c2.l0`.
+
+ArcGIS FeatureServer layer 'Spotter buoy data' from 'Spotter buoy data'.
+
+- ArcGIS item: https://www.arcgis.com/home/item.html?id=e73fa9d895c249ac96d7c00cc708f0cd
+- Service: https://services7.arcgis.com/0vd30ZJwMECKNLFu/arcgis/rest/services/Spotter_buoy_data/FeatureServer
+- Layer: `Spotter buoy data` (`esriGeometryPoint`)
+- Owner: `wkochtitzky_UNE_USA54`
+- Runtime contract: `plugin.json`
+- Format adapter: `arcgis-json`
+- License/terms: see the upstream ArcGIS item and service metadata
+
+This generated directory is repo-ready. It can be split or copied into its own
+private git repository and cloned under `data-sources/`; WorldWideView Rust
+loads any directory containing `plugin.json` through `WWV_DATA_SOURCE_DIRS`.
+Re-run `tools/harvest_arcgis_sources.py` in the monorepo to refresh generated
+metadata and query settings when upstream services change.

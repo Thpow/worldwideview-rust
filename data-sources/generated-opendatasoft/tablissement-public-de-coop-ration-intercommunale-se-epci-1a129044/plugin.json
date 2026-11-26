@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/se_epci_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public D\u00e9coupage g\u00e9ographique des \u00c9tablissements Public de Coop\u00e9ration Intercommunale sous forme de polygones. Structure administrative regroupant plusieurs communes afin d'exercer certaines comp\u00e9tences en commun. Seuls les EPCI \u00e0 fiscalit\u00e9 propre sont retenus, ainsi que les EPT (Etablissement public territorial) li\u00e9s \u00e0 la m\u00e9tropole du Grand Paris. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "geom_err": "geom_err",
+      "gid": "gid",
+      "ident": "ident",
+      "libelle": "libelle",
+      "mdate": "mdate",
+      "nature": "nature"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.seepcis.1a129044",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9tablissement Public de Coop\u00e9ration Intercommunale",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "se_epci_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/se_epci_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

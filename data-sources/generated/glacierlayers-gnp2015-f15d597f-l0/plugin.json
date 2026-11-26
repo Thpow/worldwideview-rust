@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/do3Qqawv5p1BzFow/arcgis/rest/services/glacierlayers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'gnp2015' from 'glacierlayers'. glacierlayers",
+  "format": "declarative",
+  "id": "arcgis.f15d597ffa9c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "glacierlayers \u2014 gnp2015",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f15d597ffa9c43a895f00deee205d930",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f15d597ffa9c43a895f00deee205d930",
+    "layerName": "gnp2015",
+    "license": "see upstream item/service terms",
+    "modified": 1525381333000,
+    "numViews": 11561,
+    "owner": "jonathan.cone_sncgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/do3Qqawv5p1BzFow/arcgis/rest/services/glacierlayers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

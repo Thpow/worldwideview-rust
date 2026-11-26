@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.donneesquebec.ca/recherche/dataset/60acd1db-0adb-4388-8c94-f9671f622110/resource/18a63ea6-c36f-415d-8ae8-cb09246973e9/download/surverses.csv"
+  },
+  "description": "Locations of overflow structures in the City of Repentigny.**This third party metadata element was translated using an automated translation tool (Amazon Translate).**",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.b23853edc8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Surversed (canada)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "60acd1db-0adb-4388-8c94-f9671f622110",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.donneesquebec.ca/recherche/dataset/60acd1db-0adb-4388-8c94-f9671f622110/resource/18a63ea6-c36f-415d-8ae8-cb09246973e9/download/surverses.csv",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-05-27T18:13:56.782052",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "6cd38f5d-a8bc-4d28-8498-be50b164dec2",
+    "resourceName": "Surversed",
+    "resourceUrl": "https://www.donneesquebec.ca/recherche/dataset/60acd1db-0adb-4388-8c94-f9671f622110/resource/18a63ea6-c36f-415d-8ae8-cb09246973e9/download/surverses.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

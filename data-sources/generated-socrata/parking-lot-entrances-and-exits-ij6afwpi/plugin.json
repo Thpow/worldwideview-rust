@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datahub.austintexas.gov/resource/ij6a-fwpi.json?$limit=5000"
+  },
+  "description": "Entrances and exits to surface and garage parking lots in the downtown area of Austin, TX.   The data is also available as an <a href=\"http://www.arcgis.com/home/item.html?id=c84e634d0d074d70b3cdb2da4e065dda\" target=\"_blank\">Esri File Geodatabase</a>.  This product is for informational purposes and may not have been prepared for or be suitable for legal, engineering, or surveying purposes. It does not represent an on-the-ground survey and represents only the approximate relative location of property boundaries.  This product has been produced by Austin Transportation and Public Works for the sole purpose of geographic reference. No warranty is made by the City of Austin regarding specific accuracy or completeness.  <a aria-label=\"View the City of Austin Open Data Terms of Use in a new wind",
+  "format": "declarative",
+  "id": "socrata.ij6afwpi.293583ed",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Parking Lot Entrances and Exits",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "parking lot",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.austintexas.gov/d/ij6a-fwpi",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ij6a-fwpi",
+    "sourceDomain": "datahub.austintexas.gov",
+    "updateStrategy": "poll"
+  }
+}

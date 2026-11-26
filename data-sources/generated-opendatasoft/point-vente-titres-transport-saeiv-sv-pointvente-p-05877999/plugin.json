@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/sv_pointvente_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Le r\u00e9seau de transports urbain de l'agglom\u00e9ration Bordelaise (TBM) est le r\u00e9seau de transports collectifs (tramway, bus, navettes fluviales et v\u00e9los en libre service) de Bordeaux M\u00e9tropole. Un d\u00e9l\u00e9gataire de service public met en oeuvre les d\u00e9cisions de Bordeaux M\u00e9tropole et exploite ce r\u00e9seau. Ce jeu de donn\u00e9es repr\u00e9sente par un ponctuel la position des points de vente de titres de transport de la M\u00e9tropole. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "billetique": "billetique",
+      "cdate": "cdate",
+      "geom_o": "geom_o",
+      "gid": "gid",
+      "libelle": "libelle",
+      "mdate": "mdate",
+      "nature": "nature",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.svpointventep.05877999",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Point vente titres transport SAEIV",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sv_pointvente_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/sv_pointvente_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

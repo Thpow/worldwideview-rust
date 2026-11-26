@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.honolulu.gov/resource/3dxw-z8rr.json?$limit=5000"
+  },
+  "description": "*IMPORTANT NOTIFICATION* This is an outdated data set. To find the current meeting information, including date, time, and location please view the monthly meeting calendar at: https://www.honolulu.gov/nco",
+  "format": "declarative",
+  "id": "socrata.3dxwz8rr.fab4e807",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Neighborhood Boards",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "neighborhood",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.honolulu.gov/d/3dxw-z8rr",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "3dxw-z8rr",
+    "sourceDomain": "data.honolulu.gov",
+    "updateStrategy": "poll"
+  }
+}

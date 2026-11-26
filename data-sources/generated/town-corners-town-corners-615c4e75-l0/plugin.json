@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.massdot.state.ma.us/arcgis/rest/services/Boundaries/TownCorners/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Town Corners' from 'Town Corners'. An interactive GIS map displaying the approximate locations of city and town corners and record data for research and plotting purposes.",
+  "format": "declarative",
+  "id": "arcgis.615c4e756552.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Town Corners",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "615c4e7565524d7d9dd781cfaee4b52e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=615c4e7565524d7d9dd781cfaee4b52e",
+    "layerName": "Town Corners",
+    "license": "see upstream item/service terms",
+    "modified": 1718219217000,
+    "numViews": 13232,
+    "owner": "massDOT_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.massdot.state.ma.us/arcgis/rest/services/Boundaries/TownCorners/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/doW1zMBdj2GVxvrs/arcgis/rest/services/BLM_Allotments_2013/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'BLM_Allotments_2013' from '2013 BLM Grazing Allotments'. BLM livestock grazing allotments and permit status from 2013",
+  "format": "declarative",
+  "id": "arcgis.6d2c6720d034.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "2013 BLM Grazing Allotments \u2014 BLM Allotments 2013",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6d2c6720d0344251940c6cf1c3eafb83",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6d2c6720d0344251940c6cf1c3eafb83",
+    "layerName": "BLM_Allotments_2013",
+    "license": "see upstream item/service terms",
+    "modified": 1683576253000,
+    "numViews": 16154,
+    "owner": "cainmelissaf_westernwater",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/doW1zMBdj2GVxvrs/arcgis/rest/services/BLM_Allotments_2013/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

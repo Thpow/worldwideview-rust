@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/CMacGMvXwrlrpmOR/arcgis/rest/services/NEON_D04_CUPE_GEOMORPH_20180315_L4_VC_Pro/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'D04CUPE_geomorph_sensors_20180315' from 'NEON_D04_CUPE_GEOMORPH_20180315_L4_VC'. Geomorphology layers are created from processed field data to show the size, shape, and location of the reach features. Rio Cupeyes, Stream Morphology Map, March 2018.",
+  "format": "declarative",
+  "id": "arcgis.846fdb90adcf.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "NEON D04 CUPE Geomorph 20180315 L4 VC \u2014 D04CUPE geomorph sensors 20180315",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "846fdb90adcf4329ab3faac271241c6a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=846fdb90adcf4329ab3faac271241c6a",
+    "layerName": "D04CUPE_geomorph_sensors_20180315",
+    "license": "see upstream item/service terms",
+    "modified": 1579797722000,
+    "numViews": 10762,
+    "owner": "mslater@battelleecology.org_neon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/CMacGMvXwrlrpmOR/arcgis/rest/services/NEON_D04_CUPE_GEOMORPH_20180315_L4_VC_Pro/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

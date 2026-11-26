@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/r3QPSoe8NcYXWOTi/arcgis/rest/services/CRS_Outage_Point/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CRS_outage_point' from 'CRS_Outage_Point'.",
+  "format": "declarative",
+  "id": "arcgis.00a1379e5df5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "CRS Outage Point",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "00a1379e5df5433d9e67a8857de33bff",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=00a1379e5df5433d9e67a8857de33bff",
+    "layerName": "CRS_outage_point",
+    "license": "see upstream item/service terms",
+    "modified": 1774153111000,
+    "numViews": 9060,
+    "owner": "samcreek_pwc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/r3QPSoe8NcYXWOTi/arcgis/rest/services/CRS_Outage_Point/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

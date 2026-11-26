@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gnb.socrata.com/api/geospatial/vc6s-v9py?method=export&format=GeoJSON"
+  },
+  "description": "A List of all hospitals in New Brunswick operated by Vitalit\u00e9 Health Network",
+  "format": "declarative",
+  "id": "ckan-open.canada.9b9b5eb6fd",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Hospitals in New Brunswick Operated by Vitalit\u00e9 Health Network \u2014 Hospitals in New Brunswick (canada)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "2202b9aa-08ce-cb6b-110d-dedbcef637e4",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gnb.socrata.com/api/geospatial/vc6s-v9py?method=export&format=GeoJSON",
+    "license": "Open Government Licence - New Brunswick",
+    "modified": "2026-11-25T15:31:35.822995",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "35a47bfa-4fb2-4511-b0df-f9d0b4b63759",
+    "resourceName": "Hospitals in New Brunswick Operated by Vitalit\u00e9 Health Network (Geojson)",
+    "resourceUrl": "https://gnb.socrata.com/api/geospatial/vc6s-v9py?method=export&format=GeoJSON",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

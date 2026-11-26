@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://central-highlands-water-data-hub-chw.hub.arcgis.com/api/download/v1/items/3b4b5e8c522243f5a15f3aad32915b11/geojson?layers=0"
+  },
+  "description": "Data containing water fireplugs and hydrants in the Central Highland Water service area.Please note: Although Central Highlands Water takes great care in managing its data, we make no representations or guarantees as to the accuracy or completeness of this data. Any person or group that uses this data does so at its own risk and should make their own assessment and investigations as to the suitability and/or application of the data. Central Highlands Water shall not be liable in any way to any person or group for loss of any kind including damages, costs, interest, loss of profits or special loss or damage, arising from any use, error, inaccuracy, incompleteness or other defect in this data.",
+  "format": "declarative",
+  "id": "ckan-open.australia.7433fa0454",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "CHW Fireplugs \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "chw-fireplugs",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://central-highlands-water-data-hub-chw.hub.arcgis.com/datasets/3b4b5e8c522243f5a15f3aad32915b11_0",
+    "license": "cc-nc-nd",
+    "modified": "2025-02-04T04:09:51.619711",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "1db0c990-5413-45d4-9d13-59b95ace252d",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://central-highlands-water-data-hub-chw.hub.arcgis.com/api/download/v1/items/3b4b5e8c522243f5a15f3aad32915b11/geojson?layers=0",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

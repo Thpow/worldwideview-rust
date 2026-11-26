@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/VAI453sU9tG9rSmh/arcgis/rest/services/MyMapService/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FlightPathLocations' from 'Amelia Earhart Flight Path Locations'. Locations along Amelia Earhart's flight path around the world",
+  "format": "declarative",
+  "id": "arcgis.a8ffb495a6d6.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Amelia Earhart Flight Path Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a8ffb495a6d64091b3339500fc884f96",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a8ffb495a6d64091b3339500fc884f96",
+    "layerName": "FlightPathLocations",
+    "license": "see upstream item/service terms",
+    "modified": 1579116903000,
+    "numViews": 11018,
+    "owner": "Maps.com_carto",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/VAI453sU9tG9rSmh/arcgis/rest/services/MyMapService/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

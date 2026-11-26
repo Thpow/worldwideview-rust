@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/plui-zones-de-vigilance-airbruit/exports/json?limit=5000"
+  },
+  "description": "Ces secteurs recensent les zones de vigilance au regard de la qualit\u00e9 de l'air et de nuisances sonores. Des zones de vigilance aux abords des axes routiers et ferr\u00e9s \u00e0 fort trafic, en appui du classement sonore des voies sont d\u00e9finies afin de limiter l'exposition des personnes sensibles \u00e0 la pollution de l'air : voies de cat\u00e9gorie 1 (rocade, N137 vers Nantes, N157 vers Paris, N12) pour lesquelles une zone de vigilance de 100 m de part et d'autre de l'axe est d\u00e9finie ; voies de cat\u00e9gorie 2 (autres voies \u00e0 fort trafic : ex. seconde couronne\u2026) pour lesquelles une zone de vigilance de 75 m de part et d'autre de l'axe est d\u00e9finie ; voie de cat\u00e9gorie 3 (certaines RD) pour lesquelles une zone de vigilance de 50 m de part et d'autre de l'axe est d\u00e9finie. Les p\u00e9rim\u00e8tres concern\u00e9s sont report\u00e9s sur ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "etiquette": "etiquette",
+      "etiquette_angle": "etiquette_angle",
+      "gml_id": "gml_id",
+      "id": "id",
+      "semio": "semio",
+      "semio_categorie": "semio_categorie",
+      "semio_type": "semio_type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pluizonesdevigilanceairbruit.d379f854",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "PLUi - Zones de vigilance Air/Bruit",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plui-zones-de-vigilance-airbruit",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/plui-zones-de-vigilance-airbruit/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

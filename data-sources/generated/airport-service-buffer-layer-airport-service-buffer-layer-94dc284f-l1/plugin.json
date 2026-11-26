@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/qWbGMYB49y8mLbRt/arcgis/rest/services/Airport_Service_Buffer_Layer_(Public_View)/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Airport Service Buffer Layer' from 'Airport Service Buffer Layer'. This Feature Layer contains a polygon layer of 30 nautical mile buffers around each airport in the Minnesota state aviation system. ",
+  "format": "declarative",
+  "id": "arcgis.94dc284f8932.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "Airport Service Buffer Layer",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "94dc284f89324deaaf64deccdb8e0416",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=94dc284f89324deaaf64deccdb8e0416",
+    "layerName": "Airport Service Buffer Layer",
+    "license": "see upstream item/service terms",
+    "modified": 1699639275000,
+    "numViews": 10864,
+    "owner": "damir.hrnjez_mndot",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/qWbGMYB49y8mLbRt/arcgis/rest/services/Airport_Service_Buffer_Layer_(Public_View)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

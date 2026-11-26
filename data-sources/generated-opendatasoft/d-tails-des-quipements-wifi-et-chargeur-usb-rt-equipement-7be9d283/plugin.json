@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/rt_equipement_wifi_a/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente le d\u00e9tail (statut de fonctionnement et type de service) des \u00e9quipements wifi et chargeurs USB d\u00e9ploy\u00e9s par Bordeaux M\u00e9tropole. Ces \u00e9quipements sont localis\u00e9s sous forme de points correspondant au mobilier urbain (abri bus, stations bus express, banc connect\u00e9, m\u00e2t de recharge solaire) ou lieu public (quais, piscines, biblioth\u00e8ques\u2026) auquel ils sont rattach\u00e9s. Un jeu de donn\u00e9es pr\u00e9sentant les lieux publics ou mobiliers urbains associ\u00e9s \u00e0 chaque \u00e9quipement Wifi ou USB est \u00e9galement disponible. Ce jeu de donn\u00e9es est disponible dans un format additionnel T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "gid": "gid",
+      "libelle": "libelle",
+      "mdate": "mdate",
+      "rs_rt_equipement_wifi_p": "rs_rt_equipement_wifi_p",
+      "service": "service",
+      "statut": "statut"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.rtequipementwifia.7be9d283",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9tails des \u00e9quipements wifi et chargeur USB",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "rt_equipement_wifi_a",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/rt_equipement_wifi_a/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

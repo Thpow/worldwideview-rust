@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://donnees.montreal.ca/fr/dataset/cd722e22-376b-4b89-9bc2-7c7ab317ef6b/resource/3957364a-f579-4bc4-987a-299708fefd3e/download/collisions_routieres.geojson"
+  },
+  "description": "List of collisions that have occurred in Montreal since 2012. This set shows collisions involving at least one motor vehicle traveling on the network and which were the subject of a police report. It includes the descriptive, contextual, and location of events, including the severity expressed in deaths, serious injuries, minor injuries, and property damage only. ### IMPORTANT: This set is a subset of the one that was put online by the Soci\u00e9t\u00e9 de l'assurance automobile du Qu\u00e9bec (SAAQ) on [Data Quebec] (https://www.donneesquebec.ca/recherche/fr/dataset/rapports-d-accident) before December 2023. It contains all the collisions identified on the territory of Montreal, including those with property damage only (DMS) of less than $2,000 recorded by the Service de Police de la Ville de Montr\u00e9al ",
+  "format": "declarative",
+  "id": "ckan-open.canada.c343940d8f",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Road collisions",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "cd722e22-376b-4b89-9bc2-7c7ab317ef6b",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://donnees.montreal.ca/fr/dataset/cd722e22-376b-4b89-9bc2-7c7ab317ef6b/resource/3957364a-f579-4bc4-987a-299708fefd3e/download/collisions_routieres.geojson",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-11-25T18:32:22.550252",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "8e3a7c36-e878-40d5-a870-009a3c44eba4",
+    "resourceName": "Road collisions",
+    "resourceUrl": "https://donnees.montreal.ca/fr/dataset/cd722e22-376b-4b89-9bc2-7c7ab317ef6b/resource/3957364a-f579-4bc4-987a-299708fefd3e/download/collisions_routieres.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/nx7jkryssJ4AG7fY/arcgis/rest/services/2025_drone_attacks/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '2025' from '2025_drone_attacks'.",
+  "format": "declarative",
+  "id": "arcgis.e6a1ac7a2dfc.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "2025 drone attacks \u2014 2025",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e6a1ac7a2dfc47c19bc1335f7cc88118",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e6a1ac7a2dfc47c19bc1335f7cc88118",
+    "layerName": "2025",
+    "license": "see upstream item/service terms",
+    "modified": 1747403245000,
+    "numViews": 7132,
+    "owner": "INSO_HQ_IM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/nx7jkryssJ4AG7fY/arcgis/rest/services/2025_drone_attacks/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

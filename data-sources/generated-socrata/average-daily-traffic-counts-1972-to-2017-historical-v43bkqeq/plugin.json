@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.cambridgema.gov/resource/v43b-kqeq.json?$limit=5000"
+  },
+  "description": "This dataset contains the Average Daily Traffic counts and AM and PM peak hour Traffic counts measured on various road segments in the City of Cambridge from 1972 to 2017. The counts in this data set reflect only vehicle counts. An Average Daily Count measures the number of vehicles for an entire day, or an average of several days. Automatic Traffic Recorders (ATRs) log every vehicle that passes in each direction and this data is used to calculate Average Daily Traffic volumes and AM and PM Peak Hour Traffic Volumes for the street. The Peak Hour is average highest number of vehicles recorded during the morning and evening peak hour. Not all streets have the same peak hour. For example, the peak hour for one street could be 5 pm to 6 pm, whereas a peak hour for another street could be from ",
+  "format": "declarative",
+  "id": "socrata.v43bkqeq.abaacb25",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Average Daily Traffic Counts 1972 to 2017 (Historical)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic count",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cambridgema.gov/d/v43b-kqeq",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "v43b-kqeq",
+    "sourceDomain": "data.cambridgema.gov",
+    "updateStrategy": "poll"
+  }
+}

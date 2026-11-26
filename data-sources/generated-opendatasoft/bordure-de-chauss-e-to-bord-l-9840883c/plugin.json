@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/to_bord_l/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente par des lin\u00e9aires, les limites de la chauss\u00e9e sur le territoire Bordeaux M\u00e9tropole. Certaines ont fait l'objet d'un lever topographique et sont mat\u00e9rialis\u00e9es soit par la pr\u00e9sence de trottoirs soit par un changement de rev\u00eatement (indiqu\u00e9 dans l'attribut 'BORDURE' qui informe de la pr\u00e9sence ou non de bordures). Les autres ont \u00e9t\u00e9 digitalis\u00e9es \u00e0 partir de diff\u00e9rents supports (r\u00e9f\u00e9renc\u00e9s dans l'attribut 'SOURCE'). Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "geom_err",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "bordure": "bordure",
+      "cdate": "cdate",
+      "commune": "commune",
+      "geom_err": "geom_err",
+      "gid": "gid",
+      "mdate": "mdate",
+      "origine": "origine",
+      "source": "source"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tobordl.9840883c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Bordure de chauss\u00e9e",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "to_bord_l",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/to_bord_l/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/Beach_Slope_Reference_Line/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Beach Slope Reference Line' from 'Beach Slope Reference Line'. This state-defined shoreline line feature has been attributed with the attributes necessary for using the NOAA Nearshore Habitat Conservation Calculator. The line includes shoretype and the marine sub-basin as developed for conservation offsets by the Puget Sound Partnership. The line also defines the interpolated elevation in NAVD88 meters and fee",
+  "format": "declarative",
+  "id": "arcgis.69c1c16ba7c8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Beach Slope Reference Line",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "69c1c16ba7c8473d890e9eaed9fc6d4f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=69c1c16ba7c8473d890e9eaed9fc6d4f",
+    "layerName": "Beach Slope Reference Line",
+    "license": "see upstream item/service terms",
+    "modified": 1774455039000,
+    "numViews": 17175,
+    "owner": "britta.timpane_padgham_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/Beach_Slope_Reference_Line/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

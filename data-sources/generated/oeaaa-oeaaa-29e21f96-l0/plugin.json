@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/rt1leD4Hj3sLGHNL/arcgis/rest/services/OEAAA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'OEAAA' from 'OEAAA'. This shows the area that need an Obstruction Evaluation / Airport Airspace Analysis for the Federal Aviation Administration before construction can be...",
+  "format": "declarative",
+  "id": "arcgis.29e21f968b2f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "OEAAA",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "29e21f968b2f49309df0e9a7fd391711",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=29e21f968b2f49309df0e9a7fd391711",
+    "layerName": "OEAAA",
+    "license": "see upstream item/service terms",
+    "modified": 1614979364000,
+    "numViews": 21537,
+    "owner": "GIS_normanok",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/rt1leD4Hj3sLGHNL/arcgis/rest/services/OEAAA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

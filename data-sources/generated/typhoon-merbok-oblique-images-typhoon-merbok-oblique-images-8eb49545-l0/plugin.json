@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/3NvWZvRqANiCzqqd/arcgis/rest/services/Typhoon_Merbok_Oblique_Images/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Typhoon Merbok Oblique Images' from 'Typhoon Merbok Oblique Images'. Typhoon Merbok Oblique Images",
+  "format": "declarative",
+  "id": "arcgis.8eb49545832d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Typhoon Merbok Oblique Images",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8eb49545832d463a8bdfc6a409a48f1e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8eb49545832d463a8bdfc6a409a48f1e",
+    "layerName": "Typhoon Merbok Oblique Images",
+    "license": "see upstream item/service terms",
+    "modified": 1664923650000,
+    "numViews": 4321,
+    "owner": "agio_admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/3NvWZvRqANiCzqqd/arcgis/rest/services/Typhoon_Merbok_Oblique_Images/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

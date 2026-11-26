@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/3D9QDp4SUoPhCXHC/arcgis/rest/services/IFCA_Map_v3_WFL1/FeatureServer/47/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Average Port Landings Tonnage 2019 to 2023' from 'SxIFCA_WebMap_In_Use'. An interactive map showcasing Sussex IFCA\u2019s spatial data. Includes non-authorititative spatial extents for marine protected areas, byelaws, habitat, ecosystem services, port landings, and more. For access to the data, visit https://www.sussex-ifca.gov.uk/",
+  "format": "declarative",
+  "id": "arcgis.66fc1c6f7ee6.l47",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "SxIFCA WebMap In Use",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "66fc1c6f7ee64ff398b056da877a505b",
+    "arcgisLayerId": 47,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=66fc1c6f7ee64ff398b056da877a505b",
+    "layerName": "Average Port Landings Tonnage 2019 to 2023",
+    "license": "see upstream item/service terms",
+    "modified": 1732015894000,
+    "numViews": 20081,
+    "owner": "SussexIFCA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/3D9QDp4SUoPhCXHC/arcgis/rest/services/IFCA_Map_v3_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

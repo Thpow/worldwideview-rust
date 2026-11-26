@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/open-data-sources/exports/json?limit=5000"
+  },
+  "description": " Open Data Inception is a project that compiles a comprehensive list of open data portals worldwide. It provides a geotagged, searchable map and list of these portals, making it easier for users to find clean, usable open data by country or topic. The initiative aims to address the challenge of locating reliable data sources, offering a user-friendly resource with an API for data enthusiasts and researchers. The project also explores standardizing metadata to improve data discoverability. Open Data Inception relies on crowsourcing and anyone can suggest the addition of a portal via this form . ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "location.lat",
+    "longitude": "location.lon",
+    "properties": {
+      "country": "country",
+      "description": "description",
+      "latitude": "latitude",
+      "name": "name",
+      "organisation": "organisation",
+      "pais": "pais",
+      "pays": "pays",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.opendatasources.32aa2d98",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Open Data Inception",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "open-data-sources",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "location",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/open-data-sources/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

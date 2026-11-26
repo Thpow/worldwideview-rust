@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/7iJyYTjCtKsZS1LR/arcgis/rest/services/UAP_-_Urban_Agriculture_Program/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Massachusetts Department of Agricultural Resources Grants' from 'UAP - Urban Agriculture Program'. Grant point data for all MDAR programs since 1996. Overlapping points have been distributed around central point for representation purposes The purpose of the MDAR Urban Agriculture Program is to advance Commonwealth goals and objectives, leverage collective resources, and support commercial projects designed to increase the production, processing",
+  "format": "declarative",
+  "id": "arcgis.4e27fe568235.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "UAP - Urban Agriculture Program \u2014 Massachusetts Department of Agricultural Resources Grants",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4e27fe56823544ebb75ea565cb658fa0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4e27fe56823544ebb75ea565cb658fa0",
+    "layerName": "Massachusetts Department of Agricultural Resources Grants",
+    "license": "see upstream item/service terms",
+    "modified": 1772636329000,
+    "numViews": 13058,
+    "owner": "Evan.Marshall",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/7iJyYTjCtKsZS1LR/arcgis/rest/services/UAP_-_Urban_Agriculture_Program/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

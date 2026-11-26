@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/qr14biwnHA6Vis6l/arcgis/rest/services/US_Vessel_Traffic_2018_gdb/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'US_Vessel_Traffic_2018_01_gen' from 'Monthly US Vessel Traffic 2018'. Generalized AIS tracks of US vessel traffic in 2017. AIS tracks have been clippd to the CETACEAN study boundary. ",
+  "format": "declarative",
+  "id": "arcgis.5446f59c92a7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Monthly US Vessel Traffic 2018 \u2014 US Vessel Traffic 2018 01 gen",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5446f59c92a74c2382f84f43eb943d1a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5446f59c92a74c2382f84f43eb943d1a",
+    "layerName": "US_Vessel_Traffic_2018_01_gen",
+    "license": "see upstream item/service terms",
+    "modified": 1774889348000,
+    "numViews": 10136,
+    "owner": "pallavi.tummeti@tamu.edu_tamu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/qr14biwnHA6Vis6l/arcgis/rest/services/US_Vessel_Traffic_2018_gdb/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

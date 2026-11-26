@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/street-lights-with-emitted-lux-level-council-owned-lights-only/exports/geojson"
+  },
+  "description": "This dataset outline the Lux levels emitted from the City of Melbourne owned street lights. The Lux level is stored in the label field and the higher the Lux level the brighter the point of measurement will be.",
+  "format": "declarative",
+  "id": "ckan-open.australia.1743d36ee8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Street lights with emitted lux level (council-owned lights only) \u2014 Street lights with emitted",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "street-lights-with-emitted-lux-level-council-owned-lights-only",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/street-lights-with-emitted-lux-level-council-owned-lights-only",
+    "license": "Other (Open)",
+    "modified": "2024-02-07T21:53:29.002458",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "59b41863-6e2d-4e89-af17-2df0ee74cbaf",
+    "resourceName": "Street lights with emitted lux level (council-owned lights only) GEOJSON",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/street-lights-with-emitted-lux-level-council-owned-lights-only/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

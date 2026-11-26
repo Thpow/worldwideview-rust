@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/iTDJzT8BuoWYVLqX/arcgis/rest/services/LOSCO_GRP/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LOSCO_GRP' from 'LOSCO_GRP'. This Geographic Response Plan (GRP) is an annex to 1) the New Orleans Area Contingency Plan (NOACP) for Captain of the Port (COTP) New Orleans, 2) Morgan City Area Contingency Plan for COTP Morgan City, and 3) Port Arthur Area Contingency Plan for COTP Port Arthur - MSU Lake Charles. The data are a key element of both facility and vessel contingenc",
+  "format": "declarative",
+  "id": "arcgis.e51036821e2d.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "LOSCO GRP",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e51036821e2d46d0b4c27da13de7c711",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e51036821e2d46d0b4c27da13de7c711",
+    "layerName": "LOSCO_GRP",
+    "license": "see upstream item/service terms",
+    "modified": 1739500916000,
+    "numViews": 7274,
+    "owner": "sstrayve_WittObriens",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/iTDJzT8BuoWYVLqX/arcgis/rest/services/LOSCO_GRP/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

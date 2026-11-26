@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.somervillema.gov/resource/3mqx-eye9.json?$limit=5000"
+  },
+  "description": "This complete version of the dataset contains traffic citations issued in Somerville by Somerville police officers since 2017. Citations include both written warnings and those with a monetary fine. Every citation is composed of one or more violations.  Each row in the dataset represents a violation.     <p>This data set should be refreshed daily with data appearing with a one-month delay (e.g. citations issued on 1/1 will appear on 2/1).  If a daily update does not refresh, please email data@somervillema.gov.",
+  "format": "declarative",
+  "id": "socrata.3mqxeye9.205c5cc3",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Police Data \u2014 Traffic Citations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic crash",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.somervillema.gov/d/3mqx-eye9",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "3mqx-eye9",
+    "sourceDomain": "data.somervillema.gov",
+    "updateStrategy": "poll"
+  }
+}

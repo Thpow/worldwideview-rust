@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=c0f479f4-9964-465e-92e3-d3e0c225cc5c&limit=5000"
+  },
+  "description": "Dataset represents wetlands in the Wimmera CMA region and is derrived from https://www.data.vic.gov.au/data/dataset/victorian-wetland-inventory-current. The source layer's attribute table has been simplified and attributes added relating to hunting and the wetlands classification in the Wimmera Waterway Strategy. Although all due care has been taken to ensure that this data is correct, no warranty is expressed or implied by Wimmera CMA in its use.",
+  "format": "declarative",
+  "id": "ckan-open.australia.8a01bd858b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Wimmera CMA Wetlands \u2014 Wimmera CMA Wetlands (Points)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "wimmera-cma-wetlands",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/64fa31f7-e6d5-482b-b94c-2360778f8fd8/resource/c0f479f4-9964-465e-92e3-d3e0c225cc5c/download/wetlandswcma.csv",
+    "license": "Creative Commons Attribution 2.5 Australia",
+    "modified": "2017-05-22T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "c0f479f4-9964-465e-92e3-d3e0c225cc5c",
+    "resourceName": "Wimmera CMA Wetlands (Points)",
+    "resourceUrl": "https://data.gov.au/data/dataset/64fa31f7-e6d5-482b-b94c-2360778f8fd8/resource/c0f479f4-9964-465e-92e3-d3e0c225cc5c/download/wetlandswcma.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

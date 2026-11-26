@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/se_filosofi_200_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es pr\u00e9sente des informations socio-\u00e9conomiques (revenus, pauvret\u00e9 et niveau de vie) par carreau de 200 m\u00e8tres de c\u00f4t\u00e9 sur la m\u00e9tropole de Bordeaux. La source de ces statistiques est le \"Fichier Localis\u00e9 Social et Fiscal\" (Filosofi), fournie par l'INSEE, dont le dernier mill\u00e9sime disponible date de 2021. Il est \u00e9labor\u00e9 \u00e0 partir des revenus per\u00e7us en 2021 qui ont \u00e9t\u00e9 d\u00e9clar\u00e9s en 2022 et de la taxe d'habitation au 1er janvier 2020. La documentation des donn\u00e9es ainsi que la m\u00e9thodologie sur leur production et leurs utilisations sont disponibles ici ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gid": "gid",
+      "ident": "ident",
+      "insee": "insee",
+      "nb_ind": "nb_ind",
+      "nb_men": "nb_men",
+      "nb_men_1ind": "nb_men_1ind",
+      "nb_men_pauv": "nb_men_pauv",
+      "val_approchee": "val_approchee"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.sefilosofi200s.4e7c889a",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Carroyage Filosofi (revenus, pauvret\u00e9 et niveau de vie en 2021)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "se_filosofi_200_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/se_filosofi_200_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

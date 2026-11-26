@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/fb1a47a5-de73-4fad-babc-f482f8af7c84/attachments/Toronto_Harbor_Complete_Dataset_19-22.csv"
+  },
+  "description": "This dataset supports the assessment of plankton community structure and water quality within Toronto Area of Concern (AOC). The data was collected to evaluate the Beneficial Use Impairment (BUI) 13 - Degradation of Phytoplankton and Zooplankton Populations, and to provide georeferenced habitat information relevant to BUI 14 - Loss of Fish and Wildlife Habitat. The dataset provides a complete suite of water quality, microbial, phytoplankton and zooplankton observations collected from multiple georeferenced stations throughout the Toronto Harbor. Each datapoint includes latitude and longitude, sampling date, year and season, along with physiochemical measurements such as temperature, dissolved oxygen, total phosphorus, total nitrogen, nitrate + nitrite, chlorophyll-a and turbidity. Biologic",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE",
+    "timestamp": "date"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.3826c900da",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Evaluation of Toronto Region Area of Concern Degradation of Phytoplankton and Zooplankton",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "fb1a47a5-de73-4fad-babc-f482f8af7c84",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/fb1a47a5-de73-4fad-babc-f482f8af7c84/attachments/Toronto_Harbor_Complete_Dataset_19-22.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2026-03-24T08:06:16.621820",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "4393305a-59fc-4e4b-99fd-59e5518af512",
+    "resourceName": "Toronto Harbor: Chemical, Biological and Physical Properties Dataset 2019-2022",
+    "resourceUrl": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/fb1a47a5-de73-4fad-babc-f482f8af7c84/attachments/Toronto_Harbor_Complete_Dataset_19-22.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

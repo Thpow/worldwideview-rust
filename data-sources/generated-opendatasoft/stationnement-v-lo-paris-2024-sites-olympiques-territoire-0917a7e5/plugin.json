@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/velo_stationnement_site_olympique/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es contient les emplacements de stationnement v\u00e9lo \u00e0 proximit\u00e9 des sites de comp\u00e9tition Paris 2024 sur le territoire de la ville de Paris . Ces parkings v\u00e9lo sont gardienn\u00e9s. Ils sont activ\u00e9s les jours de session olympique. Chaque parking contient plusieurs centaines de places et est ouvert \u00e0 tous. Des emplacements sont pr\u00e9vus pour les v\u00e9los en freefloating. Le dispositif de stationnement permet l\u2019accroche s\u00e9curis\u00e9e des v\u00e9los en 2 point fixes. Le gardiennage des parkings v\u00e9lo n\u2019int\u00e8gre pas de consignes pour les casques et batteries de v\u00e9lo. Voir \u00e9galement : R\u00e9seau cyclable principal RCO Paris 2024\u2013 territoireparisien ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "capacite": "capacite",
+      "objectid": "objectid",
+      "site": "site"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.velostationnementsiteolympique.0917a7e5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stationnement v\u00e9lo Paris 2024 sites olympiques \u2013 territoire parisien",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "velo_stationnement_site_olympique",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/velo_stationnement_site_olympique/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

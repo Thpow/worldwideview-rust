@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/0MSEUqKaxRlEPj5g/arcgis/rest/services/DC_Food_Deserts_VF_WFL1/FeatureServer/18/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Metro_Stations_DC' from 'DC Food Deserts_VF_WFL1'. Map showing grocery store locations and food deserts in Washington, DC. Final project for JHU Spatial Analytics",
+  "format": "declarative",
+  "id": "arcgis.5bfbd24ecdf7.l18",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "DC Food Deserts VF \u2014 Metro Stations DC",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5bfbd24ecdf74ab2a009bd1024b65d20",
+    "arcgisLayerId": 18,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5bfbd24ecdf74ab2a009bd1024b65d20",
+    "layerName": "Metro_Stations_DC",
+    "license": "see upstream item/service terms",
+    "modified": 1714937262000,
+    "numViews": 4326,
+    "owner": "vflecke1_GISandData",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/0MSEUqKaxRlEPj5g/arcgis/rest/services/DC_Food_Deserts_VF_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

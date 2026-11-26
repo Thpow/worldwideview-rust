@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/p_info_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Les informations du PLU 3.1 peuvent \u00eatre lin\u00e9aires, ponctuelles ou informatives. Les ponctuels informatifs sont report\u00e9s sur les plans 'ville de pierre' pour les perspectives, et sur le plan de zonages pour les arbres isol\u00e9s. Les informations surfaciques sont report\u00e9es ou non sur les planches des p\u00e9rim\u00e8tres divers (ZAC, ZAD, PAE, PUP) Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG T\u00e9l\u00e9chargement du PLU au format CNIG 2017 T\u00e9l\u00e9chargement au format Geopackage (GPKG) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomfic",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "geom_err": "geom_err",
+      "gid": "gid",
+      "ident": "ident",
+      "libelle": "libelle",
+      "nomfic": "nomfic",
+      "type": "type",
+      "urlfic": "urlfic"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pinfop.8a330c83",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Information ponctuelle (PLUi)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "p_info_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/p_info_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

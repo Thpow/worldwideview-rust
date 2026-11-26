@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/RuMxwoJBLS7erjQj/arcgis/rest/services/USA_Glaciers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USA_Glaciers' from 'USA Glaciers'. The purpose of this project is to collect and distribute data on the glaciers of the American West, exclusive of Alaska.",
+  "format": "declarative",
+  "id": "arcgis.b615841ca0a5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "USA Glaciers",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b615841ca0a54601b774a7bcadd908ad",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b615841ca0a54601b774a7bcadd908ad",
+    "layerName": "USA_Glaciers",
+    "license": "see upstream item/service terms",
+    "modified": 1664717657000,
+    "numViews": 13655,
+    "owner": "kkeranen",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/RuMxwoJBLS7erjQj/arcgis/rest/services/USA_Glaciers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

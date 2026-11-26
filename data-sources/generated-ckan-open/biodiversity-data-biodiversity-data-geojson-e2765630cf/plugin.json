@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.geelongdataexchange.com.au/api/v2/catalog/datasets/biodiversity-data-city-of-greater-geelong/exports/geojson"
+  },
+  "description": "Information about different biosite areas across the Geelong region. Each site has unique flora and fauna associated plus other relevant attributes. &gt;Although all due care has been taken to ensure that these data are correct, no warranty is expressed or implied by the City of Greater Geelong in their use.",
+  "format": "declarative",
+  "id": "ckan-open.australia.e2765630cf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Biodiversity Data \u2014 Biodiversity Data Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "biodiversity-data",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.geelongdataexchange.com.au/api/v2/catalog/datasets/biodiversity-data-city-of-greater-geelong",
+    "license": "Other (Open)",
+    "modified": "2025-02-17T20:35:36.346591",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "26578c42-840e-5e45-829c-b41de9c50150",
+    "resourceName": "Biodiversity Data GEOJSON",
+    "resourceUrl": "https://www.geelongdataexchange.com.au/api/v2/catalog/datasets/biodiversity-data-city-of-greater-geelong/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

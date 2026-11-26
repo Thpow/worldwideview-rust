@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/EaQ3hSM51DBnlwMq/arcgis/rest/services/PM10_Concentration_2005/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'distric' from 'Hanoi 's Particle Pollution Concentration Analysis 2005'. Particle Pollution (PM10) Analysis. The meteorology is calculated from smoke, dirt and dust from factories, farming, and roads level.",
+  "format": "declarative",
+  "id": "arcgis.6b55cb677666.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Hanoi 's Particle Pollution Concentration Analysis 2005 \u2014 distric",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6b55cb677666463da2f9e367eecc5b16",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6b55cb677666463da2f9e367eecc5b16",
+    "layerName": "distric",
+    "license": "see upstream item/service terms",
+    "modified": 1415676165000,
+    "numViews": 14467,
+    "owner": "wuttiboon",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/EaQ3hSM51DBnlwMq/arcgis/rest/services/PM10_Concentration_2005/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

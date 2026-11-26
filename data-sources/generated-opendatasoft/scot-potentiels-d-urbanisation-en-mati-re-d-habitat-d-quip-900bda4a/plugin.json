@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/scot-potentiels-durbanisation-en-matiere-dhabitat-dequipements-et-dactivites-loc/exports/json?limit=5000"
+  },
+  "description": "La couche de points permet d'afficher sur le Document d'Orientations et d'Objectifs (DOO) du SCoT du Pays de Rennes, les potentiels d\u2019urbanisation maximum qui ont \u00e9t\u00e9 d\u00e9finis pour chaque commune. Ils correspondent au nombre d\u2019hectares n\u00e9cessaires en extension urbaine pour accueillir la croissance attendue en mati\u00e8re d\u2019habitat, d\u2019\u00e9quipements et d\u2019activit\u00e9s locales pour une quinzaine d\u2019ann\u00e9es. Les documents d\u2019urbanisme veilleront \u00e0 fixer des objectifs de consommation fonci\u00e8re compatibles avec ceux affich\u00e9s dans le document graphique du DOO. Cela conduit \u00e0 limiter le nombre d\u2019hectares urbanisables au-del\u00e0 des espaces d\u00e9j\u00e0 urbanis\u00e9s. Cette donn\u00e9e est \u00e0 utiliser avec les autres couches constituant le SCoT du Pays de Rennes. Elle est \u00e0 consulter \u00e0 l'\u00e9chelle du 1:50000\u00e8me.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codeinsee": "codeinsee",
+      "commune": "commune",
+      "gml_id": "gml_id",
+      "libelle": "libelle",
+      "objectid": "objectid",
+      "potentiel": "potentiel"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.scotpotentielsdurbanisationenmatiere.900bda4a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "SCoT - Potentiels d'urbanisation en mati\u00e8re d\u2019habitat, d\u2019\u00e9quipements et d\u2019activit\u00e9s locales",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "scot-potentiels-durbanisation-en-matiere-dhabitat-dequipements-et-dactivites-loc",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/scot-potentiels-durbanisation-en-matiere-dhabitat-dequipements-et-dactivites-loc/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

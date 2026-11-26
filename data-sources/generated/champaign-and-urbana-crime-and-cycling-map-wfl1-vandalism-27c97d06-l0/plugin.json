@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/S5SM2YSs0U0ExUMs/arcgis/rest/services/Champaign_and_Urbana_Crime_and_Cycling_Map_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Vandalism' from 'Champaign and Urbana Crime and Cycling Map_WFL1'. This map is overlaid by two databases, crime and cycling. The crime data shown is based on the months of January and February 2022. The bike data shown is a summary of all bike routes throughout the Champaign and Urbana Area. The goal of the map is to show whether or not the bike routes throughout the area move through areas that have higher crime ",
+  "format": "declarative",
+  "id": "arcgis.27c97d06b9be.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Champaign and Urbana Crime and Cycling Map \u2014 Vandalism",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "27c97d06b9be45449fae502e2eff7ce3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=27c97d06b9be45449fae502e2eff7ce3",
+    "layerName": "Vandalism",
+    "license": "see upstream item/service terms",
+    "modified": 1787063449000,
+    "numViews": 4943,
+    "owner": "53007",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/S5SM2YSs0U0ExUMs/arcgis/rest/services/Champaign_and_Urbana_Crime_and_Cycling_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

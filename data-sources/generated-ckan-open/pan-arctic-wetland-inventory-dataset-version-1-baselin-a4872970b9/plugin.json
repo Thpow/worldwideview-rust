@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://datacube.services.geo.ca/stac/api/collections/pan-arctic-wetland-inventory"
+  },
+  "description": "This dataset presents the first comprehensive, high-resolution (10-meter) wetland inventory map covering the entire 32.2 million square kilometers of the Pan-Arctic region, of which 14 million square kilometers (43%) is terrestrial and 18.4 million square kilometers (57%) is marine. Generated through advanced Earth Observation and machine learning techniques, the map was produced using multi-year (2020\u20132022), multi-source satellite imagery\u2014including Sentinel\u20111, Sentinel\u20112, and ALOS PALSAR\u20112\u2014as well as various environmental features such as elevation. Over 1,000 wetland polygons were analyzed using an object-based random forest classification workflow on the Google Earth Engine cloud platform, achieving an average overall classification accuracy of 89%. The mapping extent was defined accord",
+  "format": "declarative",
+  "id": "ckan-open.canada.a4872970b9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Pan-Arctic Wetland Inventory - Spatio Temporal Asset Catalog (",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "8b83fd58-5953-4b80-8009-94d44ff89844",
+    "formatKind": "json",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://datacube.services.geo.ca/stac/api/collections/pan-arctic-wetland-inventory",
+    "license": "Open Government Licence - Canada",
+    "modified": "2026-03-26T00:30:53.097965",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "666dbf58-5278-4109-985d-f4e2fc7649d4",
+    "resourceName": "Pan-Arctic Wetland Inventory - SpatioTemporal Asset Catalog (STAC) Application Programming Interface (API)",
+    "resourceUrl": "https://datacube.services.geo.ca/stac/api/collections/pan-arctic-wetland-inventory",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

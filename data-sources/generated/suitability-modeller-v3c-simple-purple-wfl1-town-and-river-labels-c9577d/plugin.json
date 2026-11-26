@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/Bb8lfThdhugyc4G3/arcgis/rest/services/Suitability_Modeller_v3c_simple_purple_WFL1/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Town and River Labels' from 'Suitability Modeller v3c simple purple_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.c9577de7d2cc.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Suitability Modeller v3c simple purple \u2014 Town and River Labels",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c9577de7d2cc48ae868145645a3101c4",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c9577de7d2cc48ae868145645a3101c4",
+    "layerName": "Town and River Labels",
+    "license": "see upstream item/service terms",
+    "modified": 1769611936000,
+    "numViews": 18221,
+    "owner": "lucy.hyde@ydrt",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/Bb8lfThdhugyc4G3/arcgis/rest/services/Suitability_Modeller_v3c_simple_purple_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/parkings/exports/json?limit=5000"
+  },
+  "description": "Cette couche localise les parkings r\u00e9f\u00e9renc\u00e9s par le Service Mobilit\u00e9 Urbaine (SMU) et la Direction de la voirie sur le territoire de Rennes M\u00e9tropole. Parmi les attributs d\u00e9crivant les parkings : - nom_voie = nom de la voie la plus proche ; - nom = nom du parking ; - code_insee = insee de la commune concern\u00e9e par le parking ; - type = type de parking - parmi les valeurs possibles : =&gt; Parking souterrain =&gt; Parking sur dalle =&gt; Parc relais =&gt; Parking de covoiturage =&gt; Parking usuel (tous les autres parkings) - domaine = propri\u00e9taire du parking ; - nb_pl = nombre de places ; - payant = payant (oui/non) ; - handicape = pr\u00e9sence d'au moins une place handicap\u00e9e (oui/non). En 2023, les parkings ont \u00e9t\u00e9 pr\u00e9-analys\u00e9s pour \u00eatre mis en conformit\u00e9 avec les exigences de la Loi Climat e",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "dve_plateforme": "dve_plateforme",
+      "gml_id": "gml_id",
+      "id_parking": "id_parking",
+      "id_voie": "id_voie",
+      "nom_commune": "nom_commune",
+      "nom_voie": "nom_voie",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.parkings.4f837b81",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Parkings sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "parkings",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/parkings/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

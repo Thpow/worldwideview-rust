@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Buildings_2023_with_DINS/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Buildings_2023_with_DINS' from '2023 Buildings with DINS data '. This GIS dataset contains building footprints depicting building shape and location in select portions of Los Angeles County, with DINS data as of January 27, 2025 from the Palisades and Eaton Fires attached to the building footprint. Building footprints with 1/4 mile of the Eaton and Palisades Fire Perimeters are included, but may not have DAMAGE ",
+  "format": "declarative",
+  "id": "arcgis.4da742952a1a.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "2023 Buildings with DINS data \u2014 Buildings 2023 with DINS",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4da742952a1a4b958218f57a53d7393e",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4da742952a1a4b958218f57a53d7393e",
+    "layerName": "Buildings_2023_with_DINS",
+    "license": "see upstream item/service terms",
+    "modified": 1784832029000,
+    "numViews": 22565,
+    "owner": "GHouts@dpw.lacounty.gov_lacounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Buildings_2023_with_DINS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

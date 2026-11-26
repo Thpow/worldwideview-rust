@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/jardiner_ma_rue/exports/json?limit=5000"
+  },
+  "description": "Cette couche de points localise les adresses devant lesquelles sont r\u00e9alis\u00e9es des implantations du dispositif \"Jardiner ma rue\" pour offrir plus de nature en ville. Espaces publics mis \u00e0 disposition de citoyens d\u00e9sireux de v\u00e9g\u00e9taliser pieds d'arbres ou mobilier urbain, murs ou bandes en fond de trottoir, par des jardini\u00e8res ou tout am\u00e9nagement v\u00e9g\u00e9talis\u00e9. Dispositif suivi : - Par la Direction des Jardins et de la Biodiversit\u00e9 pour la Ville de Rennes ; - Par les services des communes pour le reste du territoire",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_complete",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse_complete": "adresse_complete",
+      "code_insee": "code_insee",
+      "gml_id": "gml_id",
+      "id": "id",
+      "id_adr": "id_adr",
+      "id_voie": "id_voie",
+      "num_convention": "num_convention",
+      "voie_adresse": "voie_adresse"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.jardinermarue.a711f44d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Jardiner ma rue - localisation des dispositifs dans les communes de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "jardiner_ma_rue",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/jardiner_ma_rue/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

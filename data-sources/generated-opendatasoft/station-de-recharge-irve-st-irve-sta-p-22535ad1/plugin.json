@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/st_irve_sta_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente par un ponctuel la localisation des stations de recharge pour v\u00e9hicules \u00e9lectriques sur le r\u00e9seau de voirie de Bordeaux M\u00e9tropole et dans les parkings en ouvrage. Il informe des possibilit\u00e9s de charge ouvertes au public. Cette donn\u00e9e est en lien avec la couche Point de charge IRVE qui d\u00e9taille pour chaque station les diff\u00e9rents points de charge qui la compose (Une station se composant d'un \u00e0 plusieurs points de charge). Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_enseigne",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "contact_amenageur": "contact_amenageur",
+      "contact_operateur": "contact_operateur",
+      "gid": "gid",
+      "id_local": "id_local",
+      "ident": "ident",
+      "mdate": "mdate",
+      "siren_amenageur": "siren_amenageur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stirvestap.22535ad1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Station de recharge \"IRVE\"",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "st_irve_sta_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/st_irve_sta_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

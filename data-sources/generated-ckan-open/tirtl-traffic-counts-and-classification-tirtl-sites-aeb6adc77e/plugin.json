@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://opendata.transport.vic.gov.au/dataset/e2d78fb5-e16d-43b9-bcdc-607d9b4855f5/resource/1f685833-24fd-4eb0-af11-2e7cfc94da74/download/tirtl_sites.csv"
+  },
+  "description": "The Infra-Red Traffic Logger (TIRTL) are devices produced by CEOS Pty Ltd which are located across the Victorian road network, and count, classify, and measure the speed of passing vehicles using a non-invasive light based technology. The TIRTL Traffic Counts and Classification dataset aggregates speed and vehicle classification into 15 minute time bins. Each rows represents the detected vehicle volume for the given 15 minute period by Austroads vehicle class, speed bin, site, and heading. The Site Key can be joined to the TIRTL Site table for site reference information. DISCLAIMER: The data is considered to be of high accuracy, although it is important to note that mis-classifications can occur, especially during periods of high throughput. Additionally, the devices may experience outages",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.aeb6adc77e",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "TIRTL Traffic Counts and Classification \u2014 TIRTL Sites",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "tirtl-traffic-counts",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.transport.vic.gov.au/dataset/e2d78fb5-e16d-43b9-bcdc-607d9b4855f5/resource/1f685833-24fd-4eb0-af11-2e7cfc94da74/download/tirtl_sites.csv",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2026-03-11T13:02:40.783275",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "1f685833-24fd-4eb0-af11-2e7cfc94da74",
+    "resourceName": "TIRTL Sites",
+    "resourceUrl": "https://opendata.transport.vic.gov.au/dataset/e2d78fb5-e16d-43b9-bcdc-607d9b4855f5/resource/1f685833-24fd-4eb0-af11-2e7cfc94da74/download/tirtl_sites.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

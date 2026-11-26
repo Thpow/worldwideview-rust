@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/bassins_collecte_eu/exports/json?limit=5000"
+  },
+  "description": "Cette couche localise de mani\u00e8re sch\u00e9matique les bassins de collecte des eaux us\u00e9es sur le territoire de Rennes M\u00e9tropole. L\u2019exutoire de chaque bassin correspond \u00e0 un poste de refoulement ou \u00e0 une station d'\u00e9puration.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code": "code",
+      "commune": "commune",
+      "gml_id": "gml_id",
+      "niveau2": "niveau2",
+      "objectid": "objectid",
+      "ouvrage": "ouvrage",
+      "perimetre_geo": "perimetre_geo",
+      "systeme_eu": "systeme_eu"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.bassinscollecteeu.18fe2f64",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Bassins de collecte des eaux us\u00e9es sur le territoire de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bassins_collecte_eu",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/bassins_collecte_eu/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/NiLPE6S5bwjCDk9X/arcgis/rest/services/USA_Current_Wildfires/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'USA_Current_Wildfires_points' from 'USA Current Wildfires'. This layer shows wildfires that have been updated within the past 7 days in the United States from IRWIN and NIFC information.",
+  "format": "declarative",
+  "id": "arcgis.af9c2e80a2ad.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "USA Current Wildfires \u2014 USA Current Wildfires points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "af9c2e80a2ad4b71a538def208a04ddb",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=af9c2e80a2ad4b71a538def208a04ddb",
+    "layerName": "USA_Current_Wildfires_points",
+    "license": "see upstream item/service terms",
+    "modified": 1721926696000,
+    "numViews": 6268,
+    "owner": "twalmsley_EM",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/NiLPE6S5bwjCDk9X/arcgis/rest/services/USA_Current_Wildfires/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

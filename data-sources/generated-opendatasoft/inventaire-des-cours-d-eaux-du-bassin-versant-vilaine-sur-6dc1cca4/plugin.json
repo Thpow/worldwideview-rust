@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/ice_vilaine/exports/json?limit=5000"
+  },
+  "description": "Cette couche repr\u00e9sente l'inventaire des cours d'eau du bassin versant Vilaine sur Rennes M\u00e9tropole. /!\\ Attention, cette couche couvre toutes les communes de Rennes M\u00e9tropole SAUF Miniac-sous-B\u00e9cherel et B\u00e9cherel. . Elle a \u00e9t\u00e9 t\u00e9l\u00e9charg\u00e9e depuis le site de l'Etablissement Public Territorial de Bassin Vilaine (EPTB Vilaine) \u00e0 l'adresse ci-dessous : https://cartoweb.eptb-vilaine.fr/SageMonTerritoire/#iav-cours La donn\u00e9e repr\u00e9sente l\u2019\u00e9tat des connaissances des cours d'eau du SAGE Vilaine. La loi pour la reconqu\u00eate de la biodiversit\u00e9, de la nature et des paysages du 8 ao\u00fbt 2016 a modifi\u00e9 le code de l\u2019environnement, en int\u00e9grant l\u2019article L215-7-1 qui donne la d\u00e9finition d\u2019un cours d\u2019eau. La pr\u00e9servation des cours d'eau par d'abord par un inventaire. Il est r\u00e9alis\u00e9 \u00e0 l'\u00e9chelle des sous bassins",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "artif": "artif",
+      "fictif": "fictif",
+      "franchisst": "franchisst",
+      "gml_id": "gml_id",
+      "id": "id",
+      "id_ice_vilaine": "id_ice_vilaine",
+      "prec_alti": "prec_alti",
+      "prec_plani": "prec_plani"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.icevilaine.6dc1cca4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Inventaire des cours d'eaux du bassin versant Vilaine sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ice_vilaine",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/ice_vilaine/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/elections-st-jacques/exports/json?limit=5000"
+  },
+  "description": " R\u00e9sultats d\u00e9taill\u00e9s pour Saint-Jacques de la Lande pour le premier tour des \u00e9lections l\u00e9gislatives de 2017, par bureau de vote, au format CSV. A la fin du fichier, des totaux sont effectu\u00e9s par canton, et par lieu de vote. Information : li : lieu vi : ville Attention : les lieux de votes peuvent varier d'une \u00e9lection \u00e0 l'autre, ainsi que le d\u00e9coupage des cantons et circonscriptions. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_election",
+    "latitude": "coordonnees_gps.lat",
+    "longitude": "coordonnees_gps.lon",
+    "properties": {
+      "adresse_lieu": "adresse_lieu",
+      "code_election": "code_election",
+      "date_election": "date_election",
+      "niveau_detail": "niveau_detail",
+      "nom_election": "nom_election",
+      "nom_lieu": "nom_lieu",
+      "numero_du_bureau_de_vote": "numero_du_bureau_de_vote",
+      "numero_tour": "numero_tour"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.electionsstjacques.dbb98590",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9sultats des \u00e9lections l\u00e9gislatives 2017 - 1er tour - Saint-Jacques de la Lande",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "elections-st-jacques",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_gps",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/elections-st-jacques/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

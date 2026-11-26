@@ -24,28 +24,53 @@ TERMS = {
     "natural-disaster": [
         "wildfire", "fire incidents", "earthquake", "flood", "hurricane", "storm damage",
         "severe weather", "emergency incidents", "evacuation", "hazard", "landslide",
+        "damage assessment", "floodplain", "flood zone", "tsunami evacuation", "fire perimeter",
+        "burn scar", "disaster recovery", "hazard mitigation",
     ],
     "intelligence": [
         "weather station", "air quality", "water quality", "river gauge", "climate", "noise sensor",
         "environmental sensor", "population", "census", "health facility", "hospital", "school",
         "food inspection", "tree inventory", "biodiversity", "species observation", "park",
+        "environmental monitoring", "air monitoring", "water monitoring", "stream gauge",
+        "groundwater well", "public health clinic", "library", "trail", "wildlife habitat",
+        "wetland", "urban forest", "species habitat", "watercourse", "monitoring station",
+        "well", "stream", "lake", "river", "mosquito", "invasive species", "forestry",
+        "public health", "school locations", "community center", "public art", "cemetery",
+        "voting precinct", "polling place", "neighborhood", "zoning", "census tract",
     ],
     "infrastructure": [
         "power", "electric vehicle charging", "bridge", "road condition", "traffic sensor", "transit stop",
         "rail station", "public wifi", "broadband", "water utility", "hydrant", "street light",
         "construction permit", "utility outage", "bike share", "parking sensor",
+        "public facility", "municipal building", "electric vehicle charging station", "solar installation",
+        "wind turbine", "traffic count", "traffic signal", "intersection", "sidewalk", "bike lane",
+        "bus stop", "rail crossing", "culvert", "stormwater", "fire hydrant", "wifi hotspot", "parking lot",
+        "transportation", "transit", "bus", "bike", "pedestrian", "street", "road", "parking",
+        "water main", "sewer", "drainage", "electric", "energy", "broadband", "fiber",
+        "street sweeping", "snow plow", "camera",
     ],
-    "maritime": ["buoy", "tide", "harbor", "port", "vessel", "marine", "beach water quality", "coastal"],
-    "aviation": ["airport", "heliport", "runway", "aircraft noise", "drone"],
+    "maritime": [
+        "buoy", "tide", "harbor", "port", "vessel", "marine", "beach water quality", "coastal",
+        "marina", "boat ramp", "waterway", "navigation channel", "shoreline", "ferry", "fishing",
+        "shellfish", "aquaculture", "ocean observation", "boat", "riverfront", "beach",
+    ],
+    "aviation": ["airport", "heliport", "runway", "aircraft noise", "drone", "flight path", "airfield"],
     "conflict": [
         "crime incidents", "police calls", "shots fired", "traffic collision", "emergency calls",
         "fire calls", "protest", "border crossing", "security incident",
+        "crime", "police incident", "calls for service", "traffic crash", "ems incident",
+        "311 service request", "traffic accident", "911 calls", "arrests", "offenses",
+        "shootings", "collisions", "crashes",
     ],
     "economic": [
         "agriculture", "farmers market", "business license", "mining", "building permits", "property",
         "workforce", "tourism", "economic development",
+        "restaurant inspection", "food establishment", "commercial property", "parcel", "land use",
+        "development project", "permit inspection", "market vendor", "building permit",
+        "code violation", "housing", "affordable housing", "eviction", "short term rental",
+        "liquor license", "cannabis", "restaurant", "licenses", "property assessment", "tax parcel",
     ],
-    "space": ["observatory", "satellite", "research station"],
+    "space": ["observatory", "satellite", "research station", "ground station", "spaceport"],
 }
 
 COLORS = {
@@ -138,42 +163,48 @@ def validate(candidate):
 
 def candidates():
     by_key = {}
-    for category, terms in TERMS.items():
-        for term in terms:
-            for row in search(term):
-                resource = row.get("resource", {})
-                if resource.get("type") != "dataset":
-                    continue
-                domain = row.get("metadata", {}).get("domain")
-                resource_id = resource.get("id")
-                if not domain or not resource_id:
-                    continue
-                fields = [str(x).lower() for x in resource.get("columns_field_name", [])]
-                types = {str(x).lower() for x in resource.get("columns_datatype", [])}
-                geo_hint = "point" in types or any(
-                    field in fields for field in (
-                        "latitude", "longitude", "lat", "lon", "lng", "location", "geolocation", "geom", "the_geom",
-                    )
+    queries = [
+        (category, term)
+        for category, terms in TERMS.items()
+        for term in terms
+    ]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as executor:
+        search_results = list(executor.map(lambda query: search(query[1]), queries))
+    for (category, term), rows in zip(queries, search_results):
+        for row in rows:
+            resource = row.get("resource", {})
+            if resource.get("type") != "dataset":
+                continue
+            domain = row.get("metadata", {}).get("domain")
+            resource_id = resource.get("id")
+            if not domain or not resource_id:
+                continue
+            fields = [str(x).lower() for x in resource.get("columns_field_name", [])]
+            types = {str(x).lower() for x in resource.get("columns_datatype", [])}
+            geo_hint = "point" in types or any(
+                field in fields for field in (
+                    "latitude", "longitude", "lat", "lon", "lng", "location", "geolocation", "geom", "the_geom",
                 )
-                if not geo_hint:
-                    continue
-                key = (domain, resource_id)
-                views = resource.get("page_views", {}).get("page_views_total", 0) or 0
-                score = int(views) + (100000 if resource.get("provenance") == "official" else 0)
-                existing = by_key.get(key)
-                if existing and existing["score"] >= score:
-                    continue
-                by_key[key] = {
-                    "domain": domain,
-                    "resource_id": resource_id,
-                    "name": resource.get("name") or resource_id,
-                    "description": resource.get("description") or f"Socrata open dataset {resource_id}.",
-                    "updated_at": resource.get("updatedAt"),
-                    "category": category,
-                    "term": term,
-                    "score": score,
-                    "permalink": row.get("permalink") or row.get("link"),
-                }
+            )
+            if not geo_hint:
+                continue
+            key = (domain, resource_id)
+            views = resource.get("page_views", {}).get("page_views_total", 0) or 0
+            score = int(views) + (100000 if resource.get("provenance") == "official" else 0)
+            existing = by_key.get(key)
+            if existing and existing["score"] >= score:
+                continue
+            by_key[key] = {
+                "domain": domain,
+                "resource_id": resource_id,
+                "name": resource.get("name") or resource_id,
+                "description": resource.get("description") or f"Socrata open dataset {resource_id}.",
+                "updated_at": resource.get("updatedAt"),
+                "category": category,
+                "term": term,
+                "score": score,
+                "permalink": row.get("permalink") or row.get("link"),
+            }
     return sorted(by_key.values(), key=lambda item: item["score"], reverse=True)
 
 
@@ -190,7 +221,7 @@ def manifest_for(candidate):
         "description": candidate["description"][:800].replace("\n", " "),
         "type": "data-layer",
         "format": "declarative",
-        "trust": "community",
+        "trust": "unverified",
         "capabilities": ["data:own", "network:fetch"],
         "category": category,
         "dataSource": {
@@ -250,7 +281,7 @@ This package is repo-ready: copy this directory into a private repository and mo
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--target", type=int, default=250)
-    parser.add_argument("--workers", type=int, default=10)
+    parser.add_argument("--workers", type=int, default=16)
     args = parser.parse_args()
     rows = candidates()
     print(f"discovered {len(rows)} geospatial-looking Socrata candidates")

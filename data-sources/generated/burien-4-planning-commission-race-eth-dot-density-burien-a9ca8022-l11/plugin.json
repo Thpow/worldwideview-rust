@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/tsh3MgS57Cs86wmq/arcgis/rest/services/burien_4_planning_commission/FeatureServer/11/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'race_eth_dot_density_burien' from 'burien_4_planning_commission'.",
+  "format": "declarative",
+  "id": "arcgis.a9ca80223da4.l11",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "burien 4 planning commission \u2014 race eth dot density burien",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a9ca80223da44248944622667532f79a",
+    "arcgisLayerId": 11,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a9ca80223da44248944622667532f79a",
+    "layerName": "race_eth_dot_density_burien",
+    "license": "see upstream item/service terms",
+    "modified": 1713552091000,
+    "numViews": 12009,
+    "owner": "BERK_MapMaker",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/tsh3MgS57Cs86wmq/arcgis/rest/services/burien_4_planning_commission/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

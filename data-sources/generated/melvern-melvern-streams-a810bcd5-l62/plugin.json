@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/Q6wTdPdCh608iNrJ/arcgis/rest/services/Melvern/FeatureServer/62/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Melvern_Streams' from 'Melvern'. Melvern Watershed",
+  "format": "declarative",
+  "id": "arcgis.a810bcd59ddc.l62",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polyline"
+  ],
+  "name": "Melvern \u2014 Melvern Streams",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a810bcd59ddc42f7a282a09a26d9527f",
+    "arcgisLayerId": 62,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a810bcd59ddc42f7a282a09a26d9527f",
+    "layerName": "Melvern_Streams",
+    "license": "see upstream item/service terms",
+    "modified": 1784033582000,
+    "numViews": 17866,
+    "owner": "michael.pegg.kdhe",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/Q6wTdPdCh608iNrJ/arcgis/rest/services/Melvern/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

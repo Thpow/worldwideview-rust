@@ -1,4 +1,4 @@
-# Electric Vehicle Charging Stations (opendata.maryland.gov) (opendata.maryland.gov)
+# Electric Vehicle Charging Stations (3a4751)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

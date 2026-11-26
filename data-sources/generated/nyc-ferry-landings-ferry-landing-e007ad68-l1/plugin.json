@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/8cuieNI8NbqQZQVJ/arcgis/rest/services/NYC_Ferry_Landings_view/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ferry landing' from 'NYC Ferry Landings '. Ferry landings in the New York City Harbor area. Includes landings designated for maritime evacuation.",
+  "format": "declarative",
+  "id": "arcgis.e007ad68889e.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "NYC Ferry Landings \u2014 Ferry landing",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e007ad68889e4ef19b3a2747de501214",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e007ad68889e4ef19b3a2747de501214",
+    "layerName": "Ferry landing",
+    "license": "see upstream item/service terms",
+    "modified": 1704927393000,
+    "numViews": 21368,
+    "owner": "nycem_adminpub",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/8cuieNI8NbqQZQVJ/arcgis/rest/services/NYC_Ferry_Landings_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

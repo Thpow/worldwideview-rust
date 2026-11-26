@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/troncons_rva_gestion_sens_circulation_bus_star/exports/json?limit=5000"
+  },
+  "description": "Cette couche contient les tron\u00e7ons du R\u00e9f\u00e9rentiel Voies et Adresses de Rennes M\u00e9tropole (RVA) renseign\u00e9s par les informations viaires g\u00e9r\u00e9es par Rennes M\u00e9tropole et n\u00e9cessaires \u00e0 la gestion des itin\u00e9raires des bus du R\u00e9seau STAR par la soci\u00e9t\u00e9 Keolis. A ces informations, Keolis ajoute un champ pour d\u00e9roger au sens de circulation g\u00e9n\u00e9ral (pour les automobiles) si celui-ci est diff\u00e9rent pour les bus. Parmi les champs disponibles : - id_troncon : identifiant du tron\u00e7on RVA - mode : mode de circulation (automobile/mixte/mode doux) - vitesse_maxi : vitesse maximale autoris\u00e9e sur le tron\u00e7on - circul_regl : tron\u00e7on concern\u00e9 par une restriction de circulation (zone de rencontre, zone 30...) - hierarchie : hi\u00e9rarchisation des voies automobiles et mixtes - domaine: domanialit\u00e9 du tron\u00e7on - sens_circ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "denomination",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "etat": "etat",
+      "gml_id": "gml_id",
+      "hierarchie": "hierarchie",
+      "id_troncon": "id_troncon",
+      "insee_droit": "insee_droit",
+      "insee_gauche": "insee_gauche",
+      "mode": "mode",
+      "niveau": "niveau"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tronconsrvagestionsenscirculationbus.0062d30f",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Tron\u00e7ons du RVA pour la gestion des sens de circulation des bus par la STAR",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "troncons_rva_gestion_sens_circulation_bus_star",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/troncons_rva_gestion_sens_circulation_bus_star/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

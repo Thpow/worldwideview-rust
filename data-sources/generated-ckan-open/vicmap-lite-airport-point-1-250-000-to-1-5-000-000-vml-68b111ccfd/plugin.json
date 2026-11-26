@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Avmlite_geo_point_label&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "This layer is part of Vicmap Lite and contains point features delineating airport areas. Vicmap Lite datasets are suited for use between scales of 1: 250,000 and 1 : 5 million. The point features were sourced from Vicmap Transport. The level of attribute information and the number of features has been simplified to suit the 1: 250,000 - 1 : 5 million scale range. The concept of a Scale Use Code has been introduced to help control the level of detail displayed. This dataset includes the Civil Aviation Safety Authority (CASA) 3 tier classification. THIS DATASET WAS LAST UPDATED IN SEPTEMBER 2021",
+  "format": "declarative",
+  "id": "ckan-open.australia.68b111ccfd",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Vicmap Lite - Airport Point - 1 \u2014 Vmlite TR Airport WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "vicmap-lite-airport-point-1-250000-to-1-5000000",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2026-07-22T07:05:10.203390",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "d97930b8-48d1-45fc-ab67-4a7bc3310c92",
+    "resourceName": "VMLITE_TR_AIRPORT WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "open-data-platform:vmlite_geo_point_label",
+    "wfsVersion": "2.0.0"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/st_covoiturage_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente par un ponctuel la localisation des aires d\u00e9di\u00e9es au covoiturage dans le p\u00e9rim\u00e8tre des 28 communes de Bordeaux M\u00e9tropole. Il fournit des donn\u00e9es sur le nombre de places de l'aire, sa commune de localisation et l'adresse de l'entr\u00e9e principale, son implantation sur voirie publique ou priv\u00e9e ou en parc-relais, son gestionnaire, son acc\u00e8s libre ou sous condition, le gestionnaire, le domaine public ou priv\u00e9, et pr\u00e9cise si l'\u00e9quipement est en service \u00e0 la date de consultation ou non. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "actif": "actif",
+      "adresse": "adresse",
+      "gid": "gid",
+      "id_local": "id_local",
+      "ident": "ident",
+      "implantation": "implantation",
+      "insee": "insee",
+      "libelle": "libelle"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stcovoituragep.59f8c55e",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Point d'acc\u00e8s \"Covoiturage\"",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "st_covoiturage_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/st_covoiturage_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/VR04g7C6WRYLS9jd/arcgis/rest/services/GBRMPA_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WPOM_Regular_Aircraft_Landing_Areas__arc_' from 'GBRMPA_Data'.",
+  "format": "declarative",
+  "id": "arcgis.bdb449eca54b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "Gbrmpa Data \u2014 WPOM Regular Aircraft Landing Areas arc",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bdb449eca54b4df28057b4490839d2cc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bdb449eca54b4df28057b4490839d2cc",
+    "layerName": "WPOM_Regular_Aircraft_Landing_Areas__arc_",
+    "license": "see upstream item/service terms",
+    "modified": 1537316229000,
+    "numViews": 5072,
+    "owner": "srodgers93",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/VR04g7C6WRYLS9jd/arcgis/rest/services/GBRMPA_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

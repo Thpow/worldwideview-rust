@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/g8JTuLF1CD9M5sY7/arcgis/rest/services/WCCTS_Constraints/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'School' from 'WCCTS Constraints'. WCCTS Constraints",
+  "format": "declarative",
+  "id": "arcgis.edc3a56b5183.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "WCCTS Constraints \u2014 School",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "edc3a56b518345f89e8ed8f7273c0a3d",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=edc3a56b518345f89e8ed8f7273c0a3d",
+    "layerName": "School",
+    "license": "see upstream item/service terms",
+    "modified": 1613405553000,
+    "numViews": 14689,
+    "owner": "BGE_GIS1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/g8JTuLF1CD9M5sY7/arcgis/rest/services/WCCTS_Constraints/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.data.act.gov.au/api/v3/views/p4rg-3jx2/query.geojson?accessType=DOWNLOAD"
+  },
+  "description": "This dataset provides details of the school bus services run by Transport Canberra within the ACT region. Note: this dataset relates to school services which will be implemented as part of the new Transport Canberra network which will be implemented from 29/04/2019 onwards.",
+  "format": "declarative",
+  "id": "ckan-open.australia.b037023253",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "ACT School Bus Services",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "p4rg-3jx2",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.data.act.gov.au/api/v3/views/p4rg-3jx2/query.geojson?accessType=DOWNLOAD",
+    "license": "Other",
+    "modified": "2026-09-30T16:40:20.516545",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "24914c7c-1729-4588-b9a3-a3afbc128c6f",
+    "resourceName": "ACT School Bus Services",
+    "resourceUrl": "https://www.data.act.gov.au/api/v3/views/p4rg-3jx2/query.geojson?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

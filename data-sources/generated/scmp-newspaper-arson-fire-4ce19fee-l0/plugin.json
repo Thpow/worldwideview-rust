@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/jPvZFGMZrt0pGzl2/arcgis/rest/services/SCMP_newspaper/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Arson/Fire' from 'SCMP newspaper'.",
+  "format": "declarative",
+  "id": "arcgis.4ce19feefd99.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "SCMP newspaper \u2014 Arson/Fire",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4ce19feefd99424abc81c6b509f0207d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4ce19feefd99424abc81c6b509f0207d",
+    "layerName": "Arson/Fire",
+    "license": "see upstream item/service terms",
+    "modified": 1703054036000,
+    "numViews": 9697,
+    "owner": "BU_Class_2022-2023",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/jPvZFGMZrt0pGzl2/arcgis/rest/services/SCMP_newspaper/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

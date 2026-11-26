@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=56a33356-d778-447c-8e97-5219a2058b97&limit=5000"
+  },
+  "description": "Yarriambiack Shire Council Silo Art Trail (Points)",
+  "format": "declarative",
+  "id": "ckan-open.australia.0a6f03f7c4",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Silo Art Trail (Points)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "silo-art-trail-points",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/a194240c-9d8e-4943-9dcb-3b3072c88583/resource/56a33356-d778-447c-8e97-5219a2058b97/download/silo-art-locations.csv",
+    "license": "Creative Commons Attribution 2.5 Australia",
+    "modified": "2017-07-21T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "56a33356-d778-447c-8e97-5219a2058b97",
+    "resourceName": "Silo Art Trail (Points)",
+    "resourceUrl": "https://data.gov.au/data/dataset/a194240c-9d8e-4943-9dcb-3b3072c88583/resource/56a33356-d778-447c-8e97-5219a2058b97/download/silo-art-locations.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

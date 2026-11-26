@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/stations-reparation-velo/exports/json?limit=5000"
+  },
+  "description": "Cette couche localise les stations de r\u00e9paration et gonflage pour v\u00e9lo sur le territoire de Rennes M\u00e9tropole. Il s'agit de stations de r\u00e9paration et de gonflage (outillage \u00e0 disposition + gonfleur manom\u00e8tre int\u00e9gr\u00e9) ou de stations de gonflage uniquement (manom\u00e8tre int\u00e9gr\u00e9).",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_creation": "date_creation",
+      "etat": "etat",
+      "gml_id": "gml_id",
+      "gonflage": "gonflage",
+      "objectid": "objectid",
+      "reparation": "reparation"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.stationsreparationvelo.df61e90a",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Stations de r\u00e9paration et gonflage pour v\u00e9lo sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "stations-reparation-velo",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/stations-reparation-velo/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

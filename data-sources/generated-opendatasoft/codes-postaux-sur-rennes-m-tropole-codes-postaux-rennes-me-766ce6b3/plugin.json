@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/codes_postaux_rennes_metropole/exports/json?limit=5000"
+  },
+  "description": "Cette couche de polygones repr\u00e9sente les diff\u00e9rents codes postaux existants sur Rennes M\u00e9tropole et les communes environnantes. L'\u00e9chelle de repr\u00e9sentation est l'emprise communale pour toutes les communes sauf le territoire de la Ville de Rennes qui est d\u00e9coup\u00e9 en 3 codes postaux (35000, 35200 et 35700). La couche utilis\u00e9e pour ce d\u00e9coupage est celle des limites communales r\u00e9f\u00e9rentielles de Rennes M\u00e9tropole : http://portail.sig.rennesmetropole.fr/geonetwork/srv/fre/catalog.search#/metadata/dc03f7c6-d6f3-4b8f-8491-e97ba77defba. Pour s\u00e9lectionner les communes de Rennes M\u00e9tropole, filtrer les polygones sur le champ commune_agglo = 1.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "_uid": "_uid",
+      "code_insee": "code_insee",
+      "code_postal": "code_postal",
+      "commune_agglo": "commune_agglo",
+      "gml_id": "gml_id",
+      "id": "id",
+      "nom": "nom",
+      "x_centrbrg": "x_centrbrg"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.codespostauxrennesmetropole.766ce6b3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Codes postaux sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "codes_postaux_rennes_metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/codes_postaux_rennes_metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

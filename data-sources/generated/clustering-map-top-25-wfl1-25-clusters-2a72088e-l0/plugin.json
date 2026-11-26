@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/ZhGlVAkMcw1MX9ec/arcgis/rest/services/Clustering_Map_top_25__WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '25% Clusters' from 'Clustering Map top 25__WFL1'. Mercer Food Insecurity Clusters 9.20.22",
+  "format": "declarative",
+  "id": "arcgis.2a72088ea289.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Clustering Map top 25 \u2014 25% Clusters",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2a72088ea2894616884d8472176ba681",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2a72088ea2894616884d8472176ba681",
+    "layerName": "25% Clusters",
+    "license": "see upstream item/service terms",
+    "modified": 1787838577000,
+    "numViews": 10004,
+    "owner": "equiroz_thtnj",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/ZhGlVAkMcw1MX9ec/arcgis/rest/services/Clustering_Map_top_25__WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

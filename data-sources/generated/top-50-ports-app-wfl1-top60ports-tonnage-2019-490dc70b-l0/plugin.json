@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/njRHYVhl2CMXMsap/arcgis/rest/services/Top_50_Ports_APP_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Top60Ports_Tonnage_2019' from 'Top_50_Ports_APP_WFL1'. This map represents the top 50 coastal ports in the United States based on annual tonnage of imports and exports. With the increasing draft of vessels exceeding 50 to 60 feet, top ports are seeking means to reduce uncertainty of sea floor depth, and predict navigational constraints.",
+  "format": "declarative",
+  "id": "arcgis.490dc70b81c0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Top 50 Ports APP \u2014 Top60Ports Tonnage 2019",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "490dc70b81c0438796fa5b0f477d27ef",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=490dc70b81c0438796fa5b0f477d27ef",
+    "layerName": "Top60Ports_Tonnage_2019",
+    "license": "see upstream item/service terms",
+    "modified": 1589266129000,
+    "numViews": 7239,
+    "owner": "ChristinaBelton",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/njRHYVhl2CMXMsap/arcgis/rest/services/Top_50_Ports_APP_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

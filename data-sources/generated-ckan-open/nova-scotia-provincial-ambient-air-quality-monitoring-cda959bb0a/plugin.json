@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.novascotia.ca/api/geospatial/3bbm-drnh?method=export&format=GeoJSON"
+  },
+  "description": "Nova Scotia provincial ambient air quality monitoring stations, including locations and other attributes.",
+  "format": "declarative",
+  "id": "ckan-open.canada.cda959bb0a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Nova Scotia Provincial Ambient Air Quality Monitoring Stations \u2014 Nova Scotia Provincial Ambient",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "5d535c5b-d191-31cd-60cd-5cd466570b25",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.novascotia.ca/api/geospatial/3bbm-drnh?method=export&format=GeoJSON",
+    "license": "Open Government Licence \u2013 Nova Scotia",
+    "modified": "2026-11-11T17:33:33.696604",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "dca649f4-b309-4a7a-ad72-ae74b4671287",
+    "resourceName": "Nova Scotia Provincial Ambient Air Quality Monitoring Stations (Geojson)",
+    "resourceUrl": "https://data.novascotia.ca/api/geospatial/3bbm-drnh?method=export&format=GeoJSON",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

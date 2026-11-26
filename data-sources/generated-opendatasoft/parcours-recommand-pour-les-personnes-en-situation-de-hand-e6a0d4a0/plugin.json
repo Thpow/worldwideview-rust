@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/voies_pmr_noel/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es repr\u00e9sente un plan de l'itin\u00e9raire conseill\u00e9 pour visiter le march\u00e9 de No\u00ebl en toute autonomie. Il est bas\u00e9 sur les voies issues du jeu de donn\u00e9es R\u00e9f\u00e9rentiel des voies . A noter, pour les besoins de la cartographie les g\u00e9om\u00e9tries des rues Grand'Rue et Quai des Bateliers ont \u00e9t\u00e9 modifi\u00e9es et ajust\u00e9es. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_eurometropole": "code_eurometropole",
+      "id_voie": "id_voie",
+      "libelle_complet_voie": "libelle_complet_voie",
+      "libelle_typographique": "libelle_typographique",
+      "libelle_voie": "libelle_voie",
+      "nom_commune": "nom_commune",
+      "numero_commune": "numero_commune",
+      "numero_departement": "numero_departement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.voiespmrnoel.e6a0d4a0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Parcours recommand\u00e9 pour les personnes en situation de handicap",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "voies_pmr_noel",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/voies_pmr_noel/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

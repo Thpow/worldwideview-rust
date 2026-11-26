@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/HpEsBWdtIcqCSe9e/arcgis/rest/services/D19DataCenterMapupdate/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'D19DataCenterMapupdate' from 'D1.9 Data Center Map'. D1.9 Data Center Map",
+  "format": "declarative",
+  "id": "arcgis.4b457fa4a525.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "D1.9 Data Center Map \u2014 D19 Data Center Mapupdate",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4b457fa4a5254591b2dffe04b1f15d86",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4b457fa4a5254591b2dffe04b1f15d86",
+    "layerName": "D19DataCenterMapupdate",
+    "license": "see upstream item/service terms",
+    "modified": 1655209340000,
+    "numViews": 10827,
+    "owner": "diana_plan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/HpEsBWdtIcqCSe9e/arcgis/rest/services/D19DataCenterMapupdate/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

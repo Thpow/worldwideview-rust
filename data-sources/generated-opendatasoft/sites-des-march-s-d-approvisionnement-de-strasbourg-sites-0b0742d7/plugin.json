@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/sites-marches-d-approvisionnement/exports/json?limit=5000"
+  },
+  "description": " Cette donn\u00e9e concerne les sites de march\u00e9s d'approvisionnement hebdomadaires. Un site de march\u00e9 repr\u00e9sente la surface situ\u00e9e sur le domaine public destin\u00e9e au commerce de d\u00e9tail alimentaire et non alimentaire pour des commer\u00e7ants non s\u00e9dentaires professionnels. Il correspond \u00e0 l'emprise du march\u00e9, son p\u00e9rim\u00e8tre g\u00e9ographique englobant l'ensemble des emplacements. Ils sont au nombre de 23 sur la commune de Strasbourg \u00e9tal\u00e9s sur les jours de la semaine sauf le dimanche. Les march\u00e9s de la Ville de Strasbourg sont r\u00e9gis ( organisation et attribution des emplacements ) par le r\u00e8glement du 7 juillet 2015. Cette donn\u00e9e est cr\u00e9\u00e9e et mise \u00e0 jour par le service Domaine Public \u00e0 la direction R\u00e9glementation urbaine. Consulter la fiche de m\u00e9tadonn\u00e9es Ce jeu de donn\u00e9es peut \u00eatre associ\u00e9 au jeu March\u00e9s d",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_marche",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code4": "code4",
+      "date_maj": "date_maj",
+      "heure": "heure",
+      "id_site_marche": "id_site_marche",
+      "jour": "jour",
+      "nom_marche": "nom_marche"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.sitesmarchesdapprovisionnement.0b0742d7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Sites des march\u00e9s d'approvisionnement de Strasbourg",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sites-marches-d-approvisionnement",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/sites-marches-d-approvisionnement/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

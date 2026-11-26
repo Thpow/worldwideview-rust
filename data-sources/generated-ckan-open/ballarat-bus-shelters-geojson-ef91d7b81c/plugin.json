@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/ballarat-bus-shelters/exports/geojson"
+  },
+  "description": "This dataset describes the type and location of bus shelters located in Ballarat. The information was collected as the shelters were constructed. The intended use of the information is to inform the public of the locations of Ballarat's bus shelters. This dataset is typically updated monthly on an automated schedule.",
+  "format": "declarative",
+  "id": "ckan-open.australia.ef91d7b81c",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Ballarat Bus Shelters \u2014 Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "ballarat-bus-shelters",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/ballarat-bus-shelters",
+    "license": "Other (Open)",
+    "modified": "2024-02-12T00:09:17.642963",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "afc70d8f-180b-49e0-b975-5547c10560cb",
+    "resourceName": "GEOJSON",
+    "resourceUrl": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/ballarat-bus-shelters/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

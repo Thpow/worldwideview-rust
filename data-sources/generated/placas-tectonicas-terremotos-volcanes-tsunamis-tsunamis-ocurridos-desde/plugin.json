@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services4.arcgis.com/E7lxuAIsnIhy1IyZ/arcgis/rest/services/placas_tectonicas_terremotos_volcanes_tsunamis/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Tsunamis ocurridos desde el a\u00f1o 1' from 'placas_tectonicas_terremotos_volcanes_tsunamis'. Mapa escolar (alumnos 12-16 a\u00f1os) para identificar las placas tect\u00f3nicas terrestres y relacionarlas con la ocurrencia de erupciones volc\u00e1nicas, terremotos y tsunamis",
+  "format": "declarative",
+  "id": "arcgis.4017e847c684.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "placas tectonicas terremotos volcanes tsunamis \u2014 Tsunamis ocurridos desde el a\u00f1o 1",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4017e847c6844954a278c1dc6c96a9fa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4017e847c6844954a278c1dc6c96a9fa",
+    "layerName": "Tsunamis ocurridos desde el a\u00f1o 1",
+    "license": "see upstream item/service terms",
+    "modified": 1571817818000,
+    "numViews": 14920,
+    "owner": "jvelillagil_cmzgz",
+    "packageVersion": 1,
+    "serviceUrl": "https://services4.arcgis.com/E7lxuAIsnIhy1IyZ/arcgis/rest/services/placas_tectonicas_terremotos_volcanes_tsunamis/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

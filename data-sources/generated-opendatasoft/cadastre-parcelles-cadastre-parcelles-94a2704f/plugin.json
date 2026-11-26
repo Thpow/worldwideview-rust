@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/cadastre-parcelles/exports/json?limit=5000"
+  },
+  "description": "Cette couche de polygones permet d'identifier les parcelles du plan cadastral. La parcelle est l\u2019unit\u00e9 cadastrale de base. C\u2019est un terrain d\u2019un seul tenant situ\u00e9 dans un m\u00eame lieu-dit et appartenant \u00e0 un m\u00eame propri\u00e9taire. Descriptif des champs : ogc_fid : identification unique des enregistrements lot : code du lot de traitement des donn\u00e9es, normalement : ann\u00e9e + mois de traitement des donn\u00e9es inspireid : identifiant unique de la parcelle au niveau europ\u00e9en parcelle : identifiant unique de la parcelle commune : code DGFiP de la commune section : code DGFiP de la section section_txt : lettre(s) de section seules parcelle_txt: num\u00e9ro de parcelle seul supf : Contenance cadastrale ssurf : Surface calcul\u00e9e SIG ssurfb : Surface b\u00e2tie calcul\u00e9e SIG scos : Emprise au sol calcul\u00e9e SIG",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commune": "commune",
+      "gml_id": "gml_id",
+      "inspireid": "inspireid",
+      "lot": "lot",
+      "ogc_fid": "ogc_fid",
+      "parcelle": "parcelle",
+      "section": "section",
+      "section_txt": "section_txt"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cadastreparcelles.94a2704f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cadastre \u2014 Parcelles",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "cadastre-parcelles",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/cadastre-parcelles/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/IAQQkLXctKHrf8Av/arcgis/rest/services/2012_Solar_PEIS_data/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'developable_area_sez_2012' from '2012 Solar PEIS data'. Data from BLM's site for 2012 Solar PEIS. https://blmsolar.anl.gov/maps/solar-peis/",
+  "format": "declarative",
+  "id": "arcgis.103dd85fd343.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "2012 Solar PEIS data \u2014 developable area sez 2012",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "103dd85fd3434d059099c108c8b5f8a7",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=103dd85fd3434d059099c108c8b5f8a7",
+    "layerName": "developable_area_sez_2012",
+    "license": "see upstream item/service terms",
+    "modified": 1690578450000,
+    "numViews": 23080,
+    "owner": "TWSAdmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/IAQQkLXctKHrf8Av/arcgis/rest/services/2012_Solar_PEIS_data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

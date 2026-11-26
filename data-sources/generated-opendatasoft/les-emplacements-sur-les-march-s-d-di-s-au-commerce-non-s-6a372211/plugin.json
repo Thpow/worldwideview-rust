@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/les-emplacements-sur-les-marches-dedies-au-commerce-non-sedentaire-sur-la-ville-/exports/json?limit=5000"
+  },
+  "description": "Cette couche localise les emplacements disponibles pour les commer\u00e7ants non s\u00e9dentaires sur les diff\u00e9rents march\u00e9s de la ville de Rennes. L'ensemble des emplacements commercialis\u00e9s sont g\u00e9o-r\u00e9f\u00e9renc\u00e9s sur ces march\u00e9s exception faite du march\u00e9 des Halles Centrales et du march\u00e9 des Brocanteurs. Liste des attributs : - nom_march\u00e9 : nom du march\u00e9 - numero_emplacement : num\u00e9ro de l'emplacement dans le march\u00e9 - commer\u00e7ant : type de commer\u00e7ant - lb_activite : activit\u00e9 commerciale pratiqu\u00e9e sur l'emplacement - lb_groupe : cat\u00e9gorie d'activit\u00e9 commerciale pratiqu\u00e9e sur l'emplacement",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_marche",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "commercant": "commercant",
+      "gml_id": "gml_id",
+      "id": "id",
+      "id_activite": "id_activite",
+      "id_marche": "id_marche",
+      "lb_activite": "lb_activite",
+      "nom_marche": "nom_marche",
+      "numero_emplacement": "numero_emplacement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lesemplacementssurlesmarchesdediesau.6a372211",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Les emplacements sur les march\u00e9s d\u00e9di\u00e9s au commerce non s\u00e9dentaire sur la ville de Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "les-emplacements-sur-les-marches-dedies-au-commerce-non-sedentaire-sur-la-ville-",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/les-emplacements-sur-les-marches-dedies-au-commerce-non-sedentaire-sur-la-ville-/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

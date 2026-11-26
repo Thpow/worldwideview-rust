@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/2exN3kG1f2h7coIQ/arcgis/rest/services/Flash_Flood_Project_-_HUC_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HUC-10 Boundaries' from 'Flash Flood Project - HUC Data'. A summary of variables used for calculating flash flood risk at the USGS HUC-8 and HUC-10 watershed levels. The original HUC data was obtained from the USGS NHDPlusHR Datasets for the Great Basin (HUC 16), Upper (HUC 14), and Lower Colorado River (HUC 15) Basins.",
+  "format": "declarative",
+  "id": "arcgis.2a08d10629b8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Flash Flood Project - HUC Data \u2014 HUC-10 Boundaries",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2a08d10629b8477d9c5dd5926cb10bd9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2a08d10629b8477d9c5dd5926cb10bd9",
+    "layerName": "HUC-10 Boundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1785440113000,
+    "numViews": 5076,
+    "owner": "u1427237@utah.edu_UofU",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/2exN3kG1f2h7coIQ/arcgis/rest/services/Flash_Flood_Project_-_HUC_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

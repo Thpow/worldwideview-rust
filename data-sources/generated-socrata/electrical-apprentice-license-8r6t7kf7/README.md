@@ -1,0 +1,13 @@
+# Electrical Apprentice License
+
+WorldWideView data-source package generated from the Socrata open-data discovery catalog.
+
+- Plugin ID: `socrata.8r6t7kf7.74ca5f49`
+- Source: https://data.montgomerycountymd.gov/d/8r6t-7kf7
+- Portal domain: `data.montgomerycountymd.gov`
+- Resource ID: `8r6t-7kf7`
+- Discovery term: `electric`
+- Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
+- License: source portal terms; verify before redistribution
+
+This package is repo-ready: copy this directory into a private repository and mount or vendor it under a directory listed in `WWV_DATA_SOURCE_DIRS`.

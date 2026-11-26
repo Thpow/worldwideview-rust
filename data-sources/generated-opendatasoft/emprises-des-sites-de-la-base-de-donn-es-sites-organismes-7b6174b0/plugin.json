@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/emprises_sites/exports/json?limit=5000"
+  },
+  "description": "Cette couche de donn\u00e9es localise l'emprise de certains sites contenus dans la base de donn\u00e9es Sites &amp; Organismes. Elle couvre l'ensemble du territoire de Rennes M\u00e9tropole. Elle poss\u00e8de plusieurs repr\u00e9sentations disponibles dans les formats list\u00e9s ci-dessous permettant d'afficher les \u00e9quipements sous forme d'emprise ou encore de mettre en avant certains \u00e9quipements suivant leur th\u00e9matique. Ainsi, il est possible d'afficher : - les noms des \u00e9quipements bas\u00e9 sur les noms figurant sur les plans de ville des communes de Rennes M\u00e9tropole - l'emprise de tous les \u00e9quipements de la couche sous forme d'un cache blanc - les emprises suivant les th\u00e8mes de Sites &amp; Organismes (sport, sant\u00e9, culture, \u00e9ducation,...) L'attribut id_site permet de joindre ces emprises aux sites de la base Sites &amp;",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "etat_site": "etat_site",
+      "gml_id": "gml_id",
+      "id_activite_principale": "id_activite_principale",
+      "id_site": "id_site",
+      "id_theme_principal": "id_theme_principal",
+      "nom": "nom",
+      "nom_theme_principal": "nom_theme_principal"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.emprisessites.7b6174b0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Emprises des Sites de la base de donn\u00e9es Sites & Organismes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "emprises_sites",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/emprises_sites/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

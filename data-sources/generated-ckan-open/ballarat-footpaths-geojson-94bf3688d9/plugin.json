@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/ballarat-footpaths/exports/geojson"
+  },
+  "description": "This dataset describes the type and location of footpaths located in Ballarat. The information was collected as the footpaths were constructed. The intended use of the information is to inform the public of the locations of Ballarat's footpaths. This dataset is typically updated weekly on an automated schedule.",
+  "format": "declarative",
+  "id": "ckan-open.australia.94bf3688d9",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Ballarat Footpaths \u2014 Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "ballarat-footpaths1",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/ballarat-footpaths",
+    "license": "Other (Open)",
+    "modified": "2025-01-10T01:38:02.920349",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "e153ccab-98d9-5fcf-9122-e0cf59c0b358",
+    "resourceName": "GEOJSON",
+    "resourceUrl": "https://data.ballarat.vic.gov.au/api/v2/catalog/datasets/ballarat-footpaths/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

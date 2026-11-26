@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.bayareametro.gov/resource/h28x-ywyp.json?$limit=5000"
+  },
+  "description": "Locations of commercial restaurants within the source domain of Richmond/North Richmond/San Pablo area that were modeled in support of the AB617 \"Path to Clean Air\" CERP. \u00a0The restaurant list obtained from InfoUSA in 2019 excludes establishments that do not cook meat such as bakeries, sandwich shops and pizza parlors.",
+  "format": "declarative",
+  "id": "socrata.h28xywyp.5ecde4f9",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "AB617 \"Path to Clean Air\" - Restaurants",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "restaurant",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.bayareametro.gov/d/h28x-ywyp",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "h28x-ywyp",
+    "sourceDomain": "data.bayareametro.gov",
+    "updateStrategy": "poll"
+  }
+}

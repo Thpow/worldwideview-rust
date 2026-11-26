@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/perimetresqaa/exports/json?limit=5000"
+  },
+  "description": " Les Jeux au service de la mise en accessibilit\u00e9 de Paris Afin d\u2019acc\u00e9l\u00e9rer la mise en accessibilit\u00e9 de la capitale, la Ville de Paris se mobilise \u00e0 travers la d\u00e9marche Quartiers d\u2019accessibilit\u00e9 augment\u00e9e. D\u2019ici les Jeux Olympiques et Paralympiques, 17 quartiers \u00ab exemplaires \u00bb, un dans chaque arrondissement, permettront aux Parisiens et aux visiteurs, quelle que soit leur situation (familles avec poussettes, personnes \u00e2g\u00e9es, personnes en situation de handicap...), de se d\u00e9placer plus facilement pour acc\u00e9der \u00e0 un ensemble de services publics essentiels, disponibles dans un rayon de moins d\u2019un quart d\u2019heure \u00e0 pied. Un h\u00e9ritage concret et inclusif de Paris 2024 ! En savoir plus : https://www.paris.fr/pages/bientot-un-quartier-d-accessibilite-augmentee-dans-chaque-arrondissement-24457 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "sect_adm",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "sect_adm": "sect_adm",
+      "st_perimeter_shape": "st_perimeter_shape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.perimetresqaa.b66c5995",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tre des quartiers d'accessibilit\u00e9 augment\u00e9e",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "perimetresqaa",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/perimetresqaa/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

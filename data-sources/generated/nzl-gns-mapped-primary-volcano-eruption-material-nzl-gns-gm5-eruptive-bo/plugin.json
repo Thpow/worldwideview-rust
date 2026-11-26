@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/X3qSy0bYVFfbfwMe/arcgis/rest/services/NZL_GNS_Mapped_Primary_Volcano_Eruption_Material/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NZL_GNS_GM5_eruptive_boundaries' from 'NZL_GNS_Mapped_Primary_Volcano_Eruption_Material'. This collection of data contains the mapped expression of primary volcanic units present at or near the surface and comprises polygons with attributes describing the rock type, age and stratigraphic nomenclature and their boundaries classified in terms of contact type, accuracy and exposure. The data have been extracted from the geological maps of ",
+  "format": "declarative",
+  "id": "arcgis.2bc808df43e2.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "NZL GNS Mapped Primary Volcano Eruption Material \u2014 NZL GNS GM5 eruptive boundaries",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2bc808df43e24443b0b9498606074b5d",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2bc808df43e24443b0b9498606074b5d",
+    "layerName": "NZL_GNS_GM5_eruptive_boundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1655786378000,
+    "numViews": 24467,
+    "owner": "gns_gmsr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/X3qSy0bYVFfbfwMe/arcgis/rest/services/NZL_GNS_Mapped_Primary_Volcano_Eruption_Material/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

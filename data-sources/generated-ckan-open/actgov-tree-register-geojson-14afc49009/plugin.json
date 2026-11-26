@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://actmapi-actgov.opendata.arcgis.com/api/download/v1/items/3886f145a44f43e6a1a4b061b532d4c2/geojson?layers=1"
+  },
+  "description": "This polygon dataset shows the locations of provisionally registered and registered trees in the Australian Capital Territory. These trees are protected under the Urban Forest Act 2023. City Services, City and Environment Directorate (CED) administer the Urban Forest Act 2023. Both provisionally registered and registered trees are protected. Approval must be received before pruning or any other activity that could cause damage to a protected tree. The ACT Tree Register has been established to protect trees of individual importance across the built-up urban area. The ACT Tree Register can be found on the CED website. A registered tree has been identified as being exceptional for it\u2019s: - Natural or cultural heritage values; - Landscape and aesthetic value; and/or - Scientific and ecological ",
+  "format": "declarative",
+  "id": "ckan-open.australia.14afc49009",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "ACTGOV Tree Register \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "actgov-tree-register",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://actmapi-actgov.opendata.arcgis.com/api/download/v1/items/3886f145a44f43e6a1a4b061b532d4c2/geojson?layers=1",
+    "license": "Other",
+    "modified": "2026-10-01T00:32:33.257784",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "2e14981b-ed6c-49fd-a98f-a25b0c69f0a2",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://actmapi-actgov.opendata.arcgis.com/api/download/v1/items/3886f145a44f43e6a1a4b061b532d4c2/geojson?layers=1",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

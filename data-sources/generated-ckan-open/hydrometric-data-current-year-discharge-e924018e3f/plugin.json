@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.env.gov.bc.ca/wsd/data_searches/water/Discharge.csv"
+  },
+  "description": "Height of Gauge (Stage): The height of the water above a set reference level measured in metres (m). The river stage is related to discharge but not equivalent and more information (i.e. a ratings curve) is required to calculate discharge from river stage. Discharge: The amount of water flowing through a stream, river or creek at any given time. Discharge is typically measured in units of cubic meters per second (m3/s) .",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": " Latitude",
+    "longitude": " Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.e924018e3f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Hydrometric data \u2014 Current Year Discharge",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "9d9daae1-b379-4c92-b96d-6a81455caa74",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.env.gov.bc.ca/wsd/data_searches/water/Discharge.csv",
+    "license": "Open Government Licence - British Columbia",
+    "modified": "2026-04-17T15:33:43.563797",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "05b88202-cd48-4bda-9f2d-0313d45715e4",
+    "resourceName": "Current Year Discharge",
+    "resourceUrl": "https://www.env.gov.bc.ca/wsd/data_searches/water/Discharge.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

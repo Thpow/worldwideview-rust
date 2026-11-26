@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/SgB3dZDkkUxpEHxu/arcgis/rest/services/PiracyTimeSeries/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Piracy Incidents' from 'PiracyTimeSeries'. Time-enabled Modern Piracy layers broken down by type of attack",
+  "format": "declarative",
+  "id": "arcgis.5b3e5034dfc3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Piracy Time Series \u2014 Piracy Incidents",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5b3e5034dfc340e1b0608c48ca40edab",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5b3e5034dfc340e1b0608c48ca40edab",
+    "layerName": "Piracy Incidents",
+    "license": "see upstream item/service terms",
+    "modified": 1564172543000,
+    "numViews": 15852,
+    "owner": "JackHorton",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/SgB3dZDkkUxpEHxu/arcgis/rest/services/PiracyTimeSeries/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

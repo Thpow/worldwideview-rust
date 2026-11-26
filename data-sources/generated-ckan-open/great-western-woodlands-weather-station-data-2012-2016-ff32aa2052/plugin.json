@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://shared.tern.org.au/attachment/16efa0b9-8b91-46c9-8229-65a437412f89/Great_western_Woodlands_weather_station_data.csv"
+  },
+  "description": "Data on weather conditions at the Great Western Woodlands site collected between 2012 - 2016. Data includes half-hourly records of radiation and net radiation at 3 m (2012) and 36 m (2013 - 2016), mean wind speed and wind direction at 3 m (2012) and 36 m (2013 - 2016), air temperature and relative humidity at 3 m (2012) and 36 m (2013 - 2016), atmospheric pressure at 3 m (2012) and 36 m (2013 - 2016), ground heat flux at -8cm, and rainfall at 0.5m",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.ff32aa2052",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Great western Woodlands weather station data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "great-western-woodlands-weather-station-data-2012-2016",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://shared.tern.org.au/attachment/16efa0b9-8b91-46c9-8229-65a437412f89/Great_western_Woodlands_weather_station_data.csv",
+    "license": "notspecified",
+    "modified": "2026-06-13T12:08:59.809592",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "71c57b74-338f-4d64-83ba-afd6e61921d6",
+    "resourceName": "Great_western_Woodlands_weather_station_data",
+    "resourceUrl": "https://shared.tern.org.au/attachment/16efa0b9-8b91-46c9-8229-65a437412f89/Great_western_Woodlands_weather_station_data.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

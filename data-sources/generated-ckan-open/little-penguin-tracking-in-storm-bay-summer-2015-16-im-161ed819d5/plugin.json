@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://geoserver.imas.utas.edu.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=imas%3AOC_LPhillips_LittlePenguin_GPS_tracks_DATA&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "This data contains at-sea GPS tracks of little penguins (Eudyptula minor) tagged at three colonies around Storm Bay, Tasmania (Boronia Beach, Wedge Island and Bruny Island Neck) over the 2015/16 summer breeding season. This data was collected as part of an honours thesis submitted in 2016.",
+  "format": "declarative",
+  "id": "ckan-open.australia.161ed819d5",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Little penguin tracking in Storm Bay - Summer 2015/16 \u2014 OC LPhillips Little Penguin GPS tracks",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "little-penguin-tracking-in-storm-bay-summer-2015-162",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://geoserver.imas.utas.edu.au/geoserver/wfs",
+    "license": "notspecified",
+    "modified": "2026-09-03T23:13:23.874687",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "dfe58c0e-b7ab-4cf3-b7e6-9d5e3d85c2dc",
+    "resourceName": "imas:OC_LPhillips_LittlePenguin_GPS_tracks_DATA",
+    "resourceUrl": "https://geoserver.imas.utas.edu.au/geoserver/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "imas:OC_LPhillips_LittlePenguin_GPS_tracks_DATA",
+    "wfsVersion": "2.0.0"
+  }
+}

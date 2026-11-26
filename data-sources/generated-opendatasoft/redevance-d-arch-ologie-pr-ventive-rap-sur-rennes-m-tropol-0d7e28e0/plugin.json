@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/redevance_archeologie_preventive/exports/json?limit=5000"
+  },
+  "description": "Cette couche de polygones recense les p\u00e9rim\u00e8tres de la redevance d'arch\u00e9ologie pr\u00e9ventive (RAP) sur Rennes M\u00e9tropole. La Redevance d'Arch\u00e9ologie Pr\u00e9ventive (RAP) est destin\u00e9e \u00e0 financer les fouilles arch\u00e9ologiques (cf. Article L524-7 du Code du Patrimoine, modifi\u00e9 par LOI n\u00b02011-1978 du 28/12/2011 - art. 79 (V)). Un entrepreneur public ou priv\u00e9, ou un particulier, qui pr\u00e9voit de faire des travaux de construction touchant le sous-sol, et soumis \u00e0 autorisation ou \u00e0 d\u00e9claration pr\u00e9alable, doit verser une redevance d'arch\u00e9ologie pr\u00e9ventive (RAP) destin\u00e9e \u00e0 financer les fouilles arch\u00e9ologiques. Le versement de cette redevance et son calcul d\u00e9pendent de la nature du projet de construction. La taxe n'est applicable qu'une seule fois par construction. Cette donn\u00e9e est issue des informations r\u00e9cup\u00e9",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "archive": "archive",
+      "code_insee": "code_insee",
+      "datedecis": "datedecis",
+      "datedecism": "datedecism",
+      "etape": "etape",
+      "gml_id": "gml_id",
+      "id_rap": "id_rap",
+      "taux": "taux"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.redevancearcheologiepreventive.0d7e28e0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Redevance d'arch\u00e9ologie pr\u00e9ventive (RAP) sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "redevance_archeologie_preventive",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/redevance_archeologie_preventive/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

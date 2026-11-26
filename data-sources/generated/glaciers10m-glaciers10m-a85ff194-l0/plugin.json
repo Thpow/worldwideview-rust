@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/9APRkIRKZGZIpPJP/arcgis/rest/services/Glaciers10m/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Glaciers10m' from 'Glaciers10m'.",
+  "format": "declarative",
+  "id": "arcgis.a85ff1941d60.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Glaciers10m",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a85ff1941d6041bfa0bf21f0645bb24c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a85ff1941d6041bfa0bf21f0645bb24c",
+    "layerName": "Glaciers10m",
+    "license": "see upstream item/service terms",
+    "modified": 1566391493000,
+    "numViews": 10659,
+    "owner": "bvagts_NOVA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/9APRkIRKZGZIpPJP/arcgis/rest/services/Glaciers10m/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

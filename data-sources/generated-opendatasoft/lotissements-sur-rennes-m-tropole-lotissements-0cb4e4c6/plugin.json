@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/lotissements/exports/json?limit=5000"
+  },
+  "description": "Un lotissement est une division fonci\u00e8re (d\u00e8s la premi\u00e8re division) r\u00e9alis\u00e9e en vue de construire, selon sa localisation ou la pr\u00e9sence de voies, d\u2019espaces ou d\u2019\u00e9quipements communs internes, rel\u00e8vera soit d\u2019une d\u00e9claration pr\u00e9alable soit d\u2019un permis d\u2019am\u00e9nager (http://www.developpement-durable.gouv.fr, 09/2016). \u00abConstitue un lotissement la division en propri\u00e9t\u00e9 ou en jouissance d\u2019une unit\u00e9 fonci\u00e8re ou de plusieurs unit\u00e9s fonci\u00e8res contigu\u00ebs ayant pour objet d\u2019en d\u00e9tacher un ou plusieurs lots destin\u00e9s \u00e0 \u00eatre b\u00e2tis \u00bb (Article L.442-1 du code de l'urbanisme). * Aussi, pour pr\u00e9cision, un lotissement est d\u00e9finit selon diff\u00e9rents crit\u00e8res : - Crit\u00e8re intentionnel : \"division pour d\u00e9tacher un ou plusieurs lots destin\u00e9s \u00e0 \u00eatre b\u00e2tis quelle que soit la nature du b\u00e2timent (habitations, b\u00e2timents ag",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_lot",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "datedecis": "datedecis",
+      "decis": "decis",
+      "id_lot": "id_lot",
+      "nb_lot": "nb_lot",
+      "nom_lot": "nom_lot",
+      "num_ads": "num_ads",
+      "type_lot": "type_lot"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lotissements.0cb4e4c6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Lotissements sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lotissements",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/lotissements/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

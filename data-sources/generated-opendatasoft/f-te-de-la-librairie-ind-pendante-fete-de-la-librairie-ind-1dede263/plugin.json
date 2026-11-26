@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/fete-de-la-librairie-independante-2021/exports/json?limit=5000"
+  },
+  "description": " Carte des librairies franciliennes participant \u00e0 la 23e \u00e9dition de la F\u00eate de la Librairie ind\u00e9pendante le samedi 24 avril 2021. Chaque librairie participante offre une rose et un livre \u00e0 ses clients (dans la limite des stocks). Pour cette \u00e9dition, le livre offert retrace l'histoire de la loi du prix unique du livre. Les adresses ont \u00e9t\u00e9 g\u00e9olocalis\u00e9es avec l'API de la Base adresse nationale. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "name",
+    "latitude": "ban.lat",
+    "longitude": "ban.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "departement": "departement",
+      "name": "name",
+      "region": "region",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fetedelalibrairieindependante2021.1dede263",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "F\u00eate de la librairie ind\u00e9pendante",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fete-de-la-librairie-independante-2021",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "ban",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/fete-de-la-librairie-independante-2021/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

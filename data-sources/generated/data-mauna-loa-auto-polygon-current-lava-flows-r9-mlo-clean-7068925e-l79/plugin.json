@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/Data_Mauna_Loa_Auto_Polygon_Current_Lava_Flows_HVO/FeatureServer/79/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'mlo_clean' from 'Data - Mauna Loa - Auto - Polygon - Current Lava Flows (R9)'. Automatically updated feature service displaying data for the 2022 Mauna Loa eruption provided by the Hawaii Volcano Observatory",
+  "format": "declarative",
+  "id": "arcgis.7068925ee9be.l79",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Data - Mauna Loa - Auto - Polygon - Current Lava Flows (R9) \u2014 mlo clean",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7068925ee9be43daa110a4dcaf49bdc5",
+    "arcgisLayerId": 79,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7068925ee9be43daa110a4dcaf49bdc5",
+    "layerName": "mlo_clean",
+    "license": "see upstream item/service terms",
+    "modified": 1671082461000,
+    "numViews": 19582,
+    "owner": "FEMA_Region9_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/Data_Mauna_Loa_Auto_Polygon_Current_Lava_Flows_HVO/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

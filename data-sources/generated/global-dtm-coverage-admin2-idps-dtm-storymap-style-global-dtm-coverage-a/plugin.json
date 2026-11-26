@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/QYf5PkPqzJKVzrmF/arcgis/rest/services/Global_DTM_Data_Admin2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Global DTM Coverage Admin2: IDPs' from 'Global DTM Coverage Admin2: IDPs (DTM StoryMap style)'. Global Displacement Tracking Matrix (DTM) Data: Internally Displaced Persons and Returnees data aggregated at administrative level 2 based on available data",
+  "format": "declarative",
+  "id": "arcgis.384fdf17d741.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Global DTM Coverage Admin2 \u2014 IDPs",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "384fdf17d74147b5a20a999bd62236ca",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=384fdf17d74147b5a20a999bd62236ca",
+    "layerName": "Global DTM Coverage Admin2: IDPs",
+    "license": "see upstream item/service terms",
+    "modified": 1758327803000,
+    "numViews": 13974,
+    "owner": "mbakr_dtm",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/QYf5PkPqzJKVzrmF/arcgis/rest/services/Global_DTM_Data_Admin2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/referentiel_adresse_eurometrostras/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es a \u00e9t\u00e9 con\u00e7u comme r\u00e9f\u00e9rentiel d'adresse \u00e0 destination des applications : sa structure est amen\u00e9e \u00e0 \u00eatre compl\u00e9t\u00e9e en fonction des besoins. Pour chaque adresse il contient notamment les informations suivantes: - code postal - code insee - nom de l'iris et son identifiant - nom du QPV - nom des quartiers de Strasbourg selon diff\u00e9rents d\u00e9coupages - territoires de la DSSJ (Direction solidarit\u00e9s, sant\u00e9, jeunesse) - identifiant et nom du bureau de vote sur Strasbourg - code du canton, nom du canton et circonscription l\u00e9gislative (Sur Strasbourg l'information vient de la base de donn\u00e9e li\u00e9e au bureau de vote). Pour les autres communes l'information vient d'une table de correspondance du site data.gouv.fr - nom et adresse du centre m\u00e9dico-social sur Strasbourg ( Jeu de donn\u00e9es s",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_pt.lat",
+    "longitude": "geo_pt.lon",
+    "properties": {
+      "code_postal": "code_postal",
+      "id_voie": "id_voie",
+      "nom_commune": "nom_commune",
+      "nom_rue": "nom_rue",
+      "numero": "numero",
+      "numero_seul": "numero_seul",
+      "numero_suffixe": "numero_suffixe",
+      "position": "position"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.referentieladresseeurometrostras.289e1581",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9f\u00e9rentiel adresse Eurom\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "referentiel_adresse_eurometrostras",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_pt",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/referentiel_adresse_eurometrostras/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

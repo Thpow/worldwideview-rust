@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/vo_gp_anom_espub_pmr/exports/json?limit=5000"
+  },
+  "description": " Le relev\u00e9 des anomalies sur l'espace public pour l'accessibilit\u00e9 aux Personnes \u00e0 Mobilit\u00e9 R\u00e9duite (PMR) constitue un des \u00e9l\u00e9ments du Plan d'Accessibilit\u00e9 \u00e0 la Voirie et \u00e0 l'Espace public (PAVE) issu de la Loi n\u00b0 2005-102 du 11 f\u00e9vrier 2005 pour l'\u00e9galit\u00e9 des droits et des chances. Le texte impose notamment le maintien de l\u2019accessibilit\u00e9 sur l\u2019ensemble du cheminement par le principe de \u00ab la continuit\u00e9 de la cha\u00eene de d\u00e9placement \u00bb, l'obligation concernant tous les lieux : - l\u2019accessibilit\u00e9 du transport public, - l\u2019accessibilit\u00e9 du cadre b\u00e2ti, - l\u2019accessibilit\u00e9 de la voirie et des espaces publics. L'objectif de de la base \"Anomalies sur l'espace public pour l'accessibilit\u00e9 aux PMR\" est de diagnostiquer pr\u00e9cis\u00e9ment tout \u00e9l\u00e9ment sur la voirie pouvant constitu\u00e9 une g\u00eane et de suivre la r\u00e9solut",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "code_anomalie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee_leve": "annee_leve",
+      "code_anomalie": "code_anomalie",
+      "identifiant": "identifiant",
+      "info_complementaire": "info_complementaire"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.vogpanomespubpmr.790462af",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Anomalies sur l'espace public pour l'accessibilit\u00e9 aux Personnes \u00e0 Mobilit\u00e9 R\u00e9duite (PMR)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "vo_gp_anom_espub_pmr",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/vo_gp_anom_espub_pmr/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

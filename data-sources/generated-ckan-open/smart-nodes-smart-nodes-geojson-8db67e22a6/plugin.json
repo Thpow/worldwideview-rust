@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.geelongdataexchange.com.au/api/v2/catalog/datasets/smart-nodes/exports/geojson"
+  },
+  "description": "Smart nodes offer a diverse array of services and functions tailored to their specific locations. Depending on the area's needs, these can include features such as public Wi-Fi, intelligent lighting, Internet of Things gateways, and in high-traffic areas, CCTV for enhanced security. Their innovative, modular design reduces streetscape clutter by concealing the technology within the pole. This dataset shows the Smart Node locations across Geelong.",
+  "format": "declarative",
+  "id": "ckan-open.australia.8db67e22a6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Smart Nodes \u2014 Smart Nodes Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "smart-nodes",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.geelongdataexchange.com.au/api/v2/catalog/datasets/smart-nodes",
+    "license": "Other (Open)",
+    "modified": "2025-02-17T20:35:59.539211",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "9791f275-45df-59a6-9e69-84b7d34ec4fa",
+    "resourceName": "Smart Nodes GEOJSON",
+    "resourceUrl": "https://www.geelongdataexchange.com.au/api/v2/catalog/datasets/smart-nodes/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

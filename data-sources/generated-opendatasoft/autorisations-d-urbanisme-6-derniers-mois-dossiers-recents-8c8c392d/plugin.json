@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/dossiers-recents-durbanisme/exports/json?limit=5000"
+  },
+  "description": " Jeu de donn\u00e9es g\u00e9olocalis\u00e9es exposant les autorisations d'urbanisme des 6 derniers mois La Direction de l'Urbanisme de la Ville de Paris instruit et d\u00e9livre les autorisations d'urbanisme indispensables aux entreprises ou aux particuliers. Elle contr\u00f4le leur mise en \u0153uvre et verbalise les travaux sans autorisation ou non conformes aux autorisations d\u00e9livr\u00e9es. Elle d\u00e9livre aussi les autorisations relatives aux enseignes, \u00e0 la publicit\u00e9, aux \u00e9talages et aux terrasses. Elle recouvre les droits de voirie et taxes d'urbanisme Liste des autorisations d'urbanisme : permis de construire ( PC ), permis de d\u00e9molir ( PD ), permis d'am\u00e9nager ( PA ), d\u00e9clarations pr\u00e9alables ( DP ), certificats d'urbanisme ( CU ) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_dossier",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commune": "commune",
+      "demandeur": "demandeur",
+      "libelle": "libelle",
+      "nom_dossier": "nom_dossier",
+      "objet": "objet",
+      "programme": "programme",
+      "type_dossier": "type_dossier"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.dossiersrecentsdurbanisme.8c8c392d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Autorisations d'urbanisme - 6 derniers mois",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "dossiers-recents-durbanisme",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/dossiers-recents-durbanisme/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

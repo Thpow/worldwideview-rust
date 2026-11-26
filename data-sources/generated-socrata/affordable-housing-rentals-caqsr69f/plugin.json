@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datahub.smcgov.org/resource/caqs-r69f.json?$limit=5000"
+  },
+  "description": "San Mateo County Affordable Rental Housing for Low & Moderate Income Households broken down by city. This affordable housing list is updated as needed by us and the cities, property owners and developers listed. \r  \r For a real-time housing list of San Mateo County properties, you can visit SMCHousingSearch: http://www.smchousingsearch.org/",
+  "format": "declarative",
+  "id": "socrata.caqsr69f.53e02476",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Affordable Housing Rentals",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "affordable housing",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.smcgov.org/d/caqs-r69f",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "caqs-r69f",
+    "sourceDomain": "datahub.smcgov.org",
+    "updateStrategy": "poll"
+  }
+}

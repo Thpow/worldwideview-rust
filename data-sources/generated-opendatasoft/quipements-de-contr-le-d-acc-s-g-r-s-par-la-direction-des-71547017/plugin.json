@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/acces_controle_djb/exports/json?limit=5000"
+  },
+  "description": "Ensemble des acc\u00e8s contr\u00f4l\u00e9s g\u00e9r\u00e9s par la Direction des Jardins et de la Biodiversit\u00e9 sur Rennes. Nature des \u00e9quipements d\u00e9crits par typologie : portail, portillon, barri\u00e8re, etc.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "date_maj": "date_maj",
+      "gml_id": "gml_id",
+      "id": "id",
+      "id_gestion": "id_gestion",
+      "modele": "modele",
+      "nom_voie": "nom_voie",
+      "serrure": "serrure"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.accescontroledjb.71547017",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9quipements de contr\u00f4le d'acc\u00e8s g\u00e9r\u00e9s par la Direction des Jardins et de la Biodiversit\u00e9 de",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "acces_controle_djb",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/acces_controle_djb/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

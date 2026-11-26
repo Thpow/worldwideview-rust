@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.data.act.gov.au/api/v3/views/pwce-vbws/query.geojson?accessType=DOWNLOAD"
+  },
+  "description": "This point dataset shows the locations of streetlight columns in the Australian Capital Territory. These assets are either owned or managed by City Services, City and Environment Directorate (CED). Assets managed and / or owned privately, by other ACT Government Directorates or by the Federal Government may not be included.The dataset includes streetlight luminaires and/or streetlight columns (as some streetlights are mounted to electricity poles or other structures). Streetlights are external lights that illuminate the road network and/or open spaces at night time. There are a range of different styles, heights, lamp types and brightness of lights depending on the amount of light required. The asset numbers are physically mounted to each streetlight and they are determined by the suburb c",
+  "format": "declarative",
+  "id": "ckan-open.australia.c91a2c68c6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "ACTGOV Streetlight Column Assets (australia)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "pwce-vbws",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.data.act.gov.au/api/v3/views/pwce-vbws/query.geojson?accessType=DOWNLOAD",
+    "license": "notspecified",
+    "modified": "2026-09-30T16:41:19.871558",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "4d7872c3-cdb7-484d-9b1b-c5945638d796",
+    "resourceName": "ACTGOV Streetlight Column Assets",
+    "resourceUrl": "https://www.data.act.gov.au/api/v3/views/pwce-vbws/query.geojson?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

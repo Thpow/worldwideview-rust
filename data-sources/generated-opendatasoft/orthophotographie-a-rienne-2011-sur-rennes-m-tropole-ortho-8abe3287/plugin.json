@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/orthophotographie-2011/exports/json?limit=5000"
+  },
+  "description": " Vues a\u00e9riennes verticales orthorectifi\u00e9es, c\u2019est-\u00e0-dire corrig\u00e9es des d\u00e9formations li\u00e9es au relief. Les b\u00e2timents ne sont pas rectifi\u00e9s, \u00e0 la diff\u00e9rence des ouvrages d\u2019art ou des superstructures li\u00e9es \u00e0 la voirie. - Projection utilis\u00e9e pour l'acquisition des donn\u00e9es : Lambert 93 / IGN69 - Classe de pr\u00e9cision planim\u00e9trique des donn\u00e9es : 40 cm - R\u00e9solution native : 20 cm - Livraison sous forme de tuiles de 1 km x 1 km - Syntaxe utilis\u00e9e pour la d\u00e9nomination des tuiles : XXX_YYY, issus des coordonn\u00e9es XY Lambert 2 carto - Dates des prises de vues : entre fin ao\u00fbt et octobre 2011 sur 37 communes de l'agglom\u00e9ration. Ce jeu de donn\u00e9es est compos\u00e9 de 959 dalles de 1 km x 1 km pour un volume de 4 Go. La pleine propri\u00e9t\u00e9 de l\u2019orthophotographie 2011 appartient au syndicat M\u00e9galis Bretagne et \u00e0 l\u2019en",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "dalle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "dalle": "dalle",
+      "fichier": "fichier",
+      "xmax": "xmax",
+      "xmin": "xmin",
+      "ymax": "ymax",
+      "ymin": "ymin"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.orthophotographie2011.8abe3287",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Orthophotographie a\u00e9rienne 2011 sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "orthophotographie-2011",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/orthophotographie-2011/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

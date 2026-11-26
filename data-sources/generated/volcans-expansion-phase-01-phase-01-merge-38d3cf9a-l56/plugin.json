@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/wwKl7HyGwhVWeWyy/arcgis/rest/services/Volcans_expansion_phase_01/FeatureServer/56/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Phase_01_Merge' from 'Volcans expansion phase 01'. Volcans expansion phase 01 stages. ",
+  "format": "declarative",
+  "id": "arcgis.38d3cf9a006f.l56",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Volcans expansion phase 01 \u2014 Phase 01 Merge",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "38d3cf9a006f4e03889176941e3cdabf",
+    "arcgisLayerId": 56,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=38d3cf9a006f4e03889176941e3cdabf",
+    "layerName": "Phase_01_Merge",
+    "license": "see upstream item/service terms",
+    "modified": 1715614499000,
+    "numViews": 18955,
+    "owner": "dgwilliams",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/wwKl7HyGwhVWeWyy/arcgis/rest/services/Volcans_expansion_phase_01/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/qovwaCdMoEzUUFzS/arcgis/rest/services/Blocks_polygons_density_pop/FeatureServer/14/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Blocks_polygons_density_pop' from 'Blocks_polygons_density_pop'. Population by age and population density for each camp block of Farchana Refugee Camp (Chad)",
+  "format": "declarative",
+  "id": "arcgis.98eea28e4231.l14",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Blocks polygons density pop",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "98eea28e4231496c93fcd0ed9cefdf9b",
+    "arcgisLayerId": 14,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=98eea28e4231496c93fcd0ed9cefdf9b",
+    "layerName": "Blocks_polygons_density_pop",
+    "license": "see upstream item/service terms",
+    "modified": 1777040497000,
+    "numViews": 8370,
+    "owner": "hqmap_unhcr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/qovwaCdMoEzUUFzS/arcgis/rest/services/Blocks_polygons_density_pop/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

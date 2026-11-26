@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/fv_tronc_l/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Le r\u00e9seau des voies de Bordeaux M\u00e9tropole est repr\u00e9sent\u00e9 sous la forme d'un filaire de voies, correspondant \u00e0 l'axe de la chauss\u00e9e. Chaque voie est d\u00e9coup\u00e9e en tron\u00e7ons (FV_TRONC_L) en fonction des intersections de voirie, mais aussi des intersections de limites communales, de la domanialit\u00e9 de la voie ou d'un changement de sens de circulation ou d'un passage sup\u00e9rieur ou inf\u00e9rieur. Chaque extr\u00e9mit\u00e9 d'un tron\u00e7on est born\u00e9 par un noeud (FV_CARRE_P) Ce jeu de donn\u00e9es apporte des renseignements sur la domanialit\u00e9 du tron\u00e7on et son importance en fonction soit de l'interpr\u00e9tation des cat\u00e9gories du r\u00e9seau hi\u00e9rarchis\u00e9 de voirie, soit de l'interpr\u00e9tation de la direction de l'Information g\u00e9ographique pour la cr\u00e9ation d'un plan d'agglom\u00e9ration \u00e0 plusieurs \u00e9chelles. Ce jeu de don",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cat_dig": "cat_dig",
+      "cat_rhv": "cat_rhv",
+      "domanial": "domanial",
+      "gid": "gid",
+      "groupe": "groupe",
+      "ident": "ident",
+      "nom_voie": "nom_voie",
+      "passage": "passage"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fvtroncl.7204340a",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Tron\u00e7on du filaire des voies",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fv_tronc_l",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/fv_tronc_l/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

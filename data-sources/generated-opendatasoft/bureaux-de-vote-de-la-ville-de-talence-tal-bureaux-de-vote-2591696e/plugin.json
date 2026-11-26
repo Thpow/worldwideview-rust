@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/tal_bureaux_de_vote/exports/json?limit=5000"
+  },
+  "description": "OpenDataSoft geospatial dataset.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse",
+    "latitude": "coordonnees_.lat",
+    "longitude": "coordonnees_.lon",
+    "properties": {
+      "adresse": "adresse",
+      "bureaux_de_vote": "bureaux_de_vote",
+      "cp": "cp",
+      "ecole": "ecole",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.talbureauxdevote.2591696e",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Bureaux de vote de la ville de Talence",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "tal_bureaux_de_vote",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/tal_bureaux_de_vote/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

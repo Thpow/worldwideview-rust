@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/repertoire-de-lorchestre-national-dile-de-france-de-1995-a-2013/exports/json?limit=5000"
+  },
+  "description": " Le r\u00e9pertoire recense, depuis 1995, les concerts donn\u00e9s en \u00cele-de-France par l'Orchestre national d'\u00cele-de-France. Il comprend les \u0153uvres donn\u00e9es mais aussi les noms des chefs d'orchestre dirigeant l'Orchestre, les solistes invit\u00e9s, les dates et lieux des concerts. Cr\u00e9\u00e9 en 1974, l'orchestre national d'\u00cele-de-France a pour mission de diffuser la musique symphonique sur tout le territoire francilien. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "prenom_compositeur",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "annee": "annee",
+      "date": "date",
+      "duree": "duree",
+      "nom_compositeur": "nom_compositeur",
+      "oeuvre": "oeuvre",
+      "prenom_compositeur": "prenom_compositeur",
+      "prenom_nom": "prenom_nom",
+      "saison": "saison"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.repertoiredelorchestrenationaldilede.5111e969",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9pertoire de l'Orchestre national d'\u00cele-de-France de 1995 \u00e0 2013",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "repertoire-de-lorchestre-national-dile-de-france-de-1995-a-2013",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/repertoire-de-lorchestre-national-dile-de-france-de-1995-a-2013/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

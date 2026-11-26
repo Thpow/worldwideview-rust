@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/FjNT4j1knnY5Wsw5/arcgis/rest/services/Sewer_Main_Lines_Public_View/FeatureServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Sewer Force Main' from 'PW Sewer Main Lines Public View'. These lines depict the sewer main lines as part of the City of Gig Harbor's Waste Water management system. This includes both gravity and force sewer mains.",
+  "format": "declarative",
+  "id": "arcgis.e4cd8515a5c3.l4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "PW Sewer Main Lines Public View \u2014 Sewer Force Main",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e4cd8515a5c341a58cfaa4f61bb361d7",
+    "arcgisLayerId": 4,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e4cd8515a5c341a58cfaa4f61bb361d7",
+    "layerName": "Sewer Force Main",
+    "license": "see upstream item/service terms",
+    "modified": 1742584056000,
+    "numViews": 16656,
+    "owner": "simmonsm_GigHarbor",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/FjNT4j1knnY5Wsw5/arcgis/rest/services/Sewer_Main_Lines_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

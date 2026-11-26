@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/terrains_sport/exports/json?limit=5000"
+  },
+  "description": "Cette couche permet de repr\u00e9senter les emprise des terrains de sport. Ces surfaces permettent la repr\u00e9sentation des terrains sur les plans \u00e0 grande \u00e9chelle (\u00e0 partir du 1:5000\u00e8me) Cette couche de donn\u00e9e est renseign\u00e9e par plusieurs attributs dont les suivants : - code_insee : Code insee de la commune - date_maj : La date de derni\u00e8re mise \u00e0 jour de la donn\u00e9e - materiaux_sport_type : rev\u00eatement du terrain Le marquage de ces terrains est disponible dans la couche D\u00e9tail des terrains de sport sur Rennes M\u00e9tropole.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "gml_id": "gml_id",
+      "materiaux_sport_id": "materiaux_sport_id",
+      "materiaux_sport_type": "materiaux_sport_type",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.terrainssport.b44d80a8",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Terrains de sport sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "terrains_sport",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/terrains_sport/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

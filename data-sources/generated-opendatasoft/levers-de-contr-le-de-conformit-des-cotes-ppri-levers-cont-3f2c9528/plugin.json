@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/levers_controle_conformite_cotes_ppri/exports/json?limit=5000"
+  },
+  "description": "Cette couche de points localise les cotes des nouveaux b\u00e2timents situ\u00e9s en zone PPRI. La cote est relev\u00e9e au niveau du premier plancher habitable du b\u00e2timent.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_rapport",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "altitude_basse": "altitude_basse",
+      "code_insee": "code_insee",
+      "date": "date",
+      "gml_id": "gml_id",
+      "id_controle": "id_controle",
+      "nb_points": "nb_points",
+      "nom_rapport": "nom_rapport",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.leverscontroleconformitecotesppri.3f2c9528",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "opendatasoft"
+  ],
+  "name": "Levers de contr\u00f4le de conformit\u00e9 des cotes PPRI",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "levers_controle_conformite_cotes_ppri",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/levers_controle_conformite_cotes_ppri/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

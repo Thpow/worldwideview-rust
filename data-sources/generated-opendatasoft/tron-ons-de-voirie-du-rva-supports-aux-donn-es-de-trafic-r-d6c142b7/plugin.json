@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/troncon_rva_support_fcd_avt_28032023/exports/json?limit=5000"
+  },
+  "description": "Cette couche de donn\u00e9es est une s\u00e9lection de tron\u00e7ons du r\u00e9f\u00e9rentiel voies et adresses de Rennes M\u00e9tropole (RVA). Ces tron\u00e7ons sont \u00e0 apparier au flux de donn\u00e9es \"trafic en temps r\u00e9el\" distribu\u00e9 par la soci\u00e9t\u00e9 Autoroute Trafic dans l'optique d'en g\u00e9n\u00e9rer un traficolor. Un march\u00e9 public encadre la mise \u00e0 disposition de ce flux et autorise Rennes M\u00e9tropole a le distribuer sous licence ODbL (Open Database License). Les donn\u00e9es FCD \u00e0 utiliser avec ce r\u00e9f\u00e9rentiel couvrent la p\u00e9riode du 29/01/2020 au 27/03/2023. Ces donn\u00e9es FCD archiv\u00e9es peuvent faire l'objet d'une diffusion ext\u00e9rieure sur demande \u00e0 l'adresse sdtig@rennesmetropole.fr (selon le plan de charge, les d\u00e9lais de mise \u00e0 disposition peuvent \u00eatre longs). Pour les donn\u00e9es FCD en date et post\u00e9rieures au 28/03/2023, le graphe \u00e0 utiliser est",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "denomination",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "denomination": "denomination",
+      "freeflowtime": "freeflowtime",
+      "gml_id": "gml_id",
+      "id_rva_fcd_avt_20230328": "id_rva_fcd_avt_20230328",
+      "id_troncon": "id_troncon",
+      "length": "length",
+      "sens_circul": "sens_circul",
+      "thresholds": "thresholds"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.tronconrvasupportfcdavt28032023.d6c142b7",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Tron\u00e7ons de voirie du RVA supports aux donn\u00e9es de trafic routier temps r\u00e9el (FCD) collect\u00e9es",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "troncon_rva_support_fcd_avt_28032023",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/troncon_rva_support_fcd_avt_28032023/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

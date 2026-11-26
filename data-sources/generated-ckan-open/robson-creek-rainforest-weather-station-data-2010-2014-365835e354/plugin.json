@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://shared.tern.org.au/attachment/699a1d38-c3d3-4306-934b-e605d8ccc954/Robson_Creek_weather_station_data.csv"
+  },
+  "description": "Data on weather conditions at the Robson Creek Rainforest site collected between 2010 - 2014. Weather station data includes daily records of air temperature, wind speed, solar radiation, relative humidity and rainfall.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.365835e354",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Robson Creek weather station data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "robson-creek-rainforest-weather-station-data-2010-2014",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://shared.tern.org.au/attachment/699a1d38-c3d3-4306-934b-e605d8ccc954/Robson_Creek_weather_station_data.csv",
+    "license": "notspecified",
+    "modified": "2026-06-10T20:39:42.886918",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "8b013452-81a6-484b-87bd-10360e43813d",
+    "resourceName": "Robson_Creek_weather_station_data",
+    "resourceUrl": "https://shared.tern.org.au/attachment/699a1d38-c3d3-4306-934b-e605d8ccc954/Robson_Creek_weather_station_data.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

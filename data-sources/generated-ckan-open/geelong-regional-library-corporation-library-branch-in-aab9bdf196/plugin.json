@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=14a94f2d-6dfa-48d2-bfd7-701aeafa0520&limit=5000"
+  },
+  "description": "This dataset contains street address (includes long lat), local government area, weekly opening hours, floor space for each library branch (as at 30/06/2016). Although all due care has been taken to ensure data is correct, no warranty is expressed or implied by the City of Greater Geelong or Geelong Regional Library Corporation in their use.",
+  "format": "declarative",
+  "id": "ckan-open.australia.aab9bdf196",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Geelong Regional Library Corporation - Library branch information - 2016 \u2014 GRLC Library branch",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "grlc-2016-branchinfo",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/7e7e66af-d5c5-4903-b656-c0e50d381cfe/resource/14a94f2d-6dfa-48d2-bfd7-701aeafa0520/download/grlclocation1516.csv",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2016-07-29T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "14a94f2d-6dfa-48d2-bfd7-701aeafa0520",
+    "resourceName": "GRLC Library branch information 2016",
+    "resourceUrl": "https://data.gov.au/data/dataset/7e7e66af-d5c5-4903-b656-c0e50d381cfe/resource/14a94f2d-6dfa-48d2-bfd7-701aeafa0520/download/grlclocation1516.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

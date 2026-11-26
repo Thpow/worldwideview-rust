@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/RNxkQaMWQcgbiF98/arcgis/rest/services/Vessel_tracks_2022_2023_and_2023_2024_seasons/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Vessel tracks 2022/2023 and 2023/2024 seasons edited' from 'Vessel tracks 2022_2023 and 2023_2024 seasons'. GNSS Track downloaded from the Department of Conservation Kahukura vessel 2022/23 and 2023/24 and clipped to boat days surveying as part of the Iongairo Project",
+  "format": "declarative",
+  "id": "arcgis.853a37bdbaad.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Vessel tracks 2022 2023 and 2023 2024 seasons \u2014 Vessel tracks 2022/2023 and 2023/2024 seasons",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "853a37bdbaad4fec84caa52ea0508807",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=853a37bdbaad4fec84caa52ea0508807",
+    "layerName": "Vessel tracks 2022/2023 and 2023/2024 seasons edited",
+    "license": "see upstream item/service terms",
+    "modified": 1742507875000,
+    "numViews": 7605,
+    "owner": "ecangisteam",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/RNxkQaMWQcgbiF98/arcgis/rest/services/Vessel_tracks_2022_2023_and_2023_2024_seasons/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

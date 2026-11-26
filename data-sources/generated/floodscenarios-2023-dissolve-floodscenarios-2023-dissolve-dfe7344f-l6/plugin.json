@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/qchgHH9IIeiivY5M/arcgis/rest/services/FloodScenarios_2023_dissolve/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FloodScenarios_2023_dissolve' from 'FloodScenarios_2023_dissolve'. Six coastal flooding scenarios for Saipan, Tinian, and Rota were mapped using NOAA's LiDAR data released in 2022. This approach was adapted from the geoprocessing steps involved in data preparation for NOAA's Sea Level Rise Viewer. The scenarios reflect 30, 50, and 75 year projections of sea level rise, as well as historically derived sea level ext",
+  "format": "declarative",
+  "id": "arcgis.dfe7344f8aa7.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Flood Scenarios 2023 dissolve",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dfe7344f8aa7467f9bbdd1b97279ee27",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dfe7344f8aa7467f9bbdd1b97279ee27",
+    "layerName": "FloodScenarios_2023_dissolve",
+    "license": "see upstream item/service terms",
+    "modified": 1689739050000,
+    "numViews": 23186,
+    "owner": "CRMOGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/qchgHH9IIeiivY5M/arcgis/rest/services/FloodScenarios_2023_dissolve/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

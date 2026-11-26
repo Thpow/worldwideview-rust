@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/8df8p0NlLFEShl0r/arcgis/rest/services/Hawaii_Earthquake_Analysis_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Earthquakes_06182018' from 'Hawaii Earthquake & Lava Data'. This is a web map containing layers that were used in a demonstration at Esri User Conference 2018. No analysis has been done in this map, but layers used in the analysis are present. Layers were gathered from various sources. ",
+  "format": "declarative",
+  "id": "arcgis.75d690620dfd.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Hawaii Earthquake & Lava Data",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "75d690620dfd46b893e65b4548409d52",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=75d690620dfd46b893e65b4548409d52",
+    "layerName": "Earthquakes_06182018",
+    "license": "see upstream item/service terms",
+    "modified": 1529508058000,
+    "numViews": 16171,
+    "owner": "shepa135_UMN",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/8df8p0NlLFEShl0r/arcgis/rest/services/Hawaii_Earthquake_Analysis_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

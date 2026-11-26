@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/plan-de-voirie-portes-cocheres/exports/json?limit=5000"
+  },
+  "description": " Passage de Porte Coch\u00e8re - Repr\u00e9sentation de la surface occup\u00e9e sur le trottoir par le passage de porte coch\u00e8re. Tous les P.P.C mat\u00e9rialis\u00e9s sur le trottoir sont \u00e0 cr\u00e9er, y compris ceux qui ne donnent pas lieu \u00e0 un acc\u00e8s v\u00e9hicule. Un P.P.C peut \u00eatre localis\u00e9 devant une voie priv\u00e9e ou sur un terre-plein. Il peut \u00e9galement \u00eatre interrompu par une piste. Les surfaces de trottoir \u00e9tant d\u00e9limit\u00e9es de mani\u00e8re arbitraire par les limites de sous-espaces de voirie, un P.P.C. peut tr\u00e8s bien \u00eatre localis\u00e9 sur deux surfaces de trottoir (et donc deux espaces de voirie). Le P.P.C. est reli\u00e9 \u00e0 la parcelle qu\u2019il dessert par l\u2019interm\u00e9diaire de l\u2019adresse fonci\u00e8re. Toutefois, un P.P.C. n\u2019est pas toujours li\u00e9 \u00e0 une parcelle. On en trouve en d\u00e9bouch\u00e9(s) des voies priv\u00e9es ou sur des terre-pleins. Tous les P.P.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "igds_basename",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "igds_basename": "igds_basename",
+      "igds_level": "igds_level",
+      "igds_style": "igds_style",
+      "lib_classe": "lib_classe",
+      "lib_level": "lib_level",
+      "nom_fichier": "nom_fichier",
+      "num_pave": "num_pave",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.plandevoirieportescocheres.c7da70c2",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Plan de voirie - Portes coch\u00e8res",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "plan-de-voirie-portes-cocheres",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.paris.fr/explore/dataset/plan-de-voirie-portes-cocheres/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

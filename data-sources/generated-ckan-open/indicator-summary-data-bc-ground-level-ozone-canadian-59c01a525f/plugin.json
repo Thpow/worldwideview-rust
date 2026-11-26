@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://catalogue.data.gov.bc.ca/dataset/9b7a9e74-9274-4f97-be81-ce4ee475077d/resource/f8923733-6dfe-47b7-bc57-aaa8f176c67c/download/ozone_stations_summary.csv"
+  },
+  "description": "This tabular dataset is the result of an analysis supporting the '[Status of Ground-Level Ozone in B.C.](http://www.env.gov.bc.ca/soe/indicators/air/ozone.html)' indicator produced by [Environmental Reporting BC](http://www2.gov.bc.ca/gov/content?id=FF80E0B985F245CEA62808414D78C41B). The results contain the [Canadian Ambient Air Quality Standards (CAAQS)](http://www.ccme.ca/en/resources/air/aqms.html#anchor1) metrics for ozone for air quality monitoring stations and [air zones](https://www2.gov.bc.ca/gov/content?id=895F1B8372C44D4FBC2FD43602749747) in B.C. It contains results for the reporting periods 2011-2013, 2014-2016, 2015-2017, 2016-2018, 2018-2020, 2019-2021, 2020-2022, 2021-2023 and 2022-2024. The analysis uses the following source datasets: - [Air Quality Monitoring: Verified Hour",
+  "fieldMapping": {
+    "id": "id",
+    "label": "station_name",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.59c01a525f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Indicator Summary Data \u2014 ozone caaqs station results",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "9b7a9e74-9274-4f97-be81-ce4ee475077d",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://catalogue.data.gov.bc.ca/dataset/9b7a9e74-9274-4f97-be81-ce4ee475077d/resource/f8923733-6dfe-47b7-bc57-aaa8f176c67c/download/ozone_stations_summary.csv",
+    "license": "Open Government Licence - British Columbia",
+    "modified": "2026-06-24T17:01:06.212051",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "0da5fba4-a03b-4d7a-aef9-c7903483d869",
+    "resourceName": "ozone caaqs station results",
+    "resourceUrl": "https://catalogue.data.gov.bc.ca/dataset/9b7a9e74-9274-4f97-be81-ce4ee475077d/resource/f8923733-6dfe-47b7-bc57-aaa8f176c67c/download/ozone_stations_summary.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

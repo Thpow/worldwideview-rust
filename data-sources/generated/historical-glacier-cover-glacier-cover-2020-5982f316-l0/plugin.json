@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/0BLakgVcDpWpuh4i/arcgis/rest/services/Historical_Glacier_Cover/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Glacier Cover 2020' from 'Historical Glacier Cover'. Historical Glacier Cover",
+  "format": "declarative",
+  "id": "arcgis.5982f3160aab.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Historical Glacier Cover \u2014 Glacier Cover 2020",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5982f3160aab4727a8294ef67149cb33",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5982f3160aab4727a8294ef67149cb33",
+    "layerName": "Glacier Cover 2020",
+    "license": "see upstream item/service terms",
+    "modified": 1603197745000,
+    "numViews": 4373,
+    "owner": "s4626814_UQmaps",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/0BLakgVcDpWpuh4i/arcgis/rest/services/Historical_Glacier_Cover/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

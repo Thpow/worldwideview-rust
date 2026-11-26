@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/mesure_acoustique/exports/json?limit=5000"
+  },
+  "description": "Cette couche de donn\u00e9es permet de consulter les r\u00e9sultats de mesures acoustiques li\u00e9es aux \u00e9missions sonores du trafic des infrastructures de transport (routier et ferroviaire) sur Rennes M\u00e9tropole. Ces mesures ont \u00e9t\u00e9 r\u00e9alis\u00e9es selon la norme NF S 31-085 relatif \u00e0 la caract\u00e9risation et au mesurage du bruit d\u00fb au trafic routier et \u00e0 la norme NF S 31-010 relatif \u00e0 la caract\u00e9risation et au mesurage du bruit dans l\u2019environnement. Ces donn\u00e9es sont issues des r\u00e9sultats d'\u00e9tudes command\u00e9es par le Service Transition \u00c9nerg\u00e9tique et \u00e9cologique de Rennes M\u00e9tropole ou port\u00e9es \u00e0 sa connaissance. Les niveaux acoustiques \u00e0 un instant \"t\" sont \u00e9galement indissociables des sources de bruit. C'est pourquoi il convient d'y rattacher les comptages trafic r\u00e9alis\u00e9s en simultan\u00e9, sur des p\u00e9riodes repr\u00e9sentative",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_mesure": "date_mesure",
+      "gml_id": "gml_id",
+      "id_mesure": "id_mesure",
+      "laeq_jour": "laeq_jour",
+      "laeq_nuit": "laeq_nuit",
+      "lden": "lden",
+      "ln": "ln",
+      "type_mesure": "type_mesure"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.mesureacoustique.1bed0947",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Mesures acoustiques sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "mesure_acoustique",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/mesure_acoustique/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

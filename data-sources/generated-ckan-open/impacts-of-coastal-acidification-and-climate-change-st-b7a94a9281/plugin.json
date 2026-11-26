@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/08d61e90-aa46-4dc9-8656-ae569ef59317/attachments/CTD_data_2022.csv"
+  },
+  "description": "This dataset was collected in support of a Competitive Science and Research Fund project (21-CC-05-06 Impacts of coastal acidification and climate change stressors on the Atlantic sea scallop: larval supply, recruitment and adaptive capacity to multiple global change drivers) lead by Fisheries and Oceans Canada (DFO). The objective of this research is to characterize coastal environmental conditions associated with scallop spawning and larval drift in Passamaquoddy Bay, New Brunswick. This dataset includes temperature, conductivity, salinity, sigma-theta, sea pressure, and depth information taken at weekly intervals at the sampling stations. In total, this dataset represents a total of 62 CTD profiles collected across 3 sampling stations over 22 sampling days from June to October 2022. Sam",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.b7a94a9281",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Impacts of coastal acidification and climate change stressors on the Atlantic sea scallop",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "08d61e90-aa46-4dc9-8656-ae569ef59317",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/08d61e90-aa46-4dc9-8656-ae569ef59317/attachments/CTD_data_2022.csv",
+    "license": "Open Government Licence - Canada",
+    "modified": "2026-03-24T08:40:27.322039",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "9cd6450e-d2a3-4ded-ba5b-6581c4c96508",
+    "resourceName": "CTD data",
+    "resourceUrl": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/08d61e90-aa46-4dc9-8656-ae569ef59317/attachments/CTD_data_2022.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

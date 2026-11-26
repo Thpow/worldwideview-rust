@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.cmar.csiro.au/geoserver/becrc/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=becrc%3Abecrc_statefisheries_afma_Bass_Strait_Central_Zone_Scallop_Fishery_200304_200708&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "This resource is a Map of Vessel traffic in the Australian EEZ for the periods 2018/19 - 2022/23 and current 2022/23. The data presented here are summaries of the tracks of vessels between the points identified by either AUSREP or AIS, summarised to the number of KM per 0.1 deg grid square. The Craft Tracking System (CTS) and Mariweb are AMSAs vessel traffic databases. They collect vessel traffic data from a variety of sources, including terrestrial and satellite shipborne Automatic Identification System (AIS) data sources. This dataset has been built from AIS data extracted from CTS, and it contains vessel traffic data for the month of November 2024. The dataset covers the extents of Australias Search and Rescue Region. Each point within the dataset represents a vessel position report and",
+  "format": "declarative",
+  "id": "ckan-open.australia.d91e88604f",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Commercial Vessel Transiting \u2014 Unnamed resource",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "commercial-vessel-transiting4",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.cmar.csiro.au/geoserver/becrc/wfs",
+    "license": "notspecified",
+    "modified": "2026-09-25T00:14:57.924752",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "f4962925-ead4-4de4-b19b-1a548708c503",
+    "resourceName": "Unnamed resource",
+    "resourceUrl": "https://www.cmar.csiro.au/geoserver/becrc/wfs",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "becrc:becrc_statefisheries_afma_Bass_Strait_Central_Zone_Scallop_Fishery_200304_200708",
+    "wfsVersion": "2.0.0"
+  }
+}

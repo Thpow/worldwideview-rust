@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/IPlTotJNhTCY6RDT/arcgis/rest/services/R23_Departure_Routes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'R23_D_E_O1A_L' from 'R23_Departure_Routes'.",
+  "format": "declarative",
+  "id": "arcgis.84bc3478a0a5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "R23 Departure Routes \u2014 R23 D E O1A L",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "84bc3478a0a545589112394393cbf782",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=84bc3478a0a545589112394393cbf782",
+    "layerName": "R23_D_E_O1A_L",
+    "license": "see upstream item/service terms",
+    "modified": 1664788359000,
+    "numViews": 4971,
+    "owner": "r.beckwith",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/IPlTotJNhTCY6RDT/arcgis/rest/services/R23_Departure_Routes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

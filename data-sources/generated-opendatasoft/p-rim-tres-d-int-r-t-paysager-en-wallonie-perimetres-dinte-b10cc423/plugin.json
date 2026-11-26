@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public.opendatasoft.com/api/v2/catalog/datasets/perimetres-dinteret-paysager-en-wallonie/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es localise les p\u00e9rim\u00e8tres pr\u00e9sentant des caract\u00e9ristiques paysag\u00e8res remarquables au sein du territoire wallon. Les p\u00e9rim\u00e8tres d\u2019int\u00e9r\u00eat paysager (PIP) sont introduits dans l'Article 40 du CWATUPE qui pr\u00e9cise que \"le Plan de secteur peut comporter, en surimpression aux zones d'affectation, des p\u00e9rim\u00e8tres d\u2019int\u00e9r\u00eat paysager, lesquels ont une valeur r\u00e9glementaire et peuvent faire l'objet de prescription particuli\u00e8re\". D'apr\u00e8s l'Article 452/22 du CWATUPE, \"Le p\u00e9rim\u00e8tre d\u2019int\u00e9r\u00eat paysager \"vise au maintien, \u00e0 la formation ou \u00e0 la recomposition du paysage. Des actes et travaux soumis \u00e0 permis peuvent y \u00eatre autoris\u00e9s pour autant qu\u2019ils s\u2019int\u00e8grent au paysage\". Au sein de ces p\u00e9rim\u00e8tres, le paysage constitue le crit\u00e8re pr\u00e9pond\u00e9rant d\u2019appr\u00e9ciation de l\u2019acceptabilit\u00e9 d\u2019un projet. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "rem",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "arrondissement": "arrondissement",
+      "canton": "canton",
+      "commune": "commune",
+      "pip_id": "pip_id",
+      "province": "province",
+      "rem": "rem"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.perimetresdinteretpaysagerenwallonie.b10cc423",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "P\u00e9rim\u00e8tres d\u2019int\u00e9r\u00eat paysager en Wallonie",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "perimetres-dinteret-paysager-en-wallonie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://public.opendatasoft.com/explore/dataset/perimetres-dinteret-paysager-en-wallonie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "public.opendatasoft.com",
+    "updateStrategy": "poll"
+  }
+}

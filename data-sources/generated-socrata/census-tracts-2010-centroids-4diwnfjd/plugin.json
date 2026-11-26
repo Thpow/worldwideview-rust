@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.bayareametro.gov/resource/4diw-nfjd.json?$limit=5000"
+  },
+  "description": "Centroid of 2010 census tracts.  Provides 2010 census tracts for the San Francisco Bay Region, clipped by the Metropolitan Transportation Commission to remove major coastal and bay water areas. 2010 Census tracts for the San Francisco Bay Region, clipped to remove major coastal and bay water areas. Features were extracted from, and clipped using, California 2018 TIGER/Line shapefiles by the Metropolitan Transportation Commission.  Census tracts are small, relatively permanent statistical subdivisions of a county or equivalent entity, and are reviewed and updated by local participants prior to each decennial census as part of the Census Bureau\u2019s Participant Statistical Areas Program (PSAP). The Census Bureau updates census tracts in situations where no local participant existed or where loc",
+  "format": "declarative",
+  "id": "socrata.4diwnfjd.ae452147",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Census Tracts 2010 Centroids",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "census tract",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.bayareametro.gov/d/4diw-nfjd",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "4diw-nfjd",
+    "sourceDomain": "data.bayareametro.gov",
+    "updateStrategy": "poll"
+  }
+}

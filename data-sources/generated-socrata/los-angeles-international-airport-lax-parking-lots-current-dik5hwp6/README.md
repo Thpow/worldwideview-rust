@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.lacity.org/d/dik5-hwp6
 - Portal domain: `data.lacity.org`
 - Resource ID: `dik5-hwp6`
-- Discovery term: `airport`
+- Discovery term: `parking lot`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

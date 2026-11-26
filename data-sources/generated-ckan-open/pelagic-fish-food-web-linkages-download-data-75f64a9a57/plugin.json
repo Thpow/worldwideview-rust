@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "http://data.aodn.org.au/TERN/ACEF/Ecology/CSIRO_Griffiths_Pelagic_fish.csv"
+  },
+  "description": "This data was collected to primarily provide preliminary information on the diets of ten pelagic fish species common to the Northern Prawn Fishery, specifically to investigate any effects of prawn predation by pelagic fish. After the project was initiated the scope of the study was broadened to investigate the age, growth (by otoliths) and reproductive dynamics (by GSI and histology) of these species. Tissue samples from at about 100 specimens representing each species were also taken and stored in DMSO solution and is available for any researcher wishing to undertake a genetic stock structure study. This study was solely funded by CMR as a pilot study. As a result of limited funds, fish specimens were collected opportunistically from recreational fisher donations, commercial catches and f",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.75f64a9a57",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Pelagic fish food web linkages \u2014 Download data",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "pelagic-fish-food-web-linkages",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "http://data.aodn.org.au/TERN/ACEF/Ecology/CSIRO_Griffiths_Pelagic_fish.csv",
+    "license": "notspecified",
+    "modified": "2025-06-23T08:59:41.425950",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "6575fd05-6c93-4d6c-bf92-f01cedbdd30c",
+    "resourceName": "Download data",
+    "resourceUrl": "http://data.aodn.org.au/TERN/ACEF/Ecology/CSIRO_Griffiths_Pelagic_fish.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

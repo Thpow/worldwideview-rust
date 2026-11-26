@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.lacity.org/d/ysqd-apz7
 - Portal domain: `data.lacity.org`
 - Resource ID: `ysqd-apz7`
-- Discovery term: `vessel`
+- Discovery term: `electric`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

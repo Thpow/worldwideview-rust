@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/NENkjkswKTzMfG3A/arcgis/rest/services/Existing_EV_Charging_Stations_in_Placer_County_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DCFC Within Placer County' from 'Existing EV Charging Stations in Placer County_WFL1'. Existing EV Charging Stations in Placer County 3/2/23",
+  "format": "declarative",
+  "id": "arcgis.60f7be444683.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Existing EV Charging Stations in Placer County \u2014 DCFC Within Placer County",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "60f7be4446834f86b6e1ab0575faf7cf",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=60f7be4446834f86b6e1ab0575faf7cf",
+    "layerName": "DCFC Within Placer County",
+    "license": "see upstream item/service terms",
+    "modified": 1700067171000,
+    "numViews": 10391,
+    "owner": "agreen@placer.ca.gov_placer",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/NENkjkswKTzMfG3A/arcgis/rest/services/Existing_EV_Charging_Stations_in_Placer_County_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

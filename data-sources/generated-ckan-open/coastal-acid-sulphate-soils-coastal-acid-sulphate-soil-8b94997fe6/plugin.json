@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Acoastal_acid_sulphate_soils&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=25"
+  },
+  "description": "Spatial data representing Victorian coastal lands which have the potential to contain coastal acid sulfate soil (CASS), i.e. it is prospective for CASS. This spatial data is used for triggering an investigation of a site where proposed activities risk disturbing CASS. Disturbing CASS is defined as causing oxygen to penetrate earth material that contains metal oxides either in sulfidic material or sulfuric material. Sulfidic material is soil or sediment that contains metal sulfides which oxidise to sulfuric acid in the presence of oxygen. Sulfuric material has either partially or completely oxidised metal oxides. This data was created to help avoid disturbing potential CASS. An explanation of Coastal Acid Sulphate Soils and their mapping is available on Victorian Resources Online: http://vr",
+  "format": "declarative",
+  "id": "ckan-open.australia.8b94997fe6",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Coastal Acid Sulphate Soils \u2014 Coastal ACID Sulphate SOILS WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 25
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "coastal-acid-sulphate-soils",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2026-07-22T07:21:01.554297",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "f06d02da-32c6-404a-98d1-34fbf5cfe96b",
+    "resourceName": "COASTAL_ACID_SULPHATE_SOILS WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "open-data-platform:coastal_acid_sulphate_soils",
+    "wfsVersion": "2.0.0"
+  }
+}

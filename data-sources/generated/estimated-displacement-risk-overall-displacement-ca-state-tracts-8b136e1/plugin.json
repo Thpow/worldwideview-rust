@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/r537NjmK7zG2SbB9/arcgis/rest/services/Overall_Displacement/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ca_state_tracts' from 'Estimated Displacement Risk - Overall Displacement'. California Urban Displacement Project - Estimated Displacement Risk (EDR) Model Overall Displacement Risk Data",
+  "format": "declarative",
+  "id": "arcgis.8b136e1911cc.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Estimated Displacement Risk - Overall Displacement \u2014 ca state tracts",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8b136e1911cc44c7b53655fb4112b206",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8b136e1911cc44c7b53655fb4112b206",
+    "layerName": "ca_state_tracts",
+    "license": "see upstream item/service terms",
+    "modified": 1703099122000,
+    "numViews": 14956,
+    "owner": "rmazur_CAHCD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/r537NjmK7zG2SbB9/arcgis/rest/services/Overall_Displacement/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

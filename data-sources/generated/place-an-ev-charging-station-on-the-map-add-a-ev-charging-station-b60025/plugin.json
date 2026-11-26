@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Qoz71wOtFJtgqb9Y/arcgis/rest/services/HECO_EV_Siting_Input/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Add a EV Charging Station' from 'Place an EV Charging Station on the Map'. HECO EV Siting",
+  "format": "declarative",
+  "id": "arcgis.b60025bb293e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Place an EV Charging Station on the Map \u2014 Add a EV Charging Station",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b60025bb293e4a9ba326e60b6f8d7da9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b60025bb293e4a9ba326e60b6f8d7da9",
+    "layerName": "Add a EV Charging Station",
+    "license": "see upstream item/service terms",
+    "modified": 1639708789000,
+    "numViews": 17364,
+    "owner": "SSFMGIS_PLANNING",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Qoz71wOtFJtgqb9Y/arcgis/rest/services/HECO_EV_Siting_Input/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

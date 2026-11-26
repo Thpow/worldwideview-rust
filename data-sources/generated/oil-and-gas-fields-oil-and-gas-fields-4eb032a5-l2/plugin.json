@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Ezk9fcjSUkeadg6u/arcgis/rest/services/Oil_and_Gas_Fields/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Oil and Gas Fields' from 'Oil and Gas Fields'. Known oil and gas fields in Arizona, including oil, gas, helium, and carbon dioxide. ",
+  "format": "declarative",
+  "id": "arcgis.4eb032a5f090.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Oil and Gas Fields (bgootee uagis)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4eb032a5f09040678d7a48ff097da36e",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4eb032a5f09040678d7a48ff097da36e",
+    "layerName": "Oil and Gas Fields",
+    "license": "see upstream item/service terms",
+    "modified": 1755739630000,
+    "numViews": 14458,
+    "owner": "bgootee_uagis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Ezk9fcjSUkeadg6u/arcgis/rest/services/Oil_and_Gas_Fields/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

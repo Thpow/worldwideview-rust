@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gis.idwr.idaho.gov/hosting/rest/services/ScientificRasters/EtIdwrStations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EtIdwrStations' from 'ET-IDWR Stations'. This dataset reflects weather station locations in and surrounding the state of Idaho that are available on the ET-IDWR website (https://et-idwr.idaho.gov/). The data set can be used to find the ET-IDWR station nearest a location of interest.",
+  "format": "declarative",
+  "id": "arcgis.4cea92b7c561.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "ET-IDWR Stations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4cea92b7c5614ab4a5c252dfca060d65",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4cea92b7c5614ab4a5c252dfca060d65",
+    "layerName": "EtIdwrStations",
+    "license": "see upstream item/service terms",
+    "modified": 1782493212000,
+    "numViews": 16020,
+    "owner": "IdahoDeptWaterResources",
+    "packageVersion": 1,
+    "serviceUrl": "https://gis.idwr.idaho.gov/hosting/rest/services/ScientificRasters/EtIdwrStations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

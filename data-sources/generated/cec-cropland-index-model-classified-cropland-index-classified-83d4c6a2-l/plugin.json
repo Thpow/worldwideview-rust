@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/bWPjFyq029ChCGur/arcgis/rest/services/Cropland_Index_Classified/FeatureServer/69/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cropland_Index_Classified' from 'CEC Cropland Index Model (Classified)'. This is a classified version of the CEC Cropland Index Model, which has been partitioned into a high and low category. The high category is incorporated into the 2023 CEC Land-Use Screens as an exclusion in resource potential estimates for solar. ",
+  "format": "declarative",
+  "id": "arcgis.83d4c6a2e9b0.l69",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "CEC Cropland Index Model (Classified) \u2014 Cropland Index Classified",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "83d4c6a2e9b04c0a925d5aa61d235437",
+    "arcgisLayerId": 69,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=83d4c6a2e9b04c0a925d5aa61d235437",
+    "layerName": "Cropland_Index_Classified",
+    "license": "see upstream item/service terms",
+    "modified": 1786554739000,
+    "numViews": 17344,
+    "owner": "tdavid_CAEnergy",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/bWPjFyq029ChCGur/arcgis/rest/services/Cropland_Index_Classified/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/conso_chaleur_urbain_vdr_rm/exports/json?limit=5000"
+  },
+  "description": "Cette couche indique la localisation et les caract\u00e9ristiques des sous-stations de chauffage urbain (R\u00e9seaux Sud et Nord-Est) alimentant des b\u00e2timents de la Ville de Rennes et de Rennes M\u00e9tropole. Parmi les attributs : - contrat_souscrit : Structure titulaire du contrat de fourniture - collectivite : Collectivit\u00e9 concern\u00e9e par le compteur - reseau : R\u00e9seau de chaleur alimentant le branchement (SUD ou NORD-EST) - reference : R\u00e9f\u00e9rence de la sous-station de chaleur (fournie par le gestionnaire du r\u00e9seau de chaleur) - batiment_desservi : Nom du site desservi par le branchement - adresse : Adresse du compteur - commune : Commune - matricule : Nom de la sous-station de chaleur (fournie par le gestionnaire du r\u00e9seau de chaleur) - prod_ecs : Pr\u00e9sence de production d'eau chaude sanitaire dans la so",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "batiment_desservi": "batiment_desservi",
+      "collectivite": "collectivite",
+      "contrat_souscrit": "contrat_souscrit",
+      "gml_id": "gml_id",
+      "id_conso_res_cu_vdr_rm": "id_conso_res_cu_vdr_rm",
+      "nom_commune": "nom_commune",
+      "reseau": "reseau"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.consochaleururbainvdrrm.872f93c6",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Sous-stations de chauffage urbain dans des b\u00e2timents de Rennes, Ville et M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "conso_chaleur_urbain_vdr_rm",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/conso_chaleur_urbain_vdr_rm/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

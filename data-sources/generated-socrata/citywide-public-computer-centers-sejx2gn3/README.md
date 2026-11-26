@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.cityofnewyork.us/d/sejx-2gn3
 - Portal domain: `data.cityofnewyork.us`
 - Resource ID: `sejx-2gn3`
-- Discovery term: `public wifi`
+- Discovery term: `community center`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

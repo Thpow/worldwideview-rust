@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services4.arcgis.com/j2iBYfzYI9y3PK0N/arcgis/rest/services/ethiopian_refugee_camps__Density/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ethiopian_refugee_camps__Density' from 'ethiopian_refugee_camps__Density'. Feature layer generated from Calculate Density",
+  "format": "declarative",
+  "id": "arcgis.6a52753d677c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "ethiopian refugee camps Density",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6a52753d677c433fa0c112d68425fe2d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6a52753d677c433fa0c112d68425fe2d",
+    "layerName": "ethiopian_refugee_camps__Density",
+    "license": "see upstream item/service terms",
+    "modified": 1650649707000,
+    "numViews": 6700,
+    "owner": "JonathanFay",
+    "packageVersion": 1,
+    "serviceUrl": "https://services4.arcgis.com/j2iBYfzYI9y3PK0N/arcgis/rest/services/ethiopian_refugee_camps__Density/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

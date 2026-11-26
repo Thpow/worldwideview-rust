@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/grands-proprietaires-fonciers/exports/json?limit=5000"
+  },
+  "description": "Cette couche de polygones regroupe une s\u00e9lection des parcelles appartenant aux am\u00e9nageurs publics, bailleurs sociaux, biens communaux et biens de Rennes M\u00e9tropole. Les parcelles ont \u00e9t\u00e9 identifi\u00e9es par requ\u00eates portant sur l'attribut \"nom du propri\u00e9taire\", pour les propri\u00e9taires suivants : \u2022 les communes de la M\u00e9tropole ; \u2022 les communes propri\u00e9taires d'un terrain sur une autre commune (valeur \"Autre commune\") ; \u2022 Rennes M\u00e9tropole ; \u2022 le Conseil D\u00e9partemental d'Ille-et-Vilaine ; \u2022 la R\u00e9gion Bretagne ; \u2022 l'Etat ; \u2022 les am\u00e9nageurs publics - Territoires, S.P.L.A.(Soci\u00e9t\u00e9 Publique Locale d'Am\u00e9nagement), SADIV (Soci\u00e9t\u00e9 d'Am\u00e9nagement et de D\u00e9veloppement d'Ille et Vilaine) ; \u2022 les bailleurs sociaux - Espacil Habitat, Espacil Residence, Aiguillon, Habitat 35, Habitation Familiale, HLM Les Foyers, I",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "prop_ddenom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codcomm": "codcomm",
+      "gml_id": "gml_id",
+      "objectid": "objectid",
+      "parc_contenance": "parc_contenance",
+      "parc_ident": "parc_ident",
+      "parc_surface_sig": "parc_surface_sig",
+      "prop_compte": "prop_compte",
+      "prop_type": "prop_type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.grandsproprietairesfonciers.68c3fb46",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Parcelles des grands propri\u00e9taires fonciers sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "grands-proprietaires-fonciers",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/grands-proprietaires-fonciers/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

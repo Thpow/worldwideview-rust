@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/i75zh9vlhYUpqwjr/arcgis/rest/services/AvalancheOverlayDistrict/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AvalancheOverlayDistrict' from 'AvalancheOverlayDistrict'. Avalanche Overlay District",
+  "format": "declarative",
+  "id": "arcgis.610632958bf1.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Avalanche Overlay District",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "610632958bf14e6c93ea9165a5384a3f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=610632958bf14e6c93ea9165a5384a3f",
+    "layerName": "AvalancheOverlayDistrict",
+    "license": "see upstream item/service terms",
+    "modified": 1661551795000,
+    "numViews": 12860,
+    "owner": "djack_townoftruckee",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/i75zh9vlhYUpqwjr/arcgis/rest/services/AvalancheOverlayDistrict/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

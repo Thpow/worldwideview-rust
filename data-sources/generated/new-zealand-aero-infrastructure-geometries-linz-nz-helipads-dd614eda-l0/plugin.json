@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XTtANUDT8Va4DLwI/arcgis/rest/services/New_Zealand_Aero_Infrastructure/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NZ Helipads' from 'New Zealand Aero Infrastructure Geometries (LINZ)'. Dataset containing LINZ geometries of Airspace Infrastructure including Helipads, Runways and Airports in New Zealand. Data Source: https://koordinates.com/",
+  "format": "declarative",
+  "id": "arcgis.dd614eda845e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "New Zealand Aero Infrastructure Geometries (LINZ) \u2014 NZ Helipads",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dd614eda845e4e9f87e447d8be159619",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dd614eda845e4e9f87e447d8be159619",
+    "layerName": "NZ Helipads",
+    "license": "see upstream item/service terms",
+    "modified": 1571609215000,
+    "numViews": 6598,
+    "owner": "ewc_eaglegis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XTtANUDT8Va4DLwI/arcgis/rest/services/New_Zealand_Aero_Infrastructure/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

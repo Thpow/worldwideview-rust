@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/budget_participatif/exports/json?limit=5000"
+  },
+  "description": " Le Budget Participatif est un dispositif de participation citoyenne visant \u00e0 favoriser les initiatives des habitant-es. Ce dernier permet aux citoyen-nes d\u2019affecter une partie du budget d\u2019investissement de la collectivit\u00e9 \u00e0 des projets qu\u2019ils ont eux-m\u00eames propos\u00e9s et choisis. La ville de Strasbourg, \u00e0 la suite du Sommet Citoyen, s\u2019est empar\u00e9e de cet outil et a depuis lanc\u00e9 2 saisons. Le 30 novembre 2021, 19 projets laur\u00e9ats ont \u00e9t\u00e9 d\u00e9sign\u00e9s par les citoyen-nes parmi 68 projets faisables dans les diff\u00e9rents territoires de la ville avec un budget d\u2019investissement allou\u00e9 de 2 millions d\u2019euros . Le jeu de donn\u00e9es suivant permet de rendre compte de l\u2019ensemble de ces projets laur\u00e9ats (nombre de votes, quartier, lien vers la plateforme Participer.eu avec le descriptif du projet.) Veuillez trouv",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gct_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "etat_d_avancement": "etat_d_avancement",
+      "gct_id": "gct_id",
+      "localisation_exacte": "localisation_exacte",
+      "territoire": "territoire",
+      "titre_projet": "titre_projet",
+      "url_detail_projet": "url_detail_projet"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.budgetparticipatif.9b8ea227",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Budget participatif",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "budget_participatif",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/budget_participatif/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

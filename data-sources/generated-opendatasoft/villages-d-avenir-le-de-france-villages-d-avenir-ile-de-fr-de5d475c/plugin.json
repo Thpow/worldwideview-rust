@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/villages-d-avenir-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Villages d\u2019avenir vise \u00e0 accompagner des communes rurales de moins de 3500 habitants dans la r\u00e9alisation de leurs projets de d\u00e9veloppement. Villages d\u2019avenir a pour objectif de faciliter le quotidien des \u00e9lus d\u00e9veloppeurs de leur commune en accompagnant leurs projets et en les orientant vers les dispositifs et aides existantes de l\u2019\u00c9tat comme des autres partenaires financeurs. 2510 communes fran\u00e7aises \u00e9taient laur\u00e9ates de la premi\u00e8re vague. \u00c0 ces communes s\u2019ajoutent d\u00e9sormais les communes laur\u00e9ates de la vague compl\u00e9mentaire r\u00e9alis\u00e9e au fil de l\u2019eau (actualisation de ces donn\u00e9es mensuellement). En savoir plus sur le programme Villages d\u2019avenir , pilot\u00e9 par l\u2019Agence nationale de la coh\u00e9sion des territoires (ANCT). ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "insee_com",
+    "latitude": "centroid.lat",
+    "longitude": "centroid.lon",
+    "properties": {
+      "id_va": "id_va",
+      "insee_com": "insee_com",
+      "lib_com": "lib_com"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.villagesdaveniriledefrance.de5d475c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Villages d'avenir \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "villages-d-avenir-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "centroid",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/villages-d-avenir-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

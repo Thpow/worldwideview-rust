@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/LcyMcTk2tV5FXPLX/arcgis/rest/services/MedievalTradeCities/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MedievalTradeCities' from 'MedievalTradeCities'. Medieval trade cities in Europe.",
+  "format": "declarative",
+  "id": "arcgis.0aec09bb5d44.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Medieval Trade Cities",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0aec09bb5d4448cc9e19b26e8cf08c78",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0aec09bb5d4448cc9e19b26e8cf08c78",
+    "layerName": "MedievalTradeCities",
+    "license": "see upstream item/service terms",
+    "modified": 1453822363000,
+    "numViews": 19063,
+    "owner": "janae",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/LcyMcTk2tV5FXPLX/arcgis/rest/services/MedievalTradeCities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/KS6joEEoa0G4EO56/arcgis/rest/services/Wildfires_Sonoma_5000/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wildfires in Sonoma County Over 5,000 Acres' from 'Wildfires_Sonoma_5000'. Fire perimeters of fires reaching 5,000 acres or more in Sonoma County. Updated Sept 2020.",
+  "format": "declarative",
+  "id": "arcgis.5115ef4d2c44.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Wildfires Sonoma 5000 \u2014 Wildfires in Sonoma County Over 5,000 Acres",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5115ef4d2c44497d93db0b8c0962d61c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5115ef4d2c44497d93db0b8c0962d61c",
+    "layerName": "Wildfires in Sonoma County Over 5,000 Acres",
+    "license": "see upstream item/service terms",
+    "modified": 1601393159000,
+    "numViews": 19548,
+    "owner": "petronilamandeno",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/KS6joEEoa0G4EO56/arcgis/rest/services/Wildfires_Sonoma_5000/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

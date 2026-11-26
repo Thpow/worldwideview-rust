@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 300000,
+    "url": "https://data.cincinnati-oh.gov/resource/qwp2-sism.json?$limit=5000"
+  },
+  "description": "Data Description: Vision Zero is a strategy to eliminate all traffic-related deaths and severe injuries, while increasing safe, healthy, equitable mobility for all. This data set is a log of funded projects through the Vision Zero Initiative from 2019 to present.    For more information on the City's Vision Zero Initiative visit: https://www.cincinnati-oh.gov/visionzero/  Data Creation: Manual collection by the Department of Transportation and Engineering  Data Created By: Department of Transportation and Engineering  Refresh Frequency: This data is updated as projects are planned or completed.  CincyInsights: The City of Cincinnati maintains an interactive dashboard portal, CincyInsights in addition to our Open Data in an effort to increase access and usage of city data. This data set has",
+  "format": "declarative",
+  "id": "socrata.qwp2sism.67c6591c",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Vision Zero Projects",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "traffic crash",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cincinnati-oh.gov/d/qwp2-sism",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "qwp2-sism",
+    "sourceDomain": "data.cincinnati-oh.gov",
+    "updateStrategy": "poll"
+  }
+}

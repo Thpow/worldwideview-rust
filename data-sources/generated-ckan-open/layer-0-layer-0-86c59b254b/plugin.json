@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.data.act.gov.au/api/v3/views/fn93-3k4g/query.geojson?accessType=DOWNLOAD"
+  },
+  "description": "ACT ESA incidents, 2011 2013. Incident locations have been generalised to the centroid of the suburb in which they fall. This is one of a suite of datasets showing ACT ESA incidents between 2004 and 2016. Note that due to difference in the data export and upload process, incident counts may differ from those shown in the ESA annual report.",
+  "format": "declarative",
+  "id": "ckan-open.australia.86c59b254b",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "ACT ESA incidents, 2011 2013 (australia)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "fn93-3k4g",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.data.act.gov.au/api/v3/views/fn93-3k4g/query.geojson?accessType=DOWNLOAD",
+    "license": "Other",
+    "modified": "2026-09-30T16:31:46.587630",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "fafbda92-85db-4a0b-853d-7244af5e5fd5",
+    "resourceName": "layer_0",
+    "resourceUrl": "https://www.data.act.gov.au/api/v3/views/fn93-3k4g/query.geojson?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

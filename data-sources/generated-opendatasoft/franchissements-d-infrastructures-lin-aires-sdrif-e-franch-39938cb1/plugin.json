@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/franchissements-d-infrastructures-lineaires-sdrif-e/exports/json?limit=5000"
+  },
+  "description": " Donn\u00e9e surfacique du poste de l\u00e9gende \"R\u00e9tablir un franchissement d'infrastructure lin\u00e9aire\" . Orientation r\u00e9glementaire 6 du SDRIF-E La fragmentation des espaces ouverts par les infrastructures de transports doit \u00eatre r\u00e9sorb\u00e9e. Les infrastructures lin\u00e9aires repr\u00e9sent\u00e9es sur la carte \u00ab Placer la nature au c\u0153ur du d\u00e9veloppement r\u00e9gional \u00bb par le trac\u00e9 [R\u00e9tablir un franchissement d\u2019infrastructure lin\u00e9aire] constituent des axes prioritaires pour le r\u00e9tablissement de franchissements permettant de remplir plusieurs fonctions : circulation des engins agricoles, circulation pi\u00e9tonne et cyclable, et r\u00e9tablissement de corridors \u00e9cologiques. Voir la carte Placer la nature au c\u0153ur du d\u00e9veloppement r\u00e9gional Processus de cr\u00e9ation de la donn\u00e9e Saisie des franchissements d'infrastructure \u00e0 r\u00e9tablir \u00e0 pa",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "objectid",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "objectid": "objectid",
+      "st_length_shape": "st_length_shape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.franchissementsdinfrastructureslinea.39938cb1",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Franchissements d'infrastructures lin\u00e9aires - SDRIF-E",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "franchissements-d-infrastructures-lineaires-sdrif-e",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/franchissements-d-infrastructures-lineaires-sdrif-e/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

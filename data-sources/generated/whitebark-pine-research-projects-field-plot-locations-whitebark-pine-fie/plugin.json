@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/Whitebark_Pine_Field_Plots/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Whitebark Pine Field Plots' from 'Whitebark Pine Research Projects Field Plot Locations'. Field plot locations for whitebark pine studies conducted by the U.S. Forest Service, Rocky Mountain Research Station Fire, Fuel, and Smoke Science Program.",
+  "format": "declarative",
+  "id": "arcgis.fbf125506173.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Whitebark Pine Research Projects Field Plot Locations \u2014 Whitebark Pine Field Plots",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fbf1255061734b92a9db619db4820c8c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fbf1255061734b92a9db619db4820c8c",
+    "layerName": "Whitebark Pine Field Plots",
+    "license": "see upstream item/service terms",
+    "modified": 1539199216000,
+    "numViews": 23849,
+    "owner": "USFSRMResearchStation",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/Whitebark_Pine_Field_Plots/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

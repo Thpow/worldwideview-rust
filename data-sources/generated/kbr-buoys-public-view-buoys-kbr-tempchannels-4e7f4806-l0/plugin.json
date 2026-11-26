@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/Fr5UUTVwNRJlXAkf/arcgis/rest/services/KBR_Buoys_Public_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Buoys_KBR_TempChannels' from 'KBR Buoys Public View'. Buoys placed by USCG to mark temporary channels during KEY BRIDGE RESPONSE 2024",
+  "format": "declarative",
+  "id": "arcgis.4e7f4806a9ac.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "KBR Buoys Public View \u2014 Buoys KBR Temp Channels",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4e7f4806a9ac4d9bbfb8c9d515116c50",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4e7f4806a9ac4d9bbfb8c9d515116c50",
+    "layerName": "Buoys_KBR_TempChannels",
+    "license": "see upstream item/service terms",
+    "modified": 1714106347000,
+    "numViews": 17839,
+    "owner": "Ian.S.Hanna_uscoastguard",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/Fr5UUTVwNRJlXAkf/arcgis/rest/services/KBR_Buoys_Public_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

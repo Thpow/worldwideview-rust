@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/XxKAEfP5vGVXg6yk/arcgis/rest/services/Water_Utilities/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'water_points' from 'Water Utilities'. Chehalis Water, Sewer, and Stormwater utility point and line features. ",
+  "format": "declarative",
+  "id": "arcgis.f4c59396c32d.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Water Utilities \u2014 water points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f4c59396c32d48d9a075eaedc8a92d4d",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f4c59396c32d48d9a075eaedc8a92d4d",
+    "layerName": "water_points",
+    "license": "see upstream item/service terms",
+    "modified": 1605076543000,
+    "numViews": 11166,
+    "owner": "jjoyner_chehalis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/XxKAEfP5vGVXg6yk/arcgis/rest/services/Water_Utilities/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

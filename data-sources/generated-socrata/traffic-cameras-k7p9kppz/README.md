@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.calgary.ca/d/k7p9-kppz
 - Portal domain: `data.calgary.ca`
 - Resource ID: `k7p9-kppz`
-- Discovery term: `road condition`
+- Discovery term: `well`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

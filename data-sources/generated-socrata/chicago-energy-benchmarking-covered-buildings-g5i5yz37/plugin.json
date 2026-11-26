@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofchicago.org/resource/g5i5-yz37.json?$limit=5000"
+  },
+  "description": "The full list of buildings required to comply with the Chicago Energy Benchmarking Ordinance. As of 2016, this list includes all commercial, institutional, and residential buildings larger than 50,000 square feet. The information in this dataset should be used by building owners / managers or other building representatives to determine if your property needs to comply by the annual deadline of June 1st. This data can also be used to look up your property's unique 6-digit Chicago Energy Benchmarking ID, which is required for compliance. (The ID is also included the notification letters sent by the City.)\r \r The Energy Benchmarking Ordinance calls on existing municipal, commercial, and residential buildings larger than 50,000 square feet to track whole-building energy use, report to the City",
+  "format": "declarative",
+  "id": "socrata.g5i5yz37.8944b1b1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Chicago Energy Benchmarking - Covered Buildings",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "municipal building",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofchicago.org/d/g5i5-yz37",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "g5i5-yz37",
+    "sourceDomain": "data.cityofchicago.org",
+    "updateStrategy": "poll"
+  }
+}

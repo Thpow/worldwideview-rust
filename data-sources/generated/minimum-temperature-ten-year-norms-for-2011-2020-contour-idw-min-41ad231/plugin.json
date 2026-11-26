@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/pbmLC0kii9WWwA29/arcgis/rest/services/Annual_Average_Minimum_Temperature/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Contour_Idw_Min' from 'Minimum Temperature Ten Year Norms for 2011-2020'. Minimum Temperature Ten Year Norms for 2011-2020 from 24 weather stations in Ontario. ",
+  "format": "declarative",
+  "id": "arcgis.41ad2317405b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Contour Idw Min",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "41ad2317405b44a7ac1c985e85d50f54",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=41ad2317405b44a7ac1c985e85d50f54",
+    "layerName": "Contour_Idw_Min",
+    "license": "see upstream item/service terms",
+    "modified": 1665502812000,
+    "numViews": 16677,
+    "owner": "OMAFRAGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/pbmLC0kii9WWwA29/arcgis/rest/services/Annual_Average_Minimum_Temperature/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

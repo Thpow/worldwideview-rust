@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/0Q7l03Ls62VG0fy4/arcgis/rest/services/Data_Centers_for_Build_Out/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'substations' from 'Data Centers for Build_Out'. Data centers for addition to Build-Out Analysis",
+  "format": "declarative",
+  "id": "arcgis.10d02c814a5f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Data Centers for Build Out \u2014 substations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "10d02c814a5f42d5ac842c36631e2415",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=10d02c814a5f42d5ac842c36631e2415",
+    "layerName": "substations",
+    "license": "see upstream item/service terms",
+    "modified": 1767788668000,
+    "numViews": 10059,
+    "owner": "jmccleary@pwcgov.org",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/0Q7l03Ls62VG0fy4/arcgis/rest/services/Data_Centers_for_Build_Out/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

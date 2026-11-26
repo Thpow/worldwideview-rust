@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.novascotia.ca/api/geospatial/yjmz-hpnc?method=export&format=GeoJSON"
+  },
+  "description": "Part of the Nova Scotia Topographic Database (NSTDB), the utilities theme layer is updated and maintained from aerial photography, and verified with field inspections. Pipelines, Tanks and electrical substations are collected among other types of features. Utility feature codes and their descriptions are provided with the download in a NSTDB feature code table. Data download also available via GeoNova: https://nsgi.novascotia.ca/WSF_DDS/DDS.svc/DownloadFile?tkey=fhrTtdnDvfytwLz6&id=17 Map service view also available via GeoNova: https://nsgiwa.novascotia.ca/arcgis/rest/services/BASE/BASE_NSTDB_10k_Utilities_UT83/MapServer?f=jsapi",
+  "format": "declarative",
+  "id": "ckan-open.canada.5551bab92f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Nova Scotia Topographic DataBase - Utilities (Line Layer) \u2014 Nova Scotia Topographic DataBase",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "8e24f13b-be06-4f74-f416-f87d2b9b2463",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.novascotia.ca/api/geospatial/yjmz-hpnc?method=export&format=GeoJSON",
+    "license": "Open Government Licence \u2013 Nova Scotia",
+    "modified": "2026-11-11T17:36:46.560790",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "f4a2b2dd-1017-454f-8f21-84c35cfd9057",
+    "resourceName": "Nova Scotia Topographic DataBase - Utilities (Line Layer) (Geojson)",
+    "resourceUrl": "https://data.novascotia.ca/api/geospatial/yjmz-hpnc?method=export&format=GeoJSON",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

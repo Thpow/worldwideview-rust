@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Afault_central_west_victoria&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=100"
+  },
+  "description": "Renewables properties for Victoria. The locations are polygons for the combined properties that form the following renewable energy classes 1. Solar 2. Wind 3. Waste to energy 4. Battery Useful links: Ministerial permits register https://www.planning.vic.gov.au/planning-approvals/ministerial-permits-register Submit an EES referral https://www.planning.vic.gov.au/environmental-assessments/submit-an-ees-referral Browse EES projects and referrals https://www.planning.vic.gov.au/environmental-assessments/browse-projects",
+  "format": "declarative",
+  "id": "ckan-open.australia.220c0e6f0a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Renewables facility location for Victoria \u2014 Renewables WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.72,
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "renewables-facility-location-for-victoria",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2026-07-28T08:27:46.109690",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "679de366-cea8-4413-9be6-ac0c79e1d035",
+    "resourceName": "RENEWABLES WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "open-data-platform:fault_central_west_victoria",
+    "wfsVersion": "2.0.0"
+  }
+}

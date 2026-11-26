@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/KGdHCCUjGBpOPPac/arcgis/rest/services/no_smoking_area_point/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'smoke_free_areas_points' from 'no_smoking_area_point'. Smoke-free areas",
+  "format": "declarative",
+  "id": "arcgis.594b0e2ac009.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "no smoking area point \u2014 smoke free areas points",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "594b0e2ac009417f941ee3a7c746ba60",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=594b0e2ac009417f941ee3a7c746ba60",
+    "layerName": "smoke_free_areas_points",
+    "license": "see upstream item/service terms",
+    "modified": 1725512545000,
+    "numViews": 10030,
+    "owner": "jassan@melbourne.vic.gov.au_cityofmelbourne",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/KGdHCCUjGBpOPPac/arcgis/rest/services/no_smoking_area_point/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

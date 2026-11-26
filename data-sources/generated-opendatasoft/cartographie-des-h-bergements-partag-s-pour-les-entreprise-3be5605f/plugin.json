@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/pepinieres_fablab_locaux_pour_jeunes_entreprises/exports/json?limit=5000"
+  },
+  "description": " Une large offre d\u2019h\u00e9bergements d\u2019entreprises partag\u00e9s est propos\u00e9e par l\u2019Eurom\u00e9tropole de Strasbourg, int\u00e9grant dans sa formulation incubateurs, p\u00e9pini\u00e8res, h\u00f4tels d\u2019entreprises, espaces de co-working, fablab et centres d\u2019affaires. Cette liste est non exhaustive et mise \u00e0 jour r\u00e9guli\u00e8rement. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "adresse": "adresse",
+      "commune": "commune",
+      "contact": "contact",
+      "cp": "cp",
+      "description": "description",
+      "lien_web": "lien_web",
+      "nom": "nom",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pepinieresfablablocauxpourjeunesentr.3be5605f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cartographie des h\u00e9bergements partag\u00e9s pour les entreprises",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "pepinieres_fablab_locaux_pour_jeunes_entreprises",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/pepinieres_fablab_locaux_pour_jeunes_entreprises/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

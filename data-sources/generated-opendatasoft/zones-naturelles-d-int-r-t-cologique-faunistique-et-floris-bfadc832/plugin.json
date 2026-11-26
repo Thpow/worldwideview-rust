@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/znieff-type1/exports/json?limit=5000"
+  },
+  "description": " Les Zones naturelles d\u2019int\u00e9r\u00eat \u00e9cologique, faunistique et floristique sont mises en place par l\u2019Inventaire national du patrimoine naturel (INPN) pour le compte du Mus\u00e9um d\u2019histoire naturelle. Il ne s\u2019agit pas d\u2019un dispositif juridique mais plut\u00f4t d\u2019un outil de connaissance scientifique permettant de prot\u00e9ger l\u2019environnement. Les for\u00eats, \u00e9tangs et parcelles foresti\u00e8res peuvent \u00eatre concern\u00e9es par ce dispositif. Les ZNIEFF de type 1 sont les secteurs de grand int\u00e9r\u00eat biologique ou \u00e9cologique. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "diren_id": "diren_id",
+      "nom": "nom",
+      "surface_ha": "surface_ha"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zniefftype1.bfadc832",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Zones naturelles d\u2019int\u00e9r\u00eat \u00e9cologique, faunistique et floristique - Znieff - type 1",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "znieff-type1",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/znieff-type1/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

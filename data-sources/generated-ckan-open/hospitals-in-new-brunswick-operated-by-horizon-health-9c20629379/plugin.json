@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://gnb.socrata.com/api/views/9bqr-479n/rows.csv?accessType=DOWNLOAD"
+  },
+  "description": "A List of all hospitals in New Brunswick operated by Horizon Health Network",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.9c20629379",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Hospitals in New Brunswick Operated by Horizon Health Network \u2014 Hospitals in New Brunswick (canada)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "b5b08492-542a-811d-fdaf-3357fd01e5b4",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://gnb.socrata.com/api/views/9bqr-479n/rows.csv?accessType=DOWNLOAD",
+    "license": "Open Government Licence - New Brunswick",
+    "modified": "2026-11-18T15:31:49.138557",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "f251a418-b350-4256-9094-fba87d4dc231",
+    "resourceName": "Hospitals in New Brunswick Operated by Horizon Health Network (CSV)",
+    "resourceUrl": "https://gnb.socrata.com/api/views/9bqr-479n/rows.csv?accessType=DOWNLOAD",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

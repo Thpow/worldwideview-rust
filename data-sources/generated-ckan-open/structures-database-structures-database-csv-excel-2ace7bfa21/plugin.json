@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.novascotia.ca/api/views/gs26-c3fm/rows.csv?accessType=DOWNLOAD&bom=true&format=true"
+  },
+  "description": "The Structures Database contains data related to all Public Works owned or maintained structures. It contains bridges and culverts that are at least 3 metres long and generally open to traffic, as well as overhead signs.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Latitude",
+    "longitude": "Longitude"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.2ace7bfa21",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Structures Database \u2014 Structures Database (CSV Excel)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "f3d41ca4-f7c3-61c7-b281-7fe5899cb723",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.novascotia.ca/api/views/gs26-c3fm/rows.csv?accessType=DOWNLOAD&bom=true&format=true",
+    "license": "Open Government Licence \u2013 Nova Scotia",
+    "modified": "2026-11-25T17:32:07.002678",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "08e1c5e4-9035-432b-8f06-064b5cabdcaa",
+    "resourceName": "Structures Database (CSV Excel)",
+    "resourceUrl": "https://data.novascotia.ca/api/views/gs26-c3fm/rows.csv?accessType=DOWNLOAD&bom=true&format=true",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

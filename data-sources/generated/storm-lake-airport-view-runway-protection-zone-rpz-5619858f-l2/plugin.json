@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/8xg0ntvPHd0DEjki/arcgis/rest/services/Storm_Lake_Airport_view/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Runway Protection Zone (RPZ)' from 'Storm Lake Airport view'. Airport Zones for the Storm Lake Municipal Airport",
+  "format": "declarative",
+  "id": "arcgis.5619858f24ee.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "Storm Lake Airport view \u2014 Runway Protection Zone (RPZ)",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5619858f24ee4854a56b0d5c4b2c7fc4",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5619858f24ee4854a56b0d5c4b2c7fc4",
+    "layerName": "Runway Protection Zone (RPZ)",
+    "license": "see upstream item/service terms",
+    "modified": 1738551140000,
+    "numViews": 22958,
+    "owner": "StormLake",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/8xg0ntvPHd0DEjki/arcgis/rest/services/Storm_Lake_Airport_view/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/gir_concentration-polluant-jour-atmo/exports/json?limit=5000"
+  },
+  "description": " Concentrations moyennes journali\u00e8res depuis janvier 2017 issues du r\u00e9seau permanent de mesures automatiques Atmo Nouvelle-Aquitaine sur le d\u00e9partement de la Gironde. Trois des principaux polluants r\u00e9glement\u00e9s sont disponibles dans ce jeu, \u00e0 savoir le dioxyde d\u2019azote NO 2 , les particules en suspension PM 10 et les particules fines PM 2.5 Toutes les donn\u00e9es fournies sont en \u03bcg/m 3 (microgramme par m\u00e8tre cube). Le tableau ci-dessous rappelle les valeurs limites pour la protection de la sant\u00e9 humaine selon les diff\u00e9rentes normes officielles : Polluant Norme en vigueur (France) Norme r\u00e9vis\u00e9e (Europe) \u00e0 adopter pour 2030* Valeur guide OMS 2021 NO2 40 \u00b5g/m 3 20 \u00b5g/m 3 10 \u00b5g/m 3 PM10 40 \u00b5g/m 3 20 \u00b5g/m 3 15 \u00b5g/m 3 PM2.5 25 \u00b5g/m 3 10 \u00b5g/m 3 5 \u00b5g/m 3 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_dept",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_station": "code_station",
+      "influence": "influence",
+      "insee_com": "insee_com",
+      "nom_com": "nom_com",
+      "nom_dept": "nom_dept",
+      "nom_poll": "nom_poll",
+      "nom_station": "nom_station",
+      "typologie": "typologie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.girconcentrationpolluantjouratmo.7e1befff",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Mesures des concentrations dans l'air des PM10, PM2.5 et NO2 en Gironde",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "gir_concentration-polluant-jour-atmo",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/gir_concentration-polluant-jour-atmo/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

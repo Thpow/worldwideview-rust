@@ -1,4 +1,4 @@
-# Short Term Rentals
+# Short Term Rentals (data.cambridgema.gov)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

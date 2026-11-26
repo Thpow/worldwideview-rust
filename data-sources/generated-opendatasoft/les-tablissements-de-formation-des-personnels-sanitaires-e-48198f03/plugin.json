@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/les_etablissement_de_formation_des_personnels_sanitaires_et_sociaux/exports/json?limit=5000"
+  },
+  "description": " Liste des \u00e9tablissements franciliens dispensant des formations sanitaire et sociale, leurs coordonn\u00e9es, adresse et g\u00e9olocalisation. (Source : FINESS ; 15/05/13) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse1",
+    "latitude": "ws84.lat",
+    "longitude": "ws84.lon",
+    "properties": {
+      "adresse1": "adresse1",
+      "adresse2": "adresse2",
+      "complement_distribution": "complement_distribution",
+      "finess_juridique": "finess_juridique",
+      "num_finess": "num_finess",
+      "raison_sociale": "raison_sociale",
+      "raison_sociale_complete": "raison_sociale_complete",
+      "raison_sociale_distribution": "raison_sociale_distribution"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lesetablissementdeformationdesperson.48198f03",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Les \u00e9tablissements de formation des personnels sanitaires et sociaux",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "les_etablissement_de_formation_des_personnels_sanitaires_et_sociaux",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "ws84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/les_etablissement_de_formation_des_personnels_sanitaires_et_sociaux/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

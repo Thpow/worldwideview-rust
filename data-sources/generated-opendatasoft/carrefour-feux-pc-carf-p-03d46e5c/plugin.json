@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/pc_carf_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Bordeaux M\u00e9tropole est propri\u00e9taire d'un r\u00e9seau de carrefours \u00e0 feux sur son territoire. Ce jeu de donn\u00e9es repr\u00e9sente par un ponctuel la localisation de ces carrefours. Il fournit une information sur l'identifiant du carrefour, s'il est g\u00e9r\u00e9 en local, par t\u00e9tra ou s'il est centralis\u00e9, sur le type d'\u00e9quipement concern\u00e9 (Trafic, Trafic tram, Panneau \u00e0 message variable, Feu clignotant ...) et indique si les plans qui lui sont associ\u00e9s sont conformes \u00e0 notre charte graphique de fichiers DAO. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "geom_err",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "equipeme": "equipeme",
+      "etat": "etat",
+      "geom_err": "geom_err",
+      "gid": "gid",
+      "ident": "ident",
+      "nature": "nature",
+      "procedur": "procedur"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pccarfp.03d46e5c",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Carrefour \u00e0 feux",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "pc_carf_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/pc_carf_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/limites-communales-referentielles-de-rennes-metropole-polylignes/exports/json?limit=5000"
+  },
+  "description": "Il s'agit d'une des deux couches de r\u00e9f\u00e9rence des limites communales de Rennes M\u00e9tropole. Cette couche de polylignes est d\u00e9riv\u00e9e de la couche polygonale. Elle a \u00e9t\u00e9 trait\u00e9e de fa\u00e7on topologique afin qu'il n'existe qu'une seule ligne comme limite commune entre deux communes voisines. Cette couche s'\u00e9tend sur les communes au del\u00e0 de Rennes M\u00e9tropole, dans un rectangle englobant. Les limites communales de ces m\u00eames communes ont \u00e9galement fait l'objet de la correction topologique. La couche a fait l'objet d'une mise \u00e0 jour en 2022 en lien avec la mise en production de la Repr\u00e9sentation Parcellaire Cadastrale Unique.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_min_d",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee_d": "code_insee_d",
+      "code_insee_g": "code_insee_g",
+      "commune_agglo": "commune_agglo",
+      "gml_id": "gml_id",
+      "nom_maj_d": "nom_maj_d",
+      "nom_min_d": "nom_min_d",
+      "nom_min_g": "nom_min_g",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.limitescommunalesreferentiellesderen.8467aad1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Limites communales r\u00e9f\u00e9rentielles de Rennes M\u00e9tropole (polylignes)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "limites-communales-referentielles-de-rennes-metropole-polylignes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/limites-communales-referentielles-de-rennes-metropole-polylignes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

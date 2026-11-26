@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/parcelles-agricoles-biologiques/exports/json?limit=5000"
+  },
+  "description": " Les donn\u00e9es diffus\u00e9es correspondent aux parcelles d\u00e9clar\u00e9es en agriculture biologique et en conversion lors des demandes d'aides de la Politique Agricole Commune (PAC) au titre de la campagne 2022 - dans leur situation connue et arr\u00eat\u00e9e par l'administration en fin d\u2019instruction, apr\u00e8s le 30 juin de l'ann\u00e9e N+1. Ces donn\u00e9es comprennent 80 \u00e0 85% du total des parcelles conduites selon le mode de production biologique, toutes les parcelles conduites en bio ne faisant pas l\u2019objet d\u2019une demande d\u2019aide PAC. Il s\u2019agit de donn\u00e9es anonymis\u00e9es, c\u2019est-\u00e0-dire que les informations concernant la personne physique ou morale qui cultive ces parcelles sont absentes. Les productions cultiv\u00e9es sur ces parcelles sont renseign\u00e9es. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "code_cultu",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_commu": "code_commu",
+      "code_cultu": "code_cultu",
+      "gid": "gid",
+      "grp_cultur": "grp_cultur",
+      "lbl_commun": "lbl_commun",
+      "lbl_cultur": "lbl_cultur",
+      "millesime": "millesime",
+      "surface_ha": "surface_ha"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.parcellesagricolesbiologiques.5a16bc96",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Parcelles agricoles biologiques en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "parcelles-agricoles-biologiques",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/parcelles-agricoles-biologiques/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

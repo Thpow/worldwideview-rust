@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/dataset/e6fdb858-0b38-45c8-8872-ee8b95e18bda/resource/468777d4-5339-4223-ac16-e7447cf2f22c/download/branch-information.csv"
+  },
+  "description": "This dataset contains street address (includes long lat), weekly opening hours, floor space for each library branch.",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "Lat",
+    "longitude": "Long"
+  },
+  "format": "declarative",
+  "id": "ckan-open.australia.97e876d133",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Wyndham City Libraries - Branch Information",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "wcl-branch-info",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/e6fdb858-0b38-45c8-8872-ee8b95e18bda/resource/468777d4-5339-4223-ac16-e7447cf2f22c/download/branch-information.csv",
+    "license": "Creative Commons Attribution 2.5 Australia",
+    "modified": "2018-09-06T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "468777d4-5339-4223-ac16-e7447cf2f22c",
+    "resourceName": "Branch Information",
+    "resourceUrl": "https://data.gov.au/data/dataset/e6fdb858-0b38-45c8-8872-ee8b95e18bda/resource/468777d4-5339-4223-ac16-e7447cf2f22c/download/branch-information.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

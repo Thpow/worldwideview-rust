@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/wpJGOi6N4Rq5cqFv/arcgis/rest/services/FoodResourceLocations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FoodResourceLocations' from 'FoodResourceLocations'. Locations of food resources within the City of Lincoln and the surrounding area. Locations are a resource for those facing food insecurity.",
+  "format": "declarative",
+  "id": "arcgis.29855ac2585a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Food Resource Locations",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "29855ac2585a48c89fa2d7a91659da28",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=29855ac2585a48c89fa2d7a91659da28",
+    "layerName": "FoodResourceLocations",
+    "license": "see upstream item/service terms",
+    "modified": 1791321053000,
+    "numViews": 4495,
+    "owner": "dbyrne@lincoln.ne.gov_LincolnNE",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/wpJGOi6N4Rq5cqFv/arcgis/rest/services/FoodResourceLocations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

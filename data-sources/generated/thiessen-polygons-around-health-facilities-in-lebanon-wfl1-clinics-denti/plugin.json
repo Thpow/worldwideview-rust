@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/tuNLpt6Wfhd22qmO/arcgis/rest/services/Thiessen_polygons_around_health_facilities_in_Lebanon_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Clinics, dentists, doctors, hospitals' from 'Thiessen polygons around health facilities in Lebanon_WFL1'. Based on health facility points from the Humanitarian Data Exchange, I created a layer that includes clinics, doctors, dentists, and hospitals, and created Thiessen polygons around these",
+  "format": "declarative",
+  "id": "arcgis.4270c0f83813.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Thiessen polygons around health facilities in Lebanon \u2014 Clinics, dentists, doctors, hospitals",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4270c0f838134ae5afb0b7e098b43d73",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4270c0f838134ae5afb0b7e098b43d73",
+    "layerName": "Clinics, dentists, doctors, hospitals",
+    "license": "see upstream item/service terms",
+    "modified": 1615925702000,
+    "numViews": 6145,
+    "owner": "cs70_AUB",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/tuNLpt6Wfhd22qmO/arcgis/rest/services/Thiessen_polygons_around_health_facilities_in_Lebanon_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

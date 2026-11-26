@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.providenceri.gov/resource/fd8d-n74v.json?$limit=5000"
+  },
+  "description": "This dataset contains property tax information for the calendar year 2022. Taxes are calculated from property values, and billed in Fiscal Year 2023, which runs from July 1, 2022 to June 30, 2023. The properties include Residential, Commercial and Publicly Held parcels and structures.",
+  "format": "declarative",
+  "id": "socrata.fd8dn74v.7f9b72a5",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "2023 Property Tax Roll",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "commercial property",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.providenceri.gov/d/fd8d-n74v",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "fd8d-n74v",
+    "sourceDomain": "data.providenceri.gov",
+    "updateStrategy": "poll"
+  }
+}

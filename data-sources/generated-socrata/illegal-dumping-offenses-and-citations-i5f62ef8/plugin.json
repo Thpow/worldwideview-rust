@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://www.transparentrichmond.org/resource/i5f6-2ef8.json?$limit=5000"
+  },
+  "description": "Socrata open dataset i5f6-2ef8.",
+  "format": "declarative",
+  "id": "socrata.i5f62ef8.56189fed",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "socrata-open-data"
+  ],
+  "name": "Illegal Dumping Offenses and Citations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "offenses",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://www.transparentrichmond.org/d/i5f6-2ef8",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "i5f6-2ef8",
+    "sourceDomain": "www.transparentrichmond.org",
+    "updateStrategy": "poll"
+  }
+}

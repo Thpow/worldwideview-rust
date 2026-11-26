@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/sd_velo_iti_2018/exports/json?limit=5000"
+  },
+  "description": "Cette couche de polylignes d\u00e9crit les itin\u00e9raires v\u00e9lo du sch\u00e9ma directeur v\u00e9lo de Rennes M\u00e9tropole. Il s'agit d'une couche mise \u00e0 jour r\u00e9guli\u00e8rement, qui pr\u00e9sente donc des \u00e9volutions par rapport \u00e0 l'\u00e9tat initial du Sch\u00e9ma Directeur V\u00e9lo (2018). Ces donn\u00e9es sch\u00e9matiques sont destin\u00e9es \u00e0 \u00eatre utilis\u00e9es \u00e0 de petites \u00e9chelles (1:50 000\u00e8me). Ces donn\u00e9es servent \u00e0 conna\u00eetre de fa\u00e7on sch\u00e9matique l'\u00e9tat de l'existant en mati\u00e8re de liaisons cyclables et \u00e0 \u00e9tablir les cartes du sch\u00e9ma directeur v\u00e9lo. Les projets de liaisons y figurent donc. Le sch\u00e9ma directeur v\u00e9lo m\u00e9tropolitain n'a pas vocation \u00e0 se substituer \u00e0 des plans v\u00e9lo locaux mais \u00e0 les compl\u00e9ter. Les liaisons principales constituent le R\u00e9seau Express V\u00e9lo. Liaisons secondaires = liaisons cyclables \u00e0 caract\u00e8re intercommunal ou permettant d",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "domanialite": "domanialite",
+      "etat": "etat",
+      "gml_id": "gml_id",
+      "objectid": "objectid",
+      "observation": "observation",
+      "type": "type",
+      "voie_verte": "voie_verte"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.sdveloiti2018.0d3d9d39",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Sch\u00e9ma Directeur V\u00e9lo M\u00e9tropolitain de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sd_velo_iti_2018",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/sd_velo_iti_2018/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

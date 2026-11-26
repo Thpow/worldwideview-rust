@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://www.donneesquebec.ca/recherche/dataset/527944ae-893d-41ac-8255-340fb1c2c83b/resource/c1f8f920-d88f-4f87-9bb6-bf65f2143d14/download/borne-incendie.csv"
+  },
+  "description": "Fire hydrants on the territory of L\u00e9vis**This third party metadata element was translated using an automated translation tool (Amazon Translate).**",
+  "fieldMapping": {
+    "id": "ID",
+    "latitude": "LAT",
+    "longitude": "LONG"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.8dbab3904b",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Fire hydrant (canada)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "527944ae-893d-41ac-8255-340fb1c2c83b",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://www.donneesquebec.ca/recherche/dataset/527944ae-893d-41ac-8255-340fb1c2c83b/resource/c1f8f920-d88f-4f87-9bb6-bf65f2143d14/download/borne-incendie.csv",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-05-27T17:34:15.519196",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "488e95b2-c35c-4c3c-8b14-36b23cc92354",
+    "resourceName": "Fire hydrant",
+    "resourceUrl": "https://www.donneesquebec.ca/recherche/dataset/527944ae-893d-41ac-8255-340fb1c2c83b/resource/c1f8f920-d88f-4f87-9bb6-bf65f2143d14/download/borne-incendie.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

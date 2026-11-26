@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/Basins_Mask/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Stream_Sections_w_GageCount' from 'River Conditions Tool: MASK'. This RCT mask map service supports the river conditions tool. Data creation involved input from watershed coordinators from the Upper Missouri Headwaters Basin, Upper Yellowstone, and compilation from USFWS R6 Science Applications.",
+  "format": "declarative",
+  "id": "arcgis.b6b4f1f55a4c.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "River Conditions Tool \u2014 Stream Sections w GageCount",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b6b4f1f55a4c449785ff54542c6132e1",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b6b4f1f55a4c449785ff54542c6132e1",
+    "layerName": "Stream_Sections_w_GageCount",
+    "license": "see upstream item/service terms",
+    "modified": 1736816241000,
+    "numViews": 9657,
+    "owner": "matthew_heller@fws.gov_fws",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/QVENGdaPbd4LUkLV/arcgis/rest/services/Basins_Mask/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

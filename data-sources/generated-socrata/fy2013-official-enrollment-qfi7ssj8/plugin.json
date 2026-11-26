@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.montgomeryschoolsmd.org/resource/qfi7-ssj8.json?$limit=5000"
+  },
+  "description": "This data set provides the enrollment information of students who were enrolled on September 30th, 2012 by grade level and demographic subgroups. In accordance with federal and state guidelines, results are not reported (--) for groups with fewer than twenty (20) students enrolled.",
+  "format": "declarative",
+  "id": "socrata.qfi7ssj8.6d063a65",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "FY2013 Official Enrollment",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "school locations",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.montgomeryschoolsmd.org/d/qfi7-ssj8",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "qfi7-ssj8",
+    "sourceDomain": "data.montgomeryschoolsmd.org",
+    "updateStrategy": "poll"
+  }
+}

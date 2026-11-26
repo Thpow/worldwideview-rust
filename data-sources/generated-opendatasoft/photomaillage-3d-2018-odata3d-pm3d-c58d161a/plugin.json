@@ -1,0 +1,55 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/odata3d_pm3d/exports/json?limit=5000"
+  },
+  "description": " Le Photomaillage 3D de l'Eurom\u00e9tropole de Strasbourg constitue une image 3D continue du territoire. Techniquement, il s'agit d'un maillage 3D textur\u00e9 calcul\u00e9 \u00e0 partir de prises de vues a\u00e9riennes syst\u00e9matiques nadirales et obliques. Les photographies a\u00e9riennes ont \u00e9t\u00e9 r\u00e9alis\u00e9es entre le 6 et le 22 aout 2018, \u00e0 une r\u00e9solution de pixel de 5cm/sol. Lien vers les m\u00e9tadonn\u00e9es ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "repdalle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "obj": "obj",
+      "repdalle": "repdalle"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.odata3dpm3d.c58d161a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Photomaillage 3D 2018",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "odata3d_pm3d",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/odata3d_pm3d/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

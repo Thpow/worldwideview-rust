@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/67Ks15nDmWoIbK8b/arcgis/rest/services/Wave_Tide_Stations_Current_Historical/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TideStations' from 'Wave_Tide_Stations_Current_Historical'. Wave and Tide Station Location and Data - Current and Historical",
+  "format": "declarative",
+  "id": "arcgis.bd7ce0e001ce.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Wave Tide Stations Current Historical \u2014 Tide Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bd7ce0e001ce4667ae41e546074ba09a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bd7ce0e001ce4667ae41e546074ba09a",
+    "layerName": "TideStations",
+    "license": "see upstream item/service terms",
+    "modified": 1725857911000,
+    "numViews": 21888,
+    "owner": "scott.ozolins_DoT_WA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/67Ks15nDmWoIbK8b/arcgis/rest/services/Wave_Tide_Stations_Current_Historical/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

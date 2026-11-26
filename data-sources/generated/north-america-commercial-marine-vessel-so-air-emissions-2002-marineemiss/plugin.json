@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/oF9CDB4lUYF7Um9q/arcgis/rest/services/NA_Commercial_Marine_Vessel_SO2_Air_Emissions_2002/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'marineemissions' from 'North America Commercial Marine Vessel SO\u2082 Air Emissions 2002'. This layer produced by the Commission for Environmental Cooperation (CEC) illustrates the estimated air emissions of sulfur (SOx as SO\u2082) from cargo traffic in shipping lanes serving North American coastlines in 2002. SO\u2082 emissions were estimated using the Waterway Network Ship Traffic, Energy and Environment Model (STEEM).",
+  "format": "declarative",
+  "id": "arcgis.e274de3cce2a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "North America Commercial Marine Vessel SO\u2082 Air Emissions 2002 \u2014 marineemissions",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e274de3cce2a4342a536a188165e0d50",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e274de3cce2a4342a536a188165e0d50",
+    "layerName": "marineemissions",
+    "license": "see upstream item/service terms",
+    "modified": 1787759233000,
+    "numViews": 8756,
+    "owner": "CECAtlas",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/oF9CDB4lUYF7Um9q/arcgis/rest/services/NA_Commercial_Marine_Vessel_SO2_Air_Emissions_2002/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

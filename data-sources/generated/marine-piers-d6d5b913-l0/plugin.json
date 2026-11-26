@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/WRtfelnPg3R7bCEW/arcgis/rest/services/Marine/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Piers' from 'Marine'. Location of Lighthouses, Piers, Navigation Beacons and Lighted Buoys. Donegal has numerous Lighthouses, Piers, Navigation Beacons and Lighted Buoys around the coast.",
+  "format": "declarative",
+  "id": "arcgis.d6d5b91347ba.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Marine \u2014 Piers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d6d5b91347ba43118249ac7141180585",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d6d5b91347ba43118249ac7141180585",
+    "layerName": "Piers",
+    "license": "see upstream item/service terms",
+    "modified": 1606917282000,
+    "numViews": 11778,
+    "owner": "DonegalGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/WRtfelnPg3R7bCEW/arcgis/rest/services/Marine/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

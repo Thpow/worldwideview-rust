@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/qovwaCdMoEzUUFzS/arcgis/rest/services/ipc_food_insecurity_top10/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ipc_food_insecurity_top10' from 'ipc_food_insecurity_top10'. Food Insecurity IPC Phases",
+  "format": "declarative",
+  "id": "arcgis.33eb937e7fd2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "ipc food insecurity top10",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "33eb937e7fd2412ead150212bd7f48f2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=33eb937e7fd2412ead150212bd7f48f2",
+    "layerName": "ipc_food_insecurity_top10",
+    "license": "see upstream item/service terms",
+    "modified": 1608035327000,
+    "numViews": 19539,
+    "owner": "vidonne_unhcr",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/qovwaCdMoEzUUFzS/arcgis/rest/services/ipc_food_insecurity_top10/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

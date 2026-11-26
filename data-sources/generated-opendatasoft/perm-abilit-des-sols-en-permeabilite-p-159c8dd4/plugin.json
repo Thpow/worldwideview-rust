@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/en_permeabilite_p/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente, sous la forme d'objets ponctuels, le r\u00e9sultat des essais de perm\u00e9abilit\u00e9 des sols sur le territoire de Bordeaux M\u00e9tropole. Ce jeu de donn\u00e9es r\u00e9sulte de l'agr\u00e9gat de diff\u00e9rentes sources qui r\u00e9pertorient les ouvrages souterrains sur le territoire de Bordeaux M\u00e9tropole. Il donne \u00e0 voir les grandes tendances des facteurs d'infiltration \u00e0 l'\u00e9chelle de la M\u00e9tropole. Il n'engage en rien la responsabilit\u00e9 de Bordeaux M\u00e9tropole. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "type_essai",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_essai": "date_essai",
+      "gid": "gid",
+      "litho_complete": "litho_complete",
+      "permeabilite_retenue": "permeabilite_retenue",
+      "profondeur_essai": "profondeur_essai",
+      "profondeur_nappe": "profondeur_nappe",
+      "source": "source",
+      "type_essai": "type_essai"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.enpermeabilitep.159c8dd4",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Perm\u00e9abilit\u00e9 des sols",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "en_permeabilite_p",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/en_permeabilite_p/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

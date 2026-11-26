@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/departements-d-ile-de-france-admin-express/exports/json?limit=5000"
+  },
+  "description": " Contours administratifs et codes officiels des d\u00e9partements de la r\u00e9gion \u00cele-de-France, extraits du produit ADMIN EXPRESS COG de l' IGN . ADMIN EXPRESS d\u00e9crit le d\u00e9coupage administratif du territoire fran\u00e7ais : communes, arrondissements, cantons, EPCI , d\u00e9partements et r\u00e9gions. La version \u00ab COG \u00bb est une \u00e9dition annuelle, coh\u00e9rente avec le Code officiel g\u00e9ographique de l' Insee au 1 er janvier de l'ann\u00e9e. Les modifications intervenues apr\u00e8s le 2 janvier ne sont pas prises en compte avant l'\u00e9dition suivante. Les g\u00e9om\u00e9tries sont issues de la grande \u00e9chelle (r\u00e9f\u00e9rentiel de l'IGN), avec une pr\u00e9cision comprise entre 2,5 et 30 m\u00e8tres. Elles conviennent \u00e0 la cartographie th\u00e9matique, \u00e0 l'analyse statistique et au croisement avec d'autres donn\u00e9es par le code Insee ou le code Siren . Traitements ap",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_officiel",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cleabs": "cleabs",
+      "code_insee": "code_insee",
+      "code_insee_de_la_region": "code_insee_de_la_region",
+      "code_siren": "code_siren",
+      "fid": "fid",
+      "nom_officiel": "nom_officiel",
+      "nom_officiel_en_majuscules": "nom_officiel_en_majuscules"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.departementsdiledefranceadminexpress.ef1b0427",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "D\u00e9partements d\u2019\u00cele-de-France (ADMIN Express)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "departements-d-ile-de-france-admin-express",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/departements-d-ile-de-france-admin-express/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/parkings_velos_sur_rennes_metropole/exports/json?limit=5000"
+  },
+  "description": "Cette couche de points permet de conna\u00eetre la localisation des parcs v\u00e9los sur le territoire de Rennes M\u00e9tropole. Dans le cadre d\u2019un changement du mode de d\u00e9placement vers un transport collectif (train, bus, m\u00e9tro), il s'agit d\u2019\u00e9quipements publics con\u00e7us pour stationner son v\u00e9lo sur la voirie (supports v\u00e9los - un point peut localiser plusieurs supports v\u00e9los), dans un local collectif s\u00e9curis\u00e9, un box individuel clos ou sous un simple abri. Cette donn\u00e9e peut \u00eatre utilis\u00e9e pour le calcul d'un itin\u00e9raire en transport en commun car elle peut influencer le choix du mode de d\u00e9placement entre le domicile et le point d'arr\u00eat du r\u00e9seau de transport collectif. Les parkings s\u00e9curis\u00e9s collectifs install\u00e9s dans des parkings voiture du centre de la Ville de Rennes ainsi que dans les parkings relais m\u00e9tr",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "gml_id": "gml_id",
+      "id_parc_velo": "id_parc_velo",
+      "id_voie": "id_voie",
+      "nom": "nom",
+      "nom_commune": "nom_commune",
+      "nom_voie": "nom_voie",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.parkingsvelossurrennesmetropole.b82e14e3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "opendatasoft"
+  ],
+  "name": "Parkings v\u00e9los sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "parkings_velos_sur_rennes_metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/parkings_velos_sur_rennes_metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://internal.open.piercecountywa.gov/resource/asys-gx4e.json?$limit=5000"
+  },
+  "description": "This data was derived from the ATR Parcel geodatabase. Public parcels with the following Exemption codes:  EX1: County Owned Property (County Owned Parks, Roads, etc )                                                                    EX2: Municipal Corp and Misc Taxing Districts (Cities or Towns owned properties. Ports, Parks, Roads, Tacoma Housing Authority. Also FPDs, Pierce C) EX3: State of Washington (State Highways, State Forest Lands, DOR, DNR-State Parks and Rec areas, State Colleges. )             EX4: USA - Federal Land and Buildings (Federal Land and Buildings )                                                             EXS : Public School owned property (Lands and Buildings owned by public school districts) GOVT: Government Property (Government Property )",
+  "format": "declarative",
+  "id": "socrata.asysgx4e.0b4eede7",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Pierce County Public Tax Parcels",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "municipal building",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://internal.open.piercecountywa.gov/d/asys-gx4e",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "asys-gx4e",
+    "sourceDomain": "internal.open.piercecountywa.gov",
+    "updateStrategy": "poll"
+  }
+}

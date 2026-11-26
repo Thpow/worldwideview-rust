@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://health.data.ny.gov/resource/q25r-zbis.json?$limit=5000"
+  },
+  "description": "The Wadsworth Center Rabies Laboratory collects submission data for all of New York State, except New York City.  For more than a decade, the Wadsworth Center Rabies Laboratory has published monthly reports and a more comprehensive annual report as open access data. The purpose of these reports is to provide data to local health departments and federal agencies that may help in funding decisions, oral rabies vaccination strategies, and collaboration among agencies.   Additionally, it provides the public, including veterinarians and medical health professionals, with detailed information about the rabies virus in New York State.",
+  "format": "declarative",
+  "id": "socrata.q25rzbis.e2902720",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Rabies Laboratory Submissions \u2014 Beginning May 2007",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "community center",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://health.data.ny.gov/d/q25r-zbis",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "q25r-zbis",
+    "sourceDomain": "health.data.ny.gov",
+    "updateStrategy": "poll"
+  }
+}

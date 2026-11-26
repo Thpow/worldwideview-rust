@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://donnees.montreal.ca/dataset/9a42fb1d-7656-4839-8ac6-0f5d2b519503/resource/0459cb20-d766-4358-8be3-9860f771c1e8/download/feux-pietons.geojson"
+  },
+  "description": "This file contains the location of all traffic lights managed by the City of Montreal, at least one crossing of which is equipped with a pedestrian light. The file contains the reference number of the intersection where the light is located, the names of the two streets that form the intersection, and the geographic coordinates of the center point of the intersection.**This third party metadata element was translated using an automated translation tool (Amazon Translate).**",
+  "format": "declarative",
+  "id": "ckan-open.canada.87cb934fee",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Traffic lights \u2014 pedestrian lights \u2014 Pedestrian traffic lights (canada)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "9a42fb1d-7656-4839-8ac6-0f5d2b519503",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://donnees.montreal.ca/dataset/9a42fb1d-7656-4839-8ac6-0f5d2b519503/resource/0459cb20-d766-4358-8be3-9860f771c1e8/download/feux-pietons.geojson",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-09-02T18:05:00.831767",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "ec81486c-ebba-4d61-907a-ce4cb36c0726",
+    "resourceName": "Pedestrian traffic lights",
+    "resourceUrl": "https://donnees.montreal.ca/dataset/9a42fb1d-7656-4839-8ac6-0f5d2b519503/resource/0459cb20-d766-4358-8be3-9860f771c1e8/download/feux-pietons.geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

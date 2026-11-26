@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/o98K21Ga5N91Ugjw/arcgis/rest/services/volcanoes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'volcanoes' from 'volcanoes'.",
+  "format": "declarative",
+  "id": "arcgis.c27cc25f0f37.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "volcanoes (mark.ksu)",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c27cc25f0f3749df9ea762d98e4b908f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c27cc25f0f3749df9ea762d98e4b908f",
+    "layerName": "volcanoes",
+    "license": "see upstream item/service terms",
+    "modified": 1651594297000,
+    "numViews": 10042,
+    "owner": "mark.ksu",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/o98K21Ga5N91Ugjw/arcgis/rest/services/volcanoes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/panneau_jardin/exports/json?limit=5000"
+  },
+  "description": "Positionnement de l'ensemble des panneaux propres aux espaces g\u00e9r\u00e9s par la Direction des Jardins et de la Biodiversit\u00e9 sur le territoire de Rennes. Mobilier dont la nature est d\u00e9crite par typologie d'usages : signal\u00e9tique, r\u00e8glement, plans, communication, d\u00e9nomination, etc.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "date_creation": "date_creation",
+      "date_maj": "date_maj",
+      "forme": "forme",
+      "gml_id": "gml_id",
+      "id": "id",
+      "id_gestion": "id_gestion",
+      "type_panneau": "type_panneau"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.panneaujardin.6502c741",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Panneaux d'information g\u00e9r\u00e9s par la Direction des Jardins et de la Biodiversit\u00e9 (DJB) de Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "panneau_jardin",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/panneau_jardin/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

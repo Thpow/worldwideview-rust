@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/alignement_individuel/exports/json?limit=5000"
+  },
+  "description": "Cette couche localise les demandes d'alignements individuels recens\u00e9s sur Rennes M\u00e9tropole de juin 2012 \u00e0 septembre 2023. Chaque ligne cartographi\u00e9e correspond \u00e0 une demande d'alignement faite aupr\u00e8s de la ville de Rennes et pour laquelle un arr\u00eat\u00e9 d'alignement a \u00e9t\u00e9 d\u00e9livr\u00e9. L'alignement est la d\u00e9termination par l'autorit\u00e9 administrative de la limite du domaine public routier au droit des propri\u00e9t\u00e9s riveraines. Il est fix\u00e9 par un plan d'alignement, soit par un arr\u00eat\u00e9 d'alignement. La servitude issue des plans d'alignements a comme fonction premi\u00e8re de permettre l'\u00e9volution du r\u00e9seau routier en \u00e9largissant les voies de circulation pour les adapter aux usages ou de d\u00e9gager la rue de constructions pouvant nuire \u00e0 la s\u00e9curit\u00e9, salubrit\u00e9 ou \u00e0 l'aspect esth\u00e9tique. L'arr\u00eat\u00e9 d'alignement individu",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "date_arrivee": "date_arrivee",
+      "date_envoi": "date_envoi",
+      "gml_id": "gml_id",
+      "id_alg_bornage": "id_alg_bornage",
+      "id_parc": "id_parc",
+      "num": "num",
+      "ref_dossier": "ref_dossier",
+      "type": "type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.alignementindividuel.291934d7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Arr\u00eat\u00e9s individuels d'alignement sur la ville de Rennes (2012-2023)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "alignement_individuel",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/alignement_individuel/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

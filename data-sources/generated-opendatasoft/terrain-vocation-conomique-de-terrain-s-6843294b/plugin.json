@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/de_terrain_s/exports/json?limit=5000"
+  },
+  "description": " Dictionnaire Public Ce jeu de donn\u00e9es repr\u00e9sente sous forme de surfaciques les portions de terrain incluses dans un site \u00e9conomique sur le territoire m\u00e9tropolitain. Ils sont regroup\u00e9s suivant leur \u00e9tat d\u2019occupation, leur stade de commercialisation, leur stade d\u2019am\u00e9nagement et la nature de leur ma\u00eetrise fonci\u00e8re. Ces terrains \u00e0 vocation \u00e9conomique peuvent \u00eatre mis en relation avec les sites \u00e9conomiques m\u00e9tropolitains. Ce jeu de donn\u00e9es est disponible dans un format additionnel : T\u00e9l\u00e9chargement au format AutoCAD DWG ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "libelle",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "cdate": "cdate",
+      "gid": "gid",
+      "maitr_fonc": "maitr_fonc",
+      "mdate": "mdate",
+      "refcad": "refcad",
+      "stade_amng": "stade_amng",
+      "surf_brute": "surf_brute",
+      "surf_utile": "surf_utile"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.deterrains.6843294b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Terrain \u00e0 vocation \u00e9conomique",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "de_terrain_s",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/de_terrain_s/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

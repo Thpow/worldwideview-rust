@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/6ItOFXGFmdtfeOZb/arcgis/rest/services/ParkingMapCopy91724/FeatureServer/224/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer '    Bus Stops' from '    EV Charging Stations'. UConn Storrs Campus Parking Map",
+  "format": "declarative",
+  "id": "arcgis.b2a0e8f3b027.l224",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "EV Charging Stations \u2014 Bus Stops",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b2a0e8f3b02744a9977fecf30502b777",
+    "arcgisLayerId": 224,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b2a0e8f3b02744a9977fecf30502b777",
+    "layerName": "    Bus Stops",
+    "license": "see upstream item/service terms",
+    "modified": 1727111893000,
+    "numViews": 20947,
+    "owner": "jgf20003_connecticut",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/6ItOFXGFmdtfeOZb/arcgis/rest/services/ParkingMapCopy91724/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

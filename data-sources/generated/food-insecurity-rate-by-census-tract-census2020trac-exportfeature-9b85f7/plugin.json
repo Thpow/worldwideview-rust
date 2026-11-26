@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/pi92neJBIYwD4ZnJ/arcgis/rest/services/Food_Insecurity_Rate_by_Census_Tract/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CENSUS2020TRAC_ExportFeature' from 'Food Insecurity Rate by Census Tract'. Food Insecurity Rate by Census Tract in the GBFB Service Area",
+  "format": "declarative",
+  "id": "arcgis.9b85f789ba7c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Food Insecurity Rate by Census Tract \u2014 CENSUS2020 TRAC Export Feature",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9b85f789ba7c4011b1a4332dc13911dd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9b85f789ba7c4011b1a4332dc13911dd",
+    "layerName": "CENSUS2020TRAC_ExportFeature",
+    "license": "see upstream item/service terms",
+    "modified": 1714057751000,
+    "numViews": 6531,
+    "owner": "gbfbarcadmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/pi92neJBIYwD4ZnJ/arcgis/rest/services/Food_Insecurity_Rate_by_Census_Tract/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

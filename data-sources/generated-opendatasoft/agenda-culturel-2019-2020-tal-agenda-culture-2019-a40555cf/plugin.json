@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/tal_agenda_culture_2019/exports/json?limit=5000"
+  },
+  "description": " Retrouvez l'int\u00e9gralit\u00e9 de l'agenda culturel pour les ann\u00e9es 2019 - 2020. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_la_manifestation",
+    "latitude": "coordonnees_geographiques.lat",
+    "longitude": "coordonnees_geographiques.lon",
+    "properties": {
+      "adresse": "adresse",
+      "categorie_de_la_manifestation": "categorie_de_la_manifestation",
+      "code_postal": "code_postal",
+      "commune": "commune",
+      "date_debut": "date_debut",
+      "date_fin": "date_fin",
+      "nom_de_la_manifestation": "nom_de_la_manifestation",
+      "nom_du_lieu": "nom_du_lieu"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.talagendaculture2019.a40555cf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Agenda culturel 2019-2020",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "tal_agenda_culture_2019",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees_geographiques",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/tal_agenda_culture_2019/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

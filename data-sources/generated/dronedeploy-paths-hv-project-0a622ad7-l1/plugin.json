@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/JWrCRn2sKoxC0XsM/arcgis/rest/services/DroneDeploy_Paths/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'HV Project' from 'DroneDeploy_Paths'. DroneDeploy_Paths",
+  "format": "declarative",
+  "id": "arcgis.0a622ad7a734.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "DroneDeploy Paths \u2014 HV Project",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0a622ad7a73441fa81f561979030a786",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0a622ad7a73441fa81f561979030a786",
+    "layerName": "HV Project",
+    "license": "see upstream item/service terms",
+    "modified": 1633959346000,
+    "numViews": 7851,
+    "owner": "kduncanbg",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/JWrCRn2sKoxC0XsM/arcgis/rest/services/DroneDeploy_Paths/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

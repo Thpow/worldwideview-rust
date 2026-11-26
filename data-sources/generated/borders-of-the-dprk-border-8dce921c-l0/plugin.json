@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/hkW6eGvd2CYWvCNM/arcgis/rest/services/Borders_of_the_DPRK/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Border' from 'Borders of the DPRK'. Presents maritime and land borders claimed by the DPRK (better known as North Korea). Also shown are contradictory claims by neighbouring countries.",
+  "format": "declarative",
+  "id": "arcgis.8dce921ca3e9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Borders of the DPRK \u2014 Border",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8dce921ca3e94d22bffb797a0db04e55",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8dce921ca3e94d22bffb797a0db04e55",
+    "layerName": "Border",
+    "license": "see upstream item/service terms",
+    "modified": 1626706119000,
+    "numViews": 19721,
+    "owner": "mogis_apac",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/hkW6eGvd2CYWvCNM/arcgis/rest/services/Borders_of_the_DPRK/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

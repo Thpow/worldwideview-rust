@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/liste-des-boites-aux-lettres-de-rue/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es fournit la liste des bo\u00eetes aux lettres de rue (BAL), bo\u00eetes aux lettres et bo\u00eetes aux lettres modulables, pr\u00e9sentes en \u00cele-de-France, incluant pour chaque BAL l\u2019adresse et les coordonn\u00e9es de g\u00e9olocalisation de la BAL. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "co_mup",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "co_insee_com": "co_insee_com",
+      "co_mup": "co_mup",
+      "co_postal": "co_postal",
+      "lb_com": "lb_com",
+      "lb_extension": "lb_extension",
+      "lb_voie_ext": "lb_voie_ext",
+      "va_coord_adr_x": "va_coord_adr_x",
+      "va_no_voie": "va_no_voie"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedesboitesauxlettresderue.11c510de",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Liste des bo\u00eetes aux lettres de rue",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-boites-aux-lettres-de-rue",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/liste-des-boites-aux-lettres-de-rue/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

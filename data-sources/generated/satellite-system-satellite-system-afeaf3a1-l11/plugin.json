@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/TYC03dQ8ZCOCi5CP/arcgis/rest/services/Satellite_System/FeatureServer/11/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Satellite System' from 'Satellite System'. City of Sherwood Satellite Sewer System",
+  "format": "declarative",
+  "id": "arcgis.afeaf3a1fc70.l11",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-polygon"
+  ],
+  "name": "Satellite System",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#c084fc",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/space.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "afeaf3a1fc7044dfba2722ab66b40cec",
+    "arcgisLayerId": 11,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=afeaf3a1fc7044dfba2722ab66b40cec",
+    "layerName": "Satellite System",
+    "license": "see upstream item/service terms",
+    "modified": 1783344938000,
+    "numViews": 19385,
+    "owner": "cnovakovich",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/TYC03dQ8ZCOCi5CP/arcgis/rest/services/Satellite_System/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

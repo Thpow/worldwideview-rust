@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/gfej-by6h.json?$limit=5000"
+  },
+  "description": "<h2><b>Note: Services are offered at our enrollment sites in-person and over the phone. Help is available in many languages and regardless of immigration status. </b></h2>  Health insurance enrollment and assistance with SNAP benefits (Food Stamps)  Data collected to promote health insurance enrollment among uninsured New Yorkers. Each record represents a health center location where health insurance enrollment and assistance with SNAP benefits (Food Stamps) are offered. Data can be used by general public seeking assistance with signing up for health insurance or SNAP. Data may change as program needs are changed, e.g., opening of new site or change in hours of operation at a particular site.",
+  "format": "declarative",
+  "id": "socrata.gfejby6h.1f0d7aa7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Equitable Health Systems - Health Insurance Enrollment",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "community center",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/gfej-by6h",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "gfej-by6h",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

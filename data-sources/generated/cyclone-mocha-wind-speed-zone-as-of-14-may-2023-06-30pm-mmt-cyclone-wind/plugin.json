@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/cNDCgk1JvyCTzUa8/arcgis/rest/services/Cyclone_Wind_Speed/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Cyclone_Wind_Speed' from 'Cyclone Mocha Wind speed zone (As of 14 May 2023, 06:30pm MMT)'. Tropical Cyclone MOCHA-23 can have a high humanitarian impact based on the maximum sustained wind speed, exposed population and vulnerability. Data Source: https://www.gdacs.org , https://www.metoc.navy.mil/jtwc/jtwc.html ",
+  "format": "declarative",
+  "id": "arcgis.ab601266f620.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Cyclone Wind Speed",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ab601266f62049c5bb2ec26128b2bdfa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ab601266f62049c5bb2ec26128b2bdfa",
+    "layerName": "Cyclone_Wind_Speed",
+    "license": "see upstream item/service terms",
+    "modified": 1684741587000,
+    "numViews": 22777,
+    "owner": "mimuwebgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/cNDCgk1JvyCTzUa8/arcgis/rest/services/Cyclone_Wind_Speed/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

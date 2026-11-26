@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/Lgrl6Y40A2puFhbk/arcgis/rest/services/COFFEE_Base_Layer/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'COFFEE_Export_data' from 'COFFEE_Export_Data - IN USE'. Main layer with countries boundaries where all data for coffee exporting countries are stored. In use both in the country metrics and coffee trade map dashboards.",
+  "format": "declarative",
+  "id": "arcgis.b21944e6ad5b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Coffee Export Data - IN USE \u2014 Coffee Export data",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b21944e6ad5b4562bc10cf9611774d1a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b21944e6ad5b4562bc10cf9611774d1a",
+    "layerName": "COFFEE_Export_data",
+    "license": "see upstream item/service terms",
+    "modified": 1647257821000,
+    "numViews": 16361,
+    "owner": "Verite_AGOL_Admin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/Lgrl6Y40A2puFhbk/arcgis/rest/services/COFFEE_Base_Layer/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

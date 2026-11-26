@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/faTiISwEuJk1lvB1/arcgis/rest/services/Water/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Rapids' from 'Water'. Service for water related data layers in Clear Creek County.",
+  "format": "declarative",
+  "id": "arcgis.6a370d0f4161.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Water \u2014 Rapids",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6a370d0f416146a2bd16be4b1285d78c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6a370d0f416146a2bd16be4b1285d78c",
+    "layerName": "Rapids",
+    "license": "see upstream item/service terms",
+    "modified": 1793520413000,
+    "numViews": 22602,
+    "owner": "cccmap",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/faTiISwEuJk1lvB1/arcgis/rest/services/Water/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

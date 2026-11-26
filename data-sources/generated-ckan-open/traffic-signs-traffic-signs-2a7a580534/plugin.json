@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "csv",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://donnees.montreal.ca/dataset/59511eff-8924-4436-973d-f26c261d680e/resource/091a3d3a-716c-44d7-b1c0-3144d6953f66/download/poteaux-de-signalisation.csv"
+  },
+  "description": "Data set geolocating traffic signs (road and parking) on Montreal territory. The location and details of the traffic signs attached to the posts are available in the datasets [Road Signs (excluding parking)] (https://donnees.montreal.ca/dataset/panneaux-de-signalisation) and [Signage (on-street parking)] (https://donnees.montreal.ca/dataset/stationnement-sur-rue-signalisation-courant). The POTEAU_ID_POT identifier is shared between the various datasets and can be used to link them.**This third party metadata element was translated using an automated translation tool (Amazon Translate).**",
+  "fieldMapping": {
+    "id": "id",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "format": "declarative",
+  "id": "ckan-open.canada.2a7a580534",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-csv"
+  ],
+  "name": "Traffic signs",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "59511eff-8924-4436-973d-f26c261d680e",
+    "formatKind": "csv",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://donnees.montreal.ca/dataset/59511eff-8924-4436-973d-f26c261d680e/resource/091a3d3a-716c-44d7-b1c0-3144d6953f66/download/poteaux-de-signalisation.csv",
+    "license": "Creative Commons 4.0 Attribution (CC-BY) licence \u2013 Quebec",
+    "modified": "2026-11-25T18:41:08.009917",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "fbb94488-cca7-4662-b6e8-8e3bb3e41130",
+    "resourceName": "Traffic signs",
+    "resourceUrl": "https://donnees.montreal.ca/dataset/59511eff-8924-4436-973d-f26c261d680e/resource/091a3d3a-716c-44d7-b1c0-3144d6953f66/download/poteaux-de-signalisation.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

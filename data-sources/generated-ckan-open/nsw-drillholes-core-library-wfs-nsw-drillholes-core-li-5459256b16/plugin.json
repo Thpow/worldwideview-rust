@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://public-gs.geoscience.nsw.gov.au/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=drilling%3Adrilling_drillholes_core_library&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "The drilling dataset contains the location and summary information of over 140,000 non-confidential drillholes related to the activities of the mineral, coal and petroleum industries, as well as government drilling programs. The primary source of the drilling data is from company exploration reports submitted to the Department as part of the statutory reporting requirements on exploration licences. Much of the data has been compiled from hard copy reports; however, the more recent data (post 2000) has been taken direct from the digital reports and associated data files. In addition to the industry data, the database also contains stratigraphic holes and resource definition drilling completed by the Department. Approximately 8% of the drillholes are physically held (either wholly or in part",
+  "format": "declarative",
+  "id": "ckan-open.australia.5459256b16",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "WFS - NSW Drillholes Core Library",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "nsw-nsw-drillholes-core-library",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://public-gs.geoscience.nsw.gov.au/geoserver/ows?service=WFS&acceptversions=2.0.0&request=GetCapabilities",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2026-01-26T21:03:57.461558",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "019cd530-e2ab-4239-a6a1-113c56d31eaf",
+    "resourceName": "WFS - NSW Drillholes Core Library",
+    "resourceUrl": "https://public-gs.geoscience.nsw.gov.au/geoserver/ows?service=WFS&acceptversions=2.0.0&request=GetCapabilities",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "drilling:drilling_drillholes_core_library",
+    "wfsVersion": "2.0.0"
+  }
+}

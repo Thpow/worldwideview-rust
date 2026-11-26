@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/4fG3YBzBoefRGq66/arcgis/rest/services/Summit_Co_Pilot_Layers/FeatureServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hospitals' from 'Summit Co Pilot Layers'. Layers for Summit County Hazard Web App Builder application",
+  "format": "declarative",
+  "id": "arcgis.9c434c780f26.l5",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Summit Co Pilot Layers \u2014 Hospitals",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "9c434c780f26464a8dc29690911e601f",
+    "arcgisLayerId": 5,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=9c434c780f26464a8dc29690911e601f",
+    "layerName": "Hospitals",
+    "license": "see upstream item/service terms",
+    "modified": 1706028177000,
+    "numViews": 9229,
+    "owner": "trevor.grayson@timmons.com_Timmons_Group",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/4fG3YBzBoefRGq66/arcgis/rest/services/Summit_Co_Pilot_Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

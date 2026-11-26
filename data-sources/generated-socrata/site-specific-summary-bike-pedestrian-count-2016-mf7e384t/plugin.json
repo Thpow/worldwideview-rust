@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://datahub.smcgov.org/resource/mf7e-384t.json?$limit=5000"
+  },
+  "description": "Data from specific locations where bike and pedestrian counts were completed in September, 2016.\r \r Bike and pedestrian count data from 2015 can be found in two other datasets:\r \r Bike and Pedestrian Count 2015\r https://data.smcgov.org/Transportation/Bike-and-Pedestrian-Count-2015/qhc8-m593\r \r Bike/Pedestrian Intersection Profile 2015\r https://data.smcgov.org/Transportation/Bike-Pedestrian-Intersection-Profile-2015/vgnu-6aqg",
+  "format": "declarative",
+  "id": "socrata.mf7e384t.749c6789",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Site Specific Summary Bike Pedestrian Count 2016",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "intersection",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://datahub.smcgov.org/d/mf7e-384t",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "mf7e-384t",
+    "sourceDomain": "datahub.smcgov.org",
+    "updateStrategy": "poll"
+  }
+}

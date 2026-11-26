@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.colorado.gov/d/wumm-7awb
 - Portal domain: `data.colorado.gov`
 - Resource ID: `wumm-7awb`
-- Discovery term: `construction permit`
+- Discovery term: `well`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

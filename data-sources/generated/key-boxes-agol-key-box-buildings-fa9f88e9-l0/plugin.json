@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "space",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/fmL63zawJNFGptQt/arcgis/rest/services/Key_Boxes_AGOL/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Key_Box_Buildings' from 'Key_Boxes_AGOL'. Satellite key box locations.",
+  "format": "declarative",
+  "id": "arcgis.fa9f88e919b9.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "space",
+    "arcgis-point"
+  ],
+  "name": "Key Boxes AGOL \u2014 Key Box Buildings",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "fa9f88e919b94d8495f4afd14c63925f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=fa9f88e919b94d8495f4afd14c63925f",
+    "layerName": "Key_Box_Buildings",
+    "license": "see upstream item/service terms",
+    "modified": 1795006810000,
+    "numViews": 13014,
+    "owner": "rhp5000",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/fmL63zawJNFGptQt/arcgis/rest/services/Key_Boxes_AGOL/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

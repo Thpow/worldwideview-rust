@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/bus-stops-for-melbourne-visitor-shuttle/exports/geojson"
+  },
+  "description": "The Melbourne Visitor Shuttle service started in March 2006 and was discontinued on 31 August 2017. It provided visitors with a route around the City with 13 stops at significant points of interest. Their descriptions and locations are maintained within this dataset",
+  "format": "declarative",
+  "id": "ckan-open.australia.d6fed68076",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Bus stops for Melbourne Visitor Shuttle",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "bus-stops-for-melbourne-visitor-shuttle1",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/bus-stops-for-melbourne-visitor-shuttle/exports/geojson",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2026-10-01T14:28:14.756851",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "1754f7e4-9318-4c9e-82f8-d4f583d1df49",
+    "resourceName": "Bus stops for Melbourne Visitor Shuttle",
+    "resourceUrl": "https://data.melbourne.vic.gov.au/api/v2/catalog/datasets/bus-stops-for-melbourne-visitor-shuttle/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

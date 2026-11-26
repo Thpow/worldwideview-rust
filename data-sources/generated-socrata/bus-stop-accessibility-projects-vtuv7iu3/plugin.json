@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofnewyork.us/resource/vtuv-7iu3.json?$limit=5000"
+  },
+  "description": "This dataset contains information on bus stop accessibility projects, including project locations, bus routes, intersection corners, and completion dates for accessibility improvements. Projects may include installing bus shelters, providing universal seating, and making other accessibility improvements at bus stops. The dataset is related to the Bus Stop Assets dataset through shared Bus Stop IDs, allowing users to cross-reference accessibility improvements with bus stop asset inventory information.   This dataset is not a full inventory of all bus stops or all accessibility features. It includes projects that were completed during the period after NYC DOT began tracking these improvements, 2021.  This information is maintained by DOT staff. Projects are entered and updated by DOT personn",
+  "format": "declarative",
+  "id": "socrata.vtuv7iu3.6ae876bf",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Bus Stop Accessibility Projects",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "bus stop",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofnewyork.us/d/vtuv-7iu3",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "vtuv-7iu3",
+    "sourceDomain": "data.cityofnewyork.us",
+    "updateStrategy": "poll"
+  }
+}

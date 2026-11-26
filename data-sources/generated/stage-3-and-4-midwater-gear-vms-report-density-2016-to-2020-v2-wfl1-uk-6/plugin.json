@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Stage_3_and_4_Midwater_Gear_VMS_Report_Density_2016_to_2020_v2_WFL1/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'UK 6 Nautical Mile Limit (UKHO 1983 baseline)' from 'Stage 3 and 4 Midwater Gear VMS Report Density 2016 to 2020 v2_WFL1'. This map shows Midwater Gear Vessel Monitoring System total cumulative report density data of UK and non-UK vessels for the years 2016 to 2020, aggregated to squares of 500m by 500m. Only fishing reports (those where the speed is reported at 0.1 to 6 kn) are included. The data shown is spatially restricted to the extent of the Stage 3 and 4 Consult",
+  "format": "declarative",
+  "id": "arcgis.44e1a5a420b4.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polyline"
+  ],
+  "name": "Stage 3 and 4 Midwater Gear VMS Report Density 2016 to 2020 \u2014 UK 6 Nautical Mile Limit (UKHO",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "44e1a5a420b44dd3bfd7f5b3edabc7a8",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=44e1a5a420b44dd3bfd7f5b3edabc7a8",
+    "layerName": "UK 6 Nautical Mile Limit (UKHO 1983 baseline)",
+    "license": "see upstream item/service terms",
+    "modified": 1688118322000,
+    "numViews": 10089,
+    "owner": "geography.mmo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/Stage_3_and_4_Midwater_Gear_VMS_Report_Density_2016_to_2020_v2_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

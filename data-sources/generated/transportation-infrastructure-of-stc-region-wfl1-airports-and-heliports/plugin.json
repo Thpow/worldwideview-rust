@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/qO6xd1V1VbSyViir/arcgis/rest/services/Transportation_Infrastructure_of_STC_Region_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Airports and Heliports' from 'Transportation Infrastructure of STC Region_WFL1'. This map shows all major roads (Interstate, State, and County), rail, airports/airfields, heliports, and public transit routes that run through the counties of Chemung, Schuyler, and Steuben. ",
+  "format": "declarative",
+  "id": "arcgis.6fbdc89ce4f4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-point"
+  ],
+  "name": "Transportation Infrastructure of STC Region \u2014 Airports and Heliports",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6fbdc89ce4f449fca74306ac66711a46",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6fbdc89ce4f449fca74306ac66711a46",
+    "layerName": "Airports and Heliports",
+    "license": "see upstream item/service terms",
+    "modified": 1734536275000,
+    "numViews": 14537,
+    "owner": "stcrpdb",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/qO6xd1V1VbSyViir/arcgis/rest/services/Transportation_Infrastructure_of_STC_Region_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

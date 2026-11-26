@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/vPc5XSUTt57AayTZ/arcgis/rest/services/Vessel_Generated_Wake_Study/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Layer_1' from 'Vessel Generated Wake Study'. The vessel generated wake study as a pin/icon in front of Cates/the Reserve, with a hyperlink to the study: https://twnsacredtrust.ca/new-research-on-waves-in-burrard-inlet/",
+  "format": "declarative",
+  "id": "arcgis.1b056ac573e4.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Vessel Generated Wake Study \u2014 Layer 1",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1b056ac573e44b868e6b458c9fd9c154",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1b056ac573e44b868e6b458c9fd9c154",
+    "layerName": "Layer_1",
+    "license": "see upstream item/service terms",
+    "modified": 1646875130000,
+    "numViews": 10644,
+    "owner": "hannah.flint_ILP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/vPc5XSUTt57AayTZ/arcgis/rest/services/Vessel_Generated_Wake_Study/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/EvJy3pEuIRm5zvqd/arcgis/rest/services/Draft_DMAP_Maritime_Areas/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'SC_DMAP_Maritime_Areas' from 'Draft SC-DMAP Maritime Areas'. This dataset is the geographical area of the Draft South Coast DMAP (Designated Maritime Area Plan) Maritime Areas. It was published for public consultation, by the Department of the Environment, Climate and Communications in May 2024. The draft SC-DMAP identifies four proposed Maritime Areas off the South Coast within which fixed offshore wind far",
+  "format": "declarative",
+  "id": "arcgis.d63eddb37104.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "SC-DMAP Maritime Areas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/marine.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d63eddb37104455eb14133300660195e",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d63eddb37104455eb14133300660195e",
+    "layerName": "SC_DMAP_Maritime_Areas",
+    "license": "see upstream item/service terms",
+    "modified": 1732554370000,
+    "numViews": 5203,
+    "owner": "Kellie.Heney_MarineInstitute",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/EvJy3pEuIRm5zvqd/arcgis/rest/services/Draft_DMAP_Maritime_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

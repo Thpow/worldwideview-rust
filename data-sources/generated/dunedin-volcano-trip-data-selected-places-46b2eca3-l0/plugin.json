@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/NIkwK16KnqB4PR1J/arcgis/rest/services/Dunedin_Volcano_Trip_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Selected Places' from 'Dunedin Volcano Trip Data'. Layers to be used in Dunedin Volcano Virtual Field Trip web scene and ArcGIS Experience",
+  "format": "declarative",
+  "id": "arcgis.46b2eca3f79a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Dunedin Volcano Trip Data \u2014 Selected Places",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "46b2eca3f79a4f01bb1aba1914510d6b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=46b2eca3f79a4f01bb1aba1914510d6b",
+    "layerName": "Selected Places",
+    "license": "see upstream item/service terms",
+    "modified": 1632102378000,
+    "numViews": 15232,
+    "owner": "geology_otago",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/NIkwK16KnqB4PR1J/arcgis/rest/services/Dunedin_Volcano_Trip_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

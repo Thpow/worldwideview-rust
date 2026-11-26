@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/etablissements_et_services_pour_adultes_handicapes/exports/json?limit=5000"
+  },
+  "description": " Liste des \u00e9tablissements et services pour adultes handicap\u00e9s situ\u00e9s en \u00cele-de-France (source FINESS / 15-05-2013 ) et g\u00e9olocalisation : foyers d'h\u00e9bergement pour adultes handicap\u00e9s foyers d'accueil polyvalent pour adultes handicap\u00e9s maisons d'accueil sp\u00e9cialis\u00e9e (M.A.S.) foyers de vie pour adultes handicap\u00e9s \u00e9tablissement d'accueil temporaire pour adultes h andicap\u00e9s foyers d'accueil m\u00e9dicalis\u00e9 pour adultes handicap\u00e9s (F.A.M.) \u00e9tablissements et services d'aide par le travail (E.S.A.T.) entreprise adapt\u00e9e centre de pr\u00e9 orientation pour handicap\u00e9s centre r\u00e9\u00e9ducation professionnelle \u00e9tablissements exp\u00e9rimentaux pour adultes handicap\u00e9s services d'accompagnement m\u00e9dico-social pour adultes handicap\u00e9s services d'accompagnement \u00e0 la vie sociale (S.A.V.S.) ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "adresse_administrative_1",
+    "latitude": "column_29.lat",
+    "longitude": "column_29.lon",
+    "properties": {
+      "adresse_administrative_1": "adresse_administrative_1",
+      "adresse_administrative_2": "adresse_administrative_2",
+      "adresse_complete": "adresse_complete",
+      "complement_adresse": "complement_adresse",
+      "finess_ej": "finess_ej",
+      "finess_et": "finess_et",
+      "raison_sociale": "raison_sociale",
+      "raison_sociale_entite_juridique": "raison_sociale_entite_juridique"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.etablissementsetservicespouradultesh.29244ebf",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9tablissements et services pour adultes handicap\u00e9s",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "etablissements_et_services_pour_adultes_handicapes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "column_29",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/etablissements_et_services_pour_adultes_handicapes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

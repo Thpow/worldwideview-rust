@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/sites_organismes_sites_par_organisme/exports/json?limit=5000"
+  },
+  "description": "Cette couche de donn\u00e9es pr\u00e9sente les sites des organismes contenus dans la base de donn\u00e9es Sites &amp; Organismes g\u00e9r\u00e9e par les services de Rennes M\u00e9tropole. Elle fait le lien entre la couche des sites et la couche des organismes. Elle permet d'identifier tous les sites d'un organisme, contrairement \u00e0 la couche eq_poi:v_sitorg_organisme qui pr\u00e9sente exclusivement les informations du site principal des organismes. La base de donn\u00e9es Sites &amp; Organismes a pour vocation de regrouper les \u00e9quipements publics, semi-publics et priv\u00e9s recevant du public ainsi que de nombreuses associations qui les utilisent \u00e0 l\u2019\u00e9chelle de Rennes M\u00e9tropole. Les Sites &amp; Organismes d\u00e9crits pourront se voir \u00e9galement renseign\u00e9s de donn\u00e9es m\u00e9tiers propres au profil de ces diff\u00e9rents contributeurs. Un \"site\" est ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_usage_org",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_nomenclature_principale": "code_nomenclature_principale",
+      "commentaire_org": "commentaire_org",
+      "descriptif_org": "descriptif_org",
+      "etat_organisme": "etat_organisme",
+      "gml_id": "gml_id",
+      "id_organisme": "id_organisme",
+      "nom_theme_principal": "nom_theme_principal",
+      "nom_usage_org": "nom_usage_org"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.sitesorganismessitesparorganisme.de262476",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Sites des organismes de la base de donn\u00e9es Sites & Organismes sur le territoire de Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "sites_organismes_sites_par_organisme",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/sites_organismes_sites_par_organisme/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/les_salles_de_cinemas_en_ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Liste des \u00e9tablissements cin\u00e9matographiques actifs en \u00cele-de-France en 2021, leur adresse, le nombre de salles et de fauteuils, les \u00e9tablissements Art &amp; Essai, le nombre d'entr\u00e9es en 2019 et 2020, la part de march\u00e9 des films selon leur origine. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_insee": "code_insee",
+      "commune": "commune",
+      "dep": "dep",
+      "ndeg_auto": "ndeg_auto",
+      "nom": "nom",
+      "region_administrative": "region_administrative",
+      "situation_geographique": "situation_geographique"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lessallesdecinemaseniledefrance.8cad144b",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Les salles de cin\u00e9ma en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "les_salles_de_cinemas_en_ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/les_salles_de_cinemas_en_ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

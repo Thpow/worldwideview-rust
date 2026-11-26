@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.gov.au/data/api/3/action/datastore_search?resource_id=ad5c6594-571e-4874-994c-a9f964d789df&limit=5000"
+  },
+  "description": "CSV format list of all Australian Emergency Management Knowledge Hub disaster events, including disaster category, impacts and geographic co-ordinates.",
+  "format": "declarative",
+  "id": "ckan-open.australia.9f307e04c0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-json"
+  ],
+  "name": "Disaster Events with Category Impact and Location \u2014 Australia disaster events by category",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "disaster-events-with-category-impact-and-location",
+    "formatKind": "csv-datastore",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.gov.au/data/dataset/26e2ebff-6cd5-4631-9653-18b56526e354/resource/ad5c6594-571e-4874-994c-a9f964d789df/download/aemkhdisastereventextractreportforopendatasharing1.csv",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2014-05-01T00:00:00",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "ad5c6594-571e-4874-994c-a9f964d789df",
+    "resourceName": "Australia disaster events by category impacts and geographic location",
+    "resourceUrl": "https://data.gov.au/data/dataset/26e2ebff-6cd5-4631-9653-18b56526e354/resource/ad5c6594-571e-4874-994c-a9f964d789df/download/aemkhdisastereventextractreportforopendatasharing1.csv",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

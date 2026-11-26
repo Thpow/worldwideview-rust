@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/Project_Connect_Stops_in_Displacement_Risk_Areas/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Project_Connect_DisplacementRiskAreas' from 'Project Connect Stops in Displacement Risk Areas'. One mile buffer around Project Connect Stops; clipped by Displacement Risk Areas",
+  "format": "declarative",
+  "id": "arcgis.4e253bfaf456.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Project Connect Stops in Displacement Risk Areas \u2014 Project Connect Displacement Risk Areas",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4e253bfaf4564420adaf3825e3f425b3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4e253bfaf4564420adaf3825e3f425b3",
+    "layerName": "Project_Connect_DisplacementRiskAreas",
+    "license": "see upstream item/service terms",
+    "modified": 1722878230000,
+    "numViews": 4933,
+    "owner": "Rachel.Tepper@austintexas.gov_austin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/Project_Connect_Stops_in_Displacement_Risk_Areas/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

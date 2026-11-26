@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/wbN76kmEQ2ue8VQm/arcgis/rest/services/Map_of_unstable_slopes_and_registered_mass_movements_WFL1/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Potential_unstable' from 'Map of unstable slopes and registered mass movements_WFL1'. This map includes locations of unstable slopes and registrered mass movements, such as landslides, rock avalanches, debris flows ect. It's a work in progress from the Geological Department under the Ministry of Business, Mineral Resources, Energy, Justice and Gender Equality, and will be updated regularly (last update February 2026). The map is par",
+  "format": "declarative",
+  "id": "arcgis.43ac21a7a6dc.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Map of unstable slopes and registered mass movements \u2014 Potential unstable",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "43ac21a7a6dc4d389b42637004e2cad1",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=43ac21a7a6dc4d389b42637004e2cad1",
+    "layerName": "Potential_unstable",
+    "license": "see upstream item/service terms",
+    "modified": 1771606155000,
+    "numViews": 4715,
+    "owner": "eva_raastof",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/wbN76kmEQ2ue8VQm/arcgis/rest/services/Map_of_unstable_slopes_and_registered_mass_movements_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

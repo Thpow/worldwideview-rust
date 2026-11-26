@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/ppri_zorn_landgraben/exports/json?limit=5000"
+  },
+  "description": " Zonage r\u00e9glementaire du P lan de P r\u00e9vention des R isques d\u2019 i nondation (PPRi) de la Zorn et du Landgraben. Les donn\u00e9es sont limit\u00e9es au territoire concern\u00e9 de l'Eurom\u00e9tropole de Strasbourg. Attention, le PPRi de l'Eurom\u00e9tropole de Strasbourg s'applique sur le secteur concernant la remont\u00e9e de nappe. Ce jeu de donn\u00e9es a \u00e9t\u00e9 \u00e9labor\u00e9 \u00e0 partir des donn\u00e9es cartographiques et les r\u00e8glements construits par les services de l\u2019Etat : plus d'information sur la page d\u00e9di\u00e9e de la DDT du Bas-Rhin. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codezone": "codezone",
+      "commune": "commune",
+      "nom": "nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.pprizornlandgraben.d8567166",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "opendatasoft"
+  ],
+  "name": "PPRi de la Zorn et du Landgraben \u2013 Carte du zonage r\u00e9glementaire",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "ppri_zorn_landgraben",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/ppri_zorn_landgraben/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

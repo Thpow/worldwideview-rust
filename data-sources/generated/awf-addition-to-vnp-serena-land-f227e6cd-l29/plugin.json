@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/wwKl7HyGwhVWeWyy/arcgis/rest/services/AWF_addition_to_VNP/FeatureServer/29/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Serena_Land' from 'AWF addition to VNP'. AWF purchase of Serena land added to Volcans NP in Rwanda. ",
+  "format": "declarative",
+  "id": "arcgis.f227e6cdf064.l29",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "AWF addition to VNP \u2014 Serena Land",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f227e6cdf064418499cf7810a6c726ae",
+    "arcgisLayerId": 29,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f227e6cdf064418499cf7810a6c726ae",
+    "layerName": "Serena_Land",
+    "license": "see upstream item/service terms",
+    "modified": 1714097911000,
+    "numViews": 9764,
+    "owner": "dgwilliams",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/wwKl7HyGwhVWeWyy/arcgis/rest/services/AWF_addition_to_VNP/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/covid-19-lieux-ouverts-pendant-le-confinement-osm-ca-reste-ouvert/exports/json?limit=5000"
+  },
+  "description": " Le jeu de donn\u00e9es reprend les informations issues de la carte collaborative \"\u00e7a reste ouvert\" qui permet de partager les lieux ouvert ou ferm\u00e9s dans un quartier ou une commune : https://www.caresteouvert.fr/ M\u00e9thode de collecte et d'extraction Pour modifier les donn\u00e9es, vous pouvez contribuer directement sur OpenStreetMap ou \u00c7a reste ouvert, toutes les infos de contribution sont ici . Les donn\u00e9es sont extraites avec l'API Overpass avec le crit\u00e8res suivants : opening_hours diff\u00e9rent de vide et diff\u00e9rent de off dans l'emprise spatiale correspondant \u00e0 l'Alsace. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "addr_housename",
+    "latitude": "geopoint.lat",
+    "longitude": "geopoint.lon",
+    "properties": {
+      "addr_housenumber": "addr_housenumber",
+      "brand_website": "brand_website",
+      "description_covid19": "description_covid19",
+      "osm_id": "osm_id",
+      "ref_fr_finess": "ref_fr_finess",
+      "ref_fr_siren": "ref_fr_siren",
+      "ref_fr_siret": "ref_fr_siret",
+      "shop": "shop"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.covid19lieuxouvertspendantleconfinem.4c5a4d09",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "opendatasoft"
+  ],
+  "name": "Covid-19 \u2014 Lieux ouverts pendant le confinement en Alsace (OSM - \u00e7a reste ouvert)",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "covid-19-lieux-ouverts-pendant-le-confinement-osm-ca-reste-ouvert",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geopoint",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/covid-19-lieux-ouverts-pendant-le-confinement-osm-ca-reste-ouvert/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

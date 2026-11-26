@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.oaklandca.gov/resource/dv3y-x4i6.json?$limit=5000"
+  },
+  "description": "This Indicator measures the age adjusted rate of acute preventable hospitalizations. \u201c\u2018Preventable hospitalizations\u2019 are inpatient hospital stays that could have been avoided with improved access to and quality of outpatient care. They are measured by prevention quality indicators (PQIs). PQI #91, the acute composite, is a summary measure which includes bacterial pneumonia, urinary tract infection, and dehydration preventable hospitalizations for adults. \u201d(Source:http://www.healthyalamedacounty.org/indicators/index/view?indicatorId=2480&localeId=2 38)  This Indicator compares zip codes in which more than 60% of the population is non-White to those in which more than 60% of the population is White. The third category of zip codes is those in which the population is racially and ethnically m",
+  "format": "declarative",
+  "id": "socrata.dv3yx4i6.808d949f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Acute Preventable Hospitalizations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "hospital",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.oaklandca.gov/d/dv3y-x4i6",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "dv3y-x4i6",
+    "sourceDomain": "data.oaklandca.gov",
+    "updateStrategy": "poll"
+  }
+}

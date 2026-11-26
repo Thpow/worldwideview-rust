@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/verger_partage_rennes/exports/json?limit=5000"
+  },
+  "description": "Cette couche localise les vergers partag\u00e9s install\u00e9s sur le domaine public et ayant fait l'objet d'un conventionnement avec la Ville de Rennes ou en gestion directe par la Direction des Jardins et de la Biodiversit\u00e9 (DJB). Ils sont affich\u00e9s sous la forme de polygones d\u00e9finissant l'emprise concern\u00e9e et d\u00e9crits par les attributs suivants : - nom = le nom donn\u00e9 au verger ; - date_creation = sa date de cr\u00e9ation ; - personne_morale = le nom de la personne morale g\u00e9rant le verger ; - aire_geo = la surface du verger calcul\u00e9e depuis l'aire du polygone ; - nb_arbres = le nombre d'arbres ; - surface_arbustive = la surface arbustive en m\u00b2 ; - statut = r\u00e9alis\u00e9 / projet Cette couche de donn\u00e9es est g\u00e9r\u00e9e dans QGIS.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_insee": "code_insee",
+      "gml_id": "gml_id",
+      "id": "id",
+      "id_gestion": "id_gestion",
+      "localisation": "localisation",
+      "nom": "nom",
+      "personne_morale": "personne_morale",
+      "statut": "statut"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.vergerpartagerennes.7a5617d2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Vergers partag\u00e9s sur Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "verger_partage_rennes",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/verger_partage_rennes/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

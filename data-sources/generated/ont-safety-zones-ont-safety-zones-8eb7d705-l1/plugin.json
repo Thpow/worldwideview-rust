@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/hw9dvDTLn0ngkGb1/arcgis/rest/services/ONT_Safety_Zones/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ONT_Safety_Zones' from 'ONT_Safety_Zones'. ONT Airport Safety Zones, as defined in the 2020 ALUCP. The ALUCP defines a single set of safety zones reflecting the existing and ultimate runway configurations (i.e., shows the most restrictive set of safety zones). Safety zones reflect on the likelihood of a potential aircraft accident relative to ONT, and they are based upon the generic safety ",
+  "format": "declarative",
+  "id": "arcgis.8eb7d705387f.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polygon"
+  ],
+  "name": "ONT Safety Zones",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "8eb7d705387f47428f32a047de8655de",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=8eb7d705387f47428f32a047de8655de",
+    "layerName": "ONT_Safety_Zones",
+    "license": "see upstream item/service terms",
+    "modified": 1666064397000,
+    "numViews": 9159,
+    "owner": "kherkewitz_placeworks",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/hw9dvDTLn0ngkGb1/arcgis/rest/services/ONT_Safety_Zones/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

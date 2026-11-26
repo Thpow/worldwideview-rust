@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/oASeSX1dVztKCgUc/arcgis/rest/services/US_Census_Tracts_Food_Insecurity_Designation_2024/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Food Insecurity' from 'Food Insecurity '. The U.S. Census Tracts feature class provides detailed boundaries that are consistent with the tract and county data sets and are effective at the national level.",
+  "format": "declarative",
+  "id": "arcgis.66290395ddfa.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Food Insecurity",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "66290395ddfa48ea938db301f9152115",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=66290395ddfa48ea938db301f9152115",
+    "layerName": "Food Insecurity",
+    "license": "see upstream item/service terms",
+    "modified": 1724941482000,
+    "numViews": 6339,
+    "owner": "DatastoryLibrary",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/oASeSX1dVztKCgUc/arcgis/rest/services/US_Census_Tracts_Food_Insecurity_Designation_2024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.wa.gov/resource/pmxk-qxai.json?$limit=5000"
+  },
+  "description": "Artworks included in this dataset are part of Washington's State Art Collection, a collection that is publicly owned, publicly sited, and publicly selected.    For more information: www.arts.wa.gov/public-art.    To view artwork images and information, visit My Public Art Portal at www.arts.wa.gov/my-public-art-portal/.",
+  "format": "declarative",
+  "id": "socrata.pmxkqxai.d2d9c34d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Washington\u2019s State Art Collection 2024-07-15",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "public art",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.wa.gov/d/pmxk-qxai",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "pmxk-qxai",
+    "sourceDomain": "data.wa.gov",
+    "updateStrategy": "poll"
+  }
+}

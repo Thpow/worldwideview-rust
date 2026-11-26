@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/DRQySz3VhPgOv7Bo/arcgis/rest/services/Glacier_National_Park_Trails/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'trails_public' from 'Glacier National Park Trails'. This data set contains the designated trail network within Glacier National Park, Montana. These data represent the latest revision to official and mapped hiking trails in Glacier. The data set is based on USGS 7.5 minute topographic mapping published in 1968. Since 1997, Glacier National Park staff have re-mapped much of Glacier's 700+ mile trail ",
+  "format": "declarative",
+  "id": "arcgis.4c7190ee6991.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Glacier National Park Trails \u2014 trails public",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4c7190ee69914d6bb66592607f8042b1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4c7190ee69914d6bb66592607f8042b1",
+    "layerName": "trails_public",
+    "license": "see upstream item/service terms",
+    "modified": 1689183805000,
+    "numViews": 7795,
+    "owner": "CN0401@mt.gov_MTDNRC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/DRQySz3VhPgOv7Bo/arcgis/rest/services/Glacier_National_Park_Trails/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

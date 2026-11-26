@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.paris.fr/api/v2/catalog/datasets/liste-des-ehpad/exports/json?limit=5000"
+  },
+  "description": " Lise des EHPAD (Etablissements d'H\u00e9bergement des personnes \u00e2g\u00e9es d\u00e9pendantes) du CASVP. Pour plus d'informations : https://www.paris.fr/services-et-infos-pratiques/social-et-solidarites/seniors-a-paris/l-accueil-en-institution-200 ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_de_l_ehpad",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_postal": "code_postal",
+      "nom_de_l_ehpad": "nom_de_l_ehpad",
+      "telephone": "telephone",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.listedesehpad.f59f3cce",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Liste des EHPAD",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "liste-des-ehpad",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://opendata.paris.fr/explore/dataset/liste-des-ehpad/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.paris.fr",
+    "updateStrategy": "poll"
+  }
+}

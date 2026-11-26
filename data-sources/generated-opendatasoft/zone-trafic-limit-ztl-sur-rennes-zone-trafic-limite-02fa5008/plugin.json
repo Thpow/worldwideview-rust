@@ -1,0 +1,59 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/zone_trafic_limite/exports/json?limit=5000"
+  },
+  "description": "Cette couche repr\u00e9sente le contour de la ZTL sur Rennes. Dans la ZTL de Rennes : - La vitesse reste limit\u00e9e \u00e0 20 km/h, (comme depuis juin 2020) ; - Priorit\u00e9 est donn\u00e9e aux pi\u00e9tons et aux v\u00e9los ; - Tous les conducteurs de v\u00e9hicules motoris\u00e9s ne peuvent pas y entrer. Sont autoris\u00e9s avec justificatif (suivant l'arr\u00eat\u00e9) : - Les riverains (habitants, professionnels) ; - Les artisans en intervention ; - Les livreurs ; - Les personnels m\u00e9dicaux et aides \u00e0 la personne ; - Les clients des h\u00f4tels ; - Les patients qui ont un rendez-vous m\u00e9dical dans la zone ; - Les personnes transportant un achat encombrant ; - Les accompagnateurs de riverains dans l'incapacit\u00e9 de conduire ; - Les personnes \u00e0 mobilit\u00e9 r\u00e9duite\u2026 Sont autoris\u00e9s sans justificatif : - Les services de police et de s\u00e9curit\u00e9 ; - Les taxis ; ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_commune",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "aire_geo": "aire_geo",
+      "code_insee": "code_insee",
+      "gml_id": "gml_id",
+      "id_ztl": "id_ztl",
+      "nom_commune": "nom_commune",
+      "perimetre_geo": "perimetre_geo"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.zonetraficlimite.02fa5008",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Zone \u00e0 Trafic Limit\u00e9 (ZTL) sur Rennes",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "zone_trafic_limite",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/zone_trafic_limite/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

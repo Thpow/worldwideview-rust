@@ -1,0 +1,53 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=open-data-platform%3Ael_grnd_surface_point&outputFormat=application%2Fjson&srsName=EPSG%3A4326&count=500"
+  },
+  "description": "The Australian Hydrological Geospatial Fabric Surface Hydrology Catchments dataset was used as the base layer for considering surface water as an asset. This dataset provided mapped major rivers for Victoria. Numerous investigations into the interaction between groundwater and surface water have occurred across Victoria. Where this information was available in a format suitable for use in a GIS, it was collated to inform a state wide dataset of groundwater and surface water interaction. The resulting product attributes the stream base layer (described above) with the following classification of groundwater and surface water interaction: Gaining Variable Neutral/Losing Unclassified",
+  "format": "declarative",
+  "id": "ckan-open.australia.8a29faced1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Groundwater-Surface Water Interaction \u2014 GW SW Interaction WFS",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 500
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "groundwater-surface-water-interaction",
+    "formatKind": "wfs",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "license": "Creative Commons Attribution 3.0 Australia",
+    "modified": "2026-07-22T06:50:43.347067",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "b1f46c4d-4890-4569-8448-0be04e835c91",
+    "resourceName": "GW_SW_INTERACTION WFS",
+    "resourceUrl": "https://opendata.maps.vic.gov.au/geoserver/wfs?request=GetCapabilities&service=WFS",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource",
+    "wfsTypeName": "open-data-platform:el_grnd_surface_point",
+    "wfsVersion": "2.0.0"
+  }
+}

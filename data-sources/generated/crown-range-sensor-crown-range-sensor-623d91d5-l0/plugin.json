@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/9YyqaQtDdDR8tupG/arcgis/rest/services/crown_range_sensor/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'crown_range_sensor' from 'crown_range_sensor'. Location of the in-ground apparatus for the Crown Range Weather Station",
+  "format": "declarative",
+  "id": "arcgis.623d91d5c49b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "crown range sensor",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "623d91d5c49b4cfb98261cfa125bd193",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=623d91d5c49b4cfb98261cfa125bd193",
+    "layerName": "crown_range_sensor",
+    "license": "see upstream item/service terms",
+    "modified": 1543189069000,
+    "numViews": 6130,
+    "owner": "hughesr1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/9YyqaQtDdDR8tupG/arcgis/rest/services/crown_range_sensor/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

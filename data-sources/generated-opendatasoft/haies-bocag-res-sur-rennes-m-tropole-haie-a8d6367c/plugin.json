@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/haie/exports/json?limit=5000"
+  },
+  "description": "L\u2019Audiar a men\u00e9, durant le printemps 2017, un travail SIG sur le bocage, \u00e0 l\u2019\u00e9chelle de Rennes M\u00e9tropole, incluant diff\u00e9rents g\u00e9otraitements. L'agence a utilis\u00e9 pour cela les donn\u00e9es fournies par les diff\u00e9rents syndicats de bassins versants et par l'association Breizh bocage. Cette couche a pour vocation de recenser le patrimoine de haies bocag\u00e8res sur le territoire de Rennes M\u00e9tropole sans pour autant se vouloir exhaustive.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_com",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "altitude_min": "altitude_min",
+      "code_insee": "code_insee",
+      "date_modif": "date_modif",
+      "gml_id": "gml_id",
+      "id_boc": "id_boc",
+      "longueur_m": "longueur_m",
+      "nom_com": "nom_com",
+      "objectid": "objectid"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.haie.a8d6367c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Haies bocag\u00e8res sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "haie",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/haie/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

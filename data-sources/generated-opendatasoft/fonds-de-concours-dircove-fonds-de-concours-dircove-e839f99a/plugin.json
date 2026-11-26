@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/fonds-de-concours-dircove/exports/json?limit=5000"
+  },
+  "description": "Depuis 2019, Rennes M\u00e9tropole aide financi\u00e8rement les communes pour am\u00e9liorer les conditions d'accueil de leurs habitants dans la r\u00e9alisation d'\u00e9quipements de proximit\u00e9. Gr\u00e2ce au Fonds de concours, la m\u00e9tropole appuie l'investissement des communes afin d'accompagner leur d\u00e9veloppement. Le dispositif permet de les \u00e9pauler dans le cadre des objectifs du Programme Local de l'Habitat (PLH) et du Plan Climat Air \u00c9nergie Territorial. Un principe de solidarit\u00e9 permet de soutenir davantage les plus petites communes. Les projets passent devant un comit\u00e9 d\u2019engagement (compos\u00e9 de 13 maires et pilot\u00e9 par un Vice-pr\u00e9sident) qui se regroupe 3 fois par an. Cette couche recense ces aides financi\u00e8res aux communes.",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "gml_id",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "annee": "annee",
+      "armature": "armature",
+      "cout_global": "cout_global",
+      "gml_id": "gml_id",
+      "id": "id",
+      "intitule": "intitule",
+      "maitrise_ouvrage": "maitrise_ouvrage",
+      "nature_equipement": "nature_equipement"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.fondsdeconcoursdircove.e839f99a",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Fonds de concours Dircove",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "fonds-de-concours-dircove",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/fonds-de-concours-dircove/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

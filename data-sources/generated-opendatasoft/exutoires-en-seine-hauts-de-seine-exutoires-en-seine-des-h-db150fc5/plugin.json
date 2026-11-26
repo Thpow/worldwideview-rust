@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/exutoires-en-seine-des-hauts-de-seine/exports/json?limit=5000"
+  },
+  "description": " Localisation des points de rejet du r\u00e9seau d\u00e9partemental d'assainissement (exutoires et points de d\u00e9versement vers un r\u00e9seau tiers) Les points de rejet appartiennent au r\u00e9seau d\u00e9partemental d'assainissement dont le ma\u00eetre d'ouvrage est le D\u00e9partement des Hauts-de-Seine. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomexplo",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codinsee": "codinsee",
+      "commune": "commune",
+      "nomexplo": "nomexplo"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.exutoiresenseinedeshautsdeseine.db150fc5",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Exutoires en Seine - Hauts-de-Seine",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "exutoires-en-seine-des-hauts-de-seine",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/exutoires-en-seine-des-hauts-de-seine/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

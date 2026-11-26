@@ -1,0 +1,60 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/canton_rm/exports/json?limit=5000"
+  },
+  "description": "Il s'agit d'une couche cr\u00e9\u00e9e, \u00e0 l'origine, par le conseil g\u00e9n\u00e9ral d'Ille-et-Vilaine suivant le d\u00e9cret n\u00b02014-177 du 18 f\u00e9vrier 2014 portant d\u00e9limitation des cantons dans le d\u00e9partement d'Ille-et-Vilaine. Ces p\u00e9rim\u00e8tres seront applicables depuis les \u00e9lections cantonales de 2015. Sur le territoire de Rennes M\u00e9tropole, pour des probl\u00e9matiques internes de mise en ad\u00e9quation des jeux de donn\u00e9es de r\u00e9f\u00e9rence (souvent plus pr\u00e9cis), les g\u00e9om\u00e9tries de ces cantons ont \u00e9t\u00e9 adoss\u00e9es aux polygones de la couche des limites communales r\u00e9f\u00e9rentielles de Rennes M\u00e9tropole. Ce recalage a \u00e9t\u00e9 r\u00e9alis\u00e9 selon une lecture stricte du d\u00e9cret. Les limites cantonales sur Rennes M\u00e9tropole peuvent donc \u00eatre diff\u00e9rentes de la couche d'origine du conseil g\u00e9n\u00e9ral d'Ille-et-Vilaine. De plus, les p\u00e9rim\u00e8tres cantonaux sur Re",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_canton",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "code_canton": "code_canton",
+      "code_insee": "code_insee",
+      "gml_id": "gml_id",
+      "id_canton": "id_canton",
+      "nom_canton": "nom_canton",
+      "nom_canton_min": "nom_canton_min",
+      "nom_commune": "nom_commune"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.cantonrm.0a18a87c",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Cantons sur les communes de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "canton_rm",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/canton_rm/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

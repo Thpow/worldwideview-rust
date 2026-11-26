@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/KUeKSLlMUcWvuPRM/arcgis/rest/services/Rutherford_County_Recovery_Data_WFL1/FeatureServer/9/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Schools' from 'Rutherford County Helene Recovery Data_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.c9ec67011937.l9",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Rutherford County Helene Recovery Data \u2014 Schools",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c9ec670119374f8d865b45de9c4c6983",
+    "arcgisLayerId": 9,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c9ec670119374f8d865b45de9c4c6983",
+    "layerName": "Schools",
+    "license": "see upstream item/service terms",
+    "modified": 1728316460000,
+    "numViews": 24118,
+    "owner": "hayes.w_ENVR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/KUeKSLlMUcWvuPRM/arcgis/rest/services/Rutherford_County_Recovery_Data_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

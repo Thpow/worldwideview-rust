@@ -1,0 +1,58 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/gabarits-et-limitations-de-poids-des-ponts-des-hauts-de-seine/exports/json?limit=5000"
+  },
+  "description": " Gabarits et limitations de poids des ponts sur les routes d\u00e9partementales. Ce jeu de donn\u00e9es d\u00e9taille les gabarits des routes d\u00e9partementales. Les valeurs pr\u00e9sent\u00e9es correspondent aux limitations impos\u00e9es par les panneaux de signalisation ou \u00e0 la r\u00e9sistance aux charges des ouvrages. Ces informations permettent de pr\u00e9server le patrimoine routier d\u00e9partemental et de r\u00e9duire les erreurs de circulation des v\u00e9hicules hors gabarit. Observations particuli\u00e8res Les modifications et la cr\u00e9ation/suppression d'ouvrages d'art sont rares. La liste des ouvrages \u00e9volue davantage en fonction des changements de classification (routes nationales, d\u00e9partementales, voies communales) des axes. ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_rd",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "alternative": "alternative",
+      "etiquettes": "etiquettes",
+      "limite": "limite",
+      "nature": "nature",
+      "nom_rd": "nom_rd"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.gabaritsetlimitationsdepoidsdesponts.f26312ff",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Gabarits et limitation de poids des ponts",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/transport.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "gabarits-et-limitations-de-poids-des-ponts-des-hauts-de-seine",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/gabarits-et-limitations-de-poids-des-ponts-des-hauts-de-seine/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

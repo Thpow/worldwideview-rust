@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/equestrian-trails-existing/exports/geojson"
+  },
+  "description": "Equestrian trail routes (lines) in the City of Casey categorized by location, construction type, and size.",
+  "format": "declarative",
+  "id": "ckan-open.australia.141fed9ddc",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Equestrian Trail Routes \u2014 Equestrian Trail Routes Geojson",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "equestrian-trail-routes",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/equestrian-trails-existing",
+    "license": "Other (Open)",
+    "modified": "2024-11-18T09:36:16.314985",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "2cfd9ce0-3d35-5e76-ab5c-d1cec042a782",
+    "resourceName": "Equestrian Trail Routes GEOJSON",
+    "resourceUrl": "https://data.casey.vic.gov.au/api/v2/catalog/datasets/equestrian-trails-existing/exports/geojson",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://datahub.moretonbay.qld.gov.au/api/download/v1/items/1e012f6b488a4dcda3032b5b047671e8/geojson?layers=2"
+  },
+  "description": " This layer represents underground infrastructure within the City of Moreton Bay (CMB) region, compiled for submission to the Before You Dig Australia (BYDA) platform. It includes a comprehensive set of spatial data detailing: Stormwater Assets \u2013 Pipes, pits, and drainage structures managed by council Council Data Conduits \u2013 Underground conduits containing council-managed data infrastructure Power Conduits \u2013 Electrical service conduits and associated underground utilities The dataset supports planning, excavation, and asset protection activities by providing accurate and up-to-date information on subsurface infrastructure. It is intended for use by contractors, planners, and council staff involved in civil works and utility coordination. Usage Notes: This layer is for reference only and sh",
+  "format": "declarative",
+  "id": "ckan-open.australia.4f095f36d7",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Stormwater Arc \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "stormwater-arc",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://datahub.moretonbay.qld.gov.au/api/download/v1/items/1e012f6b488a4dcda3032b5b047671e8/geojson?layers=2",
+    "license": "Other",
+    "modified": "2026-06-25T00:47:26.322527",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "dab6dcbd-d47f-417f-bca4-455c817d2c46",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://datahub.moretonbay.qld.gov.au/api/download/v1/items/1e012f6b488a4dcda3032b5b047671e8/geojson?layers=2",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

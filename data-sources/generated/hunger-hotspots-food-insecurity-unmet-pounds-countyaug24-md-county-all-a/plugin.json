@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/z5rKj2pMbYQAvHJ4/arcgis/rest/services/MD_County_All_AUG24/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MD_County_All_AUG24' from 'Hunger Hotspots: Food Insecurity Unmet Pounds_CountyAug24'. Counties with all variables for Internal and External maps. Variables from HungerHotspots_FY2024.xlsx",
+  "format": "declarative",
+  "id": "arcgis.364e9885ef94.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Hunger Hotspots \u2014 MD County All AUG24 (Hawk2.0)",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/hazard.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "364e9885ef944e60a5cd097eb88890ae",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=364e9885ef944e60a5cd097eb88890ae",
+    "layerName": "MD_County_All_AUG24",
+    "license": "see upstream item/service terms",
+    "modified": 1729457223000,
+    "numViews": 16357,
+    "owner": "Hawk2.0",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/z5rKj2pMbYQAvHJ4/arcgis/rest/services/MD_County_All_AUG24/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

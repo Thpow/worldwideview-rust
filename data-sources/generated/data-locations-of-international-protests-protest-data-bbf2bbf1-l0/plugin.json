@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/5aTZOBLHgY2JnmmE/arcgis/rest/services/protest_data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'protest_data' from 'Data - Locations of International Protests'.",
+  "format": "declarative",
+  "id": "arcgis.bbf2bbf13bea.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Data - Locations of International Protests \u2014 protest data",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bbf2bbf13bea44c49c650369fd51b06c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bbf2bbf13bea44c49c650369fd51b06c",
+    "layerName": "protest_data",
+    "license": "see upstream item/service terms",
+    "modified": 1598373602000,
+    "numViews": 23297,
+    "owner": "sara@stolaf.edu_stolaf",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/5aTZOBLHgY2JnmmE/arcgis/rest/services/protest_data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/recensement_des_equipements_sportifs_a_paris/exports/json?limit=5000"
+  },
+  "description": " Data ES (recensement national de l\u2019int\u00e9gralit\u00e9 des \u00e9quipements sportifs, espaces et sites de pratiques) constitue l\u2019une des actions prioritaires conduite par le minist\u00e8re charg\u00e9 des sports. La d\u00e9marche engag\u00e9e a pour objectif de permettre une bonne connaissance partag\u00e9e des \u00e9quipements et sites existants et d\u2019aider \u00e0 une meilleure perception des in\u00e9galit\u00e9s territoriales dans leur r\u00e9partition. C'est un \u00e9l\u00e9ment pr\u00e9alable \u00e0 toute d\u00e9marche prospective d'am\u00e9nagement du territoire. Le recensement des \u00e9quipements sportifs, espaces et sites de pratiques DATA ES concerne, avec l\u2019objectif affich\u00e9 d\u2019exhaustivit\u00e9, tous les \u00e9quipements, en service, publics ou priv\u00e9s, ouverts au public \u00e0 titre gratuit ou payant. Le crit\u00e8re essentiel est que toute personne puisse y acc\u00e9der (\u00e0 titre individuel ou via une",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "new_name",
+    "latitude": "coordonnees.lat",
+    "longitude": "coordonnees.lon",
+    "properties": {
+      "equip_numero": "equip_numero",
+      "inst_adresse": "inst_adresse",
+      "inst_cp": "inst_cp",
+      "inst_nom": "inst_nom",
+      "inst_numero": "inst_numero",
+      "inst_siret": "inst_siret",
+      "inst_uai": "inst_uai",
+      "new_code": "new_code"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.recensementdesequipementssportifsapa.d0fc34d3",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Recensement des \u00e9quipements sportifs \u00e0 Paris",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "recensement_des_equipements_sportifs_a_paris",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "coordonnees",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/recensement_des_equipements_sportifs_a_paris/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

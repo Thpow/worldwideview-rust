@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/iwDlR6c2PKIpwnf7/arcgis/rest/services/Food_Resources_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Food Services' from 'Food Resources Public'. A feature layer used to store the location of entities that can offer food services during the COVID-19 outbreak",
+  "format": "declarative",
+  "id": "arcgis.53c3b8de9933.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Food Resources Public \u2014 Food Services",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/economic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "53c3b8de9933462cb28f3c66fb5b95e4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=53c3b8de9933462cb28f3c66fb5b95e4",
+    "layerName": "Food Services",
+    "license": "see upstream item/service terms",
+    "modified": 1585173792000,
+    "numViews": 7670,
+    "owner": "saukagoadmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/iwDlR6c2PKIpwnf7/arcgis/rest/services/Food_Resources_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

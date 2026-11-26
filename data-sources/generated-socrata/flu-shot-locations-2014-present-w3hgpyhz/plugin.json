@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofchicago.org/resource/w3hg-pyhz.json?$limit=5000"
+  },
+  "description": "List of free flu clinics offered throughout Chicago, either by the Department of Public Health or in collaboration with it.  Unlike older versions of the flu shot datasets, this one combines multiple years and will grow over the years. Seasons are now identified by the years they span (e.g., 2018-2019) instead of the year in which they begin (e.g., 2018).  Each season has a filtered view showing only records from that season. These filtered views can be used for almost all purposes as if they were datasets.  This dataset approximately follows https://github.com/codeforamerica/flu-shot-spec/blob/master/data-format.csv and is designed for use by https://github.com/tkompare/chicagoflushots.  For more information about the flu, go to https://www.cityofchicago.org/city/en/depts/cdph/provdrs/flu",
+  "format": "declarative",
+  "id": "socrata.w3hgpyhz.26c13db8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Flu Shot Locations - 2014 - Present",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "public health clinic",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofchicago.org/d/w3hg-pyhz",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "w3hg-pyhz",
+    "sourceDomain": "data.cityofchicago.org",
+    "updateStrategy": "poll"
+  }
+}

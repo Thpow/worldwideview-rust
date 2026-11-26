@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/EV_GIS_Visual_Toolkit/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EV Charging Stations in Maricopa County' from 'EV_GIS_Visual_Toolkit'. EV GIS Visual Toolkit",
+  "format": "declarative",
+  "id": "arcgis.2790304061fc.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "EV GIS Visual Toolkit \u2014 EV Charging Stations in Maricopa County",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fb923c",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/energy.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2790304061fc4cc982a055cb2c03f043",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2790304061fc4cc982a055cb2c03f043",
+    "layerName": "EV Charging Stations in Maricopa County",
+    "license": "see upstream item/service terms",
+    "modified": 1666215994000,
+    "numViews": 12414,
+    "owner": "AQD_PopeR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/EV_GIS_Visual_Toolkit/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

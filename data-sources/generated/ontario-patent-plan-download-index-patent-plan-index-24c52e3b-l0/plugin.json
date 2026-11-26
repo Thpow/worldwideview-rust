@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/9NvE8jKNWWlDGsUJ/arcgis/rest/services/Ontario_Patent_Plan_Index_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Patent Plan Index' from 'Ontario Patent Plan Download Index'. Scanned patent plan maps from the Archives of Ontario are available for download along with georeferenced copies of the plans. This includes cropped and non cropped images georeferenced in UTM. World files are also available for download.",
+  "format": "declarative",
+  "id": "arcgis.24c52e3b9f9e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "Ontario Patent Plan Download Index \u2014 Patent Plan Index",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "24c52e3b9f9e4580ad3b0e9aa9dc85c4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=24c52e3b9f9e4580ad3b0e9aa9dc85c4",
+    "layerName": "Patent Plan Index",
+    "license": "see upstream item/service terms",
+    "modified": 1740251066000,
+    "numViews": 17116,
+    "owner": "fortinm",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/9NvE8jKNWWlDGsUJ/arcgis/rest/services/Ontario_Patent_Plan_Index_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

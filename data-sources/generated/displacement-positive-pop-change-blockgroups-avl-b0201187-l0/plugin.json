@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/aJ16ENn1AaqdFlqx/arcgis/rest/services/displacement_AVLblockgroups/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'blockgroups_avl' from 'Displacement positive pop change'. Positive Movement (2010-2015) Number = 1 African American person",
+  "format": "declarative",
+  "id": "arcgis.b02011870e2a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Displacement positive pop change \u2014 blockgroups avl",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b02011870e2a4cdf84e10ddc89c1ebad",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b02011870e2a4cdf84e10ddc89c1ebad",
+    "layerName": "blockgroups_avl",
+    "license": "see upstream item/service terms",
+    "modified": 1547240575000,
+    "numViews": 10430,
+    "owner": "cmcnamara_avl",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/aJ16ENn1AaqdFlqx/arcgis/rest/services/displacement_AVLblockgroups/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

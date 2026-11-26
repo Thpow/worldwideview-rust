@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/6Yz0DcWQc1LtdRPC/arcgis/rest/services/Alameda_County_ALUC_Map_WFL1/FeatureServer/80/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Livermore (LVK) Federal Aviation Regulation Airspace Protection' from 'Alameda County ALUC'. Alameda County, CA Airport Land Use Commissions",
+  "format": "declarative",
+  "id": "arcgis.521053aa83b3.l80",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "Alameda County ALUC \u2014 Livermore (LVK) Federal Aviation Regulation Airspace Protection",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "521053aa83b347a7acdc9a0617ad6069",
+    "arcgisLayerId": 80,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=521053aa83b347a7acdc9a0617ad6069",
+    "layerName": "Livermore (LVK) Federal Aviation Regulation Airspace Protection",
+    "license": "see upstream item/service terms",
+    "modified": 1727809051000,
+    "numViews": 8192,
+    "owner": "Robert.Taylor_CDA",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/6Yz0DcWQc1LtdRPC/arcgis/rest/services/Alameda_County_ALUC_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

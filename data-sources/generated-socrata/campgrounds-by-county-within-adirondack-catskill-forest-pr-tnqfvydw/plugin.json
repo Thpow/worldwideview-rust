@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.ny.gov/resource/tnqf-vydw.json?$limit=5000"
+  },
+  "description": "The Department of Environmental Conservation operates 51 campgrounds located in the Adirondack and Catskill Parks. The campgrounds provide a wide variety of experiences, including island camping, tent and trailer camping, boat launching facilities, hiking trails, beaches and day use areas with picnic tables and grills. Fishing licenses are no longer being sold at any of our campground facilities. This data set provides a listing of the campgrounds, with direct links to individual web pages containing additional information for each campground.",
+  "format": "declarative",
+  "id": "socrata.tnqfvydw.e47eca23",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "socrata-open-data"
+  ],
+  "name": "Campgrounds by County Within Adirondack & Catskill Forest Preserve",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "boat",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.ny.gov/d/tnqf-vydw",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "tnqf-vydw",
+    "sourceDomain": "data.ny.gov",
+    "updateStrategy": "poll"
+  }
+}

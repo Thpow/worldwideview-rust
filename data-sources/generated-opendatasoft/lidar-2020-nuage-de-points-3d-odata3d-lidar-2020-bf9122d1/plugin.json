@@ -1,0 +1,56 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.strasbourg.eu/api/v2/catalog/datasets/odata3d_lidar_2020/exports/json?limit=5000"
+  },
+  "description": " Nuage de points 3D haute densit\u00e9 obtenu par proc\u00e9d\u00e9 Lidar a\u00e9roport\u00e9. L\u2019acquisition des donn\u00e9es a \u00e9t\u00e9 r\u00e9alis\u00e9e en F\u00e9vrier 2020. Les donn\u00e9es couvrent l\u2019ensemble du territoire de l\u2019Eurom\u00e9tropole de Strasbourg, avec une densit\u00e9 moyenne de 20 pts/m\u00b2. La pr\u00e9cision XYZ est de 10 cm. En cliquant sur un d\u00e9coupage, vous acc\u00e9dez \u00e0 la fen\u00eatre de t\u00e9l\u00e9chargement. Chaque lien permet de t\u00e9l\u00e9charger le nuage de points 3D (format laz) et le raster d\u2019\u00e9l\u00e9vation SOL (format TIF, pixel de r\u00e9solution 50cm). Lien vers la fiche de m\u00e9tadonn\u00e9es ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nomrep",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "nomfichier": "nomfichier",
+      "nomrep": "nomrep",
+      "url": "url"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.odata3dlidar2020.bf9122d1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "LIDAR 2020 - Nuage de points 3D",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "odata3d_lidar_2020",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.strasbourg.eu/explore/dataset/odata3d_lidar_2020/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.strasbourg.eu",
+    "updateStrategy": "poll"
+  }
+}

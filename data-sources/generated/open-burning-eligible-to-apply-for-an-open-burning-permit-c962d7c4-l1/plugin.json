@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/rkAlbNTwhepotWQn/arcgis/rest/services/Open_Burning/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Eligible to apply for an Open Burning permit ' from 'Open Burning'. Find out if your property is located within the urban containment boundary. The map contains a BC Assessment Class 9 Farm layer and non-farm properties that meet burning criteria based on size and location in relation to the urban containment boundary. Parcels that meet the minimum parcel size requirements may be eligible to apply for an Open Burni",
+  "format": "declarative",
+  "id": "arcgis.c962d7c4b3b4.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Open Burning \u2014 Eligible to apply for an Open Burning permit",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c962d7c4b3b44756aa78a0a729aa8f4f",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c962d7c4b3b44756aa78a0a729aa8f4f",
+    "layerName": "Eligible to apply for an Open Burning permit ",
+    "license": "see upstream item/service terms",
+    "modified": 1703280819000,
+    "numViews": 9861,
+    "owner": "MNC_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/rkAlbNTwhepotWQn/arcgis/rest/services/Open_Burning/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/jWQlP64OuwDh6GGX/arcgis/rest/services/County_US50_Livestock/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'County_US50_Livestock' from 'County_US50_Livestock'. US counties in the 50 states with livestock headcounts (cattle and calves, hogs, broilers, layers, turkeys, sheep and lambs, goats) derived from NASS 2017 census ",
+  "format": "declarative",
+  "id": "arcgis.43ae511c3131.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "County US50 Livestock",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "43ae511c31314b32a1b91a239b8c826d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=43ae511c31314b32a1b91a239b8c826d",
+    "layerName": "County_US50_Livestock",
+    "license": "see upstream item/service terms",
+    "modified": 1655145926000,
+    "numViews": 7365,
+    "owner": "OKStateGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/jWQlP64OuwDh6GGX/arcgis/rest/services/County_US50_Livestock/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

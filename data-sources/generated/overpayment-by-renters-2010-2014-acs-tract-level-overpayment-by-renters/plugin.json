@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/r537NjmK7zG2SbB9/arcgis/rest/services/Overpayment_by_Renters_2010_2014_ACS_Tract_Level/FeatureServer/109/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Overpayment by Renters (2010-2014) - ACS Tract Level' from 'Overpayment by Renters 2010 2014 ACS Tract Level'. This layer contains 2010-2014 data from the American Community Survey (ACS) about housing costs as a percentage of household income. These are 5-year estimates shown by tract. ",
+  "format": "declarative",
+  "id": "arcgis.bd0f14810b26.l109",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Overpayment by Renters (2010-2014) - ACS Tract Level",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bd0f14810b2648bbbdbfea8eb40ccc68",
+    "arcgisLayerId": 109,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bd0f14810b2648bbbdbfea8eb40ccc68",
+    "layerName": "Overpayment by Renters (2010-2014) - ACS Tract Level",
+    "license": "see upstream item/service terms",
+    "modified": 1703124838000,
+    "numViews": 14641,
+    "owner": "rmazur_CAHCD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/r537NjmK7zG2SbB9/arcgis/rest/services/Overpayment_by_Renters_2010_2014_ACS_Tract_Level/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/salle_de_cinema_ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es recense les \u00e9tablissements cin\u00e9matographiques actifs d'\u00cele-de-France, avec leur adresse, leurs coordonn\u00e9es g\u00e9ographiques et leurs principales caract\u00e9ristiques d'exploitation : nombre d'\u00e9crans, nombre de fauteuils, classement art et essai, \u00e9quipement 3D, statut de multiplexe. Il couvre les huit d\u00e9partements franciliens et comprend aussi bien des salles fixes que des circuits itin\u00e9rants. Ce jeu de donn\u00e9es succ\u00e8de au jeu \u00ab \u00c9tablissements cin\u00e9matographiques \u00bb. Construction du jeu de donn\u00e9es Le jeu est constitu\u00e9 par croisement de deux sources ouvertes : La liste des \u00e9tablissements cin\u00e9matographiques actifs du Centre national du cin\u00e9ma et de l'image anim\u00e9e (CNC) constitue la source de r\u00e9f\u00e9rence : elle d\u00e9finit le p\u00e9rim\u00e8tre des \u00e9tablissements et fournit les donn\u00e9es d'exploitatio",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_etab",
+    "latitude": "geo.lat",
+    "longitude": "geo.lon",
+    "properties": {
+      "3d": "3d",
+      "art_et_essai": "art_et_essai",
+      "ecrans": "ecrans",
+      "fauteuils": "fauteuils",
+      "genre": "genre",
+      "id_cnc": "id_cnc",
+      "multiplexe": "multiplexe",
+      "nom_etab": "nom_etab"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.salledecinemailedefrance.24b8a11e",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "\u00c9tablissements cin\u00e9matographiques actifs en \u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "salle_de_cinema_ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/salle_de_cinema_ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

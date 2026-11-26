@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/ZqUZ99cjRiEOyN05/arcgis/rest/services/EPZ/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EPZ' from 'EPZ'. EPZ for the nuclear plants",
+  "format": "declarative",
+  "id": "arcgis.eff6c0a0b4e7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "EPZ",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eff6c0a0b4e74f188dbe6ee215cdd19d",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eff6c0a0b4e74f188dbe6ee215cdd19d",
+    "layerName": "EPZ",
+    "license": "see upstream item/service terms",
+    "modified": 1792429524000,
+    "numViews": 10556,
+    "owner": "msp.seocgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/ZqUZ99cjRiEOyN05/arcgis/rest/services/EPZ/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

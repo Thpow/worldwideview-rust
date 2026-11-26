@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/nlVgVHPnclpXUcav/arcgis/rest/services/Population_and_Landuse/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Health Centre' from 'Population and Landuse'. Population and Landuse",
+  "format": "declarative",
+  "id": "arcgis.e95640d5d373.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Population and Landuse \u2014 Health Centre",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#fb7185",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/health.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e95640d5d37346e59b5a9a38fbef14d3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e95640d5d37346e59b5a9a38fbef14d3",
+    "layerName": "Health Centre",
+    "license": "see upstream item/service terms",
+    "modified": 1758728358000,
+    "numViews": 18626,
+    "owner": "sineadmaguire",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/nlVgVHPnclpXUcav/arcgis/rest/services/Population_and_Landuse/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

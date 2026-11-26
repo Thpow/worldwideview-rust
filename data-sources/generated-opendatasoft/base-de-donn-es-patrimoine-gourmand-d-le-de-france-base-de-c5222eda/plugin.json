@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/base-de-donnees-patrimoine-gourmand-idf/exports/json?limit=5000"
+  },
+  "description": " L\u2019ensemble de la recherche documentaire et bibliographique li\u00e9e \u00e0 l\u2019\u00e9tude sur le patrimoine gourmand d\u2019\u00cele-de-France, command\u00e9e par le service patrimoines et Inventaire, a abouti \u00e0 l\u2019identification de 3777 \u00e9l\u00e9ments de ce patrimoine \u00e0 travers la r\u00e9gion. Cet ensemble a \u00e9t\u00e9 int\u00e9gr\u00e9 dans une base de donn\u00e9es. La base de donn\u00e9es rassemble : les \u00e9l\u00e9ments provenant des dossiers de l\u2019Inventaire, les \u00e9l\u00e9ments provenant des fiches des Monuments historiques, des bases PREDOC, MEMOIRE et PALISSY, les \u00e9l\u00e9ments identifi\u00e9s dans les volumes des \u00e9ditions Flohic, les \u00e9l\u00e9ments \u00e9pars relev\u00e9s dans la bibliographie, des revues ou des articles. N. B. : le niveau de pr\u00e9cision du g\u00e9ocodage varie en fonction des informations fournies dans la base. Le g\u00e9ocodage n'est donc pas toujours pr\u00e9cis (niveau rue-&gt; niveau ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "label",
+    "latitude": "wgs84.lat",
+    "longitude": "wgs84.lon",
+    "properties": {
+      "adresse": "adresse",
+      "code_departement": "code_departement",
+      "commune": "commune",
+      "deno": "deno",
+      "etab": "etab",
+      "patri_bat": "patri_bat",
+      "patri_pays": "patri_pays",
+      "ref": "ref"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.basededonneespatrimoinegourmandidf.c5222eda",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Base de donn\u00e9es \u00ab Patrimoine gourmand \u00bb d'\u00cele-de-France",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "base-de-donnees-patrimoine-gourmand-idf",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "wgs84",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/base-de-donnees-patrimoine-gourmand-idf/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

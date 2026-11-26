@@ -6,7 +6,7 @@ WorldWideView data-source package generated from the Socrata open-data discovery
 - Source: https://data.bts.gov/d/xnub-2sc4
 - Portal domain: `data.bts.gov`
 - Resource ID: `xnub-2sc4`
-- Discovery term: `airport`
+- Discovery term: `bus stop`
 - Adapter: auto-detected JSON point records (`json-auto` behavior through the generic JSON parser)
 - License: source portal terms; verify before redistribution
 

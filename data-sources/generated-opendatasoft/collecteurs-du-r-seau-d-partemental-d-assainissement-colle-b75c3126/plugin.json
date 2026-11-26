@@ -1,0 +1,57 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/collecteurs-du-reseau-departemental-dassainissement-des-hauts-de-seine/exports/json?limit=5000"
+  },
+  "description": " Localisation des collecteurs du r\u00e9seau d\u00e9partemental d'assainissement Ce jeu de donn\u00e9es localise les collecteurs du r\u00e9seau d\u00e9partemental d'assainissement dont le ma\u00eetre d'ouvrage est le D\u00e9partement des Hauts-de-Seine. Lexique EP R\u00e9seau s\u00e9paratif eaux pluviales EU R\u00e9seau s\u00e9paratif eaux us\u00e9es UN R\u00e9seau unitaire ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nommo",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "codinsee": "codinsee",
+      "nommo": "nommo",
+      "reseau": "reseau",
+      "st_length_shape": "st_length_shape"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.collecteursdureseaudepartementaldass.b75c3126",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Collecteurs du r\u00e9seau d\u00e9partemental d'assainissement",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "collecteurs-du-reseau-departemental-dassainissement-des-hauts-de-seine",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/collecteurs-du-reseau-departemental-dassainissement-des-hauts-de-seine/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/4LOAHoFXfea6Y3Et/arcgis/rest/services/KCMO_Neighborhood_Shootings_5YR_to_Date/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'KCMO_shootings_All' from 'KCMO_Neighborhood_Shootings_5YR_to_Date'. 2017-2023 updated neighborhood shooting counts. Updated to week 22 of 2024.",
+  "format": "declarative",
+  "id": "arcgis.88211ec8a407.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "KCMO Neighborhood Shootings 5YR to Date \u2014 KCMO shootings All",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#f87171",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/conflict.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "88211ec8a40749f2a863306efcba391a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=88211ec8a40749f2a863306efcba391a",
+    "layerName": "KCMO_shootings_All",
+    "license": "see upstream item/service terms",
+    "modified": 1727876510000,
+    "numViews": 7248,
+    "owner": "UJCho@JACKSONGOV.ORG_jacksoncomo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/4LOAHoFXfea6Y3Et/arcgis/rest/services/KCMO_Neighborhood_Shootings_5YR_to_Date/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

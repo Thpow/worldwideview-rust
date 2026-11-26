@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cambridgema.gov/resource/urfm-usws.json?$limit=5000"
+  },
+  "description": "Board of Zoning Appeal requests recorded in OpenGov, with application dates beginning August 27, 2020. Includes variance and special-permit requests and records flagged as appeals of Inspectional Services Department decisions. The current feed contains records with a workflow status of Complete; it is not a complete listing of active or pending cases.   Historical datasets:  EnerGov applications (2013-2020): https://data.cambridgema.gov/d/hywr-5av2  Legacy cases (1990-2013): https://data.cambridgema.gov/d/mytq-5qzr",
+  "format": "declarative",
+  "id": "socrata.urfmusws.c94deb3f",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "socrata-open-data"
+  ],
+  "name": "Board of Zoning Appeal Requests",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "zoning",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cambridgema.gov/d/urfm-usws",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "urfm-usws",
+    "sourceDomain": "data.cambridgema.gov",
+    "updateStrategy": "poll"
+  }
+}

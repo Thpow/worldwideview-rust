@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.edmonton.ca/resource/ut27-nrpn.json?$limit=5000"
+  },
+  "description": "<p>This asset contains address information for land parcels within The City of Edmonton.</p><p>The City of Edmonton has shifted the delivery of legal and title parcel mapping to the provincial government and their designated partners. As of November 1st, 2021, the City will no longer provide datasets with land parcel boundary polygon geometry. Alberta Data Partnerships (ADP) - <a href=\"https://abdatapartnerships.ca/\">https://abdatapartnerships.ca/</a> - and their joint venture partner AltaLIS - <a href=\"https://www.altalis.com\">https://www.altalis.com</a> - now have the responsibility for making this information available for most of the province, including within the City of Edmonton.</p>",
+  "format": "declarative",
+  "id": "socrata.ut27nrpn.181c4290",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "socrata-open-data"
+  ],
+  "name": "Parcel Addresses",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "parcel",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.edmonton.ca/d/ut27-nrpn",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "ut27-nrpn",
+    "sourceDomain": "data.edmonton.ca",
+    "updateStrategy": "poll"
+  }
+}

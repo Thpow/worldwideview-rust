@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.montgomerycountymd.gov/resource/2fhm-xt6p.json?$limit=5000"
+  },
+  "description": "This dataset contains data for Use and Occupancy Certificates including status and work performed.  A Use & Occupancy Certificate (U&O) is required before a building or space may be occupied. It is issued after the building or space has passed final inspections for building, electrical and mechanical and fire disciplines.  The purpose of this certificate is to document that the use is permitted, and that all applicable safety code and health code requirements have been met.  Each different use in a building must have a separate Use and Occupancy certificate. Update Frequency : Daily",
+  "format": "declarative",
+  "id": "socrata.2fhmxt6p.9625393c",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "socrata-open-data"
+  ],
+  "name": "Use and Occupancy Certificates",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "municipal building",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.montgomerycountymd.gov/d/2fhm-xt6p",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "2fhm-xt6p",
+    "sourceDomain": "data.montgomerycountymd.gov",
+    "updateStrategy": "poll"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.novascotia.ca/api/geospatial/xed8-vvg5?method=export&format=GeoJSON"
+  },
+  "description": "Part of the Nova Scotia Topographic Database (NSTDB), the land cover theme layer is updated and maintained from aerial photography. Land cover is limited to treed areas over 3600m2 in size and over two metres in height. Orchards, nurseries, tree lines, and single landmark trees are also included. Land Cover feature codes and their descriptions are provided with the download in a NSTDB feature code table. Data download also available via GeoNova: https://nsgi.novascotia.ca/WSF_DDS/DDS.svc/DownloadFile?tkey=fhrTtdnDvfytwLz6&id=13 Map service view also available via GeoNova: https://nsgiwa.novascotia.ca/arcgis/rest/services/BASE/BASE_NSTDB_10k_Land_Cover_UT83/MapServer?f=jsapi",
+  "format": "declarative",
+  "id": "ckan-open.canada.a7a6970668",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "Nova Scotia Topographic Database - Land Cover (Poly) \u2014 Nova Scotia Topographic Database - Land",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#4ade80",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/environment.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "1c5afbb5-0a23-3d0e-54c4-744aec42a69b",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://data.novascotia.ca/api/geospatial/xed8-vvg5?method=export&format=GeoJSON",
+    "license": "Open Government Licence \u2013 Nova Scotia",
+    "modified": "2026-11-11T17:37:11.391567",
+    "packageVersion": 1,
+    "portal": "canada",
+    "resourceId": "2dc255c8-1a90-4d48-a904-2050cd0957f8",
+    "resourceName": "Nova Scotia Topographic Database - Land Cover (Poly) (Geojson)",
+    "resourceUrl": "https://data.novascotia.ca/api/geospatial/xed8-vvg5?method=export&format=GeoJSON",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

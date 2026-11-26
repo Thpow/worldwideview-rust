@@ -1,4 +1,4 @@
-# Farmers Markets (opendata.maryland.gov) (opendata.maryland.gov)
+# Farmers Markets (35d035)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

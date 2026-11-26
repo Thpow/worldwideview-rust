@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/IwZZTMxZCmAmFYvF/arcgis/rest/services/Active_Faults/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Active Faults' from 'Active_Faults'. A layer representing the location of the active faults in the Philippines. A fault is a break, fracture, fissure or zone of weakness where movement or displacement had occured or may occur again. An active fault is a fault that has moved within the last 10,000 years. It shows evidence or has documented history of its recent movement.",
+  "format": "declarative",
+  "id": "arcgis.e8b46d97c4e2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Active Faults",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e8b46d97c4e245bf916a1c6a85b25efa",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e8b46d97c4e245bf916a1c6a85b25efa",
+    "layerName": "Active Faults",
+    "license": "see upstream item/service terms",
+    "modified": 1727398464000,
+    "numViews": 4252,
+    "owner": "dpwh_dasadmin",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/IwZZTMxZCmAmFYvF/arcgis/rest/services/Active_Faults/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

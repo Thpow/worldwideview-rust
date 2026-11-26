@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/9NvE8jKNWWlDGsUJ/arcgis/rest/services/Flood_Risk_China_and_Hong_Kong_WFL1/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Floodplains_Outline' from 'Flood Risk in Zhengzhou and Hong Kong_WFL1'. The interactive map shows the variety of floods that occur in China and Hong Kong, emphasizing the many hydrological and climatic factors that contribute to their occurrence. It divides floods into categories including urban flooding, coastal or storm surges, flash floods, and river floods. The predominant flood type and historical frequency of eac",
+  "format": "declarative",
+  "id": "arcgis.5e5d52f266c2.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Flood Risk in Zhengzhou and Hong Kong \u2014 Floodplains Outline",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "5e5d52f266c24cc3b967572a573c6b65",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=5e5d52f266c24cc3b967572a573c6b65",
+    "layerName": "Floodplains_Outline",
+    "license": "see upstream item/service terms",
+    "modified": 1762211224000,
+    "numViews": 5402,
+    "owner": "wuyitin4_utoronto",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/9NvE8jKNWWlDGsUJ/arcgis/rest/services/Flood_Risk_China_and_Hong_Kong_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

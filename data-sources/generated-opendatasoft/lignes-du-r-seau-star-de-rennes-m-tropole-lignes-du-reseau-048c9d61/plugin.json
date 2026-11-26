@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/lignes-du-reseau-star-de-rennes-metropole/exports/json?limit=5000"
+  },
+  "description": "Cette couche est une repr\u00e9sentation simplifi\u00e9e de la couche des itin\u00e9raires de lignes. Simplifi\u00e9e car le but est de montrer le parcours, dans le sens aller et retour, des bus sur le motif principal. Le motif principal correspond aux parcours des jours en semaine et en journ\u00e9e. Cette couche de multilignes est construite par agr\u00e9gation des itin\u00e9raires de lignes du motif principal par regroupement sur le code itin\u00e9raire correspondant. Les tron\u00e7ons des itin\u00e9raires sont cal\u00e9s sur les tron\u00e7ons de voies du R\u00e9f\u00e9rentiel Voies et Adresses (RVA) de Rennes M\u00e9tropole. La couche \"star_lignes\" contient l'historique des lignes depuis 2017. Pour faciliter l'exploitation et ne visualiser que le r\u00e9seau actif, seule la vue \"v_star_lignes_actives\" est publi\u00e9e. Pour consulter l'historique des lignes, pr\u00e9f\u00e9rer l",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "li_nom",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "gml_id": "gml_id",
+      "id": "id",
+      "li_code": "li_code",
+      "li_d_acces": "li_d_acces",
+      "li_nom": "li_nom",
+      "li_num": "li_num",
+      "li_sstype": "li_sstype",
+      "li_type": "li_type"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.lignesdureseaustarderennesmetropole.048c9d61",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "Lignes du r\u00e9seau STAR de Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "lignes-du-reseau-star-de-rennes-metropole",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/lignes-du-reseau-star-de-rennes-metropole/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

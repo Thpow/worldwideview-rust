@@ -1,0 +1,45 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json",
+    "method": "GET",
+    "pollInterval": 3600000,
+    "url": "https://data.cityofchicago.org/resource/msrk-w9ih.json?$limit=5000"
+  },
+  "description": "Cooling Centers offer residents air-conditioned refuge from oppressive summer heat. The City of Chicago\u2019s cooling center network is made up of facilities operated by Department of Family & Support Services, Chicago Public Libraries, Chicago Park District, Chicago Police Department, and City Colleges of Chicago.  Some facilities are activated only during periods of extreme heat or when conditions warrant. Please note that holidays may impact operating hours for certain facilities. You may call 3-1-1 to confirm the currently operating cooling centers.    For more information on Park District cooling resources, including pools, beaches, water playgrounds, and water spray features, please visit: www.chicagoparkdistrict.com/cooling-centers.",
+  "format": "declarative",
+  "id": "socrata.msrkw9ih.68ead0e1",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "socrata-open-data"
+  ],
+  "name": "Cooling Centers",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#fbbf24",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/education.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "discoveredByTerm": "beach",
+    "generatedBy": "tools/harvest_socrata_sources.py",
+    "homepage": "https://data.cityofchicago.org/d/msrk-w9ih",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "socrataResourceId": "msrk-w9ih",
+    "sourceDomain": "data.cityofchicago.org",
+    "updateStrategy": "poll"
+  }
+}

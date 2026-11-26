@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "aviation",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/BFucnLaN4NszOvuE/arcgis/rest/services/Flight_Lines/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flight_Lines' from 'Flight_Lines'. Drone Flight Lines",
+  "format": "declarative",
+  "id": "arcgis.67a6ad9f728f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "aviation",
+    "arcgis-polyline"
+  ],
+  "name": "Flight Lines",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#38bdf8",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/aviation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "67a6ad9f728f4ec09a36ec9552d3652c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=67a6ad9f728f4ec09a36ec9552d3652c",
+    "layerName": "Flight_Lines",
+    "license": "see upstream item/service terms",
+    "modified": 1733828910000,
+    "numViews": 12436,
+    "owner": "rng@esrichina.hk",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/BFucnLaN4NszOvuE/arcgis/rest/services/Flight_Lines/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

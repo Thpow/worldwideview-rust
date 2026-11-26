@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.iledefrance.fr/api/v2/catalog/datasets/subventions-versees-aux-associations-par-la-region-ile-de-france/exports/json?limit=5000"
+  },
+  "description": " Montant des subventions vers\u00e9es aux associations comprend les mandats effectu\u00e9s par la R\u00e9gion et ceux vers\u00e9s par l'Association de Service et de Paiement en tant que d\u00e9l\u00e9gataire de la R\u00e9gion. La liste des subventions vers\u00e9es par la R\u00e9gion aux associations est \u00e9tablie \u00e0 partir des crit\u00e8res suivants : Natures comptables de type : 204 \"Subventions d'\u00e9quipement vers\u00e9es\" ; 657 \"Subventions\" ; 674 \"Subventions exceptionnelles\" Types de Tiers : Associations, Coll\u00e8ges priv\u00e9s, Congr\u00e9gations, Fondations, Indivision, Lyc\u00e9e priv\u00e9, Syndicat de copropri\u00e9t\u00e9, Syndicat patronal, Syndicat ",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "result_name",
+    "latitude": "localisation.lat",
+    "longitude": "localisation.lon",
+    "properties": {
+      "adresse": "adresse",
+      "adresse_complete": "adresse_complete",
+      "annee": "annee",
+      "autre_ndeg_d_identification": "autre_ndeg_d_identification",
+      "cp": "cp",
+      "ndeg_siren": "ndeg_siren",
+      "nom_de_l_association_ou_de_la_fondation_beneficiaire": "nom_de_l_association_ou_de_la_fondation_beneficiaire",
+      "ville": "ville"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.subventionsverseesauxassociationspar.3ddecec2",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Subventions vers\u00e9es en 2016 et 2017 par la R\u00e9gion aux associations",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "subventions-versees-aux-associations-par-la-region-ile-de-france",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "localisation",
+    "homepage": "https://data.iledefrance.fr/explore/dataset/subventions-versees-aux-associations-par-la-region-ile-de-france/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.iledefrance.fr",
+    "updateStrategy": "poll"
+  }
+}

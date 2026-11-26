@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/9nfxWATFamVUTTGb/arcgis/rest/services/dh_world_tiles_1deg_cumul/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'dh_world_tiles_1deg_cumul' from 'dh world_tiles 1deg cumul'.",
+  "format": "declarative",
+  "id": "arcgis.24431ac7eefd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "dh world tiles 1deg cumul",
+  "rendering": {
+    "clusterDistance": 54,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/generic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.56,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "24431ac7eefd44b58ada0c895f784794",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=24431ac7eefd44b58ada0c895f784794",
+    "layerName": "dh_world_tiles_1deg_cumul",
+    "license": "see upstream item/service terms",
+    "modified": 1627461276000,
+    "numViews": 4358,
+    "owner": "annanusca_UPenn",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/9nfxWATFamVUTTGb/arcgis/rest/services/dh_world_tiles_1deg_cumul/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

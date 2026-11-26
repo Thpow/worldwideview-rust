@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/NPIbx47lsIiu2pqz/arcgis/rest/services/2mm_future/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Hexgrid_alldata' from 'Rainfall greater than 2mm per day (Future)'. Rainfall up to 2mm per day (future) - Phase 1.5 data",
+  "format": "declarative",
+  "id": "arcgis.6274d7f2189f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Rainfall greater than 2mm per day (Future) \u2014 Hexgrid alldata",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6274d7f2189f4186946746356e420c9e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6274d7f2189f4186946746356e420c9e",
+    "layerName": "Hexgrid_alldata",
+    "license": "see upstream item/service terms",
+    "modified": 1714399953000,
+    "numViews": 21596,
+    "owner": "NationalTrust.Public",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/NPIbx47lsIiu2pqz/arcgis/rest/services/2mm_future/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

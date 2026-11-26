@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://opendata.bordeaux-metropole.fr/api/v2/catalog/datasets/bor_reservations_salles_municipales_donnees/exports/json?limit=5000"
+  },
+  "description": " Ce jeu de donn\u00e9es est destin\u00e9 \u00e0 faire conna\u00eetre l'activit\u00e9 de r\u00e9servation des salles municipales propos\u00e9e par la ville de Bordeaux. La direction pourvoyeuse des informations est la direction vie associative enfance et jeunesse de la mairie de Bordeaux. Chaque enregistrement mentionne l'\u00e9quipement public, la salle, l'usager, l'heure de d\u00e9but, l'heure de fin, la dur\u00e9e de la r\u00e9servation. Les enregistrements sont enrichis d'informations caract\u00e9risant les locaux concern\u00e9s (horaires d'ouverture, superficies, capacit\u00e9s...). La ventilation des informations par quartier et \u00e9quipement public peut permettre aux r\u00e9utilisateurs de croiser les donn\u00e9es de ce jeu avec celles d'autres jeux dans lesquels ces 2 notions d'\u00e9quipement public et de quartier sont pr\u00e9sentes. La collecte des informations a \u00e9t\u00e9 ini",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "to_eqpub_p_nom",
+    "latitude": "to_eqpub_p_geo_point.lat",
+    "longitude": "to_eqpub_p_geo_point.lon",
+    "properties": {
+      "capacite_d_accueil": "capacite_d_accueil",
+      "horaires": "horaires",
+      "infos_specifiques": "infos_specifiques",
+      "local_traiteur_oui_non": "local_traiteur_oui_non",
+      "se_quart_s_nom": "se_quart_s_nom",
+      "surface": "surface",
+      "to_eqpub_p_ident": "to_eqpub_p_ident",
+      "to_eqpub_p_nom": "to_eqpub_p_nom"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.borreservationssallesmunicipalesdonn.db333cd6",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "opendatasoft"
+  ],
+  "name": "R\u00e9servations salles municipales de la ville de Bordeaux",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "bor_reservations_salles_municipales_donnees",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "to_eqpub_p_geo_point",
+    "homepage": "https://opendata.bordeaux-metropole.fr/explore/dataset/bor_reservations_salles_municipales_donnees/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "opendata.bordeaux-metropole.fr",
+    "updateStrategy": "poll"
+  }
+}

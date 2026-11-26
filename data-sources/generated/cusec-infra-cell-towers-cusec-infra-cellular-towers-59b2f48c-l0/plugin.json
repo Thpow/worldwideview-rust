@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/utFj6xjAHT9GdIit/arcgis/rest/services/CUSEC_Infra_Cell_Towers/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CUSEC_Infra_Cellular_Towers' from 'CUSEC_Infra_Cell_Towers'. HISP Freedom 2013 Data was used to create this service for the CUSEC region",
+  "format": "declarative",
+  "id": "arcgis.59b2f48cb9da.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "CUSEC Infra Cell Towers \u2014 CUSEC Infra Cellular Towers",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#34d399",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/communications.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "59b2f48cb9da46d4a1ffa4ed97958244",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=59b2f48cb9da46d4a1ffa4ed97958244",
+    "layerName": "CUSEC_Infra_Cellular_Towers",
+    "license": "see upstream item/service terms",
+    "modified": 1584124560000,
+    "numViews": 6452,
+    "owner": "CUSEC_RCOP",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/utFj6xjAHT9GdIit/arcgis/rest/services/CUSEC_Infra_Cell_Towers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

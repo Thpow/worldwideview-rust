@@ -1,0 +1,61 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "json-mapped",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://data.rennesmetropole.fr/api/v2/catalog/datasets/vitesse_circulation/exports/json?limit=5000"
+  },
+  "description": "Cette couche indique les limitations de vitesse sur les voiries m\u00e9tropolitaines (dont les zones de circulation apais\u00e9e, zones de rencontre, zone 30, zone pi\u00e9tonne...). Sur la Ville de Rennes, la base de donn\u00e9es a \u00e9t\u00e9 initi\u00e9e d\u00e8s 2010 par le Service Patrimoine de la Direction de la Voirie. Elle a vocation \u00e0 \u00eatre consolid\u00e9e sur la Ville de Rennes et \u00e9tendue aux 42 autres communes de la M\u00e9tropole \u00e0 partir des arr\u00eat\u00e9s permanents communiqu\u00e9s par les services d\u00e9tenteurs du pouvoir de police de la circulation et du stationnement (communes en agglom\u00e9ration et plateformes de voirie hors agglom\u00e9ration) et des informations relatives \u00e0 la signalisations verticale et horizontale mises en \u0153uvre. Cette donn\u00e9e est en cours de consolidation et n'est donc pas exhaustive. Toute anomalie constat\u00e9e doit \u00eatre s",
+  "fieldMapping": {
+    "id": "__index__",
+    "label": "nom_voie",
+    "latitude": "geo_point_2d.lat",
+    "longitude": "geo_point_2d.lon",
+    "properties": {
+      "circul_regl": "circul_regl",
+      "code_voie": "code_voie",
+      "date_maj": "date_maj",
+      "gml_id": "gml_id",
+      "id": "id",
+      "id_evt_vit": "id_evt_vit",
+      "id_section": "id_section",
+      "vitesse_maxi": "vitesse_maxi"
+    }
+  },
+  "format": "declarative",
+  "id": "opendatasoft.vitessecirculation.e28d9ed7",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "opendatasoft"
+  ],
+  "name": "Vitesse de circulation sur Rennes M\u00e9tropole",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#a78bfa",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/civic.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 10000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "datasetId": "vitesse_circulation",
+    "generatedBy": "tools/harvest_opendatasoft_sources.py",
+    "geoField": "geo_point_2d",
+    "homepage": "https://data.rennesmetropole.fr/explore/dataset/vitesse_circulation/",
+    "license": "source portal terms; verify before redistribution",
+    "packageVersion": 1,
+    "sourceDomain": "data.rennesmetropole.fr",
+    "updateStrategy": "poll"
+  }
+}

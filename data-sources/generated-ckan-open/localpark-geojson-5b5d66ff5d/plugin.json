@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "geojson",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://datahub.moretonbay.qld.gov.au/api/download/v1/items/4a5750571ec349ddbe35f237c49df6ac/geojson?layers=15"
+  },
+  "description": "This vector tile layer provides a customized world basemap that is uniquely symbolized. It is optimized to display special areas of interest (AOIs) that have been created and edited by&nbsp; Community Maps contributors . These special areas of interest include landscaping features such as grass, trees, and rock and sports amenities like tennis courts, football and baseball field lines, and more. This vector tile layer is built using the same data sources used for the&nbsp; World Topographic Map &nbsp;and other Esri basemaps.&nbsp;",
+  "format": "declarative",
+  "id": "ckan-open.australia.5b5d66ff5d",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "ckan-open-data",
+    "ckan-geojson"
+  ],
+  "name": "LocalPark \u2014 GeoJSON",
+  "rendering": {
+    "clusterDistance": 60,
+    "clusterEnabled": true,
+    "color": "#84cc16",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/recreation.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.48,
+    "maxEntities": 5000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "ckanPackage": "localpark",
+    "formatKind": "geojson",
+    "generatedBy": "tools/harvest_ckan_open_sources.py",
+    "homepage": "https://datahub.moretonbay.qld.gov.au/api/download/v1/items/4a5750571ec349ddbe35f237c49df6ac/geojson?layers=15",
+    "license": "Other",
+    "modified": "2026-06-25T00:49:10.446704",
+    "packageVersion": 1,
+    "portal": "australia",
+    "resourceId": "abf1d44b-3e4b-49ce-98ba-c208154a75c4",
+    "resourceName": "GeoJSON",
+    "resourceUrl": "https://datahub.moretonbay.qld.gov.au/api/download/v1/items/4a5750571ec349ddbe35f237c49df6ac/geojson?layers=15",
+    "updateStrategy": "poll",
+    "upstreamType": "ckan-open-resource"
+  }
+}

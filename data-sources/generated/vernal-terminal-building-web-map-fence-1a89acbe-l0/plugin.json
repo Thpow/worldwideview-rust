@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/k6rZTDGNZ7Srk5IB/arcgis/rest/services/Vernal_Terminal_Building_Web_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'FENCE' from 'Vernal_Terminal_Building_Web_Map'. Shapefiles for the Vernal Terminal Building Web Map",
+  "format": "declarative",
+  "id": "arcgis.1a89acbe559b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "Vernal Terminal Building \u2014 FENCE",
+  "rendering": {
+    "clusterDistance": 52,
+    "clusterEnabled": true,
+    "color": "#eab308",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/infrastructure.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5800000000000001,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "1a89acbe559b41578c6c278a1cb1d7c7",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=1a89acbe559b41578c6c278a1cb1d7c7",
+    "layerName": "FENCE",
+    "license": "see upstream item/service terms",
+    "modified": 1466718343000,
+    "numViews": 15735,
+    "owner": "GDA_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/k6rZTDGNZ7Srk5IB/arcgis/rest/services/Vernal_Terminal_Building_Web_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

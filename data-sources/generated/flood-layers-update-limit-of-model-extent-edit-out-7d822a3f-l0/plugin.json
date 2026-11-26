@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/VuN78wcRdq1Oj69W/arcgis/rest/services/Flood_layers_update/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Limit_of_Model_Extent_edit_out' from 'Flood_layers_update'. Flood layers base data used for use in hazards portal. This is separate component of that dataset (due to technical conflicts that may change)",
+  "format": "declarative",
+  "id": "arcgis.7d822a3f7558.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Flood layers update \u2014 Limit of Model Extent edit out",
+  "rendering": {
+    "clusterDistance": 58,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.5,
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7d822a3f755840018d510dffca336819",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7d822a3f755840018d510dffca336819",
+    "layerName": "Limit_of_Model_Extent_edit_out",
+    "license": "see upstream item/service terms",
+    "modified": 1759444369000,
+    "numViews": 11052,
+    "owner": "HorizonsRC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/VuN78wcRdq1Oj69W/arcgis/rest/services/Flood_layers_update/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

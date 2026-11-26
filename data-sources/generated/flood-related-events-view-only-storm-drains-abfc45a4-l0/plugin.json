@@ -1,0 +1,51 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Flood_Related_Events_(View_Only)/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Storm_Drains' from 'Flood Related Events (View Only)'. File Geodatabase containing feature classes for different types of flooding and storm drains.",
+  "format": "declarative",
+  "id": "arcgis.abfc45a4b21e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "Flood Related Events (View Only) \u2014 Storm Drains",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#06b6d4",
+    "entityType": "billboard",
+    "icon": "/icons/semantic/water.png",
+    "iconColor": "#ffffff",
+    "iconScale": 0.64,
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "abfc45a4b21e4110bfd6378b21181bc3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=abfc45a4b21e4110bfd6378b21181bc3",
+    "layerName": "Storm_Drains",
+    "license": "see upstream item/service terms",
+    "modified": 1765548480000,
+    "numViews": 13819,
+    "owner": "bjordanjcnj",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/UXbywc7dSkfgdPp4/arcgis/rest/services/Flood_Related_Events_(View_Only)/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

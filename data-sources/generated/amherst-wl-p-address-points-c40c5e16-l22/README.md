@@ -1,4 +1,4 @@
-# Amherst WL P — Address Points
+# Amherst WL P — Address Points (Amherst County)
 
 WorldWideView Rust data-source package for `arcgis.c40c5e160d66.l22`.
 

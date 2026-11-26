@@ -374,6 +374,7 @@ import init, {
   globeReady,
   setMapFallback,
   hoverEntity,
+  agentAction,
 } from "/wasm/wwv-web.js";
 
 init()
@@ -392,7 +393,14 @@ init()
         globeReady,
         setMapFallback,
         hoverEntity,
+        agentAction,
       };
+      if (window.WWV_AGENT_BUS_ENABLED === true && typeof EventSource !== "undefined") {
+        const es = new EventSource("/api/agent/stream", { withCredentials: true }); // agent-bus-subscriber
+        es.onmessage = (event) => {
+          try { agentAction(JSON.parse(event.data)); } catch (error) { console.warn("[AgentBus] malformed message", error); }
+        };
+      }
   })
   .catch((error) => {
     console.error("WorldWideView Rust/WASM initialization failed", error);

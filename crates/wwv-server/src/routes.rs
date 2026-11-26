@@ -97,8 +97,9 @@ async fn public_config_js() -> ([(header::HeaderName, &'static str); 1], String)
         .filter(|value| !value.is_empty())
         .collect::<Vec<_>>();
     let body = format!(
-        "window.WWV_TICKET_AUTH_PLUGINS={};",
-        serde_json::to_string(&plugins).unwrap_or_else(|_| "[]".into())
+        "window.WWV_TICKET_AUTH_PLUGINS={};window.WWV_AGENT_BUS_ENABLED={};",
+        serde_json::to_string(&plugins).unwrap_or_else(|_| "[]".into()),
+        std::env::var("NEXT_PUBLIC_WWV_AGENT_BUS_ENABLED").is_ok_and(|v| v == "true")
     );
     (
         [(

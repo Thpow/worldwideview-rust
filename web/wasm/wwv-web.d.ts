@@ -1,6 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
 
+export function agent_action(action: any): void;
+
 export function currentTimeMillis(): number;
 
 export function globeReady(): void;
@@ -33,6 +35,7 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
+    readonly agent_action: (a: any) => void;
     readonly currentTimeMillis: () => number;
     readonly globeReady: () => void;
     readonly hoverEntity: (a: number, b: number, c: number, d: number) => void;
@@ -47,11 +50,11 @@ export interface InitOutput {
     readonly updateCamera: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
     readonly updateFps: (a: number) => void;
     readonly updateSeederHealth: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_1880: (a: number, b: number, c: number, d: any) => void;
+    readonly __wasm_bindgen_func_elem_1882: (a: number, b: number, c: number, d: any) => void;
     readonly __wasm_bindgen_func_elem_372: (a: number, b: number, c: any) => void;
-    readonly __wasm_bindgen_func_elem_372_16: (a: number, b: number, c: any) => void;
     readonly __wasm_bindgen_func_elem_372_17: (a: number, b: number, c: any) => void;
     readonly __wasm_bindgen_func_elem_372_18: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_372_19: (a: number, b: number, c: any) => void;
     readonly __wasm_bindgen_func_elem_377: (a: number, b: number) => void;
     readonly __wbindgen_export: (a: number, b: number) => number;
     readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;

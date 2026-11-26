@@ -5951,6 +5951,26 @@ pub fn select_entity(key: String) {
     });
 }
 
+#[wasm_bindgen]
+pub fn agent_action(action: JsValue) {
+    let Ok(action) = serde_wasm_bindgen::from_value::<Value>(action) else {
+        return;
+    };
+    APP_STATE.with(|slot| {
+        let Some(state) = slot.borrow().clone() else { return };
+        match action.get("action").and_then(Value::as_str).unwrap_or_default() {
+            "fly_to" => apply_globe_command(state, &json!({"type":"pan","lat":action.get("lat"),"lon":action.get("lon"),"alt":action.get("alt"),"heading":action.get("heading")})),
+            "face_towards" => apply_globe_command(state, &json!({"type":"pan","lat":action.get("lat"),"lon":action.get("lon"),"alt":action.get("alt")})),
+            "layer_toggle" => apply_globe_command(state, &json!({"type":"toggleLayer","layerId":action.get("pluginId"),"enabled":action.get("enabled")})),
+            "highlight_layer" => apply_globe_command(state, &json!({"type":"toggleLayer","layerId":action.get("pluginId"),"enabled":true})),
+            "select_entity" => {
+                if let (Some(plugin),Some(entity))=(action.get("pluginId").and_then(Value::as_str),action.get("entityId").and_then(Value::as_str)) { select_entity(format!("{plugin}/{entity}")); }
+            }
+            _ => {}
+        }
+    });
+}
+
 #[wasm_bindgen(start)]
 pub fn start() {
     init_globe();

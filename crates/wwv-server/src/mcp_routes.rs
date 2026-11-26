@@ -25,16 +25,16 @@ fn tool(name: &str, description: &str, schema: Value) -> Value {
     json!({"name":name,"description":description,"inputSchema":schema})
 }
 
-async fn authenticate(state: &AppState, headers: &HeaderMap) -> bool {
+async fn authenticate(state: &AppState, headers: &HeaderMap) -> Option<String> {
     let (Some(db), Some(signer)) = (state.database.as_ref(), state.api_key_signer.as_ref()) else {
-        return false;
+        return None;
     };
     let authorization = headers
         .get(header::AUTHORIZATION)
         .and_then(|v| v.to_str().ok());
     wwv_persistence::ApiKeySigner::authenticate_api_key(signer, db.pool(), authorization)
         .await
-        .is_some()
+        .map(|auth| auth.user_id)
 }
 
 async fn mcp_post(
@@ -48,9 +48,9 @@ async fn mcp_post(
             "MCP is not available in demo mode",
         ));
     }
-    if !authenticate(&state, &headers).await {
+    let Some(user_id) = authenticate(&state, &headers).await else {
         return Err(gate_error(StatusCode::UNAUTHORIZED, "Unauthorized"));
-    }
+    };
     let id = body.get("id").cloned().unwrap_or(Value::Null);
     let Some(method) = body.get("method").and_then(Value::as_str) else {
         return Ok(rpc_error(id, -32600, "Invalid Request"));
@@ -68,20 +68,27 @@ async fn mcp_post(
             tool("search_entities","Search globally streamed entities by text",json!({"type":"object","properties":{"query":{"type":"string"},"pluginId":{"type":"string"},"limit":{"type":"number"}},"required":["query"]})),
             tool("get_entities_in_region","Get streamed entities inside a WGS84 bounding box",json!({"type":"object","properties":{"north":{"type":"number"},"south":{"type":"number"},"east":{"type":"number"},"west":{"type":"number"},"pluginId":{"type":"string"},"limit":{"type":"number"}},"required":["north","south","east","west"]})),
             tool("list_available_plugins","List plugin channels currently streaming on this globe",json!({"type":"object","properties":{}})),
+            tool("pan_globe","Fly the active globe browser camera to coordinates",json!({"type":"object","properties":{"lat":{"type":"number"},"lon":{"type":"number"},"alt":{"type":"number"},"heading":{"type":"number"},"pitch":{"type":"number"},"duration":{"type":"number"},"sessionId":{"type":"string"}},"required":["lat","lon","alt"]})),
         ]}}))),
         "resources/list" => Ok(Json(json!({"jsonrpc":"2.0","id":id,"result":{"resources":[
-            {"uri":"globe://layers","name":"Loaded layers","mimeType":"application/json"}
+            {"uri":"globe://layers","name":"Loaded layers","mimeType":"application/json"},
+            {"uri":"globe://sessions","name":"Active globe browser sessions","mimeType":"application/json"}
         ]}}))),
         "resources/read" => {
             let uri = body
                 .pointer("/params/uri")
                 .and_then(Value::as_str)
                 .unwrap_or_default();
-            if uri != "globe://layers" {
+            let text = if uri == "globe://layers" {
+                serde_json::to_string(&state.store.summary()).unwrap_or_else(|_| "{}".into())
+            } else if uri == "globe://sessions" {
+                let sessions = state.active_sessions(&user_id).into_iter().map(|(session_id,last_seen)|json!({"sessionId":session_id,"lastSeen":last_seen})).collect::<Vec<_>>();
+                serde_json::to_string(&json!({"sessions":sessions})).unwrap_or_else(|_| "{}".into())
+            } else {
                 return Ok(rpc_error(id, -32602, "Unknown resource"));
-            }
+            };
             Ok(Json(
-                json!({"jsonrpc":"2.0","id":id,"result":{"contents":[{"uri":uri,"mimeType":"application/json","text":serde_json::to_string(&state.store.summary()).unwrap_or_else(|_|"{}".into())}]}}),
+                json!({"jsonrpc":"2.0","id":id,"result":{"contents":[{"uri":uri,"mimeType":"application/json","text":text}]}}),
             ))
         }
         "tools/call" => {
@@ -141,6 +148,45 @@ async fn mcp_post(
                     Ok(text_result(
                         id,
                         json!({"success":true,"entities":entities,"count":entities.len(),"truncated":total>limit,"totalMatched":total}),
+                    ))
+                }
+                "pan_globe" => {
+                    let lat = args.get("lat").and_then(Value::as_f64);
+                    let lon = args.get("lon").and_then(Value::as_f64);
+                    let alt = args.get("alt").and_then(Value::as_f64);
+                    let (Some(lat), Some(lon), Some(alt)) = (lat, lon, alt) else {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":false,"error":"lat, lon, and alt are required"}),
+                        ));
+                    };
+                    if !(-90.0..=90.0).contains(&lat)
+                        || !(-180.0..=180.0).contains(&lon)
+                        || alt <= 0.0
+                    {
+                        return Ok(text_result(
+                            id,
+                            json!({"success":false,"error":"coordinates out of range"}),
+                        ));
+                    }
+                    let session = args
+                        .get("sessionId")
+                        .and_then(Value::as_str)
+                        .map(str::to_owned)
+                        .or_else(|| state.resolve_active_session_id(&user_id));
+                    let Some(session_id) = session else {
+                        return Ok(text_result(id, json!("no active globe session to control")));
+                    };
+                    let mut command = json!({"type":"pan","lat":lat,"lon":lon,"alt":alt});
+                    for key in ["heading", "pitch", "duration"] {
+                        if let Some(value) = args.get(key).and_then(Value::as_f64) {
+                            command[key] = json!(value);
+                        }
+                    }
+                    state.enqueue_globe_command(&user_id, &session_id, command);
+                    Ok(text_result(
+                        id,
+                        json!(format!("Camera panning to lat={lat}, lon={lon}, alt={alt}")),
                     ))
                 }
                 "list_available_plugins" => {

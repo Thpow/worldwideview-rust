@@ -486,11 +486,7 @@ async fn mcp_catalog() -> Json<Value> {
                 "description": "Query entities inside a WGS84 bounding box",
                 "inputSchema": {"type": "object", "properties": {"min_lat": {"type": "number"}, "min_lon": {"type": "number"}, "max_lat": {"type": "number"}, "max_lon": {"type": "number"}}, "required": ["min_lat", "min_lon", "max_lat", "max_lon"]}
             },
-            {
-                "name": "globe_fly_to",
-                "description": "Queue a browser globe camera movement",
-                "inputSchema": {"type": "object", "properties": {"latitude": {"type": "number"}, "longitude": {"type": "number"}, "height_meters": {"type": "number"}}, "required": ["latitude", "longitude"]}
-            }
+
         ]
     }))
 }
@@ -525,18 +521,6 @@ async fn mcp_invoke(State(state): State<AppState>, Json(body): Json<Value>) -> J
                     .unwrap_or(180.0),
             };
             Json(json!({"ok": true, "result": state.store.region(bbox, None)}))
-        }
-        "globe_fly_to" => {
-            let latitude = arguments.get("latitude").and_then(Value::as_f64);
-            let longitude = arguments.get("longitude").and_then(Value::as_f64);
-            match (latitude, longitude) {
-                (Some(latitude), Some(longitude)) => {
-                    let command = json!({"type":"flyTo","lat":latitude,"lng":longitude,"alt":arguments.get("height_meters").and_then(Value::as_f64)});
-                    state.record_command(command);
-                    Json(json!({"ok": true, "result": {"queued": true}}))
-                }
-                _ => Json(json!({"ok": false, "error": "latitude and longitude are required"})),
-            }
         }
         _ => Json(json!({"ok": false, "error": format!("unknown tool `{tool}`")})),
     }

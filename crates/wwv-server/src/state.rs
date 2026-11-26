@@ -76,6 +76,17 @@ impl AppState {
             );
     }
 
+    pub fn active_sessions(&self, user_id: &str) -> Vec<(String, i64)> {
+        let now = Utc::now().timestamp_millis();
+        self.globe_states
+            .read()
+            .expect("globe state poisoned")
+            .iter()
+            .filter(|((owner, _), state)| owner == user_id && now - state.last_seen_ms < 45_000)
+            .map(|((_, session), state)| (session.clone(), state.last_seen_ms))
+            .collect()
+    }
+
     pub fn resolve_active_session_id(&self, user_id: &str) -> Option<String> {
         let now = Utc::now().timestamp_millis();
         self.globe_states

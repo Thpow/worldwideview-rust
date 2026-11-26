@@ -248,4 +248,21 @@ pub fn public_data_router() -> Router<AppState> {
         .route("/api/weather/tile/{z}/{x}/{y}", get(weather_tile))
         .route("/api/places/search", get(places_search))
         .route("/api/places/details", get(places_details))
+        .route("/api/build", get(build_info))
+        .route("/api/service/ping", get(service_ping))
+}
+
+async fn build_info(State(state): State<AppState>) -> Json<Value> {
+    Json(json!({
+        "build_id": std::env::var("NEXT_PUBLIC_WWV_BUILD_ID").unwrap_or_else(|_| "dev".into()),
+        "built_at": std::env::var("NEXT_PUBLIC_WWV_BUILD_AT").ok(),
+        "public_flags": {
+            "agent_bus_enabled": std::env::var("NEXT_PUBLIC_WWV_AGENT_BUS_ENABLED").as_deref()==Ok("true"),
+            "edition": if state.demo_mode{"demo"}else{"local"},
+        }
+    }))
+}
+
+async fn service_ping() -> Json<Value> {
+    Json(json!({"status":"ok","service":"globe","timestamp":chrono::Utc::now().timestamp_millis()}))
 }

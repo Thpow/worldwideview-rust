@@ -1,3 +1,46 @@
+window.WwvPluginCache = {
+  memory: new Map(),
+  db: null,
+  opening: null,
+  open() {
+    if (this.db) return Promise.resolve(this.db);
+    if (this.opening) return this.opening;
+    this.opening = new Promise((resolve) => {
+      const request = indexedDB.open("worldwideview-cache", 1);
+      request.onupgradeneeded = () => {
+        if (!request.result.objectStoreNames.contains("entities")) request.result.createObjectStore("entities");
+      };
+      request.onsuccess = () => { this.db = request.result; resolve(this.db); };
+      request.onerror = () => resolve(null);
+    });
+    return this.opening;
+  },
+  set(pluginId, entities, ttlMs = 3600000) {
+    const entry = { entities, timestamp: Date.now(), ttl: ttlMs };
+    this.memory.set(pluginId, entry);
+    this.open().then((db) => {
+      if (!db) return;
+      try { db.transaction("entities", "readwrite").objectStore("entities").put(entry, pluginId); } catch {}
+    });
+  },
+  async get(pluginId) {
+    const memory = this.memory.get(pluginId);
+    if (memory && Date.now() - memory.timestamp <= memory.ttl) return memory.entities;
+    const db = await this.open();
+    if (!db) return null;
+    return new Promise((resolve) => {
+      try {
+        const request = db.transaction("entities", "readonly").objectStore("entities").get(pluginId);
+        request.onsuccess = () => {
+          const entry = request.result;
+          resolve(entry && Date.now() - entry.timestamp <= entry.ttl ? entry.entities : null);
+        };
+        request.onerror = () => resolve(null);
+      } catch { resolve(null); }
+    });
+  },
+};
+
 window.WwvPluginStreamClient = {
   engines: new Map(),
   normalizePluginId(id) { return String(id).replace(/_/g, "-"); },

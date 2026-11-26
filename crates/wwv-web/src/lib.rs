@@ -56,6 +56,10 @@ extern "C" {
     fn plugin_filter_definitions(plugin_id: &str) -> JsValue;
     #[wasm_bindgen(js_namespace = WwvPluginRuntime, js_name = getSelectionBehavior)]
     fn plugin_selection_behavior(plugin_id: &str, entity: JsValue) -> JsValue;
+    #[wasm_bindgen(js_namespace = WwvPluginCache, js_name = set)]
+    fn cache_plugin_set(plugin_id: &str, entities: JsValue);
+    #[wasm_bindgen(js_namespace = WwvPluginCache, js_name = get)]
+    fn cache_plugin_get(plugin_id: &str) -> js_sys::Promise;
     #[wasm_bindgen(js_namespace = WwvPluginStreamClient, js_name = subscribe)]
     fn subscribe_plugin_stream(plugin_id: &str, url: &str);
     #[wasm_bindgen(js_namespace = WwvPluginStreamClient, js_name = unsubscribe)]
@@ -198,6 +202,12 @@ impl FrontendState {
 
     fn replace_layer(&mut self, layer_id: &str, entities: Vec<GeoEntity>) {
         self.evaluate_alert_matches(layer_id, &entities);
+        if self.dynamic_plugins.contains_key(layer_id) {
+            let entities_js = entities
+                .serialize(&serde_wasm_bindgen::Serializer::json_compatible())
+                .unwrap_or(JsValue::NULL);
+            cache_plugin_set(layer_id, entities_js);
+        }
         self.store
             .entities_by_plugin
             .insert(layer_id.to_owned(), entities);
@@ -903,6 +913,15 @@ fn trigger_dynamic_plugin_fetch(state: Rc<RefCell<FrontendState>>, plugin_id: St
         return;
     }
     spawn_local(async move {
+        if let Ok(cached) = wasm_bindgen_futures::JsFuture::from(cache_plugin_get(&plugin_id)).await
+        {
+            let entities =
+                serde_wasm_bindgen::from_value::<Vec<GeoEntity>>(cached).unwrap_or_default();
+            if !entities.is_empty() {
+                state.borrow_mut().replace_layer(&plugin_id, entities);
+                sync(&state);
+            }
+        }
         let time_range = {
             let borrowed = state.borrow();
             time_range_js(&borrowed)

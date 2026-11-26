@@ -181,10 +181,143 @@ pub async fn authenticate_request(
         .map(|auth| (auth.user_id, Some(auth.key_id)))
 }
 
+async fn setup_status(
+    State(state): State<AppState>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let edition = std::env::var("WWV_EDITION").unwrap_or_else(|_| "local".into());
+    let needs_setup = if state.demo_mode {
+        false
+    } else {
+        let Some(db) = state.database.as_ref() else {
+            return Err((
+                StatusCode::SERVICE_UNAVAILABLE,
+                Json(json!({"error":"database_unavailable","edition":edition})),
+            ));
+        };
+        wwv_persistence::count_users(db.pool()).await.map_err(|_| {
+            (
+                StatusCode::SERVICE_UNAVAILABLE,
+                Json(json!({"error":"database_unavailable","edition":edition})),
+            )
+        })? == 0
+    };
+    Ok(Json(json!({
+        "needsSetup": needs_setup,
+        "edition": edition,
+        "pluginManagementEnabled": !state.demo_mode,
+    })))
+}
+
+async fn revoke_sessions(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    let Some(user_id) = authenticate_session(&state, &headers).await else {
+        return Err((
+            StatusCode::UNAUTHORIZED,
+            Json(json!({"error":"Unauthorized"})),
+        ));
+    };
+    if let Some(db) = state.database.as_ref() {
+        let _ = wwv_persistence::delete_user_sessions(db.pool(), &user_id).await;
+    }
+    Ok(Json(json!({"ok":true})))
+}
+
+async fn verify_key(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<Value>,
+) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    if authenticate_session(&state, &headers).await.is_none() {
+        return Err((
+            StatusCode::UNAUTHORIZED,
+            Json(json!({"error":"Unauthorized"})),
+        ));
+    }
+    let service = body
+        .get("service")
+        .and_then(Value::as_str)
+        .unwrap_or_default();
+    let key = body.get("key").and_then(Value::as_str).unwrap_or_default();
+    if service.is_empty() || key.is_empty() {
+        return Err((
+            StatusCode::BAD_REQUEST,
+            Json(json!({"error":"service and key are required"})),
+        ));
+    }
+    if key.len() < 20 {
+        return Ok(Json(json!({"valid":false,"error":"Key is too short"})));
+    }
+    let result = match service {
+        "google_maps" => {
+            let url = format!(
+                "https://maps.googleapis.com/maps/api/place/autocomplete/json?input=a&key={key}"
+            );
+            let probe = state.http_client.get(url).send().await.map_err(|_| {
+                (
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    Json(json!({"error":"Verification request failed"})),
+                )
+            })?;
+            let payload = probe.json::<Value>().await.map_err(|_| {
+                (
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    Json(json!({"error":"Verification request failed"})),
+                )
+            })?;
+            let status = payload
+                .get("status")
+                .and_then(Value::as_str)
+                .unwrap_or_default();
+            if status == "OK" || status == "ZERO_RESULTS" {
+                json!({"valid":true})
+            } else {
+                json!({"valid":false,"error":payload.get("error_message").and_then(Value::as_str).unwrap_or(status)})
+            }
+        }
+        "nasa_firms" => {
+            let url = format!(
+                "https://firms.modaps.eosdis.nasa.gov/api/area/csv/{key}/VIIRS_SNPP_NRT/world/1"
+            );
+            let probe = state.http_client.get(url).send().await.map_err(|_| {
+                (
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    Json(json!({"error":"Verification request failed"})),
+                )
+            })?;
+            let text = probe.text().await.map_err(|_| {
+                (
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    Json(json!({"error":"Verification request failed"})),
+                )
+            })?;
+            if text.trim_start().starts_with("Invalid MAP_KEY") {
+                json!({"valid":false,"error":"Invalid MAP_KEY"})
+            } else {
+                json!({"valid":true})
+            }
+        }
+        _ => {
+            return Err((
+                StatusCode::BAD_REQUEST,
+                Json(json!({"error":format!("Unknown service: {service}")})),
+            ))
+        }
+    };
+    Ok(Json(result))
+}
+
 pub fn auth_router() -> Router<AppState> {
     Router::new()
         .route("/api/ba/sign-up/email", post(sign_up_email))
         .route("/api/ba/sign-in/email", post(sign_in_email))
         .route("/api/ba/get-session", get(get_session))
         .route("/api/ba/session", get(get_session))
+        .route(
+            "/api/auth/setup-status",
+            get(setup_status).options(|| async { StatusCode::NO_CONTENT }),
+        )
+        .route("/api/auth/revoke", post(revoke_sessions))
+        .route("/api/keys/verify", post(verify_key))
 }

@@ -177,6 +177,21 @@ pub struct Session {
     pub expires_at: DateTime<Utc>,
 }
 
+pub async fn count_users(pool: &PgPool) -> Result<i64, sqlx::Error> {
+    let row: (i64,) = sqlx::query_as(r#"SELECT count(*) FROM "user""#)
+        .fetch_one(pool)
+        .await?;
+    Ok(row.0)
+}
+
+pub async fn delete_user_sessions(pool: &PgPool, user_id: &str) -> Result<(), sqlx::Error> {
+    sqlx::query(r#"DELETE FROM session WHERE "userId"=$1"#)
+        .bind(user_id)
+        .execute(pool)
+        .await?;
+    Ok(())
+}
+
 pub async fn create_session(
     pool: &PgPool,
     user_id: &str,

@@ -1,4 +1,4 @@
-# Plan_Strategy_Layers: Tourism_Nodes
+# Plan Strategy Layers — Tourism Nodes
 
 WorldWideView Rust data-source package for `arcgis.be45e7fca9a6.l0`.
 

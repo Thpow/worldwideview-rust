@@ -1,4 +1,4 @@
-# Billboards_Polygon: Billboards_Polygon
+# Billboards Polygon
 
 WorldWideView Rust data-source package for `arcgis.858932e6c12c.l0`.
 

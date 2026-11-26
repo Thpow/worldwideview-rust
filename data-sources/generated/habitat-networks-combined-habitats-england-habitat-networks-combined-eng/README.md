@@ -1,4 +1,4 @@
-# Habitat Networks (Combined Habitats) (England): Habitat Networks (Combined) (England) © Natural England
+# Habitat Networks (Combined Habitats) (England) — Habitat Networks (Combined) (England) ©
 
 WorldWideView Rust data-source package for `arcgis.fceb93850462.l0`.
 

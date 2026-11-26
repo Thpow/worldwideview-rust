@@ -1,4 +1,4 @@
-# ACS Housing Units by Year Built (Latest): State
+# ACS Housing Units by Year Built (Latest) — State
 
 WorldWideView Rust data-source package for `arcgis.204f0ea43156.l0`.
 

@@ -1,4 +1,4 @@
-# Hawaii Lava Flow Hazard Zones: LavaFlowHazardZones
+# Hawaii Lava Flow Hazard Zones
 
 WorldWideView Rust data-source package for `arcgis.6c6375d891ea.l0`.
 

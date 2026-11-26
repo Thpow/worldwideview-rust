@@ -1,4 +1,4 @@
-# EOPS_EVENT_POINTS: EOPS_EVENT_POINTS
+# EOPS EVENT Points
 
 WorldWideView Rust data-source package for `arcgis.96bfc61d03b4.l1`.
 

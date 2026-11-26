@@ -1,4 +1,4 @@
-# WCNY WarrensburgHamletZoning_MASTER: Warrensburg - Hamlet Zoning
+# WCNY Warrensburg Hamlet Zoning Master — Warrensburg - Hamlet Zoning
 
 WorldWideView Rust data-source package for `arcgis.79d6943699c6.l0`.
 

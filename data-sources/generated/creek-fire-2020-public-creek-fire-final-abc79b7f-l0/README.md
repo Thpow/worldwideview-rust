@@ -1,4 +1,4 @@
-# Creek Fire 2020 (Public): Creek_Fire_FINAL
+# Creek Fire 2020 (Public) — Creek Fire FINAL
 
 WorldWideView Rust data-source package for `arcgis.abc79b7ffe30.l0`.
 

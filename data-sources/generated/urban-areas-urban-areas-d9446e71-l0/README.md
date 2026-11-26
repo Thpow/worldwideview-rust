@@ -1,4 +1,4 @@
-# Urban Areas: Urban Areas
+# Urban Areas
 
 WorldWideView Rust data-source package for `arcgis.d9446e719ee3.l0`.
 

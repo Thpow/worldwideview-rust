@@ -1,4 +1,4 @@
-# TN Cases by County: TN_COVID19_ConfirmedCounty
+# TN Cases by County — TN COVID19 Confirmed County
 
 WorldWideView Rust data-source package for `arcgis.b59f1354444e.l0`.
 

@@ -1,4 +1,4 @@
-# ACTGOV Wall Assets: ACTGOV Wall Assets
+# ACTGOV Wall Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

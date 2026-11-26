@@ -1,4 +1,4 @@
-# IOU_Service_Territories: IOU_Service_Territory_20240812
+# IOU Service Territories
 
 WorldWideView Rust data-source package for `arcgis.2b9c7659e65e.l0`.
 

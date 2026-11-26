@@ -1,4 +1,4 @@
-# ACTGOV Priority Enrolment Areas 2026: ACTGOV Priority Enrolment Areas 2026
+# ACTGOV Priority Enrolment Areas 2026
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

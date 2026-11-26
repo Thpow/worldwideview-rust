@@ -1,4 +1,4 @@
-# SewerNetworkJunctionCollection: SewerFitting
+# Sewer Network Junction Collection — Sewer Fitting
 
 WorldWideView Rust data-source package for `arcgis.3864e892c4e8.l310020`.
 

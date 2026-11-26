@@ -1,4 +1,4 @@
-# Wind Turbine: Wind Turbine
+# Wind Turbine
 
 WorldWideView Rust data-source package for `arcgis.64aea119db27.l9`.
 

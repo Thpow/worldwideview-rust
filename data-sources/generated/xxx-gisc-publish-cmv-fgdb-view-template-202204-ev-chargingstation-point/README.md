@@ -1,4 +1,4 @@
-# XXX_GISC_Publish_CMV_FGDB_View_Template_202204: EV_ChargingStation_POINT
+# XXX GISC Publish CMV FGDB View Template 202204 — EV Charging Station POINT
 
 WorldWideView Rust data-source package for `arcgis.0913df68a233.l7`.
 

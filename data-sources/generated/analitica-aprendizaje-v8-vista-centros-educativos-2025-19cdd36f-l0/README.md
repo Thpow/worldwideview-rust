@@ -1,4 +1,4 @@
-# ANALITICA_APRENDIZAJE_V8_VISTA: CENTROS_EDUCATIVOS_2025
+# Analitica Aprendizaje VISTA — Centros Educativos 2025
 
 WorldWideView Rust data-source package for `arcgis.19cdd36f8a71.l0`.
 

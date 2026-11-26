@@ -1,4 +1,4 @@
-# Vaccine Provider Information: Vaccine_Provider_Information
+# Vaccine Provider Information
 
 WorldWideView Rust data-source package for `arcgis.5b874ac09473.l0`.
 

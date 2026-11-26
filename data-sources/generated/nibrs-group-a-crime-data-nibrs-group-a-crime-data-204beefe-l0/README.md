@@ -1,4 +1,4 @@
-# NIBRS Group A Crime Data: NIBRS Group A Crime Data
+# NIBRS Group A Crime Data
 
 WorldWideView Rust data-source package for `arcgis.204beefe92a6.l0`.
 

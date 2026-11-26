@@ -1,4 +1,4 @@
-# College: FacDB_20220630
+# College
 
 WorldWideView Rust data-source package for `arcgis.2acb82c888e9.l0`.
 

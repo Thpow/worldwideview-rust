@@ -1,4 +1,4 @@
-# Ward County ND Parcels: WC_Parcels
+# Ward County ND Parcels — WC Parcels
 
 WorldWideView Rust data-source package for `arcgis.27d3bd9a622a.l0`.
 

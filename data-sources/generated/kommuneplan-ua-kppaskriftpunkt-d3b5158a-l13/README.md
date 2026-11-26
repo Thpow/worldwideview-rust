@@ -1,4 +1,4 @@
-# Kommuneplan_UA: KpPaskriftPunkt
+# Kommuneplan UA — Kp Paskrift Punkt
 
 WorldWideView Rust data-source package for `arcgis.d3b5158a1ca5.l13`.
 

@@ -1,4 +1,4 @@
-# MODIS(ByHours): MODIS Thermal (Last 48 hours)
+# MODIS(By Hours) — MODIS Thermal (Last 48 hours)
 
 WorldWideView Rust data-source package for `arcgis.51824776a99a.l0`.
 

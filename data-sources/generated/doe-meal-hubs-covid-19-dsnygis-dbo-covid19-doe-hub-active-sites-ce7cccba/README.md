@@ -1,4 +1,4 @@
-# DOE Meal Hubs (COVID-19): DSNYGIS.dbo.COVID19_DOE_HUB_Active_Sites
+# DOE Meal Hubs (COVID-19)
 
 WorldWideView Rust data-source package for `arcgis.ce7cccbac918.l0`.
 

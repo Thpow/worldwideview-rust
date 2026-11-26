@@ -1,4 +1,4 @@
-# LAFD Active Incidents: Event Point
+# LAFD Active Incidents — Event Point
 
 WorldWideView Rust data-source package for `arcgis.f844d3381c8f.l3`.
 

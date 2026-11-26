@@ -1,4 +1,4 @@
-# GIS_Rail: GIS_LOCAL.DBO.Rail
+# GIS Rail
 
 WorldWideView Rust data-source package for `arcgis.c38cb216e1ba.l0`.
 

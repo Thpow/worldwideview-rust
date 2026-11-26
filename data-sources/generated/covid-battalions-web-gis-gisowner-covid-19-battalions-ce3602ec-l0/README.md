@@ -1,4 +1,4 @@
-# COVID_Battalions_Web: GIS.GISOWNER.Covid_19_Battalions
+# COVID Battalions Web — GIS.Gisowner.Covid 19 Battalions
 
 WorldWideView Rust data-source package for `arcgis.ce3602eca81b.l0`.
 

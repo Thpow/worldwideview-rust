@@ -1,4 +1,4 @@
-# Assessment Unit Level Nitrate Parameter for New Jersey: Assessment Unit Level Nitrate Parameter
+# Assessment Unit Level Nitrate Parameter for New Jersey — Assessment Unit Level Nitrate Parameter
 
 WorldWideView Rust data-source package for `arcgis.afe08c33a285.l95`.
 

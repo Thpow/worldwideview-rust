@@ -1,4 +1,4 @@
-# Trunk Road: Trunk Road
+# Trunk Road
 
 WorldWideView Rust data-source package for `arcgis.fdcf71ff4876.l0`.
 

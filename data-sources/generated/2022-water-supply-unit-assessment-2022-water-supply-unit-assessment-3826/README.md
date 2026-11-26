@@ -1,4 +1,4 @@
-# 2022 Water Supply Unit Assessment: 2022 Water Supply Unit Assessment
+# 2022 Water Supply Unit Assessment
 
 WorldWideView Rust data-source package for `arcgis.38260b119da6.l78`.
 

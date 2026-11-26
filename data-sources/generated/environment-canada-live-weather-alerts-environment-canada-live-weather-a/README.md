@@ -1,4 +1,4 @@
-# Environment Canada Live Weather Alerts: Environment Canada Live Weather Alerts
+# Environment Canada Live Weather Alerts
 
 WorldWideView Rust data-source package for `arcgis.f1bfc84cad56.l0`.
 

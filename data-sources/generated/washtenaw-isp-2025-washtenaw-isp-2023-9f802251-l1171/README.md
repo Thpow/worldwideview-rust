@@ -1,4 +1,4 @@
-# Washtenaw ISP 2025 : Washtenaw_ISP_2023
+# Washtenaw ISP 2025 — Washtenaw ISP 2023
 
 WorldWideView Rust data-source package for `arcgis.9f8022511ab9.l1171`.
 

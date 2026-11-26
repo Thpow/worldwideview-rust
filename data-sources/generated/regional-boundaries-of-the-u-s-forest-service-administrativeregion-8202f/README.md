@@ -1,4 +1,4 @@
-# Regional Boundaries of the U.S. Forest Service: AdministrativeRegion
+# Regional Boundaries of the U.S. Forest Service — Administrative Region
 
 WorldWideView Rust data-source package for `arcgis.8202f97b002a.l0`.
 

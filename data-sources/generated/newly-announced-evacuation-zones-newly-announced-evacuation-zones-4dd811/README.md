@@ -1,4 +1,4 @@
-# Newly Announced Evacuation Zones: Newly Announced Evacuation Zones
+# Newly Announced Evacuation Zones
 
 WorldWideView Rust data-source package for `arcgis.4dd81191a41c.l2393`.
 

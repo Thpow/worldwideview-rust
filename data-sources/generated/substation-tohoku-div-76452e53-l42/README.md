@@ -1,4 +1,4 @@
-# Substation_Tohoku_div: 変電所
+# Substation Tohoku div — 変電所
 
 WorldWideView Rust data-source package for `arcgis.76452e537c83.l42`.
 

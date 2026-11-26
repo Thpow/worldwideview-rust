@@ -1,4 +1,4 @@
-# IDOX_Public_Nightly: Building_Control_Point
+# IDOX Public Nightly — Building Control Point
 
 WorldWideView Rust data-source package for `arcgis.36728a931bfb.l15`.
 

@@ -1,4 +1,4 @@
-# Oregon Fish Habitat Distribution: Bull Trout
+# Oregon Fish Habitat Distribution — Bull Trout
 
 WorldWideView Rust data-source package for `arcgis.530ff1d6fc18.l1`.
 

@@ -1,4 +1,4 @@
-# IrishPlanningApplications_FVLayer: Planning Application Point Markers (2010 onwards)
+# Irish Planning Applications FVLayer — Planning Application Point Markers (2010 onwards)
 
 WorldWideView Rust data-source package for `arcgis.b8be795e927a.l0`.
 

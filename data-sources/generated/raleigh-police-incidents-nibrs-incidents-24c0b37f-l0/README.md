@@ -1,4 +1,4 @@
-# Raleigh Police Incidents (NIBRS): Incidents
+# Raleigh Police Incidents (NIBRS) — Incidents
 
 WorldWideView Rust data-source package for `arcgis.24c0b37fa9bb.l0`.
 

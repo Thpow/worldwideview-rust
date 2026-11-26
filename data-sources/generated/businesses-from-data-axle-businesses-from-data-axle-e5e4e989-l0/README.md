@@ -1,4 +1,4 @@
-# Businesses from Data Axle: Businesses from Data Axle
+# Businesses from Data Axle
 
 WorldWideView Rust data-source package for `arcgis.e5e4e989b1de.l0`.
 

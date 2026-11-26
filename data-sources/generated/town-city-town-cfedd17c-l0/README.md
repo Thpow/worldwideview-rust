@@ -1,4 +1,4 @@
-# Town: City_Town
+# City Town
 
 WorldWideView Rust data-source package for `arcgis.cfedd17c42cc.l0`.
 

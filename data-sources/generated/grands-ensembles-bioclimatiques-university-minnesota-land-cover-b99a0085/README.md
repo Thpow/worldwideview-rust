@@ -1,4 +1,4 @@
-# Grands ensembles bioclimatiques - University Minnesota: Land_Cover
+# Grands ensembles bioclimatiques - University Minnesota — Land Cover
 
 WorldWideView Rust data-source package for `arcgis.b99a008529f1.l0`.
 

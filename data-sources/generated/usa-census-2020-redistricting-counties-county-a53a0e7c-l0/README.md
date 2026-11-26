@@ -1,4 +1,4 @@
-# USA Census 2020 Redistricting Counties: County
+# USA Census 2020 Redistricting Counties — County
 
 WorldWideView Rust data-source package for `arcgis.a53a0e7c7635.l0`.
 

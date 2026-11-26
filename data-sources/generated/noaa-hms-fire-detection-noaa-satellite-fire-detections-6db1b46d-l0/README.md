@@ -1,4 +1,4 @@
-# NOAA HMS Fire Detection: NOAA_Satellite_Fire_Detections
+# NOAA HMS Fire Detection — NOAA Satellite Fire Detections
 
 WorldWideView Rust data-source package for `arcgis.6db1b46d55dc.l0`.
 

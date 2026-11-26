@@ -1,4 +1,4 @@
-# FHSZ Rollout Phases: FHSZ Rollout Phases
+# FHSZ Rollout Phases
 
 WorldWideView Rust data-source package for `arcgis.677ce01c7ad7.l0`.
 

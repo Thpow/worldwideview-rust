@@ -1,4 +1,4 @@
-# Centers Designated for Urban and Commercial Land Use in King County: Centers Designated for Urban and Commercial Land Us
+# Centers Designated for Urban and Commercial Land Use in King County — Centers Designated for
 
 WorldWideView Rust data-source package for `arcgis.a577ff9585ee.l0`.
 

@@ -1,4 +1,4 @@
-# Stormwater Connect Sump and No Sump: Connect Sump and No Sump
+# Stormwater Connect Sump and No Sump
 
 WorldWideView Rust data-source package for `arcgis.c73fd3d8e86b.l0`.
 

@@ -1,4 +1,4 @@
-# Total COVID Vaccines Distributed _stakeholder: survey
+# Total COVID Vaccines Distributed stakeholder — survey
 
 WorldWideView Rust data-source package for `arcgis.4077fdd51eaa.l0`.
 

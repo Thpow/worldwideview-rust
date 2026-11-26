@@ -1,4 +1,4 @@
-# Reserva Biosfera Mancha Húmeda. Zona Tampón: Reserva Biosfera Mancha Húmeda. Zona Núcleo
+# Reserva Biosfera Mancha Húmeda. Zona Tampón — Reserva Biosfera Mancha Húmeda. Zona Núcleo
 
 WorldWideView Rust data-source package for `arcgis.841476079d9f.l0`.
 

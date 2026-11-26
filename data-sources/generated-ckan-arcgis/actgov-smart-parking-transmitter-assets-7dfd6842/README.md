@@ -1,4 +1,4 @@
-# ACTGOV Smart Parking Transmitter Assets: ACTGOV Smart Parking Transmitter Assets
+# ACTGOV Smart Parking Transmitter Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

@@ -1,4 +1,4 @@
-# Service_Delivery_Footprints: Service Delivery Footprints
+# Service Delivery Footprints
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

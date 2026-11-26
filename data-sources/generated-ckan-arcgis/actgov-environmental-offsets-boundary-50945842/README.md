@@ -1,4 +1,4 @@
-# ACTGOV Environmental Offsets Boundary: ACTGOV ENVIRONMENTAL OFFSETS BOUNDARY
+# ACTGOV Environmental Offsets Boundary
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

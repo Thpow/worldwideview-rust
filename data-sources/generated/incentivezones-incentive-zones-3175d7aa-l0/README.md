@@ -1,4 +1,4 @@
-# IncentiveZones: Incentive Zones
+# Incentive Zones
 
 WorldWideView Rust data-source package for `arcgis.3175d7aa4a2b.l0`.
 

@@ -1,4 +1,4 @@
-# MinePoint: Feature_MinePoint
+# Feature MinePoint
 
 WorldWideView Rust data-source package for `arcgis.44ad7d9262df.l6797`.
 

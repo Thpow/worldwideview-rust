@@ -1,4 +1,4 @@
-# Address Points: Address Points
+# Address Points
 
 WorldWideView Rust data-source package for `arcgis.df25d659a697.l0`.
 

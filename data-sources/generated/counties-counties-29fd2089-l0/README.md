@@ -1,4 +1,4 @@
-# Counties: Counties
+# Counties
 
 WorldWideView Rust data-source package for `arcgis.29fd20899a31.l0`.
 

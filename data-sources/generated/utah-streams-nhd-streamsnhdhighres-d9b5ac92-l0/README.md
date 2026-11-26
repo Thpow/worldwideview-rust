@@ -1,4 +1,4 @@
-# Utah Streams NHD: StreamsNHDHighRes
+# Utah Streams NHD — Streams NHD High Res
 
 WorldWideView Rust data-source package for `arcgis.d9b5ac9220ff.l0`.
 

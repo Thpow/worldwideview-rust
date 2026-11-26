@@ -1,4 +1,4 @@
-# FireServiceDistricts: FireServiceDistricts
+# Fire Service Districts
 
 WorldWideView Rust data-source package for `arcgis.1d719710a992.l0`.
 

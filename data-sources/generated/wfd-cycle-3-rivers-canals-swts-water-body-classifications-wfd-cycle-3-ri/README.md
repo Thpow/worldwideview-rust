@@ -1,4 +1,4 @@
-# WFD Cycle 3 Rivers Canals SWTs water body classifications: WFD Cycle 3 Rivers Canals SWTs water body classifications
+# WFD Cycle 3 Rivers Canals SWTs water body classifications
 
 WorldWideView Rust data-source package for `arcgis.acd3c5fc07fd.l19`.
 

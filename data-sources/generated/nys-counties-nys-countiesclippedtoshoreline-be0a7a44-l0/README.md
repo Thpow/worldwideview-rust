@@ -1,4 +1,4 @@
-# NYS_Counties: NYS_CountiesClippedToShoreline
+# NYS Counties — NYS Counties Clipped To Shoreline
 
 WorldWideView Rust data-source package for `arcgis.be0a7a44de2a.l0`.
 

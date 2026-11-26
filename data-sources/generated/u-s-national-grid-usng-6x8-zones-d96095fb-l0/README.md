@@ -1,4 +1,4 @@
-# U.S. National Grid: USNG 6x8 Zones
+# U.S. National Grid — USNG 6x8 Zones
 
 WorldWideView Rust data-source package for `arcgis.d96095fb6378.l0`.
 

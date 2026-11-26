@@ -1,4 +1,4 @@
-# Border Crisis Incident Tracker: BorderCrisisIncidentTrackerREDUX
+# Border Crisis Incident Tracker — Border Crisis Incident Tracker REDUX
 
 WorldWideView Rust data-source package for `arcgis.38afdcd24658.l0`.
 

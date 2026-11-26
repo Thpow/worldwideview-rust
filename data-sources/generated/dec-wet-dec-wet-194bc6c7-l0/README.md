@@ -1,4 +1,4 @@
-# DEC_Wet: DEC_Wet
+# DEC Wet
 
 WorldWideView Rust data-source package for `arcgis.194bc6c727eb.l0`.
 

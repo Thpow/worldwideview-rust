@@ -1,4 +1,4 @@
-# USA County Evacuation App Status_Public: USA Counties (over 1:3m)
+# USA County Evacuation App Status Public
 
 WorldWideView Rust data-source package for `arcgis.0fe3dfbdf04f.l1`.
 

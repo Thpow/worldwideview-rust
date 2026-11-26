@@ -1,4 +1,4 @@
-# MaconAL_Service: Exempt_Symbol
+# MaconAL Service — Exempt Symbol
 
 WorldWideView Rust data-source package for `arcgis.d7b5a7d30b0a.l1`.
 

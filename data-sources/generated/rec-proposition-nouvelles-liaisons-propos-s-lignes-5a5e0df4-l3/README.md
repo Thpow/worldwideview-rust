@@ -1,4 +1,4 @@
-# REC: Proposition - Nouvelles liaisons proposés (lignes)
+# REC — Proposition - Nouvelles liaisons proposés (lignes)
 
 WorldWideView Rust data-source package for `arcgis.5a5e0df4a642.l3`.
 

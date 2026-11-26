@@ -1,4 +1,4 @@
-# LVMPD Reported NIBRS Embezzlement: Embezzlement
+# LVMPD Reported NIBRS Embezzlement
 
 WorldWideView Rust data-source package for `arcgis.66d453876f4f.l0`.
 

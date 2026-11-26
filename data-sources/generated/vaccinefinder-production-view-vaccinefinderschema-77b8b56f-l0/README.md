@@ -1,4 +1,4 @@
-# VaccineFinder_Production_View: VaccineFinderSchema
+# Vaccine Finder Production View — Vaccine Finder Schema
 
 WorldWideView Rust data-source package for `arcgis.77b8b56f3b68.l0`.
 

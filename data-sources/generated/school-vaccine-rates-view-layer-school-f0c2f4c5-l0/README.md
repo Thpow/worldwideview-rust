@@ -1,4 +1,4 @@
-# School_Vaccine_Rates_View Layer: School
+# School Vaccine Rates View Layer — School
 
 WorldWideView Rust data-source package for `arcgis.f0c2f4c5367c.l0`.
 

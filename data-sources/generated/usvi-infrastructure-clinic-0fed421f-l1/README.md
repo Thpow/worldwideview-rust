@@ -1,4 +1,4 @@
-# USVI_Infrastructure: Clinic
+# USVI Infrastructure — Clinic
 
 WorldWideView Rust data-source package for `arcgis.0fed421ffe7e.l1`.
 

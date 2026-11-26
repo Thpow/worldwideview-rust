@@ -1,4 +1,4 @@
-# LVMPD Reported NIBRS Crimes: Reported NIBRS Crime
+# LVMPD Reported NIBRS Crimes — Reported NIBRS Crime
 
 WorldWideView Rust data-source package for `arcgis.c1ec788896ae.l0`.
 

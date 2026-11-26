@@ -1,4 +1,4 @@
-# Getty Fire Santa Monica Evacuation Routes: Getty Fire Santa Monica Evacuation Routes
+# Getty Fire Santa Monica Evacuation Routes
 
 WorldWideView Rust data-source package for `arcgis.e34bbca2039b.l0`.
 

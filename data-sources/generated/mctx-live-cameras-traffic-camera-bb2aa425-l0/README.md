@@ -1,4 +1,4 @@
-# MCTX Live Cameras: Traffic Camera
+# MCTX Live Cameras — Traffic Camera
 
 WorldWideView Rust data-source package for `arcgis.bb2aa4253986.l0`.
 

@@ -1,4 +1,4 @@
-# Business rate category: BusinessRateCategory
+# Business rate category
 
 WorldWideView Rust data-source package for `arcgis.4348b478ea2a.l1`.
 

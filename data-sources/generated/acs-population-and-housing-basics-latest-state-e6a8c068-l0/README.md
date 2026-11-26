@@ -1,4 +1,4 @@
-# ACS Population and Housing Basics (Latest): State
+# ACS Population and Housing Basics (Latest) — State
 
 WorldWideView Rust data-source package for `arcgis.e6a8c068ebf2.l0`.
 

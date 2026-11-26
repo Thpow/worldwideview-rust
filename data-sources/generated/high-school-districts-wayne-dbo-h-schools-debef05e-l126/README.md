@@ -1,4 +1,4 @@
-# High School Districts: wayne.DBO.H_SCHOOLS
+# High School Districts
 
 WorldWideView Rust data-source package for `arcgis.debef05e4e33.l126`.
 

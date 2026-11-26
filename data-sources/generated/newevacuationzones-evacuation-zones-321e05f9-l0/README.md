@@ -1,4 +1,4 @@
-# NewEvacuationZones: Evacuation Zones
+# New Evacuation Zones
 
 WorldWideView Rust data-source package for `arcgis.321e05f93a98.l0`.
 

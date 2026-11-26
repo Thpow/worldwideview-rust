@@ -1,4 +1,4 @@
-# Human Development Index (2019): Human_Development_Index
+# Human Development Index (2019) — Human Development Index
 
 WorldWideView Rust data-source package for `arcgis.93b4764f3b3f.l0`.
 

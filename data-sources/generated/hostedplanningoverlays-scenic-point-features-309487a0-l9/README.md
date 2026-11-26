@@ -1,4 +1,4 @@
-# HostedPlanningOverlays: Scenic Point Features
+# Hosted Planning Overlays — Scenic Point Features
 
 WorldWideView Rust data-source package for `arcgis.309487a0b06d.l9`.
 

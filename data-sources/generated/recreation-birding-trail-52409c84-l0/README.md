@@ -1,4 +1,4 @@
-# Recreation: Birding Trail
+# Recreation — Birding Trail
 
 WorldWideView Rust data-source package for `arcgis.52409c8425f4.l0`.
 

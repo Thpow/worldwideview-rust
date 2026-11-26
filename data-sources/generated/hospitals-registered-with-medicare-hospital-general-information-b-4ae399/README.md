@@ -1,4 +1,4 @@
-# Hospitals Registered with Medicare: Hospital_General_Information_B
+# Hospitals Registered with Medicare — Hospital General Information B
 
 WorldWideView Rust data-source package for `arcgis.4ae399a6db49.l0`.
 

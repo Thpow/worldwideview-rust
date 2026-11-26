@@ -1,4 +1,4 @@
-# COVID19 Vaccination Locations PUBLIC VIEW: COVID19 Vaccination Locations
+# COVID19 Vaccination Locations Public VIEW — COVID19 Vaccination Locations
 
 WorldWideView Rust data-source package for `arcgis.bc664359dfcc.l0`.
 

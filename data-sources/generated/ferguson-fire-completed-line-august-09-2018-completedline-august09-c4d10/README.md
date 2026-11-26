@@ -1,4 +1,4 @@
-# Ferguson Fire Completed Line August 09 2018: CompletedLine_August09
+# Ferguson Fire Completed Line August 09 2018 — Completed Line August09
 
 WorldWideView Rust data-source package for `arcgis.c4d109a8b4e4.l0`.
 

@@ -1,4 +1,4 @@
-# City Limits: CityLimits
+# City Limits (GIS Publisher COSS)
 
 WorldWideView Rust data-source package for `arcgis.48d387963914.l12`.
 

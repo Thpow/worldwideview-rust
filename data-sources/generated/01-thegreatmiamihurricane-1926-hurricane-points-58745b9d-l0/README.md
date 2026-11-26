@@ -1,4 +1,4 @@
-# 01_TheGreatMiamiHurricane_1926: Hurricane Points
+# 01 The Great Miami Hurricane 1926 — Hurricane Points
 
 WorldWideView Rust data-source package for `arcgis.58745b9d8fae.l0`.
 

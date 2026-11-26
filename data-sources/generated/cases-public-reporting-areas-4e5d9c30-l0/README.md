@@ -1,4 +1,4 @@
-# Cases_public: Reporting Areas
+# Cases public — Reporting Areas
 
 WorldWideView Rust data-source package for `arcgis.4e5d9c3084b3.l0`.
 

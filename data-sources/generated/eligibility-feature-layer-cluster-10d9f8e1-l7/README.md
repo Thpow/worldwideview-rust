@@ -1,4 +1,4 @@
-# eligibility feature layer: Cluster
+# eligibility — Cluster
 
 WorldWideView Rust data-source package for `arcgis.10d9f8e1acaf.l7`.
 

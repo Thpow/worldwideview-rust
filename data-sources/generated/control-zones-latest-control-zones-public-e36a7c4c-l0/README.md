@@ -1,4 +1,4 @@
-# Control Zones Latest: Control Zones Public
+# Control Zones Latest — Control Zones Public
 
 WorldWideView Rust data-source package for `arcgis.e36a7c4c620a.l0`.
 

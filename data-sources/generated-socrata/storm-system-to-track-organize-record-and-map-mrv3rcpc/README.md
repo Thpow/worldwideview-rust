@@ -1,4 +1,4 @@
-# STORM | System to Track, Organize, Record, and Map
+# STORM — System to Track, Organize, Record, and Map
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

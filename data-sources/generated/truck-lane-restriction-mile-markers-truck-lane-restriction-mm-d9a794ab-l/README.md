@@ -1,4 +1,4 @@
-# Truck Lane Restriction - Mile Markers: Truck Lane Restriction MM
+# Truck Lane Restriction - Mile Markers — Truck Lane Restriction MM
 
 WorldWideView Rust data-source package for `arcgis.d9a794ab42dc.l0`.
 

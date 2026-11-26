@@ -1,4 +1,4 @@
-# Existing Pedestrian Trail Network: ExistingPedestrianTrailNetwork
+# Existing Pedestrian Trail Network
 
 WorldWideView Rust data-source package for `arcgis.fe507779f654.l0`.
 

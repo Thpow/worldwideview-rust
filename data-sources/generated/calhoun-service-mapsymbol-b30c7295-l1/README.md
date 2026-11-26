@@ -1,4 +1,4 @@
-# Calhoun_Service: MapSymbol
+# Calhoun Service — MapSymbol
 
 WorldWideView Rust data-source package for `arcgis.b30c7295454c.l1`.
 

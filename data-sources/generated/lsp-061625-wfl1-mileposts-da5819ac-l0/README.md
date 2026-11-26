@@ -1,4 +1,4 @@
-# LSP_061625_WFL1: Mileposts
+# LSP 061625 — Mileposts
 
 WorldWideView Rust data-source package for `arcgis.da5819ac4bda.l0`.
 

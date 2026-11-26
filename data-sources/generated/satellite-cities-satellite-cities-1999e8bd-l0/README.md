@@ -1,4 +1,4 @@
-# Satellite Cities: Satellite Cities
+# Satellite Cities
 
 WorldWideView Rust data-source package for `arcgis.1999e8bdce4e.l0`.
 

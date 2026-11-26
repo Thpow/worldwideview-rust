@@ -1,4 +1,4 @@
-# TI - Highway Camera: Highway Camera
+# TI - Highway Camera
 
 WorldWideView Rust data-source package for `arcgis.c193f3caf9cb.l0`.
 

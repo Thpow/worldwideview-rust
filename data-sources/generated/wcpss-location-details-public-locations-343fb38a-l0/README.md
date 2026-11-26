@@ -1,4 +1,4 @@
-# WCPSS Location Details - Public: locations
+# WCPSS Location Details - Public — locations
 
 WorldWideView Rust data-source package for `arcgis.343fb38adacb.l0`.
 

@@ -1,4 +1,4 @@
-# Land Manager Copy (PADUS 4): PADUS4_1ManagerName
+# Land Manager (PADUS 4) — PADUS4 1 Manager Name
 
 WorldWideView Rust data-source package for `arcgis.d1c5e157c158.l0`.
 

@@ -1,4 +1,4 @@
-# Historic Shoreline Analysis: Weighted Linear Regression
+# Historic Shoreline Analysis — Weighted Linear Regression
 
 WorldWideView Rust data-source package for `arcgis.1d7bba4c40b5.l2`.
 

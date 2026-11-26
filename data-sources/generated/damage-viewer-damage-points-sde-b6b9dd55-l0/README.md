@@ -1,4 +1,4 @@
-# Damage Viewer: Damage Points SDE
+# Damage Viewer
 
 WorldWideView Rust data-source package for `arcgis.b6b9dd55450a.l0`.
 

@@ -1,4 +1,4 @@
-# InvasivePlantsDev2Service: BiologicalSample
+# Invasive Plants Dev2 Service — Biological Sample
 
 WorldWideView Rust data-source package for `arcgis.a4d4173c200b.l44`.
 

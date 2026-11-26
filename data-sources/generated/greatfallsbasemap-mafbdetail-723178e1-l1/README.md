@@ -1,4 +1,4 @@
-# GreatFallsBasemap: MAFBDetail
+# Great Falls Basemap — MAFBDetail
 
 WorldWideView Rust data-source package for `arcgis.723178e13891.l1`.
 

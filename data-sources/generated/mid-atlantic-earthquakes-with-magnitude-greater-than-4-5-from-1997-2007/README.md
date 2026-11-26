@@ -1,4 +1,4 @@
-# Mid-Atlantic Earthquakes With Magnitude Greater Than 4.5, from 1997-2007 : AtlanticQuakes_45
+# Atlantic Quakes 45
 
 WorldWideView Rust data-source package for `arcgis.f360e03dd313.l0`.
 

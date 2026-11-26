@@ -1,4 +1,4 @@
-# Businesses: Businesses
+# Businesses
 
 WorldWideView Rust data-source package for `arcgis.8cfa397fff2e.l0`.
 

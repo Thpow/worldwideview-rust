@@ -1,4 +1,4 @@
-# Section 4_ Exercise 1_ Finding the Best Locations_ Cougar Habitat_2_WFL1: Streams
+# Section 4 Exercise 1 Finding the Best Locations Cougar Habitat 2 — Streams
 
 WorldWideView Rust data-source package for `arcgis.39e9e803499c.l3`.
 

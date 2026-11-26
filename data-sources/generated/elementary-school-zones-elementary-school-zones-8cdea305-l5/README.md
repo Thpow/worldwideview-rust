@@ -1,4 +1,4 @@
-# Elementary School Zones: Elementary School Zones
+# Elementary School Zones
 
 WorldWideView Rust data-source package for `arcgis.8cdea305b5ae.l5`.
 

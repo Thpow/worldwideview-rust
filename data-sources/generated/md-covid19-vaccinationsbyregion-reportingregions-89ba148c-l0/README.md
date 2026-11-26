@@ -1,4 +1,4 @@
-# MD_COVID19_VaccinationsByRegion: ReportingRegions
+# MD COVID19 Vaccinations By Region — Reporting Regions
 
 WorldWideView Rust data-source package for `arcgis.89ba148c3e49.l0`.
 

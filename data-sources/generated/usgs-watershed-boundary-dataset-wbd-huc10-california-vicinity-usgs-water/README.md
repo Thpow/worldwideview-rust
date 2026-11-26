@@ -1,4 +1,4 @@
-# USGS Watershed Boundary Dataset (WBD) HUC10, California Vicinity: USGS Watershed Boundary Dataset (WBD) HUC10, Californi
+# USGS Watershed Boundary Dataset (WBD) HUC10, California Vicinity — USGS Watershed Boundary
 
 WorldWideView Rust data-source package for `arcgis.9c604bebdf87.l0`.
 

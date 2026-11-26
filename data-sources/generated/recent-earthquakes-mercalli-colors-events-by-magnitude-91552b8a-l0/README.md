@@ -1,4 +1,4 @@
-# Recent Earthquakes - Mercalli Colors: Events by Magnitude
+# Recent Earthquakes - Mercalli Colors — Events by Magnitude
 
 WorldWideView Rust data-source package for `arcgis.91552b8ab4a4.l0`.
 

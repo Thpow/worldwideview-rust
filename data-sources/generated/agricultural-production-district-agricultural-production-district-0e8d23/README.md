@@ -1,4 +1,4 @@
-# Agricultural Production District: Agricultural Production District
+# Agricultural Production District
 
 WorldWideView Rust data-source package for `arcgis.0e8d23d5ec78.l0`.
 

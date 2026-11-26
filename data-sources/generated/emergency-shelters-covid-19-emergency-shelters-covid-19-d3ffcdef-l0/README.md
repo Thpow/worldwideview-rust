@@ -1,4 +1,4 @@
-# Emergency_shelters_COVID_19: Emergency_shelters_COVID_19
+# Emergency shelters COVID 19
 
 WorldWideView Rust data-source package for `arcgis.d3ffcdef8273.l0`.
 

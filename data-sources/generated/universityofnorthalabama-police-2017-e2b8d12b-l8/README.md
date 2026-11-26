@@ -1,4 +1,4 @@
-# UniversityOfNorthAlabama: Police_2017
+# University Of North Alabama — Police 2017
 
 WorldWideView Rust data-source package for `arcgis.e2b8d12ba79f.l8`.
 

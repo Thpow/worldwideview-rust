@@ -1,4 +1,4 @@
-# CRI_Travel_to_Hospitals_ICU_(60_120_Minutes): CRI_Travel_to_Hospitals_ICU_(60_120_Minutes)
+# CRI Travel to Hospitals ICU (60 120 Minutes)
 
 WorldWideView Rust data-source package for `arcgis.968b345b2ed6.l0`.
 

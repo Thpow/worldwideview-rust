@@ -1,4 +1,4 @@
-# SIGOT (capas): Capitales_Estados
+# SIGOT (capas) — Capitales Estados
 
 WorldWideView Rust data-source package for `arcgis.9af794fdd0f3.l1`.
 

@@ -1,4 +1,4 @@
-# FTA Administrative Boundaries: MPO Boundaries
+# FTA Administrative Boundaries — MPO Boundaries
 
 WorldWideView Rust data-source package for `arcgis.c250e4e9445f.l0`.
 

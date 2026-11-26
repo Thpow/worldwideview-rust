@@ -1,4 +1,4 @@
-# California County Boundaries - Basic Plus Multipart: California County Boundaries - Basic Plus Multipart
+# California County Boundaries - Basic Plus Multipart
 
 WorldWideView Rust data-source package for `arcgis.8783d3d6c229.l0`.
 

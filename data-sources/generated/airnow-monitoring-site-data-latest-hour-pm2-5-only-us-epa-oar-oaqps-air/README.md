@@ -1,4 +1,4 @@
-# AirNow Monitoring Site Data (Latest hour – PM2.5 only), US EPA, OAR, OAQPS: Air_Now_Current_Site_Data
+# AirNow Monitoring Site Data (Latest hour – PM2.5 only), US EPA, OAR, OAQPS — Air Now Current
 
 WorldWideView Rust data-source package for `arcgis.3dc67b5c7e9f.l0`.
 

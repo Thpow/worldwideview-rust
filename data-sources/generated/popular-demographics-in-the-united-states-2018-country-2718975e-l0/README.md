@@ -1,4 +1,4 @@
-# Popular Demographics in the United States (2018): Country
+# Popular Demographics in the United States (2018) — Country
 
 WorldWideView Rust data-source package for `arcgis.2718975e52e2.l0`.
 

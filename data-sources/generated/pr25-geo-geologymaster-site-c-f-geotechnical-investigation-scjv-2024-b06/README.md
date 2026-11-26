@@ -1,4 +1,4 @@
-# PR25_GEO_GeologyMaster: Site C & F Geotechnical Investigation (SCJV, 2024)
+# PR25 GEO Geology Master — Site C & F Geotechnical Investigation (SCJV, 2024)
 
 WorldWideView Rust data-source package for `arcgis.b060f2c44251.l0`.
 

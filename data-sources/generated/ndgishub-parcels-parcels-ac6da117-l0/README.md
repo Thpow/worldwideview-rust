@@ -1,4 +1,4 @@
-# NDGISHUB Parcels: Parcels
+# Ndgishub Parcels
 
 WorldWideView Rust data-source package for `arcgis.ac6da1176038.l0`.
 

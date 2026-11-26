@@ -1,4 +1,4 @@
-# Registre des aires protégées: reec_arg_s
+# Registre des aires protégées — reec arg s
 
 WorldWideView Rust data-source package for `arcgis.4448777dc72d.l0`.
 

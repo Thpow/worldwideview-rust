@@ -1,4 +1,4 @@
-# ACT Canopy Cover 2020 1m JERRABOMBERRA: ACT Canopy Cover 2020 1m JERRABOMBERRA
+# ACT Canopy Cover 2020 1m Jerrabomberra
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

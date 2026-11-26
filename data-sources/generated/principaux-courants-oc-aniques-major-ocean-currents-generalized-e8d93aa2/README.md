@@ -1,4 +1,4 @@
-# Principaux courants océaniques: Major Ocean Currents_generalized
+# Principaux courants océaniques — Major Ocean Currents generalized
 
 WorldWideView Rust data-source package for `arcgis.e8d93aa2a221.l5`.
 

@@ -1,4 +1,4 @@
-# Hospital Status Survey Alaska: Hospital_Status_Survey_Alaska
+# Hospital Status Survey Alaska
 
 WorldWideView Rust data-source package for `arcgis.be4350ff7ad6.l0`.
 

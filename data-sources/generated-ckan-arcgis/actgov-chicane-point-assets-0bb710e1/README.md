@@ -1,4 +1,4 @@
-# ACTGOV Chicane Point Assets: ACTGOV Chicane Point Assets
+# ACTGOV Chicane Point Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

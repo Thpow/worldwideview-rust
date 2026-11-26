@@ -1,4 +1,4 @@
-# Initial Attack Form 1.0 (Public Feature Layer View - Active): Initial_Attack_Form_1_0
+# Initial Attack Form 1.0 (Public View - Active) — Initial Attack Form 1 0
 
 WorldWideView Rust data-source package for `arcgis.e7a253e4066b.l0`.
 

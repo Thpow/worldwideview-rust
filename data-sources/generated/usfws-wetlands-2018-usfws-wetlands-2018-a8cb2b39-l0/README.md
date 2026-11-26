@@ -1,4 +1,4 @@
-# USFWS Wetlands 2018: USFWS_Wetlands_2018
+# USFWS Wetlands 2018
 
 WorldWideView Rust data-source package for `arcgis.a8cb2b398207.l0`.
 

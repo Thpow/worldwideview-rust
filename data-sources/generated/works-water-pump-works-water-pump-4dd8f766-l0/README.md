@@ -1,4 +1,4 @@
-# Works_Water_Pump: Works Water Pump
+# Works Water Pump
 
 WorldWideView Rust data-source package for `arcgis.4dd8f7660da6.l0`.
 

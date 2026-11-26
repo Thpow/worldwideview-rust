@@ -1,4 +1,4 @@
-# Old College and High School Yards (Walk): travel_times_polygons_walk
+# College and High School Yards (Walk) — travel times polygons walk
 
 WorldWideView Rust data-source package for `arcgis.eae2db20c737.l0`.
 

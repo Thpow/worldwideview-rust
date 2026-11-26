@@ -1,4 +1,4 @@
-# New Hampshire Living Shoreline Site Suitability Assessment: Living Shoreline Suitability Index Number
+# New Hampshire Living Shoreline Site Suitability Assessment — Living Shoreline Suitability Index
 
 WorldWideView Rust data-source package for `arcgis.011c870f526e.l0`.
 

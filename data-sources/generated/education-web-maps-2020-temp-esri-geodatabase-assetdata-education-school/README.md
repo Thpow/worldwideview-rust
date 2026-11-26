@@ -1,4 +1,4 @@
-# Education_Web_Maps_2020_Temp: ESRI_GEODATABASE.ASSETDATA.Education_School_Locations
+# Education Web Maps 2020 Temp — ESRI Geodatabase.Assetdata.Education School Locations
 
 WorldWideView Rust data-source package for `arcgis.bb5daf0435a6.l0`.
 

@@ -1,4 +1,4 @@
-# Amphibians Connected Habitat: Amphibians Connected Habitat
+# Amphibians Connected Habitat
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

@@ -1,4 +1,4 @@
-# Elementary School Districts: wayne.DBO.E_SCHOOLS
+# Elementary School Districts
 
 WorldWideView Rust data-source package for `arcgis.dbc70b5fcd0e.l125`.
 

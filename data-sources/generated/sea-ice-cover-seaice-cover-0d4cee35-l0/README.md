@@ -1,4 +1,4 @@
-# Sea Ice Cover: SeaIce_Cover
+# Sea Ice Cover
 
 WorldWideView Rust data-source package for `arcgis.0d4cee35deaf.l0`.
 

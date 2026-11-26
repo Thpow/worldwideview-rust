@@ -1,4 +1,4 @@
-# FGN_WFL1: Zero_Waste_Winnipeg
+# FGN — Zero Waste Winnipeg
 
 WorldWideView Rust data-source package for `arcgis.20c39ceca7eb.l0`.
 

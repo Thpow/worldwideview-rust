@@ -1,4 +1,4 @@
-# LDF: fishnetC25600_GM2
+# LDF — fishnet C25600 GM2
 
 WorldWideView Rust data-source package for `arcgis.a7a229ba9de1.l1`.
 

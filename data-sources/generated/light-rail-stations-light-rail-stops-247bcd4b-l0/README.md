@@ -1,4 +1,4 @@
-# Light Rail Stations: Light_Rail_Stops
+# Light Rail Stations — Light Rail Stops
 
 WorldWideView Rust data-source package for `arcgis.247bcd4bd250.l0`.
 

@@ -1,4 +1,4 @@
-# Vehicle Taking: Vehicle Taking
+# Vehicle Taking
 
 WorldWideView Rust data-source package for `arcgis.49cc94e613a2.l0`.
 

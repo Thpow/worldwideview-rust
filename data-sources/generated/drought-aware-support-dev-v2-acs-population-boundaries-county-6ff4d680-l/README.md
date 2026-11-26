@@ -1,4 +1,4 @@
-# Drought Aware Support (dev) v2: ACS_Population_Boundaries_County
+# Drought Aware Support (dev) — ACS Population Boundaries County
 
 WorldWideView Rust data-source package for `arcgis.6ff4d6805617.l0`.
 

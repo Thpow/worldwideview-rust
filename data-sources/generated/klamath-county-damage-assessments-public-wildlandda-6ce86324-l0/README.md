@@ -1,4 +1,4 @@
-# Klamath County Damage Assessments Public: WildlandDA
+# Klamath County Damage Assessments Public — WildlandDA
 
 WorldWideView Rust data-source package for `arcgis.6ce86324b733.l0`.
 

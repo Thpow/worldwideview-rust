@@ -1,4 +1,4 @@
-# Sewer Service Areas: Sewer Service Areas
+# Sewer Service Areas
 
 WorldWideView Rust data-source package for `arcgis.c03ea3481bb7.l0`.
 

@@ -1,4 +1,4 @@
-# IncidentBoundary: ImpactedArea
+# Incident Boundary — Impacted Area
 
 WorldWideView Rust data-source package for `arcgis.d25cd43acd11.l0`.
 

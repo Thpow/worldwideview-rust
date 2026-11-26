@@ -1,4 +1,4 @@
-# Rail Trail Map Data: Amenities
+# Rail Trail Map Data — Amenities
 
 WorldWideView Rust data-source package for `arcgis.4481b7ebab19.l0`.
 

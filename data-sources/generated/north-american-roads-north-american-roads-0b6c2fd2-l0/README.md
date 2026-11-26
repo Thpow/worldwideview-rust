@@ -1,4 +1,4 @@
-# North American Roads: North American Roads
+# North American Roads
 
 WorldWideView Rust data-source package for `arcgis.0b6c2fd2e3ac.l0`.
 

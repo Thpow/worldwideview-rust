@@ -1,4 +1,4 @@
-# Crime Data Public Cfs: Crime Data Public Cfs
+# Crime Data Public Cfs
 
 WorldWideView Rust data-source package for `arcgis.006038582b96.l0`.
 

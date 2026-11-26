@@ -1,4 +1,4 @@
-# Palm Beach County Data: Artificial Reefs - Palm Beach County
+# Palm Beach County Data — Artificial Reefs - Palm Beach County
 
 WorldWideView Rust data-source package for `arcgis.19284d9082f8.l0`.
 

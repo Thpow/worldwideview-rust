@@ -1,4 +1,4 @@
-# Legislative Districts of NJ, Hosted, 3424: Govt_admin_legdis
+# Legislative Districts of NJ, Hosted, 3424 — Govt admin legdis
 
 WorldWideView Rust data-source package for `arcgis.e1ccebca98dd.l0`.
 

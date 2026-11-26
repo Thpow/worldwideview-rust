@@ -1,4 +1,4 @@
-# Methane Emissions Leaks by Zip Code Border: Zip_Code_Border
+# Methane Emissions Leaks by Zip Code Border
 
 WorldWideView Rust data-source package for `arcgis.1df8f23115ca.l1`.
 

@@ -1,4 +1,4 @@
-# Stream Habitat (Landscape Project v3.4): Stream_Habitat_Landscape_v3_4
+# Stream Habitat (Landscape Project ) — Stream Habitat Landscape 4
 
 WorldWideView Rust data-source package for `arcgis.aadb49727765.l20`.
 

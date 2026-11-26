@@ -1,4 +1,4 @@
-# KCB_combined_view_v1: TRADE KCB Feature Layer 2
+# KCB combined view — TRADE KCB 2
 
 WorldWideView Rust data-source package for `arcgis.70c7b2278983.l0`.
 

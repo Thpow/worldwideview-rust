@@ -1,4 +1,4 @@
-# Mariposa County GIS TylerTech FEATURE SERVICE: Address_Points
+# Mariposa County GIS TylerTech Feature Service — Address Points
 
 WorldWideView Rust data-source package for `arcgis.fb9fe8c7ea05.l1`.
 

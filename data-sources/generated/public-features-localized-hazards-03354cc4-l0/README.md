@@ -1,4 +1,4 @@
-# public_features: Localized Hazards
+# public features — Localized Hazards
 
 WorldWideView Rust data-source package for `arcgis.03354cc40435.l0`.
 

@@ -1,4 +1,4 @@
-# NWS Reference Maps - FeatureService (CloudGIS) : NWS States Borders
+# NWS Reference Maps - Feature Service (CloudGIS) — NWS States Borders
 
 WorldWideView Rust data-source package for `arcgis.5937fcfb550a.l3`.
 

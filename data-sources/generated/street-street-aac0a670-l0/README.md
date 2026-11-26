@@ -1,4 +1,4 @@
-# Street: Street
+# Street
 
 WorldWideView Rust data-source package for `arcgis.aac0a6700a8f.l0`.
 

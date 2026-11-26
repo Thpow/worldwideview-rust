@@ -1,4 +1,4 @@
-# Landslide_StreetsImpacted: StreetsImpacted
+# Landslide Streets Impacted
 
 WorldWideView Rust data-source package for `arcgis.07d2044e2ac1.l0`.
 

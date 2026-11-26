@@ -1,4 +1,4 @@
-# LVMPD Reported NIBRS Homicide: Homicide
+# LVMPD Reported NIBRS Homicide
 
 WorldWideView Rust data-source package for `arcgis.aced898d483c.l0`.
 

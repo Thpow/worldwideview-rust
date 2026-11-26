@@ -1,4 +1,4 @@
-# Extinguished Wildfires: Alberta Fire Locations
+# Extinguished Wildfires — Alberta Fire Locations
 
 WorldWideView Rust data-source package for `arcgis.c7f743001b56.l0`.
 

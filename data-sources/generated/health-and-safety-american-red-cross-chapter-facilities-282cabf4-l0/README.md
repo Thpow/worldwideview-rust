@@ -1,4 +1,4 @@
-# Health and Safety: American Red Cross Chapter Facilities
+# Health and Safety — American Red Cross Chapter Facilities
 
 WorldWideView Rust data-source package for `arcgis.282cabf4d5e9.l0`.
 

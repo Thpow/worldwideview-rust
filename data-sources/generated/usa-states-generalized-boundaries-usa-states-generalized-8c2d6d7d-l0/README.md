@@ -1,4 +1,4 @@
-# USA States Generalized Boundaries: USA States Generalized
+# USA States Generalized Boundaries — USA States Generalized (esri dm)
 
 WorldWideView Rust data-source package for `arcgis.8c2d6d7df8fa.l0`.
 

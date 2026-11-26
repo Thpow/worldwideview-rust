@@ -1,4 +1,4 @@
-# Airport District: Airport District
+# Airport District
 
 WorldWideView Rust data-source package for `arcgis.60bfefa85e7e.l0`.
 

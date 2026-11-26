@@ -1,4 +1,4 @@
-# NCA5 Atlas Global Warming Level 3 deg C: NCA_Atlas_Counties
+# NCA5 Atlas Global Warming Level 3 deg C — NCA Atlas Counties
 
 WorldWideView Rust data-source package for `arcgis.925cc01046e4.l0`.
 

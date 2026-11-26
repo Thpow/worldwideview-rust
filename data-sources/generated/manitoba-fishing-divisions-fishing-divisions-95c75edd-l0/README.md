@@ -1,4 +1,4 @@
-# Manitoba Fishing Divisions: Fishing_Divisions
+# Manitoba Fishing Divisions
 
 WorldWideView Rust data-source package for `arcgis.95c75eddebaa.l0`.
 

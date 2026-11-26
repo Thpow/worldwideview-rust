@@ -1,4 +1,4 @@
-# Mile Post: MilePost
+# Mile Post
 
 WorldWideView Rust data-source package for `arcgis.e15c1ae4e1e6.l0`.
 

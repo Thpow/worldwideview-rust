@@ -1,4 +1,4 @@
-# landslide_20230605: 砂防三法_急傾斜地崩壊危険区域｜令和5年3月31日
+# 砂防三法 急傾斜地崩壊危険区域｜令和5年3月31日
 
 WorldWideView Rust data-source package for `arcgis.090f1d8b2bbb.l0`.
 

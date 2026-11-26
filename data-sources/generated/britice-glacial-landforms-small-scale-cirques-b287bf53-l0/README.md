@@ -1,4 +1,4 @@
-# BRITICE Glacial landforms (small scale): Cirques
+# Britice Glacial landforms (small scale) — Cirques
 
 WorldWideView Rust data-source package for `arcgis.b287bf5302e4.l0`.
 

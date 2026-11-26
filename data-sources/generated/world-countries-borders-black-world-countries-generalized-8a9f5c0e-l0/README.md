@@ -1,4 +1,4 @@
-# World Countries Borders (Black): World_Countries_Generalized
+# World Countries Borders (Black) — World Countries Generalized
 
 WorldWideView Rust data-source package for `arcgis.8a9f5c0e892e.l0`.
 

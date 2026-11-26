@@ -1,4 +1,4 @@
-# Vaccine Finder: Facilities
+# Vaccine Finder — Facilities
 
 WorldWideView Rust data-source package for `arcgis.d24724930600.l0`.
 

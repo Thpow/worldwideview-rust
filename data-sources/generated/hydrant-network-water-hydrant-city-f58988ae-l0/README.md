@@ -1,4 +1,4 @@
-# Hydrant Network: WATER_HYDRANT_CITY
+# Hydrant Network — WATER Hydrant CITY
 
 WorldWideView Rust data-source package for `arcgis.f58988ae5985.l0`.
 

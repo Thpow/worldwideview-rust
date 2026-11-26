@@ -1,4 +1,4 @@
-# Major mineral deposits of the world: Major_mineral_deposits_of_the_world
+# Major mineral deposits of the world
 
 WorldWideView Rust data-source package for `arcgis.c5c5624f3e12.l0`.
 

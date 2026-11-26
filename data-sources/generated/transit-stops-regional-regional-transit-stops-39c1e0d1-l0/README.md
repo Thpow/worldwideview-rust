@@ -1,4 +1,4 @@
-# Transit Stops Regional: Regional Transit Stops
+# Transit Stops Regional — Regional Transit Stops
 
 WorldWideView Rust data-source package for `arcgis.39c1e0d1113d.l0`.
 

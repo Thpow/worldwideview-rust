@@ -1,4 +1,4 @@
-# Base de datos de salares y mineralogía en Chile: Base de datos de muestras de agua (Salmueras)
+# Base de datos de salares y mineralogía en Chile — Base de datos de muestras de agua (Salmueras)
 
 WorldWideView Rust data-source package for `arcgis.a073b07fc250.l1`.
 

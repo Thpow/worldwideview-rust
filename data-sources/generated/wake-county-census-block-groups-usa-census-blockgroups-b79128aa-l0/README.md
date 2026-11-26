@@ -1,4 +1,4 @@
-# Wake County Census Block Groups: USA Census BlockGroups
+# Wake County Census Block Groups — USA Census BlockGroups
 
 WorldWideView Rust data-source package for `arcgis.b79128aa63c0.l0`.
 

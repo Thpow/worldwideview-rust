@@ -1,4 +1,4 @@
-# National Hydrography Dataset Plus Version 2.1: Sinks
+# National Hydrography Dataset Plus Version 2.1 — Sinks
 
 WorldWideView Rust data-source package for `arcgis.4bd9b6892530.l0`.
 

@@ -1,4 +1,4 @@
-# Critical Environmental and Historic Sites of the NJ State Plan: cehs2_polygon_04012026
+# Critical Environmental and Historic Sites of the NJ State Plan
 
 WorldWideView Rust data-source package for `arcgis.9c5a2d22c1e0.l0`.
 

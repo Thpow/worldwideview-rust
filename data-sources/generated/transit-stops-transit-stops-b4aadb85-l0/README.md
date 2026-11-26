@@ -1,4 +1,4 @@
-# Transit Stops: Transit_Stops
+# Transit Stops
 
 WorldWideView Rust data-source package for `arcgis.b4aadb859bcc.l0`.
 

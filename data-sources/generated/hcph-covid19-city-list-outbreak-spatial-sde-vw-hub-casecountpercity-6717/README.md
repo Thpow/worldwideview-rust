@@ -1,4 +1,4 @@
-# HCPH_COVID19_City_list_: Outbreak_SPATIAL.sde.vw_Hub_CaseCountPerCity
+# HCPH COVID19 City list
 
 WorldWideView Rust data-source package for `arcgis.67174fd14f9f.l0`.
 

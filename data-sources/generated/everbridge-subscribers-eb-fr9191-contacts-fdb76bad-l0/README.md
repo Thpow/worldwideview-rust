@@ -1,4 +1,4 @@
-# Everbridge_Subscribers: EB_FR9191_Contacts
+# Everbridge Subscribers — EB FR9191 Contacts
 
 WorldWideView Rust data-source package for `arcgis.fdb76bad493b.l0`.
 

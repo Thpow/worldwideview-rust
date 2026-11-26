@@ -1,4 +1,4 @@
-# NJ Ambient Groundwater Quality Monitoring Network, Nutrients, 2020-2022: Ambient Groundwater Nutrients
+# Ambient Groundwater Nutrients
 
 WorldWideView Rust data-source package for `arcgis.effcb3c07508.l8`.
 

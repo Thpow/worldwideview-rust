@@ -1,4 +1,4 @@
-# Wildlife Management Areas - Polygons: Wildlife Management Areas - Polygons
+# Wildlife Management Areas - Polygons
 
 WorldWideView Rust data-source package for `arcgis.a832efc4e3de.l0`.
 

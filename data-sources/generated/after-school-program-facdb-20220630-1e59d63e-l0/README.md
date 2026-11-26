@@ -1,4 +1,4 @@
-# After-School Program: FacDB_20220630
+# After-School Program
 
 WorldWideView Rust data-source package for `arcgis.1e59d63edc10.l0`.
 

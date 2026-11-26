@@ -1,4 +1,4 @@
-# AirNow Air Quality Monitoring Site Data (Current): Air_Now_Current_Site_Data
+# AirNow Air Quality Monitoring Site Data (Current) — Air Now Current Site Data
 
 WorldWideView Rust data-source package for `arcgis.b8f2764f1e3d.l0`.
 

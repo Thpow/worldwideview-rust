@@ -1,4 +1,4 @@
-# Mental Health view: Amenities_MASTER
+# Mental Health view — Amenities Master
 
 WorldWideView Rust data-source package for `arcgis.369ce6b42354.l0`.
 

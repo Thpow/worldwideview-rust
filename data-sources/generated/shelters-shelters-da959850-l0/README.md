@@ -1,4 +1,4 @@
-# Shelters: Shelters
+# Shelters
 
 WorldWideView Rust data-source package for `arcgis.da95985048e2.l0`.
 

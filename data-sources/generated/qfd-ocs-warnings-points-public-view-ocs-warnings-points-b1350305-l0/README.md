@@ -1,4 +1,4 @@
-# QFD OCS Warnings Points Public View: OCS Warnings Points
+# QFD OCS Warnings Points Public View — OCS Warnings Points
 
 WorldWideView Rust data-source package for `arcgis.b13503053d70.l0`.
 

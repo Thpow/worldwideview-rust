@@ -1,4 +1,4 @@
-# USFS Forest Admin Boundaries: Forest Administrative Boundaries
+# USFS Forest Admin Boundaries — Forest Administrative Boundaries
 
 WorldWideView Rust data-source package for `arcgis.1667bde4fe76.l0`.
 

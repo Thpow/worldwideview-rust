@@ -1,4 +1,4 @@
-# Sit@del2 - Logements commencés par utilisation et par commune en date réelle - Millésimé - France
+# Sit@del2 - Logements commencés par utilisation et par commune en date réelle - Millésimé
 
 WorldWideView data-source package generated from an OpenDataSoft portal.
 

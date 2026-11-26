@@ -1,4 +1,4 @@
-# Modified Mercalli Intensity (MMI) Last 30 Days - Earth Sciences NZ Shaking Layers: intensities
+# Modified Mercalli Intensity (MMI) Last 30 Days - Earth Sciences NZ Shaking Layers — intensities
 
 WorldWideView Rust data-source package for `arcgis.987481c6a532.l0`.
 

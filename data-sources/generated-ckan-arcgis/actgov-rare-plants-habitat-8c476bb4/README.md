@@ -1,4 +1,4 @@
-# ACTGOV Rare Plants Habitat: ACT Rare Plant Habitat
+# ACTGOV Rare Plants Habitat — ACT Rare Plant Habitat
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

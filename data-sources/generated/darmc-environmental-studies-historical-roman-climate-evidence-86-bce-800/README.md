@@ -1,4 +1,4 @@
-# DARMC_Environmental_Studies: Historical Roman Climate Evidence, 86 BCE-800CE
+# DARMC Environmental Studies — Historical Roman Climate Evidence, 86 BCE-800CE
 
 WorldWideView Rust data-source package for `arcgis.a4708e525ea3.l1`.
 

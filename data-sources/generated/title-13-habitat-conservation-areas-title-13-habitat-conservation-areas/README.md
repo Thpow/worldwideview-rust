@@ -1,4 +1,4 @@
-# Title 13 Habitat Conservation Areas: Title 13 Habitat Conservation Areas
+# Title 13 Habitat Conservation Areas
 
 WorldWideView Rust data-source package for `arcgis.42a6afe70974.l0`.
 

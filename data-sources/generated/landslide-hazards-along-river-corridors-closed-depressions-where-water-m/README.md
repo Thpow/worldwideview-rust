@@ -1,4 +1,4 @@
-# Landslide Hazards along River Corridors - Closed depressions (where water may pond): Landslide Hazards along River Corri
+# Landslide Hazards along River Corridors - Closed depressions (where water may pond) — Landslide
 
 WorldWideView Rust data-source package for `arcgis.00535e284eee.l0`.
 

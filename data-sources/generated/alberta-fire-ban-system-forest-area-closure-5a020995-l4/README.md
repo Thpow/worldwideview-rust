@@ -1,4 +1,4 @@
-# Alberta Fire Ban System: Forest Area Closure
+# Alberta Fire Ban System — Forest Area Closure
 
 WorldWideView Rust data-source package for `arcgis.5a0209956cae.l4`.
 

@@ -1,4 +1,4 @@
-# Corridors of Opportunity Areas of Influence: Corridors of Opportunity - Areas of Influence
+# Corridors of Opportunity - Areas of Influence
 
 WorldWideView Rust data-source package for `arcgis.65f43796c392.l0`.
 

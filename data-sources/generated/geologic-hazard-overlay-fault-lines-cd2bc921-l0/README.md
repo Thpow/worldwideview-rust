@@ -1,4 +1,4 @@
-# Geologic_Hazard_Overlay: Fault Lines
+# Geologic Hazard Overlay — Fault Lines
 
 WorldWideView Rust data-source package for `arcgis.cd2bc921becb.l0`.
 

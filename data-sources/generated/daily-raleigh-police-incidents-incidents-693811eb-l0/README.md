@@ -1,4 +1,4 @@
-# Daily Raleigh Police Incidents: Incidents
+# Daily Raleigh Police Incidents
 
 WorldWideView Rust data-source package for `arcgis.693811eb361f.l0`.
 

@@ -1,4 +1,4 @@
-# Global Power Plants (2018): Power Plants
+# Global Power Plants (2018) — Power Plants
 
 WorldWideView Rust data-source package for `arcgis.848d61af726f.l0`.
 

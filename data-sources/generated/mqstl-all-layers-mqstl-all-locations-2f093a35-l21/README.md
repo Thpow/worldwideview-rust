@@ -1,4 +1,4 @@
-# mqstl_all_layers: mqstl_all_locations
+# mqstl all layers — mqstl all locations
 
 WorldWideView Rust data-source package for `arcgis.2f093a35bbb6.l21`.
 

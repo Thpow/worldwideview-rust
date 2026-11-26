@@ -1,4 +1,4 @@
-# Police Sectors GIS Hub: Police Sectors GIS Hub
+# Police Sectors GIS Hub
 
 WorldWideView Rust data-source package for `arcgis.9fea92b48759.l5`.
 

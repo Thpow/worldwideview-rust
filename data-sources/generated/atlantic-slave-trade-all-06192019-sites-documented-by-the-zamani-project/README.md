@@ -1,4 +1,4 @@
-# Atlantic_Slave_Trade_all_06192019: Sites documented by the Zamani Project
+# Sites documented by the Zamani Project
 
 WorldWideView Rust data-source package for `arcgis.acb59f72def2.l0`.
 

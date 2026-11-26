@@ -1,4 +1,4 @@
-# GWSI_Layers: Drought_Index_Sites
+# GWSI Layers — Drought Index Sites
 
 WorldWideView Rust data-source package for `arcgis.9993edc0d16d.l1`.
 

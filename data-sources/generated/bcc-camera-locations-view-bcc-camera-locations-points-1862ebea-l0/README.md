@@ -1,4 +1,4 @@
-# BCC_Camera_Locations view: BCC_Camera_Locations_points
+# BCC Camera Locations view — BCC Camera Locations points
 
 WorldWideView Rust data-source package for `arcgis.1862ebeaa792.l0`.
 

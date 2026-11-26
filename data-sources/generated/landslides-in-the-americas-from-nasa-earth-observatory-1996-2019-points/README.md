@@ -1,4 +1,4 @@
-# Landslides in the Americas from NASA Earth Observatory 1996-2019 (points): Landslides
+# Landslides
 
 WorldWideView Rust data-source package for `arcgis.74d988387151.l2`.
 

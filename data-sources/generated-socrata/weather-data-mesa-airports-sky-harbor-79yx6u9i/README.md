@@ -1,4 +1,4 @@
-# Weather Data: Mesa Airports & Sky Harbor
+# Weather Data — Mesa Airports & Sky Harbor
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

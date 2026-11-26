@@ -1,4 +1,4 @@
-# School District: SchoolDistrict
+# School District (maps.nyc.data)
 
 WorldWideView Rust data-source package for `arcgis.5058720ff5cb.l0`.
 

@@ -1,4 +1,4 @@
-# Maine Department of Inland Fisheries and Wildlife Regional Boundaries Layer: MDIFW Regional Boundaries
+# Maine Department of Inland Fisheries and Wildlife Regional Boundaries Layer — MDIFW Regional
 
 WorldWideView Rust data-source package for `arcgis.4f941f8cda93.l0`.
 

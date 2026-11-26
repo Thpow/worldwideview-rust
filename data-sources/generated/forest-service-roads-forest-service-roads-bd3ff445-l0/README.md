@@ -1,4 +1,4 @@
-# Forest Service Roads: Forest Service Roads
+# Forest Service Roads
 
 WorldWideView Rust data-source package for `arcgis.bd3ff445e8f7.l0`.
 

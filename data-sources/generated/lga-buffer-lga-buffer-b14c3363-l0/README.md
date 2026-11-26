@@ -1,4 +1,4 @@
-# LGA buffer: LGA buffer
+# LGA buffer
 
 WorldWideView Rust data-source package for `arcgis.b14c3363e36b.l0`.
 

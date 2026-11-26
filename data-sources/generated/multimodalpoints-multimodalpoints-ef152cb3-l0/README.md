@@ -1,4 +1,4 @@
-# MultiModalPoints: MultiModalPoints
+# Multi Modal Points
 
 WorldWideView Rust data-source package for `arcgis.ef152cb322ac.l0`.
 

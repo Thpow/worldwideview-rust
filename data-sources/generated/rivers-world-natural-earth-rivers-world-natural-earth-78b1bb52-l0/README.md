@@ -1,4 +1,4 @@
-# Rivers_World_Natural_Earth: Rivers_World_Natural_Earth
+# Rivers World Natural Earth
 
 WorldWideView Rust data-source package for `arcgis.78b1bb5219bf.l0`.
 

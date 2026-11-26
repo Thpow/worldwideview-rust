@@ -1,4 +1,4 @@
-# UWPublicAccessSOW2019: Water Supply Project Point
+# UW Public Access SOW2019 — Water Supply Project Point
 
 WorldWideView Rust data-source package for `arcgis.55b62ad27bfb.l0`.
 

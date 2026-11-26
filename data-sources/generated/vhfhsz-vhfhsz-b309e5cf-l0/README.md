@@ -1,4 +1,4 @@
-# VHFHSZ: VHFHSZ
+# Vhfhsz
 
 WorldWideView Rust data-source package for `arcgis.b309e5cf09fb.l0`.
 

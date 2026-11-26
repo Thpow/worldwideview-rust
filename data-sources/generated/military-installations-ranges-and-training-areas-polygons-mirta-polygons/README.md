@@ -1,4 +1,4 @@
-# Military Installations, Ranges, and Training Areas - Polygons: MIRTA_Polygons_B
+# Military Installations, Ranges, and Training Areas - Polygons — MIRTA Polygons B
 
 WorldWideView Rust data-source package for `arcgis.d378c3593d60.l0`.
 

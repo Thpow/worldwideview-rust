@@ -1,4 +1,4 @@
-# County Boundary: County Boundary
+# County Boundary
 
 WorldWideView Rust data-source package for `arcgis.157ba160fd6d.l0`.
 

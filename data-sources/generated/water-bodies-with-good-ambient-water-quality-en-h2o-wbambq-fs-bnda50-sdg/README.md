@@ -1,4 +1,4 @@
-# Water bodies with good ambient water quality (EN_H2O_WBAMBQ_FS): BNDA50_SDG_6_3_2_new
+# Water bodies with good ambient water quality (EN H2O Wbambq FS) — BNDA50 SDG 6 3 2 new
 
 WorldWideView Rust data-source package for `arcgis.12161aa5ddaf.l0`.
 

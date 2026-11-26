@@ -1,4 +1,4 @@
-# Marine Corps Marathon Mile Markers: Marine Corps Marathon Mile Markers
+# Marine Corps Marathon Mile Markers
 
 WorldWideView Rust data-source package for `arcgis.6329931e2421.l0`.
 

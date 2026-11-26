@@ -1,4 +1,4 @@
-# International Border: International Border
+# International Border
 
 WorldWideView Rust data-source package for `arcgis.8e7ab367d6ee.l0`.
 

@@ -1,4 +1,4 @@
-# Emergency Post Wildfire Geohazard Assessment BGC 2023: Geohazard Area of Interest – Rockfall and Shallow Landslide
+# Emergency Post Wildfire Geohazard Assessment BGC 2023 — Geohazard Area of Interest – Rockfall
 
 WorldWideView Rust data-source package for `arcgis.33e7042d41f6.l1`.
 

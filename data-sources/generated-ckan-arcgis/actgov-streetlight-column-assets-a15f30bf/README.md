@@ -1,4 +1,4 @@
-# ACTGOV Streetlight Column Assets: ACTGOV Streetlight Column Assets
+# ACTGOV Streetlight Column Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

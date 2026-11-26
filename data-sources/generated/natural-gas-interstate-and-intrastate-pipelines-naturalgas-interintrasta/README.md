@@ -1,4 +1,4 @@
-# Natural Gas Interstate and Intrastate Pipelines: NaturalGas_InterIntrastate_Pipelines_US_EIA
+# Natural Gas Interstate and Intrastate Pipelines — NaturalGas Inter Intrastate Pipelines US EIA
 
 WorldWideView Rust data-source package for `arcgis.9833ca6c8103.l0`.
 

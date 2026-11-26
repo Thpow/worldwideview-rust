@@ -1,4 +1,4 @@
-# City Of Moreton Bay Property Boundaries: Property Boundaries
+# City Of Moreton Bay Property Boundaries
 
 WorldWideView Rust data-source package for `arcgis.be1d48c1e876.l0`.
 

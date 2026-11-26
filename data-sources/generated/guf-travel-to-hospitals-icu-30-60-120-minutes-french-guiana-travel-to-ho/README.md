@@ -1,4 +1,4 @@
-# GUF_Travel__to_Hospitals__ICU_(30_60_120_Minutes): French_Guiana_Travel__to_Hospitals__ICU_(30_60_120_Minutes)
+# GUF Travel to Hospitals ICU (30 60 120 Minutes) — French Guiana Travel to Hospitals ICU (30 60
 
 WorldWideView Rust data-source package for `arcgis.30a75b75ab1d.l0`.
 

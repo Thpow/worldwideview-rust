@@ -1,4 +1,4 @@
-# Airport_Beats: Airport Beats
+# Airport Beats
 
 WorldWideView Rust data-source package for `arcgis.5785a78e33f7.l0`.
 

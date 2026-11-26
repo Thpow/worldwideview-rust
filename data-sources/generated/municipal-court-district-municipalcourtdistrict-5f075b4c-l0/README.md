@@ -1,4 +1,4 @@
-# Municipal Court District: MunicipalCourtDistrict
+# Municipal Court District
 
 WorldWideView Rust data-source package for `arcgis.5f075b4cbe1a.l0`.
 

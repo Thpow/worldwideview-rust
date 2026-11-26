@@ -1,4 +1,4 @@
-# Class II Wells: Class II Wells
+# Class II Wells
 
 WorldWideView Rust data-source package for `arcgis.a57039857480.l0`.
 

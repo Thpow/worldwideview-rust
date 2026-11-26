@@ -1,4 +1,4 @@
-# Trade Permits: TradePermits
+# Trade Permits
 
 WorldWideView Rust data-source package for `arcgis.c6843aba128b.l0`.
 

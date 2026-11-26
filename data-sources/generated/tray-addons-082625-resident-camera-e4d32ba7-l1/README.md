@@ -1,4 +1,4 @@
-# Tray_Addons_082625: Resident Camera
+# Tray Addons 082625 — Resident Camera
 
 WorldWideView Rust data-source package for `arcgis.e4d32ba7e2c9.l1`.
 

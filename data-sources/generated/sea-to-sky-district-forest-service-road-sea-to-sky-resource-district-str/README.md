@@ -1,4 +1,4 @@
-# Sea to Sky District Forest Service Road: Sea to Sky Resource District Structures 
+# Sea to Sky District Forest Service Road — Sea to Sky Resource District Structures
 
 WorldWideView Rust data-source package for `arcgis.896ec3305f9f.l0`.
 

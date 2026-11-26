@@ -1,4 +1,4 @@
-# UU Sewer treatment plant: Sewer Treatment Plant
+# UU Sewer treatment plant
 
 WorldWideView Rust data-source package for `arcgis.421e21b668f5.l0`.
 

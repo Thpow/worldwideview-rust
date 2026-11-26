@@ -1,4 +1,4 @@
-# Flood Prone Soils: Flood Prone Soils
+# Flood Prone Soils
 
 WorldWideView Rust data-source package for `arcgis.44a436867c4a.l0`.
 

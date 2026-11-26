@@ -1,4 +1,4 @@
-# BIA Regions: BIA Regions
+# BIA Regions
 
 WorldWideView Rust data-source package for `arcgis.a9be4c360a15.l0`.
 

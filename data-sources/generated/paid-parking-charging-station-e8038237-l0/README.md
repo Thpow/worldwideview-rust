@@ -1,4 +1,4 @@
-# Paid Parking: Charging Station
+# Paid Parking — Charging Station
 
 WorldWideView Rust data-source package for `arcgis.e8038237c4cc.l0`.
 

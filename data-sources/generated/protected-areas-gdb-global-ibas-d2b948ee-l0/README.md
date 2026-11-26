@@ -1,4 +1,4 @@
-# Protected_areas_gdb: Global_IBAs
+# Protected areas — Global IBAs
 
 WorldWideView Rust data-source package for `arcgis.d2b948ee380d.l0`.
 

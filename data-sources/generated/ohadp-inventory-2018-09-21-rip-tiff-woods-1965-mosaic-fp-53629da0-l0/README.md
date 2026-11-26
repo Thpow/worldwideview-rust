@@ -1,4 +1,4 @@
-# OHADP_Inventory_2018_09_21: RIP_TIFF_Woods_1965_mosaic_FP
+# RIP TIFF Woods 1965 mosaic FP
 
 WorldWideView Rust data-source package for `arcgis.53629da096b3.l0`.
 

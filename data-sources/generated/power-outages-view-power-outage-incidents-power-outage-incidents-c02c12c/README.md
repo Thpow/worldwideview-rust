@@ -1,4 +1,4 @@
-# Power_Outages_(View) - Power Outage Incidents: Power Outage Incidents
+# Power Outages (View) - Power Outage Incidents
 
 WorldWideView Rust data-source package for `arcgis.c02c12c78db2.l0`.
 

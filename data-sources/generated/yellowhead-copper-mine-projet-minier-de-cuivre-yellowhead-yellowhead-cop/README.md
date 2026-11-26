@@ -1,4 +1,4 @@
-# Yellowhead Copper Mine / Projet minier de cuivre Yellowhead : Yellowhead Copper Project
+# Yellowhead Copper Mine / Projet minier de cuivre Yellowhead — Yellowhead Copper Project
 
 WorldWideView Rust data-source package for `arcgis.e4d6c27f4c82.l0`.
 

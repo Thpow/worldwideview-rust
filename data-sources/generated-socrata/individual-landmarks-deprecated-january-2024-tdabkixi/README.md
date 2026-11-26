@@ -1,4 +1,4 @@
-# Individual Landmarks (Deprecated January 2024)
+# Individual Landmarks ( January 2024)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

@@ -1,4 +1,4 @@
-# PM10: PM10 Nonattainment Areas
+# PM10 — PM10 Nonattainment Areas
 
 WorldWideView Rust data-source package for `arcgis.37ce84b92346.l0`.
 

@@ -1,4 +1,4 @@
-# COVID19 Cases in Lake County Municipalities_WFL1: LC_COVID19_Cases_Municipalities_Final
+# COVID19 Cases in Lake County Municipalities — LC COVID19 Cases Municipalities Final
 
 WorldWideView Rust data-source package for `arcgis.497c5f0e0e84.l0`.
 

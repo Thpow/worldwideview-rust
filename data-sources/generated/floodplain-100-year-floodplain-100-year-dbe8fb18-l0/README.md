@@ -1,4 +1,4 @@
-# Floodplain - 100 Year: Floodplain - 100 Year
+# Floodplain - 100 Year
 
 WorldWideView Rust data-source package for `arcgis.dbe8fb189d74.l0`.
 

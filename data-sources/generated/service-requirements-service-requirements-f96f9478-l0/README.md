@@ -1,4 +1,4 @@
-# Service Requirements: Service Requirements
+# Service Requirements
 
 WorldWideView Rust data-source package for `arcgis.f96f94789827.l0`.
 

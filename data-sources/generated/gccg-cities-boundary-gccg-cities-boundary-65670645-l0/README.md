@@ -1,4 +1,4 @@
-# GCCG Cities Boundary: GCCG_Cities_Boundary
+# GCCG Cities Boundary
 
 WorldWideView Rust data-source package for `arcgis.656706459087.l0`.
 

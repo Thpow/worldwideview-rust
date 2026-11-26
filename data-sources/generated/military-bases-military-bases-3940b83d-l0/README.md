@@ -1,4 +1,4 @@
-# Military Bases: Military Bases
+# Military Bases
 
 WorldWideView Rust data-source package for `arcgis.3940b83dea37.l0`.
 

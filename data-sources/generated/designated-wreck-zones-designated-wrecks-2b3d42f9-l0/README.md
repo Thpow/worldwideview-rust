@@ -1,4 +1,4 @@
-# Designated_Wreck_Zones: Designated_Wrecks
+# Designated Wreck Zones — Designated Wrecks
 
 WorldWideView Rust data-source package for `arcgis.2b3d42f9135a.l0`.
 

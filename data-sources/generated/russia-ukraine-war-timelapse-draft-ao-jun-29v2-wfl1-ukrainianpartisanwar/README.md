@@ -1,4 +1,4 @@
-# Russia Ukraine War Timelapse Draft AO JUN 29v2_WFL1: UkrainianPartisanWarfare
+# Russia Ukraine War Timelapse AO JUN 29v2 — Ukrainian Partisan Warfare
 
 WorldWideView Rust data-source package for `arcgis.eb507e3bb514.l0`.
 

@@ -1,4 +1,4 @@
-# BaseData_gdb: FacilitySitePoint
+# BaseData — Facility Site Point
 
 WorldWideView Rust data-source package for `arcgis.926b0ba778e5.l3`.
 

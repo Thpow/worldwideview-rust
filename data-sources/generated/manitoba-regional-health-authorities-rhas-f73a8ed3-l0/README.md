@@ -1,4 +1,4 @@
-# Manitoba Regional Health Authorities: RHAs
+# Manitoba Regional Health Authorities — RHAs
 
 WorldWideView Rust data-source package for `arcgis.f73a8ed3aa6d.l0`.
 

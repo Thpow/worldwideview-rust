@@ -1,4 +1,4 @@
-# EPI MicroPlanning Module 1: Vaccination_Sites
+# EPI Micro Planning Module 1 — Vaccination Sites
 
 WorldWideView Rust data-source package for `arcgis.b13d57a86719.l2`.
 

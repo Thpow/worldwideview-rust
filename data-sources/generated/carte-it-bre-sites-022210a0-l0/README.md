@@ -1,4 +1,4 @@
-# Carte IT BRE: sites
+# Carte IT BRE — sites
 
 WorldWideView Rust data-source package for `arcgis.022210a0e9d5.l0`.
 

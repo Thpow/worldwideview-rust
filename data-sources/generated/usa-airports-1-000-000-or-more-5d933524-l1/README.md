@@ -1,4 +1,4 @@
-# USA Airports: 1,000,000 or more
+# USA Airports — 1,000,000 or more
 
 WorldWideView Rust data-source package for `arcgis.5d9335240674.l1`.
 

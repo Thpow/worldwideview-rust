@@ -1,4 +1,4 @@
-# OM1a_Airport_Environs_Adopted: Satellite Ground Station
+# OM1a Airport Environs Adopted — Satellite Ground Station
 
 WorldWideView Rust data-source package for `arcgis.7f397e6f2148.l2`.
 

@@ -1,4 +1,4 @@
-# IsraeliEvacuationZone: Israeli Evacuation Zone
+# Israeli Evacuation Zone
 
 WorldWideView Rust data-source package for `arcgis.c09a66e79a9e.l0`.
 

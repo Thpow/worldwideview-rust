@@ -1,4 +1,4 @@
-# ACT Canopy Cover 2020 1m PADDYS: ACT Canopy Cover 2020 1m PADDYS
+# ACT Canopy Cover 2020 1m Paddys
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

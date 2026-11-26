@@ -1,4 +1,4 @@
-# LAKE AND POLK COUNTY ADDITIONAL LAYERS: GROVELAND RANCH ACRES GATE ACCESS
+# LAKE AND POLK County Additional Layers — Groveland RANCH ACRES GATE Access
 
 WorldWideView Rust data-source package for `arcgis.a33f9a3cfd5a.l4`.
 

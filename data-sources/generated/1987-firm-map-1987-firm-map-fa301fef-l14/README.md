@@ -1,4 +1,4 @@
-# 1987 FIRM Map: 1987_FIRM_Map
+# 1987 FIRM Map
 
 WorldWideView Rust data-source package for `arcgis.fa301fef94f0.l14`.
 

@@ -1,4 +1,4 @@
-# Subtation_Chugoku_div: 変電所
+# Subtation Chugoku div — 変電所
 
 WorldWideView Rust data-source package for `arcgis.b96954c3807c.l0`.
 

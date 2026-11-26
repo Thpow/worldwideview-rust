@@ -1,4 +1,4 @@
-# Earthquakes (Last 30 Days): Events by Magnitude
+# Earthquakes (Last 30 Days) — Events by Magnitude
 
 WorldWideView Rust data-source package for `arcgis.7ab51f91c537.l0`.
 

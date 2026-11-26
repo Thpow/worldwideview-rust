@@ -1,4 +1,4 @@
-# Accidentologie : base victimes
+# Accidentologie — base victimes
 
 WorldWideView data-source package generated from an OpenDataSoft portal.
 

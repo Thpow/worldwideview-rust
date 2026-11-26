@@ -1,4 +1,4 @@
-# Lindsay Secondary Plan F1 Land Use AppID_0000: Watercourses
+# Lindsay Secondary Plan F1 Land Use AppID 0000 — Watercourses
 
 WorldWideView Rust data-source package for `arcgis.8e843153a9a8.l2`.
 

@@ -1,4 +1,4 @@
-# South Carolina Beach Access Points 2023: BeachAccessPoints_DHEC2023
+# South Carolina Beach Access Points 2023 — Beach Access Points DHEC2023
 
 WorldWideView Rust data-source package for `arcgis.5a18f4d2b5e6.l0`.
 

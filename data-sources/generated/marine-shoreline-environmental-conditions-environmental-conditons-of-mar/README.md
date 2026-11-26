@@ -1,4 +1,4 @@
-# Marine Shoreline Environmental Conditions: Environmental conditons of marine shorelines
+# Marine Shoreline Environmental Conditions — Environmental conditons of marine shorelines
 
 WorldWideView Rust data-source package for `arcgis.8ddf7142e89f.l0`.
 

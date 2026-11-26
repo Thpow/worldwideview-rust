@@ -1,4 +1,4 @@
-# Lakes: GISDATA.DBO.HYDR_Lakes
+# HYDR Lakes
 
 WorldWideView Rust data-source package for `arcgis.65d38fdb10c5.l0`.
 

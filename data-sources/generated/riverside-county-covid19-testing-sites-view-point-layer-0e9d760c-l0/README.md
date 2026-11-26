@@ -1,4 +1,4 @@
-# Riverside County COVID19 Testing Sites_View: Point layer
+# Riverside County COVID19 Testing Sites View — Point layer
 
 WorldWideView Rust data-source package for `arcgis.0e9d760cff82.l0`.
 

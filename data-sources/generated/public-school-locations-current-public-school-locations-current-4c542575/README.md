@@ -1,4 +1,4 @@
-# Public School Locations - Current: Public School Locations - Current
+# Public School Locations - Current
 
 WorldWideView Rust data-source package for `arcgis.4c5425750a33.l0`.
 

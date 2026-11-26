@@ -1,4 +1,4 @@
-# NHD Areas: NHD_Areas
+# NHD Areas
 
 WorldWideView Rust data-source package for `arcgis.f23e5a9a6571.l0`.
 

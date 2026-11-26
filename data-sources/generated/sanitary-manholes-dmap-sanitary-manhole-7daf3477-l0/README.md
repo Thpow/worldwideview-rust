@@ -1,4 +1,4 @@
-# Sanitary manholes DMAP: SANITARY_MANHOLE
+# Sanitary manholes DMAP — Sanitary Manhole
 
 WorldWideView Rust data-source package for `arcgis.7daf3477675f.l0`.
 

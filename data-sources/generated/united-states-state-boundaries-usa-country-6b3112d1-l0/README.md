@@ -1,4 +1,4 @@
-# United States State Boundaries: USA_Country
+# United States State Boundaries — USA Country
 
 WorldWideView Rust data-source package for `arcgis.6b3112d1c226.l0`.
 

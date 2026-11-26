@@ -1,4 +1,4 @@
-# Los Angeles County (AGOL) : KinderGarten (more than 100 students)
+# Los Angeles County (AGOL) — Kinder Garten (more than 100 students)
 
 WorldWideView Rust data-source package for `arcgis.45807c9eab62.l1`.
 

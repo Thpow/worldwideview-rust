@@ -1,4 +1,4 @@
-# UTA_Transit_gdb: UTA_Stops
+# UTA Transit — UTA Stops
 
 WorldWideView Rust data-source package for `arcgis.3db0e25d0ed4.l1`.
 

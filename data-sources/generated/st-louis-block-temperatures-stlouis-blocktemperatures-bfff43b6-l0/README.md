@@ -1,4 +1,4 @@
-# St Louis Block Temperatures: StLouis_BlockTemperatures
+# St Louis Block Temperatures
 
 WorldWideView Rust data-source package for `arcgis.bfff43b6004b.l0`.
 

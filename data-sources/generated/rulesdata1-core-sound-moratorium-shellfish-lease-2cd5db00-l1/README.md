@@ -1,4 +1,4 @@
-# RulesData1: Core Sound Moratorium - Shellfish Lease
+# RulesData1 — Core Sound Moratorium - Shellfish Lease
 
 WorldWideView Rust data-source package for `arcgis.2cd5db0094ed.l1`.
 

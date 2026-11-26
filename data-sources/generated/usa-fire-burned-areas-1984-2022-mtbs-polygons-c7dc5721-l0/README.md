@@ -1,4 +1,4 @@
-# USA Fire Burned Areas 1984 - 2022: MTBS_Polygons
+# MTBS Polygons
 
 WorldWideView Rust data-source package for `arcgis.c7dc5721f6ab.l0`.
 

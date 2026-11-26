@@ -1,4 +1,4 @@
-# B.C. COVID-19 Cases by Health Authority (Retired): COVID19_Cases_by_BC_Health_Authority
+# B.C. COVID-19 Cases by Health Authority (Retired) — COVID19 Cases by BC Health Authority
 
 WorldWideView Rust data-source package for `arcgis.f7d1318260b1.l0`.
 

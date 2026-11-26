@@ -1,4 +1,4 @@
-# City Plan 2014 — Regional infrastructure corridors and substations overlay — Major Transport Infrastructure: City Plan 2
+# City Plan 2014 — Regional infrastructure corridors and substations overlay — Major Transport
 
 WorldWideView Rust data-source package for `arcgis.4c2e0062883f.l0`.
 

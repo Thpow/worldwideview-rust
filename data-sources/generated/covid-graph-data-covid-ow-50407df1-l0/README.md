@@ -1,4 +1,4 @@
-# COVID_Graph_Data: COVID_OW
+# COVID Graph Data — COVID OW
 
 WorldWideView Rust data-source package for `arcgis.50407df1b562.l0`.
 

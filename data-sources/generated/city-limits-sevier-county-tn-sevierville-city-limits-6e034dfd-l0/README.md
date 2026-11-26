@@ -1,4 +1,4 @@
-# City_Limits_Sevier_County_TN: Sevierville City Limits
+# City Limits Sevier County TN — Sevierville City Limits
 
 WorldWideView Rust data-source package for `arcgis.6e034dfd8741.l0`.
 

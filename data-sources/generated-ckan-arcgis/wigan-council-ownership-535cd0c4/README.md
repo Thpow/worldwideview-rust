@@ -1,4 +1,4 @@
-# Wigan Council Ownership: Council Title Interest
+# Wigan Council Ownership — Council Title Interest
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

@@ -1,4 +1,4 @@
-# ACT Potential Erosion Hazard (Worst scenario): ACT Potential Erosion Hazard (Worst scenario)
+# ACT Potential Erosion Hazard (Worst scenario)
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

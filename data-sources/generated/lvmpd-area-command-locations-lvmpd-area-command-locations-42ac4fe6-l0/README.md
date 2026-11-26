@@ -1,4 +1,4 @@
-# LVMPD Area Command Locations: LVMPD Area Command Locations
+# LVMPD Area Command Locations
 
 WorldWideView Rust data-source package for `arcgis.42ac4fe6b0ef.l0`.
 

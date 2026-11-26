@@ -1,4 +1,4 @@
-# B.C. Health Authority Labels: HA_Labels
+# B.C. Health Authority Labels — HA Labels
 
 WorldWideView Rust data-source package for `arcgis.b0bf00afcdfb.l0`.
 

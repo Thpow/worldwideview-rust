@@ -1,4 +1,4 @@
-# US Historical Fire Perimeters from 2000 - 2018: US_Fire_Perimeters_2018
+# US Fire Perimeters 2018
 
 WorldWideView Rust data-source package for `arcgis.9c407d9f4662.l18`.
 

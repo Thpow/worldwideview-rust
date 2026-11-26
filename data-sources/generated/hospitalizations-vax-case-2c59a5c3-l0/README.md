@@ -1,4 +1,4 @@
-# Hospitalizations_Vax: Case
+# Hospitalizations Vax — Case
 
 WorldWideView Rust data-source package for `arcgis.2c59a5c3c869.l0`.
 

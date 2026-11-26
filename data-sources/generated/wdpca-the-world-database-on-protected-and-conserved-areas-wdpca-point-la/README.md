@@ -1,4 +1,4 @@
-# WDPCA - The World Database on Protected and Conserved Areas: WDPCA_point_Latest
+# WDPCA - The World Database on Protected and Conserved Areas — WDPCA point Latest
 
 WorldWideView Rust data-source package for `arcgis.8664a0d82205.l0`.
 

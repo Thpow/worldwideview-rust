@@ -1,4 +1,4 @@
-# Valley Metro Park and Rides: ParkAndRides
+# Valley Metro Park and Rides
 
 WorldWideView Rust data-source package for `arcgis.53d73b69fc59.l0`.
 

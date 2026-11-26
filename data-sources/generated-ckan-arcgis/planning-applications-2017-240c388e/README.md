@@ -1,4 +1,4 @@
-# Planning Applications 2017: Planning Applications 2017
+# Planning Applications 2017
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

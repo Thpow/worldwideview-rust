@@ -1,4 +1,4 @@
-# Peace River Nuclear Power / Centrale nucléaire de Rivière-la-Paix: ProjectSite_ConsultationBuffer
+# Peace River Nuclear Power / Centrale nucléaire de Rivière-la-Paix — ProjectSite Consultation
 
 WorldWideView Rust data-source package for `arcgis.a2b0a3fca126.l0`.
 

@@ -1,4 +1,4 @@
-# CA Tsunami Hazard Area Brochure: CA_Tsunami_Hazard_Area_Brochure
+# CA Tsunami Hazard Area Brochure
 
 WorldWideView Rust data-source package for `arcgis.c13a870a8aa0.l0`.
 

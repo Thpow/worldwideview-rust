@@ -1,4 +1,4 @@
-# OPS Sectors Open Data: Sectors_upd
+# OPS Sectors Open Data — Sectors upd
 
 WorldWideView Rust data-source package for `arcgis.3b34d8b0a0b3.l0`.
 

@@ -1,4 +1,4 @@
-# Tourism Grants
+# Tourism Grants (data.cityofnewyork.us)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

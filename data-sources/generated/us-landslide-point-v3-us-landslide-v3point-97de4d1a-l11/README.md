@@ -1,4 +1,4 @@
-# US_Landslide_point_v3: US_Landslide_v3point
+# US Landslide point — US Landslide v3point
 
 WorldWideView Rust data-source package for `arcgis.97de4d1aaab1.l11`.
 

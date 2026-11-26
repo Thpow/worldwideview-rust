@@ -1,4 +1,4 @@
-# ECC_Protocol_Study
+# ECC Protocol Study
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

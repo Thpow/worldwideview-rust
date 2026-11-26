@@ -1,4 +1,4 @@
-# Traffic Mitigation Projects (public): Traffic Mitigation Projects (points)
+# Traffic Mitigation Projects (public) — Traffic Mitigation Projects (points)
 
 WorldWideView Rust data-source package for `arcgis.427ea5b076b8.l2`.
 

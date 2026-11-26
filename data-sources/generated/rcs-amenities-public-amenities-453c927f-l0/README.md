@@ -1,4 +1,4 @@
-# RCS_Amenities_PUBLIC: Amenities
+# RCS Amenities Public — Amenities
 
 WorldWideView Rust data-source package for `arcgis.453c927fd23c.l0`.
 

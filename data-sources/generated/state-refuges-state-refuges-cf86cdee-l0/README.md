@@ -1,4 +1,4 @@
-# State Refuges: State Refuges
+# State Refuges
 
 WorldWideView Rust data-source package for `arcgis.cf86cdee76af.l0`.
 

@@ -1,4 +1,4 @@
-# SESPL_T15_AGOL_v2: PublicSchools_SESE_t15
+# SESPL T15 AGOL — Public Schools SESE t15
 
 WorldWideView Rust data-source package for `arcgis.9a3f971abc17.l0`.
 

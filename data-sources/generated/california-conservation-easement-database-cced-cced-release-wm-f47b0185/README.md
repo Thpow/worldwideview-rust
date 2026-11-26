@@ -1,4 +1,4 @@
-# California Conservation Easement Database (CCED): CCED_Release_wm
+# California Conservation Easement Database (CCED) — CCED Release wm
 
 WorldWideView Rust data-source package for `arcgis.f47b0185d140.l0`.
 

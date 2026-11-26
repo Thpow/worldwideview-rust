@@ -1,4 +1,4 @@
-# NZ School Enrolment Zones: NZ School Zone boundaries
+# NZ School Enrolment Zones — NZ School Zone boundaries
 
 WorldWideView Rust data-source package for `arcgis.2effe91b31fc.l0`.
 

@@ -1,4 +1,4 @@
-# Landslide Hazards along River Corridors - Top of internal landslides (steep slopes on top of a smaller slide within a la
+# Landslide Hazards along River Corridors - Top of internal landslides (steep slopes on top of a
 
 WorldWideView Rust data-source package for `arcgis.caf71ea4f75b.l0`.
 

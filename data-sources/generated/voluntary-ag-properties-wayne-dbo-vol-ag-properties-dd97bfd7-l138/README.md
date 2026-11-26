@@ -1,4 +1,4 @@
-# Voluntary AG Properties: wayne.DBO.VOL_AG_PROPERTIES
+# Voluntary AG Properties
 
 WorldWideView Rust data-source package for `arcgis.dd97bfd756f8.l138`.
 

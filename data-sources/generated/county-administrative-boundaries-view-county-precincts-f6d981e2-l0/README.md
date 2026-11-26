@@ -1,4 +1,4 @@
-# county_administrative_boundaries_view: County Precincts
+# county administrative boundaries view — County Precincts
 
 WorldWideView Rust data-source package for `arcgis.f6d981e2ff7b.l0`.
 

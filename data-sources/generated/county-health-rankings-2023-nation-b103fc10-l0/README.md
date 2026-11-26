@@ -1,4 +1,4 @@
-# County Health Rankings 2023: Nation
+# County Health Rankings 2023 — Nation
 
 WorldWideView Rust data-source package for `arcgis.b103fc10c752.l0`.
 

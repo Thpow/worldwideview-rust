@@ -1,4 +1,4 @@
-# All Drugs Offences: All Drugs Offences
+# All Drugs Offences
 
 WorldWideView Rust data-source package for `arcgis.57fe0f88f4a3.l0`.
 

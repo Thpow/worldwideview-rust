@@ -1,4 +1,4 @@
-# BLZ_Travel_from_LAYER_Hospitals_(60_120_Minutes): BLZ_Travel_from_LAYER_Hospitals_(60_120_Minutes)
+# BLZ Travel from LAYER Hospitals (60 120 Minutes)
 
 WorldWideView Rust data-source package for `arcgis.7b99405c5f4a.l0`.
 

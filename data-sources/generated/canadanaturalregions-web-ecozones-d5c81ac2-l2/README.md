@@ -1,4 +1,4 @@
-# CanadaNaturalRegions_Web: Ecozones
+# Canada Natural Regions Web — Ecozones
 
 WorldWideView Rust data-source package for `arcgis.d5c81ac22634.l2`.
 

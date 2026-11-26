@@ -1,4 +1,4 @@
-# BNSF Railway: BNSF_Railway
+# BNSF Railway
 
 WorldWideView Rust data-source package for `arcgis.79e94d20b99e.l0`.
 

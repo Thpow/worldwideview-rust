@@ -1,4 +1,4 @@
-# WFD Cycle 3 TraC water body classifications: WFD Cycle 3 TraC water body classifications
+# WFD Cycle 3 TraC water body classifications
 
 WorldWideView Rust data-source package for `arcgis.d068b539d20c.l20`.
 

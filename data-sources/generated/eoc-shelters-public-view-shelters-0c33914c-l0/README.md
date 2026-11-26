@@ -1,4 +1,4 @@
-# EOC Shelters - Public VIEW: Shelters
+# EOC Shelters - Public VIEW — Shelters
 
 WorldWideView Rust data-source package for `arcgis.0c33914c773c.l0`.
 

@@ -1,4 +1,4 @@
-# soilmu_a_ks041_20220913: soilmu_a_ks041_20220913
+# soilmu a ks041 20220913
 
 WorldWideView Rust data-source package for `arcgis.a7a075e82191.l0`.
 

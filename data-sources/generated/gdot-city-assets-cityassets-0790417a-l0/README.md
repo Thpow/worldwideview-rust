@@ -1,4 +1,4 @@
-# GDOT City Assets: CityAssets
+# GDOT City Assets
 
 WorldWideView Rust data-source package for `arcgis.0790417acbee.l0`.
 

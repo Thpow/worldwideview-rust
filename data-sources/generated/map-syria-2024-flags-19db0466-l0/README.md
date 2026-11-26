@@ -1,4 +1,4 @@
-# Map_Syria_2024: Flags
+# Map Syria 2024 — Flags
 
 WorldWideView Rust data-source package for `arcgis.19db04661495.l0`.
 

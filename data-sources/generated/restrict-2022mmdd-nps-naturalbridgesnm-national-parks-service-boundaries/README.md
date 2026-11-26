@@ -1,4 +1,4 @@
-# RESTRICT_2022MMDD_NPS_NaturalBridgesNM: National Parks Service Boundaries
+# Restrict 2022MMDD NPS Natural Bridges NM — National Parks Service Boundaries
 
 WorldWideView Rust data-source package for `arcgis.23f02033ecf5.l32`.
 

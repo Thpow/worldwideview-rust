@@ -1,4 +1,4 @@
-# Omgevingsdiensten: Omgevingsdiensten
+# Omgevingsdiensten
 
 WorldWideView Rust data-source package for `arcgis.4da213418733.l0`.
 

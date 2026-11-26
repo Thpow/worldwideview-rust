@@ -1,4 +1,4 @@
-# pub MiMorelsApp: Wildfire & Prescribed Fire Locations (occurring in 2025)
+# pub MiMorelsApp — Wildfire & Prescribed Fire Locations (occurring in 2025)
 
 WorldWideView Rust data-source package for `arcgis.6b6ae680e52c.l0`.
 

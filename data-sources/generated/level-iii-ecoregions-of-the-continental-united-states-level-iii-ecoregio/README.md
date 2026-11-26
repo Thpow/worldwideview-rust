@@ -1,4 +1,4 @@
-# Level III Ecoregions of the Continental United States: Level III Ecoregion Polygons
+# Level III Ecoregions of the Continental United States — Level III Ecoregion Polygons
 
 WorldWideView Rust data-source package for `arcgis.1a3293947d1d.l0`.
 

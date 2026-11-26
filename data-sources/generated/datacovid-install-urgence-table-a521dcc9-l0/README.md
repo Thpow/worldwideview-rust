@@ -1,4 +1,4 @@
-# DataCovid: Install_Urgence_Table
+# DataCovid — Install Urgence Table
 
 WorldWideView Rust data-source package for `arcgis.a521dcc95b61.l0`.
 

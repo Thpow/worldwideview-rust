@@ -1,4 +1,4 @@
-# SWPP: Surface Water Protection Program Streams
+# SWPP — Surface Water Protection Program Streams
 
 WorldWideView Rust data-source package for `arcgis.871f4f55be47.l0`.
 

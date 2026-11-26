@@ -1,4 +1,4 @@
-# Legend Layer: Mineral Occurrences
+# Legend Layer — Mineral Occurrences
 
 WorldWideView Rust data-source package for `arcgis.139752e40d0d.l3`.
 

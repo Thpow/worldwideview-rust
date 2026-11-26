@@ -1,4 +1,4 @@
-# 2026 NHDES Healthy Swimming Mapper : Beach Mapper Points
+# 2026 NHDES Healthy Swimming Mapper — Beach Mapper Points
 
 WorldWideView Rust data-source package for `arcgis.25c31a6d0713.l0`.
 

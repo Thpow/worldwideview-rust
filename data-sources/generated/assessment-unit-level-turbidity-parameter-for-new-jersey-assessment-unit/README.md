@@ -1,4 +1,4 @@
-# Assessment Unit Level Turbidity Parameter for New Jersey: Assessment Unit Level Turbidity Parameter
+# Assessment Unit Level Turbidity Parameter for New Jersey — Assessment Unit Level Turbidity
 
 WorldWideView Rust data-source package for `arcgis.d55b9a37d16f.l102`.
 

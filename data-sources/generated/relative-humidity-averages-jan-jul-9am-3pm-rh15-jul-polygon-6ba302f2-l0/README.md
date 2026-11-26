@@ -1,4 +1,4 @@
-# Relative Humidity Averages (Jan & Jul, 9am & 3pm): RH15_Jul_Polygon
+# Relative Humidity Averages (Jan & Jul, 9am & 3pm) — RH15 Jul Polygon
 
 WorldWideView Rust data-source package for `arcgis.6ba302f29fcc.l0`.
 

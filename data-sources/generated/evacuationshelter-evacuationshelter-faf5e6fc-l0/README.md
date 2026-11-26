@@ -1,4 +1,4 @@
-# EvacuationShelter: EvacuationShelter
+# Evacuation Shelter
 
 WorldWideView Rust data-source package for `arcgis.faf5e6fc613e.l0`.
 

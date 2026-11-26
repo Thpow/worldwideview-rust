@@ -1,4 +1,4 @@
-# Paradise Camp Fire Perimeter: A__4326__US_Paradise__CampFirePerimeter
+# A 4326 US Paradise Camp Fire Perimeter
 
 WorldWideView Rust data-source package for `arcgis.b1ab396d7098.l4`.
 

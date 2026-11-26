@@ -1,4 +1,4 @@
-# FloodNet: Sensor Deployment Metadata
+# FloodNet — Sensor Deployment Metadata
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

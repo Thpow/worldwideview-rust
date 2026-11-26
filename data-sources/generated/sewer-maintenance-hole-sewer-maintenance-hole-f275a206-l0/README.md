@@ -1,4 +1,4 @@
-# Sewer Maintenance Hole: Sewer Maintenance Hole
+# Sewer Maintenance Hole
 
 WorldWideView Rust data-source package for `arcgis.f275a206d526.l0`.
 

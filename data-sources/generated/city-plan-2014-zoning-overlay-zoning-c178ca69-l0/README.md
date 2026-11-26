@@ -1,4 +1,4 @@
-# City Plan 2014 — Zoning overlay: Zoning
+# City Plan 2014 — Zoning overlay — Zoning
 
 WorldWideView Rust data-source package for `arcgis.c178ca691785.l0`.
 

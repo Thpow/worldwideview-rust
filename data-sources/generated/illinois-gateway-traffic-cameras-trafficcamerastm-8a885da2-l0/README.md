@@ -1,4 +1,4 @@
-# Illinois Gateway Traffic Cameras: TrafficCamerasTM
+# Illinois Gateway Traffic Cameras — Traffic Cameras TM
 
 WorldWideView Rust data-source package for `arcgis.8a885da23dfb.l0`.
 

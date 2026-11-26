@@ -1,4 +1,4 @@
-# Trail Centerlines - Open Data: TrailCenterlines_OpenData_View
+# Trail Centerlines - Open Data — Trail Centerlines OpenData View
 
 WorldWideView Rust data-source package for `arcgis.d0bfcfdb216f.l0`.
 

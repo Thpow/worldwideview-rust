@@ -1,4 +1,4 @@
-# VFD_Incident_Basic_Module_(Public): VFD_Incident_Basic_Module
+# VFD Incident Basic Module (Public) — VFD Incident Basic Module
 
 WorldWideView Rust data-source package for `arcgis.97937ca70f50.l52`.
 

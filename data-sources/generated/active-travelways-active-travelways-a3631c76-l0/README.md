@@ -1,4 +1,4 @@
-# Active Travelways: Active Travelways
+# Active Travelways
 
 WorldWideView Rust data-source package for `arcgis.a3631c7664ef.l0`.
 

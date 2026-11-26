@@ -1,4 +1,4 @@
-# Data - Manitoba Influenza Surveillance Report 2019-2020: Influenza_Outbreak_Locations_in_Manitoba
+# Influenza Outbreak Locations in Manitoba
 
 WorldWideView Rust data-source package for `arcgis.6c7c20bafbd6.l4`.
 

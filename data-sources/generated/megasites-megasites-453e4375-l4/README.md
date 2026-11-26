@@ -1,4 +1,4 @@
-# Megasites: Megasites
+# Megasites
 
 WorldWideView Rust data-source package for `arcgis.453e4375a174.l4`.
 

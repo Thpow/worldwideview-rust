@@ -1,4 +1,4 @@
-# Article4DirectionArea: Article 4 Direction Area
+# Article 4 Direction Area
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

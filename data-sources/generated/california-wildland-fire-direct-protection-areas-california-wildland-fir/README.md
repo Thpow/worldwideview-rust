@@ -1,4 +1,4 @@
-# California Wildland Fire Direct Protection Areas: California Wildland Fire Direct Protection Areas
+# California Wildland Fire Direct Protection Areas
 
 WorldWideView Rust data-source package for `arcgis.c30d1f923212.l0`.
 

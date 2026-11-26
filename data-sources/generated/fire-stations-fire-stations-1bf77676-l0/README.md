@@ -1,4 +1,4 @@
-# Fire Stations: Fire Stations
+# Fire Stations
 
 WorldWideView Rust data-source package for `arcgis.1bf776763a2d.l0`.
 

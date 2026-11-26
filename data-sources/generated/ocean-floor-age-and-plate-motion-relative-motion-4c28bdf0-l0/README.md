@@ -1,4 +1,4 @@
-# Ocean floor age and plate motion: Relative Motion 
+# Ocean floor age and plate motion — Relative Motion
 
 WorldWideView Rust data-source package for `arcgis.4c28bdf067c0.l0`.
 

@@ -1,4 +1,4 @@
-# Idaho Recreation Trails: Points of Interest
+# Idaho Recreation Trails — Points of Interest
 
 WorldWideView Rust data-source package for `arcgis.5a08280a853b.l130`.
 

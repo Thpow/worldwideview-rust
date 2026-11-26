@@ -1,4 +1,4 @@
-# Fire Protection Response Area (Deprecated): CA_FRAP_BND_FIRE_PROTECTION_RESPONSE_AREA
+# CA FRAP BND FIRE Protection Response AREA
 
 WorldWideView Rust data-source package for `arcgis.6cb59085c574.l0`.
 

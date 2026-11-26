@@ -1,4 +1,4 @@
-# USGS Watershed Boundary Dataset (WBD) HUC8, California Vicinity: USGS Watershed Boundary Dataset (WBD) HUC8, California 
+# USGS Watershed Boundary Dataset (WBD) HUC8, California Vicinity — USGS Watershed Boundary
 
 WorldWideView Rust data-source package for `arcgis.a98ef9ead82a.l0`.
 

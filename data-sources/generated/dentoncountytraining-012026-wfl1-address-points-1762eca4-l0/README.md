@@ -1,4 +1,4 @@
-# DentonCountyTraining_012026_WFL1: Address Points
+# Denton County Training 012026 — Address Points
 
 WorldWideView Rust data-source package for `arcgis.1762eca41913.l0`.
 

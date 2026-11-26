@@ -1,4 +1,4 @@
-# LIS_Planning: Zoning
+# LIS Planning — Zoning
 
 WorldWideView Rust data-source package for `arcgis.ba996a548cdb.l3`.
 

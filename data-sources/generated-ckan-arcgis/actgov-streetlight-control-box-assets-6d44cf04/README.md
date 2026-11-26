@@ -1,4 +1,4 @@
-# ACTGOV Streetlight Control Box Assets: ACTGOV Streetlight Control Box Assets
+# ACTGOV Streetlight Control Box Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

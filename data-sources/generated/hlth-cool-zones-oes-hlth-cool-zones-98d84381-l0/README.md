@@ -1,4 +1,4 @@
-# HLTH_COOL_ZONES_OES: HLTH_COOL_ZONES
+# HLTH COOL ZONES OES — HLTH COOL ZONES
 
 WorldWideView Rust data-source package for `arcgis.98d843810d8e.l0`.
 

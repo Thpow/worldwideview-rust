@@ -1,4 +1,4 @@
-# ACS Housing Costs Variables - Boundaries: State
+# ACS Housing Costs Variables - Boundaries — State
 
 WorldWideView Rust data-source package for `arcgis.9c7647840d65.l0`.
 

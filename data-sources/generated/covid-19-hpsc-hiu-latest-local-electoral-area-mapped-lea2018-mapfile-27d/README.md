@@ -1,4 +1,4 @@
-# COVID-19 HPSC HIU Latest Local Electoral Area Mapped: LEA2018_MapFile
+# COVID-19 HPSC HIU Latest Local Electoral Area Mapped — LEA2018 MapFile
 
 WorldWideView Rust data-source package for `arcgis.27d401c9ae08.l0`.
 

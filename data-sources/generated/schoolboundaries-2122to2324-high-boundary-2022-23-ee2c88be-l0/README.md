@@ -1,4 +1,4 @@
-# SchoolBoundaries_2122to2324: High Boundary 2022-23
+# High Boundary 2022-23
 
 WorldWideView Rust data-source package for `arcgis.ee2c88bed485.l0`.
 

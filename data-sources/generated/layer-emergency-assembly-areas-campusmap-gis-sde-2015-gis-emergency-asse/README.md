@@ -1,4 +1,4 @@
-# Layer - Emergency_Assembly_Areas_CampusMap: gis_sde_2015.GIS.Emergency_Assembly_Areas
+# Layer - Emergency Assembly Areas CampusMap — gis 2015.GIS.Emergency Assembly Areas
 
 WorldWideView Rust data-source package for `arcgis.3b75489a372b.l0`.
 

@@ -1,4 +1,4 @@
-# Milwaukee County Voting Wards: MilwaukeeCounty_VotingWards
+# Milwaukee County Voting Wards
 
 WorldWideView Rust data-source package for `arcgis.df5dde48adea.l35`.
 

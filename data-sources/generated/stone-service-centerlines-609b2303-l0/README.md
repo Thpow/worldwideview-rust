@@ -1,4 +1,4 @@
-# Stone_Service: CENTERLINES
+# Stone Service — Centerlines
 
 WorldWideView Rust data-source package for `arcgis.609b2303573d.l0`.
 

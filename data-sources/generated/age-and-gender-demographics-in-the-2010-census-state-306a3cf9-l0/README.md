@@ -1,4 +1,4 @@
-# Age and Gender Demographics in the 2010 Census: State
+# Age and Gender Demographics in the 2010 Census — State
 
 WorldWideView Rust data-source package for `arcgis.306a3cf93cc5.l0`.
 

@@ -1,4 +1,4 @@
-# Rural Forest Focus Area of King County: Rural Forest Focus Area of King County
+# Rural Forest Focus Area of King County
 
 WorldWideView Rust data-source package for `arcgis.8421fc973f65.l0`.
 

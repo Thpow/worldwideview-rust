@@ -1,4 +1,4 @@
-# Buildings Public: Buildings
+# Buildings Public — Buildings
 
 WorldWideView Rust data-source package for `arcgis.9b378e40a172.l0`.
 

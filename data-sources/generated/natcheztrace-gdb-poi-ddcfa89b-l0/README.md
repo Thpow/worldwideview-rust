@@ -1,4 +1,4 @@
-# NatchezTrace_gdb: POI
+# Natchez Trace — POI
 
 WorldWideView Rust data-source package for `arcgis.ddcfa89b7cdb.l0`.
 

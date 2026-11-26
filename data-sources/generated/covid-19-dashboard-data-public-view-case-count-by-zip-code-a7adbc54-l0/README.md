@@ -1,4 +1,4 @@
-# COVID-19 Dashboard Data PUBLIC VIEW: Case Count by Zip Code
+# COVID-19 Dashboard Data Public VIEW — Case Count by Zip Code
 
 WorldWideView Rust data-source package for `arcgis.a7adbc54e692.l0`.
 

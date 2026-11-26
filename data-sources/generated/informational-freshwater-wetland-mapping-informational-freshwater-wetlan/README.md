@@ -1,4 +1,4 @@
-# Informational Freshwater Wetland Mapping: Informational Freshwater Wetland Mapping
+# Informational Freshwater Wetland Mapping
 
 WorldWideView Rust data-source package for `arcgis.b91e7cf90ba0.l2`.
 

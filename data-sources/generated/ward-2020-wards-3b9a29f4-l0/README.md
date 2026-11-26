@@ -1,4 +1,4 @@
-# Ward 2020: Wards
+# Ward 2020 — Wards
 
 WorldWideView Rust data-source package for `arcgis.3b9a29f49e32.l0`.
 

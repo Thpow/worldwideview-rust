@@ -1,4 +1,4 @@
-# CCPD_Police Grids10824: CCPD_Police_Grids10824
+# CCPD Police Grids10824
 
 WorldWideView Rust data-source package for `arcgis.d3186b750f73.l0`.
 

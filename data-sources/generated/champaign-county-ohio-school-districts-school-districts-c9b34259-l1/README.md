@@ -1,4 +1,4 @@
-# Champaign County Ohio School Districts: School Districts
+# Champaign County Ohio School Districts
 
 WorldWideView Rust data-source package for `arcgis.c9b34259ad8e.l1`.
 

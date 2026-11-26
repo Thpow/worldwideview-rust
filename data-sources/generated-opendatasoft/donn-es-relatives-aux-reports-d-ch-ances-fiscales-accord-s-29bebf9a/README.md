@@ -1,4 +1,4 @@
-# Données relatives aux reports d'échéances fiscales accordés dans le cadre de l’épidémie de COVID-19 en France
+# Données relatives aux reports d'échéances fiscales accordés dans le cadre de l’épidémie de
 
 WorldWideView data-source package generated from an OpenDataSoft portal.
 

@@ -1,4 +1,4 @@
-# NTP - Event Summaries stakeholder: surveyPoint
+# NTP - Event Summaries stakeholder — surveyPoint
 
 WorldWideView Rust data-source package for `arcgis.bc14a794dd76.l0`.
 

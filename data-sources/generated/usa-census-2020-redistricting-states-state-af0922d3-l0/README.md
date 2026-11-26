@@ -1,4 +1,4 @@
-# USA Census 2020 Redistricting States: State
+# USA Census 2020 Redistricting States — State
 
 WorldWideView Rust data-source package for `arcgis.af0922d3cb3a.l0`.
 

@@ -1,4 +1,4 @@
-# City of Cleveland Wards (2014): Wards
+# City of Cleveland Wards (2014) — Wards
 
 WorldWideView Rust data-source package for `arcgis.af288688b253.l0`.
 

@@ -1,4 +1,4 @@
-# JellicoUtilities: light
+# Jellico Utilities — light
 
 WorldWideView Rust data-source package for `arcgis.f05d3fa67e31.l0`.
 

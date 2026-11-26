@@ -1,4 +1,4 @@
-# HazardEarthquake_SonomaCo_gdb: PGA_HaywardRC_HN_HS_M757
+# Hazard Earthquake SonomaCo — PGA HaywardRC HN HS M757
 
 WorldWideView Rust data-source package for `arcgis.20db031d01db.l0`.
 

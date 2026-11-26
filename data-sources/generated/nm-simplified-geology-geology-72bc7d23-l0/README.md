@@ -1,4 +1,4 @@
-# NM Simplified Geology: Geology
+# NM Simplified Geology
 
 WorldWideView Rust data-source package for `arcgis.72bc7d239759.l0`.
 

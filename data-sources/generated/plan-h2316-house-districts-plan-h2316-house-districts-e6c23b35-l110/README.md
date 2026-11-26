@@ -1,4 +1,4 @@
-# PLAN H2316 House Districts: PLAN H2316 House Districts
+# PLAN H2316 House Districts
 
 WorldWideView Rust data-source package for `arcgis.e6c23b35a0dc.l110`.
 

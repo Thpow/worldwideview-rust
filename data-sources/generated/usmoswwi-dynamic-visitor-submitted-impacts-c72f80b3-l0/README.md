@@ -1,4 +1,4 @@
-# USMoSWWI_Dynamic: Visitor Submitted Impacts
+# USMoSWWI Dynamic — Visitor Submitted Impacts
 
 WorldWideView Rust data-source package for `arcgis.c72f80b3dfcb.l0`.
 

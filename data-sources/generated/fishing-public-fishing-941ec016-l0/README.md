@@ -1,4 +1,4 @@
-# Fishing Public: Fishing
+# Fishing Public — Fishing
 
 WorldWideView Rust data-source package for `arcgis.941ec0164210.l0`.
 

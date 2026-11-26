@@ -1,4 +1,4 @@
-# LVMPD Reported NIBRS Destruction/Damage/Vandalism of Property: Destruction/Damage/Vandalism of Property
+# LVMPD Reported NIBRS Destruction/Damage/Vandalism of Property
 
 WorldWideView Rust data-source package for `arcgis.2bdcfa2fe82f.l0`.
 

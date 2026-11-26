@@ -1,4 +1,4 @@
-# Wellington County Base Data view: Address Points
+# Wellington County Base Data view — Address Points
 
 WorldWideView Rust data-source package for `arcgis.c9032c4786fa.l0`.
 

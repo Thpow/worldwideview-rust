@@ -1,4 +1,4 @@
-# Schools: Schools
+# Schools
 
 WorldWideView Rust data-source package for `arcgis.daa5a1736124.l0`.
 

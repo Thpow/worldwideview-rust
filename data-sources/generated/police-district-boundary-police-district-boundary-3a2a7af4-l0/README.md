@@ -1,4 +1,4 @@
-# Police District Boundary: Police_District_Boundary
+# Police District Boundary
 
 WorldWideView Rust data-source package for `arcgis.3a2a7af4c87d.l0`.
 

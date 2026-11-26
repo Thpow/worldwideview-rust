@@ -1,4 +1,4 @@
-# USA Census Populated Place Areas: USA_Census_Populated_Places
+# USA Census Populated Place Areas — USA Census Populated Places
 
 WorldWideView Rust data-source package for `arcgis.d8e6e822e6b4.l0`.
 

@@ -1,4 +1,4 @@
-# New Brunswick Water Quality Data: Station Locations / Données sur la qualité de l'eau du Nouveau-Brunswick : Emplacement
+# New Brunswick Water Quality Data — Emplacement
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

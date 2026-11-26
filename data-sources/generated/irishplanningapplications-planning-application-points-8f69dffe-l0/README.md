@@ -1,4 +1,4 @@
-# IrishPlanningApplications: Planning Application Points
+# Irish Planning Applications — Planning Application Points
 
 WorldWideView Rust data-source package for `arcgis.8f69dffe2632.l0`.
 

@@ -1,4 +1,4 @@
-# Substation_Kansai_div: 変電所
+# Substation Kansai div — 変電所
 
 WorldWideView Rust data-source package for `arcgis.4a4e5edf9789.l48`.
 

@@ -1,4 +1,4 @@
-# Zoning: Density Rings
+# Zoning — Density Rings
 
 WorldWideView Rust data-source package for `arcgis.b320867ecc7a.l0`.
 

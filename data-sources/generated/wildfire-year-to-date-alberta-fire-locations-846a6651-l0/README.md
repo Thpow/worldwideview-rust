@@ -1,4 +1,4 @@
-# Wildfire Year-to-Date: Alberta Fire Locations
+# Wildfire Year-to-Date — Alberta Fire Locations
 
 WorldWideView Rust data-source package for `arcgis.846a6651dfaf.l0`.
 

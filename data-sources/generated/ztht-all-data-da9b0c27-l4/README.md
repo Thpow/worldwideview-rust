@@ -1,4 +1,4 @@
-# ZTHT_ALL_Data: Хилийн боомт
+# ZTHT ALL Data — Хилийн боомт
 
 WorldWideView Rust data-source package for `arcgis.da9b0c277b86.l4`.
 

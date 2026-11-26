@@ -1,4 +1,4 @@
-# COVID_totals_current: COVID_totals
+# COVID totals current — COVID totals
 
 WorldWideView Rust data-source package for `arcgis.97624b9a2b44.l0`.
 

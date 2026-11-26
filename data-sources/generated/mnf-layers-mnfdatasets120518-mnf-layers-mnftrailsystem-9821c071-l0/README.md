@@ -1,4 +1,4 @@
-# MNF_Layers_MNFDatasets120518: MNF_Layers_MNFTrailSystem
+# MNF Layers MNF Datasets120518 — MNF Layers MNF Trail System
 
 WorldWideView Rust data-source package for `arcgis.9821c071e886.l0`.
 

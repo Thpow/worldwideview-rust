@@ -1,4 +1,4 @@
-# Enterprise Zone 2021: NEW_EZ
+# Enterprise Zone 2021 — NEW EZ
 
 WorldWideView Rust data-source package for `arcgis.731ca72bc3fd.l0`.
 

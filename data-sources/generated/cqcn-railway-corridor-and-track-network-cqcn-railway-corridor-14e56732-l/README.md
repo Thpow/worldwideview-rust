@@ -1,4 +1,4 @@
-# CQCN Railway Corridor and Track Network: CQCN Railway Corridor
+# CQCN Railway Corridor and Track Network — CQCN Railway Corridor
 
 WorldWideView Rust data-source package for `arcgis.14e5673208d9.l1`.
 

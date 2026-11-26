@@ -1,4 +1,4 @@
-# KISD_District: KISD_District
+# KISD District
 
 WorldWideView Rust data-source package for `arcgis.24afce6bab01.l0`.
 

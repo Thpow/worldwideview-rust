@@ -1,4 +1,4 @@
-# Edmonton Public Schools: Edmonton_Public_Schools_0
+# Edmonton Public Schools — Edmonton Public Schools 0
 
 WorldWideView Rust data-source package for `arcgis.e749c05ba959.l0`.
 

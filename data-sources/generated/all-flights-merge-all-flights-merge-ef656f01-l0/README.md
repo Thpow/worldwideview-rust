@@ -1,4 +1,4 @@
-# All_Flights_Merge: All_Flights_Merge
+# All Flights Merge
 
 WorldWideView Rust data-source package for `arcgis.ef656f01cb79.l0`.
 

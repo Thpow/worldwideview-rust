@@ -1,4 +1,4 @@
-# 2023 National Seismic Hazard Model: 2023 National Seismic Hazard Model
+# 2023 National Seismic Hazard Model
 
 WorldWideView Rust data-source package for `arcgis.07aaf2a729f6.l0`.
 

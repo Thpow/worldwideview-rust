@@ -1,4 +1,4 @@
-# Countryside Stewardship Scheme 2016 Management Areas (England): Countryside Stewardship Scheme Management Areas (England
+# Countryside Stewardship Scheme 2016 Management Areas (England) — Countryside Stewardship Scheme
 
 WorldWideView Rust data-source package for `arcgis.b63046f37b5d.l1`.
 

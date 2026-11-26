@@ -1,4 +1,4 @@
-# USA Short-Term Weather Warnings: NOAA Severe Thunderstorm Warnings
+# USA Short-Term Weather Warnings — NOAA Severe Thunderstorm Warnings
 
 WorldWideView Rust data-source package for `arcgis.bba3d0a070d3.l0`.
 

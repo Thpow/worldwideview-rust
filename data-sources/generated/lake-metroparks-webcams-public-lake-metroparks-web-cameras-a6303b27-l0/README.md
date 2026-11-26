@@ -1,4 +1,4 @@
-# Lake Metroparks WebCams Public: Lake Metroparks Web Cameras
+# Lake Metroparks WebCams Public — Lake Metroparks Web Cameras
 
 WorldWideView Rust data-source package for `arcgis.a6303b2770e4.l0`.
 

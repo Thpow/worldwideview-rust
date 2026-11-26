@@ -1,4 +1,4 @@
-# STFCableMap_WFL1: Offshore Facilities
+# STFCableMap — Offshore Facilities
 
 WorldWideView Rust data-source package for `arcgis.844748314a59.l0`.
 

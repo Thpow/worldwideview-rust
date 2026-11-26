@@ -1,4 +1,4 @@
-# Molonglo Future Conservation Area: Molonglo_Future_Conservation_Area
+# Molonglo Future Conservation Area
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

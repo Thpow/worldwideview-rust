@@ -1,4 +1,4 @@
-# ACTGOV Skate Park Assets: ACTGOV Skate Park Assets
+# ACTGOV Skate Park Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

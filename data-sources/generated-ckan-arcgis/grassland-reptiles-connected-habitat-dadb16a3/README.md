@@ -1,4 +1,4 @@
-# Grassland Reptiles Connected Habitat: Grassland Reptiles Connected Habitat
+# Grassland Reptiles Connected Habitat
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

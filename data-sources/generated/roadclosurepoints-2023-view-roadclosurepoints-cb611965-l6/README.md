@@ -1,4 +1,4 @@
-# RoadClosurePoints_2023_VIEW: RoadClosurePoints
+# Road Closure Points 2023 VIEW — Road Closure Points
 
 WorldWideView Rust data-source package for `arcgis.cb611965d6ee.l6`.
 

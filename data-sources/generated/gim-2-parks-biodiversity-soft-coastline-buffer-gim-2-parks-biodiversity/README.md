@@ -1,4 +1,4 @@
-# GIM 2 Parks Biodiversity Soft Coastline Buffer: GIM 2  Parks Biodiversity Soft Coastline Buffer
+# GIM 2 Parks Biodiversity Soft Coastline Buffer
 
 WorldWideView Rust data-source package for `arcgis.e3ffa22edf76.l0`.
 

@@ -1,4 +1,4 @@
-# Active Mutual Aid Wildfires: Alberta Fire Locations
+# Active Mutual Aid Wildfires — Alberta Fire Locations
 
 WorldWideView Rust data-source package for `arcgis.b9220e0c3262.l0`.
 

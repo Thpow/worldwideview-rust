@@ -1,4 +1,4 @@
-# Peregrine Solar: Basin_Labels-point
+# Peregrine Solar — Basin Labels-point
 
 WorldWideView Rust data-source package for `arcgis.70e81739a0af.l0`.
 

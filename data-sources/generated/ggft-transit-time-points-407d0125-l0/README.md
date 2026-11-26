@@ -1,4 +1,4 @@
-# GGFT_transit: Time Points
+# GGFT transit — Time Points
 
 WorldWideView Rust data-source package for `arcgis.407d01256f8b.l0`.
 

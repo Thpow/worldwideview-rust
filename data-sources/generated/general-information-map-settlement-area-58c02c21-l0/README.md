@@ -1,4 +1,4 @@
-# General Information Map: Settlement Area
+# General Information Map — Settlement Area
 
 WorldWideView Rust data-source package for `arcgis.58c02c21562b.l0`.
 

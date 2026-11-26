@@ -1,4 +1,4 @@
-# Education: Education
+# Education
 
 WorldWideView Rust data-source package for `arcgis.70951fadbde8.l0`.
 

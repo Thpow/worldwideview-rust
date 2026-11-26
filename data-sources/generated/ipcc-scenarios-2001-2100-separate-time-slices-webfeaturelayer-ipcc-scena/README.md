@@ -1,4 +1,4 @@
-# IPCC Scenarios 2001-2100 (separate time slices) WebFeatureLayer: IPCC_Scenario_A1F1_2001_2025
+# IPCC Scenarios 2001-2100 (separate time slices) Web Feature Layer — IPCC Scenario A1F1 2001 2025
 
 WorldWideView Rust data-source package for `arcgis.1863b675548f.l4`.
 

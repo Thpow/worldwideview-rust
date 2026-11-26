@@ -1,4 +1,4 @@
-# 2020 Census 5-Digit ZIP Code Tabulation Area (ZCTA5), California: tl_us_zcta_California_subset_wm
+# 2020 Census 5-Digit ZIP Code Tabulation Area (ZCTA5), California — tl us zcta California subset
 
 WorldWideView Rust data-source package for `arcgis.b23625e9d7db.l0`.
 

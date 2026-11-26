@@ -1,4 +1,4 @@
-# National Wetlands Inventory (FWS): National Wetlands Inventory
+# National Wetlands Inventory (FWS) — National Wetlands Inventory
 
 WorldWideView Rust data-source package for `arcgis.9721c5cff2df.l0`.
 

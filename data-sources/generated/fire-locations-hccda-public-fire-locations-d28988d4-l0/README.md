@@ -1,4 +1,4 @@
-# Fire Locations (HCCDA) - Public: Fire Locations
+# Fire Locations (HCCDA) - Public — Fire Locations
 
 WorldWideView Rust data-source package for `arcgis.d28988d40c6a.l0`.
 

@@ -1,4 +1,4 @@
-# Harlow Fire 1961 (Public): Harlow_Fire
+# Harlow Fire 1961 (Public) — Harlow Fire
 
 WorldWideView Rust data-source package for `arcgis.71c6a7ec6686.l0`.
 

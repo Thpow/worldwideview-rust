@@ -1,4 +1,4 @@
-# Legacy Baton Rouge Traffic Incidents (2010 - 2020)
+# Baton Rouge Traffic Incidents (2010 - 2020)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

@@ -1,4 +1,4 @@
-# British Columbia Drought Levels - Retired: BC_Drought_Levels
+# British Columbia Drought Levels - Retired — BC Drought Levels
 
 WorldWideView Rust data-source package for `arcgis.4ca1ea286fc2.l1`.
 

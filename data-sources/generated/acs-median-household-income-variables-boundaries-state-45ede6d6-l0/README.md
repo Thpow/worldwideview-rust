@@ -1,4 +1,4 @@
-# ACS Median Household Income Variables - Boundaries: State
+# ACS Median Household Income Variables - Boundaries — State
 
 WorldWideView Rust data-source package for `arcgis.45ede6d6ff7e.l0`.
 

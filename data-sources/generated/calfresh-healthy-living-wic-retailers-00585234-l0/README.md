@@ -1,4 +1,4 @@
-# CalFresh Healthy Living: WIC_Retailers
+# CalFresh Healthy Living — WIC Retailers
 
 WorldWideView Rust data-source package for `arcgis.005852340b58.l0`.
 

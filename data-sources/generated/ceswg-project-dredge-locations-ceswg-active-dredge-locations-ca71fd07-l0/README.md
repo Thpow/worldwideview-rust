@@ -1,4 +1,4 @@
-# CESWG Project Dredge Locations: CESWG Active Dredge Locations
+# CESWG Project Dredge Locations — CESWG Active Dredge Locations
 
 WorldWideView Rust data-source package for `arcgis.ca71fd07a6da.l0`.
 

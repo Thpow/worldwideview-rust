@@ -1,4 +1,4 @@
-# NJ Ambient Groundwater Quality Monitoring Network, Metals, 2020-2022: Ambient Groundwater Metals
+# Ambient Groundwater Metals
 
 WorldWideView Rust data-source package for `arcgis.6e13a4b1aaed.l10`.
 

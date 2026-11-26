@@ -1,4 +1,4 @@
-# Substation_Shikoku_div: 変電所
+# Substation Shikoku div — 変電所
 
 WorldWideView Rust data-source package for `arcgis.b24caafb270e.l0`.
 

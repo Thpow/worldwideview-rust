@@ -1,4 +1,4 @@
-# CalOES California Webcams: Camera Locations
+# CalOES California Webcams — Camera Locations
 
 WorldWideView Rust data-source package for `arcgis.5b4040338d70.l0`.
 

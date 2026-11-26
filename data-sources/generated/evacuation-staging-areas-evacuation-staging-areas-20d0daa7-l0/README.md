@@ -1,4 +1,4 @@
-# Evacuation Staging Areas: Evacuation Staging Areas
+# Evacuation Staging Areas
 
 WorldWideView Rust data-source package for `arcgis.20d0daa7b4bf.l0`.
 

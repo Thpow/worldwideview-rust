@@ -1,4 +1,4 @@
-# General_Features (view): EOC_General_Polygons
+# General Features (view) — EOC General Polygons
 
 WorldWideView Rust data-source package for `arcgis.91bfa2233cc8.l1`.
 

@@ -1,4 +1,4 @@
-# NRSS ARD Air Quality Monitoring Map: Visibility
+# NRSS ARD Air Quality Monitoring Map — Visibility
 
 WorldWideView Rust data-source package for `arcgis.5071da75b2b8.l8`.
 

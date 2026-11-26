@@ -1,4 +1,4 @@
-# Ukrainian Settlements Updated (View): UkrainianSettlements
+# Ukrainian Settlements Updated (View) — Ukrainian Settlements
 
 WorldWideView Rust data-source package for `arcgis.195d51a926a2.l0`.
 

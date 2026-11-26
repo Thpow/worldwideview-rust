@@ -1,4 +1,4 @@
-# OpenStreetMap - Points of interest: Punten
+# Open Street Map - Points of interest — Punten
 
 WorldWideView Rust data-source package for `arcgis.90830abcc0a5.l0`.
 

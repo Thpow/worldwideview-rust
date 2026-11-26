@@ -1,4 +1,4 @@
-# Debris Ticket Locations: Ticket Locations
+# Debris Ticket Locations
 
 WorldWideView Rust data-source package for `arcgis.fb652dddee45.l2`.
 

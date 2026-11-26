@@ -1,4 +1,4 @@
-# ACTGOV ADDRESSES: ACTGOV ADDRESSES
+# ACTGOV Addresses
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

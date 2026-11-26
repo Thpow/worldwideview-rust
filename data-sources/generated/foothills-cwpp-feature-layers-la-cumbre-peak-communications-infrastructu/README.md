@@ -1,4 +1,4 @@
-# Foothills CWPP Feature Layers: La Cumbre Peak Communications Infrastructure
+# Foothills CWPP Feature Layers — La Cumbre Peak Communications Infrastructure
 
 WorldWideView Rust data-source package for `arcgis.c2e0b4a45075.l47`.
 

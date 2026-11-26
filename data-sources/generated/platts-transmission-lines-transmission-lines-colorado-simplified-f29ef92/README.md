@@ -1,4 +1,4 @@
-# Platts Transmission Lines: Transmission_Lines_Colorado_Simplified
+# Platts Transmission Lines — Transmission Lines Colorado Simplified
 
 WorldWideView Rust data-source package for `arcgis.f29ef9244a95.l0`.
 

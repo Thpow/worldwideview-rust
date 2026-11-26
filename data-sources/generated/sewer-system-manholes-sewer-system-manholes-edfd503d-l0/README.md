@@ -1,4 +1,4 @@
-# Sewer System Manholes: Sewer System Manholes
+# Sewer System Manholes
 
 WorldWideView Rust data-source package for `arcgis.edfd503dce5d.l0`.
 

@@ -1,4 +1,4 @@
-# WFIGS Interagency Fire Perimeters: Perimeters
+# WFIGS Interagency Fire Perimeters
 
 WorldWideView Rust data-source package for `arcgis.5e72b1699bf7.l0`.
 

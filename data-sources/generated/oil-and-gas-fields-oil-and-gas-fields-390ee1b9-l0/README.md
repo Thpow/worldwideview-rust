@@ -1,4 +1,4 @@
-# Oil and Gas Fields: Oil and Gas Fields
+# Oil and Gas Fields
 
 WorldWideView Rust data-source package for `arcgis.390ee1b9eade.l0`.
 

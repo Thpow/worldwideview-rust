@@ -1,4 +1,4 @@
-# FireDangerIndex_Public: FireDangerIndex
+# Fire Danger Index Public — Fire Danger Index
 
 WorldWideView Rust data-source package for `arcgis.b3a9ff2a47b2.l0`.
 

@@ -1,4 +1,4 @@
-# COVID-19 Statistics - Chester County,  PA: COVID-19 Case Percentage by Municipality Chester County, PA
+# COVID-19 Statistics - Chester County, PA — COVID-19 Case Percentage by Municipality Chester
 
 WorldWideView Rust data-source package for `arcgis.5d50a533de80.l1`.
 

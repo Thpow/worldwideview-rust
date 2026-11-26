@@ -1,4 +1,4 @@
-# PATH: BASEGIS.PATH_STATIONS
+# PATH — Basegis.PATH Stations
 
 WorldWideView Rust data-source package for `arcgis.124891a6520a.l0`.
 

@@ -1,4 +1,4 @@
-# Wind Chill: eclipse2024_3hrClimatology
+# Wind Chill — eclipse2024 3hr Climatology
 
 WorldWideView Rust data-source package for `arcgis.e5c730cb0095.l0`.
 

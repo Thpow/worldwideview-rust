@@ -1,4 +1,4 @@
-# ACTGOV Water Valve Assets: ACTGOV Water Valve Assets
+# ACTGOV Water Valve Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

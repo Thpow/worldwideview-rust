@@ -1,4 +1,4 @@
-# Pharmacy_Vaccination_Sites_View Layer: Pharmacy
+# Pharmacy Vaccination Sites View Layer — Pharmacy
 
 WorldWideView Rust data-source package for `arcgis.13bf6bc6e4d8.l0`.
 

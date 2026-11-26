@@ -1,4 +1,4 @@
-# Mariposa County Evacuation Zones PUBLIC: evacuation_zone_template
+# Mariposa County Evacuation Zones Public — evacuation zone template
 
 WorldWideView Rust data-source package for `arcgis.151836c80129.l0`.
 

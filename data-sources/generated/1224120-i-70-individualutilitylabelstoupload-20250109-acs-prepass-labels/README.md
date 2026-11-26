@@ -1,4 +1,4 @@
-# _1224120_I_70_IndividualUtilityLabelsToUpload_20250109: ACS Prepass Labels
+# ACS Prepass Labels
 
 WorldWideView Rust data-source package for `arcgis.8d7e70369dbe.l0`.
 

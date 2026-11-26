@@ -1,4 +1,4 @@
-# pbot_traffic_cameras: PBOT_Traffic_Cameras
+# pbot traffic cameras
 
 WorldWideView Rust data-source package for `arcgis.cd6a582f15bd.l0`.
 

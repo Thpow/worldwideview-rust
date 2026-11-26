@@ -1,4 +1,4 @@
-# CT_Haddam_Adv_Viewer_Layers: Haddam Vernal Pools (Surveyed)
+# CT Haddam Adv Viewer Layers — Haddam Vernal Pools (Surveyed)
 
 WorldWideView Rust data-source package for `arcgis.3b4cdc2aafee.l27`.
 

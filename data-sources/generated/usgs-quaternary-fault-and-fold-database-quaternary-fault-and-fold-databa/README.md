@@ -1,4 +1,4 @@
-# USGS Quaternary Fault and Fold Database: Quaternary Fault and Fold Database
+# USGS Quaternary Fault and Fold Database
 
 WorldWideView Rust data-source package for `arcgis.00e5ede78c52.l5`.
 

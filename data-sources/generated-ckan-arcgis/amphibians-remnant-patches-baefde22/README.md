@@ -1,4 +1,4 @@
-# Amphibians Remnant Patches: Amphibians Remnant Patches
+# Amphibians Remnant Patches
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

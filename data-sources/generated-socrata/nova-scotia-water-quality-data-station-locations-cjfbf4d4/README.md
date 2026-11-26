@@ -1,4 +1,4 @@
-# Nova Scotia Water Quality Data: Station Locations
+# Nova Scotia Water Quality Data — Station Locations
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

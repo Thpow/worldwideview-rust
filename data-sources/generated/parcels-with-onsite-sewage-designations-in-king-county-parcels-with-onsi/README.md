@@ -1,4 +1,4 @@
-# Parcels with Onsite Sewage Designations in King County: Parcels with Onsite Sewage Designations in King County
+# Parcels with Onsite Sewage Designations in King County
 
 WorldWideView Rust data-source package for `arcgis.419b26088901.l0`.
 

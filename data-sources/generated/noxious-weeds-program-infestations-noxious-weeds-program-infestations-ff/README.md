@@ -1,4 +1,4 @@
-# Noxious Weeds Program Infestations: Noxious Weeds Program Infestations
+# Noxious Weeds Program Infestations
 
 WorldWideView Rust data-source package for `arcgis.ffa4f8bd65f4.l0`.
 

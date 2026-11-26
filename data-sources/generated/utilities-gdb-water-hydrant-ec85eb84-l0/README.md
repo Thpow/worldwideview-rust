@@ -1,4 +1,4 @@
-# utilities_gdb: water_hydrant
+# utilities — water hydrant
 
 WorldWideView Rust data-source package for `arcgis.ec85eb8463d6.l0`.
 

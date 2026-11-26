@@ -1,4 +1,4 @@
-# HabitatsClip: HabitatsClip
+# Habitats Clip
 
 WorldWideView Rust data-source package for `arcgis.8fe4de526dd6.l9`.
 

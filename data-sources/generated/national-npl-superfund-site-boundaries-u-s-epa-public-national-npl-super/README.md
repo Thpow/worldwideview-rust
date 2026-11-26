@@ -1,4 +1,4 @@
-# National NPL Superfund Site Boundaries, U.S. EPA (Public): National NPL Superfund Site Boundaries, U.S. EPA (Public)
+# National NPL Superfund Site Boundaries, U.S. EPA (Public)
 
 WorldWideView Rust data-source package for `arcgis.d6e1591d9a42.l0`.
 

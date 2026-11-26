@@ -1,4 +1,4 @@
-# Bus Stops: LYNX_DBO_BusStops_Apr2026
+# Bus Stops — LYNX BusStops Apr2026
 
 WorldWideView Rust data-source package for `arcgis.f5df19950c8d.l0`.
 

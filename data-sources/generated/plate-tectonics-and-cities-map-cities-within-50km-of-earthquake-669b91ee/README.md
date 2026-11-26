@@ -1,4 +1,4 @@
-# plate_tectonics_and_cities_map: cities within 50km of earthquake
+# plate tectonics and cities map — cities within 50km of earthquake
 
 WorldWideView Rust data-source package for `arcgis.669b91ee9d2a.l0`.
 

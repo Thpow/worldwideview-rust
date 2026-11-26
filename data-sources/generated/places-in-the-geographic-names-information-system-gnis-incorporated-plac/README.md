@@ -1,4 +1,4 @@
-# Places in the Geographic Names Information System (GNIS): Incorporated Places Civil
+# Places in the Geographic Names Information System (GNIS) — Incorporated Places Civil
 
 WorldWideView Rust data-source package for `arcgis.f608ceffa9e1.l0`.
 

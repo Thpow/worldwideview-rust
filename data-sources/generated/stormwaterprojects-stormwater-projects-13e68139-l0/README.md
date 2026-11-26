@@ -1,4 +1,4 @@
-# StormwaterProjects: Stormwater Projects
+# Stormwater Projects
 
 WorldWideView Rust data-source package for `arcgis.13e681390a85.l0`.
 

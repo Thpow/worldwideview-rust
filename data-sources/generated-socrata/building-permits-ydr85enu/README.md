@@ -1,4 +1,4 @@
-# Building Permits
+# Building Permits (data.cityofchicago.org)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

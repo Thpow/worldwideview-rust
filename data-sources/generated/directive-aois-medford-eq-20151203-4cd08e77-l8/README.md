@@ -1,4 +1,4 @@
-# DIRECTIVE_AOIs: Medford_EQ_20151203
+# Directive AOIs
 
 WorldWideView Rust data-source package for `arcgis.4cd08e77dd93.l8`.
 

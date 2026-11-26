@@ -1,4 +1,4 @@
-# RCS_Status_PUBLIC: RCS Status (Editing)
+# RCS Status Public — RCS Status (Editing)
 
 WorldWideView Rust data-source package for `arcgis.2157819a39ab.l0`.
 

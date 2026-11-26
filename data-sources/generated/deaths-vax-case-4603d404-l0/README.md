@@ -1,4 +1,4 @@
-# Deaths_Vax: Case
+# Deaths Vax — Case
 
 WorldWideView Rust data-source package for `arcgis.4603d4049544.l0`.
 

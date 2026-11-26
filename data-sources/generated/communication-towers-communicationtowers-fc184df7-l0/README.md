@@ -1,4 +1,4 @@
-# Communication Towers: CommunicationTowers
+# Communication Towers
 
 WorldWideView Rust data-source package for `arcgis.fc184df73725.l0`.
 

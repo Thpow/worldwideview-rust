@@ -1,4 +1,4 @@
-# Storm Channel: STORM_CHANNEL
+# Storm Channel
 
 WorldWideView Rust data-source package for `arcgis.0c5a6836c527.l0`.
 

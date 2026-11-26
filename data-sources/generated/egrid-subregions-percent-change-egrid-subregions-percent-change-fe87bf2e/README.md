@@ -1,4 +1,4 @@
-# eGRID_Subregions_Percent_Change: eGRID_Subregions_Percent_Change
+# eGRID Subregions Percent Change
 
 WorldWideView Rust data-source package for `arcgis.fe87bf2e1984.l0`.
 

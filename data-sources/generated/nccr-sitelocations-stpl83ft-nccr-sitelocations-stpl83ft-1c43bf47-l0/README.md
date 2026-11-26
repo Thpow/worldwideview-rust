@@ -1,4 +1,4 @@
-# NCCR_sitelocations_stpl83ft: NCCR_sitelocations_stpl83ft
+# NCCR sitelocations stpl83ft
 
 WorldWideView Rust data-source package for `arcgis.1c43bf476f47.l0`.
 

@@ -1,4 +1,4 @@
-# All Colorado Wildlife Movement Data: Bighorn Migration Patterns
+# All Colorado Wildlife Movement Data — Bighorn Migration Patterns
 
 WorldWideView Rust data-source package for `arcgis.ca6d2802d7b3.l11`.
 

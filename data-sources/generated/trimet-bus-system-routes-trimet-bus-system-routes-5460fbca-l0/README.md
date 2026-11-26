@@ -1,4 +1,4 @@
-# TriMet Bus System (routes): TriMet Bus System routes
+# TriMet Bus System (routes)
 
 WorldWideView Rust data-source package for `arcgis.5460fbcadcc8.l0`.
 

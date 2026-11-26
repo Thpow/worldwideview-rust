@@ -1,4 +1,4 @@
-# Bureau of Labor Statistics Monthly Unemployment (latest 14 months): Country
+# Bureau of Labor Statistics Monthly Unemployment (latest 14 months) — Country
 
 WorldWideView Rust data-source package for `arcgis.993b8c64a67a.l0`.
 

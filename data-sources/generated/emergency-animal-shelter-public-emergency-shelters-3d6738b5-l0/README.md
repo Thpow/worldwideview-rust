@@ -1,4 +1,4 @@
-# Emergency Animal Shelter (Public): Emergency Shelters
+# Emergency Animal Shelter (Public) — Emergency Shelters
 
 WorldWideView Rust data-source package for `arcgis.3d6738b500f0.l0`.
 

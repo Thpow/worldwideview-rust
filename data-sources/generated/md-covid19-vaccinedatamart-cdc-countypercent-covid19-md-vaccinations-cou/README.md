@@ -1,4 +1,4 @@
-# MD_COVID19_VaccineDataMart_CDC_CountyPercent: COVID19_MD_Vaccinations_County
+# MD COVID19 Vaccine Data Mart CDC County Percent — COVID19 MD Vaccinations County
 
 WorldWideView Rust data-source package for `arcgis.cbdcb70d36d8.l0`.
 

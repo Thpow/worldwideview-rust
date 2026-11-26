@@ -1,4 +1,4 @@
-# Manitoba Original Survey Legal Descriptions: MB_QS_Centroids_All
+# Manitoba Original Survey Legal Descriptions — MB QS Centroids All
 
 WorldWideView Rust data-source package for `arcgis.11fa11f9015b.l0`.
 

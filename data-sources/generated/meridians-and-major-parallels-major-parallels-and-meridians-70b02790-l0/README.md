@@ -1,4 +1,4 @@
-# Meridians and Major Parallels: Major Parallels and Meridians
+# Meridians and Major Parallels — Major Parallels and Meridians
 
 WorldWideView Rust data-source package for `arcgis.70b02790add9.l0`.
 

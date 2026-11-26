@@ -1,4 +1,4 @@
-# Petroleum Administration for Defense Districts (PADD): Petroleum Administration Defense Districts (PADD)
+# Petroleum Administration for Defense Districts (PADD) — Petroleum Administration Defense
 
 WorldWideView Rust data-source package for `arcgis.7ac1fefcccb1.l1`.
 

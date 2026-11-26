@@ -1,4 +1,4 @@
-# Tectonic Plates: Plate Boundaries
+# Tectonic Plates — Plate Boundaries
 
 WorldWideView Rust data-source package for `arcgis.a552cee5c09b.l0`.
 

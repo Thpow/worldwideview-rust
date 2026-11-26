@@ -1,4 +1,4 @@
-# Colleges and Universities: colleges_and_universities_A
+# Colleges and Universities — colleges and universities A
 
 WorldWideView Rust data-source package for `arcgis.d257743c055e.l0`.
 

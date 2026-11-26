@@ -1,4 +1,4 @@
-# DentonTraining_082626_WFL1: Address Points
+# Denton Training 082626 — Address Points
 
 WorldWideView Rust data-source package for `arcgis.5510656bf6fe.l0`.
 

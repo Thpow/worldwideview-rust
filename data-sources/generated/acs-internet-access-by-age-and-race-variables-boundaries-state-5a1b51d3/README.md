@@ -1,4 +1,4 @@
-# ACS Internet Access by Age and Race Variables - Boundaries: State
+# ACS Internet Access by Age and Race Variables - Boundaries — State
 
 WorldWideView Rust data-source package for `arcgis.5a1b51d3c637.l0`.
 

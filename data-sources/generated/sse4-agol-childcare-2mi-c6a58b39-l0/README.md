@@ -1,4 +1,4 @@
-# SSE4_AGOL: childcare_2mi
+# SSE4 AGOL — childcare 2mi
 
 WorldWideView Rust data-source package for `arcgis.c6a58b39755f.l0`.
 

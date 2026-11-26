@@ -1,4 +1,4 @@
-# Water Valve: WATER_VALVE
+# Water Valve
 
 WorldWideView Rust data-source package for `arcgis.c0f19ffa0e0c.l0`.
 

@@ -1,4 +1,4 @@
-# _2021_Alabama_State_Bd_of_Education_shape file: _2021_Alabama_State_Bd_of_Education_shape_file
+# 2021 Alabama State Bd of Education shape file
 
 WorldWideView Rust data-source package for `arcgis.fab2b5d00305.l0`.
 

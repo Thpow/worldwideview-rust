@@ -1,4 +1,4 @@
-# SPU Water, Drainage, and Wastewater Availability Certificates DSO EXT View 2: Water Availability Certificates
+# SPU Water, Drainage, and Wastewater Availability Certificates DSO EXT View 2 — Water
 
 WorldWideView Rust data-source package for `arcgis.d9187f4d1734.l1`.
 

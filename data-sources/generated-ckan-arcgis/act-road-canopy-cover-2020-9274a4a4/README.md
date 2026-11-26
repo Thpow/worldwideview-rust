@@ -1,4 +1,4 @@
-# ACT ROAD CANOPY COVER 2020: ACT_ROAD_CANOPY_COVER_2020
+# ACT ROAD Canopy COVER 2020
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

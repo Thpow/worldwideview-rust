@@ -1,4 +1,4 @@
-# FireHazZone_SinglePart: FireHazZone_SinglePart
+# FireHazZone SinglePart
 
 WorldWideView Rust data-source package for `arcgis.b1d582adc2a0.l0`.
 

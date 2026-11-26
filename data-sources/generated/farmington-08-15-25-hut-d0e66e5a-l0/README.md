@@ -1,4 +1,4 @@
-# Farmington 08-15-25: Hut
+# Farmington 08-15-25 — Hut
 
 WorldWideView Rust data-source package for `arcgis.d0e66e5a80c1.l0`.
 

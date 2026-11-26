@@ -1,4 +1,4 @@
-# Tectonic_Plate_Boundaries: Tectonic plate boundaries
+# Tectonic Plate Boundaries (Esri Training Svc)
 
 WorldWideView Rust data-source package for `arcgis.85210b078256.l0`.
 

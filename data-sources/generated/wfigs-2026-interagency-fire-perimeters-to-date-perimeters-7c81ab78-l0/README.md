@@ -1,4 +1,4 @@
-# WFIGS 2026 Interagency Fire Perimeters to Date: Perimeters
+# WFIGS 2026 Interagency Fire Perimeters to Date — Perimeters
 
 WorldWideView Rust data-source package for `arcgis.7c81ab78d846.l0`.
 

@@ -1,4 +1,4 @@
-# NJ_State_Psych_Hospitals: NJ_State_Psych_Hospitals
+# NJ State Psych Hospitals
 
 WorldWideView Rust data-source package for `arcgis.012de0417466.l0`.
 

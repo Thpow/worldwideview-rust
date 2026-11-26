@@ -1,4 +1,4 @@
-# Cone Zone Project Impacts VL: Impact Type
+# Cone Zone Project Impacts VL — Impact Type
 
 WorldWideView Rust data-source package for `arcgis.40aa48a361a3.l0`.
 

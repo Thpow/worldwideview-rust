@@ -1,4 +1,4 @@
-# VECTOR1022: SECTION CORNERS
+# Vector1022 — Section Corners
 
 WorldWideView Rust data-source package for `arcgis.f6dd414775d2.l0`.
 

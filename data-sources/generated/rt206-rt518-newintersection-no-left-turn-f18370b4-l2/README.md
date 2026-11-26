@@ -1,4 +1,4 @@
-# Rt206_Rt518_NewIntersection: No_Left_Turn
+# Rt206 Rt518 New Intersection — No Left Turn
 
 WorldWideView Rust data-source package for `arcgis.f18370b42be9.l2`.
 

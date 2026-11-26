@@ -1,4 +1,4 @@
-# ACTGOV LICENCE: ACTGOV LICENCE
+# ACTGOV Licence
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

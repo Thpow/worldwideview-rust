@@ -1,4 +1,4 @@
-# USA Storm Reports: NOAA TORNADO Storm Reports (24 hours)
+# USA Storm Reports — NOAA Tornado Storm Reports (24 hours)
 
 WorldWideView Rust data-source package for `arcgis.e109e8fd9c5a.l1`.
 

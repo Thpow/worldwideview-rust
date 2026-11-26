@@ -1,4 +1,4 @@
-# BLM Natl Rights-of-Way Planning Tool Energy Designations Group Feature Layer: Section 368 Corridor Label
+# BLM Natl Rights-of-Way Planning Tool Energy Designations Group — Section 368 Corridor Label
 
 WorldWideView Rust data-source package for `arcgis.2cf2ba232531.l1`.
 

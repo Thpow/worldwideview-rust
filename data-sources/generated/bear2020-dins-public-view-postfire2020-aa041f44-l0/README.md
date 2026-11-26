@@ -1,4 +1,4 @@
-# Bear2020_DINS_Public_View: POSTFIRE2020
+# Bear2020 DINS Public View — Postfire2020
 
 WorldWideView Rust data-source package for `arcgis.aa041f44c487.l0`.
 

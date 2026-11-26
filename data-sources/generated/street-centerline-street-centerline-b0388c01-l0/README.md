@@ -1,4 +1,4 @@
-# Street Centerline: Street Centerline
+# Street Centerline
 
 WorldWideView Rust data-source package for `arcgis.b0388c018701.l0`.
 

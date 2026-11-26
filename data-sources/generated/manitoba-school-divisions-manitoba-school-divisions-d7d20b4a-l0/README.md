@@ -1,4 +1,4 @@
-# Manitoba School Divisions: Manitoba_School_Divisions
+# Manitoba School Divisions
 
 WorldWideView Rust data-source package for `arcgis.d7d20b4a0d5b.l0`.
 

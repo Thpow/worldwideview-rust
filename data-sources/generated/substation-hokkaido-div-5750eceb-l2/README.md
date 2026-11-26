@@ -1,4 +1,4 @@
-# Substation_Hokkaido_div: 変電所
+# Substation Hokkaido div — 変電所
 
 WorldWideView Rust data-source package for `arcgis.5750eceb156a.l2`.
 

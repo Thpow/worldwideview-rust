@@ -1,4 +1,4 @@
-# SBMP FMZ: Fire_Management_Zones_all
+# SBMP FMZ — Fire Management Zones all
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

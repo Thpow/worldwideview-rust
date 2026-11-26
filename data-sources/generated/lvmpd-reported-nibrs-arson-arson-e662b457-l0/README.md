@@ -1,4 +1,4 @@
-# LVMPD Reported NIBRS Arson: Arson
+# LVMPD Reported NIBRS Arson
 
 WorldWideView Rust data-source package for `arcgis.e662b45727b8.l0`.
 

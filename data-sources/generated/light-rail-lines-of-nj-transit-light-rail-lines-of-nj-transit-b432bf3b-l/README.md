@@ -1,4 +1,4 @@
-# Light Rail Lines of NJ Transit: Light Rail Lines of NJ Transit
+# Light Rail Lines of NJ Transit
 
 WorldWideView Rust data-source package for `arcgis.b432bf3bf40f.l0`.
 

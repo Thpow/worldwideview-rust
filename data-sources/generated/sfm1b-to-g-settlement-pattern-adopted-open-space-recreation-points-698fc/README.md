@@ -1,4 +1,4 @@
-# SFM1b- to-g_Settlement_Pattern_Adopted: Open Space/Recreation (Points)
+# SFM1b- to-g Settlement Pattern Adopted — Open Space/Recreation (Points)
 
 WorldWideView Rust data-source package for `arcgis.698fc61af713.l0`.
 

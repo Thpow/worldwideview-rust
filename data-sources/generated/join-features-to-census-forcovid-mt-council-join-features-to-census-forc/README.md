@@ -1,4 +1,4 @@
-# Join_Features_to_Census_forCovid___MT_Council: Join_Features_to_Census_forCovid___MT_Council
+# Join Features to Census forCovid MT Council
 
 WorldWideView Rust data-source package for `arcgis.72409364cc81.l0`.
 

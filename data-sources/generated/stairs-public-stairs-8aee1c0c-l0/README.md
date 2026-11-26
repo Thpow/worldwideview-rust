@@ -1,4 +1,4 @@
-# Stairs Public: Stairs
+# Stairs Public — Stairs
 
 WorldWideView Rust data-source package for `arcgis.8aee1c0c39f2.l0`.
 

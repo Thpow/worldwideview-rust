@@ -1,4 +1,4 @@
-# Bryansk_ Kursk_ Belgorod_ and Voronezh Settlements view: Bryansk, Kursk, Belgorod, and Voronezh Settlements
+# Bryansk Kursk Belgorod and Voronezh Settlements view — Bryansk, Kursk, Belgorod, and Voronezh
 
 WorldWideView Rust data-source package for `arcgis.f72435056518.l1`.
 

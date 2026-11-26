@@ -1,4 +1,4 @@
-# Aboriginal Land Types in Canada: Aboriginal Lands
+# Aboriginal Land Types in Canada — Aboriginal Lands
 
 WorldWideView Rust data-source package for `arcgis.be58540e15a6.l0`.
 

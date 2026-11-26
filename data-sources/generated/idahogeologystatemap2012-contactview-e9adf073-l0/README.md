@@ -1,4 +1,4 @@
-# IdahoGeologyStateMap2012: ContactView
+# Idaho Geology State Map2012 — ContactView
 
 WorldWideView Rust data-source package for `arcgis.e9adf073ac98.l0`.
 

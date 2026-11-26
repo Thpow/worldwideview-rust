@@ -1,4 +1,4 @@
-# Predominant Generations in the United States in 2018: Country
+# Predominant Generations in the United States in 2018 — Country
 
 WorldWideView Rust data-source package for `arcgis.d1d644a420ce.l0`.
 

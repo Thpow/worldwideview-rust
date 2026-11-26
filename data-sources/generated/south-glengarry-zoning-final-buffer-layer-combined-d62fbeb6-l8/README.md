@@ -1,4 +1,4 @@
-# South Glengarry Zoning Final: Buffer_Layer_Combined
+# South Glengarry Zoning Final — Buffer Layer Combined
 
 WorldWideView Rust data-source package for `arcgis.d62fbeb6b048.l8`.
 

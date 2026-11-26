@@ -1,4 +1,4 @@
-# Bridge Weight Limit Restrictions: Structure_Bridge_Weight_Limit_8_16_24
+# Bridge Weight Limit Restrictions — Structure Bridge Weight Limit 8 16 24
 
 WorldWideView Rust data-source package for `arcgis.075c2fc8e2da.l0`.
 

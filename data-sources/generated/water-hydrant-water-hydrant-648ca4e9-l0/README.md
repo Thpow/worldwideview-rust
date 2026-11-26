@@ -1,4 +1,4 @@
-# Water Hydrant: Water Hydrant
+# Water Hydrant (calgary.ca)
 
 WorldWideView Rust data-source package for `arcgis.648ca4e9c98f.l0`.
 

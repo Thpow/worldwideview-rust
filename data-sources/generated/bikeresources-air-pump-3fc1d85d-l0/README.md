@@ -1,4 +1,4 @@
-# BikeResources: Air Pump
+# Bike Resources — Air Pump
 
 WorldWideView Rust data-source package for `arcgis.3fc1d85dd775.l0`.
 

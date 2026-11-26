@@ -1,4 +1,4 @@
-# District Plan Electricity Transmission Lines: Electricity Transmission Lines
+# District Plan Electricity Transmission Lines
 
 WorldWideView Rust data-source package for `arcgis.1f7b020b04b2.l0`.
 

@@ -1,4 +1,4 @@
-# Minneapolis Police Precincts: Police_Precincts
+# Minneapolis Police Precincts
 
 WorldWideView Rust data-source package for `arcgis.02ab4e12be43.l0`.
 

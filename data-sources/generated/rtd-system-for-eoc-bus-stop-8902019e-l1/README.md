@@ -1,4 +1,4 @@
-# RTD System For EOC: Bus Stop
+# RTD System For EOC — Bus Stop
 
 WorldWideView Rust data-source package for `arcgis.8902019e69fa.l1`.
 

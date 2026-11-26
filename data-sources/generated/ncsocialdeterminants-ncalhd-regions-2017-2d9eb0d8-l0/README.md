@@ -1,4 +1,4 @@
-# NCSocialDeterminants: NCALHD Regions 2017
+# NC Social Determinants — Ncalhd Regions 2017
 
 WorldWideView Rust data-source package for `arcgis.2d9eb0d8341a.l0`.
 

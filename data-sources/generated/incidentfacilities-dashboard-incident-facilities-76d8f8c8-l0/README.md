@@ -1,4 +1,4 @@
-# IncidentFacilities_dashboard: Incident Facilities
+# Incident Facilities dashboard — Incident Facilities
 
 WorldWideView Rust data-source package for `arcgis.76d8f8c88db7.l0`.
 

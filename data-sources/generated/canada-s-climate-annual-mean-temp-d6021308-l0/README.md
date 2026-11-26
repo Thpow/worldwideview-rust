@@ -1,4 +1,4 @@
-# Canada's Climate: Annual Mean Temp
+# Canada's Climate — Annual Mean Temp
 
 WorldWideView Rust data-source package for `arcgis.d6021308a60e.l0`.
 

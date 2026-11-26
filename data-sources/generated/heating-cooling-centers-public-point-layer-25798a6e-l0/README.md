@@ -1,4 +1,4 @@
-# Heating Cooling Centers (public): Point layer
+# Heating Cooling Centers (public) — Point layer
 
 WorldWideView Rust data-source package for `arcgis.25798a6e97a5.l0`.
 

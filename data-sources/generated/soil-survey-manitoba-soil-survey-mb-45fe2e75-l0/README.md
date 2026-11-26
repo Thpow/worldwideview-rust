@@ -1,4 +1,4 @@
-# Soil Survey Manitoba: Soil_Survey_MB
+# Soil Survey Manitoba — Soil Survey MB
 
 WorldWideView Rust data-source package for `arcgis.45fe2e7537ce.l0`.
 

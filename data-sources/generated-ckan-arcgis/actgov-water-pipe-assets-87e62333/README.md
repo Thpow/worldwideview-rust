@@ -1,4 +1,4 @@
-# ACTGOV Water Pipe Assets: ACTGOV Water Pipe Assets
+# ACTGOV Water Pipe Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

@@ -1,4 +1,4 @@
-# NERIS Incident Collection: NERIS_Incident_Collection
+# NERIS Incident Collection
 
 WorldWideView Rust data-source package for `arcgis.c5b143792b6f.l0`.
 

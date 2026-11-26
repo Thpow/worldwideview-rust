@@ -1,4 +1,4 @@
-# Beach: Beach Monuments
+# Beach — Beach Monuments
 
 WorldWideView Rust data-source package for `arcgis.393b1f427cc2.l0`.
 

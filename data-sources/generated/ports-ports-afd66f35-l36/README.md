@@ -1,4 +1,4 @@
-# 港湾データ(Ports): Ports
+# 港湾データ(Ports)
 
 WorldWideView Rust data-source package for `arcgis.afd66f35b60d.l36`.
 

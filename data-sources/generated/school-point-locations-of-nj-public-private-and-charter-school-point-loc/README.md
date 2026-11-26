@@ -1,4 +1,4 @@
-# School Point Locations of NJ (Public, Private and Charter): School Point Locations of NJ (Public, Private and Charter)
+# School Point Locations of NJ (Public, Private and Charter)
 
 WorldWideView Rust data-source package for `arcgis.6f5ebca85423.l0`.
 

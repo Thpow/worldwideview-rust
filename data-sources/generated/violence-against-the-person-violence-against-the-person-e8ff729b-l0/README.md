@@ -1,4 +1,4 @@
-# Violence Against the Person: Violence Against the Person
+# Violence Against the Person
 
 WorldWideView Rust data-source package for `arcgis.e8ff729bcb5d.l0`.
 

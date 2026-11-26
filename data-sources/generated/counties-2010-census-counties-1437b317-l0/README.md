@@ -1,4 +1,4 @@
-# Counties: 2010_Census Counties
+# 2010 Census Counties
 
 WorldWideView Rust data-source package for `arcgis.1437b317240c.l0`.
 

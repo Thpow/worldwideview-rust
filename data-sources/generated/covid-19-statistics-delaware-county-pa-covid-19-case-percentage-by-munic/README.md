@@ -1,4 +1,4 @@
-# COVID-19 Statistics - Delaware County, PA: COVID-19 Case Percentage by Municipality Delaware County, PA
+# COVID-19 Statistics - Delaware County, PA — COVID-19 Case Percentage by Municipality Delaware
 
 WorldWideView Rust data-source package for `arcgis.544f1bb88b1b.l1`.
 

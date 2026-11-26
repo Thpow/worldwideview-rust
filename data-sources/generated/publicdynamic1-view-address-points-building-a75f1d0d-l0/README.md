@@ -1,4 +1,4 @@
-# PublicDynamic1 view: Address Points - Building
+# Public Dynamic1 view — Address Points - Building
 
 WorldWideView Rust data-source package for `arcgis.a75f1d0d6f5e.l0`.
 

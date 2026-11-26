@@ -1,4 +1,4 @@
-# Evacuation Center Shelters Open: EvacuationCenterShelters_Open
+# Evacuation Center Shelters Open
 
 WorldWideView Rust data-source package for `arcgis.a98881d0e3b2.l0`.
 

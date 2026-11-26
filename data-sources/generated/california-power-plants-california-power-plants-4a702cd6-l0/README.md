@@ -1,4 +1,4 @@
-# California Power Plants: California Power Plants
+# California Power Plants
 
 WorldWideView Rust data-source package for `arcgis.4a702cd67be2.l0`.
 

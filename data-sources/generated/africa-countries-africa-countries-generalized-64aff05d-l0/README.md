@@ -1,4 +1,4 @@
-# Africa Countries: Africa_Countries_(Generalized)
+# Africa Countries — Africa Countries (Generalized)
 
 WorldWideView Rust data-source package for `arcgis.64aff05d66ff.l0`.
 

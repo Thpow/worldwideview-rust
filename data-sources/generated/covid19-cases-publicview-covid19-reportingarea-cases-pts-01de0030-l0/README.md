@@ -1,4 +1,4 @@
-# COVID19_Cases_PublicView: COVID19_ReportingArea_Cases_pts
+# COVID19 Cases PublicView — COVID19 Reporting Area Cases pts
 
 WorldWideView Rust data-source package for `arcgis.01de0030fafd.l0`.
 

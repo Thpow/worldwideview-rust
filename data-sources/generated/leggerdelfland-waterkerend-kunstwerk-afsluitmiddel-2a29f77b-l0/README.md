@@ -1,4 +1,4 @@
-# LeggerDelfland: Waterkerend kunstwerk: afsluitmiddel
+# Legger Delfland — afsluitmiddel
 
 WorldWideView Rust data-source package for `arcgis.2a29f77be3b8.l0`.
 

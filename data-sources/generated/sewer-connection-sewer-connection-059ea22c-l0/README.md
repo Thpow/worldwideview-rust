@@ -1,4 +1,4 @@
-# Sewer_Connection: Sewer Connection
+# Sewer Connection
 
 WorldWideView Rust data-source package for `arcgis.059ea22c1b98.l0`.
 

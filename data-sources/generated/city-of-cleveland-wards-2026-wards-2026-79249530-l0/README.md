@@ -1,4 +1,4 @@
-# City of Cleveland Wards (2026): Wards 2026
+# City of Cleveland Wards (2026)
 
 WorldWideView Rust data-source package for `arcgis.792495301e50.l0`.
 

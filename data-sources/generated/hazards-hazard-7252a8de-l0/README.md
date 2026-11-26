@@ -1,4 +1,4 @@
-# Hazards: Hazard
+# Hazards — Hazard
 
 WorldWideView Rust data-source package for `arcgis.7252a8de226f.l0`.
 

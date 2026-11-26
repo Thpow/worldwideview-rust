@@ -1,4 +1,4 @@
-# California School District Areas 2023-24: DistrictAreas2324
+# California School District Areas 2023-24 — District Areas2324
 
 WorldWideView Rust data-source package for `arcgis.cce0dfa63e1f.l0`.
 

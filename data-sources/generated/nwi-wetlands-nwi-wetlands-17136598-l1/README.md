@@ -1,4 +1,4 @@
-# NWI_Wetlands: NWI Wetlands
+# NWI Wetlands
 
 WorldWideView Rust data-source package for `arcgis.171365985746.l1`.
 

@@ -1,4 +1,4 @@
-# Health department COVID-19 websites and hotlines - USA: USA__states_and_territories_with_health_department_coronavirus_w
+# Health department COVID-19 websites and hotlines - USA — USA states and territories with health
 
 WorldWideView Rust data-source package for `arcgis.edb5c18baae7.l0`.
 

@@ -1,4 +1,4 @@
-# Substations: Substations
+# Substations
 
 WorldWideView Rust data-source package for `arcgis.ef04dc8231c9.l0`.
 

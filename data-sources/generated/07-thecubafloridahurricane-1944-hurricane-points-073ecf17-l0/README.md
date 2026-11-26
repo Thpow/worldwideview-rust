@@ -1,4 +1,4 @@
-# 07_TheCubaFloridaHurricane_1944: Hurricane Points
+# 07 The Cuba Florida Hurricane 1944 — Hurricane Points
 
 WorldWideView Rust data-source package for `arcgis.073ecf17ac02.l0`.
 

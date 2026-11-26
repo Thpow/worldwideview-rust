@@ -1,4 +1,4 @@
-# Tsunami Observations: tsunami_observations
+# Tsunami Observations
 
 WorldWideView Rust data-source package for `arcgis.33d29de9e6c3.l0`.
 

@@ -1,4 +1,4 @@
-# California Mineral Resources Data Portal Web Layers: Petition Reports
+# California Mineral Resources Data Portal Web Layers — Petition Reports
 
 WorldWideView Rust data-source package for `arcgis.c4dde033ae0c.l0`.
 

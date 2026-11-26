@@ -1,4 +1,4 @@
-# PAN_Travel_to_Hospitals_ICU_(60_120_Minutes): PAN_Travel_to_Hospitals_ICU_(60_120_Minutes)
+# PAN Travel to Hospitals ICU (60 120 Minutes)
 
 WorldWideView Rust data-source package for `arcgis.1bb905859652.l0`.
 

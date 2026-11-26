@@ -1,4 +1,4 @@
-# COVID_Vaccine_Counties: COVID_Vaccine_Counties
+# COVID Vaccine Counties
 
 WorldWideView Rust data-source package for `arcgis.e5a34f7e4e54.l0`.
 

@@ -1,4 +1,4 @@
-# Volcano Status: Volcano_Status
+# Volcano Status
 
 WorldWideView Rust data-source package for `arcgis.ec310da9290a.l0`.
 

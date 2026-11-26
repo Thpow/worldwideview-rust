@@ -1,4 +1,4 @@
-# COMMUNICATION: Photos Carte Blanche
+# Communication — Photos Carte Blanche
 
 WorldWideView Rust data-source package for `arcgis.7b1fba7aebf6.l76`.
 

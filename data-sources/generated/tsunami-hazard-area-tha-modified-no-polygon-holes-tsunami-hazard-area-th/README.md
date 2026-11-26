@@ -1,4 +1,4 @@
-# Tsunami Hazard Area (THA) MODIFIED_NO POLYGON HOLES: Tsunami_Hazard_Area_(THA)_MODIFIED_NO_POLYGON_HOLES
+# Tsunami Hazard Area (THA) Modified NO Polygon HOLES
 
 WorldWideView Rust data-source package for `arcgis.8322cec42a75.l0`.
 

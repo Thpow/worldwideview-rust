@@ -1,4 +1,4 @@
-# WT_DMU_2019: White_tailed_DMU_2019_select
+# WT DMU 2019 — White tailed DMU 2019 select
 
 WorldWideView Rust data-source package for `arcgis.d02bc75643b4.l0`.
 

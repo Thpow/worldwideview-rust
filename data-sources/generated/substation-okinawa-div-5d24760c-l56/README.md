@@ -1,4 +1,4 @@
-# Substation_Okinawa_div: 変電所
+# Substation Okinawa div — 変電所
 
 WorldWideView Rust data-source package for `arcgis.5d24760ce6ae.l56`.
 

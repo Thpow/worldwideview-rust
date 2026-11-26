@@ -1,4 +1,4 @@
-# StateLakeLocations: Point layer
+# State Lake Locations — Point layer
 
 WorldWideView Rust data-source package for `arcgis.75095cee405f.l0`.
 

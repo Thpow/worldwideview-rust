@@ -1,4 +1,4 @@
-# Marin County Fire Stations: Marin_County_Fire_Stations
+# Marin County Fire Stations
 
 WorldWideView Rust data-source package for `arcgis.0bf37da96e5f.l0`.
 

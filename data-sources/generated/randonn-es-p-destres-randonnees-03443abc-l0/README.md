@@ -1,4 +1,4 @@
-# Randonnées pédestres: randonnees
+# Randonnées pédestres — randonnees
 
 WorldWideView Rust data-source package for `arcgis.03443abce12d.l0`.
 

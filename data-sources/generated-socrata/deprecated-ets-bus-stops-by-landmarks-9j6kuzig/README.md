@@ -1,4 +1,4 @@
-# Deprecated - ETS - Bus Stops by Landmarks
+# ETS - Bus Stops by Landmarks
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

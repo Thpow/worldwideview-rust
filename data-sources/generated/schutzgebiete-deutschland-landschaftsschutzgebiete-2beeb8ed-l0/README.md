@@ -1,4 +1,4 @@
-# Schutzgebiete Deutschland: Landschaftsschutzgebiete
+# Schutzgebiete Deutschland — Landschaftsschutzgebiete
 
 WorldWideView Rust data-source package for `arcgis.2beeb8ed32d9.l0`.
 

@@ -1,4 +1,4 @@
-# Public Schools: LANDMARK_PublicSchools
+# Landmark Public Schools
 
 WorldWideView Rust data-source package for `arcgis.ad22b0f0b9d2.l0`.
 

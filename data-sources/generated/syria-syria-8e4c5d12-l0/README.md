@@ -1,4 +1,4 @@
-# Syria: Syria
+# Syria
 
 WorldWideView Rust data-source package for `arcgis.8e4c5d12dd63.l0`.
 

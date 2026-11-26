@@ -1,4 +1,4 @@
-# USGS - Recent Earthquakes by Magnitude: Events by Magnitude
+# USGS - Recent Earthquakes by Magnitude — Events by Magnitude
 
 WorldWideView Rust data-source package for `arcgis.15ace103ed18.l0`.
 

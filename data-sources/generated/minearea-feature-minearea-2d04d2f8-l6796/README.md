@@ -1,4 +1,4 @@
-# MineArea: Feature_MineArea
+# Feature MineArea
 
 WorldWideView Rust data-source package for `arcgis.2d04d2f89bcb.l6796`.
 

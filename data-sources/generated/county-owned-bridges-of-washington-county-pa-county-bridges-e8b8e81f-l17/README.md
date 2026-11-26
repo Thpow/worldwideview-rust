@@ -1,4 +1,4 @@
-# County Owned Bridges of Washington County PA: County Bridges
+# County Owned Bridges of Washington County PA — County Bridges
 
 WorldWideView Rust data-source package for `arcgis.e8b8e81f7eab.l17`.
 

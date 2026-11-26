@@ -1,4 +1,4 @@
-# U.S. EPA Recycling Infrastructure: ElectronicsRecyclers
+# U.S. EPA Recycling Infrastructure — Electronics Recyclers
 
 WorldWideView Rust data-source package for `arcgis.b738c9f0ece1.l0`.
 

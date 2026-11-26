@@ -1,4 +1,4 @@
-# Statewide Power Outages (Public View): Power Outage Incidents
+# Statewide Power Outages (Public View) — Power Outage Incidents
 
 WorldWideView Rust data-source package for `arcgis.439afad071eb.l0`.
 

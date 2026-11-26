@@ -1,4 +1,4 @@
-# Literacy Program: FacDB_20220630
+# Literacy Program
 
 WorldWideView Rust data-source package for `arcgis.3e63d93be1b6.l0`.
 

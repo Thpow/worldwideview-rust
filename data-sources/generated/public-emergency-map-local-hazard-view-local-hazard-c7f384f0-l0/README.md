@@ -1,4 +1,4 @@
-# Public Emergency Map Local Hazard View: Local Hazard
+# Public Emergency Map Local Hazard View — Local Hazard
 
 WorldWideView Rust data-source package for `arcgis.c7f384f0e179.l0`.
 

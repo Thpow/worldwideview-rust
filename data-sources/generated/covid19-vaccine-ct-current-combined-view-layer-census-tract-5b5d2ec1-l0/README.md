@@ -1,4 +1,4 @@
-# COVID19_VACCINE_CT_CURRENT_COMBINED_View_Layer: Census_Tract
+# COVID19 Vaccine CT Current Combined View Layer — Census Tract
 
 WorldWideView Rust data-source package for `arcgis.5b5d2ec11785.l0`.
 

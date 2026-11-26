@@ -1,4 +1,4 @@
-# Public DNR Ranges: DNR_Ranges
+# Public DNR Ranges
 
 WorldWideView Rust data-source package for `arcgis.d8b6b2ede2d4.l0`.
 

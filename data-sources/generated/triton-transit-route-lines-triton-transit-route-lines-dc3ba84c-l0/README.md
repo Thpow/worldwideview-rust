@@ -1,4 +1,4 @@
-# Triton Transit Route Lines: Triton Transit Route Lines
+# Triton Transit Route Lines
 
 WorldWideView Rust data-source package for `arcgis.dc3ba84c04a5.l0`.
 

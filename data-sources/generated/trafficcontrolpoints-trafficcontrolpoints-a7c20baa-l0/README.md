@@ -1,4 +1,4 @@
-# TrafficControlPoints: TrafficControlPoints
+# Traffic Control Points
 
 WorldWideView Rust data-source package for `arcgis.a7c20baa3281.l0`.
 

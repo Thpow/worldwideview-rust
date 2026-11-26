@@ -1,4 +1,4 @@
-# Mine Mask: Mine Mask
+# Mine Mask
 
 WorldWideView Rust data-source package for `arcgis.0c895df71803.l0`.
 

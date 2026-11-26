@@ -1,4 +1,4 @@
-# Earth's Tectonic Plates: Fault_Lines
+# Earth's Tectonic Plates — Fault Lines
 
 WorldWideView Rust data-source package for `arcgis.f4d58de63326.l1`.
 

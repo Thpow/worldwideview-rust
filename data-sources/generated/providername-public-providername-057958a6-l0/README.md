@@ -1,4 +1,4 @@
-# ProviderName_PUBLIC: ProviderName
+# Provider Name Public — Provider Name
 
 WorldWideView Rust data-source package for `arcgis.057958a64807.l0`.
 

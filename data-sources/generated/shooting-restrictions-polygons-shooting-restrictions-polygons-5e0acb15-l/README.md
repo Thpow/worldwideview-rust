@@ -1,4 +1,4 @@
-# Shooting Restrictions Polygons: Shooting Restrictions Polygons
+# Shooting Restrictions Polygons
 
 WorldWideView Rust data-source package for `arcgis.5e0acb15df05.l0`.
 

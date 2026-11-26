@@ -1,4 +1,4 @@
-# Ocean_Currents_arrow_features: Major Ocean Currents_generalized
+# Ocean Currents arrow features — Major Ocean Currents generalized
 
 WorldWideView Rust data-source package for `arcgis.2cf537aa5369.l5`.
 

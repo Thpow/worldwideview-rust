@@ -1,4 +1,4 @@
-# Columbia_Area_Detours_Oct23: Columbia_Area_Detours_Oct23
+# Columbia Area Detours Oct23
 
 WorldWideView Rust data-source package for `arcgis.63b758f611ac.l0`.
 

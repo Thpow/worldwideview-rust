@@ -1,4 +1,4 @@
-# MA 2020 Environmental Justice Block Groups: EJ_2020_updated_Nov2022
+# MA 2020 Environmental Justice Block Groups
 
 WorldWideView Rust data-source package for `arcgis.df069cc58b99.l12`.
 

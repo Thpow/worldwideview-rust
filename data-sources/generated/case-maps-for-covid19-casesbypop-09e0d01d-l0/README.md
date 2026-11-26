@@ -1,4 +1,4 @@
-# Case Maps for COVID19: Casesbypop
+# Case Maps for COVID19 — Casesbypop
 
 WorldWideView Rust data-source package for `arcgis.09e0d01d8e8e.l0`.
 

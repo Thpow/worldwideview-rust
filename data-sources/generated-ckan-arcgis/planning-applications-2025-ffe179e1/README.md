@@ -1,4 +1,4 @@
-# Planning Applications 2025: Planning Applications 2025
+# Planning Applications 2025
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

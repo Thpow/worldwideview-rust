@@ -1,4 +1,4 @@
-# 04_The1915GalvestonHurricane_1915: Galveston_1915_Pnts
+# Galveston 1915 Pnts
 
 WorldWideView Rust data-source package for `arcgis.b4dbb11a41f9.l0`.
 

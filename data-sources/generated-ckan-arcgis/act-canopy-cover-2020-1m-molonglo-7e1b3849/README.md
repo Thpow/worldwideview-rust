@@ -1,4 +1,4 @@
-# ACT Canopy Cover 2020 1m MOLONGLO: ACT Canopy Cover 2020 1m MOLONGLO
+# ACT Canopy Cover 2020 1m Molonglo
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

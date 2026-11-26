@@ -1,4 +1,4 @@
-# Bridge Postings: Bridge Postings
+# Bridge Postings
 
 WorldWideView Rust data-source package for `arcgis.c81ec9d09115.l146`.
 

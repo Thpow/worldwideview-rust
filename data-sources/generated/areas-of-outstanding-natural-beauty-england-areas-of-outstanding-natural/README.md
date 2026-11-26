@@ -1,4 +1,4 @@
-# Areas of Outstanding Natural Beauty (England): Areas of Outstanding Natural Beauty (England) © Natural England
+# Areas of Outstanding Natural Beauty (England) — Areas of Outstanding Natural Beauty (England) ©
 
 WorldWideView Rust data-source package for `arcgis.6f2ad07d9130.l0`.
 

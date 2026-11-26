@@ -1,4 +1,4 @@
-# Mariposa County Fire Stations: FireStations
+# Mariposa County Fire Stations
 
 WorldWideView Rust data-source package for `arcgis.44592e3f781e.l0`.
 

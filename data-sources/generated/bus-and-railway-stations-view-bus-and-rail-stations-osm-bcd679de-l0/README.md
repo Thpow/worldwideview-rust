@@ -1,4 +1,4 @@
-# Bus and Railway Stations (View): Bus_and_rail_stations_OSM
+# Bus and Railway Stations (View) — Bus and rail stations OSM
 
 WorldWideView Rust data-source package for `arcgis.bcd679de1627.l0`.
 

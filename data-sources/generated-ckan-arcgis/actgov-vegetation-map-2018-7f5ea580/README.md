@@ -1,4 +1,4 @@
-# ACTGOV Vegetation Map 2018: ACT Vegetation Map 2018
+# ACTGOV Vegetation Map 2018 — ACT Vegetation Map 2018
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

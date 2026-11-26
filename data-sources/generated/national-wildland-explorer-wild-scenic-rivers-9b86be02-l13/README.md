@@ -1,4 +1,4 @@
-# National Wildland Explorer : Wild_Scenic_Rivers
+# National Wildland Explorer — Wild Scenic Rivers
 
 WorldWideView Rust data-source package for `arcgis.9b86be02665a.l13`.
 

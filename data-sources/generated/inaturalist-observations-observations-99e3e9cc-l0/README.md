@@ -1,4 +1,4 @@
-# iNaturalist Observations: Observations
+# iNaturalist Observations
 
 WorldWideView Rust data-source package for `arcgis.99e3e9ccfaec.l0`.
 

@@ -1,4 +1,4 @@
-# Sewer_Projects _Polygon: Sewer Projects (Polygon)
+# Sewer Projects (Polygon)
 
 WorldWideView Rust data-source package for `arcgis.27f7afb3137d.l0`.
 

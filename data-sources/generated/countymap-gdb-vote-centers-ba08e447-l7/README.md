@@ -1,4 +1,4 @@
-# CountyMap_gdb: Vote_Centers
+# CountyMap — Vote Centers
 
 WorldWideView Rust data-source package for `arcgis.ba08e447633d.l7`.
 

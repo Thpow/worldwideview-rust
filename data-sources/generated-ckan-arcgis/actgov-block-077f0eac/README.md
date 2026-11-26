@@ -1,4 +1,4 @@
-# ACTGOV BLOCK: ACTGOV BLOCK
+# ACTGOV BLOCK
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

@@ -1,4 +1,4 @@
-# Landslide Hazards along River Corridors - Lowland fans: Landslide Hazards along River Corridors-Lowland fans
+# Landslide Hazards along River Corridors - Lowland fans
 
 WorldWideView Rust data-source package for `arcgis.d0b24035c452.l0`.
 

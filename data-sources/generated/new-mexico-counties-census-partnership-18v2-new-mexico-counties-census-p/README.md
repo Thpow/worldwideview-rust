@@ -1,4 +1,4 @@
-# New Mexico Counties (Census Partnership 18v2): New_Mexico_Counties_(Census_Partnership_18v2)
+# New Mexico Counties (Census Partnership 18v2)
 
 WorldWideView Rust data-source package for `arcgis.1aa5bbf14d97.l0`.
 

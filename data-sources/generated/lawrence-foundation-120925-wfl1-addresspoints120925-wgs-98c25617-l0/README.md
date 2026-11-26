@@ -1,4 +1,4 @@
-# Lawrence Foundation 120925_WFL1: AddressPoints120925_WGS
+# Lawrence Foundation 120925 — Address Points120925 WGS
 
 WorldWideView Rust data-source package for `arcgis.98c25617bde5.l0`.
 

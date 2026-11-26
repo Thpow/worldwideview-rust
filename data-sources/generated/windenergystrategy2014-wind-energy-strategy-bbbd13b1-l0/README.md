@@ -1,4 +1,4 @@
-# WindEnergyStrategy2014: Wind_Energy_Strategy
+# Wind Energy Strategy2014 — Wind Energy Strategy
 
 WorldWideView Rust data-source package for `arcgis.bbbd13b12c9e.l0`.
 

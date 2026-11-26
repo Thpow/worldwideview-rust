@@ -1,4 +1,4 @@
-# South Carolina Public Water Access PUBLIC VIEW: SC Public Water Access PUBLIC
+# South Carolina Public Water Access Public VIEW — SC Public Water Access Public
 
 WorldWideView Rust data-source package for `arcgis.42e9fb3c4f56.l0`.
 

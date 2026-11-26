@@ -1,4 +1,4 @@
-# CGS SHZ Unevaluated Areas: CGS SHZ Unevaluated Areas
+# CGS SHZ Unevaluated Areas
 
 WorldWideView Rust data-source package for `arcgis.78fb8918f3e0.l0`.
 

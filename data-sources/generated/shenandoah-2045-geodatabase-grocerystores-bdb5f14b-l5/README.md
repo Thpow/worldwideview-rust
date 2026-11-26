@@ -1,4 +1,4 @@
-# Shenandoah 2045 Geodatabase: GroceryStores
+# Shenandoah 2045 Geodatabase — Grocery Stores
 
 WorldWideView Rust data-source package for `arcgis.bdb5f14b902d.l5`.
 

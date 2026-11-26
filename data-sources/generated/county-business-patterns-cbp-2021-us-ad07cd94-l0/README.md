@@ -1,4 +1,4 @@
-# County Business Patterns (CBP) 2021: US
+# County Business Patterns (CBP) 2021
 
 WorldWideView Rust data-source package for `arcgis.ad07cd9454c0.l0`.
 

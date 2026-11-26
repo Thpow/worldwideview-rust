@@ -1,4 +1,4 @@
-# Ocean Surface Currents: OceanSurfaceCurrents
+# Ocean Surface Currents
 
 WorldWideView Rust data-source package for `arcgis.3f6faee01d2b.l1`.
 

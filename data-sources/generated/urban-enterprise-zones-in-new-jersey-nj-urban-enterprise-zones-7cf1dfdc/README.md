@@ -1,4 +1,4 @@
-# Urban Enterprise Zones in New Jersey: NJ_Urban_Enterprise_Zones
+# Urban Enterprise Zones in New Jersey — NJ Urban Enterprise Zones
 
 WorldWideView Rust data-source package for `arcgis.7cf1dfdc498a.l0`.
 

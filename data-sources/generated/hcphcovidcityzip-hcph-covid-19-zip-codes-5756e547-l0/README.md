@@ -1,4 +1,4 @@
-# HCPHCovidCityZip: HCPH COVID-19 Zip Codes
+# HCPH Covid City Zip — HCPH COVID-19 Zip Codes
 
 WorldWideView Rust data-source package for `arcgis.5756e5474c3d.l0`.
 

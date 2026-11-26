@@ -1,4 +1,4 @@
-# CambridgeAirport_Internal: CambridgeAirport
+# Cambridge Airport Internal — Cambridge Airport
 
 WorldWideView Rust data-source package for `arcgis.d53d3c7f0f63.l0`.
 

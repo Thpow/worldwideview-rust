@@ -1,4 +1,4 @@
-# COVID_LACounty: HospitalBeds
+# COVID LACounty — Hospital Beds
 
 WorldWideView Rust data-source package for `arcgis.0ef13e272706.l0`.
 

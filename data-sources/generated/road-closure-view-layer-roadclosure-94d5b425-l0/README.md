@@ -1,4 +1,4 @@
-# Road Closure View Layer: RoadClosure
+# Road Closure View Layer — RoadClosure
 
 WorldWideView Rust data-source package for `arcgis.94d5b4257a98.l0`.
 

@@ -1,4 +1,4 @@
-# North American Rail Network Lines: North American Rail Network Lines
+# North American Rail Network Lines
 
 WorldWideView Rust data-source package for `arcgis.e143f436d477.l0`.
 

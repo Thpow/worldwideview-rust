@@ -1,4 +1,4 @@
-# Watershed Boundary Dataset HUC 12s: HU12
+# Watershed Boundary Dataset HUC 12s — HU12
 
 WorldWideView Rust data-source package for `arcgis.b60aa1d756b2.l0`.
 

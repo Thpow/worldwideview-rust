@@ -1,4 +1,4 @@
-# Railroad in South Carolina: SC_Railroad
+# Railroad in South Carolina — SC Railroad
 
 WorldWideView Rust data-source package for `arcgis.64ee920ca3cb.l0`.
 

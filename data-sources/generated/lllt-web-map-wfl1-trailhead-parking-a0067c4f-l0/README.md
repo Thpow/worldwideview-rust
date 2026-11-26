@@ -1,4 +1,4 @@
-# LLLT Web Map_WFL1: TRAILHEAD_PARKING
+# LLLT — Trailhead Parking
 
 WorldWideView Rust data-source package for `arcgis.a0067c4f88f7.l0`.
 

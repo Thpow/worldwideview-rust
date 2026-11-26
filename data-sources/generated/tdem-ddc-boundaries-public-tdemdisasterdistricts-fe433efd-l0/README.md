@@ -1,4 +1,4 @@
-# TDEM DDC Boundaries Public: TDEMDisasterDistricts
+# TDEM DDC Boundaries Public — TDEM Disaster Districts
 
 WorldWideView Rust data-source package for `arcgis.fe433efd973d.l0`.
 

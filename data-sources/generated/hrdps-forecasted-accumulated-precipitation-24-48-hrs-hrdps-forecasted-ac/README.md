@@ -1,4 +1,4 @@
-# HRDPS Forecasted Accumulated Precipitation - 24 & 48 hrs: HRDPS_Forecasted_Accumulated_Precipitation___24___48_hrs
+# HRDPS Forecasted Accumulated Precipitation - 24 & 48 hrs
 
 WorldWideView Rust data-source package for `arcgis.98310738a155.l0`.
 

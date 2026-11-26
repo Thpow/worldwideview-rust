@@ -1,4 +1,4 @@
-# ACTGOV Streetlight Cable Joint Assets: ACTGOV Streetlight Cable Joint Assets
+# ACTGOV Streetlight Cable Joint Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

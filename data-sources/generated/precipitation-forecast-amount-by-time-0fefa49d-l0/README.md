@@ -1,4 +1,4 @@
-# Precipitation Forecast: Amount by Time
+# Precipitation Forecast — Amount by Time
 
 WorldWideView Rust data-source package for `arcgis.0fefa49d929b.l0`.
 

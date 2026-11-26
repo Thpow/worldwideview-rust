@@ -1,4 +1,4 @@
-# Parks Layers for Public App: Parks as points
+# Parks Layers for Public App — Parks as points
 
 WorldWideView Rust data-source package for `arcgis.c15bd0f35670.l0`.
 

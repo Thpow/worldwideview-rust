@@ -1,4 +1,4 @@
-# Hydrographie : Points d'eau en France
+# Hydrographie — Points d'eau en France
 
 WorldWideView data-source package generated from an OpenDataSoft portal.
 

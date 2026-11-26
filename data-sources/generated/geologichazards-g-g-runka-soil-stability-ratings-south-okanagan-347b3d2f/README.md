@@ -1,4 +1,4 @@
-# geologicHazards: G.G. Runka - Soil Stability Ratings - South Okanagan
+# geologic Hazards — G.G. Runka - Soil Stability Ratings - South Okanagan
 
 WorldWideView Rust data-source package for `arcgis.347b3d2fb9fe.l0`.
 

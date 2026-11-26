@@ -1,4 +1,4 @@
-# WDPA - World Database of Protected Areas: WDPA_point_Latest
+# WDPA - World Database of Protected Areas — WDPA point Latest
 
 WorldWideView Rust data-source package for `arcgis.ae78aeb913a3.l0`.
 

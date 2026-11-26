@@ -1,4 +1,4 @@
-# Tracking Hantavirus 2026: R0_INITAL
+# Tracking Hantavirus 2026 — R0 Inital
 
 WorldWideView Rust data-source package for `arcgis.b56d9b9005eb.l1`.
 

@@ -1,4 +1,4 @@
-# Snow Emergency Parking USNG Sections Normal View: Snow Emergency Parking
+# Snow Emergency Parking USNG Sections Normal View — Snow Emergency Parking
 
 WorldWideView Rust data-source package for `arcgis.e0b00ec18e8e.l0`.
 

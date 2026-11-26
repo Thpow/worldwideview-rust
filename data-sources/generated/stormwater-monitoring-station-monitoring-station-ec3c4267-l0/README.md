@@ -1,4 +1,4 @@
-# Stormwater_Monitoring_Station: Monitoring Station
+# Stormwater Monitoring Station
 
 WorldWideView Rust data-source package for `arcgis.ec3c42674dc2.l0`.
 

@@ -1,4 +1,4 @@
-# LVMPD Reported NIBRS Sex Offenses: Sex Offenses
+# LVMPD Reported NIBRS Sex Offenses
 
 WorldWideView Rust data-source package for `arcgis.b384fa7cc1dd.l0`.
 

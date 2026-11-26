@@ -1,4 +1,4 @@
-# Kinetic Activity Tracker: KineticActivityTracker
+# Kinetic Activity Tracker
 
 WorldWideView Rust data-source package for `arcgis.38ef25548b9a.l1`.
 

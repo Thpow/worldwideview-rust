@@ -1,4 +1,4 @@
-# 2020 Oregon Labor Day Fires View: Fire Perimeter
+# 2020 Oregon Labor Day Fires View — Fire Perimeter
 
 WorldWideView Rust data-source package for `arcgis.33b75ff8c4ec.l0`.
 

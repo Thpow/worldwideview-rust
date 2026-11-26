@@ -1,4 +1,4 @@
-# Caribbean Quakes Greater Than Magnitude 3 from 1997-2007: CaribQuakes_3
+# CaribQuakes 3
 
 WorldWideView Rust data-source package for `arcgis.f1496ecb3325.l0`.
 

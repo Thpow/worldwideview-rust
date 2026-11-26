@@ -1,4 +1,4 @@
-# BLM Natl Rights-of-Way Planning Tool  Rights of Way Group Feature Layer: BLM Boardman to Hemingway Selected Route Major 
+# BLM Natl Rights-of-Way Planning Tool Rights of Way Group — BLM Boardman to Hemingway Selected
 
 WorldWideView Rust data-source package for `arcgis.5556f6b80a59.l2`.
 

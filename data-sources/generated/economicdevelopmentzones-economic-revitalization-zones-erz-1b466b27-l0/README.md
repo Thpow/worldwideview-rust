@@ -1,4 +1,4 @@
-# EconomicDevelopmentZones: Economic Revitalization Zones (ERZ)
+# Economic Development Zones — Economic Revitalization Zones (ERZ)
 
 WorldWideView Rust data-source package for `arcgis.1b466b278c26.l0`.
 

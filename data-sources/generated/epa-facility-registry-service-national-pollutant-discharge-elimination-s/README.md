@@ -1,4 +1,4 @@
-# EPA Facility Registry Service - National Pollutant Discharge Elimination System Sites (NPDES): FRS_INTERESTS_NPDES
+# EPA Facility Registry Service - National Pollutant Discharge Elimination System Sites (NPDES)
 
 WorldWideView Rust data-source package for `arcgis.56eac669cfbf.l0`.
 

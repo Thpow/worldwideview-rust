@@ -1,4 +1,4 @@
-# Sidewalks_Snow_Removal_ReadOnly: Sidewalks_Snow_Removal
+# Sidewalks Snow Removal ReadOnly — Sidewalks Snow Removal
 
 WorldWideView Rust data-source package for `arcgis.225e799e3777.l0`.
 

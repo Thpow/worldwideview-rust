@@ -1,4 +1,4 @@
-# Institutional Provider Network Data: 2018 Quarters 1 and 2
+# Institutional Provider Network Data — 2018 Quarters 1 and 2
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

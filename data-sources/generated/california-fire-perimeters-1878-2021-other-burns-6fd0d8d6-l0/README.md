@@ -1,4 +1,4 @@
-# California Fire Perimeters 1878 - 2021: Other burns
+# Other burns
 
 WorldWideView Rust data-source package for `arcgis.6fd0d8d6f47d.l0`.
 

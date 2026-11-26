@@ -1,4 +1,4 @@
-# PM2pt5: PM2.5 Nonattainment Areas
+# PM2pt5 — PM2.5 Nonattainment Areas
 
 WorldWideView Rust data-source package for `arcgis.7a3563ae4769.l0`.
 

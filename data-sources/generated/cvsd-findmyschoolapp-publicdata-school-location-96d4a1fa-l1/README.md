@@ -1,4 +1,4 @@
-# CVSD_FindMySchoolApp_PublicData: School Location
+# CVSD Find My School App PublicData — School Location
 
 WorldWideView Rust data-source package for `arcgis.96d4a1fa98eb.l1`.
 

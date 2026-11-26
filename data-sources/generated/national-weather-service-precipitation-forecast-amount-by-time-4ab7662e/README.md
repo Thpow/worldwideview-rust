@@ -1,4 +1,4 @@
-# National Weather Service Precipitation Forecast: Amount by Time
+# National Weather Service Precipitation Forecast — Amount by Time
 
 WorldWideView Rust data-source package for `arcgis.4ab7662e30c7.l0`.
 

@@ -90,7 +90,7 @@ impl DeclarativePlugin {
             color: rendering
                 .and_then(|r| r.color.clone())
                 .unwrap_or_else(|| "#3b82f6".into()),
-            icon_url: None,
+            icon_url: rendering.and_then(|r| r.icon.clone()),
             cluster_enabled: rendering.map(|r| r.cluster_enabled).unwrap_or(true),
             cluster_distance: rendering.and_then(|r| r.cluster_distance).unwrap_or(40),
             min_zoom_level: None,
@@ -124,7 +124,8 @@ impl DeclarativePlugin {
             label_font: None,
             distance_display_condition: None,
             disable_depth_test_distance: None,
-            icon_scale: None,
+            icon_color: rendering.and_then(|r| r.icon_color.clone()),
+            icon_scale: rendering.and_then(|r| r.icon_scale),
             depth_bias: None,
             model_url: None,
             model_scale: None,
@@ -315,6 +316,8 @@ mod tests {
                 entity_type: "point".into(),
                 color: Some("#ff0000".into()),
                 icon: None,
+                icon_color: None,
+                icon_scale: None,
                 size_field: None,
                 label_field: None,
                 model_url: None,

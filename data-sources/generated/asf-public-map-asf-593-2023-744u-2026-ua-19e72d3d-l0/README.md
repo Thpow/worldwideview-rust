@@ -1,4 +1,4 @@
-# ASF_public_map: ASF_593_2023_744U_2026_ua
+# ASF public map
 
 WorldWideView Rust data-source package for `arcgis.19e72d3dbd45.l0`.
 

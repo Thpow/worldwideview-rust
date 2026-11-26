@@ -1,4 +1,4 @@
-# Poultry Farm Buildings: Poultry Farm Buildings
+# Poultry Farm Buildings
 
 WorldWideView Rust data-source package for `arcgis.460be4c32e9c.l99`.
 

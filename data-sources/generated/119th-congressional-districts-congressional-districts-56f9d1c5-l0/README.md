@@ -1,4 +1,4 @@
-# 119th Congressional Districts: Congressional Districts
+# 119th Congressional Districts
 
 WorldWideView Rust data-source package for `arcgis.56f9d1c56283.l0`.
 

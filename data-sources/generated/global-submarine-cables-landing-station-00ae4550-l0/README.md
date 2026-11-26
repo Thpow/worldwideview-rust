@@ -1,4 +1,4 @@
-# Global Submarine Cables: Landing Station
+# Global Submarine Cables — Landing Station
 
 WorldWideView Rust data-source package for `arcgis.00ae4550cd9b.l0`.
 

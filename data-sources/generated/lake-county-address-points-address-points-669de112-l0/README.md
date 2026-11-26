@@ -1,4 +1,4 @@
-# Lake County Address Points: Address Points
+# Lake County Address Points
 
 WorldWideView Rust data-source package for `arcgis.669de11237c1.l0`.
 

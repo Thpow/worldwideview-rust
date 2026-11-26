@@ -1,4 +1,4 @@
-# Winter Street Parking Cleanup View: Snow Emergency Parking
+# Winter Street Parking Cleanup View — Snow Emergency Parking
 
 WorldWideView Rust data-source package for `arcgis.e47378b6cee4.l0`.
 

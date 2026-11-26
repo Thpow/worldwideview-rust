@@ -1,4 +1,4 @@
-# LAYER_Americas Cities above 500 pop (Geonames enriched): Americas_Cities_above_500_pop_(Geonames) enriched with ADM1 Cod
+# LAYER Americas Cities above 500 pop (Geonames enriched) — Americas Cities above 500 pop
 
 WorldWideView Rust data-source package for `arcgis.3f33dc2488f5.l0`.
 

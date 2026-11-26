@@ -12,6 +12,7 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 - Better-Auth-compatible sign-up/sign-in/session endpoints, API-key management, user favorites, alert rules/events, marketplace install/load/status/enable/disable/uninstall foundations.
 - Earthquake and ISS public proxies, Google Places proxy, OpenWeather layer/tile proxy, OSM search proxy, unpacked-plugin development route, build/service health routes.
 - Repo-ready external data-source package loading with GeoJSON, JSON, CSV, ArcGIS FeatureServer, GDACS RSS, NDBC XML, and UNESCO XML normalization; curated core source packages plus generated ArcGIS/Socrata/USGS/OpenDataSoft/CKAN catalogs (6633 total packages) are discoverable as plugin manifests and optionally polled.
+- Source-package presentation is integrated end-to-end: all catalog packages have unique human-readable display names plus semantic billboard icon, color, scale, tint, and clustering metadata carried through the manifest schema, declarative renderer, Rust/WASM fallback, and Cesium primitive bridge.
 - Camera adapter registry with caching plus Caltrans, GDOT, TfL, 511NY, WSDOT, NCDOT, and OSM surveillance adapters.
 - Stateless JSON-RPC MCP foundation with initialize/ping/tools-list/resources and server-side entity query tools.
 - Initial maximum-Rust browser shell: entity state, websocket reconciliation, layer counts/status UI, rendering decisions, and Cesium entity update orchestration now run in Rust/WASM; JavaScript is limited to Cesium viewer construction and primitive interop.

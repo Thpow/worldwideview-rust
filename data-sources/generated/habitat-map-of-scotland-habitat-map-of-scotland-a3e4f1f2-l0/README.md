@@ -1,4 +1,4 @@
-# Habitat_Map_of_Scotland: Habitat Map of Scotland
+# Habitat Map of Scotland
 
 WorldWideView Rust data-source package for `arcgis.a3e4f1f2eb2b.l0`.
 

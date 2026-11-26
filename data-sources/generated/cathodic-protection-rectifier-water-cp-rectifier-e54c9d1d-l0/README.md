@@ -1,4 +1,4 @@
-# Cathodic Protection Rectifier: WATER_CP_RECTIFIER
+# Cathodic Protection Rectifier — WATER CP Rectifier
 
 WorldWideView Rust data-source package for `arcgis.e54c9d1d2888.l0`.
 

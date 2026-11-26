@@ -1,4 +1,4 @@
-# Housing Demographics in the 2010 Census: State
+# Housing Demographics in the 2010 Census — State
 
 WorldWideView Rust data-source package for `arcgis.936481805c2d.l0`.
 

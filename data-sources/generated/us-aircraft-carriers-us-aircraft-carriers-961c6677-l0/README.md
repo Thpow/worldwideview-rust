@@ -1,4 +1,4 @@
-# US Aircraft Carriers: US Aircraft Carriers
+# US Aircraft Carriers
 
 WorldWideView Rust data-source package for `arcgis.961c6677f6fd.l0`.
 

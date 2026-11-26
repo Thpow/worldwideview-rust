@@ -1,4 +1,4 @@
-# Planning and Zoning Areas: Worcester Now Next - Future Land Use Vision
+# Planning and Zoning Areas — Worcester Now Next - Future Land Use Vision
 
 WorldWideView Rust data-source package for `arcgis.9467923b8324.l20`.
 

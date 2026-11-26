@@ -1,4 +1,4 @@
-# LINZ NZ Property Titles: LINZ NZ Property Titles
+# LINZ NZ Property Titles
 
 WorldWideView Rust data-source package for `arcgis.11ba5960f1d7.l0`.
 

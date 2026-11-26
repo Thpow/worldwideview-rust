@@ -1,4 +1,4 @@
-# 30yrAvgTerrestrialSurfaceTemp: WorldTempC
+# 30yr Avg Terrestrial Surface Temp — WorldTempC
 
 WorldWideView Rust data-source package for `arcgis.050c40b50c19.l0`.
 

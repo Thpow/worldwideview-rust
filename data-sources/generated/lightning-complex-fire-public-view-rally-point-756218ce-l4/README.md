@@ -1,4 +1,4 @@
-# Lightning Complex Fire Public View: Rally Point
+# Lightning Complex Fire Public View — Rally Point
 
 WorldWideView Rust data-source package for `arcgis.756218cef1d1.l4`.
 

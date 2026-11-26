@@ -1,4 +1,4 @@
-# Alberta Wildfire Dummy Legend: ActiveWildfire
+# Alberta Wildfire Dummy Legend — Active Wildfire
 
 WorldWideView Rust data-source package for `arcgis.8d009dfafa01.l115`.
 

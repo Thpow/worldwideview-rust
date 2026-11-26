@@ -1,4 +1,4 @@
-# Water Service Connection: Water_Service_Connection
+# Water Service Connection
 
 WorldWideView Rust data-source package for `arcgis.2bfee8e424f4.l1`.
 

@@ -1,4 +1,4 @@
-# Buildings and Housing: Nursing Homes
+# Buildings and Housing — Nursing Homes
 
 WorldWideView Rust data-source package for `arcgis.ad1352d5edb0.l0`.
 

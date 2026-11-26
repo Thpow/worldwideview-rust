@@ -1,4 +1,4 @@
-# Pacific_salmon_EFH: westcoast_salmon_efh
+# Pacific salmon EFH — westcoast salmon efh
 
 WorldWideView Rust data-source package for `arcgis.38560c27996b.l0`.
 

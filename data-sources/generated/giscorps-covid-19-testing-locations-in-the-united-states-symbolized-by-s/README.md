@@ -1,4 +1,4 @@
-# GISCorps COVID-19 Testing Locations in the United States Symbolized by Status: Testing Locations
+# GISCorps COVID-19 Testing Locations in the United States Symbolized by Status — Testing
 
 WorldWideView Rust data-source package for `arcgis.11fe8f374c34.l0`.
 

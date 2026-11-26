@@ -1,4 +1,4 @@
-# Total Rainfall Last 7 Days: Total_Rainfall_Last_7_Days
+# Total Rainfall Last 7 Days
 
 WorldWideView Rust data-source package for `arcgis.f62212f1e95e.l0`.
 

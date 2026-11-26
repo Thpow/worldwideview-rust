@@ -1,4 +1,4 @@
-# Sunken Ships of the Second World War: Ships_v1
+# Sunken Ships of the Second World War — Ships
 
 WorldWideView Rust data-source package for `arcgis.f7b7ea65330e.l68`.
 

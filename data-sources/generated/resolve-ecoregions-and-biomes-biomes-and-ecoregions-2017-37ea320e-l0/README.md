@@ -1,4 +1,4 @@
-# RESOLVE Ecoregions and Biomes: Biomes and Ecoregions 2017
+# Resolve Ecoregions and Biomes — Biomes and Ecoregions 2017
 
 WorldWideView Rust data-source package for `arcgis.37ea320eebb6.l0`.
 

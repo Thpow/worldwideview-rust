@@ -1,4 +1,4 @@
-# Hazard Viewer Map Layers: Historic Wildfire Perimeters
+# Hazard Viewer Map Layers — Historic Wildfire Perimeters
 
 WorldWideView Rust data-source package for `arcgis.37d6766476aa.l0`.
 

@@ -1,4 +1,4 @@
-# Landslide Hazards along River Corridors - Rock fall potential: Landslide Hazards along River Corridors-Rock fall potenti
+# Landslide Hazards along River Corridors - Rock fall potential — Landslide Hazards along River
 
 WorldWideView Rust data-source package for `arcgis.d980163beabc.l0`.
 

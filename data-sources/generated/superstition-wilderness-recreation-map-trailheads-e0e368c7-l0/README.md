@@ -1,4 +1,4 @@
-# Superstition_Wilderness_Recreation_Map: Trailheads
+# Superstition Wilderness Recreation Map — Trailheads
 
 WorldWideView Rust data-source package for `arcgis.e0e368c7703e.l0`.
 

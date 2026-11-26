@@ -1,4 +1,4 @@
-# New Starts - Wildland Fire Incident Locations (Last 24 Hours): Incidents
+# New Starts - Wildland Fire Incident Locations (Last 24 Hours) — Incidents
 
 WorldWideView Rust data-source package for `arcgis.86d37ca79589.l0`.
 

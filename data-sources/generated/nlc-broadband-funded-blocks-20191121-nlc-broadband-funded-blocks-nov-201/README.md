@@ -1,4 +1,4 @@
-# NLC Broadband Funded Blocks 20191121: NLC Broadband Funded Blocks (Nov. 2019)
+# NLC Broadband Funded Blocks (Nov. 2019)
 
 WorldWideView Rust data-source package for `arcgis.0faadc70d6b0.l0`.
 

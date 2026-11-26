@@ -1,4 +1,4 @@
-# Wildlife Management Areas: Wildlife Management Areas
+# Wildlife Management Areas
 
 WorldWideView Rust data-source package for `arcgis.102d42001c5e.l0`.
 

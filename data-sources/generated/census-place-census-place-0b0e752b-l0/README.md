@@ -1,4 +1,4 @@
-# Census Place: Census_Place
+# Census Place
 
 WorldWideView Rust data-source package for `arcgis.0b0e752bd311.l0`.
 

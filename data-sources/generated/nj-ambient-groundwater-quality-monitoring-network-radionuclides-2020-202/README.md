@@ -1,4 +1,4 @@
-# NJ Ambient Groundwater Quality Monitoring Network, Radionuclides, 2020-2022: Ambient Groundwater Radionuclides
+# Ambient Groundwater Radionuclides
 
 WorldWideView Rust data-source package for `arcgis.0d733807db41.l5`.
 

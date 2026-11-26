@@ -1,4 +1,4 @@
-# Summerland - Farm Fields Access Codes: dst_summerland_spatial
+# Summerland - Farm Fields Access Codes — dst summerland spatial
 
 WorldWideView Rust data-source package for `arcgis.e0f7465be93c.l0`.
 

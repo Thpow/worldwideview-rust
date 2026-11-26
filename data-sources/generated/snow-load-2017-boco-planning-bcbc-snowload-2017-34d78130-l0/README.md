@@ -1,4 +1,4 @@
-# Snow Load - 2017: boco.PLANNING.BCBC_Snowload_2017
+# boco.Planning.BCBC Snowload 2017
 
 WorldWideView Rust data-source package for `arcgis.34d7813033ed.l0`.
 

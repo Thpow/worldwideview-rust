@@ -1,4 +1,4 @@
-# NYS Schools: Public K-12
+# NYS Schools — Public K-12
 
 WorldWideView Rust data-source package for `arcgis.b6c624c740e4.l2`.
 

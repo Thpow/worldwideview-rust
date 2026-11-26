@@ -1,4 +1,4 @@
-# Upper Mississippi River 2011 Chart Index: Upper_Mississippi_River_2011_Chart_Index
+# Upper Mississippi River 2011 Chart Index
 
 WorldWideView Rust data-source package for `arcgis.91091b9378f0.l0`.
 

@@ -1,4 +1,4 @@
-# Overland Flow Paths: Overland Flow Paths
+# Overland Flow Paths
 
 WorldWideView Rust data-source package for `arcgis.8217a19b1079.l0`.
 

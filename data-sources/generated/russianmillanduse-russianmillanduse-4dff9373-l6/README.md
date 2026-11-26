@@ -1,4 +1,4 @@
-# RussianMilLanduse: RussianMilLanduse
+# Russian Mil Landuse
 
 WorldWideView Rust data-source package for `arcgis.4dff9373e7b9.l6`.
 

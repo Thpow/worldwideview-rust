@@ -1,4 +1,4 @@
-# Alberta RCMP Detachment Boundary (Public): KDIV_DET_Boundary_Current
+# Alberta RCMP Detachment Boundary (Public) — KDIV DET Boundary Current
 
 WorldWideView Rust data-source package for `arcgis.f5b375674243.l0`.
 

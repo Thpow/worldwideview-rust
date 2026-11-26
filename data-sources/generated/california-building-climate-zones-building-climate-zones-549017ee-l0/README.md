@@ -1,4 +1,4 @@
-# California Building Climate Zones: Building Climate Zones
+# California Building Climate Zones
 
 WorldWideView Rust data-source package for `arcgis.549017ee96e3.l0`.
 

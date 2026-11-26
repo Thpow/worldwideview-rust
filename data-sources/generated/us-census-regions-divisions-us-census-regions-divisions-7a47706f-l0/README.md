@@ -1,4 +1,4 @@
-# US Census Regions Divisions: US_Census_Regions_Divisions
+# US Census Regions Divisions
 
 WorldWideView Rust data-source package for `arcgis.7a47706f0f5a.l0`.
 

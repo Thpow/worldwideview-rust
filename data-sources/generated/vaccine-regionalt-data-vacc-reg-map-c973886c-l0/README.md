@@ -1,4 +1,4 @@
-# Vaccine regionalt data: vacc_reg_map
+# Vaccine regionalt data — vacc reg map
 
 WorldWideView Rust data-source package for `arcgis.c973886c73b8.l0`.
 

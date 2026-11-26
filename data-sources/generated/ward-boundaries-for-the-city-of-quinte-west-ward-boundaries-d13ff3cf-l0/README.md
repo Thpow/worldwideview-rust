@@ -1,4 +1,4 @@
-# Ward Boundaries for the City of Quinte West: Ward Boundaries
+# Ward Boundaries for the City of Quinte West — Ward Boundaries
 
 WorldWideView Rust data-source package for `arcgis.d13ff3cf3f43.l0`.
 

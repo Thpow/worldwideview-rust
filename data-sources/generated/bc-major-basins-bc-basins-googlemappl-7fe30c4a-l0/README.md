@@ -1,4 +1,4 @@
-# BC major basins: BC_Basins_GoogleMapPL
+# BC major basins — BC Basins GoogleMapPL
 
 WorldWideView Rust data-source package for `arcgis.7fe30c4a1cc3.l0`.
 

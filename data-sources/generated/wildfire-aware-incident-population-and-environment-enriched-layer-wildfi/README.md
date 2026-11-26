@@ -1,4 +1,4 @@
-# Wildfire Aware Incident, Population, and Environment Enriched Layer : Wildfire Incidents
+# Wildfire Aware Incident, Population, and Environment Enriched Layer — Wildfire Incidents
 
 WorldWideView Rust data-source package for `arcgis.8999e470a6d4.l0`.
 

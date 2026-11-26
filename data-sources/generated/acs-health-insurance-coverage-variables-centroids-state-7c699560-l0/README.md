@@ -1,4 +1,4 @@
-# ACS Health Insurance Coverage Variables - Centroids: State
+# ACS Health Insurance Coverage Variables - Centroids — State
 
 WorldWideView Rust data-source package for `arcgis.7c69956008bb.l0`.
 

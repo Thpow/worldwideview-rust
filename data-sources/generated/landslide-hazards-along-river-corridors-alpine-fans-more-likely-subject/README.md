@@ -1,4 +1,4 @@
-# Landslide Hazards along River Corridors - Alpine fans more likely subject to debris flows: Landslide Hazards along River
+# Landslide Hazards along River Corridors - Alpine fans more likely subject to debris flows
 
 WorldWideView Rust data-source package for `arcgis.2b40850b6c66.l0`.
 

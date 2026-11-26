@@ -1,4 +1,4 @@
-# AKR_Glacier Change in Alaska_LYR: AK_1986_overall_glacier_covered_area
+# AKR Glacier Change in Alaska LYR — AK 1986 overall glacier covered area
 
 WorldWideView Rust data-source package for `arcgis.d56e1b21407b.l1`.
 

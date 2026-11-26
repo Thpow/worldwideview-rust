@@ -1,4 +1,4 @@
-# Hospitals: Hospitals
+# Hospitals (LCCOpenData)
 
 WorldWideView Rust data-source package for `arcgis.85a70bd0e0b8.l0`.
 

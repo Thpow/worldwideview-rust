@@ -1,4 +1,4 @@
-# US HIFLD Assets: State EOCs
+# US HIFLD Assets — State EOCs
 
 WorldWideView Rust data-source package for `arcgis.1cd947fb59b6.l0`.
 

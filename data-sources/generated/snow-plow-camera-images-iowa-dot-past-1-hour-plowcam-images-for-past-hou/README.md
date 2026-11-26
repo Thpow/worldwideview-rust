@@ -1,4 +1,4 @@
-# Snow Plow Camera Images (Iowa DOT) - Past 1 Hour: Plowcam Images For Past Hour
+# Snow Plow Camera Images (Iowa DOT) - Past 1 Hour — Plowcam Images For Past Hour
 
 WorldWideView Rust data-source package for `arcgis.3cd6e4336bbf.l0`.
 

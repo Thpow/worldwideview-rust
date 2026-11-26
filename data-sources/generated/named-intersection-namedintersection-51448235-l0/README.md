@@ -1,4 +1,4 @@
-# Named Intersection: NamedIntersection
+# Named Intersection
 
 WorldWideView Rust data-source package for `arcgis.514482358ce5.l0`.
 

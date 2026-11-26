@@ -1,4 +1,4 @@
-# COVID-19 HPSC County Statistics Historic Data: CovidCountyStatisticsHPSCIreland
+# COVID-19 HPSC County Statistics Historic Data — Covid County Statistics HPSC Ireland
 
 WorldWideView Rust data-source package for `arcgis.d9be85b30d77.l0`.
 

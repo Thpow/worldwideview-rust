@@ -1,4 +1,4 @@
-# Navigation District: Navigation_District
+# Navigation District
 
 WorldWideView Rust data-source package for `arcgis.f28eb3867224.l0`.
 

@@ -1,4 +1,4 @@
-# ES Walk Zones 20224: Bates_ES_Walkzone_2024
+# ES Walk Zones 20224 — Bates ES Walkzone 2024
 
 WorldWideView Rust data-source package for `arcgis.e9a2beccdf64.l29`.
 

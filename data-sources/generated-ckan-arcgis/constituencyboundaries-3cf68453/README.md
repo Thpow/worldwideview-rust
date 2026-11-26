@@ -1,4 +1,4 @@
-# ConstituencyBoundaries: Parliamentary Constituency Boundaries
+# Parliamentary Constituency Boundaries
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

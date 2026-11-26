@@ -1,4 +1,4 @@
-# OnlineWaterSewerStatic: SpotShots
+# Online Water Sewer Static — SpotShots
 
 WorldWideView Rust data-source package for `arcgis.56f3751d645a.l0`.
 

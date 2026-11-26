@@ -1,4 +1,4 @@
-# Watershed Protection: Watershed Protection
+# Watershed Protection
 
 WorldWideView Rust data-source package for `arcgis.5c56852dec94.l100`.
 

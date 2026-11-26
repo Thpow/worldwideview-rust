@@ -1,4 +1,4 @@
-# Global Earthquake Archive: Earthquake_Archive
+# Global Earthquake Archive
 
 WorldWideView Rust data-source package for `arcgis.79461a1ec097.l0`.
 

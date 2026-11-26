@@ -1,4 +1,4 @@
-# Black Hole Fire Evacuation Zones 2022 10 16: Black Hole Fire Evacuation Zones 2022 10 16
+# Black Hole Fire Evacuation Zones 2022 10 16
 
 WorldWideView Rust data-source package for `arcgis.73709bd2d857.l0`.
 

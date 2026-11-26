@@ -1,4 +1,4 @@
-# Septic Tiers Adopted July_12_2016: Septic_Tiers_July-12-2016_Adopted
+# Septic Tiers Adopted July 12 2016 — Septic Tiers July-12-2016 Adopted
 
 WorldWideView Rust data-source package for `arcgis.a76e269cb0d9.l0`.
 

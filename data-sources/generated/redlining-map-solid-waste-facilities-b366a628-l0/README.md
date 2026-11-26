@@ -1,4 +1,4 @@
-# Redlining Map: Solid Waste Facilities
+# Redlining Map — Solid Waste Facilities
 
 WorldWideView Rust data-source package for `arcgis.b366a628a588.l0`.
 

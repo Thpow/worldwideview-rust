@@ -1,4 +1,4 @@
-# MDS_Israeli_Announced_Evacuation_Zones : Israeli Announced Evacuation Zones
+# MDS Israeli Announced Evacuation Zones
 
 WorldWideView Rust data-source package for `arcgis.8767ffe8b630.l2336`.
 

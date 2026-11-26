@@ -1,4 +1,4 @@
-# Idaho State Taxing Districts: Annexations
+# Idaho State Taxing Districts — Annexations
 
 WorldWideView Rust data-source package for `arcgis.84e3400d0fc2.l0`.
 

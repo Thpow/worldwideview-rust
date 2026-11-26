@@ -1,4 +1,4 @@
-# Areas Designated for Evacuation by the IDF: Areas ordered evacuated by the IDF
+# Areas Designated for Evacuation by the IDF — Areas ordered evacuated by the IDF
 
 WorldWideView Rust data-source package for `arcgis.2cfdc7bc634e.l0`.
 

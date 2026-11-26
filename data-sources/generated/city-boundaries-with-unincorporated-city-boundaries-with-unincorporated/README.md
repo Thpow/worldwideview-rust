@@ -1,4 +1,4 @@
-# City Boundaries with Unincorporated: City Boundaries with Unincorporated
+# City Boundaries with Unincorporated
 
 WorldWideView Rust data-source package for `arcgis.25c339a5d71f.l0`.
 

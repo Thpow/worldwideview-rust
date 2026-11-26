@@ -1,4 +1,4 @@
-# Temperature Stations: Temperature_Stations
+# Temperature Stations
 
 WorldWideView Rust data-source package for `arcgis.fcd0bfbb0d51.l0`.
 

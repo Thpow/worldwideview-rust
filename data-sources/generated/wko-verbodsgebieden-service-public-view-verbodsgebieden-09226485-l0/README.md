@@ -1,4 +1,4 @@
-# WKO_Verbodsgebieden_service_public_view: Verbodsgebieden
+# WKO Verbodsgebieden service public view — Verbodsgebieden
 
 WorldWideView Rust data-source package for `arcgis.09226485b6f6.l0`.
 

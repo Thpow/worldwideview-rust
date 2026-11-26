@@ -1,4 +1,4 @@
-# Goldbelt8_WFL1: ActiveEagleNestsWestDouglas_ExportFeatures
+# Goldbelt8 — Active Eagle Nests West Douglas Export Features
 
 WorldWideView Rust data-source package for `arcgis.58a1a5b37cb0.l157`.
 

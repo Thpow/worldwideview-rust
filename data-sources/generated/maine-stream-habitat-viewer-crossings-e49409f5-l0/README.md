@@ -1,4 +1,4 @@
-# Maine Stream Habitat Viewer: Crossings
+# Maine Stream Habitat Viewer — Crossings
 
 WorldWideView Rust data-source package for `arcgis.e49409f5571a.l0`.
 

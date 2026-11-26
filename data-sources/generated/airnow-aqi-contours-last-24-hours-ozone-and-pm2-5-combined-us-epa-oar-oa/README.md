@@ -1,4 +1,4 @@
-# AirNow – AQI Contours (Last 24 hours, Ozone and PM2.5 combined), US EPA, OAR, OAQPS: AirNow24Hr_Combined
+# AirNow – AQI Contours (Last 24 hours, Ozone and PM2.5 combined), US EPA, OAR, OAQPS
 
 WorldWideView Rust data-source package for `arcgis.ae6bb649e4dd.l0`.
 

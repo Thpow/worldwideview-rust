@@ -1,4 +1,4 @@
-# RTC ACCESS Service Area: RTC_ACCESS_Service_Area
+# RTC Access Service Area
 
 WorldWideView Rust data-source package for `arcgis.1bf420e77c3c.l0`.
 

@@ -1,4 +1,4 @@
-# Travel Advisories: travel_advisories_points
+# Travel Advisories — travel advisories points
 
 WorldWideView Rust data-source package for `arcgis.2a2cf052bbce.l0`.
 

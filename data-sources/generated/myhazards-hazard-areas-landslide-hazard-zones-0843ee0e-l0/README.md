@@ -1,4 +1,4 @@
-# MyHazards Hazard Areas: Landslide Hazard Zones
+# MyHazards Hazard Areas — Landslide Hazard Zones
 
 WorldWideView Rust data-source package for `arcgis.0843ee0e93fe.l0`.
 

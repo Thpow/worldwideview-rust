@@ -1,4 +1,4 @@
-# Yosemite National Park - Evacuations - Open Data: Evacuation Areas (Yosemite)
+# Yosemite National Park - Evacuations - Open Data — Evacuation Areas (Yosemite)
 
 WorldWideView Rust data-source package for `arcgis.1385547fb440.l1`.
 

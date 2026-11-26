@@ -1,4 +1,4 @@
-# Coho Intrinsic Potential: Coho Intrinsic Potential
+# Coho Intrinsic Potential
 
 WorldWideView Rust data-source package for `arcgis.5385de0a9fe2.l0`.
 

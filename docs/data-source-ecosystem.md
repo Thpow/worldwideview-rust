@@ -33,6 +33,18 @@ Supported `dataSource.format` values:
 
 Invalid or unlocated rows are skipped rather than allowing one malformed record to disable an entire long-tail source. Required-key packages are skipped cleanly until their declared environment variables are present.
 
+## Names and semantic visualization
+
+Every synchronized package is post-processed by `tools/enrich_source_presentation.py` before it is committed or loaded:
+
+- technical ArcGIS/database layer names are cleaned into unique human-readable display names without changing stable plugin IDs;
+- every package uses billboard rendering with one of the semantic SVG-derived PNG markers in `web/icons/semantic/` (aviation, civic, communications, conflict, economic, education, energy, environment, hazard, health, infrastructure, marine, recreation, space, transport, water, or a deliberate neutral generic marker);
+- semantic color, white tinting, explicit scale, geometry-aware size reduction, and cluster distance are written into the manifest `rendering` contract;
+- portal-discovery labels are used only as supporting evidence, reducing confident wrong classifications when harvested catalog metadata is noisy;
+- package README titles are aligned with the final runtime display name so each repo-ready source directory carries the same proper name.
+
+Line and polygon services still use representative points because the upstream flat `GeoEntity` contract is point-like; their rendering scale/cluster distance is adjusted to acknowledge that they represent larger geometries.
+
 ## Activation controls
 
 ```bash
@@ -78,7 +90,7 @@ python3 tools/harvest_arcgis_sources.py      # generated ArcGIS long-tail catalo
 python3 tools/harvest_socrata_sources.py     # validated Socrata catalog
 python3 tools/harvest_opendatasoft_sources.py # validated OpenDataSoft catalog
 python3 tools/harvest_ckan_arcgis_sources.py  # CKAN ArcGIS supplement
-python3 tools/sync_data_sources.py           # all generated catalogs
+python3 tools/sync_data_sources.py           # all generated catalogs plus name/visual enrichment
 cargo test -p wwv-ingest
 ```
 

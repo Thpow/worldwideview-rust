@@ -1,4 +1,4 @@
-# Road Temp Reporter view: TemperatureCollection
+# Road Temp Reporter view — Temperature Collection
 
 WorldWideView Rust data-source package for `arcgis.e30f7d56508e.l0`.
 

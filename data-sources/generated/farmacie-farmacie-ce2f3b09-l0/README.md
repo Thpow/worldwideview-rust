@@ -1,4 +1,4 @@
-# Farmacie: Farmacie
+# Farmacie
 
 WorldWideView Rust data-source package for `arcgis.ce2f3b092744.l0`.
 

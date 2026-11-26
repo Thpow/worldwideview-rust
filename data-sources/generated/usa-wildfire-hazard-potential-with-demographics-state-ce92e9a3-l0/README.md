@@ -1,4 +1,4 @@
-# USA Wildfire Hazard Potential with Demographics: State
+# USA Wildfire Hazard Potential with Demographics — State
 
 WorldWideView Rust data-source package for `arcgis.ce92e9a37f27.l0`.
 

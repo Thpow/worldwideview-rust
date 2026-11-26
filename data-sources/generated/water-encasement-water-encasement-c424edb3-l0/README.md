@@ -1,4 +1,4 @@
-# Water encasement: WATER_ENCASEMENT
+# Water encasement
 
 WorldWideView Rust data-source package for `arcgis.c424edb3bb38.l0`.
 

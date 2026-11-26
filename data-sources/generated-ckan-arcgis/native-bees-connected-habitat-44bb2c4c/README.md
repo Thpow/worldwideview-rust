@@ -1,4 +1,4 @@
-# Native Bees Connected Habitat: Native Bees Connected Habitat
+# Native Bees Connected Habitat
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

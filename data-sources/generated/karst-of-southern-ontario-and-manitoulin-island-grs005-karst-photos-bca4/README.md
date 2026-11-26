@@ -1,4 +1,4 @@
-# Karst Of Southern Ontario and Manitoulin Island (GRS005): Karst Photos
+# Karst Of Southern Ontario and Manitoulin Island (GRS005) — Karst Photos
 
 WorldWideView Rust data-source package for `arcgis.bca45afb078b.l1`.
 

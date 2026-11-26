@@ -1,4 +1,4 @@
-# NJDOT_Public_Airports: Public_Airports
+# NJDOT Public Airports
 
 WorldWideView Rust data-source package for `arcgis.a2d15d9bca5f.l0`.
 

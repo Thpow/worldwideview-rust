@@ -1,4 +1,4 @@
-# Soil Erosion Permit Areas: Soil_Erosion_Permit_Areas
+# Soil Erosion Permit Areas
 
 WorldWideView Rust data-source package for `arcgis.447c8148dbf6.l0`.
 

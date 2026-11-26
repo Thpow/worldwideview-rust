@@ -1,4 +1,4 @@
-# Drone Reports: Drone Reports
+# Drone Reports
 
 WorldWideView Rust data-source package for `arcgis.de2c4620c616.l23`.
 

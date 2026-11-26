@@ -1,4 +1,4 @@
-# Chicago Park District: Movies in the Parks 2017
+# Chicago Park District — Movies in the Parks 2017
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

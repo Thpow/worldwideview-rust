@@ -1,4 +1,4 @@
-# O3: Ozone Nonattainment Areas
+# Ozone Nonattainment Areas
 
 WorldWideView Rust data-source package for `arcgis.f9bf23d31b0a.l0`.
 

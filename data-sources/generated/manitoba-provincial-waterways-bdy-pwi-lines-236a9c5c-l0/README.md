@@ -1,4 +1,4 @@
-# Manitoba Provincial Waterways : BDY_PWI_Lines
+# Manitoba Provincial Waterways — BDY PWI Lines
 
 WorldWideView Rust data-source package for `arcgis.236a9c5c7cdc.l0`.
 

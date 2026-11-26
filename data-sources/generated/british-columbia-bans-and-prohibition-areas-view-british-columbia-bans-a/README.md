@@ -1,4 +1,4 @@
-# British Columbia Bans and Prohibition Areas - View: British Columbia Bans and Prohibition Areas
+# British Columbia Bans and Prohibition Areas - View — British Columbia Bans and Prohibition Areas
 
 WorldWideView Rust data-source package for `arcgis.12ba26b283c2.l14`.
 

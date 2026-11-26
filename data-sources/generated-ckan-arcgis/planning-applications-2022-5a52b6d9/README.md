@@ -1,4 +1,4 @@
-# Planning Applications 2022: Planning Applications 2022
+# Planning Applications 2022
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

@@ -1,4 +1,4 @@
-# USA Census States: dtl_st
+# USA Census States — dtl st
 
 WorldWideView Rust data-source package for `arcgis.774019f31f85.l0`.
 

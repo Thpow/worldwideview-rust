@@ -1,4 +1,4 @@
-# High Capacity and Frequent Transit Stops: High Capacity and Frequent Transit Stops
+# High Capacity and Frequent Transit Stops
 
 WorldWideView Rust data-source package for `arcgis.8922de720121.l0`.
 

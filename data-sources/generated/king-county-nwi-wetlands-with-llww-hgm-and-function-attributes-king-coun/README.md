@@ -1,4 +1,4 @@
-# King County NWI Wetlands with LLWW, HGM and Function Attributes: King County NWI Wetlands
+# King County NWI Wetlands with LLWW, HGM and Function Attributes — King County NWI Wetlands
 
 WorldWideView Rust data-source package for `arcgis.d09395dab84a.l0`.
 

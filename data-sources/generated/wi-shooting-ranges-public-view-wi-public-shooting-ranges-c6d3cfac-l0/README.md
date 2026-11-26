@@ -1,4 +1,4 @@
-# WI_Shooting_Ranges_PUBLIC_VIEW: WI_Public_Shooting_Ranges
+# WI Shooting Ranges Public VIEW — WI Public Shooting Ranges
 
 WorldWideView Rust data-source package for `arcgis.c6d3cfaca7f2.l0`.
 

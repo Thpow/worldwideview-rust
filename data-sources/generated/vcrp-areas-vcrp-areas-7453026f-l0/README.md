@@ -1,4 +1,4 @@
-# VCRP_Areas: VCRP_Areas
+# VCRP Areas
 
 WorldWideView Rust data-source package for `arcgis.7453026f1258.l0`.
 

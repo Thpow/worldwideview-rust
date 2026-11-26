@@ -1,4 +1,4 @@
-# Generation Resources - Public: Generation Points
+# Generation Resources - Public — Generation Points
 
 WorldWideView Rust data-source package for `arcgis.d64bbcc2cb19.l0`.
 

@@ -1,4 +1,4 @@
-# USA Detailed Streams: USA Detailed Streams
+# USA Detailed Streams
 
 WorldWideView Rust data-source package for `arcgis.3428672decd6.l0`.
 

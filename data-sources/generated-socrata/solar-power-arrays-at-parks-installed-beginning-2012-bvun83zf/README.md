@@ -1,4 +1,4 @@
-# Solar Power Arrays at Parks Installed: Beginning 2012
+# Solar Power Arrays at Parks Installed — Beginning 2012
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

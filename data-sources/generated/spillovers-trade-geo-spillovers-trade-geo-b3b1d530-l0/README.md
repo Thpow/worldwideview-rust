@@ -1,4 +1,4 @@
-# spillovers_trade_geo: spillovers_trade_geo
+# spillovers trade geo
 
 WorldWideView Rust data-source package for `arcgis.b3b1d530842d.l0`.
 

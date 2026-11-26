@@ -1,4 +1,4 @@
-# Standardized Precipitation-Evapotranspiration Index (SPEI) 1950 - Present: 1-month SPEI
+# Standardized Precipitation-Evapotranspiration Index (SPEI) 1950 - Present — 1-month SPEI
 
 WorldWideView Rust data-source package for `arcgis.68a90542c13e.l0`.
 

@@ -1,4 +1,4 @@
-# Drinking Water Advisory: Drinking Water Advisory
+# Drinking Water Advisory
 
 WorldWideView Rust data-source package for `arcgis.cccda28f4bff.l0`.
 

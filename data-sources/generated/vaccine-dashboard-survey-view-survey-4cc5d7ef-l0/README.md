@@ -1,4 +1,4 @@
-# Vaccine Dashboard Survey_view: survey
+# Vaccine Dashboard Survey view — survey
 
 WorldWideView Rust data-source package for `arcgis.4cc5d7ef07d1.l0`.
 

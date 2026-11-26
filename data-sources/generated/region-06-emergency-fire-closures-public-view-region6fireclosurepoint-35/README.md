@@ -1,4 +1,4 @@
-# Region 06, Emergency Fire Closures Public View: Region6FireClosurePoint
+# Region 06, Emergency Fire Closures Public View — Region6 Fire Closure Point
 
 WorldWideView Rust data-source package for `arcgis.35b11d7829c9.l0`.
 

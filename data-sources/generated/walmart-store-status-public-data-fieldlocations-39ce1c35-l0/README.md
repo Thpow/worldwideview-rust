@@ -1,4 +1,4 @@
-# Walmart Store Status Public Data: Fieldlocations
+# Walmart Store Status Public Data — Fieldlocations
 
 WorldWideView Rust data-source package for `arcgis.39ce1c357bd2.l0`.
 

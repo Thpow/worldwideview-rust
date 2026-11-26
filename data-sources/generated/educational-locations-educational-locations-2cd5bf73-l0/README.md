@@ -1,4 +1,4 @@
-# Educational Locations: Educational_Locations
+# Educational Locations
 
 WorldWideView Rust data-source package for `arcgis.2cd5bf7380a1.l0`.
 

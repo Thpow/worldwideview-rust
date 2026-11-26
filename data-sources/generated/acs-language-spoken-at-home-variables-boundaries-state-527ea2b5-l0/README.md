@@ -1,4 +1,4 @@
-# ACS Language Spoken at Home Variables - Boundaries: State
+# ACS Language Spoken at Home Variables - Boundaries — State
 
 WorldWideView Rust data-source package for `arcgis.527ea2b5ba81.l0`.
 

@@ -1,4 +1,4 @@
-# US Poverty and Political Leanings: counties_politics_poverty
+# US Poverty and Political Leanings — counties politics poverty
 
 WorldWideView Rust data-source package for `arcgis.8444e2750375.l0`.
 

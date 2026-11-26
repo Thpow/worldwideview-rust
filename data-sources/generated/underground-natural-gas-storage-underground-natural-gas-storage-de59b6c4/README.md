@@ -1,4 +1,4 @@
-# Underground Natural Gas Storage: Underground Natural Gas Storage
+# Underground Natural Gas Storage
 
 WorldWideView Rust data-source package for `arcgis.de59b6c4a87d.l0`.
 

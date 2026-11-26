@@ -1,4 +1,4 @@
-# Michigan DNR Roads: Michigan DNR Roads
+# Michigan DNR Roads
 
 WorldWideView Rust data-source package for `arcgis.21e9e461adcd.l0`.
 

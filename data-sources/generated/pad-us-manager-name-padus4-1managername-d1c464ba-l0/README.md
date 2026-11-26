@@ -1,4 +1,4 @@
-# PAD-US Manager Name: PADUS4_1ManagerName
+# PAD-US Manager Name — PADUS4 1 Manager Name
 
 WorldWideView Rust data-source package for `arcgis.d1c464bac63d.l0`.
 

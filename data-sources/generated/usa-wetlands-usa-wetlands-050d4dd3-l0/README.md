@@ -1,4 +1,4 @@
-# USA Wetlands: USA_Wetlands
+# USA Wetlands
 
 WorldWideView Rust data-source package for `arcgis.050d4dd33df7.l0`.
 

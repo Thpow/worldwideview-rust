@@ -1,4 +1,4 @@
-# Critical Watersheds: Critical Watersheds
+# Critical Watersheds
 
 WorldWideView Rust data-source package for `arcgis.5e6f721f73e7.l0`.
 

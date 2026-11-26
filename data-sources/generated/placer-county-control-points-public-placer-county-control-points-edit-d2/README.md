@@ -1,4 +1,4 @@
-# Placer County Control Points PUBLIC: Placer County Control Points EDIT
+# Placer County Control Points Public — Placer County Control Points EDIT
 
 WorldWideView Rust data-source package for `arcgis.d2945213227a.l0`.
 

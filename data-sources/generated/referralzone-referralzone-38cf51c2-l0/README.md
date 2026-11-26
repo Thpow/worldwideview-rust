@@ -1,4 +1,4 @@
-# ReferralZone: ReferralZone
+# Referral Zone
 
 WorldWideView Rust data-source package for `arcgis.38cf51c240b3.l0`.
 

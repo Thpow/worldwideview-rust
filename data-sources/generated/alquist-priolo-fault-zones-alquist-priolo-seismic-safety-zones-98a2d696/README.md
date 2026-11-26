@@ -1,4 +1,4 @@
-# Alquist Priolo Fault Zones: Alquist Priolo Seismic Safety Zones
+# Alquist Priolo Fault Zones — Alquist Priolo Seismic Safety Zones
 
 WorldWideView Rust data-source package for `arcgis.98a2d696c307.l0`.
 

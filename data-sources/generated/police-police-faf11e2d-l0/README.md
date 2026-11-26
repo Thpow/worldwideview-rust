@@ -1,4 +1,4 @@
-# Police: Police
+# Police
 
 WorldWideView Rust data-source package for `arcgis.faf11e2def5f.l0`.
 

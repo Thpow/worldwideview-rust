@@ -1,4 +1,4 @@
-# SBMP BAZ: Bushfire Abatement Zone
+# SBMP BAZ — Bushfire Abatement Zone
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

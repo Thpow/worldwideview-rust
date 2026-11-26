@@ -51,6 +51,8 @@ impl UsgsEarthquakeSource {
                     entity_type: "point".into(),
                     color: Some("#f59e0b".into()),
                     icon: None,
+                    icon_color: None,
+                    icon_scale: None,
                     size_field: None,
                     label_field: None,
                     model_url: None,

@@ -1,4 +1,4 @@
-# NCC_Parking_Summer: NCC_Parking_Walking_Hiking
+# NCC Parking Summer — NCC Parking Walking Hiking
 
 WorldWideView Rust data-source package for `arcgis.ea5d4fcce3ac.l0`.
 

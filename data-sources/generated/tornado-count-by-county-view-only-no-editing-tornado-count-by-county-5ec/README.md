@@ -1,4 +1,4 @@
-# Tornado Count by County (View Only, No Editing): Tornado_Count_by_County
+# Tornado Count by County (View Only, No Editing) — Tornado Count by County
 
 WorldWideView Rust data-source package for `arcgis.5ec0cf2af48f.l0`.
 

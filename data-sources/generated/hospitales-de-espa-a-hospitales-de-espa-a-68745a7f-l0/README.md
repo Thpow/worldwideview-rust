@@ -1,4 +1,4 @@
-# Hospitales de España: Hospitales de España
+# Hospitales de España
 
 WorldWideView Rust data-source package for `arcgis.68745a7fb7a3.l0`.
 

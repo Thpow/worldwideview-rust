@@ -1,4 +1,4 @@
-# ACTGOV Water Service Offtake Assets: ACTGOV Water Service Offtake Assets
+# ACTGOV Water Service Offtake Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

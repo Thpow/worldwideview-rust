@@ -1,4 +1,4 @@
-# Region of Peel Boundary: RegionOfPeelBoundary
+# Region of Peel Boundary
 
 WorldWideView Rust data-source package for `arcgis.d6e76624e13f.l0`.
 

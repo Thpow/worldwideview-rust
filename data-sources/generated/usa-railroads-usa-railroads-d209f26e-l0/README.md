@@ -1,4 +1,4 @@
-# USA Railroads: USA Railroads
+# USA Railroads
 
 WorldWideView Rust data-source package for `arcgis.d209f26edc86.l0`.
 

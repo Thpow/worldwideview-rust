@@ -1,4 +1,4 @@
-# US Regions: US_Regions
+# US Regions
 
 WorldWideView Rust data-source package for `arcgis.a7fb8ab9ddb6.l64`.
 

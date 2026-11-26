@@ -1,4 +1,4 @@
-# ROMO_BND_Boundary Line: Boundary (Line)
+# ROMO BND Boundary Line
 
 WorldWideView Rust data-source package for `arcgis.fef2e5a88fd7.l0`.
 

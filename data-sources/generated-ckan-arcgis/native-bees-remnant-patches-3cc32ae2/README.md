@@ -1,4 +1,4 @@
-# Native Bees Remnant Patches: Native Bees Remnant Patches
+# Native Bees Remnant Patches
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

@@ -1,4 +1,4 @@
-# Election District: ElectionDistrict
+# Election District
 
 WorldWideView Rust data-source package for `arcgis.d1cb699787af.l0`.
 

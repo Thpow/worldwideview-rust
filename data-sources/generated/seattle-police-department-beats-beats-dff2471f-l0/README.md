@@ -1,4 +1,4 @@
-# Seattle Police Department Beats: Beats
+# Seattle Police Department Beats
 
 WorldWideView Rust data-source package for `arcgis.dff2471faed9.l0`.
 

@@ -1,4 +1,4 @@
-# FIR2: FIR2
+# FIR2
 
 WorldWideView Rust data-source package for `arcgis.68e784b6e2c9.l0`.
 

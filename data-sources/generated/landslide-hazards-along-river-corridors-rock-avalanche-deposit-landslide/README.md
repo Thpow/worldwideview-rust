@@ -1,4 +1,4 @@
-# Landslide Hazards along River Corridors - Rock avalanche deposit: Landslide Hazards along River Corridors-Rock avalanche
+# Landslide Hazards along River Corridors - Rock avalanche deposit — Landslide Hazards along
 
 WorldWideView Rust data-source package for `arcgis.8328cd82c1ef.l0`.
 

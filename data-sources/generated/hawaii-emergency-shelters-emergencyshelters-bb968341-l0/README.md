@@ -1,4 +1,4 @@
-# Hawaii Emergency Shelters: EmergencyShelters
+# Hawaii Emergency Shelters
 
 WorldWideView Rust data-source package for `arcgis.bb968341b261.l0`.
 

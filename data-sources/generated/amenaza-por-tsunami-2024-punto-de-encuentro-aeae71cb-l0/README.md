@@ -1,4 +1,4 @@
-# Amenaza_por_Tsunami_2024: Punto de Encuentro
+# Amenaza por Tsunami 2024 — Punto de Encuentro
 
 WorldWideView Rust data-source package for `arcgis.aeae71cbf460.l0`.
 

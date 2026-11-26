@@ -1,4 +1,4 @@
-# Wildland Fire Incident Locations: Incidents
+# Wildland Fire Incident Locations — Incidents
 
 WorldWideView Rust data-source package for `arcgis.b4402f7887ca.l0`.
 

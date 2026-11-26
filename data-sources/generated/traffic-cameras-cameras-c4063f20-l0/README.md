@@ -1,4 +1,4 @@
-# Traffic Cameras: cameras
+# Traffic Cameras
 
 WorldWideView Rust data-source package for `arcgis.c4063f200a7b.l0`.
 

@@ -1,4 +1,4 @@
-# Turkey Seismicity Features: M 7.5 Sequence
+# Turkey Seismicity Features — M 7.5 Sequence
 
 WorldWideView Rust data-source package for `arcgis.e4e42d45f172.l0`.
 

@@ -1,4 +1,4 @@
-# Open Data - Augusta Transit Bus Routes: AugustaTransit_Bus_Routes
+# Open Data - Augusta Transit Bus Routes
 
 WorldWideView Rust data-source package for `arcgis.ebf586c33f18.l0`.
 

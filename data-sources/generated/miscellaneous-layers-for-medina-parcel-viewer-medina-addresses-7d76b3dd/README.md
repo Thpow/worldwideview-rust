@@ -1,4 +1,4 @@
-# Miscellaneous Layers for Medina Parcel Viewer: Medina_Addresses
+# Miscellaneous Layers for Medina Parcel Viewer — Medina Addresses
 
 WorldWideView Rust data-source package for `arcgis.7d76b3ddaae6.l0`.
 

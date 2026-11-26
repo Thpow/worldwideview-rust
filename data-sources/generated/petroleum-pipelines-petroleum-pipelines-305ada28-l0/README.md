@@ -1,4 +1,4 @@
-# Petroleum Pipelines: Petroleum Pipelines
+# Petroleum Pipelines
 
 WorldWideView Rust data-source package for `arcgis.305ada28a232.l0`.
 

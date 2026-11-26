@@ -1,4 +1,4 @@
-# TC COVID Demographics TCHD_dashboard: survey
+# TC COVID Demographics TCHD dashboard — survey
 
 WorldWideView Rust data-source package for `arcgis.5836fd414328.l0`.
 

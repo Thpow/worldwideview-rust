@@ -1,4 +1,4 @@
-# CoastJointWatersNC: Water Type
+# Coast Joint Waters NC — Water Type
 
 WorldWideView Rust data-source package for `arcgis.7ea340abffce.l0`.
 

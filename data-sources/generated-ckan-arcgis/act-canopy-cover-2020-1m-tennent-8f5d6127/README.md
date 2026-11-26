@@ -1,4 +1,4 @@
-# ACT Canopy Cover 2020 1m TENNENT: ACT Canopy Cover 2020 1m TENNENT
+# ACT Canopy Cover 2020 1m Tennent
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

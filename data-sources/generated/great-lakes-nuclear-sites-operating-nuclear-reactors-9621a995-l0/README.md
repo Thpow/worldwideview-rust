@@ -1,4 +1,4 @@
-# Great Lakes Nuclear Sites: Operating Nuclear Reactors
+# Great Lakes Nuclear Sites — Operating Nuclear Reactors
 
 WorldWideView Rust data-source package for `arcgis.9621a9955dfa.l0`.
 

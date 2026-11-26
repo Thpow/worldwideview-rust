@@ -1,4 +1,4 @@
-# MiamiGardens_Energov: HistoryPoint
+# Miami Gardens Energov — History Point
 
 WorldWideView Rust data-source package for `arcgis.35221dca2a59.l0`.
 

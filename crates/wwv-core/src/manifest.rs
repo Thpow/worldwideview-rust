@@ -246,6 +246,10 @@ pub struct RenderingConfig {
     pub color: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub icon: Option<String>,
+    #[serde(rename = "iconColor", default, skip_serializing_if = "Option::is_none")]
+    pub icon_color: Option<String>,
+    #[serde(rename = "iconScale", default, skip_serializing_if = "Option::is_none")]
+    pub icon_scale: Option<f64>,
     #[serde(rename = "sizeField", default, skip_serializing_if = "Option::is_none")]
     pub size_field: Option<String>,
     #[serde(

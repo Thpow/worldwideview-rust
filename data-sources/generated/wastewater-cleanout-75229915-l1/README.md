@@ -1,4 +1,4 @@
-# Wastewater: CleanOut
+# Wastewater — CleanOut
 
 WorldWideView Rust data-source package for `arcgis.75229915f1d4.l1`.
 

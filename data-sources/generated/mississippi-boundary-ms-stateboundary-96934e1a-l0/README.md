@@ -1,4 +1,4 @@
-# Mississippi Boundary: MS_StateBoundary
+# Mississippi Boundary — MS State Boundary
 
 WorldWideView Rust data-source package for `arcgis.96934e1a2673.l0`.
 

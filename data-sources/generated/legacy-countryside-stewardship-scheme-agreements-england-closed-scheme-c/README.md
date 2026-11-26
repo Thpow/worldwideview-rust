@@ -1,4 +1,4 @@
-# Legacy Countryside Stewardship Scheme Agreements (England) - closed scheme: Countryside Stewardship Scheme Agreements © 
+# Countryside Stewardship Scheme Agreements (England) - closed scheme — Countryside Stewardship
 
 WorldWideView Rust data-source package for `arcgis.dd63fbfeda8e.l0`.
 

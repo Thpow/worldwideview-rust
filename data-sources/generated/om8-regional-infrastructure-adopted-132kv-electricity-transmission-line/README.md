@@ -1,4 +1,4 @@
-# OM8_Regional_Infrastructure_Adopted: 132kV Electricity Transmission Line and Buffer
+# OM8 Regional Infrastructure Adopted — 132kV Electricity Transmission Line and Buffer
 
 WorldWideView Rust data-source package for `arcgis.989747c31dcb.l0`.
 

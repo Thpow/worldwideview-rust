@@ -1,4 +1,4 @@
-# US_Landslide_poly_v3: US_Landslide_v3poly
+# US Landslide poly — US Landslide v3poly
 
 WorldWideView Rust data-source package for `arcgis.f332e370f4dd.l12`.
 

@@ -1,4 +1,4 @@
-# LAHomelessAssaults: LAHomelessAssaults
+# LA Homeless Assaults
 
 WorldWideView Rust data-source package for `arcgis.282f44cc6794.l0`.
 

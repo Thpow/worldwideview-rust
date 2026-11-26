@@ -1,4 +1,4 @@
-# New Brunswick North Region Water Quality Data / Données sur la qualité de l'eau de la région nord du Nouveau-Brunswick
+# New Brunswick North Region Water Quality Data / Données sur la qualité de l'eau de la région
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

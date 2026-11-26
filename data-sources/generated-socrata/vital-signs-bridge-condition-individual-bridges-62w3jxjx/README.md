@@ -1,4 +1,4 @@
-# Vital Signs: Bridge Condition - Individual Bridges
+# Vital Signs — Bridge Condition - Individual Bridges
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

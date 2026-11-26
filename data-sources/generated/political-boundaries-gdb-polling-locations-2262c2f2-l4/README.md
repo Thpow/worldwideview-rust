@@ -1,4 +1,4 @@
-# Political_Boundaries_gdb: Polling_Locations
+# Political Boundaries — Polling Locations
 
 WorldWideView Rust data-source package for `arcgis.2262c2f262b3.l4`.
 

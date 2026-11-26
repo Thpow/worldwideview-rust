@@ -1,4 +1,4 @@
-# BSWA Creek River Dam Warnings public view: BSWA Creek River Dam Warnings
+# BSWA Creek River Dam Warnings public view — BSWA Creek River Dam Warnings
 
 WorldWideView Rust data-source package for `arcgis.713777b9416b.l0`.
 

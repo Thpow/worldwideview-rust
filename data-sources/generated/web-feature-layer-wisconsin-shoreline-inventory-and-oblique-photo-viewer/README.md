@@ -1,4 +1,4 @@
-# Web Feature Layer: Wisconsin Shoreline Inventory and Oblique Photo Viewer: 2026 Shoreline Photos
+# Web — 2026 Shoreline Photos
 
 WorldWideView Rust data-source package for `arcgis.bdf16864da73.l47`.
 

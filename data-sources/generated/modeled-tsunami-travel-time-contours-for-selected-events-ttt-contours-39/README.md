@@ -1,4 +1,4 @@
-# Modeled Tsunami Travel Time Contours for Selected Events: ttt_contours
+# Modeled Tsunami Travel Time Contours for Selected Events — ttt contours
 
 WorldWideView Rust data-source package for `arcgis.39fad24b938a.l0`.
 

@@ -1,4 +1,4 @@
-# Flood — Awareness — Storm Tide: Flood — Awareness — Storm Tide
+# Flood — Awareness — Storm Tide
 
 WorldWideView Rust data-source package for `arcgis.e1cdf3d7be7f.l0`.
 

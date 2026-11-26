@@ -1,4 +1,4 @@
-# Fresno County Lakes (Public View): GISPROD.FSO.Lakes
+# Fresno County Lakes (Public View) — Gisprod.FSO.Lakes
 
 WorldWideView Rust data-source package for `arcgis.2429cc5f16da.l0`.
 

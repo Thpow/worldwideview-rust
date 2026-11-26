@@ -1,4 +1,4 @@
-# catalinamarinesciencecenterSMR: catalinamarinesciencecenterSMR
+# catalinamarinesciencecenter SMR
 
 WorldWideView Rust data-source package for `arcgis.df722e0e2cca.l0`.
 

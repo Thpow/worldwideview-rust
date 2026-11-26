@@ -1,4 +1,4 @@
-# Surface Air Temperature (Average Annual): Average Annual Temperature
+# Surface Air Temperature (Average Annual) — Average Annual Temperature
 
 WorldWideView Rust data-source package for `arcgis.5cb48b16b539.l0`.
 

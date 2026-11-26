@@ -1,4 +1,4 @@
-# Play Systems (Area) Public: Play System
+# Play Systems (Area) Public — Play System
 
 WorldWideView Rust data-source package for `arcgis.8b49e585aec4.l0`.
 

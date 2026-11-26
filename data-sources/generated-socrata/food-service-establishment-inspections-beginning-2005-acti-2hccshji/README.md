@@ -1,4 +1,4 @@
-# Food Service Establishment Inspections: Beginning 2005 (ACTIVE)
+# Food Service Establishment Inspections — Beginning 2005 (Active)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

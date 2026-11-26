@@ -1,4 +1,4 @@
-# Butte_Parcels_Clip: Butte_Parcels_Clip_
+# Butte Parcels Clip
 
 WorldWideView Rust data-source package for `arcgis.c54f369e8c42.l0`.
 

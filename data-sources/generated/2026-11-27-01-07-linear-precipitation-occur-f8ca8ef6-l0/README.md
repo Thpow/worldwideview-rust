@@ -1,4 +1,4 @@
-# 線状降水帯発生状況(気象庁,2026/11/27 01:07): linear_precipitation_occur
+# linear precipitation occur
 
 WorldWideView Rust data-source package for `arcgis.f8ca8ef6fd64.l0`.
 

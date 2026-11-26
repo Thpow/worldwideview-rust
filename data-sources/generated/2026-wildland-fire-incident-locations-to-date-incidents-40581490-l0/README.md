@@ -1,4 +1,4 @@
-# 2026 Wildland Fire Incident Locations to Date: Incidents
+# 2026 Wildland Fire Incident Locations to Date — Incidents
 
 WorldWideView Rust data-source package for `arcgis.405814902c9e.l0`.
 

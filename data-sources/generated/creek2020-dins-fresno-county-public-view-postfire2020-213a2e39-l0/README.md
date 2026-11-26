@@ -1,4 +1,4 @@
-# Creek2020_DINS_Fresno_County_Public_View: POSTFIRE2020
+# Creek2020 DINS Fresno County Public View — Postfire2020
 
 WorldWideView Rust data-source package for `arcgis.213a2e3953ed.l0`.
 

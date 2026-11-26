@@ -1,4 +1,4 @@
-# Municipalities (1997): BND_Municipalities_1997_spf
+# Municipalities (1997) — BND Municipalities 1997 spf
 
 WorldWideView Rust data-source package for `arcgis.9993ee194a02.l0`.
 

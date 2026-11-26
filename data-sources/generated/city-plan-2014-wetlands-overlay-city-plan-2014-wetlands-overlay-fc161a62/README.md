@@ -1,4 +1,4 @@
-# City Plan 2014 — Wetlands overlay: City Plan 2014 — Wetlands overlay
+# City Plan 2014 — Wetlands overlay
 
 WorldWideView Rust data-source package for `arcgis.fc161a62163e.l0`.
 

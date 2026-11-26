@@ -1,4 +1,4 @@
-# CAL FIRE Damage Inspection (DINS) Data: POSTFIRE
+# CAL FIRE Damage Inspection (DINS) Data — Postfire
 
 WorldWideView Rust data-source package for `arcgis.994d3dc45696.l0`.
 

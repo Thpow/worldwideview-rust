@@ -1,4 +1,4 @@
-# 02_HurricaneKatrina_2005: Hurricane Points
+# 02 Hurricane Katrina 2005 — Hurricane Points
 
 WorldWideView Rust data-source package for `arcgis.d179e85fe04c.l0`.
 

@@ -1,4 +1,4 @@
-# DARMC_Archaeological_Studies: Ancient Ports and Harbors (Barrington), pre 550 BCE-640 CE 
+# DARMC Archaeological Studies — Ancient Ports and Harbors (Barrington), pre 550 BCE-640 CE
 
 WorldWideView Rust data-source package for `arcgis.5442eef57de5.l3`.
 

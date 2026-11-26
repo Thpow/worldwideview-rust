@@ -1,4 +1,4 @@
-# FAL - Wildfire: Wildfire
+# FAL - Wildfire
 
 WorldWideView Rust data-source package for `arcgis.a49c85097a60.l1`.
 

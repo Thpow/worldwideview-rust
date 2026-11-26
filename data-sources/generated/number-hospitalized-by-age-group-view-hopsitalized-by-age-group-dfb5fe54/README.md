@@ -1,4 +1,4 @@
-# Number_Hospitalized_by_Age_Group_view: Hopsitalized_by_Age_Group
+# Number Hospitalized by Age Group view — Hopsitalized by Age Group
 
 WorldWideView Rust data-source package for `arcgis.dfb5fe54a16c.l0`.
 

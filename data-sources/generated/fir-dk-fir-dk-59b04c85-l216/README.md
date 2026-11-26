@@ -1,4 +1,4 @@
-# FIR DK: Fir_DK
+# FIR DK
 
 WorldWideView Rust data-source package for `arcgis.59b04c853633.l216`.
 

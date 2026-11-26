@@ -1,4 +1,4 @@
-# Northumbrian Water Storm Overflow Activity: Northumbrian Water Storm Overflow Activity
+# Northumbrian Water Storm Overflow Activity
 
 WorldWideView Rust data-source package for `arcgis.2d91e4a41b88.l0`.
 

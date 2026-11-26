@@ -1,4 +1,4 @@
-# SO2: Sulfur Dioxide Nonattainment Areas
+# SO2 — Sulfur Dioxide Nonattainment Areas
 
 WorldWideView Rust data-source package for `arcgis.96f007bc31d3.l0`.
 

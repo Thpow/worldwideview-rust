@@ -1,4 +1,4 @@
-# Area C Base Layers: Settlement Industrial Areas
+# Area C Base Layers — Settlement Industrial Areas
 
 WorldWideView Rust data-source package for `arcgis.078ed73fcee7.l2`.
 

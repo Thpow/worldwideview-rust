@@ -1,4 +1,4 @@
-# Railroad Grade Crossings: Railroad Grade Crossings
+# Railroad Grade Crossings
 
 WorldWideView Rust data-source package for `arcgis.f51a402931a0.l0`.
 

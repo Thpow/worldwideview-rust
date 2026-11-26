@@ -1,4 +1,4 @@
-# OpenAQ Recent Conditions in Air Quality: OpenAQ - PM2.5
+# OpenAQ Recent Conditions in Air Quality — OpenAQ - PM2.5
 
 WorldWideView Rust data-source package for `arcgis.8dcf5d4e124f.l0`.
 

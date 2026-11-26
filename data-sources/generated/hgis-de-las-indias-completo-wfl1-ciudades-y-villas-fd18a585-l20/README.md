@@ -1,4 +1,4 @@
-# HGIS de las Indias _completo__WFL1: Ciudades y villas
+# HGIS de las Indias completo — Ciudades y villas
 
 WorldWideView Rust data-source package for `arcgis.fd18a58507d9.l20`.
 

@@ -1,4 +1,4 @@
-# Emergency Phones: EmergencyPhone
+# Emergency Phones — Emergency Phone
 
 WorldWideView Rust data-source package for `arcgis.c67599ead669.l0`.
 

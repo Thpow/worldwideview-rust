@@ -1,4 +1,4 @@
-# SCMF Projects: Fence Repairs
+# SCMF Projects — Fence Repairs
 
 WorldWideView Rust data-source package for `arcgis.0b00ad50d602.l4`.
 

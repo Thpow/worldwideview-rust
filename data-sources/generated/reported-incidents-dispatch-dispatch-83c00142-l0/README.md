@@ -1,4 +1,4 @@
-# Reported Incidents - Dispatch: Dispatch
+# Reported Incidents - Dispatch
 
 WorldWideView Rust data-source package for `arcgis.83c00142d095.l0`.
 

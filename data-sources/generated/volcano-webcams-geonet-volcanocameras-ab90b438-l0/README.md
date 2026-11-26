@@ -1,4 +1,4 @@
-# Volcano Webcams (Geonet): VolcanoCameras
+# Volcano Webcams (Geonet) — Volcano Cameras
 
 WorldWideView Rust data-source package for `arcgis.ab90b438e6dc.l0`.
 

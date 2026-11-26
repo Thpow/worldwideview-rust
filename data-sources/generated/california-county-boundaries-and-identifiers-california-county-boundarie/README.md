@@ -1,4 +1,4 @@
-# California County Boundaries and Identifiers: California County Boundaries and Identifiers
+# California County Boundaries and Identifiers
 
 WorldWideView Rust data-source package for `arcgis.60b7e0f3d33b.l1`.
 

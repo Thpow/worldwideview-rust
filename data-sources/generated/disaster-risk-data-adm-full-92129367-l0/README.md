@@ -1,4 +1,4 @@
-# Disaster Risk Data: ADM_Full
+# Disaster Risk Data — ADM Full
 
 WorldWideView Rust data-source package for `arcgis.921293672f4e.l0`.
 

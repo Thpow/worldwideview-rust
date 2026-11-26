@@ -1,4 +1,4 @@
-# ACS Living Arrangements Variables - Boundaries: State
+# ACS Living Arrangements Variables - Boundaries — State
 
 WorldWideView Rust data-source package for `arcgis.679bbd97c445.l0`.
 

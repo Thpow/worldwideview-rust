@@ -1,4 +1,4 @@
-# K-12 Schools 2022: K12_Schools_2022
+# K-12 Schools 2022
 
 WorldWideView Rust data-source package for `arcgis.2fa186d69204.l6`.
 

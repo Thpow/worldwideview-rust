@@ -1,4 +1,4 @@
-# transitions2019: transitions2019
+# transitions2019
 
 WorldWideView Rust data-source package for `arcgis.e32f8456cc88.l0`.
 

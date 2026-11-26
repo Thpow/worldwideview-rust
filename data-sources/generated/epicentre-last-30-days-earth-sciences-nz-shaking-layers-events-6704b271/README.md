@@ -1,4 +1,4 @@
-# Epicentre Last 30 Days - Earth Sciences NZ Shaking Layers: events
+# Epicentre Last 30 Days - Earth Sciences NZ Shaking Layers — events
 
 WorldWideView Rust data-source package for `arcgis.6704b2713778.l0`.
 

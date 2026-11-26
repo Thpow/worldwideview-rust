@@ -1,4 +1,4 @@
-# RADR Heat Detection Last 14 Days View: RADR_firedata_fourteendays
+# RADR Heat Detection Last 14 Days View — RADR firedata fourteendays
 
 WorldWideView Rust data-source package for `arcgis.cab28773f5dd.l0`.
 

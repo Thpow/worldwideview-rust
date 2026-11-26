@@ -1,4 +1,4 @@
-# NYC_City_Council_Districts: NYC_City_Council_Districts
+# NYC City Council Districts
 
 WorldWideView Rust data-source package for `arcgis.78fd5675d54e.l0`.
 

@@ -1,4 +1,4 @@
-# North Carolina State and County Boundary Polygons: NC_State_County_Boundary_NAD832011
+# North Carolina State and County Boundary Polygons — NC State County Boundary NAD832011
 
 WorldWideView Rust data-source package for `arcgis.972828599480.l0`.
 

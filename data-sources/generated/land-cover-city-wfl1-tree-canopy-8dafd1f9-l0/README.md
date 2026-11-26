@@ -1,4 +1,4 @@
-# Land Cover City_WFL1: Tree Canopy
+# Land Cover City — Tree Canopy
 
 WorldWideView Rust data-source package for `arcgis.8dafd1f9ed1f.l0`.
 

@@ -1,4 +1,4 @@
-# Commodity Point of Distribution (Public): Point layer
+# Commodity Point of Distribution (Public) — Point layer
 
 WorldWideView Rust data-source package for `arcgis.ce3e66aea620.l0`.
 

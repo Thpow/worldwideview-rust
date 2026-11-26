@@ -1,4 +1,4 @@
-# ZipCodeFeedPublic: ZipCodes_DUPop_20190129_Centroid
+# Zip Code Feed Public
 
 WorldWideView Rust data-source package for `arcgis.37fdc1b05a75.l1`.
 

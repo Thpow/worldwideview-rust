@@ -1,4 +1,4 @@
-# ManessSwampHuntUnit: ManessSwampHuntUnit
+# Maness Swamp Hunt Unit
 
 WorldWideView Rust data-source package for `arcgis.207cad0beb6f.l0`.
 

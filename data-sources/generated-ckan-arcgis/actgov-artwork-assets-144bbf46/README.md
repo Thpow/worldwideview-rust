@@ -1,4 +1,4 @@
-# ACTGOV Artwork Assets: ACTGOV Artwork Assets
+# ACTGOV Artwork Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

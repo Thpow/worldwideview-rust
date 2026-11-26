@@ -1,4 +1,4 @@
-# LNU_LightningComplexFirePerimeter_20200826: LNU_LightningComplexFirePerimeter
+# LNU Lightning Complex Fire Perimeter
 
 WorldWideView Rust data-source package for `arcgis.ba790fcb6c03.l0`.
 

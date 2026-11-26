@@ -1,4 +1,4 @@
-# Country population and population density (1960-2019): Third_Join_Features_to_Second_Join_Features_to_World_Countries_(G
+# Third Join Features to Second Join Features to World Countries (G
 
 WorldWideView Rust data-source package for `arcgis.32e1e9fe09d7.l0`.
 

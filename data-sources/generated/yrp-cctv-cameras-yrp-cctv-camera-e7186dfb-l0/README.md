@@ -1,4 +1,4 @@
-# YRP CCTV Cameras: YRP CCTV Camera
+# YRP CCTV Cameras — YRP CCTV Camera
 
 WorldWideView Rust data-source package for `arcgis.e7186dfbbc46.l0`.
 

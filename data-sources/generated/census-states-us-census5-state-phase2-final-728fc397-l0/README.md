@@ -1,4 +1,4 @@
-# census_states_US: census5_state_Phase2_final
+# census states US — census5 state Phase2 final
 
 WorldWideView Rust data-source package for `arcgis.728fc3974de7.l0`.
 

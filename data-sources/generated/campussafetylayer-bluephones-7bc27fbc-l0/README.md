@@ -1,4 +1,4 @@
-# CampusSafetyLayer: BluePhones
+# Campus Safety Layer — BluePhones
 
 WorldWideView Rust data-source package for `arcgis.7bc27fbc895c.l0`.
 

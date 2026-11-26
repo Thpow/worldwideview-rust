@@ -1,4 +1,4 @@
-# Valley Metro Transit Centers: TransitCenters
+# Valley Metro Transit Centers
 
 WorldWideView Rust data-source package for `arcgis.05294a558c1d.l0`.
 

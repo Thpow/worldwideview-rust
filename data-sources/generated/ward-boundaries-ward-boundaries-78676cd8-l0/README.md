@@ -1,4 +1,4 @@
-# Ward Boundaries: Ward Boundaries
+# Ward Boundaries (LCCOpenData)
 
 WorldWideView Rust data-source package for `arcgis.78676cd80469.l0`.
 

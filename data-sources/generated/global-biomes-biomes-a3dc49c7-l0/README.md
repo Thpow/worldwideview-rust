@@ -1,4 +1,4 @@
-# Global Biomes: Biomes
+# Global Biomes
 
 WorldWideView Rust data-source package for `arcgis.a3dc49c791ed.l0`.
 

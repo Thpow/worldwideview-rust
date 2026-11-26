@@ -1,4 +1,4 @@
-# Wake County Geologic Map: bedrock_geology_contacts_Wake_County
+# Wake County Geologic Map — bedrock geology contacts Wake County
 
 WorldWideView Rust data-source package for `arcgis.46f8420e5a17.l0`.
 

@@ -1,4 +1,4 @@
-# ACTGOV Hydrogeological Landscapes (HGL): ACT Hydrogeological Landscapes (HGL)
+# ACTGOV Hydrogeological Landscapes (HGL) — ACT Hydrogeological Landscapes (HGL)
 
 WorldWideView Rust data-source package for `arcgis.0f549208f6f5.l0`.
 

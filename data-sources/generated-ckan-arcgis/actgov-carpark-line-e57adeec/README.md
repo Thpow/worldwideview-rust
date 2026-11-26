@@ -1,4 +1,4 @@
-# ACTGOV CARPARK LINE: ACTGOV CARPARK LINE
+# ACTGOV Carpark LINE
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

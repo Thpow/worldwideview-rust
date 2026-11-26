@@ -1,4 +1,4 @@
-# Fire Response View - LEGACY: FireStations
+# Fire Response View — Fire Stations
 
 WorldWideView Rust data-source package for `arcgis.bb9a1e2e4b95.l1`.
 

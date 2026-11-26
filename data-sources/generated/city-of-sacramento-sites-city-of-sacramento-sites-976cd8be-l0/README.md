@@ -1,4 +1,4 @@
-# City of Sacramento Sites: City of Sacramento Sites
+# City of Sacramento Sites
 
 WorldWideView Rust data-source package for `arcgis.976cd8be310c.l0`.
 

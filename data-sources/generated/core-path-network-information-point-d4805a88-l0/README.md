@@ -1,4 +1,4 @@
-# Core Path Network: Information (Point)
+# Core Path Network — Information (Point)
 
 WorldWideView Rust data-source package for `arcgis.d4805a881cae.l0`.
 

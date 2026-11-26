@@ -1,4 +1,4 @@
-# Historic probability (1991-2020) of at least 1 inch of snow on December 25: Historic probability (1991-2020) of at least
+# Historic probability (1991-2020) of at least 1 inch of snow on December 25 — Historic
 
 WorldWideView Rust data-source package for `arcgis.1688c14916b3.l0`.
 

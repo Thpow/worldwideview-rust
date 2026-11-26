@@ -1,4 +1,4 @@
-# LDP 2019: Allotments
+# LDP 2019 — Allotments
 
 WorldWideView Rust data-source package for `arcgis.526cffc3cfac.l6`.
 

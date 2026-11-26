@@ -1,4 +1,4 @@
-# Designations by Council Ward: Designations by Council Ward
+# Designations by Council Ward
 
 WorldWideView Rust data-source package for `arcgis.f56b8e70012d.l0`.
 

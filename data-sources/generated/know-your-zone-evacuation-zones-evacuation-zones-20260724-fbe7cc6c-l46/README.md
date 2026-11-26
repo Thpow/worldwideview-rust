@@ -1,4 +1,4 @@
-# Know Your Zone Evacuation Zones: Evacuation Zones 20260724
+# Know Your Zone Evacuation Zones
 
 WorldWideView Rust data-source package for `arcgis.fbe7cc6ca9c5.l46`.
 

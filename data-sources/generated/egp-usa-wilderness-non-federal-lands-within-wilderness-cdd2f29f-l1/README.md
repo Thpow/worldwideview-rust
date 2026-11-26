@@ -1,4 +1,4 @@
-# (EGP) USA Wilderness: Non-Federal Lands within Wilderness
+# (EGP) USA Wilderness — Non-Federal Lands within Wilderness
 
 WorldWideView Rust data-source package for `arcgis.cdd2f29f2d45.l1`.
 

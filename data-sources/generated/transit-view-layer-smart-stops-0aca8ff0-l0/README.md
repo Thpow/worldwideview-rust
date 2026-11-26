@@ -1,4 +1,4 @@
-# Transit View Layer: SMART_Stops
+# Transit View Layer — SMART Stops
 
 WorldWideView Rust data-source package for `arcgis.0aca8ff03fa1.l0`.
 

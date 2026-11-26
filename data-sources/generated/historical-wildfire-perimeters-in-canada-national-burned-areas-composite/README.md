@@ -1,4 +1,4 @@
-# Historical Wildfire Perimeters in Canada: National_Burned_Areas_Composite
+# Historical Wildfire Perimeters in Canada — National Burned Areas Composite
 
 WorldWideView Rust data-source package for `arcgis.82264f7d8a75.l0`.
 

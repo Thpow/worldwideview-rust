@@ -1,4 +1,4 @@
-# Bridges Public: Bridges
+# Bridges Public — Bridges
 
 WorldWideView Rust data-source package for `arcgis.647d05803632.l0`.
 

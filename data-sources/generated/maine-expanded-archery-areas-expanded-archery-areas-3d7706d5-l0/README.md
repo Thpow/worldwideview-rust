@@ -1,4 +1,4 @@
-# Maine Expanded Archery Areas: Expanded Archery Areas
+# Maine Expanded Archery Areas
 
 WorldWideView Rust data-source package for `arcgis.3d7706d588fa.l0`.
 

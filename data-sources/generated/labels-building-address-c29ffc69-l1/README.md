@@ -1,4 +1,4 @@
-# Labels: Building Address
+# Labels — Building Address
 
 WorldWideView Rust data-source package for `arcgis.c29ffc69f4ae.l1`.
 

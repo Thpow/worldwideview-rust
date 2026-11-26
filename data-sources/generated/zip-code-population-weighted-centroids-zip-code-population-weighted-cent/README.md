@@ -1,4 +1,4 @@
-# ZIP Code Population Weighted Centroids: ZIP_Code_Population_Weighted_Centroids
+# ZIP Code Population Weighted Centroids
 
 WorldWideView Rust data-source package for `arcgis.d032efff520b.l0`.
 

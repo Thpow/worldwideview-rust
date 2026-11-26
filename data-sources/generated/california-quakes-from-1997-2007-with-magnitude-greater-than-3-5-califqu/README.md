@@ -1,4 +1,4 @@
-# California Quakes from 1997-2007 with magnitude greater than 3.5: CalifQuakes_35
+# CalifQuakes 35
 
 WorldWideView Rust data-source package for `arcgis.c44e05ffcfff.l0`.
 

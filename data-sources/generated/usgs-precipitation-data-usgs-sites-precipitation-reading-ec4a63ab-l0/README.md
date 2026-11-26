@@ -1,4 +1,4 @@
-# USGS_precipitation_data: USGS Sites Precipitation Reading
+# USGS precipitation data — USGS Sites Precipitation Reading
 
 WorldWideView Rust data-source package for `arcgis.ec4a63ab023a.l0`.
 

@@ -1,4 +1,4 @@
-# SewerNetworkStructureJunctionCollection: SewerVault
+# Sewer Network Structure Junction Collection — SewerVault
 
 WorldWideView Rust data-source package for `arcgis.61d56c2e9a99.l900208`.
 

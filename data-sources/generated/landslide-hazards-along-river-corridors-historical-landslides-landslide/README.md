@@ -1,4 +1,4 @@
-# Landslide Hazards along River Corridors - Historical Landslides: Landslide Hazards along River Corridors-Historical Land
+# Landslide Hazards along River Corridors - Historical Landslides — Landslide Hazards along River
 
 WorldWideView Rust data-source package for `arcgis.f2fa96af5eeb.l0`.
 

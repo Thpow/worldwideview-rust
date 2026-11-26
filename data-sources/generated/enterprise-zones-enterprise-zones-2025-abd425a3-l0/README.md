@@ -1,4 +1,4 @@
-# Enterprise Zones: Enterprise Zones 2025
+# Enterprise Zones — Enterprise Zones 2025
 
 WorldWideView Rust data-source package for `arcgis.abd425a353b1.l0`.
 

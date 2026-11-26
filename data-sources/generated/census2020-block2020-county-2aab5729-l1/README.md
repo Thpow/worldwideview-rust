@@ -1,4 +1,4 @@
-# Census2020: Block2020_County
+# Census2020 — Block2020 County
 
 WorldWideView Rust data-source package for `arcgis.2aab57297afc.l1`.
 

@@ -1,4 +1,4 @@
-# Dissolve_Sayre_Fire_Perimeter_(2008): Dissolve_Sayre_Fire_Perimeter_(2008)
+# Dissolve Sayre Fire Perimeter (2008)
 
 WorldWideView Rust data-source package for `arcgis.b655fa6b139e.l0`.
 

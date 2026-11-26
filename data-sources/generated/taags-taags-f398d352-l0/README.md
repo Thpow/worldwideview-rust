@@ -1,4 +1,4 @@
-# TAAGs: TAAGs
+# Taags
 
 WorldWideView Rust data-source package for `arcgis.f398d3525c5c.l0`.
 

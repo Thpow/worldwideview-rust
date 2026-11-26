@@ -1,4 +1,4 @@
-# Wellhead Protection Areas - 5 Year Time of Travel: Wellhead Protection Areas - 5 Year Time of Travel
+# Wellhead Protection Areas - 5 Year Time of Travel
 
 WorldWideView Rust data-source package for `arcgis.64a7125fefac.l0`.
 

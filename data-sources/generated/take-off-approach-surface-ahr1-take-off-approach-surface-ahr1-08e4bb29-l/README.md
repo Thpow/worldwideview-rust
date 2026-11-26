@@ -1,4 +1,4 @@
-# Take_off_Approach_Surface__AHR1: Take-off Approach Surface (AHR1)
+# Take-off Approach Surface (AHR1)
 
 WorldWideView Rust data-source package for `arcgis.08e4bb29a2c5.l0`.
 

@@ -1,4 +1,4 @@
-# Farmers Market Locations: Farmers_Market_Locations
+# Farmers Market Locations
 
 WorldWideView Rust data-source package for `arcgis.4668eb9347f4.l0`.
 

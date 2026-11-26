@@ -1,4 +1,4 @@
-# ACTGOV Recreation Court Assets: ACTGOV Recreation Court Assets
+# ACTGOV Recreation Court Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

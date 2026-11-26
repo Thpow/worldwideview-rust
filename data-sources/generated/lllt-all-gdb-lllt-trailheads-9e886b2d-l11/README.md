@@ -1,4 +1,4 @@
-# LLLT_All_gdb: LLLT_Trailheads
+# LLLT All — LLLT Trailheads
 
 WorldWideView Rust data-source package for `arcgis.9e886b2d5e8d.l11`.
 

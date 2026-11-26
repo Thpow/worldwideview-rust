@@ -1,4 +1,4 @@
-# Blueways_June_2018: BluewayTrailHeadsAccessPtsStartFinish
+# Blueways June 2018 — Blueway Trail Heads Access Pts Start Finish
 
 WorldWideView Rust data-source package for `arcgis.5fddce7fdc61.l0`.
 

@@ -1,4 +1,4 @@
-# University of Colorado Boulder Campus Map: UCB Points of Interest
+# University of Colorado Boulder Campus Map — UCB Points of Interest
 
 WorldWideView Rust data-source package for `arcgis.42f234d08d87.l0`.
 

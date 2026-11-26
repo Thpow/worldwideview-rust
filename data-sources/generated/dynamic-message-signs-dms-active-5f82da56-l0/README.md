@@ -1,4 +1,4 @@
-# Dynamic Message Signs (DMS): Active
+# Dynamic Message Signs (DMS) — Active
 
 WorldWideView Rust data-source package for `arcgis.5f82da56fd63.l0`.
 

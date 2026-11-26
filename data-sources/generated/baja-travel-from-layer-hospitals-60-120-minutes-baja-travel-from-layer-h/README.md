@@ -1,4 +1,4 @@
-# BAJA_Travel_from_LAYER_Hospitals_(60_120_Minutes): BAJA_Travel_from_LAYER_Hospitals_(60_120_Minutes)
+# BAJA Travel from LAYER Hospitals (60 120 Minutes)
 
 WorldWideView Rust data-source package for `arcgis.34b142c367cd.l0`.
 

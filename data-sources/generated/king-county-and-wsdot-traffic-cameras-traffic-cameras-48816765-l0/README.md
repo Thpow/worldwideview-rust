@@ -1,4 +1,4 @@
-# King County and WSDOT Traffic Cameras: Traffic Cameras
+# King County and WSDOT Traffic Cameras
 
 WorldWideView Rust data-source package for `arcgis.488167659ce5.l0`.
 

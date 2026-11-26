@@ -1,4 +1,4 @@
-# AtlanticSalmon: Atlantic_Salmon
+# Atlantic Salmon
 
 WorldWideView Rust data-source package for `arcgis.58287fb07c30.l0`.
 

@@ -1,4 +1,4 @@
-# RanchoMirage_GeneralPlan_2017_PublicData: Circulation Element - Critical Intersections 
+# Rancho Mirage GeneralPlan 2017 PublicData — Circulation Element - Critical Intersections
 
 WorldWideView Rust data-source package for `arcgis.f6207ddf749a.l7`.
 

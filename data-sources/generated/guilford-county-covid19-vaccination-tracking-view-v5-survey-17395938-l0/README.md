@@ -1,4 +1,4 @@
-# Guilford County COVID19 Vaccination Tracking VIEW v5: survey
+# Guilford County COVID19 Vaccination Tracking VIEW — survey
 
 WorldWideView Rust data-source package for `arcgis.173959380b0b.l0`.
 

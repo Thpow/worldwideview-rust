@@ -1,4 +1,4 @@
-# NAT_RESOURCE_OVERLAY_2006_2022: Priority Wetland Habitat-NWI
+# Priority Wetland Habitat-NWI
 
 WorldWideView Rust data-source package for `arcgis.16dd70e8e382.l1`.
 

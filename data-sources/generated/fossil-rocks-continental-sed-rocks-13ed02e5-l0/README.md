@@ -1,4 +1,4 @@
-# fossil_rocks: continental_sed_rocks
+# fossil rocks — continental sed rocks
 
 WorldWideView Rust data-source package for `arcgis.13ed02e537e7.l0`.
 

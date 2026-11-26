@@ -1,4 +1,4 @@
-# ACTGOV Sportsground Assets: ACTGOV Sportsground Assets
+# ACTGOV Sportsground Assets
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

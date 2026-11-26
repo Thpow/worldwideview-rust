@@ -1,4 +1,4 @@
-# New York State Public School District Boundaries: Public_School_District_Boundaries
+# New York State Public School District Boundaries
 
 WorldWideView Rust data-source package for `arcgis.0260e83e4b7d.l0`.
 

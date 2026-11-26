@@ -1,4 +1,4 @@
-# City Limits: City Limits
+# City Limits
 
 WorldWideView Rust data-source package for `arcgis.b7bdbd5e01ec.l0`.
 

@@ -1,4 +1,4 @@
-# Watershed Boundary Dataset HUC 2s: HU02
+# Watershed Boundary Dataset HUC 2s — HU02
 
 WorldWideView Rust data-source package for `arcgis.bc0cc62461d1.l0`.
 

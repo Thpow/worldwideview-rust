@@ -1,4 +1,4 @@
-# CGS: CGS Mineral Evaluation - Oil & Gas
+# CGS — CGS Mineral Evaluation - Oil & Gas
 
 WorldWideView Rust data-source package for `arcgis.af0a00ed1453.l0`.
 

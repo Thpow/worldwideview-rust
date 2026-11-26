@@ -1,4 +1,4 @@
-# Cladiri afectate de cutremure: Cladiri_afectate_de_cutremure
+# Cladiri afectate de cutremure
 
 WorldWideView Rust data-source package for `arcgis.802000157bf1.l0`.
 

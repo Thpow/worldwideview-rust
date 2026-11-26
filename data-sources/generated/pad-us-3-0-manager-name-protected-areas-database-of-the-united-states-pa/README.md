@@ -1,4 +1,4 @@
-# PAD-US 3.0 Manager Name: Protected Areas Database of the United States (PAD-US) v3.0
+# PAD-US 3.0 Manager Name — Protected Areas Database of the United States (PAD-US)
 
 WorldWideView Rust data-source package for `arcgis.ff6f75a7f4b1.l0`.
 

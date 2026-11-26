@@ -1,4 +1,4 @@
-# Public - Utilities Kingston Service Areas: Gas Service Area
+# Public - Utilities Kingston Service Areas — Gas Service Area
 
 WorldWideView Rust data-source package for `arcgis.5cb74bd63434.l0`.
 

@@ -1,4 +1,4 @@
-# Node: Node
+# Node
 
 WorldWideView Rust data-source package for `arcgis.d013f7e94579.l0`.
 

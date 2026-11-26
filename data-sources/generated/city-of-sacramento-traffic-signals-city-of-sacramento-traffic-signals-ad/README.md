@@ -1,4 +1,4 @@
-# City of Sacramento Traffic Signals: City of Sacramento Traffic Signals
+# City of Sacramento Traffic Signals
 
 WorldWideView Rust data-source package for `arcgis.ad6ad4ec348e.l0`.
 

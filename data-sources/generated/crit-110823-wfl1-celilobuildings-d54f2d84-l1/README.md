@@ -1,4 +1,4 @@
-# CRIT_110823_WFL1: CeliloBuildings
+# CRIT 110823 — Celilo Buildings
 
 WorldWideView Rust data-source package for `arcgis.d54f2d84ca66.l1`.
 

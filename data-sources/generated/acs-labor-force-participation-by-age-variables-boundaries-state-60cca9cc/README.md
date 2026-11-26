@@ -1,4 +1,4 @@
-# ACS Labor Force Participation by Age Variables - Boundaries: State
+# ACS Labor Force Participation by Age Variables - Boundaries — State
 
 WorldWideView Rust data-source package for `arcgis.60cca9ccc99f.l0`.
 

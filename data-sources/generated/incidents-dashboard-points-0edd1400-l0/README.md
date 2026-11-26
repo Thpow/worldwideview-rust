@@ -1,4 +1,4 @@
-# Incidents_dashboard: Points
+# Incidents dashboard — Points
 
 WorldWideView Rust data-source package for `arcgis.0edd1400cb6b.l0`.
 

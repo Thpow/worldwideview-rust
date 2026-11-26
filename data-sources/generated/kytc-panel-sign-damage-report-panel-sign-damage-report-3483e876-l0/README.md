@@ -1,4 +1,4 @@
-# KYTC - Panel Sign Damage Report: Panel_Sign_Damage_Report
+# KYTC - Panel Sign Damage Report
 
 WorldWideView Rust data-source package for `arcgis.3483e87680c0.l0`.
 

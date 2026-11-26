@@ -1,4 +1,4 @@
-# Canada's Ecology: Ecoregions
+# Canada's Ecology — Ecoregions
 
 WorldWideView Rust data-source package for `arcgis.6c1c4398c616.l0`.
 

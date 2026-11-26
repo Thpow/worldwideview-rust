@@ -1,4 +1,4 @@
-# Western General Hospital (Walk): travel_times_polygons_walk
+# Western General Hospital (Walk) — travel times polygons walk
 
 WorldWideView Rust data-source package for `arcgis.1df502916800.l0`.
 

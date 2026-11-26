@@ -1,4 +1,4 @@
-# Evacuation Routes: Designated Evacuation Routes
+# Designated Evacuation Routes
 
 WorldWideView Rust data-source package for `arcgis.7fe7d4404562.l0`.
 

@@ -1,4 +1,4 @@
-# TLH Referral Agencies  auto: TLH_Referral_Agencies_auto
+# TLH Referral Agencies auto
 
 WorldWideView Rust data-source package for `arcgis.b21f00a2f782.l0`.
 

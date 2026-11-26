@@ -1,4 +1,4 @@
-# Serious Acquisitive Crime: Serious Acquisitive Crime
+# Serious Acquisitive Crime
 
 WorldWideView Rust data-source package for `arcgis.ceb0793c494e.l0`.
 

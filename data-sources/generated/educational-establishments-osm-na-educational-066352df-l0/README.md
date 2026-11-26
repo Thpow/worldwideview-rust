@@ -1,4 +1,4 @@
-# Educational Establishments: OSM_NA_Educational
+# Educational Establishments — OSM NA Educational
 
 WorldWideView Rust data-source package for `arcgis.066352df4f0c.l0`.
 

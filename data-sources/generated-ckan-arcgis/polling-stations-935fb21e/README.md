@@ -1,4 +1,4 @@
-# Polling Stations: Polling Stations
+# Polling Stations (uk-gov)
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

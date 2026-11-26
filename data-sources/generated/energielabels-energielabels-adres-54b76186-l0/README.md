@@ -1,4 +1,4 @@
-# Energielabels     : Energielabels_Adres
+# Energielabels — Energielabels Adres
 
 WorldWideView Rust data-source package for `arcgis.54b76186235c.l0`.
 

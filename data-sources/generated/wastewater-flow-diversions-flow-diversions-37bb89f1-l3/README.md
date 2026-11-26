@@ -1,4 +1,4 @@
-# Wastewater Flow Diversions: Flow Diversions
+# Wastewater Flow Diversions
 
 WorldWideView Rust data-source package for `arcgis.37bb89f1e75f.l3`.
 

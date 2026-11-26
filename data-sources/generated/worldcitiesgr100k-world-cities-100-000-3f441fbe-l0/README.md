@@ -1,4 +1,4 @@
-# WorldCitiesgr100K: World Cities > 100,000
+# World Citiesgr100 K — World Cities > 100,000
 
 WorldWideView Rust data-source package for `arcgis.3f441fbe33a7.l0`.
 

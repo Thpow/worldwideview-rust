@@ -1,4 +1,4 @@
-# ACTGOV RAILWAY: ACTGOV RAILWAY
+# ACTGOV Railway
 
 WorldWideView data-source package generated from a CKAN catalog ArcGIS resource.
 

@@ -1,4 +1,4 @@
-# Wakulla Springs Priority Focus Area: Wakulla_Springs_Priority_Focus_Area
+# Wakulla Springs Priority Focus Area
 
 WorldWideView Rust data-source package for `arcgis.a93e4db9c72d.l0`.
 

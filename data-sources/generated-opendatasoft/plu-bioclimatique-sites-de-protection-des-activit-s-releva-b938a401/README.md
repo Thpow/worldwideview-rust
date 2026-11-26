@@ -1,4 +1,4 @@
-# PLU bioclimatique - Sites de protection des activités relevant de l'économie sociale et solidaire
+# PLU bioclimatique - Sites de protection des activités relevant de l'économie sociale et
 
 WorldWideView data-source package generated from an OpenDataSoft portal.
 

@@ -1,4 +1,4 @@
-# DEC Trails: DEC Road
+# DEC Trails — DEC Road
 
 WorldWideView Rust data-source package for `arcgis.ab5d56644a40.l0`.
 

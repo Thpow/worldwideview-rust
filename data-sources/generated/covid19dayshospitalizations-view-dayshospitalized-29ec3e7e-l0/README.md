@@ -1,4 +1,4 @@
-# COVID19DAYSHospitalizations_View: DaysHospitalized
+# COVID19 DAYS Hospitalizations View — Days Hospitalized
 
 WorldWideView Rust data-source package for `arcgis.29ec3e7e0351.l0`.
 

@@ -1,4 +1,4 @@
-# Wildfire History by Age: InteragencyFirePerimeterHistory
+# Wildfire History by Age — Interagency Fire Perimeter History
 
 WorldWideView Rust data-source package for `arcgis.99599b05214b.l0`.
 

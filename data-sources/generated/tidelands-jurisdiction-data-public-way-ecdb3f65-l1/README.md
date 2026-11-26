@@ -1,4 +1,4 @@
-# Tidelands Jurisdiction Data: Public Way
+# Tidelands Jurisdiction Data — Public Way
 
 WorldWideView Rust data-source package for `arcgis.ecdb3f650367.l1`.
 

@@ -1,4 +1,4 @@
-# Smith_Service: LANDHOOK_LN
+# Smith Service — Landhook LN
 
 WorldWideView Rust data-source package for `arcgis.055dfbf5e5b2.l1`.
 

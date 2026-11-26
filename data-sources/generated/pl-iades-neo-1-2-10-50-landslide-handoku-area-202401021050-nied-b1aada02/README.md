@@ -1,4 +1,4 @@
-# 光学衛星Pléiades Neoによる土砂流出推定範囲 解析領域  (防災科研, 1/2 10:50): Landslide_handoku_area_202401021050_NIED
+# 光学衛星Pléiades Neoによる土砂流出推定範囲 解析領域 (防災科研, 1/2 10
 
 WorldWideView Rust data-source package for `arcgis.b1aada02e442.l0`.
 

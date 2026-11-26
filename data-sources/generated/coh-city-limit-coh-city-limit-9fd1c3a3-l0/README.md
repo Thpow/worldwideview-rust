@@ -1,4 +1,4 @@
-# COH_City_Limit: COH_City_Limit
+# COH City Limit
 
 WorldWideView Rust data-source package for `arcgis.9fd1c3a386d6.l0`.
 

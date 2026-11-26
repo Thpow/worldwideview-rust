@@ -1,4 +1,4 @@
-# MPA_CCSR_CambriaSMP_Cart: MPA_CCSR_CambriaSMP_Cart
+# MPA CCSR CambriaSMP Cart
 
 WorldWideView Rust data-source package for `arcgis.8c616ccec03b.l0`.
 

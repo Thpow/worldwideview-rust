@@ -1,4 +1,4 @@
-# Electrical Permits
+# Electrical Permits (data.cambridgema.gov)
 
 WorldWideView data-source package generated from the Socrata open-data discovery catalog.
 

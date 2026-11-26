@@ -1,4 +1,4 @@
-# CCPD_Police Sectors10824: CCPD_Police_Sectors10824
+# CCPD Police Sectors10824
 
 WorldWideView Rust data-source package for `arcgis.9119c4cad652.l0`.
 

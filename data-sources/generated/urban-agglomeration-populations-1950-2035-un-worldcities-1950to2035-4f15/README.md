@@ -1,4 +1,4 @@
-# Urban Agglomeration Populations: 1950-2035: UN_WorldCities_1950to2035
+# Urban Agglomeration Populations
 
 WorldWideView Rust data-source package for `arcgis.4f1518f13f8d.l0`.
 

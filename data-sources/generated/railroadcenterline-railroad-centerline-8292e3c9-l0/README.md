@@ -1,4 +1,4 @@
-# RailroadCenterline: Railroad Centerline
+# Railroad Centerline
 
 WorldWideView Rust data-source package for `arcgis.8292e3c9861d.l0`.
 

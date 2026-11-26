@@ -1,4 +1,4 @@
-# Bridge 2023 Addressed: Bridge_2023_Addressed
+# Bridge 2023 Addressed
 
 WorldWideView Rust data-source package for `arcgis.8500ad658d86.l0`.
 

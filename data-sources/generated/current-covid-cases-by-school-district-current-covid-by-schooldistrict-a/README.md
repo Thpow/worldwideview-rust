@@ -1,4 +1,4 @@
-# Current COVID Cases by School District: Current_COVID_by_SchoolDistrict
+# Current COVID Cases by School District — Current COVID by School District
 
 WorldWideView Rust data-source package for `arcgis.afc13113fb37.l0`.
 

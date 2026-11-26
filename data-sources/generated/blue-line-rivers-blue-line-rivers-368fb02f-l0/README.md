@@ -1,4 +1,4 @@
-# Blue Line Rivers: Blue Line Rivers
+# Blue Line Rivers
 
 WorldWideView Rust data-source package for `arcgis.368fb02fe13e.l0`.
 

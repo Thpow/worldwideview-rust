@@ -1,4 +1,4 @@
-# Diseases_by29PHUs_2025_View: Diseases_by29PHUs_2025_View
+# Diseases by29PHUs 2025 View
 
 WorldWideView Rust data-source package for `arcgis.a38d2c3fec72.l0`.
 

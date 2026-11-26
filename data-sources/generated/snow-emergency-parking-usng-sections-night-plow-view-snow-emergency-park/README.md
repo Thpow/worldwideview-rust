@@ -1,4 +1,4 @@
-# Snow Emergency Parking USNG Sections Night Plow View: Snow Emergency Parking
+# Snow Emergency Parking USNG Sections Night Plow View — Snow Emergency Parking
 
 WorldWideView Rust data-source package for `arcgis.b570090d06dc.l0`.
 

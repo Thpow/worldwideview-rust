@@ -1,4 +1,4 @@
-# CCOG_TransitPropensity: Transit Propensity
+# CCOG Transit Propensity
 
 WorldWideView Rust data-source package for `arcgis.60bd5f08a8f1.l0`.
 

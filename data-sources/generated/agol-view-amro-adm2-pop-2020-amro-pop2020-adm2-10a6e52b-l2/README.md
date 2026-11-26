@@ -1,4 +1,4 @@
-# AGOL_VIEW_AMRO_ADM2_POP_2020: AMRO_POP2020_ADM2
+# AGOL VIEW AMRO ADM2 POP 2020 — AMRO Pop2020 ADM2
 
 WorldWideView Rust data-source package for `arcgis.10a6e52b45c9.l2`.
 

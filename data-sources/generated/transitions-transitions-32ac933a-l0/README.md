@@ -1,4 +1,4 @@
-# Transitions: Transitions
+# Transitions
 
 WorldWideView Rust data-source package for `arcgis.32ac933afcad.l0`.
 

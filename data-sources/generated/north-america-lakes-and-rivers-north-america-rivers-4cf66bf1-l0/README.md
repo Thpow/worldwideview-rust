@@ -1,4 +1,4 @@
-# North America Lakes and Rivers: North America Rivers
+# North America Lakes and Rivers — North America Rivers
 
 WorldWideView Rust data-source package for `arcgis.4cf66bf1ae12.l0`.
 

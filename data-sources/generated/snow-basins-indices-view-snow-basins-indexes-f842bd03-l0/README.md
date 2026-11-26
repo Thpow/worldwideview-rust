@@ -1,4 +1,4 @@
-# Snow Basins Indices - View: Snow_Basins_Indexes
+# Snow Basins Indices - View — Snow Basins Indexes
 
 WorldWideView Rust data-source package for `arcgis.f842bd030202.l0`.
 

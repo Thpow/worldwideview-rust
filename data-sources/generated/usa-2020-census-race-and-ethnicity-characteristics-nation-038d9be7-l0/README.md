@@ -1,4 +1,4 @@
-# USA 2020 Census Race and Ethnicity Characteristics: Nation
+# USA 2020 Census Race and Ethnicity Characteristics — Nation
 
 WorldWideView Rust data-source package for `arcgis.038d9be721ae.l0`.
 

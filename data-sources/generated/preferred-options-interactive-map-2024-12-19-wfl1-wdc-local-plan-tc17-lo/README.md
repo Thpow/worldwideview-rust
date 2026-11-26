@@ -1,4 +1,4 @@
-# Preferred Options Interactive Map 2024_12_19_WFL1: WDC Local Plan TC17 Local Shopping Centres
+# WDC Local Plan TC17 Local Shopping Centres
 
 WorldWideView Rust data-source package for `arcgis.e4009e0d7420.l89`.
 

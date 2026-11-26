@@ -1,4 +1,4 @@
-# Stormwater Control Filter Strip: Stormwater: Filter Strips
+# Stormwater Control Filter Strip — Filter Strips
 
 WorldWideView Rust data-source package for `arcgis.975db79baa21.l0`.
 

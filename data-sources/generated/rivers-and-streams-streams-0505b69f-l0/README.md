@@ -1,4 +1,4 @@
-# Rivers and Streams: Streams
+# Rivers and Streams
 
 WorldWideView Rust data-source package for `arcgis.0505b69fa160.l0`.
 

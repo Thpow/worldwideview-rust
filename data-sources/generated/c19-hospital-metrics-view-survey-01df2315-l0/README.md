@@ -1,4 +1,4 @@
-# C19 Hospital Metrics VIEW: survey
+# C19 Hospital Metrics VIEW — survey
 
 WorldWideView Rust data-source package for `arcgis.01df23159584.l0`.
 

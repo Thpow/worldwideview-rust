@@ -1,4 +1,4 @@
-# Landslide Hazards along River Corridors - Toe of landslide along river (where bottom of slide is likely subject to erosi
+# Landslide Hazards along River Corridors - Toe of landslide along river (where bottom of slide
 
 WorldWideView Rust data-source package for `arcgis.25f92adbc859.l0`.
 

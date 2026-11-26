@@ -1,4 +1,4 @@
-# Flood — Awareness — Flood Risk Overall: Flood — Awareness — Flood Risk Overall
+# Flood — Awareness — Flood Risk Overall
 
 WorldWideView Rust data-source package for `arcgis.a98fa8ced1e3.l0`.
 

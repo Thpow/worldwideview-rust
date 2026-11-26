@@ -1,4 +1,4 @@
-# USA ZIP Code Points: zip_usa
+# USA ZIP Code Points — zip usa
 
 WorldWideView Rust data-source package for `arcgis.dc123f738bf8.l0`.
 

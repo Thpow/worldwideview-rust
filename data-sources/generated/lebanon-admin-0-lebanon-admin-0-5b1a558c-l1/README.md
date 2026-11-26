@@ -1,4 +1,4 @@
-# Lebanon Admin 0 : Lebanon Admin 0 
+# Lebanon Admin 0
 
 WorldWideView Rust data-source package for `arcgis.5b1a558ccff1.l1`.
 

@@ -1,4 +1,4 @@
-# Electricity Rates & Retail Service Territories (Source: EIA): Electricity Rates (Median) Resolution 5
+# Electricity Rates & Retail Service Territories (Source — Electricity Rates (Median) Resolution 5
 
 WorldWideView Rust data-source package for `arcgis.1ec5831c62d0.l2`.
 

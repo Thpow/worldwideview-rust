@@ -1,4 +1,4 @@
-# Active Municipal Wildfire Prod: Municipal Wildfire
+# Active Municipal Wildfire Prod — Municipal Wildfire
 
 WorldWideView Rust data-source package for `arcgis.12fe594e28a0.l4`.
 

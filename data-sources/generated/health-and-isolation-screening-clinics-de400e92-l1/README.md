@@ -1,4 +1,4 @@
-# Health_and_Isolation: Screening Clinics
+# Health and Isolation — Screening Clinics
 
 WorldWideView Rust data-source package for `arcgis.de400e928a6f.l1`.
 

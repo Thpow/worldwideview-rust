@@ -1,4 +1,4 @@
-# Industrial_Heritage_Records: Industrial_Heritage_Records
+# Industrial Heritage Records
 
 WorldWideView Rust data-source package for `arcgis.ab1101ae6876.l0`.
 

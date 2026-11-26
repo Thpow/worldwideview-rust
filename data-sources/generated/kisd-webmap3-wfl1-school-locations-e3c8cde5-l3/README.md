@@ -1,4 +1,4 @@
-# KISD_Webmap3_WFL1: School_Locations
+# KISD Webmap3 — School Locations
 
 WorldWideView Rust data-source package for `arcgis.e3c8cde50b5f.l3`.
 

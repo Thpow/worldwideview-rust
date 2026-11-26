@@ -1,4 +1,4 @@
-# Water Bodies in Canada: Lakes and Rivers
+# Water Bodies in Canada — Lakes and Rivers
 
 WorldWideView Rust data-source package for `arcgis.59d48eb2bb83.l0`.
 

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/As5CFN3ThbQpy8Ph/arcgis/rest/services/1AncientCivilizations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ancient Cities' from 'AncientCivilizations'. Ancient river civilizations.",
+  "format": "declarative",
+  "id": "arcgis.a0d70bc26552.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "AncientCivilizations: Ancient Cities",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a0d70bc26552427c86094d4ca012bc21",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a0d70bc26552427c86094d4ca012bc21",
+    "layerName": "Ancient Cities",
+    "license": "see upstream item/service terms",
+    "modified": 1764346566000,
+    "numViews": 566046,
+    "owner": "EsriCanadaEducation",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/As5CFN3ThbQpy8Ph/arcgis/rest/services/1AncientCivilizations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

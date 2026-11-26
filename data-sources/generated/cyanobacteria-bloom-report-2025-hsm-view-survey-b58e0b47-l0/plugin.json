@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/MAcUimSes4gPY4sM/arcgis/rest/services/Cyanobacteria_Bloom_Report___2025_HSM_VIEW/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'survey' from 'Cyanobacteria Bloom Report _ 2025 HSM VIEW'. The Healthy Swimming Mapper is an online tool for the public to utilize before they recreate in New Hampshire waters. The map provides the locations of the beaches that are routinely sampling for the presence of fecal bacteria through the NHDES Beach Inspection Program. If levels exceed the recreational threshold, an advisory is issued and the beac",
+  "format": "declarative",
+  "id": "arcgis.b58e0b47caa0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Cyanobacteria Bloom Report _ 2025 HSM VIEW: survey",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b58e0b47caa043c09d27d168fe64eed3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b58e0b47caa043c09d27d168fe64eed3",
+    "layerName": "survey",
+    "license": "see upstream item/service terms",
+    "modified": 1774453401000,
+    "numViews": 765654,
+    "owner": "CyanoHAB_NHDES",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/MAcUimSes4gPY4sM/arcgis/rest/services/Cyanobacteria_Bloom_Report___2025_HSM_VIEW/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/E8HmtkCproaU1v0D/arcgis/rest/services/Marin_County_Fire_Stations/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Marin_County_Fire_Stations' from 'Marin County Fire Stations'.",
+  "format": "declarative",
+  "id": "arcgis.0bf37da96e5f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-point"
+  ],
+  "name": "Marin County Fire Stations: Marin_County_Fire_Stations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0bf37da96e5f4fb7975d722b3e44fd27",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0bf37da96e5f4fb7975d722b3e44fd27",
+    "layerName": "Marin_County_Fire_Stations",
+    "license": "see upstream item/service terms",
+    "modified": 1754074514000,
+    "numViews": 890890,
+    "owner": "mbarnes_SouthernMarinFD",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/E8HmtkCproaU1v0D/arcgis/rest/services/Marin_County_Fire_Stations/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

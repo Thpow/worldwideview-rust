@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/XqaKEQIgV03geG0E/arcgis/rest/services/MOE_Schools/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MOE Schools' from 'List of Amenities'. This map shows the locations of different categories of schools ranging from Primary, Secondary, Mixed levels and Pre-Univerisity schools under MOE in Singapore. Dataset include information about level, gender and type of school. ",
+  "format": "declarative",
+  "id": "arcgis.93f14f8f1b52.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "List of Amenities: MOE Schools",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "93f14f8f1b524f039aac0c6aef377db5",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=93f14f8f1b524f039aac0c6aef377db5",
+    "layerName": "MOE Schools",
+    "license": "see upstream item/service terms",
+    "modified": 1582518226000,
+    "numViews": 577489,
+    "owner": "GY_admin7",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/XqaKEQIgV03geG0E/arcgis/rest/services/MOE_Schools/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

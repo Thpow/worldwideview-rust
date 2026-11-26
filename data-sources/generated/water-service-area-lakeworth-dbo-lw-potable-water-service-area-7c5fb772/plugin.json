@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/7WhCoUCKiV0gpuKp/arcgis/rest/services/Water_Service_Area/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'LakeWorth.DBO.LW_POTABLE_WATER_SERVICE_AREA' from 'Water_Service_Area'. City of Lake Worth Beach Water Service Area",
+  "format": "declarative",
+  "id": "arcgis.7c5fb7723b8c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Water_Service_Area: LakeWorth.DBO.LW_POTABLE_WATER_SERVICE_AREA",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7c5fb7723b8c42e6b5f398a66b984db1",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7c5fb7723b8c42e6b5f398a66b984db1",
+    "layerName": "LakeWorth.DBO.LW_POTABLE_WATER_SERVICE_AREA",
+    "license": "see upstream item/service terms",
+    "modified": 1583957148000,
+    "numViews": 652575,
+    "owner": "jhead@lakeworth",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/7WhCoUCKiV0gpuKp/arcgis/rest/services/Water_Service_Area/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

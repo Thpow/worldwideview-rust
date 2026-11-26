@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/FxGqwVH8IzS7QaUY/arcgis/rest/services/Flood_Zone_B_CDP22_Feb23_Update/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flood_Zone_B_CDP22_Feb23_Update' from 'CDP2022 Flood Zone B'. County Development Plan 2022 \u2013 Flood Zone B",
+  "format": "declarative",
+  "id": "arcgis.dbcb3e4f18b6.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "CDP2022 Flood Zone B: Flood_Zone_B_CDP22_Feb23_Update",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "dbcb3e4f18b64706b913c638dd34291f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=dbcb3e4f18b64706b913c638dd34291f",
+    "layerName": "Flood_Zone_B_CDP22_Feb23_Update",
+    "license": "see upstream item/service terms",
+    "modified": 1793703691000,
+    "numViews": 881665,
+    "owner": "opendata_cococo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/FxGqwVH8IzS7QaUY/arcgis/rest/services/Flood_Zone_B_CDP22_Feb23_Update/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

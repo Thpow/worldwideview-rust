@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/Kincade_Fire_Perimeter_20191106/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CALFIRE_WILDFIRE_DAILY_PERIMETER_20191106_Download' from 'Kincade_Fire_Perimeter_20191106'. Kincade Fire Perimeter downloaded from CAL FIRE's FTP GIS data folder for the Kincade Fire incident, dated November 6, 2019.",
+  "format": "declarative",
+  "id": "arcgis.d0721e2f9e47.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Kincade_Fire_Perimeter_20191106: CALFIRE_WILDFIRE_DAILY_PERIMETER_20191106_Download",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d0721e2f9e4742d5951e67f9accb6852",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d0721e2f9e4742d5951e67f9accb6852",
+    "layerName": "CALFIRE_WILDFIRE_DAILY_PERIMETER_20191106_Download",
+    "license": "see upstream item/service terms",
+    "modified": 1690223657000,
+    "numViews": 570819,
+    "owner": "sc_prmdgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/P5Mv5GY5S66M8Z1Q/arcgis/rest/services/Kincade_Fire_Perimeter_20191106/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/9Nl857LBlQVyzq54/arcgis/rest/services/Corridors_of_Opportunity_Areas_of_Influence/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Corridors of Opportunity - Areas of Influence' from 'Corridors of Opportunity Areas of Influence'. This dataset shows the functional areas of influence for Corridors of Opportunity projects.",
+  "format": "declarative",
+  "id": "arcgis.65f43796c392.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Corridors of Opportunity Areas of Influence: Corridors of Opportunity - Areas of Influence",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "65f43796c39240a3bfb929a97decfec6",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=65f43796c39240a3bfb929a97decfec6",
+    "layerName": "Corridors of Opportunity - Areas of Influence",
+    "license": "see upstream item/service terms",
+    "modified": 1744922572000,
+    "numViews": 707727,
+    "owner": "Chae.Pak@CharlotteNC.gov_charlotte",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/9Nl857LBlQVyzq54/arcgis/rest/services/Corridors_of_Opportunity_Areas_of_Influence/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/EGmB20G57rbr4fjI/arcgis/rest/services/WeGo_Transit_Stops_and_Routes/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Stops' from 'WeGo Transit Stops and Routes'. This GIS dataset includes the stops and routes serviced by the Metropolitan Transit Authority of Nashville, Davidson County (MTA) and the Regional Transportation Authority of Middle Tennessee (RTA) operated by WeGo Public Transit, including the WeGo Star Commuter Rail.",
+  "format": "declarative",
+  "id": "arcgis.34748a9173c8.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "WeGo Transit Stops and Routes: Stops",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "34748a9173c84e1cb3aaa8cfd88db49a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=34748a9173c84e1cb3aaa8cfd88db49a",
+    "layerName": "Stops",
+    "license": "see upstream item/service terms",
+    "modified": 1771874286000,
+    "numViews": 572876,
+    "owner": "hannah.schaefer",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/EGmB20G57rbr4fjI/arcgis/rest/services/WeGo_Transit_Stops_and_Routes/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

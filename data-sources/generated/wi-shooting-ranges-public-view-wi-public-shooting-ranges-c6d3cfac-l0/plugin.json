@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/Ul9AyFFeFTjf08DW/arcgis/rest/services/WI_Public_Shooting_Ranges_PUBLIC_VIEW/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WI_Public_Shooting_Ranges' from 'WI_Shooting_Ranges_PUBLIC_VIEW'. Shooting ranges in Wisconsin that are open to the public at least part of the time",
+  "format": "declarative",
+  "id": "arcgis.c6d3cfaca7f2.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "WI_Shooting_Ranges_PUBLIC_VIEW: WI_Public_Shooting_Ranges",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c6d3cfaca7f2403eba7e0fc3d9b792c0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c6d3cfaca7f2403eba7e0fc3d9b792c0",
+    "layerName": "WI_Public_Shooting_Ranges",
+    "license": "see upstream item/service terms",
+    "modified": 1782481314000,
+    "numViews": 895786,
+    "owner": "Wi_DNR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/Ul9AyFFeFTjf08DW/arcgis/rest/services/WI_Public_Shooting_Ranges_PUBLIC_VIEW/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

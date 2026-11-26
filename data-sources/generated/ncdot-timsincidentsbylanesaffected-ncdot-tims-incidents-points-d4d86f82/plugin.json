@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_TIMSIncidentsBySeverity/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NCDOT TIMS Incidents Points' from 'NCDOT_TIMSIncidentsByLanesAffected'. NCDOT DriveNC/TIMS Incidents by LanesAffected",
+  "format": "declarative",
+  "id": "arcgis.d4d86f824298.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "NCDOT_TIMSIncidentsByLanesAffected: NCDOT TIMS Incidents Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d4d86f824298455685bb4eaef2b53470",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d4d86f824298455685bb4eaef2b53470",
+    "layerName": "NCDOT TIMS Incidents Points",
+    "license": "see upstream item/service terms",
+    "modified": 1794502717000,
+    "numViews": 635861,
+    "owner": "TIMSApp.NCDOT.GOV",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/NuWFvHYDMVmmxMeM/arcgis/rest/services/NCDOT_TIMSIncidentsBySeverity/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

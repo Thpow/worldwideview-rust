@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/SzoH1oFM2apCSkx3/arcgis/rest/services/Impaired/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Impaired Streams 2024' from 'Impaired'. DO NOT USE! The intention with which the data set was developed is for general reference only. It is representative only presenting a single point in time for the topic Arizona impaired streams for 2020. It is not the final or authoritative legal documentation for Arizona impaired streams 2020.",
+  "format": "declarative",
+  "id": "arcgis.de03f573b171.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Impaired: Impaired Streams 2024",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "de03f573b17140c7b2ecaff25eeb6dd1",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=de03f573b17140c7b2ecaff25eeb6dd1",
+    "layerName": "Impaired Streams 2024",
+    "license": "see upstream item/service terms",
+    "modified": 1785769349000,
+    "numViews": 637568,
+    "owner": "adeq_gisnp",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/SzoH1oFM2apCSkx3/arcgis/rest/services/Impaired/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

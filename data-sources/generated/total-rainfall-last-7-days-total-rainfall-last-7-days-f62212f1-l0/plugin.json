@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/nLl0k0Mja5hnSeSl/arcgis/rest/services/Total_Rainfall_Last_7_Days/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Total_Rainfall_Last_7_Days' from 'Total Rainfall Last 7 Days'. One Rain Total Rainfall for the last 7 days. ",
+  "format": "declarative",
+  "id": "arcgis.f62212f1e95e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Total Rainfall Last 7 Days: Total_Rainfall_Last_7_Days",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f62212f1e95e42888a525a81d4144eda",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f62212f1e95e42888a525a81d4144eda",
+    "layerName": "Total_Rainfall_Last_7_Days",
+    "license": "see upstream item/service terms",
+    "modified": 1780421961000,
+    "numViews": 703089,
+    "owner": "publisher.mowing",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/nLl0k0Mja5hnSeSl/arcgis/rest/services/Total_Rainfall_Last_7_Days/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

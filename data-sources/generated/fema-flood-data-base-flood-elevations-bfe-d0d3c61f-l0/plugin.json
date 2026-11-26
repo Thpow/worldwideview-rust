@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Ur3TPhgM56qvxaar/arcgis/rest/services/FEMA_Flood_Data/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Base Flood Elevations - BFE' from 'FEMA Flood Data'. Data is from FEMA and is the most up to date we have on flood data. Contact FEMA for any questions relating to the data as we do not maintain this.",
+  "format": "declarative",
+  "id": "arcgis.d0d3c61fc4a3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "FEMA Flood Data: Base Flood Elevations - BFE",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d0d3c61fc4a3484697c9866b71e0ebad",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d0d3c61fc4a3484697c9866b71e0ebad",
+    "layerName": "Base Flood Elevations - BFE",
+    "license": "see upstream item/service terms",
+    "modified": 1749065017000,
+    "numViews": 779934,
+    "owner": "SKjeffcomo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Ur3TPhgM56qvxaar/arcgis/rest/services/FEMA_Flood_Data/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/9KdAx8qBsHiGXOEw/arcgis/rest/services/Dams/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Dams' from 'Dams'. To delineate dams within Santa Clara County.",
+  "format": "declarative",
+  "id": "arcgis.2c4240090d4c.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Dams: Dams",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2c4240090d4c4a9dbf77694c0d5456cd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2c4240090d4c4a9dbf77694c0d5456cd",
+    "layerName": "Dams",
+    "license": "see upstream item/service terms",
+    "modified": 1752466885000,
+    "numViews": 605196,
+    "owner": "SCVWDGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/9KdAx8qBsHiGXOEw/arcgis/rest/services/Dams/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/yzWvtP9XB18coIOx/arcgis/rest/services/Mosaic_Public_Access_Locations_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Mosaic_Public_Access_Locations' from 'Mosaic_Public_Access_Locations_View'. This layer contains public access locations within lands managed by Mosaic Forest Management Corporation.",
+  "format": "declarative",
+  "id": "arcgis.752387fb398f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Mosaic_Public_Access_Locations_View: Mosaic_Public_Access_Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "752387fb398f43f1b9cb0cd28c463edc",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=752387fb398f43f1b9cb0cd28c463edc",
+    "layerName": "Mosaic_Public_Access_Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1698964391000,
+    "numViews": 865386,
+    "owner": "MosaicAdmin.AGOL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/yzWvtP9XB18coIOx/arcgis/rest/services/Mosaic_Public_Access_Locations_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

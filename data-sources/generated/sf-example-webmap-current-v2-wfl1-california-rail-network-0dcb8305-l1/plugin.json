@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/8V9ShUQ1DGYVLtOg/arcgis/rest/services/SF_Example_Webmap___Current_v2_WFL1/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'California Rail Network' from 'SF Example Webmap _ Current_v2_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.0dcb83054045.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polyline"
+  ],
+  "name": "SF Example Webmap _ Current_v2_WFL1: California Rail Network",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0dcb830540454d16b06a5099fa8ff8cf",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0dcb830540454d16b06a5099fa8ff8cf",
+    "layerName": "California Rail Network",
+    "license": "see upstream item/service terms",
+    "modified": 1670548241000,
+    "numViews": 658871,
+    "owner": "rlandscapes",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/8V9ShUQ1DGYVLtOg/arcgis/rest/services/SF_Example_Webmap___Current_v2_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

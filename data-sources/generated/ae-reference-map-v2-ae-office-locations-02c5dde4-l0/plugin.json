@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/Ch1uR5ouFf8JDpk6/arcgis/rest/services/AE_Reference_Map_v2/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'AE Office Locations' from 'AE Reference Map v2'. AE Reference Map v2",
+  "format": "declarative",
+  "id": "arcgis.02c5dde487da.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "AE Reference Map v2: AE Office Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "02c5dde487da455cb00ebfa3fe9576f0",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=02c5dde487da455cb00ebfa3fe9576f0",
+    "layerName": "AE Office Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1779289165000,
+    "numViews": 538193,
+    "owner": "aeincmo",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/Ch1uR5ouFf8JDpk6/arcgis/rest/services/AE_Reference_Map_v2/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

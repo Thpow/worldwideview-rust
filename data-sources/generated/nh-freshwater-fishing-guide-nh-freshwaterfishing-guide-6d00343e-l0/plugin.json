@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/hg1B9Egwk1I5p300/arcgis/rest/services/NH_Freshwater_Fishing_Guide/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NH_FreshwaterFishing_Guide' from 'NH_Freshwater_Fishing_Guide'. General fishery information for NH lakes and ponds. Class, depth, area, and trophic status provided by NHDES.",
+  "format": "declarative",
+  "id": "arcgis.6d00343e1ef7.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NH_Freshwater_Fishing_Guide: NH_FreshwaterFishing_Guide",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6d00343e1ef74a468303b49e92a0f423",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6d00343e1ef74a468303b49e92a0f423",
+    "layerName": "NH_FreshwaterFishing_Guide",
+    "license": "see upstream item/service terms",
+    "modified": 1795544412000,
+    "numViews": 757135,
+    "owner": "kcallahan",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/hg1B9Egwk1I5p300/arcgis/rest/services/NH_Freshwater_Fishing_Guide/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

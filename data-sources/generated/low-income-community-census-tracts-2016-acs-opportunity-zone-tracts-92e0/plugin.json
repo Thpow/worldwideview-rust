@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/4yjifSiIG17X0gW4/arcgis/rest/services/Census_Tracts_Opportunity_Zones_2016Census/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Opportunity_Zone_Tracts' from 'Low Income Community Census Tracts - 2016 ACS'. This layer contains data from the US Census at the Census Tract level pertaining to poverty and median family income information. 2012-2016 ACS estimates.",
+  "format": "declarative",
+  "id": "arcgis.92e085b09533.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Low Income Community Census Tracts - 2016 ACS: Opportunity_Zone_Tracts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "92e085b0953348a2857d3d3dac930337",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=92e085b0953348a2857d3d3dac930337",
+    "layerName": "Opportunity_Zone_Tracts",
+    "license": "see upstream item/service terms",
+    "modified": 1794012061000,
+    "numViews": 634953,
+    "owner": "lisaberry_UO",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/4yjifSiIG17X0gW4/arcgis/rest/services/Census_Tracts_Opportunity_Zones_2016Census/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

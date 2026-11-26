@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/As5CFN3ThbQpy8Ph/arcgis/rest/services/CanadaEcology/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Ecoregions' from 'Canada's Ecology'. This feature layer depicts Canada's ecozones and ecoregions.",
+  "format": "declarative",
+  "id": "arcgis.6c1c4398c616.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Canada's Ecology: Ecoregions",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6c1c4398c6164980ae9520bc32bbda91",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6c1c4398c6164980ae9520bc32bbda91",
+    "layerName": "Ecoregions",
+    "license": "see upstream item/service terms",
+    "modified": 1724186631000,
+    "numViews": 526165,
+    "owner": "EsriCanadaEducation",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/As5CFN3ThbQpy8Ph/arcgis/rest/services/CanadaEcology/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

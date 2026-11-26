@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ZzrwjTRez6FJiOq4/arcgis/rest/services/RESTRICT_2022MMDD_NPS_NaturalBridgesNM/FeatureServer/32/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'National Parks Service Boundaries' from 'RESTRICT_2022MMDD_NPS_NaturalBridgesNM'. Layer to indicate that fire restrictions are in effect for Natural Bridges National Monument.",
+  "format": "declarative",
+  "id": "arcgis.23f02033ecf5.l32",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-polygon"
+  ],
+  "name": "RESTRICT_2022MMDD_NPS_NaturalBridgesNM: National Parks Service Boundaries",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "23f02033ecf54a3ba4b224076aaa4337",
+    "arcgisLayerId": 32,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=23f02033ecf54a3ba4b224076aaa4337",
+    "layerName": "National Parks Service Boundaries",
+    "license": "see upstream item/service terms",
+    "modified": 1659732648000,
+    "numViews": 594749,
+    "owner": "gsvobodny_ffsl",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ZzrwjTRez6FJiOq4/arcgis/rest/services/RESTRICT_2022MMDD_NPS_NaturalBridgesNM/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

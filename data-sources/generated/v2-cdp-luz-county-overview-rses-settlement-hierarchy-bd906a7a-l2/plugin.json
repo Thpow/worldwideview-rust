@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/rZw4OLkXHeGknCxK/arcgis/rest/services/V2_CDP_LUZ_Temp/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'County Overview - RSES Settlement Hierarchy' from 'V2_CDP_LUZ'. CDP Land Use Zoning",
+  "format": "declarative",
+  "id": "arcgis.bd906a7aaafc.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "V2_CDP_LUZ: County Overview - RSES Settlement Hierarchy",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bd906a7aaafc4551b4df09cc8046c8a2",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bd906a7aaafc4551b4df09cc8046c8a2",
+    "layerName": "County Overview - RSES Settlement Hierarchy",
+    "license": "see upstream item/service terms",
+    "modified": 1684234740000,
+    "numViews": 651499,
+    "owner": "gisoff_meath",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/rZw4OLkXHeGknCxK/arcgis/rest/services/V2_CDP_LUZ_Temp/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

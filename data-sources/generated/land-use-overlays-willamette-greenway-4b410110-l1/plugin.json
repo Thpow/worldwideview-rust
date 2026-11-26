@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/LandUseOverlays/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Willamette Greenway' from 'Land Use Overlays'. Reference overlays for use by Land Use Planners",
+  "format": "declarative",
+  "id": "arcgis.4b410110b666.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "Land Use Overlays: Willamette Greenway",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "4b410110b6664217a4b0356d21723035",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=4b410110b6664217a4b0356d21723035",
+    "layerName": "Willamette Greenway",
+    "license": "see upstream item/service terms",
+    "modified": 1747254413000,
+    "numViews": 538381,
+    "owner": "Marion_County",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/LandUseOverlays/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

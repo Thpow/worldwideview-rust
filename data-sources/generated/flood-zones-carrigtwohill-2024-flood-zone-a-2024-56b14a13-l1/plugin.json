@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/FxGqwVH8IzS7QaUY/arcgis/rest/services/Flood_Zones_Carrigtwohill_2024/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Flood Zone A 2024' from 'Flood Zones Carrigtwohill 2024'. Flood Risk Assessment (FRA) for Carrigtwohill carried out in 2024 by McCloy Consulting. This layer shows the outputs of the FRA report and has considered fluvial/tidal flooding and pluvial flooding scenarios. It highlights changes in some instances from the CDP 2022 Flood Zones A and B for Carrigtwohill and should be viewed alongside these layers t",
+  "format": "declarative",
+  "id": "arcgis.56b14a136607.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Flood Zones Carrigtwohill 2024: Flood Zone A 2024",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "56b14a1366074decb3fd25d13881910e",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=56b14a1366074decb3fd25d13881910e",
+    "layerName": "Flood Zone A 2024",
+    "license": "see upstream item/service terms",
+    "modified": 1753109933000,
+    "numViews": 697206,
+    "owner": "CorkCoAdminEur",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/FxGqwVH8IzS7QaUY/arcgis/rest/services/Flood_Zones_Carrigtwohill_2024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

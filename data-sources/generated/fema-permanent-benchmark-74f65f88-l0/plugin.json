@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/cYuOLPdETvKbspkC/arcgis/rest/services/FEMA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Permanent Benchmark' from 'FEMA'. Fema Flooding Hazards ",
+  "format": "declarative",
+  "id": "arcgis.74f65f882e57.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "FEMA: Permanent Benchmark",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "74f65f882e574e3d95df6bc7ecd3f3b9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=74f65f882e574e3d95df6bc7ecd3f3b9",
+    "layerName": "Permanent Benchmark",
+    "license": "see upstream item/service terms",
+    "modified": 1565959800000,
+    "numViews": 576698,
+    "owner": "Morgan_County",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/cYuOLPdETvKbspkC/arcgis/rest/services/FEMA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

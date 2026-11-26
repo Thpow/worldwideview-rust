@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/h1C9f6qsGKmqXsVs/arcgis/rest/services/IBAs_UK/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'IBAs' from 'IBAs UK'. The most important sites for birds are known as Important Bird Areas (IBAs). The IBA Programme of BirdLife International is a worldwide initiative aimed at identifying and protecting a network of sites, critical for the conservation of the world's birds. These sites were selected on the basis of the bird numbers and species complements they hold. I",
+  "format": "declarative",
+  "id": "arcgis.c38f60f68f09.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "IBAs UK: IBAs",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c38f60f68f094f269d90db26b1381837",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c38f60f68f094f269d90db26b1381837",
+    "layerName": "IBAs",
+    "license": "see upstream item/service terms",
+    "modified": 1779811160000,
+    "numViews": 693674,
+    "owner": "maps_RSPB",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/h1C9f6qsGKmqXsVs/arcgis/rest/services/IBAs_UK/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

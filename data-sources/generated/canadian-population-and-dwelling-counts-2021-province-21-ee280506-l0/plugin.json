@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/zmLUiqh7X11gGV2d/arcgis/rest/services/Canadian_Population_and_Dwelling_Counts_2021/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Province_21' from 'Canadian Population and Dwelling Counts 2021'. Population and Dwelling Counts in Canada from the 2021 census at the Province, Census Division (CD), Census Subdivision (CSD), and Dissemination Area (DA) levels obtained from Statistics Canada. || D\u00e9nombrement de la population et des logements au Canada \u00e0 partir du recensement de 2021 au niveau de la province, de la division de recensement (DR), d",
+  "format": "declarative",
+  "id": "arcgis.ee2805068865.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Canadian Population and Dwelling Counts 2021: Province_21",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ee280506886549569a4c1955fe56916a",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ee280506886549569a4c1955fe56916a",
+    "layerName": "Province_21",
+    "license": "see upstream item/service terms",
+    "modified": 1771435364000,
+    "numViews": 546415,
+    "owner": "esri_canada",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/zmLUiqh7X11gGV2d/arcgis/rest/services/Canadian_Population_and_Dwelling_Counts_2021/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

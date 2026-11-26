@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "maritime",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/wooIevDLYznutGEM/arcgis/rest/services/Myrtle_Beach_Construction_Status/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MyrtleBeachConstructionStatus' from 'Myrtle Beach Construction Status'. This feature service tracks construction areas in Myrtle Beach, South Carolina, with location, status, area, and station range details for coastal project monitoring.",
+  "format": "declarative",
+  "id": "arcgis.b9d802612282.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "maritime",
+    "arcgis-polygon"
+  ],
+  "name": "Myrtle Beach Construction Status: MyrtleBeachConstructionStatus",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#0ea5e9",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b9d802612282402794bf5809086cb80b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b9d802612282402794bf5809086cb80b",
+    "layerName": "MyrtleBeachConstructionStatus",
+    "license": "see upstream item/service terms",
+    "modified": 1786455279000,
+    "numViews": 550110,
+    "owner": "evan.w.cizler_cesac",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/wooIevDLYznutGEM/arcgis/rest/services/Myrtle_Beach_Construction_Status/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

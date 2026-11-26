@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/rSEU73LH8rcqHJ12/arcgis/rest/services/CanoeKayakAccess_Public_2024/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Canoe or Kayak Access' from 'Canoe/Kayak Access Public'. Lake Metroparks Canoe or Kayak Access Locations",
+  "format": "declarative",
+  "id": "arcgis.b8d02f63965a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Canoe/Kayak Access Public: Canoe or Kayak Access",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b8d02f63965a4d9abe0e27283c797ef5",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b8d02f63965a4d9abe0e27283c797ef5",
+    "layerName": "Canoe or Kayak Access",
+    "license": "see upstream item/service terms",
+    "modified": 1712341318000,
+    "numViews": 826944,
+    "owner": "lmpgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/rSEU73LH8rcqHJ12/arcgis/rest/services/CanoeKayakAccess_Public_2024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

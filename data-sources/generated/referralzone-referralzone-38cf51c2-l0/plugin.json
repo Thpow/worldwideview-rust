@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/33FPYaVQYNa7sFJ5/arcgis/rest/services/ReferralZone/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ReferralZone' from 'ReferralZone'. Areas within Clinton County, NY that fall within the GML Section 239M referral requirement. This includes areas 500 feet from: State and County Highways, State and County Lands, all Municipal Boundaries, and Agricultural District Lands.",
+  "format": "declarative",
+  "id": "arcgis.38cf51c240b3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-polygon"
+  ],
+  "name": "ReferralZone: ReferralZone",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "38cf51c240b34c31a527de14301b218c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=38cf51c240b34c31a527de14301b218c",
+    "layerName": "ReferralZone",
+    "license": "see upstream item/service terms",
+    "modified": 1778251430000,
+    "numViews": 573434,
+    "owner": "CutterL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/33FPYaVQYNa7sFJ5/arcgis/rest/services/ReferralZone/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

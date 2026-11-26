@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/G6TP4SnXQoFs2r0T/arcgis/rest/services/ZoningOverlayDistricts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Aquifer Protection Overlay District' from 'Zoning Overlay Districts'. The purpose of this data is to map the boundary of the types of zoning overlay districts defined in the Town of Easton Zoning By-Law.",
+  "format": "declarative",
+  "id": "arcgis.86ea207ab9a3.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Zoning Overlay Districts: Aquifer Protection Overlay District",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "86ea207ab9a34156a77be776fd6ff5a9",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=86ea207ab9a34156a77be776fd6ff5a9",
+    "layerName": "Aquifer Protection Overlay District",
+    "license": "see upstream item/service terms",
+    "modified": 1724772218000,
+    "numViews": 742251,
+    "owner": "EastonGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/G6TP4SnXQoFs2r0T/arcgis/rest/services/ZoningOverlayDistricts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

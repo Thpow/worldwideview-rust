@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/FQzLCYAdkXvRRiyW/arcgis/rest/services/School_Catchments_FMN_Feb2020/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ND_Primary_Schools' from 'School_Catchments_FMN_Feb2020'. School Catchment Areas for East Dunbartonshire Council",
+  "format": "declarative",
+  "id": "arcgis.b177771bf69a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "School_Catchments_FMN_Feb2020: ND_Primary_Schools",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "b177771bf69a417c848f350e6243e01e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=b177771bf69a417c848f350e6243e01e",
+    "layerName": "ND_Primary_Schools",
+    "license": "see upstream item/service terms",
+    "modified": 1623407724000,
+    "numViews": 573792,
+    "owner": "HazeyJamie",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/FQzLCYAdkXvRRiyW/arcgis/rest/services/School_Catchments_FMN_Feb2020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

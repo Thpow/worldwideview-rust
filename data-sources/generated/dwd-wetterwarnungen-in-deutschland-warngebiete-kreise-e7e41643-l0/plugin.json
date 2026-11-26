@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/jUpNdisbWqRpMo35/arcgis/rest/services/aea519/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Warngebiete_Kreise' from 'DWD Wetterwarnungen in Deutschland'. Wetterwarnungen auf Gemeindeebene bereitgestellt durch den Deutschen Wetterdienst (DWD).",
+  "format": "declarative",
+  "id": "arcgis.e7e416431928.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "DWD Wetterwarnungen in Deutschland: Warngebiete_Kreise",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e7e4164319284754a9f72f0c956efb40",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e7e4164319284754a9f72f0c956efb40",
+    "layerName": "Warngebiete_Kreise",
+    "license": "see upstream item/service terms",
+    "modified": 1795707249000,
+    "numViews": 699417,
+    "owner": "esri_DE_content",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/jUpNdisbWqRpMo35/arcgis/rest/services/aea519/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

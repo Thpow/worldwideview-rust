@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/bYBANhmQGwSSLC0l/arcgis/rest/services/OES_Incident_Data_Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Incident Points' from 'OES Incident Data_Public'. This view layer is intended to be used in web maps that are shared publicly.",
+  "format": "declarative",
+  "id": "arcgis.bb3334205d1a.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "OES Incident Data_Public: Incident Points",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bb3334205d1a4adbb0420f59fad0d378",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bb3334205d1a4adbb0420f59fad0d378",
+    "layerName": "Incident Points",
+    "license": "see upstream item/service terms",
+    "modified": 1678485345000,
+    "numViews": 688269,
+    "owner": "TCEOC_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/bYBANhmQGwSSLC0l/arcgis/rest/services/OES_Incident_Data_Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

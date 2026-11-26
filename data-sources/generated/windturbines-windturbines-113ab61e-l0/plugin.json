@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/nSZVuSZjHpEZZbRo/arcgis/rest/services/Windturbines/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Windturbines' from 'Windturbines'. Deze kaartlaag toont de actuele locatie, ashoogte, rotordiameter en het vermogen van de windturbines in Nederland. De bronhouder is Atlas Leefomgeving.",
+  "format": "declarative",
+  "id": "arcgis.113ab61ef034.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Windturbines: Windturbines",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "113ab61ef0344c14a4911cb76339c47e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=113ab61ef0344c14a4911cb76339c47e",
+    "layerName": "Windturbines",
+    "license": "see upstream item/service terms",
+    "modified": 1793975102000,
+    "numViews": 754096,
+    "owner": "Esri_NL_Content",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/nSZVuSZjHpEZZbRo/arcgis/rest/services/Windturbines/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

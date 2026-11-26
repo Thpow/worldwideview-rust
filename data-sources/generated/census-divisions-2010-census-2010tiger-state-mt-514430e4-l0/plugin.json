@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/iTQUx5ZpNUh47Geb/arcgis/rest/services/CensusDivisions2010/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Census_2010TIGER_State_MT' from 'Census Divisions 2010'. 2010 Census State, Reservation, County, Tract, Block Group, Block and Place",
+  "format": "declarative",
+  "id": "arcgis.514430e48bc0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Census Divisions 2010: Census_2010TIGER_State_MT",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "514430e48bc04b449bc62d40695c72c2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=514430e48bc04b449bc62d40695c72c2",
+    "layerName": "Census_2010TIGER_State_MT",
+    "license": "see upstream item/service terms",
+    "modified": 1609260966000,
+    "numViews": 671628,
+    "owner": "MTDOC_DOC",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/iTQUx5ZpNUh47Geb/arcgis/rest/services/CensusDivisions2010/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

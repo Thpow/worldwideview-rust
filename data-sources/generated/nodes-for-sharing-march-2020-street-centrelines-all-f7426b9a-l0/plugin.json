@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/160O4zMRy3tavX3J/arcgis/rest/services/Nodes_for_Sharing_March_2020/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Street_Centrelines_All' from 'Nodes_for_Sharing_March_2020'. The Nodes and Development Zones as approved by Council on 27 Feb 2020",
+  "format": "declarative",
+  "id": "arcgis.f7426b9ae301.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "Nodes_for_Sharing_March_2020: Street_Centrelines_All",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "f7426b9ae301459485fdc440fc2b83ec",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=f7426b9ae301459485fdc440fc2b83ec",
+    "layerName": "Street_Centrelines_All",
+    "license": "see upstream item/service terms",
+    "modified": 1585323797000,
+    "numViews": 534728,
+    "owner": "dylanw_JoburgGIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/160O4zMRy3tavX3J/arcgis/rest/services/Nodes_for_Sharing_March_2020/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

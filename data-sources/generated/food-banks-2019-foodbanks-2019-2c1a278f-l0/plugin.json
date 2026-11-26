@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/T0NPfOCJr9tmBN93/arcgis/rest/services/foodbanks_2019/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'foodbanks_2019' from 'Food Banks, 2019'. Locations of food banks in the state of Florida in 2019",
+  "format": "declarative",
+  "id": "arcgis.2c1a278f2a12.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "Food Banks, 2019: foodbanks_2019",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "2c1a278f2a1244e2a7cdc339edbe34e2",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=2c1a278f2a1244e2a7cdc339edbe34e2",
+    "layerName": "foodbanks_2019",
+    "license": "see upstream item/service terms",
+    "modified": 1572976687000,
+    "numViews": 704940,
+    "owner": "Kendal.Grubb@fdacs.gov_FDACS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/T0NPfOCJr9tmBN93/arcgis/rest/services/foodbanks_2019/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

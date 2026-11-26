@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/arcgis/rest/services/Public_School_Location_201819/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Public School Locations - Current' from 'Public School Locations - DISCONTINUED'. Point locations of 2022-2023 public elementary and secondary schools created by the National Center for Education Statistics' (NCES) Education Demographic and Geographic Estimates (EDGE) program. NOTE: This layer will be discontinued and has been replaced by a new service.",
+  "format": "declarative",
+  "id": "arcgis.0e8df2dcbbc5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Public School Locations - DISCONTINUED: Public School Locations - Current",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0e8df2dcbbc54e13833344e2ca8c0fa4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0e8df2dcbbc54e13833344e2ca8c0fa4",
+    "layerName": "Public School Locations - Current",
+    "license": "see upstream item/service terms",
+    "modified": 1776979562000,
+    "numViews": 893395,
+    "owner": "OpenDataMgr_NCES",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/arcgis/rest/services/Public_School_Location_201819/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

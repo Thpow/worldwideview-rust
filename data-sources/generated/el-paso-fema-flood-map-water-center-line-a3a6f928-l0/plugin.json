@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/fKvlzLJczghwPYHS/arcgis/rest/services/El_Paso_FEMA_Flood_Map/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Water Center Line' from 'El Paso FEMA Flood Map'. El Paso FEMA Flood Map",
+  "format": "declarative",
+  "id": "arcgis.a3a6f928b973.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polyline"
+  ],
+  "name": "El Paso FEMA Flood Map: Water Center Line",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "a3a6f928b97342cfa5fbbac70faf8612",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=a3a6f928b97342cfa5fbbac70faf8612",
+    "layerName": "Water Center Line",
+    "license": "see upstream item/service terms",
+    "modified": 1699300637000,
+    "numViews": 637249,
+    "owner": "asanders_bis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/fKvlzLJczghwPYHS/arcgis/rest/services/El_Paso_FEMA_Flood_Map/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

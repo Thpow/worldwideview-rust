@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "infrastructure",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/WnzC35krSYGuYov4/arcgis/rest/services/Commercial_Parking/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TRAFFIC_CommercialParking' from 'Commercial Parking'. Created for general use by City staff. Used for both mapping and specific identification of parking lot locations.",
+  "format": "declarative",
+  "id": "arcgis.07b3f37d6bce.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "infrastructure",
+    "arcgis-point"
+  ],
+  "name": "Commercial Parking: TRAFFIC_CommercialParking",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#facc15",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "07b3f37d6bce4b3a87ace76ade6b381e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=07b3f37d6bce4b3a87ace76ade6b381e",
+    "layerName": "TRAFFIC_CommercialParking",
+    "license": "see upstream item/service terms",
+    "modified": 1712258661000,
+    "numViews": 617328,
+    "owner": "Cambridge_Data",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/WnzC35krSYGuYov4/arcgis/rest/services/Commercial_Parking/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

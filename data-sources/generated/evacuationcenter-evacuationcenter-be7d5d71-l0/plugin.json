@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/3cLBYFivUvlzVu0H/arcgis/rest/services/EvacuationCenter/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'EvacuationCenter' from 'EvacuationCenter'. Location of evacuation center",
+  "format": "declarative",
+  "id": "arcgis.be7d5d7124f0.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "EvacuationCenter: EvacuationCenter",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "be7d5d7124f046889d01199d31d1aef3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=be7d5d7124f046889d01199d31d1aef3",
+    "layerName": "EvacuationCenter",
+    "license": "see upstream item/service terms",
+    "modified": 1632520091000,
+    "numViews": 682113,
+    "owner": "skincaid",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/3cLBYFivUvlzVu0H/arcgis/rest/services/EvacuationCenter/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

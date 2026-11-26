@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/eclipse2024_3hrClimatology/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'eclipse2024_3hrClimatology' from 'Wind Chill'. Data provided by NOAA's NCEI and NASA to evaluate cloud, temperature, humidity, and windchill climatological conditions at the time of the solar eclipse overpass. NCEI's hourly climate normals are based on the most recent 1991 to 2020 period.",
+  "format": "declarative",
+  "id": "arcgis.e5c730cb0095.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "Wind Chill: eclipse2024_3hrClimatology",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e5c730cb00954603ac5f7d5e59b7a9d3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e5c730cb00954603ac5f7d5e59b7a9d3",
+    "layerName": "eclipse2024_3hrClimatology",
+    "license": "see upstream item/service terms",
+    "modified": 1709585657000,
+    "numViews": 528307,
+    "owner": "rdleepe2_NCSU3",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/aT1T0pU1ZdpuDk1t/arcgis/rest/services/eclipse2024_3hrClimatology/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

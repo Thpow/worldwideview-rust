@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/rZw4OLkXHeGknCxK/arcgis/rest/services/ADOPTEDCDP_LandUseZoning/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Movement - Access Point' from 'ADOPTEDCDP_LandUseZoning'. V2 Maps for Settlements \u2013 Land Use Zoning",
+  "format": "declarative",
+  "id": "arcgis.ea69168be4c5.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "ADOPTEDCDP_LandUseZoning: Movement - Access Point",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "ea69168be4c5455690c9a8965713f509",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=ea69168be4c5455690c9a8965713f509",
+    "layerName": "Movement - Access Point",
+    "license": "see upstream item/service terms",
+    "modified": 1692114437000,
+    "numViews": 672628,
+    "owner": "gisoff_meath",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/rZw4OLkXHeGknCxK/arcgis/rest/services/ADOPTEDCDP_LandUseZoning/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

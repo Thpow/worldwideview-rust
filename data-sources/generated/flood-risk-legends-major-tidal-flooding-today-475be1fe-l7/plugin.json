@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/Uw0evtwHRu1s9L1U/arcgis/rest/services/Flood_Risk_Legends/FeatureServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Major Tidal Flooding Today' from 'Flood Risk Legends'. Flood Risk Legends",
+  "format": "declarative",
+  "id": "arcgis.475be1fe6f8c.l7",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Flood Risk Legends: Major Tidal Flooding Today",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "475be1fe6f8c4b1187eed4bd836eb7f2",
+    "arcgisLayerId": 7,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=475be1fe6f8c4b1187eed4bd836eb7f2",
+    "layerName": "Major Tidal Flooding Today",
+    "license": "see upstream item/service terms",
+    "modified": 1710541805000,
+    "numViews": 580746,
+    "owner": "aagnew_MN",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/Uw0evtwHRu1s9L1U/arcgis/rest/services/Flood_Risk_Legends/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

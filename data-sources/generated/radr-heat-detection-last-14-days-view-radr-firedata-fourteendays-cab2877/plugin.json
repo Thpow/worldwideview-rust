@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/RADR_Heat_Detection_Last_14_Days_View/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'RADR_firedata_fourteendays' from 'RADR Heat Detection Last 14 Days View'. The RADR-Fire system automatically maps active wildfires using satellite imagery, classifying areas as heat perimeter (burned) and intense heat. Last 14 Days.",
+  "format": "declarative",
+  "id": "arcgis.cab28773f5dd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "RADR Heat Detection Last 14 Days View: RADR_firedata_fourteendays",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cab28773f5dd453783ee744a94f0a2e8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cab28773f5dd453783ee744a94f0a2e8",
+    "layerName": "RADR_firedata_fourteendays",
+    "license": "see upstream item/service terms",
+    "modified": 1783547465000,
+    "numViews": 567808,
+    "owner": "EGP_Authoritative",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/RADR_Heat_Detection_Last_14_Days_View/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

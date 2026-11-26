@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/6euNCaGPCgCzgAVF/arcgis/rest/services/LDWF_WildlifeRefuge/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'WildlfieRefuges' from 'LDWF_WildlifeRefuge'. The LDWF manages about 1.56 million acres of Wildlife Management Areas (WMAs), Refuges and Conservation Areas throughout the state. These public lands consist of a wide variety of habitat types. 9/12//2016",
+  "format": "declarative",
+  "id": "arcgis.18f747271683.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "LDWF_WildlifeRefuge: WildlfieRefuges",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "18f7472716834ce5a508e7cfaf6f823f",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=18f7472716834ce5a508e7cfaf6f823f",
+    "layerName": "WildlfieRefuges",
+    "license": "see upstream item/service terms",
+    "modified": 1606234719000,
+    "numViews": 534888,
+    "owner": "LDWF_ArcGIS1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/6euNCaGPCgCzgAVF/arcgis/rest/services/LDWF_WildlifeRefuge/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

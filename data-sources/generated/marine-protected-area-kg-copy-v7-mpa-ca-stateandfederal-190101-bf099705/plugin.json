@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/Uq9r85Potqm3MfRV/arcgis/rest/services/Marine_Protected_Area_copy/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'V7_MPA_CA_StateAndFederal_190101' from 'Marine Protected Area KG copy'. California Marine Protected Area - January 1, 2019 version - with summary regulations optimized for use in Mobile MPA Web App",
+  "format": "declarative",
+  "id": "arcgis.bf099705528b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Marine Protected Area KG copy: V7_MPA_CA_StateAndFederal_190101",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "bf099705528b4e2a9ace11a592dc8efe",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=bf099705528b4e2a9ace11a592dc8efe",
+    "layerName": "V7_MPA_CA_StateAndFederal_190101",
+    "license": "see upstream item/service terms",
+    "modified": 1783667222000,
+    "numViews": 758313,
+    "owner": "Kara.Gonzales@Wildlife.ca.gov_CDFW",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/Uq9r85Potqm3MfRV/arcgis/rest/services/Marine_Protected_Area_copy/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

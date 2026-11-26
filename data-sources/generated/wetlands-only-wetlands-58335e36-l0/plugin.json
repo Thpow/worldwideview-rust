@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/l0M0OC6J9QAHCiGx/arcgis/rest/services/Wetlands_ONLY/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Wetlands' from 'Wetlands ONLY'. Tax Parcel Vector Map Package",
+  "format": "declarative",
+  "id": "arcgis.58335e360544.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Wetlands ONLY: Wetlands",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "58335e360544493ebf9a08b51219e2e3",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=58335e360544493ebf9a08b51219e2e3",
+    "layerName": "Wetlands",
+    "license": "see upstream item/service terms",
+    "modified": 1657119041000,
+    "numViews": 609748,
+    "owner": "eowyn14",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/l0M0OC6J9QAHCiGx/arcgis/rest/services/Wetlands_ONLY/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

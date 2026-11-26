@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services6.arcgis.com/2p89s65aBU4qN9v4/arcgis/rest/services/1901_Market_Place/FeatureServer/2/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer '1901_Marketplace' from '1901 Market Place'. 1901 Marketplace is a dining facility at Cal Poly",
+  "format": "declarative",
+  "id": "arcgis.007b89fc3e7e.l2",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "1901 Market Place: 1901_Marketplace",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "007b89fc3e7e4d63906005d5b5c4fb40",
+    "arcgisLayerId": 2,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=007b89fc3e7e4d63906005d5b5c4fb40",
+    "layerName": "1901_Marketplace",
+    "license": "see upstream item/service terms",
+    "modified": 1727209275000,
+    "numViews": 641253,
+    "owner": "dfrobins",
+    "packageVersion": 1,
+    "serviceUrl": "https://services6.arcgis.com/2p89s65aBU4qN9v4/arcgis/rest/services/1901_Market_Place/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

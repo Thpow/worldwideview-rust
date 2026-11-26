@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "economic",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services-eu1.arcgis.com/UXGbl1jrb6byd1c6/arcgis/rest/services/fl_ap/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'fc_ap' from 'fl_ap'. Adresspunkte in Phase 2 und Phase 4",
+  "format": "declarative",
+  "id": "arcgis.6dbd2d98b964.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "economic",
+    "arcgis-point"
+  ],
+  "name": "fl_ap: fc_ap",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#fde047",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6dbd2d98b96440a2ae47025ffaae513c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6dbd2d98b96440a2ae47025ffaae513c",
+    "layerName": "fc_ap",
+    "license": "see upstream item/service terms",
+    "modified": 1757330301000,
+    "numViews": 870125,
+    "owner": "jessica.palka_dgn",
+    "packageVersion": 1,
+    "serviceUrl": "https://services-eu1.arcgis.com/UXGbl1jrb6byd1c6/arcgis/rest/services/fl_ap/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

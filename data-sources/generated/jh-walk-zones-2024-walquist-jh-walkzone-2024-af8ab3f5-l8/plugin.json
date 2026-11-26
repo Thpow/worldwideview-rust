@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services7.arcgis.com/Y2iMVAJyXDxLHN6e/arcgis/rest/services/JH_Walk_Zones_2024/FeatureServer/8/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Walquist_JH_Walkzone_2024' from 'JH Walk Zones 2024'. walk zones",
+  "format": "declarative",
+  "id": "arcgis.af8ab3f58994.l8",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "JH Walk Zones 2024: Walquist_JH_Walkzone_2024",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "af8ab3f5899449d79c3fad7b0634ec0f",
+    "arcgisLayerId": 8,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=af8ab3f5899449d79c3fad7b0634ec0f",
+    "layerName": "Walquist_JH_Walkzone_2024",
+    "license": "see upstream item/service terms",
+    "modified": 1682096280000,
+    "numViews": 857844,
+    "owner": "trbills",
+    "packageVersion": 1,
+    "serviceUrl": "https://services7.arcgis.com/Y2iMVAJyXDxLHN6e/arcgis/rest/services/JH_Walk_Zones_2024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

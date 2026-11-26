@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/rqsYvPKZmvSrSWbw/arcgis/rest/services/CGS/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'CGS Mineral Evaluation - Oil & Gas' from 'CGS'. CGS Mineral Evaluation for Trustlands 2",
+  "format": "declarative",
+  "id": "arcgis.af0a00ed1453.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "CGS: CGS Mineral Evaluation - Oil & Gas",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "af0a00ed1453433897f63f50c602797e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=af0a00ed1453433897f63f50c602797e",
+    "layerName": "CGS Mineral Evaluation - Oil & Gas",
+    "license": "see upstream item/service terms",
+    "modified": 1600270558000,
+    "numViews": 821990,
+    "owner": "martinwi",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/rqsYvPKZmvSrSWbw/arcgis/rest/services/CGS/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://utility.arcgis.com/usrsvcs/servers/3cfa4bc3d898453ebe9f56e74e6bb52b/rest/services/Public_Active_Calls_withGEO/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DWLive.DBO.Public_Active_Calls_withGEO' from 'Public List of Valley Com Calls '. The last 24 hours of Valley Com 911 Calls",
+  "format": "declarative",
+  "id": "arcgis.3cfa4bc3d898.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "Public List of Valley Com Calls : DWLive.DBO.Public_Active_Calls_withGEO",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "3cfa4bc3d898453ebe9f56e74e6bb52b",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=3cfa4bc3d898453ebe9f56e74e6bb52b",
+    "layerName": "DWLive.DBO.Public_Active_Calls_withGEO",
+    "license": "see upstream item/service terms",
+    "modified": 1700256095000,
+    "numViews": 757704,
+    "owner": "laurab_AGOL",
+    "packageVersion": 1,
+    "serviceUrl": "https://utility.arcgis.com/usrsvcs/servers/3cfa4bc3d898453ebe9f56e74e6bb52b/rest/services/Public_Active_Calls_withGEO/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

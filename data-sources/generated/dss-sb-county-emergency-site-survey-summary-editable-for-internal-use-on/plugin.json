@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/ztLwtMXzJMy86yJE/arcgis/rest/services/DSS_SB_COUNTY_EMERGENCY_SITE_SURVEY_SUMMARY_Geocoded/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'DSS_SB_COUNTY_EMERGENCY_SITE_SURVEY_SUMMARY_Geocoded' from 'DSS SB County Emergency Site Survey- Summary (editable - for internal use only)'. Emergency sites for use in evacuations. Classified by use type, of which there can be 1-4",
+  "format": "declarative",
+  "id": "arcgis.d2ecad74cc73.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "DSS SB County Emergency Site Survey- Summary (editable - for internal use only): DSS_SB_COUNTY_EMERGENCY_SITE_SURVEY_SUM",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d2ecad74cc73410faa90409f41380b8e",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d2ecad74cc73410faa90409f41380b8e",
+    "layerName": "DSS_SB_COUNTY_EMERGENCY_SITE_SURVEY_SUMMARY_Geocoded",
+    "license": "see upstream item/service terms",
+    "modified": 1707082618000,
+    "numViews": 763062,
+    "owner": "eoc_em_sbcoem",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/ztLwtMXzJMy86yJE/arcgis/rest/services/DSS_SB_COUNTY_EMERGENCY_SITE_SURVEY_SUMMARY_Geocoded/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

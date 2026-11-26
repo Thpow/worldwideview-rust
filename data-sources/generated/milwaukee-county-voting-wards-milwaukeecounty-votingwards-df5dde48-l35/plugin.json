@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/s1wgJQKbKJihhhaT/arcgis/rest/services/Milwaukee_County_Voting_Wards/FeatureServer/35/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'MilwaukeeCounty_VotingWards' from 'Milwaukee County Voting Wards'. Polygons representing municipal voting wards in Milwaukee County, based on Census 2020 boundaries",
+  "format": "declarative",
+  "id": "arcgis.df5dde48adea.l35",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Milwaukee County Voting Wards: MilwaukeeCounty_VotingWards",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "df5dde48adea4f0aac3729e04d24c6dc",
+    "arcgisLayerId": 35,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=df5dde48adea4f0aac3729e04d24c6dc",
+    "layerName": "MilwaukeeCounty_VotingWards",
+    "license": "see upstream item/service terms",
+    "modified": 1736975685000,
+    "numViews": 520156,
+    "owner": "DataCurator",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/s1wgJQKbKJihhhaT/arcgis/rest/services/Milwaukee_County_Voting_Wards/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

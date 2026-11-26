@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services9.arcgis.com/ztLwtMXzJMy86yJE/arcgis/rest/services/Evacuation_Areas_20240202/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Evacuation_Areas_20240202' from 'Evacuation Areas'. Data copied from SBC County Evacuation Zones (Pre-defined Sheriff Zones- 2011) by Emily Gaston 20240202. In addition added domains to status to match Protective Actions",
+  "format": "declarative",
+  "id": "arcgis.20aae18a9460.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Evacuation Areas: Evacuation_Areas_20240202",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "20aae18a9460422490eec01678b49a02",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=20aae18a9460422490eec01678b49a02",
+    "layerName": "Evacuation_Areas_20240202",
+    "license": "see upstream item/service terms",
+    "modified": 1714690662000,
+    "numViews": 812146,
+    "owner": "Rincon_Consultant_1",
+    "packageVersion": 1,
+    "serviceUrl": "https://services9.arcgis.com/ztLwtMXzJMy86yJE/arcgis/rest/services/Evacuation_Areas_20240202/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

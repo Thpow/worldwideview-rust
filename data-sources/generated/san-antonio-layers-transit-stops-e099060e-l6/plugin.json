@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/q8sarOko6mCDwiGm/arcgis/rest/services/San_Antonio_Layers/FeatureServer/6/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Transit Stops' from 'San Antonio Layers'. San Antonio Layers",
+  "format": "declarative",
+  "id": "arcgis.e099060ea7fc.l6",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "San Antonio Layers: Transit Stops",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e099060ea7fc4c56ada668ad2df23064",
+    "arcgisLayerId": 6,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e099060ea7fc4c56ada668ad2df23064",
+    "layerName": "Transit Stops",
+    "license": "see upstream item/service terms",
+    "modified": 1780069790000,
+    "numViews": 887468,
+    "owner": "Caleb.Carpenter@mbakerintl.com_Baker",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/q8sarOko6mCDwiGm/arcgis/rest/services/San_Antonio_Layers/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

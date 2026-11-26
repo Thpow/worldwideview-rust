@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/NOAA_MPA_Inventory_2023/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NOAA_MPA_Inventory' from 'NOAA Marine Protected Areas Inventory 2024'. The NOAA MPA Inventory (v2024) represents a collection of data for Marine Protected Areas in the United States. Data are compiled from various federal, state, tribal and territorial entities to provide a publicly available source of comprehensive information on place-based marine conservation efforts under U.S. federal, state, territorial, local, a",
+  "format": "declarative",
+  "id": "arcgis.eb2b36aecb00.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NOAA Marine Protected Areas Inventory 2024: NOAA_MPA_Inventory",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "eb2b36aecb004f14ac29cf0260624291",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=eb2b36aecb004f14ac29cf0260624291",
+    "layerName": "NOAA_MPA_Inventory",
+    "license": "see upstream item/service terms",
+    "modified": 1792690021000,
+    "numViews": 634458,
+    "owner": "MPA_noaa",
+    "packageVersion": 1,
+    "serviceUrl": "https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/NOAA_MPA_Inventory_2023/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

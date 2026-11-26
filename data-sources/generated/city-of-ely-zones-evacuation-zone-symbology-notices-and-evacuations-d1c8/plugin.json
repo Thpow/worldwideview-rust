@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/RWK3pcEgu3ahFmCL/arcgis/rest/services/NoticesAndEvacuations_KnowYourZone_13199e30be09445c8c60b23164d1717e/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Notices And Evacuations' from 'City of Ely Zones (Evacuation Zone Symbology)'. A feature layer view used to represent Know Your Zone areas and associated evacuation notices and warnings.",
+  "format": "declarative",
+  "id": "arcgis.d1c8eee6a8bd.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "City of Ely Zones (Evacuation Zone Symbology): Notices And Evacuations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "d1c8eee6a8bd41f7b9e8c333069273cd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=d1c8eee6a8bd41f7b9e8c333069273cd",
+    "layerName": "Notices And Evacuations",
+    "license": "see upstream item/service terms",
+    "modified": 1738355093000,
+    "numViews": 596761,
+    "owner": "GoodmanM@stlouiscountymn.gov_slcgis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/RWK3pcEgu3ahFmCL/arcgis/rest/services/NoticesAndEvacuations_KnowYourZone_13199e30be09445c8c60b23164d1717e/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

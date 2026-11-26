@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/ak2bo87wLfUpMrt1/arcgis/rest/services/US_Mexico_Border_Map_WFL1/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'US_Portsofentry' from 'US Mexico Border Map_WFL1'. This is a web map showing migrant deaths along the US_Mexico border",
+  "format": "declarative",
+  "id": "arcgis.80325b587513.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-point"
+  ],
+  "name": "US Mexico Border Map_WFL1: US_Portsofentry",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "80325b5875134f249eb134f1e5abcff8",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=80325b5875134f249eb134f1e5abcff8",
+    "layerName": "US_Portsofentry",
+    "license": "see upstream item/service terms",
+    "modified": 1605124900000,
+    "numViews": 546167,
+    "owner": "bzizzami_urichmond",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/ak2bo87wLfUpMrt1/arcgis/rest/services/US_Mexico_Border_Map_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

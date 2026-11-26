@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/XTtANUDT8Va4DLwI/arcgis/rest/services/New_Zealand_DeprivationIndex/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'New Zealand Deprivation Index' from 'New Zealand Demographics for Emergency Management  (2013)'. New Zealand Deprivation Index Layer plus demographics of interest to Emergency Managers. This can be used with the Situation Awareness Viewer.",
+  "format": "declarative",
+  "id": "arcgis.19a09e514568.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "New Zealand Demographics for Emergency Management  (2013): New Zealand Deprivation Index",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "19a09e5145684aabac544de20bc237bd",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=19a09e5145684aabac544de20bc237bd",
+    "layerName": "New Zealand Deprivation Index",
+    "license": "see upstream item/service terms",
+    "modified": 1601422656000,
+    "numViews": 591078,
+    "owner": "eaglegis",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/XTtANUDT8Va4DLwI/arcgis/rest/services/New_Zealand_DeprivationIndex/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

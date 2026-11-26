@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/NH6r1LZCjFv2ufdI/arcgis/rest/services/All_countries_RiXie_dashboard_shapefile/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'ADM_Full' from 'Disaster Risk Data'. To see how this was generated, head to the Github account www.github.com/hamishwp/RiXie and look in Main.R",
+  "format": "declarative",
+  "id": "arcgis.921293672f4e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Disaster Risk Data: ADM_Full",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "921293672f4e4dbeb489b66df1fc0ea4",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=921293672f4e4dbeb489b66df1fc0ea4",
+    "layerName": "ADM_Full",
+    "license": "see upstream item/service terms",
+    "modified": 1691476122000,
+    "numViews": 603989,
+    "owner": "UN-DRR",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/NH6r1LZCjFv2ufdI/arcgis/rest/services/All_countries_RiXie_dashboard_shapefile/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/New_Mexico_Division_of_Forestry_Fire_Restrictions___Public/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NMDF_Restrictions' from 'New Mexico Division of Forestry Fire Restrictions _ Public'. NMDF Fire Resctricions for the SWCG Apps",
+  "format": "declarative",
+  "id": "arcgis.7f3205fefe3b.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "New Mexico Division of Forestry Fire Restrictions _ Public: NMDF_Restrictions",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7f3205fefe3b441d945ddb9cbde9614c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7f3205fefe3b441d945ddb9cbde9614c",
+    "layerName": "NMDF_Restrictions",
+    "license": "see upstream item/service terms",
+    "modified": 1686752991000,
+    "numViews": 606703,
+    "owner": "zdriscoll_nifc",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/New_Mexico_Division_of_Forestry_Fire_Restrictions___Public/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

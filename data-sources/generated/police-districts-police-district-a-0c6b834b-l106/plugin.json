@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "conflict",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_POLICE_DISTRICT_A/FeatureServer/106/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'POLICE_DISTRICT_A' from 'Police Districts'. This dataset should be used as a reference to locate the various Denver Police Districts found within the boundaries of the City and County of Denver.",
+  "format": "declarative",
+  "id": "arcgis.0c6b834b5e06.l106",
+  "mcpCapabilities": [
+    "point-layer",
+    "conflict",
+    "arcgis-polygon"
+  ],
+  "name": "Police Districts: POLICE_DISTRICT_A",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#ef4444",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "0c6b834b5e064db3973d19589ba3ffaa",
+    "arcgisLayerId": 106,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=0c6b834b5e064db3973d19589ba3ffaa",
+    "layerName": "POLICE_DISTRICT_A",
+    "license": "see upstream item/service terms",
+    "modified": 1777669828000,
+    "numViews": 745840,
+    "owner": "The_City_and_County_of_Denver",
+    "packageVersion": 1,
+    "serviceUrl": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_POLICE_DISTRICT_A/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

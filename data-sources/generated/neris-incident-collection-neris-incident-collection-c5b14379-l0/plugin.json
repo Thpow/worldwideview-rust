@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/lPbcyJOcoLyZmvo6/arcgis/rest/services/service_7fca88dfef7d483f9a73be6e310dfbf7/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'NERIS_Incident_Collection' from 'NERIS Incident Collection'.",
+  "format": "declarative",
+  "id": "arcgis.c5b143792b6f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "NERIS Incident Collection: NERIS_Incident_Collection",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "c5b143792b6f47bebb5308b5e1fab145",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=c5b143792b6f47bebb5308b5e1fab145",
+    "layerName": "NERIS_Incident_Collection",
+    "license": "see upstream item/service terms",
+    "modified": 1782415151000,
+    "numViews": 692768,
+    "owner": "neris_admin_prod",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/lPbcyJOcoLyZmvo6/arcgis/rest/services/service_7fca88dfef7d483f9a73be6e310dfbf7/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/NYC_City_Council_Districts/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=100"
+  },
+  "description": "ArcGIS FeatureServer layer 'NYC_City_Council_Districts' from 'NYC_City_Council_Districts'. The City Council District boundaries for New York City clipped to the shoreline. The City Council redistricting process takes place every ten years to reflect population changes reported in the US Census by the New York City Council Redistricting Commission. These district boundaries represent the redistricting as of the US Census 2010.",
+  "format": "declarative",
+  "id": "arcgis.78fd5675d54e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "NYC_City_Council_Districts: NYC_City_Council_Districts",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": false,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 100
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "78fd5675d54e4f8b8d1cf921f1cef327",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=78fd5675d54e4f8b8d1cf921f1cef327",
+    "layerName": "NYC_City_Council_Districts",
+    "license": "see upstream item/service terms",
+    "modified": 1795465367000,
+    "numViews": 814968,
+    "owner": "DCP_GIS",
+    "packageVersion": 1,
+    "serviceUrl": "https://services5.arcgis.com/GfwWNkhOj9bNBqoJ/arcgis/rest/services/NYC_City_Council_Districts/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

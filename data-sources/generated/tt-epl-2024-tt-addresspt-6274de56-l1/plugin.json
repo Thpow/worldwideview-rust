@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/V3MtivrTOPqThQ57/arcgis/rest/services/TT_EPL_2024/FeatureServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'TT_ADDRESSPT' from 'TT_EPL_2024'. EPL",
+  "format": "declarative",
+  "id": "arcgis.6274de5656dd.l1",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-point"
+  ],
+  "name": "TT_EPL_2024: TT_ADDRESSPT",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "6274de5656dd4037ab44cddb7af013fb",
+    "arcgisLayerId": 1,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=6274de5656dd4037ab44cddb7af013fb",
+    "layerName": "TT_ADDRESSPT",
+    "license": "see upstream item/service terms",
+    "modified": 1786051664000,
+    "numViews": 630459,
+    "owner": "jwshelton85",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/V3MtivrTOPqThQ57/arcgis/rest/services/TT_EPL_2024/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

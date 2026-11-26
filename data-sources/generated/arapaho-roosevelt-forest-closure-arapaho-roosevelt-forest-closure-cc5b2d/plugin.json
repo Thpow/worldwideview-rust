@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "natural-disaster",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/0jWpHMuhmHsukKE3/arcgis/rest/services/Arapaho_Roosevelt_Forest_Closure/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Arapaho_Roosevelt_Forest_Closure' from 'Arapaho Roosevelt Forest Closure'. temporary closure boundary for Arapaho and Roosevelt Forest within Boulder, Clear Creek, Gilpin, Jefferson, and Larimer Counties due to the several wildfires.",
+  "format": "declarative",
+  "id": "arcgis.cc5b2d4bad9e.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "natural-disaster",
+    "arcgis-polygon"
+  ],
+  "name": "Arapaho Roosevelt Forest Closure: Arapaho_Roosevelt_Forest_Closure",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#f97316",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "cc5b2d4bad9e421d99255172ecaca426",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=cc5b2d4bad9e421d99255172ecaca426",
+    "layerName": "Arapaho_Roosevelt_Forest_Closure",
+    "license": "see upstream item/service terms",
+    "modified": 1603303816000,
+    "numViews": 551233,
+    "owner": "mmullane_bouldercounty",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/0jWpHMuhmHsukKE3/arcgis/rest/services/Arapaho_Roosevelt_Forest_Closure/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

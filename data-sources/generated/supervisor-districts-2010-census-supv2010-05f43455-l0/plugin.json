@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services.arcgis.com/aA3snZwJfFkVyDuP/arcgis/rest/services/SupervisorDistrictsA/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=1000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Supv2010' from 'Supervisor Districts - 2010 Census'. County of San Bernardino Supervisor Districts",
+  "format": "declarative",
+  "id": "arcgis.05f434554ebb.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polygon"
+  ],
+  "name": "Supervisor Districts - 2010 Census: Supv2010",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 1000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "05f434554ebb4b6abc6c0bf6fda18f91",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolygon",
+    "homepage": "https://www.arcgis.com/home/item.html?id=05f434554ebb4b6abc6c0bf6fda18f91",
+    "layerName": "Supv2010",
+    "license": "see upstream item/service terms",
+    "modified": 1789493847000,
+    "numViews": 648876,
+    "owner": "County_Of_San_Bernardino",
+    "packageVersion": 1,
+    "serviceUrl": "https://services.arcgis.com/aA3snZwJfFkVyDuP/arcgis/rest/services/SupervisorDistrictsA/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services8.arcgis.com/L2QAAMbmuNl9H0RX/arcgis/rest/services/KISD_Webmap3_WFL1/FeatureServer/3/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'School_Locations' from 'KISD_Webmap3_WFL1'.",
+  "format": "declarative",
+  "id": "arcgis.e3c8cde50b5f.l3",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-point"
+  ],
+  "name": "KISD_Webmap3_WFL1: School_Locations",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "e3c8cde50b5f436a927bc6b2f3539648",
+    "arcgisLayerId": 3,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPoint",
+    "homepage": "https://www.arcgis.com/home/item.html?id=e3c8cde50b5f436a927bc6b2f3539648",
+    "layerName": "School_Locations",
+    "license": "see upstream item/service terms",
+    "modified": 1705611929000,
+    "numViews": 812879,
+    "owner": "sleopold_hpm",
+    "packageVersion": 1,
+    "serviceUrl": "https://services8.arcgis.com/L2QAAMbmuNl9H0RX/arcgis/rest/services/KISD_Webmap3_WFL1/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

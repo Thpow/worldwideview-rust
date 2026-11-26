@@ -1,0 +1,48 @@
+{
+  "capabilities": [
+    "data:own",
+    "network:fetch"
+  ],
+  "category": "intelligence",
+  "dataSource": {
+    "format": "arcgis-json",
+    "method": "GET",
+    "pollInterval": 86400000,
+    "url": "https://services3.arcgis.com/33FPYaVQYNa7sFJ5/arcgis/rest/services/Snowmobile_Trails/FeatureServer/0/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=json&resultRecordCount=2000"
+  },
+  "description": "ArcGIS FeatureServer layer 'Snowmobile_Trails' from 'CC Snowmobile Trails'.",
+  "format": "declarative",
+  "id": "arcgis.7ed840d08d7f.l0",
+  "mcpCapabilities": [
+    "point-layer",
+    "intelligence",
+    "arcgis-polyline"
+  ],
+  "name": "CC Snowmobile Trails: Snowmobile_Trails",
+  "rendering": {
+    "clusterDistance": 48,
+    "clusterEnabled": true,
+    "color": "#22d3ee",
+    "entityType": "point",
+    "maxEntities": 2000
+  },
+  "trust": "unverified",
+  "type": "data-layer",
+  "version": "0.1.0",
+  "x-wwv-source": {
+    "arcgisItemId": "7ed840d08d7f4730b18ffb11d1be394c",
+    "arcgisLayerId": 0,
+    "generatedBy": "tools/harvest_arcgis_sources.py",
+    "geometryType": "esriGeometryPolyline",
+    "homepage": "https://www.arcgis.com/home/item.html?id=7ed840d08d7f4730b18ffb11d1be394c",
+    "layerName": "Snowmobile_Trails",
+    "license": "see upstream item/service terms",
+    "modified": 1703000384000,
+    "numViews": 558522,
+    "owner": "CutterL",
+    "packageVersion": 1,
+    "serviceUrl": "https://services3.arcgis.com/33FPYaVQYNa7sFJ5/arcgis/rest/services/Snowmobile_Trails/FeatureServer",
+    "updateStrategy": "poll",
+    "upstreamType": "arcgis-feature-layer"
+  }
+}

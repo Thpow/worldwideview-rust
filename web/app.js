@@ -66,6 +66,8 @@ window.WwvPluginStreamClient = {
     };
     ws.onclose = () => {
       if (engine.ws === ws) engine.ws = null;
+      clearTimeout(engine.stableTimer);
+      engine.stableTimer = null;
       if (!engine.subscriptions.size || engine.frozen) return;
       const delay = Math.min(5000 * Math.pow(2, engine.reconnectAttempts++), 60000) + Math.random() * 4000;
       clearTimeout(engine.reconnectTimer);
@@ -93,6 +95,7 @@ window.WwvPluginStreamClient = {
     if (!engine.subscriptions.size && !engine.cleanupTimer) {
       engine.cleanupTimer = setTimeout(() => {
         clearTimeout(engine.reconnectTimer);
+        clearTimeout(engine.stableTimer);
         engine.ws?.close();
         this.engines.delete(url);
       }, 30000);
@@ -132,12 +135,21 @@ window.addEventListener("pagehide", (event) => {
     engine.ws?.close();
   }
 });
-window.addEventListener("pageshow", (event) => {
-  if (!event.persisted) return;
+function restorePluginStreams() {
   for (const [url, engine] of window.WwvPluginStreamClient.engines.entries()) {
     engine.frozen = false;
-    if (engine.subscriptions.size) window.WwvPluginStreamClient.connect(url);
+    if (!engine.subscriptions.size) continue;
+    engine.reconnectAttempts = 0;
+    clearTimeout(engine.reconnectTimer);
+    engine.reconnectTimer = null;
+    window.WwvPluginStreamClient.connect(url);
   }
+}
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) restorePluginStreams();
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") restorePluginStreams();
 });
 
 window.WwvPluginRuntime = {

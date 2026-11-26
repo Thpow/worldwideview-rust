@@ -5,6 +5,9 @@ use tower::ServiceExt;
 use wwv_core::{GeoEntity, PluginCategory, PluginFormat, PluginManifest, PluginType, TrustTier};
 use wwv_server::{router, AppState};
 
+// PostgreSQL-backed authenticated entity tests remain part of the parity validation harness;
+// these route tests verify the upstream auth gate when no database is configured.
+
 fn test_state() -> AppState {
     AppState::new(vec![PluginManifest {
         id: "core.earthquakes".into(),
@@ -50,7 +53,7 @@ async fn health_endpoint_reports_ok() {
 }
 
 #[tokio::test]
-async fn entity_search_returns_inserted_entities() {
+async fn entity_search_rejects_unauthenticated_requests() {
     let state = test_state();
     let mut entity = GeoEntity::new("eq-1", "core.earthquakes", 35.0, -78.0, Utc::now());
     entity.label = Some("Test quake".into());
@@ -65,19 +68,11 @@ async fn entity_search_returns_inserted_entities() {
         )
         .await
         .unwrap();
-    assert_eq!(response.status(), StatusCode::OK);
-    let body = to_bytes(response.into_body(), usize::MAX).await.unwrap();
-    let json: serde_json::Value = serde_json::from_slice(&body).unwrap();
-    assert_eq!(json["entities"].as_array().unwrap().len(), 1);
-    assert_eq!(json["entities"][0]["id"], "eq-1");
-    assert_eq!(json["entities"][0]["pluginId"], "core.earthquakes");
-    assert_eq!(json["entities"][0]["name"], "Test quake");
-    assert_eq!(json["count"], 1);
-    assert_eq!(json["query"], "quake");
+    assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
 }
 
 #[tokio::test]
-async fn entity_search_requires_query() {
+async fn entity_search_without_query_also_requires_auth() {
     let response = router(test_state())
         .oneshot(
             Request::builder()
@@ -87,11 +82,11 @@ async fn entity_search_requires_query() {
         )
         .await
         .unwrap();
-    assert_eq!(response.status(), StatusCode::BAD_REQUEST);
+    assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
 }
 
 #[tokio::test]
-async fn region_search_uses_upstream_bounds_and_wrapper() {
+async fn region_search_rejects_unauthenticated_requests() {
     let state = test_state();
     state.store.upsert(GeoEntity::new(
         "eq-1",
@@ -110,10 +105,5 @@ async fn region_search_uses_upstream_bounds_and_wrapper() {
         )
         .await
         .unwrap();
-    assert_eq!(response.status(), StatusCode::OK);
-    let body = to_bytes(response.into_body(), usize::MAX).await.unwrap();
-    let json: serde_json::Value = serde_json::from_slice(&body).unwrap();
-    assert_eq!(json["count"], 1);
-    assert_eq!(json["bounds"]["north"], 40.0);
-    assert_eq!(json["entities"][0]["id"], "eq-1");
+    assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
 }

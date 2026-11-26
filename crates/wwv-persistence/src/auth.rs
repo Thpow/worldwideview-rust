@@ -368,3 +368,51 @@ pub async fn authenticate_password(
     }
     Ok(row.user_id)
 }
+
+#[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
+pub struct UserApiKeySummary {
+    pub id: String,
+    pub name: String,
+    pub prefix: String,
+    #[sqlx(rename = "createdAt")]
+    #[serde(rename = "createdAt")]
+    pub created_at: DateTime<Utc>,
+    #[sqlx(rename = "lastUsedAt")]
+    #[serde(rename = "lastUsedAt")]
+    pub last_used_at: Option<DateTime<Utc>>,
+}
+
+pub async fn list_user_api_keys(
+    pool: &PgPool,
+    user_id: &str,
+) -> Result<Vec<UserApiKeySummary>, sqlx::Error> {
+    sqlx::query_as::<_, UserApiKeySummary>(
+        r#"SELECT id,name,prefix,"createdAt","lastUsedAt" FROM user_api_keys WHERE "userId"=$1 ORDER BY "createdAt" ASC"#,
+    )
+    .bind(user_id)
+    .fetch_all(pool)
+    .await
+}
+
+pub async fn count_user_api_keys(pool: &PgPool, user_id: &str) -> Result<i64, sqlx::Error> {
+    let row: (i64,) = sqlx::query_as(r#"SELECT count(*) FROM user_api_keys WHERE "userId"=$1"#)
+        .bind(user_id)
+        .fetch_one(pool)
+        .await?;
+    Ok(row.0)
+}
+
+pub async fn delete_user_api_key(
+    pool: &PgPool,
+    user_id: &str,
+    key_id: &str,
+) -> Result<u64, sqlx::Error> {
+    Ok(
+        sqlx::query(r#"DELETE FROM user_api_keys WHERE id=$1 AND "userId"=$2"#)
+            .bind(key_id)
+            .bind(user_id)
+            .execute(pool)
+            .await?
+            .rows_affected(),
+    )
+}

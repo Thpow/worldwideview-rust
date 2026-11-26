@@ -1,9 +1,11 @@
-use crate::auth_routes::auth_router;
+use crate::alert_routes::alert_router;
+use crate::auth_routes::{auth_router, authenticate_request};
 use crate::proxy::{earthquake_feed, iss_position, iss_positions, iss_tle};
 use crate::state::{AppState, GlobeCommand};
+use crate::user_routes::user_router;
 use crate::ws::stream_events;
 use axum::extract::{Query, State};
-use axum::http::StatusCode;
+use axum::http::{HeaderMap, StatusCode};
 use axum::response::Json;
 use axum::routing::{get, post};
 use axum::Router;
@@ -17,6 +19,8 @@ use wwv_core::{BoundingBox, EntitySummary, GeoEntity, PluginManifest};
 pub fn router(state: AppState) -> Router {
     Router::new()
         .merge(auth_router())
+        .merge(user_router())
+        .merge(alert_router())
         .merge(
             Router::new()
                 .route("/api/health", get(health))
@@ -141,8 +145,15 @@ struct SearchQuery {
 
 async fn search_entities(
     State(state): State<AppState>,
+    headers: HeaderMap,
     Query(query): Query<SearchQuery>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    if state.demo_mode {
+        return Err(api_error(StatusCode::FORBIDDEN, "Demo mode"));
+    }
+    if authenticate_request(&state, &headers).await.is_none() {
+        return Err(api_error(StatusCode::UNAUTHORIZED, "Unauthorized"));
+    }
     let Some(q) = query.q.filter(|q| !q.trim().is_empty()) else {
         return Err(api_error(
             StatusCode::BAD_REQUEST,
@@ -208,8 +219,15 @@ struct RegionQuery {
 
 async fn region_entities(
     State(state): State<AppState>,
+    headers: HeaderMap,
     Query(query): Query<RegionQuery>,
 ) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
+    if state.demo_mode {
+        return Err(api_error(StatusCode::FORBIDDEN, "Demo mode"));
+    }
+    if authenticate_request(&state, &headers).await.is_none() {
+        return Err(api_error(StatusCode::UNAUTHORIZED, "Unauthorized"));
+    }
     let values = [&query.north, &query.south, &query.east, &query.west]
         .into_iter()
         .map(|value| value.as_deref().and_then(parse_float_prefix))

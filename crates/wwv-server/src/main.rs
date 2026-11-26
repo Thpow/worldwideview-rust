@@ -46,6 +46,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             .map(|url| url.starts_with("https://"))
             .unwrap_or(false);
         state = state.with_auth(database, signer, secure_cookies);
+        state.demo_mode = edition == Edition::Demo;
         info!("PostgreSQL persistence and auth enabled");
     } else {
         info!("DATABASE_URL not set; auth and persistence endpoints return 503");

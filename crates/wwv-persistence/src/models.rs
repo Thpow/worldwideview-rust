@@ -185,3 +185,158 @@ pub async fn list_installed_plugins(
     .fetch_all(pool)
     .await
 }
+
+#[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
+pub struct AlertRule {
+    pub id: String,
+    #[sqlx(rename = "userId")]
+    #[serde(rename = "userId")]
+    pub user_id: String,
+    #[sqlx(rename = "pluginId")]
+    #[serde(rename = "pluginId")]
+    pub plugin_id: String,
+    pub name: String,
+    pub condition: serde_json::Value,
+    pub enabled: bool,
+    #[sqlx(rename = "createdAt")]
+    #[serde(rename = "createdAt")]
+    pub created_at: DateTime<Utc>,
+    #[sqlx(rename = "updatedAt")]
+    #[serde(rename = "updatedAt")]
+    pub updated_at: DateTime<Utc>,
+}
+
+const ALERT_RULE_COLS: &str =
+    r#"id,"userId","pluginId",name,condition,enabled,"createdAt","updatedAt""#;
+
+pub async fn list_alert_rules(pool: &PgPool, user_id: &str) -> Result<Vec<AlertRule>, sqlx::Error> {
+    sqlx::query_as::<_, AlertRule>(&format!(
+        "SELECT {ALERT_RULE_COLS} FROM alert_rules WHERE \"userId\"=$1 ORDER BY \"createdAt\" DESC"
+    ))
+    .bind(user_id)
+    .fetch_all(pool)
+    .await
+}
+
+pub async fn create_alert_rule(
+    pool: &PgPool,
+    user_id: &str,
+    plugin_id: &str,
+    name: &str,
+    condition: serde_json::Value,
+) -> Result<AlertRule, sqlx::Error> {
+    sqlx::query_as::<_, AlertRule>(&format!(
+        "INSERT INTO alert_rules (id,\"userId\",\"pluginId\",name,condition) VALUES ($1,$2,$3,$4,$5) RETURNING {ALERT_RULE_COLS}"
+    ))
+    .bind(Uuid::new_v4().to_string())
+    .bind(user_id)
+    .bind(plugin_id)
+    .bind(name)
+    .bind(condition)
+    .fetch_one(pool)
+    .await
+}
+
+pub async fn update_alert_rule(
+    pool: &PgPool,
+    user_id: &str,
+    id: &str,
+    enabled: Option<bool>,
+    name: Option<&str>,
+    condition: Option<serde_json::Value>,
+) -> Result<Option<AlertRule>, sqlx::Error> {
+    let current = sqlx::query_as::<_, AlertRule>(&format!(
+        "SELECT {ALERT_RULE_COLS} FROM alert_rules WHERE id=$1 AND \"userId\"=$2"
+    ))
+    .bind(id)
+    .bind(user_id)
+    .fetch_optional(pool)
+    .await?;
+    let Some(current) = current else {
+        return Ok(None);
+    };
+    sqlx::query_as::<_, AlertRule>(&format!(
+        "UPDATE alert_rules SET enabled=$3,name=$4,condition=$5,\"updatedAt\"=now() WHERE id=$1 AND \"userId\"=$2 RETURNING {ALERT_RULE_COLS}"
+    ))
+    .bind(id)
+    .bind(user_id)
+    .bind(enabled.unwrap_or(current.enabled))
+    .bind(name.unwrap_or(&current.name))
+    .bind(condition.unwrap_or(current.condition))
+    .fetch_optional(pool)
+    .await
+}
+
+pub async fn delete_alert_rule(pool: &PgPool, user_id: &str, id: &str) -> Result<u64, sqlx::Error> {
+    Ok(
+        sqlx::query(r#"DELETE FROM alert_rules WHERE id=$1 AND "userId"=$2"#)
+            .bind(id)
+            .bind(user_id)
+            .execute(pool)
+            .await?
+            .rows_affected(),
+    )
+}
+
+pub async fn alert_rule_exists(
+    pool: &PgPool,
+    user_id: &str,
+    id: &str,
+) -> Result<bool, sqlx::Error> {
+    let row: (bool,) =
+        sqlx::query_as(r#"SELECT EXISTS(SELECT 1 FROM alert_rules WHERE id=$1 AND "userId"=$2)"#)
+            .bind(id)
+            .bind(user_id)
+            .fetch_one(pool)
+            .await?;
+    Ok(row.0)
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, FromRow)]
+pub struct AlertEvent {
+    pub id: String,
+    #[sqlx(rename = "ruleId")]
+    #[serde(rename = "ruleId")]
+    pub rule_id: String,
+    #[sqlx(rename = "pluginId")]
+    #[serde(rename = "pluginId")]
+    pub plugin_id: String,
+    #[sqlx(rename = "entityId")]
+    #[serde(rename = "entityId")]
+    pub entity_id: Option<String>,
+    pub summary: String,
+    #[sqlx(rename = "matchedAt")]
+    #[serde(rename = "matchedAt")]
+    pub matched_at: DateTime<Utc>,
+}
+
+pub async fn recent_alert_event_exists(
+    pool: &PgPool,
+    rule_id: &str,
+    entity_id: Option<&str>,
+) -> Result<bool, sqlx::Error> {
+    let row: (bool,) = sqlx::query_as(
+        r#"SELECT EXISTS(SELECT 1 FROM alert_events WHERE "ruleId"=$1 AND "entityId" IS NOT DISTINCT FROM $2 AND "matchedAt" >= now() - interval '60 seconds')"#,
+    ).bind(rule_id).bind(entity_id).fetch_one(pool).await?;
+    Ok(row.0)
+}
+
+pub async fn create_alert_event(
+    pool: &PgPool,
+    rule_id: &str,
+    plugin_id: &str,
+    entity_id: Option<&str>,
+    summary: &str,
+) -> Result<AlertEvent, sqlx::Error> {
+    sqlx::query_as::<_, AlertEvent>(
+        r#"INSERT INTO alert_events (id,"ruleId","pluginId","entityId",summary) VALUES ($1,$2,$3,$4,$5)
+        RETURNING id,"ruleId","pluginId","entityId",summary,"matchedAt""#,
+    )
+    .bind(Uuid::new_v4().to_string())
+    .bind(rule_id)
+    .bind(plugin_id)
+    .bind(entity_id)
+    .bind(summary)
+    .fetch_one(pool)
+    .await
+}

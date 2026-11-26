@@ -152,6 +152,16 @@ async fn get_session(
     })))
 }
 
+pub async fn authenticate_session(state: &AppState, headers: &HeaderMap) -> Option<String> {
+    let db = state.database.as_ref()?;
+    let token = cookie_value(headers, "better-auth.session_token")?;
+    get_session_user(db.pool(), &token)
+        .await
+        .ok()
+        .flatten()
+        .map(|user| user.id)
+}
+
 /// Resolve the request user using upstream entity-route precedence: active
 /// session first, then Bearer API-key fallback. Returns `(user_id, key_id)`.
 pub async fn authenticate_request(

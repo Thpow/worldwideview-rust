@@ -33,6 +33,7 @@ pub struct AppState {
     pub database: Option<Database>,
     pub api_key_signer: Option<ApiKeySigner>,
     pub secure_cookies: bool,
+    pub demo_mode: bool,
 }
 
 impl AppState {
@@ -47,6 +48,7 @@ impl AppState {
             database: None,
             api_key_signer: None,
             secure_cookies: false,
+            demo_mode: false,
         }
     }
 

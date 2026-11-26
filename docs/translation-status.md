@@ -64,6 +64,8 @@ This file tracks the current direct-translation state. It is a parity aid, not a
 
 - Cloud provisioning setup links now use the upstream absolute instance-base-url contract, honoring tenant-domain overrides, configured app URLs, forwarded host/protocol, loopback HTTP, and Host-header fallback rather than returning relative setup paths.
 
+- Data-configuration shell interaction now follows upstream more closely: the feedback action remains pinned below all tabs instead of living only inside Overlay, and horizontal tab-strip wheel scrolling is translated.
+
 ## Validation performed
 
 - `cargo fmt --all --check`, `cargo check --workspace`, `cargo test --workspace`, and `cargo check -p wwv-web --target wasm32-unknown-unknown` pass locally; GitHub Rust CI has passed on recent pushes.

@@ -4837,6 +4837,27 @@ pub fn feedback_add_screenshot(data_url: String) {
 }
 
 fn wire_data_config_panel(state: &Rc<RefCell<FrontendState>>) {
+    if let Some(tabs) = document()
+        .query_selector(".config-tabs")
+        .ok()
+        .flatten()
+        .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+    {
+        let onwheel =
+            Closure::<dyn FnMut(web_sys::WheelEvent)>::new(move |event: web_sys::WheelEvent| {
+                if let Some(tabs) = document()
+                    .query_selector(".config-tabs")
+                    .ok()
+                    .flatten()
+                    .and_then(|element| element.dyn_into::<web_sys::HtmlElement>().ok())
+                {
+                    tabs.set_scroll_left(tabs.scroll_left() + event.delta_y() as i32);
+                    event.prevent_default();
+                }
+            });
+        let _ = tabs.add_event_listener_with_callback("wheel", onwheel.as_ref().unchecked_ref());
+        onwheel.forget();
+    }
     for (id, tab) in [
         ("configTabIntel", "intel"),
         ("configTabFilters", "filters"),
